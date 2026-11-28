@@ -42,10 +42,10 @@
  {
   "benchmark": "B1",
   "item": "pylint",
-  "done": 0,
+  "done": 2,
   "total": 50,
   "status": "running",
-  "hours_left": 3.9
+  "hours_left": 6.3
  },
  {
   "benchmark": "B1",
@@ -98,7 +98,7 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 197,
+  "done": 198,
   "total": 437,
   "status": "paused (32 skip)",
   "hours_left": 9.7
@@ -122,7 +122,7 @@
  {
   "benchmark": "RQ2",
   "item": "ablation from saved maps",
-  "done": 154,
+  "done": 171,
   "total": 600,
   "status": "running",
   "hours_left": null
