@@ -118,8 +118,8 @@ def fixed_tree(x: dict, i: int) -> tuple[str, str]:
     if not os.path.isdir(os.path.join(tree, ".git")):
         os.makedirs(os.path.dirname(tree), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src, tree], check=True)
-    PL.plain_checkout(tree)   # no working-tree-encoding (sphinx's latin-1 data files): see pipeline.plain_checkout
     git(tree, "fetch", "-q", src, x["base_commit"], check=False)
+    PL.plain_checkout(tree, x["base_commit"])   # files git cannot convert (working-tree-encoding): see pipeline
     git(tree, "checkout", "-q", "-f", x["base_commit"])
     git(tree, "clean", "-q", "-fdx", "-e", ".dc-engine")
     for what in ("test_patch", "patch"):
@@ -184,8 +184,8 @@ def side_tree(tree: str, f: str):
         d = os.path.join(PL.WORK, "trees", name)
         if not os.path.isdir(os.path.join(d, ".git")):
             subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", tree, d], check=True)
-        PL.plain_checkout(d)
         git(d, "fetch", "-q", tree, f, check=False)
+        PL.plain_checkout(d, f)
         git(d, "checkout", "-q", "-f", f)
         git(d, "clean", "-q", "-fdx", "-e", ".dc-engine", "-e", ".tdad")
         return d
