@@ -257,7 +257,8 @@ def write_v25():
          "| Project | Mode | Tests | Always selected | Selected | % tests | % test time | Values still reported | "
          "Base snapshot (s) | Selection (s) |", "|---|---|---|---|---|---|---|---|---|---|"]
     detail = []
-    recheck = [("v2.3.2, plain checkout", "-recheck"), ("v2.5, plain checkout", "-v25-recheck")]
+    recheck = [("v2.3.2, plain checkout", "-recheck"), ("v2.5, plain checkout", "-v25-recheck"),
+               ("v2.5, volatile off, plain checkout", "-v25-novolatile-recheck")]
     for name in ("sphinx", "xarray", "dask", "sqlalchemy"):
         for label, tag in modes + (recheck if name == "sphinx" else []):
             r = PL.jload(os.path.join(PL.BASE_WORK, name, "nochange_impact", f"result{tag}.json"))
