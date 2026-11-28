@@ -53,6 +53,7 @@ def _sel(tree, cov, universe):
     sel, why = I.selection(tree, cov, PL.PY)
     return {"sel": None if sel is None else sorted(set(sel) & universe), "n_raw": None if sel is None else len(sel),
             "reason": why.get("reason"), "import_state_n": why.get("import_state_n"),
+            "keys": sorted(why.get("import_state_changed", []))[:300],
             "changed_functions": len(why.get("changed_functions", [])), "secs": round(time.time() - t, 1)}
 
 
@@ -272,6 +273,72 @@ def compare(a, b, projects):
     return stats, gains, diffs, sanity
 
 
+def vreport(a, b, projects, out, title):
+    """Selections of tag b against tag a, per item: identical or not; tests added/removed; the import-time values
+    behind a difference; every confirmed failing test still selected by b (else a blocker)."""
+    stats, diffs, blockers, sanity = {}, [], [], []
+    for kind, proj, r, sc, fa, fb, d in items(a, b, projects):
+        A, Bv = fa[sc], fb[sc]
+        st = stats.setdefault((kind, proj), {"items": 0, "identical": 0, "differ": 0, "errors": 0, "added": 0,
+                                             "removed": 0, "missed_a": 0, "missed_b": 0})
+        st["items"] += 1
+        if "error" in A or "error" in Bv:
+            st["errors"] += 1
+            continue
+        universe, plain = _universe(d)
+        truth = r[sc].get("failing", [])
+        ed = A.get("edited_test_files", [])
+        sa, seta = _scored(A, universe, plain, truth, ed)
+        sb, setb = _scored(Bv, universe, plain, truth, ed)
+        row_n = ((r[sc].get("tools") or {}).get("proviso-v2.3.2") or (r[sc].get("tools") or {}).get("proviso") or {}).get("selected")
+        if row_n is not None and row_n != sa["selected"]:
+            sanity.append((proj, r["id"][:10], sc, row_n, sa["selected"]))
+        st["missed_a"] += len(sa["missed"])
+        st["missed_b"] += len(sb["missed"])
+        if seta == setb:
+            st["identical"] += 1
+        else:
+            st["differ"] += 1
+            add, rem = setb - seta, seta - setb
+            st["added"] += len(add)
+            st["removed"] += len(rem)
+            ka, kb = set(A.get("keys") or []), set(Bv.get("keys") or [])
+            diffs.append((kind, proj, r["id"][:10], sc, len(add), len(rem), sorted(ka - kb)[:6], sorted(kb - ka)[:6],
+                          len(ka), len(kb), A.get("reason"), Bv.get("reason")))
+        lost = sorted(set(truth) & universe - setb)
+        if lost:
+            blockers.append((kind, proj, r["id"][:10], sc, lost[:5], sorted(set(A.get("keys") or []) - set(Bv.get("keys") or []))[:6]))
+    L = [f"# {title}", "",
+         f"Selections of `{b}` against the stored `{a}` ones, from each item's saved map (selection only). "
+         "`research/v2/rescore_v232.py vreport`.", "",
+         "| Set | Project | Items (pair x scenario) | Identical | Differ | Tests added (sum) | Tests removed (sum) | "
+         f"Missed failing tests, {a} | Missed, {b} | Errors |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for (kind, proj), st in sorted(stats.items()):
+        L.append(f"| {kind} | {proj} | {st['items']} | {st['identical']} | {st['differ']} | {st['added']} | "
+                 f"{st['removed']} | {st['missed_a']} | {st['missed_b']} | {st['errors']} |")
+    L += ["", f"Reproduction ({a} recomputed = the row's stored v2.3.2 size): {len(sanity)} mismatches"
+          + (f": {sanity[:10]}" if sanity else ""), "",
+          f"## Blockers: a confirmed failing test not selected by {b} ({len(blockers)})", ""]
+    if blockers:
+        L += ["| Set | Project | Pair | Scenario | Failing tests not selected | Values reported by the old comparison only |",
+              "|---|---|---|---|---|---|"]
+        for x in blockers:
+            L.append(f"| {x[0]} | {x[1]} | {x[2]} | {x[3]} | {', '.join('`' + t + '`' for t in x[4])} | "
+                     f"{', '.join('`' + k + '`' for k in x[5]) or '-'} |")
+    else:
+        L.append("None: every confirmed failing test is still selected.")
+    L += ["", f"## Items whose selection differs ({len(diffs)})", "",
+          "| Set | Project | Pair | Scenario | Tests added | Tests removed | Values only in the old comparison | "
+          "Values only in the new | Changed values old / new | Reason old / new |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for x in diffs[:120]:
+        L.append(f"| {x[0]} | {x[1]} | {x[2]} | {x[3]} | {x[4]} | {x[5]} | {', '.join('`' + k + '`' for k in x[6]) or '-'} | "
+                 f"{', '.join('`' + k + '`' for k in x[7]) or '-'} | {x[8]} / {x[9]} | {x[10]!r} / {x[11]!r} |")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w").write("\n".join(L) + "\n")
+    print("\n".join(L[:20]))
+    return blockers
+
+
 def write_rows(b, projects, with_b1b):
     """Add tools['proviso-<b>'] (scored like tools['proviso'], which stays the recorded version) to each row."""
     key = f"proviso-{b}"
@@ -334,6 +401,8 @@ def main():
         select_b1b(a[1], set(a[3:]) or None)
     elif a[0] == "compare":
         compare(a[1], a[2], a[3:] or ["sqlglot", "pygments", "loguru"])
+    elif a[0] == "vreport":   # vreport A B OUT TITLE PROJECT...
+        vreport(a[1], a[2], a[5:] or ["sqlglot", "pygments", "loguru", "datasette"], a[3], a[4])
     elif a[0] == "write-rows":
         rest = [x for x in a[2:] if not x.startswith("--")]
         write_rows(a[1], rest or ["sqlglot", "pygments", "loguru"], "--b1b" in a)

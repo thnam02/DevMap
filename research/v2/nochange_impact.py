@@ -67,14 +67,19 @@ def analyse(name):
     meta = PL.jload(os.path.join(work(name), "meta.json"))
     cov = PL.jload(meta["map"])
     p = meta["parent"]
-    tree = PL.make_tree("ni", p)
+    tag = os.environ.get("NI_TAG", "")   # another Proviso checkout or mode: its own tree (and caches) and result file
+    tree = PL.make_tree("ni" + tag, p)
     files = I._snapshot_files(cov)
     tests = I.tests_of(cov)
     universe = {n for n, v in tests.items() if v.get("ok", True)}
     times = {n: (tests[n].get("time") or 0) for n in universe}
     total_t = sum(times.values()) or 1e-9
+    t_base = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         base = IS.base_snapshot(tree, files, PL.PY, os.path.join(tmp, "b.json"), rev=p)
+    base_s = round(time.time() - t_base, 1)
+    # the selection's own base snapshot (cached in the tree): taken fresh, so its time is that of this Proviso/mode
+    shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)
     unstable = set(base.get("unstable", []))
     # the no-op edit
     pkg = PL.CFG["pkg"].rstrip("/")
@@ -83,7 +88,9 @@ def analyse(name):
     src = open(path).read()
     open(path, "w").write(NOOP + src)
     try:
+        t_sel = time.time()
         sel, why = I.selection(tree, cov, PL.PY)
+        sel_s = round(time.time() - t_sel, 1)
         cur = IS.snapshot(tree, files, PL.PY)
         keys = why.get("import_state_changed", [])
         links = V.Links(tree, cov)
@@ -108,14 +115,14 @@ def analyse(name):
     exp = tempfile.mkdtemp(prefix="ni-export-")
     try:
         subprocess.run(["tar", "-x", "-C", exp], input=arch.stdout, capture_output=True)
-        for pad in (0, 0, 5003, 20011):
+        for pad in (0, 0, 5003, 20011) if keys else ():
             time.sleep(2)
             s = IS.snapshot(exp, files, PL.PY, heap_pad=pad)
             samples.append({k: (s or {}).get("state", {}).get(k) for k in keys})
     finally:
         shutil.rmtree(exp, ignore_errors=True)
     for k in keys:
-        fps = [s.get(k) for s in samples]
+        fps = [s.get(k) for s in samples] or [None]
         vals[k]["extra_samples_distinct"] = len(set(fps))
         vals[k]["extra_samples_unordered_distinct"] = len({(f or "").split("~")[-1] for f in fps})
         vals[k]["base_vs_cur_unordered_equal"] = (vals[k]["base"] or "").split("~")[-1] == (vals[k]["cur"] or "").split("~")[-1]
@@ -127,8 +134,10 @@ def analyse(name):
            "selected_time_pct": round(100 * sum(times[n] for n in selset) / total_t, 2),
            "noise_tests": len(noise_tests), "noise_tests_pct": round(100 * len(noise_tests) / max(1, len(universe)), 2),
            "noise_time_pct": round(100 * sum(times[n] for n in noise_tests) / total_t, 2),
-           "base_samples": base.get("unstable_samples"), "unstable_total": len(unstable)}
-    PL.jdump(res, os.path.join(work(name), "result.json"))
+           "base_samples": base.get("unstable_samples"), "unstable_total": len(unstable),
+           "base_snapshot_s": base_s, "selection_s": sel_s, "importstate": IS.__file__,
+           "proviso_off": os.environ.get("PROVISO_OFF", ""), "tag": tag}
+    PL.jdump(res, os.path.join(work(name), f"result{tag}.json"))
     print(json.dumps({k: res[k] for k in ("project", "universe", "selected", "selected_pct", "selected_time_pct",
                                           "noise_tests", "always", "reason")}), flush=True)
     for k, v in vals.items():
@@ -233,8 +242,42 @@ def write():
     print("\n".join(L))
 
 
+def write_v25():
+    """results/v25/NOCHANGE_IMPACT_V25.md: v2.3.2 (result.json), v2.5 default (result-v25.json) and v2.5 with
+    PROVISO_OFF=volatile (result-v25-novolatile.json), same parents and maps."""
+    modes = [("v2.3.2", ""), ("v2.5", "-v25"), ("v2.5, volatile off", "-v25-novolatile")]
+    L = ["# No-change impact with v2.5 (sphinx, xarray, dask, sqlalchemy)", "",
+         "Same parents, same maps and same no-op change as results/b1/NOCHANGE_IMPACT.md (a comment line at the top of "
+         "the package's `__init__.py`; nothing behaves differently). v2.5: the worktree of origin/v2.5-dev (408579e), "
+         "with eval-pc's research scripts; run twice, default and with PROVISO_OFF=volatile. Each mode used its own "
+         "tree and caches; the base snapshot was taken fresh in each run (its time below). "
+         "`research/v2/nochange_impact.py`.", "",
+         "| Project | Mode | Tests | Always selected | Selected | % tests | % test time | Values still reported | "
+         "Base snapshot (s) | Selection (s) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    detail = []
+    for name in ("sphinx", "xarray", "dask", "sqlalchemy"):
+        for label, tag in modes:
+            r = PL.jload(os.path.join(PL.BASE_WORK, name, "nochange_impact", f"result{tag}.json"))
+            if not r:
+                L.append(f"| {name} | {label} | (not run) | | | | | | | |")
+                continue
+            L.append(f"| {name} | {label} | {r['universe']} | {r['always']} ({r['always_time_pct']}% time) | "
+                     f"{r['selected']}{' (full: ' + str(r['reason']) + ')' if r['full'] else ''} | {r['selected_pct']} | "
+                     f"{r['selected_time_pct']} | {len(r['values'])} | {r.get('base_snapshot_s', '-')} | "
+                     f"{r.get('selection_s', '-')} |")
+            for k, v in sorted(r["values"].items(), key=lambda kv: -kv[1]["tests"]):
+                detail.append(f"| {name} | {label} | `{k}` | {v['kind']} | {v['tests']} | {v['time_pct']} |")
+    L += ["", "## Values still reported, with the tests each links", "",
+          "| Project | Mode | Value | Kind | Tests linked | % test time |", "|---|---|---|---|---|---|"] + (detail or ["| - | | | | | |"])
+    os.makedirs(os.path.join(HERE, "results", "v25"), exist_ok=True)
+    open(os.path.join(HERE, "results", "v25", "NOCHANGE_IMPACT_V25.md"), "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 def main():
     a = sys.argv[1:]
+    if a[0] == "write-v25":
+        return write_v25()
     if a[0] == "map":
         build_map(a[1])
     elif a[0] == "analyse":
