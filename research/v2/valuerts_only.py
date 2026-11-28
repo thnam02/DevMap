@@ -1,16 +1,22 @@
 """ValueRTS-only redo of finished B1 / B1b rows with a given tool checkout (run this script from that checkout: its src/
 gives the recorder and the selection). Per finished row:
-  kept      the row's test outcomes, confirmed failures and universe (the stored one, from the row's map and P's
-            outcomes);
-  redone    ValueRTS's recording (a new map at the parent), import-time snapshot (taken fresh) and selection; universe
-            tests the new map lacks are listed (new_map_missing) and count as selected (ValueRTS and traditional);
-            the reference sets (ref exec / func, ref_files) and the traditional variant from the new map;
-  re-scored every other tool (run_all, testmon, NameRTS, EkstaP, TDAD) against the new reference sets: its selection
-            step is rerun from the pair's saved data (testmon's database, NameRTS's and EkstaP's caches, copied first so
-            the saved data stays as it is; TDAD re-indexed at the parent), no test is run and no tool recording is
-            redone. Reproduction check: the rerun selection must give the stored selected count, files and missed tests;
-            only then are the tool's SafeR columns (skipped_*) replaced, its stored numbers are never overwritten. A
-            mismatch, missing saved data, or a failed selection leaves the tool "skipped_not_rescored" with the reason.
+  universe  (2026-11-29) P's plain run: tests with an outcome in base_outcomes.json minus tests failing (or in files
+            failing to collect) at P (b1.universe_at "plain"), whatever the stored row used (its definition and size
+            are kept as universe_stored); universe tests the new map lacks are listed (new_map_missing) and count as
+            selected (ValueRTS and traditional);
+  kept      the row's test outcomes and confirmed failures, cut to that universe (a confirmed failure outside it is
+            listed in failing_outside_universe; a failing test inside it that the stored row left out unconfirmed is
+            listed in failing_unconfirmed and not counted: no test is run);
+  redone    ValueRTS's recording (a new map at the parent), import-time snapshot (taken fresh) and selection; the
+            reference sets (ref exec / func, ref_files) and the traditional variant from the new map;
+  re-scored every other tool (run_all, testmon, NameRTS, EkstaP, TDAD) against the new universe and reference sets: its
+            selection step is rerun from the pair's saved data (testmon's database, NameRTS's and EkstaP's caches,
+            copied first so the saved data stays as it is; TDAD re-indexed at the parent), no test is run and no tool
+            recording is redone. Reproduction check, on the stored universe: the rerun selection must give the stored
+            selected count, files and missed tests; only then does the tool get its numbers on the new universe
+            (selected, files, time, missed, SafeR), the stored ones kept beside them where they differ ("stored"). A
+            mismatch, missing saved data, or a failed selection leaves the tool "skipped_not_rescored" with the reason
+            and its stored numbers, which are on the stored universe ("numbers_universe").
 Every tool's full selection (before the cut to the universe) is kept in a side file per scenario (b1.save_selections).
 The new row goes to results/b1/<project>/valuerts-<tag>/rows.jsonl (B1b: results/b1b/valuerts-<tag>/rows.jsonl); the old
 row stays. Ablation entries (proviso-<part>) and offline re-scores (proviso-<version>) depend on the old map and are left
@@ -40,6 +46,7 @@ from dc_engine import impact as I  # noqa: E402
 TIMING = {"record_s", "secs", "selection_s", "selection_cold_s"}
 OWN = ("proviso", "traditional")          # redone from the new map
 REPRO = ("selected", "files", "missed")   # what a rerun selection must reproduce
+METRICS = ("selected", "files", "testr", "time_share", "test_s", "missed")   # a tool's numbers on a universe
 
 
 def _arg(a, k, default=None):
@@ -86,8 +93,9 @@ def _norm(v, k):
     return sorted(v) if k == "missed" and isinstance(v, list) else v
 
 
-def _merge(row_sc, sc, why):
-    """New tools dict and per-tool re-score status."""
+def _merge(row_sc, sc, chk, why, old_def):
+    """New tools dict and per-tool re-score status. sc: scored on the new universe and reference sets; chk: the same
+    selections cut to the stored universe and scored against the stored failures (the reproduction check)."""
     tools, status = {}, {}
     for t, st in row_sc["tools"].items():
         if t.startswith("proviso-"):
@@ -97,24 +105,29 @@ def _merge(row_sc, sc, why):
             status[t] = "redone from the new map"
             continue
         base = {k: v for k, v in st.items() if not k.startswith("skipped_")}
-        new = sc.get(t)
+        kept = {**base, "numbers_universe": f"{old_def} (the stored row's)"}
+        new, ch = sc.get(t), chk.get(t)
         if "error" in st:
             tools[t], status[t] = st, "not re-scored: the stored row has an error for this tool"
         elif t in why:
-            tools[t], status[t] = {**base, "skipped_not_rescored": why[t]}, f"not re-scored: {why[t]}"
-        elif new is None or "error" in new:
-            r = f"selection rerun failed: {(new or {}).get('error', 'no result')}"[:300]
-            tools[t], status[t] = {**base, "skipped_not_rescored": r}, f"not re-scored: {r}"
+            tools[t], status[t] = {**kept, "skipped_not_rescored": why[t]}, f"not re-scored: {why[t]}"
+        elif new is None or "error" in new or ch is None or "error" in ch:
+            r = f"selection rerun failed: {(new or ch or {}).get('error', 'no result')}"[:300]
+            tools[t], status[t] = {**kept, "skipped_not_rescored": r}, f"not re-scored: {r}"
         else:
             mism = {k: [st.get(k) if k != "missed" else len(st.get(k) or []),
-                        new.get(k) if k != "missed" else len(new.get(k) or [])]
-                    for k in REPRO if _norm(st.get(k), k) != _norm(new.get(k), k)}
+                        ch.get(k) if k != "missed" else len(ch.get(k) or [])]
+                    for k in REPRO if _norm(st.get(k), k) != _norm(ch.get(k), k)}
             if mism:
-                tools[t] = {**base, "skipped_not_rescored": "reproduction check failed", "reproduction_mismatch": mism}
+                tools[t] = {**kept, "skipped_not_rescored": "reproduction check failed", "reproduction_mismatch": mism}
                 status[t] = f"not re-scored: reproduction mismatch {mism}"
             else:
-                tools[t] = {**base, **{k: v for k, v in new.items() if k.startswith("skipped_")},
-                            "rescored": "SafeR against the new map's reference sets (selection rerun from saved data)"}
+                moved = {k: st.get(k) for k in METRICS if _norm(st.get(k), k) != _norm(new.get(k), k)}
+                tools[t] = {**base, **{k: new[k] for k in METRICS if k in new},
+                            **{k: v for k, v in new.items() if k.startswith("skipped_")},
+                            **({"stored": moved} if moved else {}),
+                            "rescored": "numbers on the plain-run universe, SafeR against the new map's reference sets "
+                                        "(selection rerun from saved data)"}
                 if t == "tdad":   # re-indexed: matches on count, files and missed tests only
                     tools[t]["membership_unverified"] = ("the re-indexed selection matched the stored selected count, "
                                                          "files and missed tests; membership could not be verified "
@@ -123,20 +136,67 @@ def _merge(row_sc, sc, why):
     return tools, status
 
 
-def _scenario(tree, r_sc, cov_new, universe, plain, assets, why, p, apply_to, changed, edited, vd, which):
-    """One scenario, the tree already in its changed state."""
-    missing = sorted(set(universe) - set(I.tests_of(cov_new)))
-    ref, ch = b1.affected(tree, cov_new, universe)
-    sets, extra = b1.selections(tree, cov_new, universe, assets, p, apply_to, ch.files or changed)
+def _cut(sets, u):
+    return {t: (s & u if isinstance(s, set) else s) for t, s in sets.items()}
+
+
+def _truth(r_sc, u_old, u_new, outcomes, base):
+    """(failures counted on the new universe, confirmed failures outside it, failing tests inside it that the stored row
+    left out unconfirmed as 'new tests')."""
+    files = b1._files(u_new)
+    inside = lambda n: n in u_new or ("::" not in n and n in files)
+    conf = list(r_sc.get("failing", []))
+    ok = PL.ok_filter(PL.failing(base))
+    old_files = b1._files(u_old)
+    unconf = sorted(n for n in PL.failing(outcomes or {}) if ok(n) and inside(n) and n not in conf
+                    and n not in u_old and not ("::" not in n and n in old_files))
+    return [n for n in conf if inside(n)], [n for n in conf if not inside(n)], unconf
+
+
+def _scenario(tree, r_sc, cov_new, u_old, u_new, old_def, plain, base, assets, why, p, apply_to, changed, edited, vd,
+              which):
+    """One scenario, the tree already in its changed state. u_old: the stored row's universe; u_new: P's plain run."""
+    missing = sorted(set(u_new) - set(I.tests_of(cov_new)))
+    ref, ch = b1.affected(tree, cov_new, u_new)
+    sets, extra = b1.selections(tree, cov_new, set(u_old) | set(u_new), assets, p, apply_to, ch.files or changed)
     sel_ref = b1.save_selections(vd, which, extra.pop("_raw", {}))
+    chk = b1.score(_cut(sets, set(u_old)), extra, u_old, plain, r_sc.get("failing", []), {}, edited)
+    sets = _cut(sets, set(u_new))
     for t in OWN:
         sets[t] = set(sets[t]) | set(missing)
-    sc = b1.score(sets, extra, universe, plain, r_sc.get("failing", []), ref, edited)
-    tools, status = _merge(r_sc, sc, why)
-    out = {**r_sc, "tools": tools, "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
+    truth, outside, unconf = _truth(r_sc, u_old, u_new, PL.jload(os.path.join(os.path.dirname(vd),
+                                                                              f"{which}_outcomes.json")), base)
+    sc = b1.score(sets, extra, u_new, plain, truth, ref, edited)
+    tools, status = _merge(r_sc, sc, chk, why, old_def)
+    out = {**r_sc, "failing": truth, "failing_outside_universe": outside, "failing_unconfirmed": unconf,
+           "tools": tools, "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
            "ref_files": {k: (None if v is None else len(b1._files(v))) for k, v in ref.items()},
            "new_map_missing": missing, "selections": sel_ref, "rescore_status": status}
     return out, sorted(k for k in r_sc["tools"] if k.startswith("proviso-"))
+
+
+def _universes(r, cov_old, base):
+    """(stored row's universe, its definition, P's plain-run universe)."""
+    old_def = r.get("universe_def", "map")
+    u_old, _ = b1.universe_at(cov_old, base, PL.failing(base), old_def)
+    u_new, _ = b1.universe_at(cov_old, base, PL.failing(base), "plain")
+    return set(u_old), old_def, set(u_new)
+
+
+def _universe_fields(new, u_old, old_def, u_new, plain):
+    new["universe_def"] = "plain"
+    new["universe"] = len(u_new)
+    new["universe_s"] = round(sum(plain.get(n, 0) for n in u_new), 2)
+    new["universe_stored"] = {"def": old_def, "size": len(u_old), "only_stored": sorted(u_old - u_new)[:20],
+                              "only_stored_n": len(u_old - u_new), "only_plain": sorted(u_new - u_old)[:20],
+                              "only_plain_n": len(u_new - u_old)}
+
+
+def _new_map(d, vd, tree, commit):
+    """(new map, record seconds)."""
+    t = time.time()
+    cov = b1.covmap_at(tree, os.path.join(vd, "covmap.json"), commit, int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
+    return cov, round(time.time() - t, 1)
 
 
 def _write(out_dir, row):
@@ -153,8 +213,10 @@ def _done(out_dir):
 def _meta(r, tag, dropped, vd, t0, record_s):
     return {"tag": tag, "of_row_proviso": r.get("proviso"), "redone": ["recording", "snapshot", "selection",
                                                                      "reference sets", "traditional"],
-            "rescored": "every other tool's SafeR columns, from its selection rerun on saved data (see rescore_status)",
-            "kept": "outcomes, confirmed failures, universe, every tool's stored counts and missed tests",
+            "rescored": "every other tool's numbers on the plain-run universe and SafeR columns, from its selection rerun "
+                        "on saved data, where it reproduces the stored row (see rescore_status)",
+            "universe": "P's plain run (universe_stored: the stored row's)",
+            "kept": "outcomes and confirmed failures (cut to the universe); a tool not re-scored keeps its stored numbers",
             "dropped_tools": sorted(dropped), "map": os.path.relpath(os.path.join(vd, "covmap.json"), PL.BASE_WORK),
             "record_s": record_s, "secs": round(time.time() - t0, 1),
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -176,7 +238,7 @@ def redo_b1(name, tag, ids=None, first=None):
         p, c = r["parent"], r["id"]
         d = os.path.join(PL.WORK, "b1", c[:12])
         cov_old, base = PL.jload(os.path.join(d, "covmap.json")), PL.jload(os.path.join(d, "base_outcomes.json"))
-        universe = PL.universe_of(cov_old, PL.failing(base))
+        u_old, old_def, u_new = _universes(r, cov_old, base)
         plain = {k: tt for k, (ok_, tt) in base.items()}
         tree = PL.make_tree(f"vo-{tag}", p)
         b1.use_targets(tree)
@@ -185,11 +247,9 @@ def redo_b1(name, tag, ids=None, first=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)   # the snapshot is taken fresh
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        t = time.time()
-        cov_new = b1.covmap_at(tree, os.path.join(vd, "covmap.json"), p,
-                               int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
-        record_s = round(time.time() - t, 1)
+        cov_new, record_s = _new_map(d, vd, tree, p)
         new, dropped = copy.deepcopy(r), set()
+        _universe_fields(new, u_old, old_def, u_new, plain)
         with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
             assets, why = saved_assets(d, tag, lambda nm: PL.make_tree(nm, p), tmp)
             try:
@@ -206,8 +266,8 @@ def redo_b1(name, tag, ids=None, first=None):
                         changed = [f for _, f in b1._changed(tree, p, c)]
                         edited = [f for f in changed if I._is_test_path(f) and f.endswith(".py")]
                         apply_to = lambda t_: b1.apply_full(t_, p, c)
-                    new[sc], dr = _scenario(tree, r[sc], cov_new, universe, plain, assets, why, p, apply_to, changed,
-                                            edited, vd, sc)
+                    new[sc], dr = _scenario(tree, r[sc], cov_new, u_old, u_new, old_def, plain, base, assets, why, p,
+                                            apply_to, changed, edited, vd, sc)
                     dropped |= set(dr)
             finally:
                 b1.to_parent(tree, p)
@@ -244,7 +304,7 @@ def redo_b1b(tag, ids=None, first=None):
         B.configure(repo, envs[(repo, r["version"])])
         d = os.path.join(PL.WORK, "b1b", r["id"])
         cov_old, base = PL.jload(os.path.join(d, "covmap.json")), PL.jload(os.path.join(d, "base_outcomes.json"))
-        universe = PL.universe_of(cov_old, PL.failing(base))
+        u_old, old_def, u_new = _universes(r, cov_old, base)
         plain = {k: tt for k, (ok_, tt) in base.items()}
         tree = os.path.join(PL.WORK, "trees", f"vo-{tag}")
         want = (cov_old.get("__base__") or {}).get("commit", "")
@@ -255,18 +315,16 @@ def redo_b1b(tag, ids=None, first=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        t = time.time()
-        cov_new = b1.covmap_at(tree, os.path.join(vd, "covmap.json"), f,
-                               int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
-        record_s = round(time.time() - t, 1)
+        cov_new, record_s = _new_map(d, vd, tree, f)
         new = copy.deepcopy(r)
+        _universe_fields(new, u_old, old_def, u_new, plain)
         fix = B.source_part(x["patch"])
         with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
             assets, why = saved_assets(d, tag, B.side_tree(tree, f), tmp)
             try:
                 changed = B.reverse(tree, f, fix)
-                new["R"], dropped = _scenario(tree, r["R"], cov_new, universe, plain, assets, why, f,
-                                              lambda t_: B.reverse(t_, f, fix), changed, [], vd, "R")
+                new["R"], dropped = _scenario(tree, r["R"], cov_new, u_old, u_new, old_def, plain, base, assets, why,
+                                              f, lambda t_: B.reverse(t_, f, fix), changed, [], vd, "R")
             finally:
                 b1.to_parent(tree, f)
         new["record_s"] = record_s
@@ -330,11 +388,17 @@ def compare(kind, name, tag):
                     print(n["id"][:10], sc, t, st, flush=True)
             rest_sc = _diff({k: v for k, v in s[sc].items() if k not in ("tools", "ref", "ref_files")},
                             {k: v for k, v in n[sc].items()
-                             if k not in ("tools", "ref", "ref_files", "new_map_missing", "selections", "rescore_status")})
+                             if k not in ("tools", "ref", "ref_files", "new_map_missing", "selections", "rescore_status",
+                                          "failing_outside_universe", "failing_unconfirmed")})
+            print(n["id"][:10], sc, "failures outside the plain-run universe:", n[sc].get("failing_outside_universe"),
+                  "| unconfirmed inside it:", n[sc].get("failing_unconfirmed"), flush=True)
             print(n["id"][:10], sc, "rest of the scenario:", "identical" if not rest_sc else rest_sc, flush=True)
         rest = _diff({k: v for k, v in s.items() if k not in ("S", "F", "proviso")},
-                     {k: v for k, v in n.items() if k not in ("S", "F", "proviso", "valuerts_only")})
-        print(n["id"][:10], "rest of the row:", "identical" if not rest else rest, flush=True)
+                     {k: v for k, v in n.items() if k not in ("S", "F", "proviso", "valuerts_only", "universe_def",
+                                                              "universe_stored")})
+        print(n["id"][:10], "rest of the row:", "identical" if not rest else rest, "| universe stored",
+              n.get("universe_stored", {}).get("def"), n.get("universe_stored", {}).get("size"), "-> plain",
+              n.get("universe"), flush=True)
     print("RE-SCORE COUNTS (pair-scenarios):", {t: dict(c) for t, c in sorted(counts.items())}, flush=True)
     return counts
 
