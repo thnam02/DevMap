@@ -107,7 +107,6 @@ def _fetch_commit(tree_dir, src, want):
     if not os.path.isdir(os.path.join(tree_dir, ".git")):
         os.makedirs(os.path.dirname(tree_dir), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src, tree_dir], check=True)
-    PL.plain_checkout(tree_dir)
     # the worker trees' object stores as read-only alternates (the commit is often no longer referenced there)
     alt = os.path.join(tree_dir, ".git", "objects", "info", "alternates")
     have = open(alt).read().split() if os.path.exists(alt) else []
@@ -117,6 +116,7 @@ def _fetch_commit(tree_dir, src, want):
         open(alt, "w").write("\n".join(have + [e for e in extra if e not in have]) + "\n")
     if subprocess.run(["git", "-C", tree_dir, "cat-file", "-e", f"{want}^{{commit}}"], capture_output=True).returncode:
         return ""
+    PL.plain_checkout(tree_dir, want)
     subprocess.run(["git", "-C", tree_dir, "checkout", "-q", "-f", want], check=True, capture_output=True)
     subprocess.run(["git", "-C", tree_dir, "clean", "-q", "-fdx", "-e", ".dc-engine"], capture_output=True)
     return want
@@ -129,8 +129,8 @@ def _fixed_commit(tree_dir, src, x):
     if not os.path.isdir(os.path.join(tree_dir, ".git")):
         os.makedirs(os.path.dirname(tree_dir), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src, tree_dir], check=True)
-    PL.plain_checkout(tree_dir)
     B.git(tree_dir, "fetch", "-q", src, x["base_commit"], check=False)
+    PL.plain_checkout(tree_dir, x["base_commit"])
     B.git(tree_dir, "checkout", "-q", "-f", x["base_commit"])
     B.git(tree_dir, "clean", "-q", "-fdx", "-e", ".dc-engine")
     for what in ("test_patch", "patch"):
