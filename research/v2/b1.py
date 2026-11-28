@@ -278,6 +278,21 @@ def _timed(fn, *a):
     return v, round(time.time() - t, 2)
 
 
+_LAST_RAW = [None]   # (2026-11-28) _proviso's last selection before the cut to the universe (None: the full suite)
+
+
+def save_selections(d, which, raw):
+    """(2026-11-28) Every tool's full selection for one scenario (as the tool returned it, before the cut to the
+    universe: test ids for ValueRTS, its traditional variant and testmon, test files for NameRTS and EkstaP, TDAD's
+    node-id bases; None = the full suite) in a side file of the pair, so that re-scoring never needs a tool rerun.
+    Returns the reference stored in the row."""
+    path = os.path.join(d, f"{which}_selections.json")
+    PL.jdump(raw, path)
+    return {"file": os.path.relpath(path, PL.BASE_WORK),
+            "sha256": hashlib.sha256(open(path, "rb").read()).hexdigest()[:16],
+            "tools": sorted(raw)}
+
+
 def _proviso(tree, cov, universe, off=None):
     """(selected set or None for the full suite, why, cold seconds, warm seconds). Cold includes taking the new
     commit's import-time snapshot (the first selection after a change); warm is a second call (the cache in use)."""
@@ -291,6 +306,7 @@ def _proviso(tree, cov, universe, off=None):
         t = time.time()
         sel, why = I.selection(tree, cov, PL.PY)
         warm = time.time() - t
+        _LAST_RAW[0] = None if sel is None else sorted(sel)   # the full selection, before the cut to the universe
     finally:
         if off:
             if old is None:
@@ -304,22 +320,29 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
     """{tool: set of selected tests (within universe) | {"error": ...}} and per-tool extras (times, reasons).
     apply_to(t) puts another tree at P (NameRTS's) into the same changed state as `tree`."""
     sets, extra = {"run_all": set(universe)}, {}
+    raw = {}   # (2026-11-28) each tool's full selection before the cut to the universe (save_selections)
     s, why, cold, warm = _proviso(tree, cov, universe)
+    raw["proviso"] = _LAST_RAW[0]
     sets["proviso"] = set(universe) if s is None else s
     extra["proviso"] = {"full": s is None, "reason": why.get("reason"), "selection_cold_s": cold,
                         "selection_s": warm, "changed_functions": len(why.get("changed_functions", [])),
                         "import_state_changed": len(why.get("import_state_changed", []))}
     tsel, twhy = PL._traditional_selection(tree, cov)
+    raw["traditional"] = None if tsel is None else sorted(tsel)
     sets["traditional"] = set(universe) if tsel is None else set(tsel) & universe
     extra["traditional"] = {"full": tsel is None, "reason": twhy.get("reason")}
     for part in ABLATE:
         s, why, _, warm = _proviso(tree, cov, universe, part)
+        raw[f"proviso-{part}"] = _LAST_RAW[0]
         sets[f"proviso-{part}"] = set(universe) if s is None else s
         extra[f"proviso-{part}"] = {"full": s is None, "selection_s": warm}
     always = {n for n in universe if n.split("::", 1)[0] in set(PL._noext_test_files(tree))}
+    extra["_raw"] = raw
     if assets.get("testmon"):
         try:
             got, secs = _timed(PL.testmon_select, tree, assets["testmon"])
+            raw["testmon"] = sorted(got)
+            raw["testmon_always_added"] = sorted(always)
             sets["testmon"] = (set(got) & universe) | always
             extra["testmon"] = {"selection_s": secs}
         except Exception as e:  # noqa: BLE001
@@ -330,6 +353,7 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
         try:
             apply_to(assets["nr_tree"])
             got, secs = _timed(PL.namerts, "select", assets["nr_tree"], assets["nr_cache"])
+            raw["namerts"] = sorted(got)
             sets["namerts"] = {n for n in universe if n.split("::", 1)[0] in set(got)}
             extra["namerts"] = {"selection_s": secs, "files": len(set(got))}
             if assets.get("nr_did_not_run"):   # kept for the record, never counted (reports leave it out)
@@ -344,6 +368,7 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
         try:
             import tdad_select as T
             got, secs = _timed(T.select, assets["tdad_tree"], changed_src, 50)
+            raw["tdad"] = sorted(got)
             sets["tdad"] = T.expand(got, universe)
             extra["tdad"] = {"selection_s": secs}
         except Exception as e:  # noqa: BLE001
@@ -354,6 +379,7 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
         try:
             apply_to(assets["ek_tree"])
             got, secs = _timed(ekstap, "select", assets["ek_tree"], assets["ek_cache"])
+            raw["ekstap"] = sorted(got)
             sets["ekstap"] = {n for n in universe if n.split("::", 1)[0] in set(got)}
             extra["ekstap"] = {"selection_s": secs, "files": len(set(got))}
             if assets.get("ek_did_not_run"):
@@ -434,6 +460,7 @@ def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d):
     ref, ch = affected(tree, cov, universe)
     apply_to = (lambda t: apply_source(t, p, c)) if which == "S" else (lambda t: apply_full(t, p, c))
     sets, extra = selections(tree, cov, universe, assets, p, apply_to, ch.files or changed)
+    sel_ref = save_selections(d, which, extra.pop("_raw", {}))
     t = time.time()
     try:
         outc = PL.run_tests(tree, os.path.join(d, f"{which}_outcomes.json"))
@@ -450,7 +477,8 @@ def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d):
             "run_s": run_s, "outcomes": len(outc), "failing": conf, "flaky": flaky_s, "flaky_at_parent": flaky_p,
             "new_tests_failing": len(new), "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
             "ref_files": {k: (None if v is None else len(_files(v))) for k, v in ref.items()},
-            "tree_repaired": restored[:20], "tools": score(sets, extra, universe, plain, conf, ref, edited_tests)}
+            "tree_repaired": restored[:20], "selections": sel_ref,
+            "tools": score(sets, extra, universe, plain, conf, ref, edited_tests)}
 
 
 def prepare_assets(tree, p, i, d, avail, side_tree=None):
