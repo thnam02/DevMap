@@ -80,6 +80,40 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['07a
 |---|---|---|---|---|---|
 | 78.1 | 32.2 | 0.6 / 0.2 | 88.8 | 70.3 | 0.2 |
 
+## pvlib
+
+Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22c8d188e303cdb'].
+
+### Scenario S (behaviour change): 50 pairs, 14 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/14 | 0/54 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
+| namerts | 50 | 3/14 | 3/54 | 32/45 | 944.5 | 0.9 | 0.3 | 95.2 | 0 |
+| proviso | 50 | 0/14 | 0/54 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| run_all | 50 | 0/14 | 0/54 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 11/14 | 31/54 | 26/45 | 1293.5 | 0.6 | 0.7 | 96.9 | 0 |
+| testmon | 50 | 3/14 | 3/54 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 |
+| traditional | 50 | 0/14 | 0/54 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
+
+### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/0 | 0/0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
+| namerts | 50 | 0/0 | 0/0 | 35/45 | 944.5 | 2.4 | 1.1 | 94.5 | 0 |
+| proviso | 50 | 0/0 | 0/0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
+| run_all | 50 | 0/0 | 0/0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 0/0 | 0/0 | 27/45 | 1215.0 | 3.8 | 1.7 | 96.3 | 0 |
+| testmon | 50 | 0/0 | 0/0 | 44/45 | 880.0 | 3.7 | 4.9 | 87.8 | 0 |
+| traditional | 50 | 0/0 | 0/0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 57.6 | 52.5 | 5.6 / 1.1 | 92.5 | 63.1 | 0.5 |
+
 ## pygments
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1d39129f10abf7'].
