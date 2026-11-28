@@ -381,12 +381,21 @@ def write(projects):
     saved = [x for x in lose if x[6] == costliest[0]]
     share = "; ".join(f"{n} {100 * sum(t for ts in x['groups'].values() for _, t, _ in ts) / x['total']:.1f}%"
                       for n, x in ag.items())
+    short = {r: ("keep" if v.startswith("keep") else "no measured effect" if "no measured" in v else "needs more data")
+             for r, v in verdicts.items()}
+    by_v = collections.defaultdict(list)
+    for r, s in short.items():
+        by_v[s].append(r)
+    nd = [x.get("differ") for x in nc["pairs"]]
     L += ["## Summary", "",
           f"1. Costliest full-suite reason: {costliest[0]} ({len(costliest[1])} items); switching its fallback off "
           f"{'lost ' + str(len(saved)) + ' failing test(s)' if saved else 'never lost a failing test'}.",
-          f"2. Share of suite time in always-selected tests: {share}.",
-          *[f"{i}. {r}: {('keep' if v.startswith('keep') else 'no measured effect' if 'no measured' in v else 'needs more data')}"
-            for i, (r, v) in enumerate(verdicts.items(), start=3)]]
+          f"2. Fallbacks: switching one off lost {len(lose)} failing test(s) over all items"
+          + (f" ({', '.join(sorted({x[4] for x in lose}))})." if lose else "."),
+          f"3. Share of suite time in always-selected tests: {share}.",
+          "4. Precision rules: " + "; ".join(f"{s}: {', '.join(rs)}" for s, rs in sorted(by_v.items())) + ".",
+          f"5. pydantic case (datasette, v2.3.2): values that differ with no change, per pair: "
+          f"{', '.join(str(x) for x in nd) or 'none recorded'} (expected 0)."]
     open(os.path.join(b1.OUT, "RULES_AUDIT.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L[-8:]))
 
