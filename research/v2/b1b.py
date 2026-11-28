@@ -249,6 +249,7 @@ def run_instance(x: dict, i: int) -> dict:
         ref, ch = b1.affected(tree, cov, universe)
         sets, extra = b1.selections(tree, cov, universe, assets, f, lambda t_: reverse(t_, f, fix),
                                     ch.files or changed)
+        sel_ref = b1.save_selections(d, "R", extra.pop("_raw", {}))   # every tool's full selection, side file
         t = time.time()
         try:
             outc = PL.run_tests(tree, os.path.join(d, "R_outcomes.json"))
@@ -266,7 +267,7 @@ def run_instance(x: dict, i: int) -> dict:
                     "run_s": run_s, "outcomes": len(outc), "failing": conf, "flaky": flaky_r,
                     "flaky_at_parent": flaky_f, "new_tests_failing": len(new),
                     "f2p_failing": sorted(f2p_nodes & set(conf))[:20], "f2p_resolved": len(f2p_nodes),
-                    "other_failing": len(set(conf) - f2p_nodes),
+                    "other_failing": len(set(conf) - f2p_nodes), "selections": sel_ref,
                     "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
                     "ref_files": {k: (None if v is None else len(b1._files(v))) for k, v in ref.items()},
                     "tools": b1.score(sets, extra, universe, plain, conf, ref)}
