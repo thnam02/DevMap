@@ -393,42 +393,61 @@ def report():
              "5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run "
              "did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that "
              "tool's numbers, never counted as a miss; its column says over how many instances it ran.", ""]
+    def tool_table(xs_all, label):
+        out = [f"{label}", "",
+               "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
+               "|---|---|---|---|---|---|"]
+        for t in sorted({t for r in xs_all for t in r["R"]["tools"]}):
+            xs = [r for r in xs_all if "error" not in r["R"]["tools"].get(t, {"error": 1})
+                  and not r["R"]["tools"][t].get("did_not_run")]
+            brk = [r for r in xs if r["R"]["failing"]]
+            g = lambda r: r["R"]["tools"][t]
+            out.append(f"| {t} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
+                       f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
+                       f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
+                       f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
+        return out + [""]
+
     for repo, rr in sorted(by.items()):
         ok = [r for r in rr if r.get("status") == "ok" and "tools" in r.get("R", {})]
         inc = [r for r in ok if (r.get("inclusion") or inclusion(r))["included"]]
         f2p_ok = sum(bool(r["R"]["f2p_failing"]) for r in inc)
         lines += [f"## {repo}: {len(inc)} bugs counted ({len(ok) - len(inc)} excluded by the inclusion rule, "
                   f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
-                  f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", "",
-                  "| Tool | Bugs (ran / counted) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
-                  "|---|---|---|---|---|---|"]
-        for t in sorted({t for r in inc for t in r["R"]["tools"]}):
-            xs = [r for r in inc if "error" not in r["R"]["tools"].get(t, {"error": 1})
-                  and not r["R"]["tools"][t].get("did_not_run")]
-            brk = [r for r in xs if r["R"]["failing"]]
-            g = lambda r: r["R"]["tools"][t]
-            lines.append(f"| {t} | {len(xs)} / {len(inc)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
-                         f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
-                         f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
-                         f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
-        lines.append("")
-    # the inclusion rule per environment
+                  f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", ""]
+        lines += tool_table(inc, f"Main table: the {len(inc)} included instances.")
+        lines += tool_table(ok, f"Beside it: every instance that ran ({len(ok)}, included or not; the inclusion rule "
+                                "not applied).")
+    # the inclusion rule per environment: what each criterion excludes, alone and together; share failing at base
     lines += ["## Inclusion rule per environment", "",
-              "| Repo | Version | Included | Excluded | Reasons for exclusion |", "|---|---|---|---|---|"]
+              f"Over the instances that ran (status ok). Criteria: A = over {100 * MAX_BASE_FAILING:.0f}% of tests fail at "
+              f"base; B = universe under {MIN_UNIVERSE_S:g} s. \"A only\" / \"B only\": excluded by that criterion alone "
+              "(the other one passes); \"A and B\": both fail; \"A (any)\" / \"B (any)\": excluded by that criterion "
+              "whatever the other. Share failing at base = tests failing at base / tests at base, per instance.", "",
+              "| Repo | Version | Ran | Included | A only | B only | A and B | A (any) | B (any) | Excluded | "
+              "Share failing at base: min / median / max | Skipped or error |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     env_rows: dict = {}
     for r in rs:
         env_rows.setdefault((r["repo"], r["version"]), []).append(r)
+
+    def crit(r):
+        sh = (r.get("base_failing") or 0) / max(1, r.get("base_tests") or 1)
+        return sh, sh > MAX_BASE_FAILING, (r.get("universe_s") or 0) < MIN_UNIVERSE_S
+
+    tot = [0] * 8
     for (repo, ver), rr in sorted(env_rows.items()):
-        marks = [(r.get("inclusion") or inclusion(r)) for r in rr]
-        why: dict = {}
-        for m in marks:
-            if not m["included"]:
-                k = "status skip/error" if m["why"].startswith("status") else (
-                    "over 10% failing at base and universe under 5 s" if ";" in m["why"] else
-                    "over 10% failing at base" if "fail at base" in m["why"] else "universe under 5 s")
-                why[k] = why.get(k, 0) + 1
-        lines.append(f"| {repo} | {ver} | {sum(m['included'] for m in marks)} | {sum(not m['included'] for m in marks)} | "
-                     + ("; ".join(f"{k}: {n}" for k, n in sorted(why.items())) or "-") + " |")
+        ok = [r for r in rr if r.get("status") == "ok"]
+        cs = [crit(r) for r in ok]
+        n = [len(ok), sum(not a and not b for _, a, b in cs), sum(a and not b for _, a, b in cs),
+             sum(b and not a for _, a, b in cs), sum(a and b for _, a, b in cs), sum(a for _, a, _ in cs),
+             sum(b for _, _, b in cs), sum(a or b for _, a, b in cs)]
+        tot = [x + y for x, y in zip(tot, n)]
+        shares = sorted(100 * s for s, _, _ in cs)
+        dist = (f"{shares[0]:.1f}% / {b1._med(shares)}% / {shares[-1]:.1f}%" if shares else "-")
+        lines.append(f"| {repo} | {ver} | " + " | ".join(str(x) for x in n) + f" | {dist} | {len(rr) - len(ok)} |")
+    lines.append("| **all** | | " + " | ".join(f"**{x}**" for x in tot) + " | | "
+                 f"**{sum(r.get('status') != 'ok' for r in rs)}** |")
     lines.append("")
     lines += env_check(rs)
     os.makedirs(OUT, exist_ok=True)
