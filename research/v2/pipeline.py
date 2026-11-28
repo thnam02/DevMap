@@ -24,6 +24,7 @@ import sqlite3
 import json
 import os
 import random
+import re
 import shutil
 import statistics as st
 st_mean = st.mean
@@ -163,22 +164,51 @@ def src_repo():
     return d
 
 
-def plain_checkout(tree):
-    """(2026-11-28) No working-tree-encoding in the harness's trees (the tree's own .git/info/attributes; the project's
+def unconvertible_files(tree, commit):
+    """Files of `commit` with a working-tree-encoding attribute that git cannot apply: git keeps the stored bytes as
+    UTF-8 and converts them on checkout, so a file whose stored bytes are not valid UTF-8 is written unchanged
+    (`failed to encode ... from UTF-8 to ...`) and `git status`, which converts the file back to compare it, can then
+    show it as modified."""
+    if "working-tree-encoding" not in git(tree, "show", f"{commit}:.gitattributes"):
+        return []
+    paths = git(tree, "ls-tree", "-r", "--name-only", "-z", commit).split("\0")
+    r = subprocess.run(["git", "-C", tree, "check-attr", f"--source={commit}", "-z", "--stdin", "working-tree-encoding"],
+                       input="\0".join(p for p in paths if p) + "\0", capture_output=True, text=True)
+    f = r.stdout.split("\0")
+    out = []
+    for path, _, val in zip(f[0::3], f[1::3], f[2::3]):
+        if path and val not in ("unspecified", "unset", "set", ""):
+            blob = subprocess.run(["git", "-C", tree, "cat-file", "blob", f"{commit}:{path}"], capture_output=True).stdout
+            try:
+                blob.decode("utf-8")
+            except UnicodeDecodeError:
+                out.append(path)
+    return out
+
+
+def plain_checkout(tree, commit):
+    """(2026-11-28) Before checking out `commit` in a harness tree: no working-tree-encoding for the files git cannot
+    convert (unconvertible_files), set in the tree's own .git/info/attributes (rewritten for each commit; the project's
     files unchanged). sphinx gives two test data files `working-tree-encoding=latin-1` whose stored bytes already are
-    latin-1: git cannot convert them on checkout (it writes them unchanged) and, depending on its cached file state,
-    `git status` then shows them as modified, a data change in every pair. Off, files are checked out byte for byte as
-    stored (the same bytes as before) and compared as stored."""
+    latin-1; git writes them unchanged and, depending on its cached file state, `git status` then shows them as
+    modified, a data change in every pair. Off for those two, they are written as before (byte for byte as stored) and
+    compared as stored; every other file, e.g. sphinx's windows-1251 test file (valid UTF-8 when stored), is still
+    converted as the project asks."""
     p = os.path.join(tree, ".git", "info", "attributes")
-    line = "* -working-tree-encoding"
+    bad = unconvertible_files(tree, commit)
+    def pattern(path):   # the one path, anchored at the top (leading /), glob characters escaped, quoted if it has spaces
+        s = "/" + re.sub(r"([\\*?\[])", r"\\\1", path)
+        return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"' if re.search(r'[\s"]', s) else s
+    want = "".join(f"{pattern(b)} -working-tree-encoding\n" for b in bad)
     try:
         cur = open(p).read()
     except OSError:
-        cur = ""
-    if line not in cur.splitlines():
+        cur = None
+    if cur != want and (want or cur):
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "a") as fh:
-            fh.write(("" if not cur or cur.endswith("\n") else "\n") + line + "\n")
+        with open(p, "w") as fh:
+            fh.write(want)
+    return bad
 
 
 def make_tree(name, commit):
@@ -186,7 +216,7 @@ def make_tree(name, commit):
     if not os.path.isdir(os.path.join(d, ".git")):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src_repo(), d], check=True)
-    plain_checkout(d)
+    plain_checkout(d, commit)
     git(d, "checkout", "-q", "-f", commit, check=True)
     git(d, "clean", "-fdqx", "-e", ".dc-engine", "-e", ".tdad")
     return d
