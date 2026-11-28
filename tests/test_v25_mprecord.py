@@ -39,6 +39,21 @@ FILES = {
         "    p.start()\n    PROCS.append(p)\n\n\n"
         "def test_after_leak():\n    assert work.local(3) == 4\n\n\n"
         "def test_cleanup():\n    for p in PROCS:\n        p.terminate()\n        p.join()\n",
+    "tests/test_class_pool.py":
+        "import unittest\nfrom concurrent.futures import ProcessPoolExecutor\nfrom multiprocessing import get_context\n"
+        "from pkg import work\n\n\n"
+        "class TestPool(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n"
+        "        cls.pool = ProcessPoolExecutor(1, mp_context=get_context('spawn'))\n\n"
+        "    @classmethod\n    def tearDownClass(cls):\n        cls.pool.shutdown(wait=True)\n\n"
+        "    def test_a(self):\n        assert self.pool.submit(work.square, 3).result() == 9\n\n"
+        "    def test_b(self):\n        assert self.pool.submit(work.cube, 2).result() == 8\n\n"
+        "    def test_c(self):\n        assert work.local(1) == 2\n\n\n"
+        "def test_outside():\n    assert work.local(5) == 6\n",
+    "tests/test_never_ends.py":
+        "import multiprocessing as mp\nfrom pkg import work\n\n\n"
+        "def test_starts_a_daemon():\n    p = mp.get_context('fork').Process(target=work.nap, args=(30,), daemon=True)\n"
+        "    p.start()\n\n\n"
+        "def test_after_daemon():\n    assert work.local(7) == 8\n",
     "tests/test_forkserver.py":
         "import multiprocessing as mp\nfrom pkg import work\n\n\n"
         "def test_forkserver():\n    with mp.get_context('forkserver').Pool(1) as pool:\n"
@@ -117,9 +132,37 @@ class WorkerRecordingTest(unittest.TestCase):
             self.assertTrue(self.off[t]["always"])
         self.assertNotIn(self.key("pkg/work.py", "square"), self.funcs(self.off, "tests/test_fork.py::test_fork_pool"))
 
-    def test_leaked_worker_keeps_always(self):
-        self.assertTrue(self.map["tests/test_leak.py::test_leaks_a_worker"]["always"])
-        self.assertTrue(self.map["tests/test_leak.py::test_after_leak"]["always"])    # may use the worker unseen
+    def group_of(self, test):
+        return [k for k in self.map[test]["fx"] if k.startswith("<workers>@")]
+
+    def test_worker_outliving_its_test_is_shared_by_the_tests_it_overlaps(self):
+        nap = self.key("pkg/work.py", "nap")
+        for t in ("tests/test_leak.py::test_leaks_a_worker", "tests/test_leak.py::test_after_leak"):
+            gs = self.group_of(t)
+            self.assertEqual(gs, ["<workers>@tests/test_leak.py::test_leaks_a_worker"])
+            rec = self.map["__fixtures__"][gs[0]]
+            self.assertIn(nap, {tuple(f) for f in rec["funcs"]})
+            self.assertFalse(rec["always"])
+            self.assertFalse(self.map[t]["always"])
+
+    def test_class_level_pool_is_shared_by_the_class_only(self):
+        sq, cu = self.key("pkg/work.py", "square"), self.key("pkg/work.py", "cube")
+        f = "tests/test_class_pool.py::"
+        for t in (f + "TestPool::test_a", f + "TestPool::test_b", f + "TestPool::test_c"):
+            gs = self.group_of(t)
+            self.assertEqual(gs, [f"<workers>@{f}TestPool::test_a"], t)
+            got = {tuple(x) for x in self.map["__fixtures__"][gs[0]]["funcs"]}
+            self.assertLessEqual({sq, cu}, got)        # the union: what the workers ran for any of the class's tests
+            self.assertFalse(self.map[t]["always"])
+            self.assertFalse(self.map["__fixtures__"][gs[0]]["always"])
+        self.assertEqual(self.group_of(f + "test_outside"), [])       # the pool was shut down before it ran
+        self.assertFalse(self.map[f + "test_outside"]["always"])
+
+    def test_worker_that_never_ends_makes_its_group_always(self):
+        for t in ("tests/test_never_ends.py::test_starts_a_daemon", "tests/test_never_ends.py::test_after_daemon"):
+            gs = self.group_of(t)
+            self.assertEqual(len(gs), 1)
+            self.assertTrue(self.map["__fixtures__"][gs[0]]["always"])
 
     def test_forkserver_keeps_always(self):
         self.assertTrue(self.map["tests/test_forkserver.py::test_forkserver"]["always"])

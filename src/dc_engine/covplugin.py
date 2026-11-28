@@ -278,19 +278,68 @@ def _alive(pid: int) -> bool:
 
 _merged: set = set()
 
+# (v2.5) Workers that outlive the test that started them (a pool made once for a test class and filled on first use:
+# sqlglot's TestOptimizer). What such a worker runs cannot be split by test: it writes each function once, and work a
+# test hands it may finish during a later test. So its whole record is shared: a group, kept like a fixture record,
+# listed by the test that started the workers and by every test that runs while one of them is still alive. A fixture
+# instance set up in that time takes the group's record too (its value may come from the workers). The group is
+# merged when the session ends; an unfinished or incomplete worker file makes the group always selected.
+_groups: dict = {}         # key -> (Target, [pids])
+_open: set = set()         # keys of groups with a worker that was alive at the last check
+_item_groups: set = set()  # groups open at some point during the current test
+_fx_groups: dict = {}      # fixture key -> groups open while it was set up
 
-def _mp_merge(t, wait: float = 3.0) -> bool:
+
+def _pids(t) -> list:
+    import glob
+    return [int(os.path.basename(f)[:-4].rsplit("-", 1)[1]) for f in glob.glob(os.path.join(MPDIR, f"{t.oid}-*.rec"))]
+
+
+def _check_groups():
+    """Close the groups whose workers have all ended; the rest are in use by whatever runs now."""
+    for k in list(_open):
+        if not any(_alive(pid) for pid in _groups[k][1]):
+            _open.discard(k)
+    _item_groups.update(_open)
+
+
+def _mp_share(nodeid: str, t) -> bool:
+    """Called when a test ends with workers still running. True if they became a shared group (every worker it
+    started has a record file); False if one cannot be followed (no file yet): the caller keeps the leak rule."""
+    import time
+    deadline = time.time() + 3.0
+    while len(_pids(t)) < t.kids and time.time() < deadline:
+        time.sleep(0.02)
+    pids = _pids(t)
+    if len(pids) < t.kids:
+        return False
+    key = f"<workers>@{nodeid}"
+    g = _fixtures.setdefault(key, Target())
+    g.oid, g.kids = t.oid, t.kids
+    _groups[key] = (g, pids)
+    _open.add(key)
+    _item_groups.add(key)
+    return True
+
+
+def _mp_merge(t, wait: float = 3.0, share: str = "") -> bool:
     """Add the records of t's worker processes to t. False (and t is always selected) unless every worker it started
-    has a complete file and has ended."""
+    has a complete file and has ended. With `share` (the test's id): workers that are still running a moment after
+    the test become a shared group instead (True, nothing merged here)."""
     import glob
     import time
     deadline = time.time() + wait
+    start = time.time()
     while True:
         files = [f for f in glob.glob(os.path.join(MPDIR, f"{t.oid}-*.rec"))]
         live = [f for f in files if _alive(int(os.path.basename(f)[:-4].rsplit("-", 1)[1]))]
         if (len(files) >= t.kids and not live) or time.time() > deadline:
             break
+        if share and live and len(files) >= t.kids and time.time() - start > 0.3:
+            break   # not about to exit: these workers are kept by something that outlives the test
         time.sleep(0.02)
+    if share and live and "mpshare" not in _OFF and _mp_share(share, t):
+        return True
     ok = len(files) >= t.kids and not live
     try:
         for f in files:
@@ -560,6 +609,10 @@ def pytest_fixture_setup(fixturedef, request):
     key = _fx_key(fixturedef, request)
     _current[id(fixturedef)] = (fixturedef, key)
     _item_keys.add(key)
+    if _open:
+        _check_groups()
+        if _open:
+            _fx_groups.setdefault(key, set()).update(_open)
     _push(_fixtures.setdefault(key, Target()))
     try:
         yield
@@ -570,6 +623,9 @@ def pytest_fixture_setup(fixturedef, request):
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_runtest_setup(item):
     _item_keys.clear()
+    _item_groups.clear()
+    if _open:
+        _check_groups()
     if _BEFORE:
         import importlib
         mod, fn = _BEFORE.split(":")
@@ -591,7 +647,7 @@ def pytest_runtest_call(item):
         _pop()
         if _leak[0]:
             t.always = True
-        if t.kids and not _mp_merge(t):
+        if t.kids and not _mp_merge(t, share=item.nodeid):
             _leak[0] = True
 
 
@@ -623,7 +679,7 @@ def _closure_keys(item):
 def pytest_runtest_makereport(item, call):
     yield
     if call.when == "call":
-        _pending[item.nodeid] = _closure_keys(item)   # every fixture the test used is set up and current now
+        _pending[item.nodeid] = _closure_keys(item) | _item_groups   # every fixture the test used is current now
     elif call.when == "teardown" and item.nodeid in _times:
         own = _own.get(item.nodeid) or Target()
         t, ok = _times[item.nodeid]
@@ -672,9 +728,17 @@ def pytest_sessionfinish(session, exitstatus):
         if nid not in _map:
             _map[nid] = {"funcs": [], "classes": [], "always": True, "time": 0.0, "ok": False, "fx": [],
                          "unrecorded": True}
-    for t in list(_fixtures.values()):   # (v2.5) workers started in fixtures, set-up or teardown
+    for t in list(_fixtures.values()):   # (v2.5) workers started in fixtures, set-up or teardown; shared groups
         if t.kids:
             _mp_merge(t)
+    for key, gs in _fx_groups.items():   # a fixture instance set up while shared workers ran takes their record
+        t = _fixtures.get(key)
+        for g in (_groups[k][0] for k in gs) if t is not None else ():
+            t.funcs |= g.funcs
+            t.classes |= g.classes
+            t.files |= g.files
+            t.dirs |= g.dirs
+            t.always = t.always or g.always
     used = {k for v in _map.values() for k in v["fx"]}
     _map["__fixtures__"] = {k: {"funcs": sorted(t.funcs), "classes": sorted(t.classes), "always": t.always,
                                 **({"files": sorted(t.files)} if t.files else {}),
