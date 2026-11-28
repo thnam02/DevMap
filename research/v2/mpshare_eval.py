@@ -169,6 +169,8 @@ class _InProcess:
 class TestInProcess(_to.TestOptimizer):
     @classmethod
     def setUpClass(cls):
+        super().setUpClass()   # the class's own set-up (connection, ...); its pool has started no worker yet
+        cls.pool.shutdown()
         cls.pool = _InProcess()
 '''
 HELPER = "tests/test_v25_inproc_optimizer.py"
