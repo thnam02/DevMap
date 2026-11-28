@@ -1,23 +1,34 @@
 """ValueRTS-only redo of finished B1 / B1b rows with a given tool checkout (run this script from that checkout: its src/
-gives the recorder and the selection). Per finished row: the row's test outcomes, universe, reference sets, the
-traditional variant and every other tool's result are kept; only ValueRTS's recording (a new map at the parent),
-import-time snapshot (taken fresh) and selection are redone; the new row is written to
-results/b1/<project>/valuerts-<tag>/rows.jsonl (B1b: results/b1b/valuerts-<tag>/rows.jsonl), the old row stays.
-Ablation entries (proviso-<part>) and offline re-scores (proviso-<version>) depend on the old map and are left out of
-the new row (listed under valuerts_only.dropped_tools). The universe and the references are computed from the row's
-stored map and outcomes, as in the original row.
+gives the recorder and the selection). Per finished row:
+  kept      the row's test outcomes, confirmed failures and universe (the stored one, from the row's map and P's
+            outcomes);
+  redone    ValueRTS's recording (a new map at the parent), import-time snapshot (taken fresh) and selection; universe
+            tests the new map lacks are listed (new_map_missing) and count as selected (ValueRTS and traditional);
+            the reference sets (ref exec / func, ref_files) and the traditional variant from the new map;
+  re-scored every other tool (run_all, testmon, NameRTS, EkstaP, TDAD) against the new reference sets: its selection
+            step is rerun from the pair's saved data (testmon's database, NameRTS's and EkstaP's caches, copied first so
+            the saved data stays as it is; TDAD re-indexed at the parent), no test is run and no tool recording is
+            redone. Reproduction check: the rerun selection must give the stored selected count, files and missed tests;
+            only then are the tool's SafeR columns (skipped_*) replaced, its stored numbers are never overwritten. A
+            mismatch, missing saved data, or a failed selection leaves the tool "skipped_not_rescored" with the reason.
+Every tool's full selection (before the cut to the universe) is kept in a side file per scenario (b1.save_selections).
+The new row goes to results/b1/<project>/valuerts-<tag>/rows.jsonl (B1b: results/b1b/valuerts-<tag>/rows.jsonl); the old
+row stays. Ablation entries (proviso-<part>) and offline re-scores (proviso-<version>) depend on the old map and are left
+out of the new row (valuerts_only.dropped_tools).
 
   python research/v2/valuerts_only.py b1 PROJECT --tag TAG [--ids ID,ID] [--first N]
   python research/v2/valuerts_only.py b1b --tag TAG [--ids ID,ID] [--first N]
-  python research/v2/valuerts_only.py compare b1 PROJECT --tag TAG    # new rows against the stored ones
+  python research/v2/valuerts_only.py compare b1 PROJECT --tag TAG    # new rows against the stored ones, counts
 Env: PROVISO_WORK, PROVISO_WORKERS (cores for one recording)."""
 from __future__ import annotations
 
+import collections
 import copy
 import json
 import os
 import shutil
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,31 +38,122 @@ import pipeline as PL  # noqa: E402
 from dc_engine import impact as I  # noqa: E402
 
 TIMING = {"record_s", "secs", "selection_s", "selection_cold_s"}
+OWN = ("proviso", "traditional")          # redone from the new map
+REPRO = ("selected", "files", "missed")   # what a rerun selection must reproduce
 
 
 def _arg(a, k, default=None):
     return a[a.index(k) + 1] if k in a else default
 
 
-def _redo_tools(row_sc, cov_new, cov_old, tree, universe, plain, edited_tests):
-    """The scenario's tools with ValueRTS redone on cov_new (the tree is in the scenario's state)."""
-    ref, _ = b1.affected(tree, cov_old, universe)   # the row's reference sets (from its stored map)
-    s, why, cold, warm = b1._proviso(tree, cov_new, universe)
-    sets = {"proviso": set(universe) if s is None else s}
-    extra = {"proviso": {"full": s is None, "reason": why.get("reason"), "selection_cold_s": round(cold, 2),
-                         "selection_s": round(warm, 2), "changed_functions": len(why.get("changed_functions", [])),
-                         "import_state_changed": len(why.get("import_state_changed", []))}}
-    new = b1.score(sets, extra, universe, plain, row_sc.get("failing", []), ref, edited_tests)["proviso"]
-    tools = {k: v for k, v in row_sc["tools"].items() if not k.startswith("proviso")}
-    dropped = sorted(k for k in row_sc["tools"] if k.startswith("proviso-"))
-    tools["proviso"] = new
-    return tools, dropped
+def saved_assets(d, tag, side, tmp, nr_sub="nr-cache"):
+    """Assets for b1.selections from the pair's saved tool data (copies), and per tool why it cannot be reused."""
+    a, why = {}, {}
+    avail = b1.tools_available()
+    tm = os.path.join(d, "testmondata")
+    if not avail["testmon"]:
+        why["testmon"] = "testmon not installed in this environment"
+    elif os.path.isfile(tm):
+        a["testmon"] = tm   # testmon_select works on a copy in the tree
+    else:
+        why["testmon"] = "saved data missing: testmondata not kept for this pair"
+    for tool, sub, key, tkey, short in (("namerts", nr_sub, "nr_cache", "nr_tree", "nr"),
+                                        ("ekstap", "ek-cache", "ek_cache", "ek_tree", "ek")):
+        src = os.path.join(d, sub)
+        if not avail[tool]:
+            why[tool] = f"{tool} not available in this run"
+        elif not os.path.isfile(os.path.join(src, "dependencies.json")):
+            why[tool] = f"saved data missing: {sub}/dependencies.json"
+        else:
+            cp = os.path.join(tmp, sub)
+            shutil.copytree(src, cp)
+            a[key], a[tkey] = cp, side(f"vo-{short}-{tag}")
+    if avail["tdad"] and PL.REPO not in PL.TDAD_SKIP:
+        try:
+            import tdad_select as T
+            tt = side(f"vo-tdad-{tag}")
+            shutil.rmtree(os.path.join(tt, ".tdad"), ignore_errors=True)
+            T.index(tt)   # re-indexed at the parent (TDAD's index is not kept per pair)
+            a["tdad_tree"] = tt
+        except Exception as e:  # noqa: BLE001
+            why["tdad"] = f"re-index failed: {repr(e)[:200]}"
+    else:
+        why["tdad"] = PL.TDAD_SKIP.get(PL.REPO, "not installed")
+    return a, why
+
+
+def _norm(v, k):
+    return sorted(v) if k == "missed" and isinstance(v, list) else v
+
+
+def _merge(row_sc, sc, why):
+    """New tools dict and per-tool re-score status."""
+    tools, status = {}, {}
+    for t, st in row_sc["tools"].items():
+        if t.startswith("proviso-"):
+            continue
+        if t in OWN:
+            tools[t] = sc[t]
+            status[t] = "redone from the new map"
+            continue
+        base = {k: v for k, v in st.items() if not k.startswith("skipped_")}
+        new = sc.get(t)
+        if "error" in st:
+            tools[t], status[t] = st, "not re-scored: the stored row has an error for this tool"
+        elif t in why:
+            tools[t], status[t] = {**base, "skipped_not_rescored": why[t]}, f"not re-scored: {why[t]}"
+        elif new is None or "error" in new:
+            r = f"selection rerun failed: {(new or {}).get('error', 'no result')}"[:300]
+            tools[t], status[t] = {**base, "skipped_not_rescored": r}, f"not re-scored: {r}"
+        else:
+            mism = {k: [st.get(k) if k != "missed" else len(st.get(k) or []),
+                        new.get(k) if k != "missed" else len(new.get(k) or [])]
+                    for k in REPRO if _norm(st.get(k), k) != _norm(new.get(k), k)}
+            if mism:
+                tools[t] = {**base, "skipped_not_rescored": "reproduction check failed", "reproduction_mismatch": mism}
+                status[t] = f"not re-scored: reproduction mismatch {mism}"
+            else:
+                tools[t] = {**base, **{k: v for k, v in new.items() if k.startswith("skipped_")},
+                            "rescored": "SafeR against the new map's reference sets (selection rerun from saved data)"}
+                status[t] = "re-scored"
+    return tools, status
+
+
+def _scenario(tree, r_sc, cov_new, universe, plain, assets, why, p, apply_to, changed, edited, vd, which):
+    """One scenario, the tree already in its changed state."""
+    missing = sorted(set(universe) - set(I.tests_of(cov_new)))
+    ref, ch = b1.affected(tree, cov_new, universe)
+    sets, extra = b1.selections(tree, cov_new, universe, assets, p, apply_to, ch.files or changed)
+    sel_ref = b1.save_selections(vd, which, extra.pop("_raw", {}))
+    for t in OWN:
+        sets[t] = set(sets[t]) | set(missing)
+    sc = b1.score(sets, extra, universe, plain, r_sc.get("failing", []), ref, edited)
+    tools, status = _merge(r_sc, sc, why)
+    out = {**r_sc, "tools": tools, "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
+           "ref_files": {k: (None if v is None else len(b1._files(v))) for k, v in ref.items()},
+           "new_map_missing": missing, "selections": sel_ref, "rescore_status": status}
+    return out, sorted(k for k in r_sc["tools"] if k.startswith("proviso-"))
 
 
 def _write(out_dir, row):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "rows.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
+
+
+def _done(out_dir):
+    p = os.path.join(out_dir, "rows.jsonl")
+    return {json.loads(l)["id"] for l in open(p) if l.strip()} if os.path.exists(p) else set()
+
+
+def _meta(r, tag, dropped, vd, t0, record_s):
+    return {"tag": tag, "of_row_proviso": r.get("proviso"), "redone": ["recording", "snapshot", "selection",
+                                                                     "reference sets", "traditional"],
+            "rescored": "every other tool's SafeR columns, from its selection rerun on saved data (see rescore_status)",
+            "kept": "outcomes, confirmed failures, universe, every tool's stored counts and missed tests",
+            "dropped_tools": sorted(dropped), "map": os.path.relpath(os.path.join(vd, "covmap.json"), PL.BASE_WORK),
+            "record_s": record_s, "secs": round(time.time() - t0, 1),
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
 def redo_b1(name, tag, ids=None, first=None):
@@ -62,8 +164,7 @@ def redo_b1(name, tag, ids=None, first=None):
     elif first:
         rows = rows[:int(first)]
     out_dir = os.path.join(b1.res(), f"valuerts-{tag}")
-    done = {json.loads(l)["id"] for l in open(os.path.join(out_dir, "rows.jsonl"))} \
-        if os.path.exists(os.path.join(out_dir, "rows.jsonl")) else set()
+    done = _done(out_dir)
     for r in rows:
         if r["id"] in done:
             continue
@@ -85,33 +186,35 @@ def redo_b1(name, tag, ids=None, first=None):
                                int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
         record_s = round(time.time() - t, 1)
         new, dropped = copy.deepcopy(r), set()
-        try:
-            for sc in ("S", "F"):
-                if sc not in r or r[sc].get("timeout") or "tools" not in r[sc]:
-                    continue
+        with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
+            assets, why = saved_assets(d, tag, lambda nm: PL.make_tree(nm, p), tmp)
+            try:
+                for sc in ("S", "F"):
+                    if sc not in r or r[sc].get("timeout") or "tools" not in r[sc]:
+                        continue
+                    b1.to_parent(tree, p)
+                    if sc == "S":
+                        changed = b1.apply_source(tree, p, c)
+                        edited = []
+                        apply_to = lambda t_: b1.apply_source(t_, p, c)
+                    else:
+                        b1.apply_full(tree, p, c)
+                        changed = [f for _, f in b1._changed(tree, p, c)]
+                        edited = [f for f in changed if I._is_test_path(f) and f.endswith(".py")]
+                        apply_to = lambda t_: b1.apply_full(t_, p, c)
+                    new[sc], dr = _scenario(tree, r[sc], cov_new, universe, plain, assets, why, p, apply_to, changed,
+                                            edited, vd, sc)
+                    dropped |= set(dr)
+            finally:
                 b1.to_parent(tree, p)
-                if sc == "S":
-                    b1.apply_source(tree, p, c)
-                    edited = []
-                else:
-                    b1.apply_full(tree, p, c)
-                    edited = [f for _, f in b1._changed(tree, p, c) if I._is_test_path(f) and f.endswith(".py")]
-                new[sc]["tools"], dr = _redo_tools(r[sc], cov_new, cov_old, tree, universe, plain, edited)
-                dropped |= set(dr)
-        finally:
-            b1.to_parent(tree, p)
         new["record_s"] = record_s
         new["proviso"] = b1.proviso_version()
-        new["valuerts_only"] = {"tag": tag, "of_row_proviso": r.get("proviso"), "redone": ["recording", "snapshot",
-                                                                                           "selection"],
-                                "kept": "outcomes, universe, reference sets, traditional, every other tool",
-                                "dropped_tools": sorted(dropped), "map": os.path.join(vd, "covmap.json"),
-                                "secs": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
         _write(out_dir, new)
-        print(time.strftime("%H:%M:%S"), name, c[:10], {sc: (new[sc]["tools"]["proviso"]["selected"],
-                                                             len(new[sc]["tools"]["proviso"]["missed"]))
-                                                        for sc in ("S", "F") if sc in new and "tools" in new[sc]},
-              f"record {record_s} s", flush=True)
+        print(time.strftime("%H:%M:%S"), name, c[:10],
+              {sc: (new[sc]["tools"]["proviso"]["selected"], len(new[sc]["tools"]["proviso"]["missed"]),
+                    {t: s.split(":")[0] for t, s in new[sc]["rescore_status"].items()})
+               for sc in ("S", "F") if sc in new and "rescore_status" in new[sc]}, f"record {record_s} s", flush=True)
 
 
 def redo_b1b(tag, ids=None, first=None):
@@ -128,8 +231,7 @@ def redo_b1b(tag, ids=None, first=None):
     elif first:
         rows = rows[:int(first)]
     out_dir = os.path.join(B.OUT, f"valuerts-{tag}")
-    done = {json.loads(l)["id"] for l in open(os.path.join(out_dir, "rows.jsonl"))} \
-        if os.path.exists(os.path.join(out_dir, "rows.jsonl")) else set()
+    done = _done(out_dir)
     for r in rows:
         if r["id"] in done:
             continue
@@ -154,21 +256,22 @@ def redo_b1b(tag, ids=None, first=None):
                                int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
         record_s = round(time.time() - t, 1)
         new = copy.deepcopy(r)
-        try:
-            B.reverse(tree, f, B.source_part(x["patch"]))
-            new["R"]["tools"], dropped = _redo_tools(r["R"], cov_new, cov_old, tree, universe, plain, [])
-        finally:
-            b1.to_parent(tree, f)
+        fix = B.source_part(x["patch"])
+        with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
+            assets, why = saved_assets(d, tag, B.side_tree(tree, f), tmp)
+            try:
+                changed = B.reverse(tree, f, fix)
+                new["R"], dropped = _scenario(tree, r["R"], cov_new, universe, plain, assets, why, f,
+                                              lambda t_: B.reverse(t_, f, fix), changed, [], vd, "R")
+            finally:
+                b1.to_parent(tree, f)
         new["record_s"] = record_s
         new["proviso"] = b1.proviso_version()
-        new["valuerts_only"] = {"tag": tag, "of_row_proviso": r.get("proviso"), "redone": ["recording", "snapshot",
-                                                                                           "selection"],
-                                "kept": "outcomes, universe, reference sets, traditional, every other tool",
-                                "dropped_tools": dropped, "map": os.path.join(vd, "covmap.json"),
-                                "secs": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
         _write(out_dir, new)
         print(time.strftime("%H:%M:%S"), r["id"], new["R"]["tools"]["proviso"]["selected"],
-              len(new["R"]["tools"]["proviso"]["missed"]), f"record {record_s} s", flush=True)
+              len(new["R"]["tools"]["proviso"]["missed"]),
+              {t: s.split(":")[0] for t, s in new["R"]["rescore_status"].items()}, f"record {record_s} s", flush=True)
 
 
 def _diff(a, b, path=""):
@@ -188,33 +291,48 @@ def _diff(a, b, path=""):
 
 
 def compare(kind, name, tag):
-    """Each new row's ValueRTS result against the stored row's (`proviso`, and `proviso-<tag>` if the row has an
-    offline re-score with that tag); the rest of the row is copied, so only ValueRTS can differ."""
+    """Each new row against the stored one: ValueRTS and traditional (redone), the reference sets (from the new map),
+    every other tool (stored numbers kept; SafeR re-scored or not), the rest of the row (copied); and per tool how many
+    pair-scenarios were re-scored."""
     b1.use(name)
     stored = b1.rows(name)
     path = os.path.join(b1.res(), f"valuerts-{tag}", "rows.jsonl")
-    res = []
+    counts = collections.defaultdict(collections.Counter)
     for line in open(path):
         n = json.loads(line)
         s = stored[n["id"]]
         for sc in ("S", "F"):
             if sc not in n or "tools" not in n[sc]:
                 continue
-            new_p = n[sc]["tools"]["proviso"]
-            for key in ("proviso", f"proviso-{tag}"):
-                old_p = s[sc]["tools"].get(key)
-                if old_p is None:
+            for tool in OWN:
+                for key in ((tool, f"proviso-{tag}") if tool == "proviso" else (tool,)):
+                    old_p = s[sc]["tools"].get(key)
+                    if old_p is None:
+                        continue
+                    old_p = {k: v for k, v in old_p.items() if key in OWN or k not in ("offline", "import_state_changed")}
+                    d = _diff(old_p, n[sc]["tools"][tool])
+                    print(n["id"][:10], sc, tool, "vs stored", key, "identical" if not d else d, flush=True)
+            d = _diff({k: s[sc][k] for k in ("ref", "ref_files")}, {k: n[sc][k] for k in ("ref", "ref_files")})
+            print(n["id"][:10], sc, "reference sets", "identical" if not d else d,
+                  "| universe tests missing from the new map:", len(n[sc].get("new_map_missing", [])), flush=True)
+            for t, st in n[sc].get("rescore_status", {}).items():
+                if t in OWN:
                     continue
-                old_p = {k: v for k, v in old_p.items() if k not in ("offline", "import_state_changed") or key == "proviso"}
-                d = _diff(old_p, new_p)
-                res.append({"id": n["id"][:10], "scenario": sc, "against": key, "differences": d})
-                print(n["id"][:10], sc, "vs", key, "identical" if not d else d, flush=True)
-            others = {k: v for k, v in s[sc]["tools"].items() if not k.startswith("proviso")}
-            assert others == {k: v for k, v in n[sc]["tools"].items() if k != "proviso"}, "other tools changed"
+                counts[t]["re-scored" if st == "re-scored" else "not re-scored"] += 1
+                if st == "re-scored":
+                    d = _diff(s[sc]["tools"][t], {k: v for k, v in n[sc]["tools"][t].items() if k != "rescored"})
+                    print(n["id"][:10], sc, t, "re-scored; vs stored:", "identical" if not d else d, flush=True)
+                else:
+                    print(n["id"][:10], sc, t, st, flush=True)
+            rest_sc = _diff({k: v for k, v in s[sc].items() if k not in ("tools", "ref", "ref_files")},
+                            {k: v for k, v in n[sc].items()
+                             if k not in ("tools", "ref", "ref_files", "new_map_missing", "selections", "rescore_status")})
+            print(n["id"][:10], sc, "rest of the scenario:", "identical" if not rest_sc else rest_sc, flush=True)
         rest = _diff({k: v for k, v in s.items() if k not in ("S", "F", "proviso")},
                      {k: v for k, v in n.items() if k not in ("S", "F", "proviso", "valuerts_only")})
         print(n["id"][:10], "rest of the row:", "identical" if not rest else rest, flush=True)
-    return res
+    print("RE-SCORE COUNTS (pair-scenarios):", {t: dict(c) for t, c in sorted(counts.items())}, flush=True)
+    return counts
 
 
 if __name__ == "__main__":
