@@ -22,6 +22,7 @@ Instances that share an environment run one after another (each is installed int
 parallel (--workers)."""
 from __future__ import annotations
 
+import collections
 import glob
 import hashlib
 import json
@@ -401,7 +402,12 @@ def report():
              "Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least "
              "5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run "
              "did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that "
-             "tool's numbers, never counted as a miss; its column says over how many instances it ran.", ""]
+             "tool's numbers, never counted as a miss; its column says over how many instances it ran.", "",
+             "Universe (until every instance is redone): every repository's rows use \"map\" (tests in ValueRTS's map "
+             "minus tests failing, or in files failing to collect, at the fixed version); rows per definition: "
+             + ", ".join(f"{k} {v}" for k, v in sorted(collections.Counter(
+                 r.get("universe_def", "map") for r in rs if r.get("status") == "ok").items()))
+             + ". The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).", ""]
     def tool_table(xs_all, label):
         out = [f"{label}", "",
                "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
