@@ -11,6 +11,11 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a
 | ekstap | 52 | 0/6 | 0/33 | 47/48 | 0.0 | 100.0 | 100.0 | 1.9 | 0 |
 | namerts | 52 | 0/6 | 0/33 | 21/48 | 323.0 | 62.5 | 77.7 | 58.6 | 0 |
 | proviso | 52 | 0/6 | 0/33 | 45/48 | 567.5 | 28.8 | 63.7 | 48.7 | 5 |
+| proviso-fallbacks | 34 | 0/4 | 0/29 | 29/31 | 0.0 | 57.3 | 86.8 | 44.1 | 7 |
+| proviso-files | 34 | 0/4 | 0/29 | 29/31 | 0.5 | 39.7 | 69.5 | 47.8 | 4 |
+| proviso-nameindex | 34 | 0/4 | 0/29 | 29/31 | 6.0 | 57.5 | 87.1 | 46.4 | 3 |
+| proviso-nofixattr | 34 | 0/4 | 0/29 | 29/31 | 210.0 | 21.2 | 55.0 | 47.7 | 2 |
+| proviso-snapshot | 34 | 0/4 | 0/29 | 29/31 | 0.0 | 41.4 | 70.0 | 45.2 | 7 |
 | run_all | 52 | 0/6 | 0/33 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 52 | 4/6 | 31/33 | 8/48 | 2483.5 | 1.9 | 1.2 | 94.2 | 0 |
 | testmon | 52 | 1/6 | 1/33 | 46/48 | 4.0 | 92.6 | 93.7 | 5.4 | 0 |
@@ -23,6 +28,11 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a
 | ekstap | 52 | 0/0 | 0/0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | namerts | 52 | 0/0 | 0/0 | 22/48 | 338.0 | 62.5 | 77.7 | 58.3 | 0 |
 | proviso | 52 | 0/0 | 0/0 | 46/48 | 0.5 | 46.5 | 76.7 | 45.8 | 5 |
+| proviso-fallbacks | 34 | 0/0 | 0/0 | 30/31 | 0.0 | 58.7 | 91.5 | 41.0 | 7 |
+| proviso-files | 34 | 0/0 | 0/0 | 30/31 | 0.0 | 58.5 | 87.2 | 43.7 | 4 |
+| proviso-nameindex | 34 | 0/0 | 0/0 | 30/31 | 0.0 | 58.7 | 91.6 | 42.5 | 3 |
+| proviso-nofixattr | 34 | 0/0 | 0/0 | 30/31 | 0.5 | 42.3 | 70.3 | 43.7 | 2 |
+| proviso-snapshot | 34 | 0/0 | 0/0 | 30/31 | 0.0 | 58.7 | 87.8 | 42.2 | 7 |
 | run_all | 52 | 0/0 | 0/0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 52 | 0/0 | 0/0 | 10/48 | 2380.0 | 3.2 | 3.0 | 92.9 | 0 |
 | testmon | 52 | 0/0 | 0/0 | 46/48 | 4.0 | 94.4 | 95.0 | 5.2 | 0 |
@@ -159,6 +169,40 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
 | 19.5 | 260.7 | 7.8 / 1.5 | 78.6 | 20.5 | 0.7 |
+
+## pylint
+
+Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3742ef662846f2'].
+
+### Scenario S (behaviour change): 50 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/10 | 0/84 | 49/49 | 2.0 | 99.9 | 100.0 | 9.2 | 0 |
+| namerts | 50 | 0/10 | 0/84 | 42/49 | 593.0 | 59.7 | 90.2 | 79.1 | 0 |
+| proviso | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
+| run_all | 50 | 0/10 | 0/84 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 9/10 | 83/84 | 10/49 | 1478.5 | 3.8 | 16.1 | 92.1 | 0 |
+| testmon | 50 | 0/10 | 0/84 | 48/49 | 430.5 | 28.7 | 39.4 | 78.2 | 0 |
+| traditional | 50 | 0/10 | 0/84 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
+
+### Scenario F (full commit): 50 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/2 | 0/5 | 49/49 | 2.0 | 99.9 | 100.0 | 7.2 | 0 |
+| namerts | 50 | 0/2 | 0/5 | 42/49 | 593.0 | 59.7 | 90.2 | 79.0 | 0 |
+| proviso | 50 | 1/2 | 4/5 | 34/49 | 309.0 | 8.3 | 25.0 | 74.2 | 5 |
+| run_all | 50 | 0/2 | 0/5 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 2/2 | 5/5 | 10/49 | 1457.5 | 5.4 | 17.5 | 91.5 | 0 |
+| testmon | 50 | 0/2 | 0/5 | 48/49 | 430.5 | 32.6 | 43.6 | 78.0 | 0 |
+| traditional | 50 | 0/2 | 0/5 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 146.9 | 89.3 | 0.8 / 0.8 | 226.1 | 150.9 | 2.3 |
 
 ## sqlglot
 
