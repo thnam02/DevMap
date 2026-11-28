@@ -43,6 +43,11 @@ from dc_engine import impact as I  # noqa: E402
 OUT = os.path.join(HERE, "results", "b1b")
 SEED = "b1b-2026-11-24"
 SRC_LAYOUT = {"pytest-dev__pytest": ["src"], "pallets__flask": ["src"]}   # src layout: import paths
+# (2026-11-29) universe definition (b1.universe_at): the repositories started before the switch to P's plain run keep
+# the map's universe until the ValueRTS-only redo (all seven had rows when the switch was decided: instances are taken
+# round-robin over the repositories, so no repository boundary was left); any other repository: "plain"
+MAP_UNIVERSE = {"mwaskom__seaborn", "pallets__flask", "pydata__xarray", "pylint-dev__pylint", "pytest-dev__pytest",
+                "sphinx-doc__sphinx", "sympy__sympy"}
 
 
 def envs_ok() -> dict:
@@ -237,10 +242,12 @@ def run_instance(x: dict, i: int) -> dict:
     t = time.time()
     cov = b1.covmap_at(tree, os.path.join(d, "covmap.json"), f)
     record_s = round(time.time() - t, 1)
-    universe = PL.universe_of(cov, base_fail)
+    how = "map" if x["instance_id"].rsplit("-", 1)[0] in MAP_UNIVERSE else "plain"
+    universe, missing = b1.universe_at(cov, base, base_fail, how)
     avail = b1.tools_available()
     assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, side_tree(tree, f))
     row = {"status": "ok", **inst, "base_s": base_s, "base_tests": len(base), "base_failing": len(base_fail),
+           "universe_def": how, "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "universe": len(universe), "universe_s": round(sum(plain.get(n, 0) for n in universe), 2),
            "record_s": record_s, **asset_s, "tools_available": avail,
            "f2p": len(f2p), "f2p_failing_at_fixed": sorted(t_ for t_ in f2p if t_ in base_fail)[:10]}
@@ -249,6 +256,7 @@ def run_instance(x: dict, i: int) -> dict:
         ref, ch = b1.affected(tree, cov, universe)
         sets, extra = b1.selections(tree, cov, universe, assets, f, lambda t_: reverse(t_, f, fix),
                                     ch.files or changed)
+        b1.add_missing(sets, missing)
         sel_ref = b1.save_selections(d, "R", extra.pop("_raw", {}))   # every tool's full selection, side file
         t = time.time()
         try:
