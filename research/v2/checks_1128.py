@@ -109,8 +109,8 @@ def part_a(L):
           "NameRTS's exit status and output are not stored in the rows (the harness keeps them only when NameRTS raises). "
           "Its own per-run logs are (`$PROVISO_WORK/b1b-pydata__xarray/nr-logs/NameBDP_trees/`): each instance's "
           "initial run was matched to its log by worker tree and time (the B1b worker logs time NameRTS's init). "
-          "NameRTS's initial run is a pytest run of the suite that records which test runs which code (its dynamic "
-          "dependency data, `dynamic_deps` in its cache).", ""]
+          "NameRTS's initial run is a pytest run of the suite while it records its dependency data; when that run "
+          "executes no test, its data describes no test run.", ""]
     for mode in ("installed", "no install"):
         xs = [x for x in recs if x["mode"] == mode]
         if not xs:
@@ -124,8 +124,6 @@ def part_a(L):
               f"- NameRTS raised (row has an error): {sum(1 for x in xs if x['error'])}.",
               f"- Init time: median {statistics.median([x['init_s'] or 0 for x in xs])} s (the plain suite: median "
               f"{statistics.median([x['base_s'] or 0 for x in xs])} s).",
-              f"- Dynamic dependency data with project source files: {sum(1 for x in xs if x['dyn_source_files'])} of "
-              f"{len(xs)} (it holds only pytest's own file otherwise).",
               f"- Selected 0 tests: {sum(1 for x in xs if x['selected'] == 0)}; bugs with a missed failing test: "
               f"{sum(1 for x in xs if x['missed'])} of {sum(1 for x in xs if x['failing'])}; failing tests missed "
               f"{sum(x['missed'] for x in xs)} of {sum(x['failing'] for x in xs)}.", ""]
@@ -133,12 +131,12 @@ def part_a(L):
         if errs:
             L += ["Collection errors that stopped NameRTS's run (first per instance): "
                   + "; ".join(f"{n} x `{e}`" for e, n in errs.most_common(6)), ""]
-        L += ["| Instance | Version | NameRTS pytest outcome | Return codes | Init s | Selected / tests | Dynamic data (source files) | Failing / missed |",
+        L += ["| Instance | Version | NameRTS pytest outcome | Return codes | Init s | Selected / tests | Data file (dep_dict files) | Failing / missed |",
               "|---|---|---|---|---|---|---|---|"]
         for x in xs:
             L.append(f"| {x['id']} | {x['version']} | {(x['pytest'] or 'log not matched').replace('|', '/')}"
                      f"{' (interrupted)' if x['interrupted'] else ''} | {','.join(map(str, x['return_codes'][-3:]))} | "
-                     f"{x['init_s']} | {x['selected']} / {x['universe']} | {x['dyn_source_files']} | "
+                     f"{x['init_s']} | {x['selected']} / {x['universe']} | {x['static_files']} (written, no test run) | "
                      f"{x['failing']} / {x['missed']} |")
         L.append("")
     did_not_run = [x for x in recs if x["interrupted"]]
@@ -148,9 +146,9 @@ def part_a(L):
     if did_not_run:
         L += [f"NameRTS **failed to run** on {len(did_not_run)} of {len(recs)} xarray instances: its own pytest run "
               "stops at the first test file that fails to collect (it does not pass `--continue-on-collection-errors`, "
-              "which the harness's runs use), so it ran no test and its dynamic dependency data holds no project file. "
-              "Its selection then comes from static data only, mostly nothing. These rows are marked **tool did not "
-              "run** below and are not counted as NameRTS misses:", "",
+              "which the harness's runs use), so it ran no test; its data file is written but describes no test run, "
+              "and its selection is mostly nothing. These rows are marked **tool did not run** and are never counted "
+              "as NameRTS misses; NameRTS's numbers are reported over the instances where it ran, with that count:", "",
               f"- tool did not run: {len(did_not_run)} instances "
               f"({sum(1 for x in did_not_run if x['mode'] == 'installed')} installed, "
               f"{sum(1 for x in did_not_run if x['mode'] == 'no install')} no install); their 'missed' failing tests: "
@@ -172,6 +170,114 @@ def part_a(L):
     L += ["Other repositories, NameRTS initial runs interrupted at collection / all initial runs: "
           + "; ".join(f"{k.split('__')[1]} {v[1]}/{v[0]}" for k, v in other.items()) + ".", ""]
     return recs
+
+
+def nr_logs_b1(project):
+    """NameRTS/EkstaP per-run logs of a B1 project (both tools log into nr-logs; the tree says which: b1-nr-w<i> or
+    b1-ek-w<i>)."""
+    out = []
+    for f in glob.glob(f"{W}/{project}/nr-logs/NameBDP_trees/*.log"):
+        start = float(re.search(r"_(\d+\.\d+)\.log$", f).group(1))
+        txt = open(f, errors="replace").read()
+        m = re.search(r"trees/b1-(nr|ekbf|ek)(?:-w(\d+))?", txt)
+        summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
+        out.append({"start": start, "tool": {"nr": "namerts", "ek": "ekstap", "ekbf": "ekstap"}.get(m.group(1)) if m else None,
+                    "tree": (m.group(2) or "") if m else None, "summary": summ[-1] if summ else None,
+                    "interrupted": bool(re.search(r"Interrupted: \d+ errors? during collection", txt)),
+                    "rcs": [int(x) for x in re.findall(r"return code: (-?\d+)", txt)],
+                    "errs": re.findall(r"\nERROR (\S+) - ([^\n]{0,80})", txt)[:2]})
+    return out
+
+
+def b1_pair_times(project):
+    """{pair id10: (worker, time of day the pair ended, NameRTS init seconds or None)} from the B1 worker logs."""
+    out = {}
+    for f in glob.glob(f"{W}/{project}/b1.w*.log"):
+        w = re.search(r"b1\.w(\d+)\.log", f).group(1)
+        last_nr = None
+        for l in open(f, errors="replace"):
+            m = re.match(r"(\d\d):(\d\d):(\d\d) ", l)
+            if not m:
+                continue
+            tod = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+            mi = re.search(rf"{project} NameRTS init ([\d.]+) s", l)
+            if mi:
+                last_nr = (tod, float(mi.group(1)))
+                continue
+            mr = re.match(rf"\d\d:\d\d:\d\d {project} \[\d+\] ([0-9a-f]{{10}}) (ok|skip|error)", l)
+            if mr:
+                out[mr.group(1)] = (w, tod, last_nr)
+                last_nr = None
+    return out
+
+
+def part_d(L):
+    """NameRTS and EkstaP in every finished B1 project: per pair, did their own run execute tests, what they selected,
+    whether their data was written."""
+    L += ["## d) NameRTS and EkstaP in the finished B1 projects", "",
+          "Per pair: the outcome of each tool's own initial pytest run (its log in `$PROVISO_WORK/<project>/nr-logs`, "
+          "matched by worker tree and time of day), tests it selected (scenario S), and whether its cache was written "
+          "(`dependencies.json` with its static graph `dep_dict`). A tool **ran** when its pytest run executed tests "
+          "(passed or failed ones, not interrupted at collection). Their `dynamic_deps` (dynamic imports seen while the "
+          "tests ran) held only pytest's own module loader in the caches looked at (pygments, where both tools ran, "
+          "and xarray), so it is not a sign of failure either way.", ""]
+    summary = []
+    for project in ("sqlglot", "pygments", "loguru", "datasette", "pvlib"):
+        rows = [json.loads(l) for f in glob.glob(f"{RES}/b1/{project}/rows.w*.jsonl") for l in open(f) if l.strip()]
+        rows = sorted((r for r in rows if r.get("status") == "ok"), key=lambda r: r.get("rank", 0))
+        logs = nr_logs_b1(project)
+        times = b1_pair_times(project)
+        # EkstaP added offline (b1_ekstap_rows.py, tree b1-ekbf): its init logs in the order the backfill ran the pairs
+        bf = {}
+        if project == "sqlglot" and os.path.exists(f"{HOME}/proviso-logs/ekbackfill.log"):
+            order = [m.group(1) for m in re.finditer(r"\n([0-9a-f]{10}): EkstaP init", "\n" + open(f"{HOME}/proviso-logs/ekbackfill.log").read())]
+            bflogs = sorted((x for x in logs if x["tool"] == "ekstap" and x["tree"] == "" and x["summary"]), key=lambda x: x["start"])
+            if len(bflogs) >= len(order):
+                bf = dict(zip(order, bflogs[-len(order):])) if order else {}
+        tab = []
+        stat = collections.Counter()
+        for r in rows:
+            pid = r["id"][:10]
+            w, end, nr = times.get(pid, (None, None, None))
+            rec = {}
+            for tool in ("namerts", "ekstap"):
+                t = ((r.get("S") or {}).get("tools") or {}).get(tool) or {}
+                cache = f"{W}/{project}/b1/{r['id'][:12]}/{'nr-cache' if tool == 'namerts' else 'ek-cache'}/dependencies.json"
+                try:
+                    dd = len((json.load(open(cache)).get("dep_dict") or {}))
+                except (OSError, ValueError):
+                    dd = None
+                lg = bf.get(pid) if tool == "ekstap" else None
+                if lg is None and end is not None:
+                    pair_s = r.get("secs") or 0
+                    off = lambda x: ((x["start"] % 86400) - (end - pair_s) + 43200) % 86400 - 43200
+                    for same_tree in (True, False):   # the first sqlglot pairs ran before the 3-worker trees existed
+                        cands = [x for x in logs if x["tool"] == tool and x["summary"] and (x["tree"] == w or not same_tree)
+                                 and -60 <= off(x) <= pair_s + 60]
+                        if cands:
+                            lg = min(cands, key=lambda x: abs(off(x)))
+                            break
+                ran = bool(lg and not lg["interrupted"] and re.search(r"\d+ (passed|failed)", lg["summary"] or ""))
+                status = ("error: " + t["error"][:60]) if "error" in t else (
+                    "ran" if ran else "did not run (interrupted at collection)" if lg and lg["interrupted"] else
+                    "ran (log not kept; data written and tests selected)" if not lg and dd and (t.get("selected") or 0) > 0
+                    else "log not found" if not lg else "did not run")
+                stat[(tool, status.split(":")[0].split(" (")[0])] += 1
+                rec[tool] = (status, lg["summary"] if lg else None, t.get("selected"), r.get("universe"), dd,
+                             len(t.get("missed") or []), len((r.get("S") or {}).get("failing") or []))
+            tab.append((pid, rec))
+        L += [f"### {project} ({len(rows)} pairs)", "",
+              "- " + "; ".join(f"{tool} {s}: {n}" for (tool, s), n in sorted(stat.items())), ""]
+        summary.append((project, len(rows), stat))
+        L += ["| Pair | NameRTS: run / pytest outcome | NameRTS selected (S) | NameRTS data (dep_dict files) | "
+              "EkstaP: run / pytest outcome | EkstaP selected (S) | EkstaP data | Failing (S) |",
+              "|---|---|---|---|---|---|---|---|"]
+        for pid, rec in tab:
+            a, b = rec["namerts"], rec["ekstap"]
+            L.append(f"| {pid} | {a[0]} / {(a[1] or '-')[:60]} | {a[2]} / {a[3]} | {a[4]} | {b[0]} / {(b[1] or '-')[:60]} | "
+                     f"{b[2]} / {b[3]} | {b[4]} | {a[6]} |")
+        L.append("")
+    return summary
 
 
 def part_b(L):
@@ -243,8 +349,9 @@ def part_c(L):
         c = collections.Counter(((r.get("proviso") or {}).get("commit"), (r.get("proviso") or {}).get("tag")) for r in rs)
         extra = sum(1 for r in rs for sc in ("S", "F") if "proviso-v2.3.2" in ((r.get(sc) or {}).get("tools") or {}))
         for (commit, tag), n in c.items():
-            note = (f"ran before the switch (04:56 UTC); tools[proviso-v2.3.2] added offline to {extra} pair-scenarios"
-                    if commit == "9e6e45f6da7b" else "ran on v2.3.2")
+            note = (f"v2.3.2: recorded on v2.3.1 (before the switch at 04:56 UTC) and re-scored offline with v2.3.2 "
+                    f"(tools[proviso-v2.3.2], {extra} pair-scenarios), selections identical"
+                    if commit == "9e6e45f6da7b" else "v2.3.2: ran on v2.3.2")
             L.append(f"| {p} | {n} | {commit} | {tag or tagc.get(commit, '?')} | {note} |")
     L += ["", "The datasette re-run's commit message says \"Proviso v2.3.1\" because the B1 runner's commit message is "
           "fixed text in the runner script (`~/proviso-logs/bin/b1run.sh`), not read from the rows; its rows record tag "
@@ -290,6 +397,7 @@ def main():
     json.dump(recs, open(f"{W}/checks_1128_namerts_xarray.json", "w"), indent=1)
     part_b(L)
     part_c(L)
+    part_d(L)
     open(f"{RES}/CHECKS_1128.md", "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
