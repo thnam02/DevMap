@@ -195,16 +195,17 @@ def plain_checkout(tree, commit):
     compared as stored; every other file, e.g. sphinx's windows-1251 test file (valid UTF-8 when stored), is still
     converted as the project asks."""
     p = os.path.join(tree, ".git", "info", "attributes")
+    try:   # the project's own attributes only (check-attr also reads this file: lines from a previous commit hide them)
+        cur = open(p).read()
+        os.remove(p)
+    except OSError:
+        cur = None
     bad = unconvertible_files(tree, commit)
     def pattern(path):   # the one path, anchored at the top (leading /), glob characters escaped, quoted if it has spaces
         s = "/" + re.sub(r"([\\*?\[])", r"\\\1", path)
         return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"' if re.search(r'[\s"]', s) else s
     want = "".join(f"{pattern(b)} -working-tree-encoding\n" for b in bad)
-    try:
-        cur = open(p).read()
-    except OSError:
-        cur = None
-    if cur != want and (want or cur):
+    if want or cur:
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w") as fh:
             fh.write(want)
