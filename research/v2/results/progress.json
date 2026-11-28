@@ -50,7 +50,7 @@
  {
   "benchmark": "B1",
   "item": "seaborn",
-  "done": 0,
+  "done": 1,
   "total": 50,
   "status": "running",
   "hours_left": 9.6
@@ -122,7 +122,7 @@
  {
   "benchmark": "RQ2",
   "item": "ablation from saved maps",
-  "done": 188,
+  "done": 206,
   "total": 600,
   "status": "running",
   "hours_left": null
