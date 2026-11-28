@@ -103,6 +103,7 @@ def one(r, meta, envs):
                 got = PL.namerts("select", tree, cache) if TOOL == "namerts" else b1.ekstap("select", tree, cache)
             finally:
                 b1.to_parent(tree, fc)
+            res["selection_raw"] = sorted(got)   # (2026-11-28) the tool's full selection (test files), before the cut
             sel = {n for n in universe if n.split("::", 1)[0] in set(got)}
             sc = b1.score({TOOL: sel}, {TOOL: {"files": len(set(got))}}, universe, plain, truth, {})[TOOL]
             res["score"] = {k: sc[k] for k in ("selected", "files", "time_share", "missed", "testr")}
