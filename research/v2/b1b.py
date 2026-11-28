@@ -204,6 +204,13 @@ def run_instance(x: dict, i: int) -> dict:
     d = os.path.join(PL.WORK, "b1b", x["instance_id"])
     os.makedirs(d, exist_ok=True)
     tree, f, inst = fixed_tree(x, i)
+    # (2026-11-28) the repository's test folder moved over its history (seaborn: seaborn/tests, later tests): when no
+    # configured target exists at this commit, use <package>/tests if it does (as b1.use_targets does for B1)
+    if not any(os.path.exists(os.path.join(tree, t_)) for t_ in PL.CFG["targets"]):
+        alt = os.path.join(PL.CFG["pkg"], "tests")
+        if os.path.isdir(os.path.join(tree, alt)):
+            PL.CFG["targets"] = [alt]
+            PL.CFG["test_dirs"] = alt
     if inst:   # not installed (old build script): run only if the package imports from the tree and its tests collect
         err = importable(tree, PL.CFG["pkg"])
         if err:
@@ -264,6 +271,21 @@ def run_instance(x: dict, i: int) -> dict:
     finally:
         b1.to_parent(tree, f)
     return row
+
+
+MAX_BASE_FAILING = 0.10   # (2026-11-28) inclusion rule, for every tool: at most 10% of the tests fail at base ...
+MIN_UNIVERSE_S = 5.0      # ... and the universe takes at least 5 s
+
+
+def inclusion(r: dict) -> dict:
+    """Whether an instance counts (every tool alike); excluded rows stay in the data, marked."""
+    if r.get("status") != "ok":
+        return {"included": False, "why": f"status {r.get('status')}"}
+    sh = (r.get("base_failing") or 0) / max(1, r.get("base_tests") or 1)
+    why = [w for w, c in ((f"{100 * sh:.0f}% of tests fail at base (> {100 * MAX_BASE_FAILING:.0f}%)", sh > MAX_BASE_FAILING),
+                          (f"universe takes {r.get('universe_s')} s (< {MIN_UNIVERSE_S:g} s)",
+                           (r.get("universe_s") or 0) < MIN_UNIVERSE_S)) if c]
+    return {"included": not why, "why": "; ".join(why) if why else ""}
 
 
 def _norm(name: str) -> str:
@@ -348,6 +370,7 @@ def worker(i: int, n: int, want: int, repos):
             r = {"id": x["instance_id"], "repo": repo, "version": version, **r, "secs": round(time.time() - t, 1),
                  "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
+            r["inclusion"] = inclusion(r)
             with open(os.path.join(OUT, f"rows.w{i}.jsonl"), "a") as fh:
                 fh.write(json.dumps(r) + "\n")
             pv = r.get("R", {}).get("tools", {}).get("proviso", {})
@@ -363,23 +386,48 @@ def report():
     by: dict = {}
     for r in rs:
         by.setdefault(r["repo"], []).append(r)
-    lines = ["# B1b: reversed SWE-bench fixes", ""]
+    lines = ["# B1b: reversed SWE-bench fixes", "",
+             "Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least "
+             "5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run "
+             "did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that "
+             "tool's numbers, never counted as a miss; its column says over how many instances it ran.", ""]
     for repo, rr in sorted(by.items()):
         ok = [r for r in rr if r.get("status") == "ok" and "tools" in r.get("R", {})]
-        f2p_ok = sum(bool(r["R"]["f2p_failing"]) for r in ok)
-        lines += [f"## {repo}: {len(ok)} bugs ({sum(r.get('status') == 'skip' for r in rr)} skipped, "
-                  f"{sum(r.get('status') == 'error' for r in rr)} errors); FAIL_TO_PASS reproduced in {f2p_ok}", "",
-                  "| Tool | Bugs | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
+        inc = [r for r in ok if (r.get("inclusion") or inclusion(r))["included"]]
+        f2p_ok = sum(bool(r["R"]["f2p_failing"]) for r in inc)
+        lines += [f"## {repo}: {len(inc)} bugs counted ({len(ok) - len(inc)} excluded by the inclusion rule, "
+                  f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
+                  f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", "",
+                  "| Tool | Bugs (ran / counted) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
                   "|---|---|---|---|---|---|"]
-        for t in sorted({t for r in ok for t in r["R"]["tools"]}):
-            xs = [r for r in ok if "error" not in r["R"]["tools"].get(t, {"error": 1})]
+        for t in sorted({t for r in inc for t in r["R"]["tools"]}):
+            xs = [r for r in inc if "error" not in r["R"]["tools"].get(t, {"error": 1})
+                  and not r["R"]["tools"][t].get("did_not_run")]
             brk = [r for r in xs if r["R"]["failing"]]
             g = lambda r: r["R"]["tools"][t]
-            lines.append(f"| {t} | {len(xs)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
+            lines.append(f"| {t} | {len(xs)} / {len(inc)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
                          f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
                          f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
                          f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
         lines.append("")
+    # the inclusion rule per environment
+    lines += ["## Inclusion rule per environment", "",
+              "| Repo | Version | Included | Excluded | Reasons for exclusion |", "|---|---|---|---|---|"]
+    env_rows: dict = {}
+    for r in rs:
+        env_rows.setdefault((r["repo"], r["version"]), []).append(r)
+    for (repo, ver), rr in sorted(env_rows.items()):
+        marks = [(r.get("inclusion") or inclusion(r)) for r in rr]
+        why: dict = {}
+        for m in marks:
+            if not m["included"]:
+                k = "status skip/error" if m["why"].startswith("status") else (
+                    "over 10% failing at base and universe under 5 s" if ";" in m["why"] else
+                    "over 10% failing at base" if "fail at base" in m["why"] else "universe under 5 s")
+                why[k] = why.get(k, 0) + 1
+        lines.append(f"| {repo} | {ver} | {sum(m['included'] for m in marks)} | {sum(not m['included'] for m in marks)} | "
+                     + ("; ".join(f"{k}: {n}" for k, n in sorted(why.items())) or "-") + " |")
+    lines.append("")
     lines += env_check(rs)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
