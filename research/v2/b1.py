@@ -332,6 +332,8 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
             got, secs = _timed(PL.namerts, "select", assets["nr_tree"], assets["nr_cache"])
             sets["namerts"] = {n for n in universe if n.split("::", 1)[0] in set(got)}
             extra["namerts"] = {"selection_s": secs, "files": len(set(got))}
+            if assets.get("nr_did_not_run"):   # kept for the record, never counted (reports leave it out)
+                extra["namerts"]["did_not_run"] = assets["nr_did_not_run"]
         except Exception as e:  # noqa: BLE001
             sets["namerts"] = {"error": repr(e)[:300]}
         finally:
@@ -354,6 +356,8 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
             got, secs = _timed(ekstap, "select", assets["ek_tree"], assets["ek_cache"])
             sets["ekstap"] = {n for n in universe if n.split("::", 1)[0] in set(got)}
             extra["ekstap"] = {"selection_s": secs, "files": len(set(got))}
+            if assets.get("ek_did_not_run"):
+                extra["ekstap"]["did_not_run"] = assets["ek_did_not_run"]
         except Exception as e:  # noqa: BLE001
             sets["ekstap"] = {"error": repr(e)[:300]}
         finally:
@@ -474,6 +478,9 @@ def prepare_assets(tree, p, i, d, avail, side_tree=None):
             a["nr_cache"] = PL.nrinit(nr_tree, os.path.join(d, "nr-cache"))
             secs["namerts_init_s"] = round(time.time() - t, 1)
             a["nr_tree"] = nr_tree
+            dnr = tool_run_interrupted(nr_tree, t)
+            if dnr:
+                a["nr_did_not_run"] = dnr
         except Exception as e:  # noqa: BLE001
             a["nr_error"] = repr(e)[:300]
     else:
@@ -485,6 +492,9 @@ def prepare_assets(tree, p, i, d, avail, side_tree=None):
             a["ek_cache"] = ekstap("init", ek_tree, os.path.join(d, "ek-cache"))
             secs["ekstap_init_s"] = round(time.time() - t, 1)
             a["ek_tree"] = ek_tree
+            dnr = tool_run_interrupted(ek_tree, t)
+            if dnr:
+                a["ek_did_not_run"] = dnr
         except Exception as e:  # noqa: BLE001
             a["ek_error"] = repr(e)[:300]
     if avail["tdad"] and PL.REPO not in PL.TDAD_SKIP:
@@ -502,6 +512,28 @@ def prepare_assets(tree, p, i, d, avail, side_tree=None):
     else:
         a["tdad_error"] = PL.TDAD_SKIP.get(PL.REPO, "not installed")
     return a, secs
+
+
+def tool_run_interrupted(tree, since):
+    """(2026-11-28) NameRTS's and EkstaP's own initial pytest run stops at the first test file that fails to collect
+    (they do not pass --continue-on-collection-errors): then they ran no test. Their per-run logs (nr-logs) say so;
+    returns the reason, or None if their run executed tests (or no log is found)."""
+    found = None
+    for f in glob.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
+        try:
+            if os.path.getmtime(f) < since - 5:
+                continue
+            txt = open(f, errors="replace").read()
+        except OSError:
+            continue
+        if tree not in txt:
+            continue
+        if re.search(r"Interrupted: \d+ errors? during collection", txt):
+            err = re.search(r"\nERROR (\S+) - ([^\n]{0,80})", txt)
+            return ("tool did not run: its pytest run was interrupted at collection"
+                    + (f" ({err.group(1)}: {err.group(2)})" if err else ""))
+        found = found or bool(re.search(r"\n=+ [^=\n]*\d+ (passed|failed)", txt))
+    return None
 
 
 def use_targets(tree):
