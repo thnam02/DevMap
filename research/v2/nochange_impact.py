@@ -257,8 +257,9 @@ def write_v25():
          "| Project | Mode | Tests | Always selected | Selected | % tests | % test time | Values still reported | "
          "Base snapshot (s) | Selection (s) |", "|---|---|---|---|---|---|---|---|---|---|"]
     detail = []
+    recheck = [("v2.3.2, plain checkout", "-recheck"), ("v2.5, plain checkout", "-v25-recheck")]
     for name in ("sphinx", "xarray", "dask", "sqlalchemy"):
-        for label, tag in modes:
+        for label, tag in modes + (recheck if name == "sphinx" else []):
             r = PL.jload(os.path.join(PL.BASE_WORK, name, "nochange_impact", f"result{tag}.json"))
             if not r:
                 L.append(f"| {name} | {label} | (not run) | | | | | | | |")
@@ -276,7 +277,25 @@ def write_v25():
           "`working-tree-encoding=latin-1`, and git cannot apply it (`failed to encode ... from UTF-8 to latin-1`), so "
           "depending on how a tree was checked out its status shows them changed or not (the v2.3.2 run's tree showed "
           "them clean). Without that artifact v2.5 would select only the always-selected tests here too. The same "
-          "artifact could appear in sphinx's B1 worker trees (sphinx is held).", "",
+          "artifact could appear in sphinx's B1 worker trees (sphinx is held).", ""]
+    rc = {t: PL.jload(os.path.join(PL.BASE_WORK, "sphinx", "nochange_impact", f"result{t}.json")) or {}
+          for _, t in recheck}
+    L += ["**Fixed in the harness (2026-11-28, `pipeline.plain_checkout`).** Before each checkout the harness's trees "
+          "switch working-tree-encoding off, in their own `.git/info/attributes` (the project's files and the tool "
+          "unchanged), for exactly the files git cannot convert (the attribute set on stored bytes that are not valid "
+          "UTF-8; in sphinx the two wrongenc.inc files): those are written as before, byte for byte as stored, and now "
+          "compared as stored; every other file is checked out as the project asks (sphinx's windows-1251 test file "
+          "still converted). Rows \"plain checkout\" above: the same "
+          "parent re-run in fresh trees (v2.3.2: this checkout; v2.5: a separate worktree at 408579e with eval-pc's "
+          "research scripts). `git status` after checkout: "
+          + "; ".join(f"{lab}: {'clean' if not rc[t].get('git_status_after_checkout') else ', '.join(rc[t]['git_status_after_checkout'])}"
+                      for lab, t in recheck)
+          + ". Data and shared files the selection reports as changed: "
+          + "; ".join(f"{lab}: {', '.join(rc[t].get('data_and_shared_changes') or []) or 'none'}" for lab, t in recheck)
+          + " (the no-op edit's own file, which one test reads; no data file). v2.3.2's selection is unchanged by the "
+          "fix (its 718 tests come from the two import-time values listed below); v2.5's falls to the always-selected "
+          "tests plus the one test that reads `sphinx/__init__.py`. `git status` at every sphinx parent "
+          "(`research/v2/checkout_scan.py every sphinx`): see results/CHECKOUT_SCAN.md.", "",
           "## Values still reported, with the tests each links", "",
           "| Project | Mode | Value | Kind | Tests linked | % test time |", "|---|---|---|---|---|---|"] + (detail or ["| - | | | | | |"])
     os.makedirs(os.path.join(HERE, "results", "v25"), exist_ok=True)
