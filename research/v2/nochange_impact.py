@@ -267,7 +267,15 @@ def write_v25():
                      f"{r.get('selection_s', '-')} |")
             for k, v in sorted(r["values"].items(), key=lambda kv: -kv[1]["tests"]):
                 detail.append(f"| {name} | {label} | `{k}` | {v['kind']} | {v['tests']} | {v['time_pct']} |")
-    L += ["", "## Values still reported, with the tests each links", "",
+    L += ["", "**sphinx, v2.5 rows: a checkout artifact, not import-time values.** v2.5 reports no value for sphinx; its "
+          "remaining selection (447 tests besides the 3 always-selected ones, by the selection's own output) comes from "
+          "two test data files, `tests/roots/test-root/wrongenc.inc` (440 readers) and `tests/roots/test-warnings/"
+          "wrongenc.inc` (5), which git reports as modified in the v2.5 tree: sphinx's `.gitattributes` gives them "
+          "`working-tree-encoding=latin-1`, and git cannot apply it (`failed to encode ... from UTF-8 to latin-1`), so "
+          "depending on how a tree was checked out its status shows them changed or not (the v2.3.2 run's tree showed "
+          "them clean). Without that artifact v2.5 would select only the always-selected tests here too. The same "
+          "artifact could appear in sphinx's B1 worker trees (sphinx is held).", "",
+          "## Values still reported, with the tests each links", "",
           "| Project | Mode | Value | Kind | Tests linked | % test time |", "|---|---|---|---|---|---|"] + (detail or ["| - | | | | | |"])
     os.makedirs(os.path.join(HERE, "results", "v25"), exist_ok=True)
     open(os.path.join(HERE, "results", "v25", "NOCHANGE_IMPACT_V25.md"), "w").write("\n".join(L) + "\n")
