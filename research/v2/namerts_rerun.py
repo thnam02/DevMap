@@ -11,6 +11,7 @@ interrupted, some passed/failed); its dynamic data (`use_critical`, collected wh
 its static graph (`dep_dict`) is not empty."""
 from __future__ import annotations
 
+import collections
 import glob
 import json
 import os
@@ -40,6 +41,10 @@ def run_log(tree, since):
     return out
 
 
+TOOL = os.environ.get("RERUN_TOOL", "namerts")   # namerts | ekstap
+SUB = {"namerts": ("nrfix", "nr-cache-fix", "nrfix"), "ekstap": ("ekfix", "ek-cache-fix", "ekfix")}[TOOL]
+
+
 def one(r, meta, envs):
     B = RS._b1b()
     import swe_probe as P
@@ -52,43 +57,54 @@ def one(r, meta, envs):
     plain = {k: tt for k, (ok_, tt) in base.items()}
     truth = set(r["R"].get("failing") or [])
     excl = sorted(n for n, (ok_, _) in base.items() if "::" not in n and not ok_)
-    res = {"id": r["id"], "repo": repo, "option": "a: failing-to-collect test files left out of NameRTS's test list",
-           "excluded_files": excl}
-    tree = os.path.join(PL.WORK, "trees", "nrfix")
+    res = {"id": r["id"], "repo": repo, "tool": TOOL,
+           "option": f"a: failing-to-collect test files left out of {TOOL}'s test list", "excluded_files": excl}
+    tree = os.path.join(PL.WORK, "trees", SUB[2])
     want = (cov.get("__base__") or {}).get("commit", "")
     fc = RS._fetch_commit(tree, P.repo_clone(repo), want) or RS._fixed_commit(tree, P.repo_clone(repo), x)
     if fc != want:
         res["error"] = f"fixed commit {fc[:10]} is not the map's {want[:10]}"
         return res
-    cache = os.path.join(d, "nr-cache-fix")
+    cache = os.path.join(d, SUB[1])
     os.environ["NAMERTS_EXCLUDE"] = ",".join(excl)
     try:
         t0 = time.time()
         try:
-            PL.nrinit(tree, cache)
+            PL.nrinit(tree, cache) if TOOL == "namerts" else b1.ekstap("init", tree, cache)
             res["init_s"] = round(time.time() - t0, 1)
         except Exception as e:  # noqa: BLE001
             res["init_error"] = repr(e)[:300]
         lg = run_log(tree, t0)
         res["log"] = lg
         dep = PL.jload(os.path.join(cache, "dependencies.json"), {}) or {}
-        uc = dep.get("use_critical") or {}
-        proj = {f for v in uc.values() if isinstance(v, dict) for refs in v.values() for f, *_ in refs
-                if isinstance(f, str) and not f.startswith("/")}
-        res["dynamic_project_files"] = len(proj)
         res["static_files"] = len(dep.get("dep_dict") or {})
         ran = bool(lg and not lg["interrupted"] and re.search(r"\d+ (passed|failed)", lg["summary"]))
         res["ran"] = ran
-        res["checks"] = {"run executed tests": ran, "dynamic data names project files": bool(proj),
+        if TOOL == "namerts":
+            # NameRTS's per-test runtime data: use_critical (names each test file used while it ran, with their files)
+            uc = dep.get("use_critical") or {}
+            proj = {f for v in uc.values() if isinstance(v, dict) for refs in v.values() for f, *_ in refs
+                    if isinstance(f, str) and not f.startswith("/")}
+            res["dynamic_field"], res["dynamic_project_files"] = "use_critical", len(proj)
+            dyn_ok = bool(proj)
+        else:
+            # EkstaP (EkstaziP) keeps no per-test runtime record (its use_critical is empty by design, also where it
+            # ran fine); its runtime data is dynamic_deps: the test files its run imported
+            dd = dep.get("dynamic_deps") or {}
+            tf = {t for v in dd.values() if isinstance(v, dict) for refs in v.values() for t, *_ in refs
+                  if isinstance(t, str) and not t.startswith("/")}
+            res["dynamic_field"], res["dynamic_project_files"] = "dynamic_deps (test files imported)", len(tf)
+            dyn_ok = bool(tf)
+        res["checks"] = {"run executed tests": ran, f"dynamic data ({res['dynamic_field']}) names project files": dyn_ok,
                          "static graph not empty": bool(res["static_files"])}
         if all(res["checks"].values()) and "init_error" not in res:
             B.reverse(tree, fc, B.source_part(x["patch"]))
             try:
-                got = PL.namerts("select", tree, cache)
+                got = PL.namerts("select", tree, cache) if TOOL == "namerts" else b1.ekstap("select", tree, cache)
             finally:
                 b1.to_parent(tree, fc)
             sel = {n for n in universe if n.split("::", 1)[0] in set(got)}
-            sc = b1.score({"namerts": sel}, {"namerts": {"files": len(set(got))}}, universe, plain, truth, {})["namerts"]
+            sc = b1.score({TOOL: sel}, {TOOL: {"files": len(set(got))}}, universe, plain, truth, {})[TOOL]
             res["score"] = {k: sc[k] for k in ("selected", "files", "time_share", "missed", "testr")}
             res["selected_files"] = len(set(got))
         else:
@@ -107,17 +123,17 @@ def main():
     if a[0] == "write-rows":
         return write_rows()
     ids = a[1:] if a[0] == "run" else sorted(i for i, r in rows.items() if r.get("status") == "ok" and
-                                              ((r.get("R") or {}).get("tools") or {}).get("namerts", {}).get("did_not_run"))
+                                              ((r.get("R") or {}).get("tools") or {}).get(TOOL, {}).get("did_not_run"))
     for i in ids:
         r = rows[i]
         B.configure(r["repo"], envs[(r["repo"], r["version"])])
-        out = os.path.join(PL.WORK, "nrfix", f"{i}.json")
+        out = os.path.join(PL.WORK, SUB[0], f"{i}.json")
         if os.path.exists(out):
             continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
         res = one(r, meta, envs)
         PL.jdump(res, out)
-        old = (r["R"]["tools"].get("namerts") or {})
+        old = (r["R"]["tools"].get(TOOL) or {})
         print(time.strftime("%H:%M:%S"), i, "excluded", len(res.get("excluded_files", [])), "| log:",
               (res.get("log") or {}).get("summary"), "| checks", res.get("checks"), "| selected",
               (res.get("score") or {}).get("selected"), "/", r.get("universe"), "missed",
@@ -126,31 +142,39 @@ def main():
 
 
 def write_rows():
+    """Both tools' re-runs into the rows; each row changed is first copied to superseded.jsonl, marked."""
     B = RS._b1b()
-    import swe_probe as P
-    n = 0
+    n, sup = collections.Counter(), []
     for path in sorted(glob.glob(os.path.join(B.OUT, "rows.w*.jsonl"))):
         rows = [json.loads(l) for l in open(path) if l.strip()]
         ch = False
-        for r in rows:
-            f = os.path.join(PL.BASE_WORK, f"b1b-{r['repo']}", "nrfix", f"{r['id']}.json")
-            res = PL.jload(f)
+        for k, r in enumerate(rows):
             t = ((r.get("R") or {}).get("tools") or {})
-            if not res or "namerts" not in t:
+            res_by = {tool: PL.jload(os.path.join(PL.BASE_WORK, f"b1b-{r['repo']}", sub, f"{r['id']}.json"))
+                      for tool, sub in (("namerts", "nrfix"), ("ekstap", "ekfix"))}
+            res_by = {tool: v for tool, v in res_by.items() if v and tool in t and not t[tool].get("rerun")}
+            if not res_by:
                 continue
-            t["namerts_original"] = t["namerts"]
-            if res.get("score"):
-                t["namerts"] = {**res["score"], "rerun": {"option": res["option"], "excluded_files": res["excluded_files"],
-                                                          "log": (res.get("log") or {}).get("summary")}}
-            else:
-                t["namerts"] = {**t["namerts_original"], "did_not_run": "tool did not run (re-run checks failed: "
-                                + ", ".join(k for k, v in (res.get("checks") or {}).items() if not v) + ")",
-                                "rerun": {"option": res.get("option"), "excluded_files": res.get("excluded_files")}}
+            sup.append({"superseded": "superseded 2026-11-28: " + " and ".join(res_by) + " re-run with the test files "
+                                      "that fail to collect at base left out of their test list", **json.loads(json.dumps(r))})
+            for tool, res in res_by.items():
+                old = t[tool]
+                if res.get("score"):
+                    t[tool] = {**res["score"], "rerun": {"option": res["option"], "excluded_files": res["excluded_files"],
+                                                         "log": (res.get("log") or {}).get("summary"),
+                                                         "dynamic_field": res.get("dynamic_field")}}
+                    n[f"{tool} scored"] += 1
+                else:
+                    t[tool] = {**old, "did_not_run": "tool did not run (re-run checks failed: "
+                               + ", ".join(k for k, v in (res.get("checks") or {}).items() if not v) + ")",
+                               "rerun": {"option": res.get("option"), "excluded_files": res.get("excluded_files")}}
+                    n[f"{tool} still did not run"] += 1
             ch = True
-            n += 1
         if ch:
             open(path, "w").writelines(json.dumps(r) + "\n" for r in rows)
-    print("rows updated:", n)
+    if sup:
+        open(os.path.join(B.OUT, "superseded.jsonl"), "a").writelines(json.dumps(r) + "\n" for r in sup)
+    print(dict(n), "rows superseded:", len(sup))
 
 
 if __name__ == "__main__":
