@@ -136,6 +136,8 @@ def analyse(name):
            "noise_time_pct": round(100 * sum(times[n] for n in noise_tests) / total_t, 2),
            "base_samples": base.get("unstable_samples"), "unstable_total": len(unstable),
            "base_snapshot_s": base_s, "selection_s": sel_s, "importstate": IS.__file__,
+           "data_and_shared_changes": why.get("shared_test_code") or [],
+           "git_status_after_checkout": PL.git(tree, "status", "--porcelain", "--untracked-files=no").splitlines(),
            "proviso_off": os.environ.get("PROVISO_OFF", ""), "tag": tag}
     PL.jdump(res, os.path.join(work(name), f"result{tag}.json"))
     print(json.dumps({k: res[k] for k in ("project", "universe", "selected", "selected_pct", "selected_time_pct",

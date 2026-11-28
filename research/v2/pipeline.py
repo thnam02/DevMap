@@ -163,11 +163,30 @@ def src_repo():
     return d
 
 
+def plain_checkout(tree):
+    """(2026-11-28) No working-tree-encoding in the harness's trees (the tree's own .git/info/attributes; the project's
+    files unchanged). sphinx gives two test data files `working-tree-encoding=latin-1` whose stored bytes already are
+    latin-1: git cannot convert them on checkout (it writes them unchanged) and, depending on its cached file state,
+    `git status` then shows them as modified, a data change in every pair. Off, files are checked out byte for byte as
+    stored (the same bytes as before) and compared as stored."""
+    p = os.path.join(tree, ".git", "info", "attributes")
+    line = "* -working-tree-encoding"
+    try:
+        cur = open(p).read()
+    except OSError:
+        cur = ""
+    if line not in cur.splitlines():
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "a") as fh:
+            fh.write(("" if not cur or cur.endswith("\n") else "\n") + line + "\n")
+
+
 def make_tree(name, commit):
     d = os.path.join(WORK, "trees", name)
     if not os.path.isdir(os.path.join(d, ".git")):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src_repo(), d], check=True)
+    plain_checkout(d)
     git(d, "checkout", "-q", "-f", commit, check=True)
     git(d, "clean", "-fdqx", "-e", ".dc-engine", "-e", ".tdad")
     return d
