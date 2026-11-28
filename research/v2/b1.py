@@ -450,7 +450,14 @@ def score(sets, extra, universe, plain, truth, ref, edited_tests=()):
     return out
 
 
-def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d):
+def add_missing(sets, missing):
+    """Universe tests the map lacks count as selected by ValueRTS, its traditional variant and its ablation variants."""
+    for t in ("proviso", "traditional", *(f"proviso-{part}" for part in ABLATE)):
+        if missing and isinstance(sets.get(t), set):
+            sets[t] = sets[t] | set(missing)
+
+
+def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d, missing=()):
     if which == "S":
         changed = apply_source(tree, p, c)
         restored = []
@@ -460,6 +467,7 @@ def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d):
     ref, ch = affected(tree, cov, universe)
     apply_to = (lambda t: apply_source(t, p, c)) if which == "S" else (lambda t: apply_full(t, p, c))
     sets, extra = selections(tree, cov, universe, assets, p, apply_to, ch.files or changed)
+    add_missing(sets, missing)
     sel_ref = save_selections(d, which, extra.pop("_raw", {}))
     t = time.time()
     try:
@@ -571,6 +579,27 @@ def use_targets(tree):
     PL.CFG["targets"] = [t for t in want if os.path.exists(os.path.join(tree, t))] or list(want)
 
 
+# (2026-11-29) The universe: tests with an outcome in P's plain run, minus tests failing (or in files failing to
+# collect) at P ("plain"), for every project started after the universe audit (results/UNIVERSE_AUDIT.md: 0 ground-truth
+# errors; the map only ever has extra tests). The projects started before keep the map's universe (tests in the map,
+# same filter: PL.universe_of) until the ValueRTS-only redo. Universe tests the map lacks count as selected by ValueRTS
+# (and its variants); the row lists them (universe_map_missing).
+MAP_UNIVERSE = {"sqlglot", "pygments", "datasette", "loguru", "pvlib", "pylint", "seaborn"}
+
+
+def universe_def(name):
+    return "map" if name in MAP_UNIVERSE else "plain"
+
+
+def universe_at(cov, base, base_fail, how):
+    """(universe, universe tests the map lacks)."""
+    if how == "map":
+        return PL.universe_of(cov, base_fail), []
+    ok = PL.ok_filter(base_fail)
+    u = {n for n in base if ok(n)}
+    return u, sorted(u - set(I.tests_of(cov)))
+
+
 def run_pair(p, c, info, i):
     d = os.path.join(PL.WORK, "b1", c[:12])
     os.makedirs(d, exist_ok=True)
@@ -595,18 +624,20 @@ def run_pair(p, c, info, i):
     workers = max(1, PL.WORKERS // max(1, int(os.environ.get("B1_PAIR_WORKERS", "1"))))
     cov = covmap_at(tree, os.path.join(d, "covmap.json"), p, workers)
     record_s = round(time.time() - t, 1)
-    universe = PL.universe_of(cov, base_fail)
+    how = universe_def(PL.REPO)
+    universe, missing = universe_at(cov, base, base_fail, how)
     avail = tools_available()
     assets, asset_s = prepare_assets(tree, p, i, d, avail)
     row = {"status": "ok", "base_s": base_s, "base_tests": len(base), "base_failing": len(base_fail),
+           "universe_def": how, "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "test_files": len(test_files), "collect_errors": len(broken), "collect_error_files": sorted(broken)[:20], "universe": len(universe), "universe_s": round(sum(plain.get(n, 0)
                                                                                            for n in universe), 2),
            "record_s": record_s, **asset_s, "tools_available": avail}
     try:
-        row["S"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "S", d)
+        row["S"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "S", d, missing)
         if FULL:
             to_parent(tree, p)
-            row["F"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "F", d)
+            row["F"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "F", d, missing)
     finally:
         to_parent(tree, p)
     if info.get("namerts_gt") is not None:   # NameRTS's own ground truth and published selection for this pair
