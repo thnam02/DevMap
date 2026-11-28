@@ -115,6 +115,10 @@ def _merge(row_sc, sc, why):
             else:
                 tools[t] = {**base, **{k: v for k, v in new.items() if k.startswith("skipped_")},
                             "rescored": "SafeR against the new map's reference sets (selection rerun from saved data)"}
+                if t == "tdad":   # re-indexed: matches on count, files and missed tests only
+                    tools[t]["membership_unverified"] = ("the re-indexed selection matched the stored selected count, "
+                                                         "files and missed tests; membership could not be verified "
+                                                         "test by test (the old row kept counts only)")
                 status[t] = "re-scored"
     return tools, status
 
