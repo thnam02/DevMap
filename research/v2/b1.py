@@ -33,6 +33,7 @@ Env: PROVISO_WORK, PROVISO_WORKERS (cores for one map recording), PROVISO_TEST_T
 default 1800 here), B1_FULL (1), B1_ABLATE, B1_RERUNS (3), NAMERTS_HOME, TDAD_SRC, EKSTAP_HOME."""
 from __future__ import annotations
 
+import collections
 import glob
 import hashlib
 import json
@@ -783,6 +784,20 @@ def report(names):
     if not names:
         names = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d))) if os.path.isdir(OUT) else []
     lines = ["# B1: real consecutive history", ""]
+    defs = {}
+    for name in names:
+        for r in rows(name).values():
+            if r.get("status") == "ok":
+                defs.setdefault(name, collections.Counter())[r.get("universe_def", "map")] += 1
+    lines += ["**Universe** (until every project is redone): \"map\" = tests in ValueRTS's map minus tests failing (or in "
+              "files failing to collect) at P; \"plain\" = tests with an outcome in P's plain run, same filter "
+              "(from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: "
+              + "; ".join(f"{n} " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) for n, c in defs.items())
+              + ". The ValueRTS-only redo re-scores every project on the plain-run universe "
+              "(results/UNIVERSE_AUDIT.md).", "",
+              "**TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave "
+              "identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).",
+              ""]
     for name in names:
         rs = list(rows(name).values())
         ok = [r for r in rs if r.get("status") == "ok"]
