@@ -22,8 +22,10 @@ The new row goes to results/b1/<project>/valuerts-<tag>/rows.jsonl (B1b: results
 row stays. Ablation entries (proviso-<part>) and offline re-scores (proviso-<version>) depend on the old map and are left
 out of the new row (valuerts_only.dropped_tools).
 
-  python research/v2/valuerts_only.py b1 PROJECT --tag TAG [--ids ID,ID] [--first N]
-  python research/v2/valuerts_only.py b1b --tag TAG [--ids ID,ID] [--first N]
+  python research/v2/valuerts_only.py b1 PROJECT --tag TAG [--ids ID,ID] [--first N] [--map-from TAG0]
+  python research/v2/valuerts_only.py b1b --tag TAG [--ids ID,ID] [--first N] [--map-from TAG0]
+  (--map-from: take the new map an earlier redo TAG0 recorded for the pair instead of recording, or "stored": the
+   row's own map; for checks only)
   python research/v2/valuerts_only.py compare b1 PROJECT --tag TAG    # new rows against the stored ones, counts
 Env: PROVISO_WORK, PROVISO_WORKERS (cores for one recording)."""
 from __future__ import annotations
@@ -192,8 +194,12 @@ def _universe_fields(new, u_old, old_def, u_new, plain):
                               "only_plain_n": len(u_new - u_old)}
 
 
-def _new_map(d, vd, tree, commit):
-    """(new map, record seconds)."""
+def _new_map(d, vd, tree, commit, map_from):
+    """(new map, record seconds or the redo it was taken from)."""
+    if map_from == "stored":   # a logic check only: the stored row's own map
+        return PL.jload(os.path.join(d, "covmap.json")), "the stored row's map"
+    if map_from:
+        return PL.jload(os.path.join(d, f"valuerts-{map_from}", "covmap.json")), f"map from valuerts-{map_from}"
     t = time.time()
     cov = b1.covmap_at(tree, os.path.join(vd, "covmap.json"), commit, int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
     return cov, round(time.time() - t, 1)
@@ -222,7 +228,7 @@ def _meta(r, tag, dropped, vd, t0, record_s):
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
-def redo_b1(name, tag, ids=None, first=None):
+def redo_b1(name, tag, ids=None, first=None, map_from=None):
     b1.use(name)
     rows = sorted((r for r in b1.rows(name).values() if r.get("status") == "ok"), key=lambda r: r.get("rank", 0))
     if ids:
@@ -247,7 +253,7 @@ def redo_b1(name, tag, ids=None, first=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)   # the snapshot is taken fresh
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        cov_new, record_s = _new_map(d, vd, tree, p)
+        cov_new, record_s = _new_map(d, vd, tree, p, map_from)
         new, dropped = copy.deepcopy(r), set()
         _universe_fields(new, u_old, old_def, u_new, plain)
         with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
@@ -281,7 +287,7 @@ def redo_b1(name, tag, ids=None, first=None):
                for sc in ("S", "F") if sc in new and "rescore_status" in new[sc]}, f"record {record_s} s", flush=True)
 
 
-def redo_b1b(tag, ids=None, first=None):
+def redo_b1b(tag, ids=None, first=None, map_from=None):
     """B1b: the instance's fixed commit rebuilt in a tree of its own without installing (rescore_v232's way: the
     package imports from the tree, which comes first on the path), reference fix reversed as scenario R."""
     import rescore_v232 as RS
@@ -315,7 +321,7 @@ def redo_b1b(tag, ids=None, first=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        cov_new, record_s = _new_map(d, vd, tree, f)
+        cov_new, record_s = _new_map(d, vd, tree, f, map_from)
         new = copy.deepcopy(r)
         _universe_fields(new, u_old, old_def, u_new, plain)
         fix = B.source_part(x["patch"])
@@ -410,8 +416,8 @@ if __name__ == "__main__":
     if a[0] == "compare":
         compare(a[1], a[2], _arg(a, "--tag"))
     elif a[0] == "b1":
-        redo_b1(a[1], _arg(a, "--tag"), ids, _arg(a, "--first"))
+        redo_b1(a[1], _arg(a, "--tag"), ids, _arg(a, "--first"), _arg(a, "--map-from"))
     elif a[0] == "b1b":
-        redo_b1b(_arg(a, "--tag"), ids, _arg(a, "--first"))
+        redo_b1b(_arg(a, "--tag"), ids, _arg(a, "--first"), _arg(a, "--map-from"))
     else:
         sys.exit(__doc__)
