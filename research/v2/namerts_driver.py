@@ -71,6 +71,17 @@ def setup(tree, repo):
         def collect_scoped(project_path, *a, **k):
             return {t for t in orig(project_path, *a, **k) if any(t.startswith(d.rstrip("/") + "/") for d in scope)}
         U.collect_all_heuristic = F.collect_all_heuristic = collect_scoped
+    # (2026-11-28) Test files that fail to collect at the base version (NAMERTS_EXCLUDE, comma-separated, relative to
+    # the tree) are left out of NameRTS's test list: its run is `xargs -a <tests> pytest ...`, and pytest stops the
+    # whole run at a collection error. The same list holds for its initial run and its later selections (both take
+    # their test files from collect_all_heuristic). NameRTS's own logic is unchanged.
+    exclude = {x for x in os.environ.get("NAMERTS_EXCLUDE", "").split(",") if x}
+    if exclude:
+        orig_collect = U.collect_all_heuristic
+
+        def collect_without(project_path, *a, **k):
+            return {t for t in orig_collect(project_path, *a, **k) if t not in exclude}
+        U.collect_all_heuristic = F.collect_all_heuristic = collect_without
     # Test directories: NameRTS recognises test files only under a directory named "tests" or "testing" (with
     # per-project exceptions in its code, e.g. prefect, pandas). NAMERTS_TEST_DIRS adds a project's own name for its
     # test directory (SQLAlchemy: "test"), in the same way.
