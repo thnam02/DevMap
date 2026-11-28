@@ -42,10 +42,10 @@
  {
   "benchmark": "B1",
   "item": "pylint",
-  "done": 31,
+  "done": 35,
   "total": 50,
   "status": "running",
-  "hours_left": 1.9
+  "hours_left": 1.5
  },
  {
   "benchmark": "B1",
@@ -98,10 +98,10 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 235,
+  "done": 259,
   "total": 437,
-  "status": "running (33 skip, 6 error)",
-  "hours_left": 9.1
+  "status": "running (52 skip, 7 error)",
+  "hours_left": 7.6
  },
  {
   "benchmark": "B3",
