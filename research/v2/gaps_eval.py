@@ -13,10 +13,13 @@ a changed data file) to that file's universe tests before the cut to the univers
   gaps_eval.py top3 [PROJECT ...]               ids of the three largest increases per project (GAPS_TAG over g28)
   gaps_eval.py nochange TAG PROJECT             part 4 on one pair of PROJECT -> <PROVISO_WORK>/<project>/gaps/nochange-TAG.json
   gaps_eval.py write [PART ...]                 results/v25/gaps_eval.md from what is there (parts 1-5)
+  gaps_eval.py write6                           Part 6 (GAPS_TAG against GAPS_PREV, every item), replacing only Part 6
 
 Tags: g28 (28cdcbe), g232 (v2.3.2, part 5), and the tool under test's tag, GAPS_TAG (default g5967; g<commit>), with
 <tag>-offti / -offdd / -offcn for testimports / dyndoc / clsnames off. GAPS_LABEL names that commit in the report.
 The 5967dab records (g5967...) stay and are shown beside a later commit's in parts 1 and 2.
+Part 6 compares GAPS_TAG with an earlier commit's tag, GAPS_PREV (label GAPS_PREV_LABEL; GAPS_NOTE says what changed):
+the no-change check, pvlib, the five xarray instances of parts 1-2, and every other item with the reason it differs.
 """
 from __future__ import annotations
 
@@ -26,6 +29,7 @@ import json
 import os
 import re
 import statistics
+import subprocess
 import sys
 import time
 
@@ -43,6 +47,9 @@ PART5 = ("pylint", "b0c50ba7bc")
 TAG = os.environ.get("GAPS_TAG", "g5967")
 LABEL = os.environ.get("GAPS_LABEL", {"g5967": "5967dab"}.get(TAG, TAG[1:]))
 OFF = {"testimports": f"{TAG}-offti", "dyndoc": f"{TAG}-offdd", "clsnames": f"{TAG}-offcn"}
+PREV = os.environ.get("GAPS_PREV", "g64bf9e0")
+PREV_LABEL = os.environ.get("GAPS_PREV_LABEL", PREV[1:])
+NOTE = os.environ.get("GAPS_NOTE", "")
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUT = os.path.join(RES, "v25", "gaps_eval.md")
 
@@ -440,12 +447,13 @@ def _rule(kind, proj, d):
     return ", ".join(out) + (f" (caused by {', '.join(cause)})" if cause else "")
 
 
-def _part4(L):
-    L += [f"## Part 4: no-change check at {LABEL}", "",
+def _part4(L, title=None, full=False):
+    L += [title or f"## Part 4: no-change check at {LABEL}", "",
           "One pair per B1 project, at its parent. (a) A comment appended to one package module the snapshot imports: "
           "import-time values reported (must be 0). (b) Two imports of the same code: computed docstrings that differ.", "",
           "| Project | Pair | Edited module | (a) values reported | (b) values compared | (b) differ | Computed docstrings that differ |",
           "|---|---|---|---|---|---|---|"]
+    reported = {}
     for name in _b1_projects():
         b1.use(name)
         res = PL.jload(os.path.join(PL.WORK, "gaps", f"nochange-{TAG}.json"))
@@ -456,11 +464,19 @@ def _part4(L):
             L.append(f"| {name} | | | error: {res['error']} | | | |")
             continue
         a, b = res.get("a", {}), res.get("b", {})
+        if a.get("values"):
+            reported[name] = a.get("keys", [])
         L.append(f"| {name} | {res['pair'][:10]} | `{a.get('edited')}` | {a.get('values')}"
                  f"{' (' + ', '.join('`' + k + '`' for k in a.get('keys', [])[:4]) + ')' if a.get('values') else ''} | "
                  f"{b.get('values', b.get('error', ''))} | {b.get('differ', '')} | "
                  f"{', '.join('`' + k + '`' for k in b.get('docstrings_differ', [])[:6]) or 'none'} |")
     L.append("")
+    if full and not any(x.endswith("| not run yet | | | | | |") for x in L[-len(_b1_projects()) - 1:]):
+        L += [f"Values reported in (a): {sum(len(v) for v in reported.values())}" + (" (must be 0)." if reported else "."), ""]
+        for name, keys in reported.items():
+            L.append(f"- {name}: " + ", ".join(f"`{k}`" for k in keys))
+        if reported:
+            L.append("")
 
 
 def _part5(L):
@@ -486,7 +502,273 @@ def _part5(L):
     L.append("")
 
 
+# --------------------------------------------------------------------------------------------- part 6
+
+_SRC = {}
+
+
+def _module_src(tree, commit, mod):
+    """(path, source) of module MOD in TREE at COMMIT (else HEAD), by git show; (None, None) when not found."""
+    base = mod.replace(".", "/")
+    for p in (f"{base}.py", f"{base}/__init__.py", f"src/{base}.py", f"src/{base}/__init__.py"):
+        for c in ([commit] if commit else []) + ["HEAD"]:
+            k = (tree, c, p)
+            if k not in _SRC:
+                r = subprocess.run(["git", "-C", tree, "show", f"{c}:{p}"], capture_output=True, text=True)
+                _SRC[k] = r.stdout if r.returncode == 0 else None
+            if _SRC[k] is not None:
+                return p, _SRC[k]
+    return None, None
+
+
+def _doc_kind(tree, commit, key):
+    """What a changed value is: 'value' (not a docstring), 'dataclass' (the docstring of a class the module defines
+    with a dataclass decorator: its signature text), 'docstring' (another computed docstring), or 'docstring, not
+    located' (the module source or the class could not be read)."""
+    if not key.endswith(".__doc__"):
+        return "value"
+    mod, _, q = key.partition(":")
+    path = q[: -len(".__doc__")].split(".")
+    if not (tree and os.path.isdir(tree)):
+        return "docstring, not located"
+    # the first name is defined in MOD or imported into it (a package re-export): follow up to 3 imports
+    for _ in range(4):
+        mpath, src = _module_src(tree, commit, mod)
+        try:
+            t = ast.parse(src) if src else None
+        except (SyntaxError, ValueError):
+            t = None
+        if t is None:
+            return "docstring, not located"
+        top, nxt, stars = {}, None, []
+        for n in t.body:
+            if isinstance(n, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                top[n.name] = n
+            elif isinstance(n, ast.Assign):
+                for tg in n.targets:
+                    if isinstance(tg, ast.Name):
+                        top.setdefault(tg.id, n)
+            elif isinstance(n, ast.ImportFrom):
+                if n.level:   # relative: from the package (MOD itself when it is a package's __init__)
+                    pkg = mod.split(".")
+                    pkg = pkg[: len(pkg) - n.level + (1 if mpath.endswith("/__init__.py") else 0)]
+                    base = ".".join(pkg + ([n.module] if n.module else []))
+                else:
+                    base = n.module or ""
+                for a in n.names:
+                    if a.name == "*":
+                        stars.append(base)
+                    elif (a.asname or a.name) == path[0]:
+                        nxt = (base, a.name)
+        node = top.get(path[0])
+        if node is None and nxt:
+            mod, path = nxt[0], [nxt[1]] + path[1:]
+            continue
+        if node is None:
+            for s in stars[:12]:   # a star import (seaborn/__init__.py: from .relational import *)
+                k = _doc_kind(tree, commit, f"{s}:{'.'.join(path)}.__doc__")
+                if k != "docstring, not located":
+                    return k
+            return "docstring, not located"
+        if isinstance(node, ast.ClassDef) and len(path) == 1:
+            for d in node.decorator_list:
+                f = d.func if isinstance(d, ast.Call) else d
+                if (f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")) == "dataclass":
+                    return "dataclass"
+        return "docstring"
+    return "docstring, not located"
+
+
+def _tree6(kind, proj, r):
+    if kind == "b1b":
+        return os.path.join(PL.BASE_WORK, f"b1b-{proj}", "trees", f"rs-{TAG}"), r.get("base_commit")
+    b1.use(proj)
+    return os.path.join(PL.WORK, "trees", f"rs-{TAG}"), r.get("parent")
+
+
+def _deltas6():
+    out = []
+    for kind, proj, r, sc, fa, fb, d in RS.items(PREV, TAG, _b1_projects()):
+        A, Bv = fa[sc], fb[sc]
+        x = {"kind": kind, "proj": proj, "id": r["id"], "sc": sc}
+        if "error" in A or "error" in Bv:
+            out.append({**x, "error": (A.get("error") or Bv.get("error"))[:160]})
+            continue
+        U, plain = RS._universe(d)
+        truth = r[sc].get("failing", [])
+        ed = A.get("edited_test_files", [])
+        sa, seta = _score(A, U, plain, truth, ed)
+        sb, setb = _score(Bv, U, plain, truth, ed)
+        t = (r[sc].get("tools") or {})
+        g232 = t.get("proviso-v2.3.2") or t.get("proviso") or {}
+        lost232 = None
+        if g232 and "error" not in g232 and not g232.get("did_not_run"):
+            lost232 = sorted((set(truth) & set(U)) - set(g232.get("missed", [])) - setb)
+        ka, kb = set(A.get("keys") or []), set(Bv.get("keys") or [])
+        x.update(n=len(U), same=seta == setb, selP=sa["selected"], selT=sb["selected"],
+                 dtests=_pct(sb["selected"] - sa["selected"], len(U)),
+                 lost=sorted(set(truth) & set(U) & seta - setb), lost232=lost232,
+                 gone=sorted(ka - kb), new=sorted(kb - ka),
+                 cf=(A.get("changed_functions"), Bv.get("changed_functions")))
+        if not x["same"]:
+            tree, commit = _tree6(kind, proj, r)
+            x["kinds"] = {k: _doc_kind(tree, commit, k) for k in x["gone"] + x["new"]}
+        out.append(x)
+    return out
+
+
+def _why6(d):
+    """The reason an item differs, and whether the fingerprint change explains it: every value that went is a computed
+    docstring (a dataclass signature docstring, now excluded, or another computed docstring: only its address was
+    stripped, so only an address can have made it differ) and no value came."""
+    k = d.get("kinds", {})
+    parts = []
+    if d["gone"]:
+        parts.append(f"values only at {PREV_LABEL}: " + ", ".join(f"`{v}` ({k.get(v)})" for v in d["gone"][:8])
+                     + (f" and {len(d['gone']) - 8} more" if len(d["gone"]) > 8 else ""))
+    if d["new"]:
+        parts.append(f"values only at {LABEL}: " + ", ".join(f"`{v}` ({k.get(v)})" for v in d["new"][:8])
+                     + (f" and {len(d['new']) - 8} more" if len(d["new"]) > 8 else ""))
+    cf = d.get("cf") or (None, None)
+    if cf[0] != cf[1]:
+        parts.append(f"changed functions {cf[0]} -> {cf[1]}")
+    if not parts:
+        return False, "same import-time values; the selection differs for another reason (not explained by the change)"
+    ok = (bool(d["gone"]) and not d["new"] and cf[0] == cf[1]
+          and all(k.get(v) in ("dataclass", "docstring") for v in d["gone"]))
+    return ok, "; ".join(parts)
+
+
+def _item_lines6(L, ds):
+    for d in sorted(ds, key=lambda x: (x["kind"], x["proj"], -abs(x["dtests"]))):
+        ok, why = _why6(d)
+        L.append(f"- {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: {d['selP']} -> {d['selT']} ({d['dtests']:+}% tests); "
+                 f"{'explained' if ok else 'NOT explained'}: {why}")
+
+
+def _part6(L):
+    L += [f"## Part 6: {LABEL} against {PREV_LABEL}", "",
+          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/gaps_eval.py write6` (tag `{TAG}` "
+          f"against `{PREV}`). {NOTE + ' ' if NOTE else ''}Same scoring as above (selection only, saved maps, "
+          "`PROVISO_OFF=mprecord`, whole-file entries expanded); its own tree and base snapshot cache.", ""]
+    ds = _deltas6()
+    ok = [d for d in ds if "error" not in d]
+    lost = [d for d in ok if d["lost"]]
+    lost232 = [d for d in ok if d.get("lost232")]
+    n232 = sum(1 for d in ok if d.get("lost232") is not None)
+    L += [f"**Failing tests lost against {PREV_LABEL}: {sum(len(d['lost']) for d in lost)}**" + (" (blocker)" if lost else "") + ".",
+          f"**Failing tests lost against v2.3.2 (the rows' own v2.3.2 column, {n232} items): "
+          f"{sum(len(d['lost232']) for d in lost232)}**" + (" (blocker)" if lost232 else "") + ".", ""]
+    for d in lost:
+        L.append(f"- BLOCKER vs {PREV_LABEL} {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost"]))
+    for d in lost232:
+        L.append(f"- BLOCKER vs v2.3.2 {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost232"][:5]))
+    if lost or lost232:
+        L.append("")
+    _part4(L, f"### 6.1 No-change check at {LABEL}", full=True)
+
+    pv = [d for d in ds if d["kind"] == "b1" and d["proj"] == "pvlib"]
+    pvok = [d for d in pv if "error" not in d]
+    diff = [d for d in pvok if not d["same"]]
+    L += [f"### 6.2 pvlib, every item, against {PREV_LABEL}", ""]
+    if not pv:
+        L += ["Not run yet.", ""]
+    else:
+        L += [f"{len(pv)} items: {len(pvok) - len(diff)} identical, {sum(1 for d in diff if d['selT'] < d['selP'])} smaller, "
+              f"{sum(1 for d in diff if d['selT'] > d['selP'])} larger, "
+              f"{sum(1 for d in diff if d['selT'] == d['selP'])} the same size with other tests, {len(pv) - len(pvok)} errors.", ""]
+        _item_lines6(L, diff)
+        for d in pv:
+            if "error" in d:
+                L.append(f"- {d['id'][:12]} {d['sc']}: error: {d['error']}")
+        L.append("")
+
+    L += [f"### 6.3 The five xarray instances of parts 1 and 2", "",
+          f"| Instance | {PREV_LABEL} selected | {LABEL} selected | Check | Failing tests missed {PREV_LABEL} / {LABEL} |",
+          "|---|---|---|---|---|"]
+    rows = _b1b_rows()
+    for i in list(PART1) + PART2:
+        r = rows.get(i)
+        if not r:
+            L.append(f"| {i} | not in the B1b rows | | | |")
+            continue
+        U, plain = RS._universe(_b1b_dir(r))
+        truth = (r.get("R") or {}).get("failing", [])
+        cs = [_cell(_b1b_rec(t, i).get("R"), U, truth, plain, []) for t in (PREV, TAG)]
+        sel = ["not run" if c is None else ("error" if "error" in c else f"{c['selected']} ({_pct(c['selected'], len(U))}%)")
+               for c in cs]
+        c = cs[1]
+        chk = ""
+        if c and "error" not in c and i in PART1:
+            want = PART1[i]
+            target = [want] if "::" in want else sorted(n for n in U if n.split("::", 1)[0] == want)
+            hit = len(set(target) & c["set"])
+            need = "test_docs selected" if "::" in want else f"{len(target)} of {len(target)}"
+            chk = (f"`{want.split('::')[-1]}` {'selected' if hit else 'NOT selected'}" if "::" in want
+                   else f"{hit} of {len(target)} target tests") + (" (ok)" if hit == len(target) else f" (FAILED: want {need})")
+        mi = " / ".join("" if not x or "error" in x else str(len(x["missed"])) for x in cs)
+        L.append(f"| {i} | {sel[0]} | {sel[1]} | {chk} | {mi} |")
+    L.append("")
+
+    rest = [d for d in ds if not (d["kind"] == "b1" and d["proj"] == "pvlib")]
+    L += [f"### 6.4 Every other project, against {PREV_LABEL}", "",
+          "An item may differ only where a computed docstring with an address or a dataclass signature docstring was "
+          "involved: every value only at the earlier commit is a computed docstring and no value is new. A dataclass "
+          "is read from the module source (a class with a `dataclass` decorator); for another computed docstring the "
+          "address is inferred, since stripping addresses is the only change to its fingerprint.", "",
+          "| Set | Project | Items | Identical | Smaller | Larger | Same size, other tests | Errors | Explained | Not explained |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    by = {}
+    for d in rest:
+        by.setdefault((d["kind"], d["proj"]), []).append(d)
+    bad = []
+    for (kind, proj), Ls in sorted(by.items()):
+        o = [d for d in Ls if "error" not in d]
+        df = [d for d in o if not d["same"]]
+        ex = [d for d in df if _why6(d)[0]]
+        bad += [d for d in df if not _why6(d)[0]]
+        L.append(f"| {kind} | {proj} | {len(Ls)} | {len(o) - len(df)} | {sum(1 for d in df if d['selT'] < d['selP'])} | "
+                 f"{sum(1 for d in df if d['selT'] > d['selP'])} | {sum(1 for d in df if d['selT'] == d['selP'])} | "
+                 f"{len(Ls) - len(o)} | {len(ex)} | {len(df) - len(ex)} |")
+    L.append("")
+    dif = [d for d in rest if "error" not in d and not d["same"]]
+    if dif:
+        L += ["Items that differ:", ""]
+        _item_lines6(L, dif)
+        L.append("")
+    errs = [d for d in rest if "error" in d]
+    for d in errs:
+        L.append(f"- error: {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: {d['error']}")
+    if errs:
+        L.append("")
+    print(f"part6: lost vs {PREV}: {sum(len(d['lost']) for d in lost)}; vs v2.3.2: {sum(len(d['lost232']) for d in lost232)}; "
+          f"pvlib differ {len(diff)}; others differ {len(dif)}, not explained {len(bad)}", flush=True)
+
+
+def _tail6():
+    try:
+        old = open(OUT).read()
+    except OSError:
+        return ""
+    i = old.find("\n## Part 6")
+    return "" if i < 0 else old[i + 1:]
+
+
+def write6():
+    L = []
+    _part6(L)
+    try:
+        old = open(OUT).read()
+    except OSError:
+        old = ""
+    i = old.find("\n## Part 6")
+    head = old if i < 0 else old[:i]
+    open(OUT, "w").write((head.rstrip("\n") + "\n\n" if head.strip() else "") + "\n".join(L).rstrip("\n") + "\n")
+    print("\n".join(L[:60]))
+
+
 def write(parts=None):
+    tail = _tail6()
     parts = set(parts or ["1", "2", "3", "4", "5"])
     L = [f"# gaps_eval: v2.5-dev {LABEL} (the B1b gaps) against 28cdcbe", "",
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/gaps_eval.py write` (tag `{TAG}`). "
@@ -502,7 +784,7 @@ def write(parts=None):
     if "5" in parts:
         _part5(L)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, "w").write("\n".join(L) + "\n")
+    open(OUT, "w").write("\n".join(L) + "\n" + ("\n" + tail if tail else ""))   # a Part 6 already there is kept
     print("\n".join(L[:40]))
 
 
@@ -518,6 +800,8 @@ def main():
         nochange(a[1], a[2])
     elif a[0] == "write":
         write(a[1:] or None)
+    elif a[0] == "write6":
+        write6()
     else:
         sys.exit(__doc__)
 
