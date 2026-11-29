@@ -8,6 +8,7 @@ Selections of `v25` against the stored `v232k` ones, from each item's saved map 
 | b1 | loguru | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1 | pvlib | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1 | pygments | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | pylint | 100 | 100 | 0 | 0 | 0 | 4 | 4 | 0 |
 | b1 | sqlglot | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | mwaskom__seaborn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | pallets__flask | 10 | 6 | 4 | 0 | 299 | 0 | 0 | 0 |
@@ -29,10 +30,11 @@ Records replaced by a rerun of the same item; the old record is kept, the tables
 | v25 | 47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd | S: 155, 155, None; F: 157, 155, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 | v25 | 5be6b7f7a02f6cff8125b6b49bc5f8eef654f939 | S: 18, 18, None; F: 19, 18, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 
-## Blockers: a confirmed failing test not selected by v25 (1)
+## Blockers: a confirmed failing test not selected by v25 (2)
 
 | Set | Project | Pair | Scenario | Failing tests not selected | Values reported by the old comparison only |
 |---|---|---|---|---|---|
+| b1 | pylint | b0c50ba7bc | F | `tests/test_functional.py::test_functional[alternative_union_syntax_error]`, `tests/test_functional.py::test_functional[deprecated_methods_py39]`, `tests/test_functional.py::test_functional[deprecated_module_py39]`, `tests/test_functional.py::test_functional[deprecated_module_py39_earlier_pyversion]` | - |
 | b1b | pydata__xarray | pydata__xa | R | `xarray/tests/test_duck_array_ops.py::test_docs` | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` |
 
 ## Items whose selection differs (77)
