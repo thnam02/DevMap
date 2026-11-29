@@ -245,6 +245,10 @@ def write():
          "at the parent with each setting and replace those files' records in a copy of the stored map (part B, "
          "whole-file variant). The three maps are scored with the same selection code (this checkout's) against the "
          "row's confirmed failures. Selection only, no test run for scoring. `research/v2/mpshare_eval.py`.", ""]
+    sup = glob.glob(os.path.join(PL.BASE_WORK, "*", "v25", "mpshare", "superseded", "*.json"))
+    if sup:
+        L += [f"{len(sup)} pairs were rerun after being frozen during run (old records kept in v25/mpshare/superseded/). "
+              "The freezes were caused by a guard that counted page cache, not by memory pressure.", ""]
     blockers = []
     for name in ("sqlglot", "loguru"):
         b1.use(name)
