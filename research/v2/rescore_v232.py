@@ -277,6 +277,31 @@ def compare(a, b, projects):
     return stats, gains, diffs, sanity
 
 
+def _superseded(*tags):
+    """Report lines for records replaced by a rerun: the old record is kept in rescore/<tag>/superseded/ with a
+    'superseded' entry {at, reason, replaced_by}; the table above uses the new record."""
+    root = os.environ.get("PROVISO_WORK") or PL.WORK
+    rows = []
+    for tag in tags:
+        for f in sorted(glob.glob(os.path.join(root, "rescore", tag, "superseded", "*.json"))
+                        + glob.glob(os.path.join(root, "*", "rescore", tag, "superseded", "*.json"))):
+            d = PL.jload(f, {})
+            sup = d.get("superseded") or {}
+            old = {sc: (d[sc].get("n_raw"), len(d[sc].get("sel") or []), d[sc].get("reason"))
+                   for sc in ("S", "F", "R") if isinstance(d.get(sc), dict)}
+            rows.append((tag, d.get("id", os.path.basename(f))[:40], old, sup.get("reason", ""), sup.get("replaced_by", "")))
+    if not rows:
+        return []
+    L = [f"## Superseded records ({len(rows)})", "",
+         "Records replaced by a rerun of the same item; the old record is kept, the tables use the new one.", "",
+         "| Tag | Item | Old record (scenario: n_raw, selected in the universe, reason) | Why superseded | Replaced by |",
+         "|---|---|---|---|---|"]
+    for t, i, old, why, by in rows:
+        o = "; ".join(f"{sc}: {v[0]}, {v[1]}, {v[2]!r}" for sc, v in old.items())
+        L.append(f"| {t} | {i} | {o} | {why} | {by} |")
+    return L + [""]
+
+
 def vreport(a, b, projects, out, title):
     """Selections of tag b against tag a, per item: identical or not; tests added/removed; the import-time values
     behind a difference; every confirmed failing test still selected by b (else a blocker)."""
@@ -321,8 +346,9 @@ def vreport(a, b, projects, out, title):
         L.append(f"| {kind} | {proj} | {st['items']} | {st['identical']} | {st['differ']} | {st['added']} | "
                  f"{st['removed']} | {st['missed_a']} | {st['missed_b']} | {st['errors']} |")
     L += ["", f"Reproduction ({a} recomputed = the row's stored v2.3.2 size): {len(sanity)} mismatches"
-          + (f": {sanity[:10]}" if sanity else ""), "",
-          f"## Blockers: a confirmed failing test not selected by {b} ({len(blockers)})", ""]
+          + (f": {sanity[:10]}" if sanity else ""), ""]
+    L += _superseded(a, b)
+    L += [f"## Blockers: a confirmed failing test not selected by {b} ({len(blockers)})", ""]
     if blockers:
         L += ["| Set | Project | Pair | Scenario | Failing tests not selected | Values reported by the old comparison only |",
               "|---|---|---|---|---|---|"]
