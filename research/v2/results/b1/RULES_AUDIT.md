@@ -2,7 +2,7 @@
 
 Selection only, from the saved maps of every finished B1 pair (scenarios S and F) and every B1b instance; scored against the confirmed failures in the rows (b1.score: the selection within the item's universe, plus the tests of edited test files in F). Frozen Proviso v2.3.2 (src/ unchanged). `research/v2/rules_audit.py`.
 
-Reproduction: 591 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 591; 0 do not and are left out.
+Reproduction: 723 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 723; 0 do not and are left out.
 
 ## A. Why the full suite ran
 
@@ -12,8 +12,8 @@ Table 1: per reason. 'Off' is the selection with the fallback that matches the r
 
 | Reason | Items | Median % time, on | Switch | Median % time, off | Median % tests, off | Failing tests missed with it off |
 |---|---|---|---|---|---|---|
-| no fallback reason (reason field empty: a selection over 90% of time) | 78 | 98.6 | (none) | - | - | - |
-| 90% shortcut (edited functions reach most test time) | 45 | 100.0 | (none) | - | - | - |
+| no fallback reason (reason field empty: a selection over 90% of time) | 119 | 98.5 | (none) | - | - | - |
+| 90% shortcut (edited functions reach most test time) | 65 | 100.0 | (none) | - | - | - |
 | config file changed | 10 | 100.0 | config | 10.6 | 6.9 | 17 |
 | data file with no record | 7 | 100.0 | data | 1.1 | 0.2 | 0 |
 
@@ -21,7 +21,7 @@ Every fallback switched off alone, on all these items (not only the matching rea
 
 | Switch | Items where it changes the selection | Median % time off (those items) | Failing tests missed off |
 |---|---|---|---|
-| newfiles | 4 | 100.0 | 0 |
+| newfiles | 7 | 100.0 | 0 |
 | config | 7 | 0.2 | 17 |
 | data | 12 | 46.0 | 0 |
 | syntax | 0 | 0.0 | 0 |
@@ -92,40 +92,52 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | hints | mwaskom__seaborn | 21 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pallets__flask | 10 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pvlib | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| hints | pydata__xarray | 48 | 0 | +0.00 | +0.00 | 1 | 1 | |
+| hints | pydata__xarray | 107 | 1 | +8.30 | +6.11 | 2 | 2 | |
 | hints | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | sqlglot | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | datasette | 104 | 10 | +0.17 | +0.31 | 0 | 0 | |
 | docs | loguru | 100 | 21 | +63.13 | +53.04 | 0 | 0 | |
 | docs | mwaskom__seaborn | 21 | 2 | +0.72 | +2.01 | 0 | 0 | |
 | docs | pallets__flask | 10 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | pvlib | 100 | 24 | +4.35 | +2.67 | 0 | 0 | |
-| docs | pydata__xarray | 48 | 4 | +0.25 | +0.09 | 1 | 1 | |
+| docs | pydata__xarray | 107 | 5 | +0.24 | +0.08 | 2 | 2 | |
 | docs | pygments | 104 | 2 | +3.22 | +2.80 | 0 | 0 | |
+| docs | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| docs | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| docs | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | sqlglot | 104 | 6 | +2.23 | +68.50 | 0 | 0 | |
 | callers | datasette | 104 | 4 | +0.06 | +0.00 | 0 | 0 | |
 | callers | loguru | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | callers | mwaskom__seaborn | 21 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | callers | pallets__flask | 10 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | callers | pvlib | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| callers | pydata__xarray | 48 | 16 | +83.71 | +70.36 | 1 | 0 | |
+| callers | pydata__xarray | 107 | 38 | +82.64 | +64.69 | 2 | 0 | |
 | callers | pygments | 104 | 5 | +1.21 | +0.05 | 0 | 0 | |
+| callers | pylint-dev__pylint | 34 | 5 | +4.03 | +0.09 | 0 | 0 | |
+| callers | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| callers | sphinx-doc__sphinx | 32 | 9 | +7.97 | +3.70 | 0 | 0 | |
 | callers | sqlglot | 104 | 4 | +11.71 | +4.64 | 0 | 0 | |
 | bindings | datasette | 104 | 10 | +7.77 | +0.58 | 0 | 0 | |
 | bindings | loguru | 100 | 2 | +64.51 | +50.94 | 0 | 0 | |
 | bindings | mwaskom__seaborn | 21 | 1 | +20.23 | +0.09 | 0 | 0 | |
 | bindings | pallets__flask | 10 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | bindings | pvlib | 100 | 10 | +98.25 | +98.48 | 0 | 0 | |
-| bindings | pydata__xarray | 48 | 8 | +49.46 | +40.95 | 1 | 0 | |
+| bindings | pydata__xarray | 107 | 16 | +40.96 | +38.37 | 2 | 0 | |
 | bindings | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| bindings | pylint-dev__pylint | 34 | 8 | +2.08 | +0.10 | 0 | 0 | |
+| bindings | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| bindings | sphinx-doc__sphinx | 32 | 3 | +10.84 | +3.55 | 0 | 0 | |
 | bindings | sqlglot | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 
 Verdicts (nothing deleted):
 
-- hints: no measured effect (changes the selection in no item): candidate to delete
-- docs: keep: switching it off costs +4.02 points of median % time over 69 items
-- callers: keep: switching it off changes the missed count (1)
-- bindings: keep: switching it off changes the missed count (1)
+- hints: keep: switching it off costs +6.11 points of median % time over 1 items
+- docs: keep: switching it off costs +3.55 points of median % time over 70 items
+- callers: keep: switching it off changes the missed count (2)
+- bindings: keep: switching it off changes the missed count (2)
 
 ## D. The pydantic special case (datasette, v2.3.2 baseline)
 
@@ -133,8 +145,8 @@ No-change check (ValueRTS's base snapshot of the unchanged parent against a snap
 
 ## Summary
 
-1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (78 items); switching its fallback off never lost a failing test.
+1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (119 items); switching its fallback off never lost a failing test.
 2. Fallbacks: switching one off lost 17 failing test(s) over all items (config).
 3. Share of suite time in always-selected tests: sqlglot 15.8%; pygments 0.1%; loguru 22.9%; datasette 7.8%; pvlib 0.0%.
-4. Precision rules: keep: docs, callers, bindings; no measured effect: hints.
+4. Precision rules: keep: hints, docs, callers, bindings.
 5. pydantic case (datasette, v2.3.2): values that differ with no change, per pair: 0, 0, 0 (expected 0).
