@@ -1,6 +1,6 @@
 # gaps_eval: v2.5-dev 5967dab (the two B1b gaps closed) against 28cdcbe
 
-Written 2026-11-29 07:26Z by `research/v2/gaps_eval.py write`. Selection only, from the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its own tree and base snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests before scoring.
+Written 2026-11-29 07:55Z by `research/v2/gaps_eval.py write`. Selection only, from the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its own tree and base snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests before scoring.
 
 ## Part 1: the two misses
 
