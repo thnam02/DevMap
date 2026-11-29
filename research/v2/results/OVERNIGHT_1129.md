@@ -174,3 +174,10 @@ The single missed test behind the `callers` and `bindings` verdicts is in xarray
 - **The WSL restart is cancelled.** B1 sympy goes on with its next pairs; the side queue (gaps_eval 1-2 first), the
   EkstaP rerun and the RQ2 ablation are running again. `.wslconfig` keeps memory=28GB for the next restart; the helper
   `C:\Users\Admin\proviso-restart\restart_wsl.ps1` is kept, not run.
+- **RQ2 ablation gate (07:31Z).** Its gate only waited for B1 to end (about 30 h with sympy). It existed to leave B1 the
+  CPU: `b1_ablate_rows.py` runs "only while another job has yielded the CPU", and `post_runner.sh` ablates only projects
+  B1 has moved past, so B1 never writes those rows, and each project has its own venv (sympy is ablated last). Nothing
+  else is shared, so the gate is now the side lanes' rule: the ablation runs in the side slice (2 CPUs in all, nice 19,
+  6 GiB), while the guard has not paused side lanes (MemAvailable above 6 GB) and load1 is under 10
+  (`post_runner2.sh`). Its unit keeps the name `ablation`, so the pylint steps of Task 3 and gaps_eval still wait for it
+  (its pylint sync writes the pylint venv).
