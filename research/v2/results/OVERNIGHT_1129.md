@@ -159,3 +159,17 @@ The single missed test behind the `callers` and `bindings` verdicts is in xarray
   selection cut away by `set(sel) & universe`; the only ValueRTS misses in B1/B1b are that row and xarray-4758/-4911)
   and `results/v25/MPSHARE_COMPLETENESS.md` (15 of the 16 functions are import-time code; `optimizer/__init__.py:50`
   `__getattr__` is not, and is covered for test_optimize by the session fixture record).
+
+## 9. 07:15Z: restart cancelled; the guard now measures MemAvailable
+
+- **The old guard measured the wrong thing.** It compared app.slice `memory.current` with 21 GB; that counts reclaimable
+  page cache. At 07:14Z it read 21958 MB while MemAvailable was 11090 MB (slice minus file cache: 13188 MB).
+- **None of the 19 freezes today happened under real pressure.** From the per-minute load log (`free` "used" =
+  MemTotal - MemAvailable on procps-ng 4.0.4), MemAvailable during the freeze windows never fell below 7433 MB; the
+  lowest of the day was 7433 MB at 04:26:17Z, inside the 03:57Z freeze. Most freezes had 13-16 GB available.
+- **New guard (MemAvailable):** side lanes pause below 4 GB available and resume above 6 GB; freeze only below 2 GB,
+  items in flight marked "frozen during run" as before. Under these thresholds none of today's pauses or freezes would
+  have happened.
+- **The WSL restart is cancelled.** B1 sympy goes on with its next pairs; the side queue (gaps_eval 1-2 first), the
+  EkstaP rerun and the RQ2 ablation are running again. `.wslconfig` keeps memory=28GB for the next restart; the helper
+  `C:\Users\Admin\proviso-restart\restart_wsl.ps1` is kept, not run.
