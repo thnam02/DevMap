@@ -432,6 +432,10 @@ def report():
                   f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", ""]
         lines += tool_table(inc, f"Main table: the {len(inc)} included instances.")
         # (2026-11-29) a project's "0 missed" never stands without the misses in the instances the rule excludes
+        frz = glob.glob(os.path.join(PL.BASE_WORK, f"b1b-{repo}", "ekfix", "superseded", "*.json"))
+        if frz:
+            lines += [f"EkstaP rerun: {len(frz)} instances were rerun after being frozen during run (old records kept in "
+                      "ekfix/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.", ""]
         exc = [r for r in ok if r not in inc]
         miss = {}
         for r in exc:
