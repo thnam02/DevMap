@@ -83,7 +83,7 @@ def pairs(name):
             if old.get("blockers"):
                 sys.exit(f"stopped: blocker recorded in {f}")
             continue
-        ME.wait_load()
+        ME.wait_load(r["id"])
         t0 = time.time()
         p, c = r["parent"], r["id"]
         d = os.path.join(PL.WORK, "b1", c[:12])
@@ -197,7 +197,7 @@ def complete():
     b1.use_targets(tree)
     work = os.path.join(PL.WORK, "v25", "mpshare-complete")
     os.makedirs(work, exist_ok=True)
-    ME.wait_load()
+    ME.wait_load("complete:record")
     m, secs = record_files(tree, os.path.join(work, "file.default.json"), ["tests/test_optimizer.py"], "")
     groups = groups_of(m)
     res = {"parent": p, "record_s": secs, "groups": groups, "tests": []}
@@ -209,7 +209,7 @@ def complete():
     fx = m.get("__fixtures__") or {}
     try:
         for n in chosen:
-            ME.wait_load()
+            ME.wait_load(f"complete:{n}")
             key = n.rsplit("::", 1)[1]
             ni = f"{HELPER}::TestInProcess::{key}"
             mi, s2, pr = ME.run_pytest(tree, os.path.join(work, f"{key}.inproc.json"), [ni])
