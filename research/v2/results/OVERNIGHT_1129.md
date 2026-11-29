@@ -1,11 +1,20 @@
 # Overnight run 2026-11-28/29: morning summary
 
-Written 2026-11-29 02:05Z. Frozen src untouched; no running job interrupted mid-pair; no environment changed; commits are
-one file with one reason each, as thnam02.
+Written 2026-11-29 02:05Z; section 1 and 4 updated 06:00Z. Frozen src untouched; no environment changed; commits are one
+file with one reason each, as thnam02. One exception to "no running job interrupted mid-pair": the Task 3 stop at 05:12Z
+(below) stopped two Task 3 selection units mid-item; they write per item, so nothing partial was stored.
 
 ## 1. Stop conditions
 
-**None hit.**
+**One hit, at 05:12Z: Task 3 reproduction mismatch. Cause found: not the tool. Task 3 lane stopped, waiting for you.**
+- **What.** B1b sphinx-doc__sphinx-8719, scenario R: stored v2.3.2 selection 1113 tests, recomputed (`v232k`) 1452 = all, reason "could not compare import-time state", 1783 s.
+- **Cause.** The side-slice memory guard froze every side unit 03:57:29Z-04:27:05Z (slice 21.7 GB while B1 sympy's three workers grew). This item's import-time snapshot was running and its 300 s timeout expired while frozen, so the tool took its safe fallback (select all). The side log has no line at all in that window.
+- **Re-check.** The same item alone, same frozen tool, separate tag `diag-8719-v232k` (stored record kept): 1113 in the universe (n_raw 1256, 9.0 s) = the stored row. v2.5 gave 359 for it at 02:47Z, normally.
+- **Effect of the stop.** pvlib v2.5 stopped at 36 of 50 pairs, the B1b v2.5 top-up at 218 of 270; pylint not started. `results/v25/volatile_rescore.md` (13f4e09) still lists this one mismatch, unexplained there.
+- **Also in flight during the freeze (results look normal, not proven unaffected).** Part 1 sqlglot pair 45 (2523 s); EkstaP rerun pydata__xarray-4419 (pytest 38 min).
+- **Question.** Freezing a unit while a timed step runs turns into a timeout. Should the guard pause timed work differently? Written down, not acted on.
+
+**Earlier, not stops:**
 - **Task 3 alarm at 22:48Z (not a stop).** The flagged test was B1b pydata__xarray-4911 `test_docs`, which v2.3.2 misses too, so v2.5 lost nothing that v2.3.2 selected. The watcher now stops only on a failing test that v2.3.2 selected and v2.5 did not. The lane was resumed; the cut instance had written nothing.
 - **The two ValueRTS misses in B1b (pydata__xarray-4758, -4911).** They are pre-existing, in instances excluded by the inclusion rule, and now diagnosed: `results/b1b/MISS_DIAGNOSIS.md`.
 - **The one pre-existing B1 miss.** pylint b0c50ba7bc, scenario F, 4 failing tests. It predates the run.
@@ -49,7 +58,7 @@ Failing tests lost by v2.5: **0** (no blocker). loguru not started.
 | B1b (partial) | xarray | 106 | 68 | 38 (only removals: the run-varying lock values) | 0 (2 misses shared with v2.3.2) |
 
 - pvlib and pylint follow after B1b.
-- Reproduction of the stored v2.3.2 selections: **0 mismatches**.
+- Reproduction of the stored v2.3.2 selections: 0 mismatches at 02:05Z; 1 at 05:12Z (sphinx-doc__sphinx-8719, the guard freeze, see section 1; re-check reproduces the stored 1113).
 
 ## 5. Task 4: rules audit, verdict per rule (sqlglot, pygments, loguru, datasette, pvlib, B1b partial)
 
