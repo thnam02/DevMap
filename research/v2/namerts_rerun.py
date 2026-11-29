@@ -132,6 +132,8 @@ def main():
         if os.path.exists(out):
             continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
+        import sidegate   # waits here, between instances, while the memory guard pauses side lanes
+        sidegate.gate(i)
         res = one(r, meta, envs)
         PL.jdump(res, out)
         old = (r["R"]["tools"].get(TOOL) or {})
