@@ -241,7 +241,7 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
             if id(v) in clock_alias:
                 return clock_alias[id(v)]
             r = f"fn:{v.__module__}.{v.__qualname__};"
-            if DYNDOC and dynamic_doc(v):
+            if DYNDOC and id(v) not in doc_apart and dynamic_doc(v):
                 r += "doc:" + sha(v.__doc__) + ";"
             # a wrapper made at import (functools.wraps gives it the wrapped function's name, so its code's own name
             # differs): like a lambda or closure, the values it carries (deprecated(since=...)) are part of its state
@@ -497,8 +497,21 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
     # `DataArray.sum.__doc__` from a module-level template) changes with the values it is built from, and a test can
     # read it: it is import-time state. A function's docstring is computed if it is not the literal in its own code
     # (or in the code it wraps); a class's, if its lines are not in the module's source.
+    # A computed docstring of a module-level function or a class attribute gets a key of its own
+    # ("pkg.mod:Cls.method.__doc__"): what reads it is code that reads docstrings, not every user of the method.
     DYNDOC = os.environ.get("DC_DYNDOC", "1") != "0"
     src_text: dict = {}
+    doc_apart: set = set()
+
+    def doc_key(key, v):
+        f = v
+        if isinstance(f, (classmethod, staticmethod)):
+            f = f.__func__
+        elif isinstance(f, property):
+            f = f.fget
+        if DYNDOC and isinstance(f, types.FunctionType) and dynamic_doc(f):
+            doc_apart.add(id(f))
+            out[key + ".__doc__"] = sha(f.__doc__)
 
     def dynamic_doc(f) -> bool:
         d = f.__doc__
@@ -549,6 +562,7 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
             key = f"{modname}:{prefix}.{k}"
             mode["pyd"] = k.startswith("__pydantic_")   # a model's schema, validator, serializer, decorators
             try:
+                doc_key(key, v)
                 out[key] = one(v)
                 tree_of(key, v)
             finally:
@@ -578,6 +592,7 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
                 continue
             if generated_module(v):
                 continue
+            doc_key(f"{name}:{k}", v)
             out[f"{name}:{k}"] = one(v)
             tree_of(f"{name}:{k}", v)
             if isinstance(v, type) and v.__module__ == name and v.__qualname__ == k:
@@ -640,7 +655,7 @@ def cache_key(root: str, tops: list[str], python: str, files: list[str] | None =
 
 # (v2.2) the base snapshot's cache format: more samples for finding order-unstable values (the maps keep FORMAT)
 # (v2.3.2) .b3: path and pydantic fingerprints changed, so base snapshots cached by v2.3.1 are taken again
-BASE_FORMAT = f"{FORMAT}.b5"
+BASE_FORMAT = f"{FORMAT}.b6"
 # heap shifts and export locations of the extra base samples. Values whose order follows memory addresses (sympy's
 # multipledispatch orderings: a topological sort over a set of classes) can come out in another order in any process;
 # with only two extra samples at one location such a value often looked stable and then "changed" on every edit.

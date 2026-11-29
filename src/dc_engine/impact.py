@@ -1119,6 +1119,13 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
         changed_src = {f for f in _changed_old_lines(diff) if not _is_test_path(f)}
         bindings = _import_bindings(root, changed_src)
         for key in read_names:
+            if key.endswith(".__doc__") and not _off("dyndoc"):
+                # (v2.5) a docstring computed at import changed: read by code that reads docstrings, and by test
+                # files that do (xarray: a test compares DataArray.sum.__doc__ with a literal)
+                for n in ("__doc__", "getdoc", "doctest"):
+                    readers_any |= set(by_name.get(n, set()))
+                    test_attrs_any.add(n)
+                continue
             cls = _key_class(key, prefix)
             attr = key.rsplit(":", 1)[1].rsplit(".", 1)[-1]
             if cls is None:
@@ -1162,7 +1169,13 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
                         names_all |= own_names[g]
                 test_file_names[tfile] = names_all
             names_here = test_file_names[tfile]
-            if names_here & test_attrs_any or any(names_here & test_attrs_cls[c] for c in used & test_attrs_cls.keys()):
+            # (v2.5) a class attribute is read through the class: by tests that run the class's code (recorded),
+            # and by test code that names the class and the attribute without running any of it
+            # (`assert Settings.TIMEOUT == 5`), which the recorder cannot see
+            named = set() if _off("clsnames") else \
+                {c for c in test_attrs_cls if c.rsplit(":", 1)[-1].rsplit(".", 1)[-1] in names_here}
+            if names_here & test_attrs_any or any(names_here & test_attrs_cls[c]
+                                                  for c in (used & test_attrs_cls.keys()) | named):
                 sel.append(node)
     # tests the agent added or edited always run
     touched_tests = [l[3:].strip() for l in status.splitlines() if _is_test_path(l[3:].strip())]

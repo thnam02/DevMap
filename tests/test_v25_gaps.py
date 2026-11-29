@@ -143,7 +143,8 @@ class ComputedDocstrings(unittest.TestCase):
     def test_docstring_built_from_a_changed_value_is_reported(self):
         got = self.changed("Old wording.", "New wording.")
         self.assertIn("pkg.core:TEMPLATE", got)
-        self.assertIn("pkg.core:Array.total", got)
+        self.assertIn("pkg.core:Array.total.__doc__", got)   # the docstring, under a key of its own
+        self.assertNotIn("pkg.core:Array.total", got)        # the method itself did not change
         self.assertIn("pkg.core:Built.__doc__", got)
 
     def test_docstrings_written_in_the_source_are_not_compared(self):
@@ -154,6 +155,65 @@ class ComputedDocstrings(unittest.TestCase):
 
     def test_no_change_reports_nothing(self):
         self.assertEqual(self.changed("return 1", "return 1  # same"), set())
+
+
+class DocReaders(unittest.TestCase):
+    """Selection for xarray-4911's shape: a test reads a computed docstring and runs none of the class's code."""
+
+    def repo(self):
+        root = tempfile.mkdtemp(prefix="gap-b2-")
+        self.addCleanup(shutil.rmtree, root, True)
+        _write(root, "pkg/__init__.py", "")
+        _write(root, "pkg/core.py", CORE + "\n\nclass Settings:\n    TIMEOUT = 5\n\n\ndef other():\n    return 1\n")
+        _write(root, "tests/test_docs.py", "from pkg.core import Array\n\n\ndef test_docs():\n"
+                                           "    assert Array.total.__doc__ == 'Sum over x. Old wording.'\n")
+        _write(root, "tests/test_const.py", "from pkg.core import Settings\n\n\ndef test_timeout():\n"
+                                            "    assert Settings.TIMEOUT == 5\n")
+        _write(root, "tests/test_use.py", "from pkg.core import Array\n\n\ndef test_use():\n"
+                                          "    assert Array().total() == 'x'\n")
+        _git(root, "init", "-q")
+        _git(root, "add", "-A")
+        _git(root, "commit", "-qm", "base")
+        n = len((CORE + "\n\nclass Settings:\n    TIMEOUT = 5\n\n\n").splitlines()) + 1
+        cov = {"tests/test_docs.py::test_docs": {"funcs": [["pkg/core.py", n]], "classes": []},
+               "tests/test_const.py::test_timeout": {"funcs": [["pkg/core.py", n]], "classes": []},
+               "tests/test_use.py::test_use": {"funcs": [["pkg/core.py", 5]], "classes": ["pkg/core.py:Array"]}}
+        return root, cov
+
+    def sel(self, root, cov, off=""):
+        if off:
+            os.environ["PROVISO_OFF"] = off
+        try:
+            sel, why = I.selection(root, cov, sys.executable)
+        finally:
+            os.environ.pop("PROVISO_OFF", None)
+        self.assertIsNotNone(sel, why)
+        return set(sel)
+
+    def test_changed_computed_docstring_selects_the_test_that_reads_docstrings(self):
+        root, cov = self.repo()
+        p = os.path.join(root, "pkg", "core.py")
+        src = open(p).read()
+        open(p, "w").write(src.replace("Old wording.", "New wording."))
+        got = self.sel(root, cov)
+        self.assertIn("tests/test_docs.py::test_docs", got)
+        self.assertNotIn("tests/test_const.py::test_timeout", got)
+        self.assertNotIn("tests/test_use.py::test_use", got)   # runs the method, never reads its docstring
+        root, cov = self.repo()   # the base snapshot is cached per repository: a fresh one for the switched-off run
+        p = os.path.join(root, "pkg", "core.py")
+        src = open(p).read()
+        open(p, "w").write(src.replace("Old wording.", "New wording."))
+        self.assertNotIn("tests/test_docs.py::test_docs", self.sel(root, cov, "dyndoc"))
+
+    def test_class_attribute_read_by_test_code_alone(self):
+        root, cov = self.repo()
+        p = os.path.join(root, "pkg", "core.py")
+        src = open(p).read()
+        open(p, "w").write(src.replace("TIMEOUT = 5", "TIMEOUT = 6"))
+        got = self.sel(root, cov)
+        self.assertIn("tests/test_const.py::test_timeout", got)
+        self.assertNotIn("tests/test_docs.py::test_docs", got)
+        self.assertNotIn("tests/test_const.py::test_timeout", self.sel(root, cov, "clsnames"))
 
 
 if __name__ == "__main__":
