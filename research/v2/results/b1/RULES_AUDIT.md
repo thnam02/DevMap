@@ -2,7 +2,9 @@
 
 Selection only, from the saved maps of every finished B1 pair (scenarios S and F) and every B1b instance; scored against the confirmed failures in the rows (b1.score: the selection within the item's universe, plus the tests of edited test files in F). Frozen Proviso v2.3.2 (src/ unchanged). `research/v2/rules_audit.py`.
 
-Reproduction: 923 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 922; 1 do not and are left out: [('seaborn', '4888797c7a', 'S', 191, 2350)].
+5 items were rerun after being frozen during run (old records kept in audit/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.
+
+Reproduction: 982 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 982; 0 do not and are left out.
 
 ## A. Why the full suite ran
 
@@ -12,8 +14,8 @@ Table 1: per reason. 'Off' is the selection with the fallback that matches the r
 
 | Reason | Items | Median % time, on | Switch | Median % time, off | Median % tests, off | Failing tests missed with it off |
 |---|---|---|---|---|---|---|
-| no fallback reason (reason field empty: a selection over 90% of time) | 125 | 98.5 | (none) | - | - | - |
-| 90% shortcut (edited functions reach most test time) | 73 | 100.0 | (none) | - | - | - |
+| no fallback reason (reason field empty: a selection over 90% of time) | 157 | 98.0 | (none) | - | - | - |
+| 90% shortcut (edited functions reach most test time) | 76 | 100.0 | (none) | - | - | - |
 | config file changed | 18 | 100.0 | config | 60.8 | 45.9 | 17 |
 | data file with no record | 7 | 100.0 | data | 1.1 | 0.2 | 0 |
 
@@ -105,10 +107,10 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | hints | pydata__xarray | 107 | 1 | +8.30 | +6.11 | 2 | 2 | |
 | hints | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pylint | 100 | 4 | +72.99 | +76.56 | 4 | 4 | |
-| hints | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | pylint-dev__pylint | 40 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| hints | seaborn | 99 | 2 | +12.73 | +11.87 | 0 | 0 | |
-| hints | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | seaborn | 100 | 2 | +12.73 | +11.87 | 0 | 0 | |
+| hints | sphinx-doc__sphinx | 85 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | sqlglot | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | datasette | 104 | 10 | +0.17 | +0.31 | 0 | 0 | |
 | docs | loguru | 100 | 21 | +63.13 | +53.04 | 0 | 0 | |
@@ -118,10 +120,10 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | docs | pydata__xarray | 107 | 5 | +0.24 | +0.08 | 2 | 2 | |
 | docs | pygments | 104 | 2 | +3.22 | +2.80 | 0 | 0 | |
 | docs | pylint | 100 | 13 | +1.79 | +1.32 | 4 | 4 | |
-| docs | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| docs | pylint-dev__pylint | 40 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| docs | seaborn | 99 | 15 | +9.54 | +7.97 | 0 | 0 | |
-| docs | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| docs | seaborn | 100 | 14 | +9.44 | +6.70 | 0 | 0 | |
+| docs | sphinx-doc__sphinx | 85 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | sqlglot | 104 | 6 | +2.23 | +68.50 | 0 | 0 | |
 | callers | datasette | 104 | 4 | +0.06 | +0.00 | 0 | 0 | |
 | callers | loguru | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
@@ -131,10 +133,10 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | callers | pydata__xarray | 107 | 38 | +82.64 | +64.69 | 2 | 0 | |
 | callers | pygments | 104 | 5 | +1.21 | +0.05 | 0 | 0 | |
 | callers | pylint | 100 | 2 | +3.77 | +0.09 | 4 | 4 | |
-| callers | pylint-dev__pylint | 34 | 5 | +4.03 | +0.09 | 0 | 0 | |
+| callers | pylint-dev__pylint | 40 | 5 | +4.03 | +0.09 | 0 | 0 | |
 | callers | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| callers | seaborn | 99 | 6 | +6.93 | +9.81 | 0 | 0 | |
-| callers | sphinx-doc__sphinx | 32 | 9 | +7.97 | +3.70 | 0 | 0 | |
+| callers | seaborn | 100 | 6 | +6.93 | +9.81 | 0 | 0 | |
+| callers | sphinx-doc__sphinx | 85 | 37 | +7.07 | +2.88 | 0 | 0 | |
 | callers | sqlglot | 104 | 4 | +11.71 | +4.64 | 0 | 0 | |
 | bindings | datasette | 104 | 10 | +7.77 | +0.58 | 0 | 0 | |
 | bindings | loguru | 100 | 2 | +64.51 | +50.94 | 0 | 0 | |
@@ -144,16 +146,16 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | bindings | pydata__xarray | 107 | 16 | +40.96 | +38.37 | 2 | 0 | |
 | bindings | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | bindings | pylint | 100 | 10 | +57.80 | +63.52 | 4 | 4 | |
-| bindings | pylint-dev__pylint | 34 | 8 | +2.08 | +0.10 | 0 | 0 | |
+| bindings | pylint-dev__pylint | 40 | 9 | +1.52 | +0.08 | 0 | 0 | |
 | bindings | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
-| bindings | seaborn | 99 | 9 | +12.50 | +8.81 | 0 | 0 | |
-| bindings | sphinx-doc__sphinx | 32 | 3 | +10.84 | +3.55 | 0 | 0 | |
+| bindings | seaborn | 100 | 9 | +12.50 | +8.81 | 0 | 0 | |
+| bindings | sphinx-doc__sphinx | 85 | 17 | +7.26 | +3.55 | 0 | 0 | |
 | bindings | sqlglot | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
 
 Verdicts (nothing deleted):
 
 - hints: keep: switching it off costs +29.35 points of median % time over 7 items
-- docs: keep: switching it off costs +4.03 points of median % time over 98 items
+- docs: keep: switching it off costs +4.02 points of median % time over 97 items
 - callers: keep: switching it off changes the missed count (2)
 - bindings: keep: switching it off changes the missed count (2)
 
@@ -163,7 +165,7 @@ No-change check (ValueRTS's base snapshot of the unchanged parent against a snap
 
 ## Summary
 
-1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (125 items); switching its fallback off never lost a failing test.
+1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (157 items); switching its fallback off never lost a failing test.
 2. Fallbacks: switching one off lost 17 failing test(s) over all items (config).
 3. Share of suite time in always-selected tests: sqlglot 15.8%; pygments 0.1%; loguru 22.9%; datasette 7.8%; pvlib 0.0%; pylint 15.1%; seaborn 0.0%.
 4. Precision rules: keep: hints, docs, callers, bindings.
