@@ -32,7 +32,9 @@ FALLBACK = ["newfiles", "config", "data", "syntax"]
 MAX_LOAD = float(os.environ.get("AUDIT_MAX_LOAD", "10"))
 
 
-def wait_load():
+def wait_load(item=""):
+    import sidegate   # waits here, between items, while the memory guard pauses side lanes
+    sidegate.gate(item)
     while os.getloadavg()[0] > MAX_LOAD:
         time.sleep(60)
 
@@ -97,7 +99,7 @@ def select_b1(name):
         f = os.path.join(od, f"{r['id'][:12]}.json")
         if os.path.exists(f):
             continue
-        wait_load()
+        wait_load(r["id"])
         p, c = r["parent"], r["id"]
         d = os.path.join(PL.WORK, "b1", c[:12])
         cov, base = PL.jload(os.path.join(d, "covmap.json")), PL.jload(os.path.join(d, "base_outcomes.json"))
@@ -141,7 +143,7 @@ def select_b1b():
         f = os.path.join(od, f"{r['id']}.json")
         if os.path.exists(f):
             continue
-        wait_load()
+        wait_load(r["id"])
         x = meta[r["id"]]
         repo = r["repo"]
         B.configure(repo, envs[(repo, r["version"])])
