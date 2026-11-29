@@ -15,7 +15,7 @@ a changed data file) to that file's universe tests before the cut to the univers
   gaps_eval.py write [PART ...]                 results/v25/gaps_eval.md from what is there (parts 1-5)
 
 Tags: g28 (28cdcbe), g232 (v2.3.2, part 5), and the tool under test's tag, GAPS_TAG (default g5967; g<commit>), with
-<tag>-offti / -offdd for testimports / dyndoc off. GAPS_LABEL names that commit in the report.
+<tag>-offti / -offdd / -offcn for testimports / dyndoc / clsnames off. GAPS_LABEL names that commit in the report.
 The 5967dab records (g5967...) stay and are shown beside a later commit's in parts 1 and 2.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ PART2 = ["pydata__xarray-2922", "pydata__xarray-4510", "pydata__xarray-7052"]
 PART5 = ("pylint", "b0c50ba7bc")
 TAG = os.environ.get("GAPS_TAG", "g5967")
 LABEL = os.environ.get("GAPS_LABEL", {"g5967": "5967dab"}.get(TAG, TAG[1:]))
-OFF = {"testimports": f"{TAG}-offti", "dyndoc": f"{TAG}-offdd"}
+OFF = {"testimports": f"{TAG}-offti", "dyndoc": f"{TAG}-offdd", "clsnames": f"{TAG}-offcn"}
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUT = os.path.join(RES, "v25", "gaps_eval.md")
 
@@ -178,8 +178,20 @@ def _deltas():
         sa, seta = _score(A, U, plain, truth, ed)
         sb, setb = _score(Bv, U, plain, truth, ed)
         lost = sorted(set(truth) & set(U) & seta - setb)
+        # against v2.3.2: the row's own v2.3.2 column (its missed list; the row's selection is not stored)
+        t = (r[sc].get("tools") or {})
+        g232 = t.get("proviso-v2.3.2") or t.get("proviso") or {}
+        lost232 = None
+        if g232 and "error" not in g232 and not g232.get("did_not_run"):
+            lost232 = sorted((set(truth) & set(U)) - set(g232.get("missed", [])) - setb)
+        cn = _rec(kind, proj, i, sc, OFF["clsnames"])
+        cn_added = None
+        if cn and "error" not in cn:
+            _, setc = _score(cn, U, plain, truth, ed)
+            cn_added = len(setb - setc)
         missed = {"g28": sorted(set(truth) & set(U) - seta), TAG: sorted(set(truth) & set(U) - setb)}
         out.append({"kind": kind, "proj": proj, "id": i, "sc": sc, "n": len(U), "same": seta == setb,
+                    "lost232": lost232, "cn_added": cn_added,
                     "sel28": sa["selected"], "selT": sb["selected"],
                     "selT_raw": len(U) if Bv.get("sel") is None else len(Bv["sel"]),
                     "dtests": _pct(sb["selected"] - sa["selected"], len(U)),
@@ -282,7 +294,7 @@ def _part1_tags():
         return [("g28", "28cdcbe"), ("g5967", "5967dab, both switches on"), ("g5967-offti", "5967dab, testimports off"),
                 ("g5967-offdd", "5967dab, dyndoc off")]
     return [("g28", "28cdcbe"), ("g5967", "5967dab (testimports, dyndoc)"), (TAG, f"{LABEL}, all switches on"),
-            (OFF["dyndoc"], f"{LABEL}, dyndoc off"),
+            (OFF["dyndoc"], f"{LABEL}, dyndoc off"), (OFF["clsnames"], f"{LABEL}, clsnames off"),
             (OFF["testimports"], f"{LABEL}, testimports off")]
 
 
@@ -328,9 +340,14 @@ def _part1_2(L):
                 L += [f"- `{g}`: {', '.join('`' + n + '`' for n in names)}" for g, names in (links or [])] or \
                      ["- none recorded (the file is not selected, or its own names already link it)"]
             else:
-                new = sorted(set(cT["keys"]) - set((cdd or {}).get("keys") or []) - set((c28 or {}).get("keys") or []))
-                L += ["", f"Changed import-time values with dyndoc on and not without it ({len(new)}):", "",
-                      ", ".join(f"`{k}`" for k in new[:40]) or "none", "", f"All changed values at {LABEL}: {len(cT['keys'])}."]
+                keys = cT["keys"]
+                docs = [k for k in keys if k.endswith(".__doc__")]
+                bare = [k for k in keys if k == "xarray.core.dataarray:DataArray.sum"]
+                new = sorted(set(keys) - set((cdd or {}).get("keys") or []))
+                L += ["", f"Changed import-time values at {LABEL} ({len(keys)}; {len(docs)} end in `.__doc__`; bare "
+                      f"`DataArray.sum` {'present' if bare else 'absent'}):", "",
+                      ", ".join(f"`{k}`" for k in keys[:60]) or "none", "",
+                      f"Of these, present only with dyndoc on: {len(new)}."]
         L.append("")
     later = TAG != "g5967"
     L += ["## Part 2: the other pattern B instances", "",
@@ -361,9 +378,15 @@ def _part3(L):
         L += ["Not run yet.", ""]
         return
     lost = [d for d in ds if d.get("lost")]
-    L += [f"**Failing tests lost against 28cdcbe: {sum(len(d['lost']) for d in lost)}**" + (" (blocker)" if lost else "") + ".", ""]
+    lost232 = [d for d in ds if d.get("lost232")]
+    n232 = sum(1 for d in ds if "error" not in d and d.get("lost232") is not None)
+    L += [f"**Failing tests lost against 28cdcbe: {sum(len(d['lost']) for d in lost)}**" + (" (blocker)" if lost else "") + ".",
+          f"**Failing tests lost against v2.3.2 (the rows' own v2.3.2 column, {n232} items): "
+          f"{sum(len(d['lost232']) for d in lost232)}**" + (" (blocker)" if lost232 else "") + ".", ""]
     for d in lost:
         L.append(f"- BLOCKER vs 28cdcbe {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost"]))
+    for d in lost232:
+        L.append(f"- BLOCKER vs v2.3.2 {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost232"][:5]))
     L += ["", "| Set | Project | Items | Identical | Differ | Errors | Median change, % tests | Max | Median change, % time | Max |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     by = {}
@@ -376,6 +399,12 @@ def _part3(L):
         dm = [d["dtime"] for d in ok] or [0]
         L.append(f"| {kind} | {proj} | {len(Ls)} | {len(ok) - len(diff)} | {len(diff)} | {len(Ls) - len(ok)} | "
                  f"{statistics.median(dt):+} | {max(dt):+} | {statistics.median(dm):+} | {max(dm):+} |")
+    cn = [d["cn_added"] for d in ds if "error" not in d and d.get("cn_added") is not None]
+    cnz = [x for x in cn if x]
+    L += ["", f"### clsnames alone ({OFF['clsnames']} against {TAG}, every item)", "",
+          (f"{len(cn)} items compared; clsnames changes {len(cnz)}; added tests where it changes something: median "
+           f"{statistics.median(cnz)}, maximum {max(cnz)}." if cnz else
+           (f"{len(cn)} items compared; clsnames changes none." if cn else "Not run yet.")), ""]
     L += ["### The three largest increases per project", "",
           "Each with the selection when one switch is off (the switch whose removal undoes the increase causes it).", ""]
     for (kind, proj), Ls in sorted(by.items()):
