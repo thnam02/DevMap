@@ -2,7 +2,7 @@
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
-Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 218. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
+Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 266. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
@@ -18,6 +18,8 @@ Main table: the 9 included instances.
 | tdad | 9 / 9 | 8/9 | 11/12 | 2.7 | 0.1 |
 | testmon | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
 | traditional | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
+
+ValueRTS misses in the instances the inclusion rule excludes (12 excluded): none.
 
 Beside it: every instance that ran (21, included or not; the inclusion rule not applied).
 
@@ -38,6 +40,8 @@ Main table: the 0 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
+
+ValueRTS misses in the instances the inclusion rule excludes (10 excluded): none.
 
 Beside it: every instance that ran (10, included or not; the inclusion rule not applied).
 
@@ -67,6 +71,8 @@ Main table: the 37 included instances.
 | testmon | 37 / 37 | 1/35 | 1/113 | 9.3 | 17.6 |
 | traditional | 37 / 37 | 0/35 | 0/113 | 9.6 | 19.7 |
 
+ValueRTS misses in the instances the inclusion rule excludes (70 excluded): `pydata__xarray-4758` (proviso, proviso-v2.3.2: `xarray/tests/test_missing.py`); `pydata__xarray-4911` (proviso: `xarray/tests/test_duck_array_ops.py::test_docs`) (results/b1b/MISS_DIAGNOSIS.md).
+
 Beside it: every instance that ran (107, included or not; the inclusion rule not applied).
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
@@ -80,33 +86,35 @@ Beside it: every instance that ran (107, included or not; the inclusion rule not
 | testmon | 107 / 107 | 9/104 | 15/1704 | 13.7 | 33.5 |
 | traditional | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
 
-## pylint-dev__pylint: 18 bugs counted (19 excluded by the inclusion rule, 0 skipped, 4 errors); FAIL_TO_PASS reproduced in 13
+## pylint-dev__pylint: 21 bugs counted (19 excluded by the inclusion rule, 0 skipped, 4 errors); FAIL_TO_PASS reproduced in 15
 
-Main table: the 18 included instances.
-
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 8 / 18 | 0/7 | 0/26 | 99.8 | 100.0 |
-| namerts | 8 / 18 | 0/7 | 0/26 | 45.5 | 91.3 |
-| proviso | 18 / 18 | 0/16 | 0/61 | 86.0 | 99.8 |
-| run_all | 18 / 18 | 0/16 | 0/61 | 100.0 | 100.0 |
-| tdad | 18 / 18 | 10/16 | 29/61 | 3.7 | 0.1 |
-| testmon | 18 / 18 | 4/16 | 7/61 | 100.0 | 100.0 |
-| traditional | 18 / 18 | 0/16 | 0/61 | 100.0 | 100.0 |
-
-Beside it: every instance that ran (37, included or not; the inclusion rule not applied).
+Main table: the 21 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 8 / 37 | 0/7 | 0/26 | 99.8 | 100.0 |
-| namerts | 8 / 37 | 0/7 | 0/26 | 45.5 | 91.3 |
-| proviso | 37 / 37 | 0/33 | 0/94 | 84.6 | 99.7 |
-| run_all | 37 / 37 | 0/33 | 0/94 | 100.0 | 100.0 |
-| tdad | 37 / 37 | 23/33 | 55/94 | 3.9 | 2.0 |
-| testmon | 37 / 37 | 6/33 | 9/94 | 74.6 | 94.6 |
-| traditional | 37 / 37 | 0/33 | 0/94 | 100.0 | 100.0 |
+| ekstap | 10 / 21 | 0/9 | 0/28 | 99.8 | 100.0 |
+| namerts | 10 / 21 | 0/9 | 0/28 | 48.2 | 92.8 |
+| proviso | 21 / 21 | 0/19 | 0/73 | 87.3 | 99.8 |
+| run_all | 21 / 21 | 0/19 | 0/73 | 100.0 | 100.0 |
+| tdad | 21 / 21 | 12/19 | 40/73 | 3.9 | 0.2 |
+| testmon | 21 / 21 | 5/19 | 8/73 | 100.0 | 100.0 |
+| traditional | 21 / 21 | 0/19 | 0/73 | 100.0 | 100.0 |
 
-## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 21 skipped, 0 errors); FAIL_TO_PASS reproduced in 0
+ValueRTS misses in the instances the inclusion rule excludes (19 excluded): none.
+
+Beside it: every instance that ran (40, included or not; the inclusion rule not applied).
+
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
+|---|---|---|---|---|---|
+| ekstap | 10 / 40 | 0/9 | 0/28 | 99.8 | 100.0 |
+| namerts | 10 / 40 | 0/9 | 0/28 | 48.2 | 92.8 |
+| proviso | 40 / 40 | 0/36 | 0/106 | 85.0 | 99.8 |
+| run_all | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
+| tdad | 40 / 40 | 25/36 | 66/106 | 3.9 | 1.7 |
+| testmon | 40 / 40 | 7/36 | 10/106 | 77.9 | 95.3 |
+| traditional | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
+
+## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 43 skipped, 1 errors); FAIL_TO_PASS reproduced in 0
 
 Main table: the 7 included instances.
 
@@ -120,6 +128,8 @@ Main table: the 7 included instances.
 | testmon | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
 | traditional | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
 
+ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
+
 Beside it: every instance that ran (7, included or not; the inclusion rule not applied).
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
@@ -132,38 +142,42 @@ Beside it: every instance that ran (7, included or not; the inclusion rule not a
 | testmon | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
 | traditional | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
 
-## sphinx-doc__sphinx: 35 bugs counted (0 excluded by the inclusion rule, 30 skipped, 0 errors); FAIL_TO_PASS reproduced in 32
+## sphinx-doc__sphinx: 80 bugs counted (0 excluded by the inclusion rule, 32 skipped, 0 errors); FAIL_TO_PASS reproduced in 74
 
-Main table: the 35 included instances.
-
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 18 / 35 | 0/17 | 0/51 | 99.9 | 100.0 |
-| namerts | 18 / 35 | 2/17 | 8/51 | 73.7 | 73.5 |
-| proviso | 35 / 35 | 0/32 | 0/72 | 15.8 | 62.6 |
-| run_all | 35 / 35 | 0/32 | 0/72 | 100.0 | 100.0 |
-| tdad | 35 / 35 | 19/32 | 46/72 | 2.9 | 3.3 |
-| testmon | 35 / 35 | 0/32 | 0/72 | 29.3 | 59.9 |
-| traditional | 35 / 35 | 0/32 | 0/72 | 15.7 | 62.6 |
-
-Beside it: every instance that ran (35, included or not; the inclusion rule not applied).
+Main table: the 80 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 18 / 35 | 0/17 | 0/51 | 99.9 | 100.0 |
-| namerts | 18 / 35 | 2/17 | 8/51 | 73.7 | 73.5 |
-| proviso | 35 / 35 | 0/32 | 0/72 | 15.8 | 62.6 |
-| run_all | 35 / 35 | 0/32 | 0/72 | 100.0 | 100.0 |
-| tdad | 35 / 35 | 19/32 | 46/72 | 2.9 | 3.3 |
-| testmon | 35 / 35 | 0/32 | 0/72 | 29.3 | 59.9 |
-| traditional | 35 / 35 | 0/32 | 0/72 | 15.7 | 62.6 |
+| ekstap | 42 / 80 | 0/40 | 0/95 | 99.9 | 100.0 |
+| namerts | 42 / 80 | 6/40 | 12/95 | 57.4 | 63.5 |
+| proviso | 80 / 80 | 0/76 | 0/145 | 55.6 | 91.7 |
+| run_all | 80 / 80 | 0/76 | 0/145 | 100.0 | 100.0 |
+| tdad | 80 / 80 | 44/76 | 82/145 | 2.9 | 5.7 |
+| testmon | 80 / 80 | 0/76 | 0/145 | 34.8 | 52.9 |
+| traditional | 80 / 80 | 0/76 | 0/145 | 76.1 | 95.8 |
 
-## sympy__sympy: 0 bugs counted (0 excluded by the inclusion rule, 0 skipped, 6 errors); FAIL_TO_PASS reproduced in 0
+ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
+
+Beside it: every instance that ran (80, included or not; the inclusion rule not applied).
+
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
+|---|---|---|---|---|---|
+| ekstap | 42 / 80 | 0/40 | 0/95 | 99.9 | 100.0 |
+| namerts | 42 / 80 | 6/40 | 12/95 | 57.4 | 63.5 |
+| proviso | 80 / 80 | 0/76 | 0/145 | 55.6 | 91.7 |
+| run_all | 80 / 80 | 0/76 | 0/145 | 100.0 | 100.0 |
+| tdad | 80 / 80 | 44/76 | 82/145 | 2.9 | 5.7 |
+| testmon | 80 / 80 | 0/76 | 0/145 | 34.8 | 52.9 |
+| traditional | 80 / 80 | 0/76 | 0/145 | 76.1 | 95.8 |
+
+## sympy__sympy: 0 bugs counted (0 excluded by the inclusion rule, 0 skipped, 8 errors); FAIL_TO_PASS reproduced in 0
 
 Main table: the 0 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
+
+ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
 Beside it: every instance that ran (0, included or not; the inclusion rule not applied).
 
@@ -191,26 +205,34 @@ Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at
 | pylint-dev__pylint | 2.11 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 9.5% / 9.5% / 9.6% | 0 |
 | pylint-dev__pylint | 2.13 | 8 | 0 | 8 | 0 | 0 | 8 | 0 | 8 | 10.7% / 10.7% / 12.5% | 0 |
 | pylint-dev__pylint | 2.14 | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 11 | 11.0% / 11.2% / 11.3% | 0 |
-| pylint-dev__pylint | 2.8 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 7.7% / 8.1% / 8.4% | 0 |
+| pylint-dev__pylint | 2.8 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 7.7% / 8.7% / 9.3% | 0 |
 | pylint-dev__pylint | 2.9 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 8.8% / 8.8% / 8.9% | 0 |
 | pylint-dev__pylint | 3.0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.8% / 0.9% / 0.9% | 4 |
+| pytest-dev__pytest | 6.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 8 |
 | pytest-dev__pytest | 7.0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 |
 | pytest-dev__pytest | 7.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 5 |
+| pytest-dev__pytest | 7.2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 15 |
 | pytest-dev__pytest | 7.4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 5 |
 | pytest-dev__pytest | 8.0 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sphinx-doc__sphinx | 3.5 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 9.0% / 9.3% / 9.7% | 0 |
 | sphinx-doc__sphinx | 4.0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5.0% / 5.4% / 5.7% | 11 |
 | sphinx-doc__sphinx | 4.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 19 |
+| sphinx-doc__sphinx | 4.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1.4% / 1.6% / 1.6% | 2 |
 | sphinx-doc__sphinx | 4.3 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 1.2% / 1.4% / 1.5% | 0 |
 | sphinx-doc__sphinx | 4.4 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 1.0% / 1.0% / 1.5% | 0 |
+| sphinx-doc__sphinx | 5.0 | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.7% / 1.8% | 0 |
 | sphinx-doc__sphinx | 5.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.6% / 0.6% | 0 |
-| sphinx-doc__sphinx | 5.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.6% / 0.6% | 0 |
+| sphinx-doc__sphinx | 5.2 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.6% / 0.6% | 0 |
+| sphinx-doc__sphinx | 5.3 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.6% / 0.6% | 0 |
 | sphinx-doc__sphinx | 6.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.2% / 0.2% / 0.4% | 0 |
-| sympy__sympy | 1.10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 6 |
-| **all** | | **218** | **107** | **101** | **0** | **10** | **111** | **10** | **111** | | **62** |
+| sphinx-doc__sphinx | 7.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% / 0.3% / 0.3% | 0 |
+| sphinx-doc__sphinx | 7.2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sympy__sympy | 1.10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 8 |
+| **all** | | **266** | **155** | **101** | **0** | **10** | **111** | **10** | **111** | | **89** |
 
 ## Environment check: one dependencies-only hash per SWE environment
 
 `env_deps.hash`: the environment's packages without the project under test (whose own editable install changes per instance, and with it `env.hash`).
 
-30 of 30 environments with rows have a single dependencies-only hash.
+38 of 38 environments with rows have a single dependencies-only hash.
 
