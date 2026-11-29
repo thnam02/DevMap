@@ -1,0 +1,160 @@
+"""(v2.5) Two gaps found in B1b (results/b1b/MISS_DIAGNOSIS.md on the evaluation branch):
+- xarray-4758: a test file fails as a whole because a test module it imports imports a name the change removed;
+- xarray-4911: a test compares a docstring that the package builds at import from a changed module-level value."""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
+
+from dc_engine import impact as I  # noqa: E402
+from dc_engine import importstate as S  # noqa: E402
+
+
+def _git(cwd, *a):
+    subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=cwd, check=True, capture_output=True)
+
+
+def _write(root, path, text):
+    os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
+    open(os.path.join(root, path), "w").write(text)
+
+
+class ImportedTestModules(unittest.TestCase):
+    MOD = ("class Second:\n    pass\n\n\nclass Micro:\n    pass\n\n\ndef rng():\n    return [Second]\n\n\n"
+           "def other():\n    return 1\n")
+
+    def repo(self, importer: str, helper_path: str = "tests/test_offsets.py"):
+        root = tempfile.mkdtemp(prefix="gap-a-")
+        self.addCleanup(shutil.rmtree, root, True)
+        _write(root, "pkg/__init__.py", "")
+        _write(root, "pkg/mod.py", self.MOD)
+        _write(root, "tests/__init__.py", "")
+        _write(root, helper_path, "from pkg.mod import Micro, Second\n\nCALENDARS = ['a']\n\n\n"
+                                  "def test_offsets():\n    assert Second\n")
+        _write(root, "tests/test_missing.py", importer + "\n\ndef test_fill():\n    assert CALENDARS\n")
+        _write(root, "tests/test_unrelated.py", "def test_plain():\n    assert True\n")
+        _git(root, "init", "-q")
+        _git(root, "add", "-A")
+        _git(root, "commit", "-qm", "base")
+        cov = {"tests/test_missing.py::test_fill": {"funcs": [["pkg/mod.py", 13]]},
+               "tests/test_unrelated.py::test_plain": {"funcs": [["pkg/mod.py", 13]]}}
+        if helper_path.startswith("tests/test_"):
+            cov[helper_path + "::test_offsets"] = {"funcs": [["pkg/mod.py", 13]]}
+        # the change removes the class Micro, which only the helper module imports
+        _write(root, "pkg/mod.py", self.MOD.replace("class Micro:\n    pass\n\n\n", ""))
+        return root, cov
+
+    def check(self, importer, helper_path="tests/test_offsets.py"):
+        root, cov = self.repo(importer, helper_path)
+        sel, _ = I.selection(root, cov, sys.executable)
+        sel = set(cov) if sel is None else set(sel)
+        self.assertIn("tests/test_missing.py::test_fill", sel)
+        self.assertNotIn("tests/test_unrelated.py::test_plain", sel)
+        os.environ["PROVISO_OFF"] = "testimports"
+        try:
+            off, _ = I.selection(root, cov, sys.executable)
+        finally:
+            del os.environ["PROVISO_OFF"]
+        self.assertNotIn("tests/test_missing.py::test_fill", set(cov) if off is None else set(off))
+
+    def test_absolute_import_of_another_test_module(self):
+        self.check("from tests.test_offsets import CALENDARS")
+
+    def test_relative_import_of_another_test_module(self):
+        self.check("from .test_offsets import CALENDARS")
+
+    def test_import_of_a_test_helper(self):
+        self.check("from tests.helpers import CALENDARS", helper_path="tests/helpers.py")
+
+    def test_conftest_above_the_test_file(self):
+        root, cov = self.repo("CALENDARS = ['a']")
+        _write(root, "tests/conftest.py", "from pkg.mod import Micro\n")
+        _git(root, "add", "tests/conftest.py")
+        _git(root, "commit", "-qm", "conftest", "--", "tests/conftest.py")
+        sel, _ = I.selection(root, cov, sys.executable)
+        sel = set(cov) if sel is None else set(sel)
+        self.assertIn("tests/test_missing.py::test_fill", sel)
+        self.assertIn("tests/test_unrelated.py::test_plain", sel)
+
+
+CORE = '''TEMPLATE = "Sum over {dim}. Old wording."
+
+
+def make(name):
+    def method(self):
+        return name
+    method.__doc__ = TEMPLATE.format(dim=name)
+    return method
+
+
+class Array:
+    """Static class docstring."""
+    total = make("x")
+
+    def plain(self):
+        """Static docstring."""
+        return 1
+
+
+class Built:
+    pass
+
+
+Built.__doc__ = "Built from: " + TEMPLATE
+'''
+
+
+class ComputedDocstrings(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = tempfile.mkdtemp(prefix="gap-b-")
+        _write(cls.root, "pkg/__init__.py", "")
+        _write(cls.root, "pkg/core.py", CORE)
+        _git(cls.root, "init", "-q")
+        _git(cls.root, "add", "-A")
+        _git(cls.root, "commit", "-qm", "base")
+        cls.files = ["pkg/__init__.py", "pkg/core.py"]
+        cls.base = S.base_snapshot(cls.root, cls.files, sys.executable, os.path.join(cls.root, "base.json"))
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.root, True)
+
+    def changed(self, old, new, off=False):
+        self.assertIn(old, CORE)
+        p = os.path.join(self.root, "pkg", "core.py")
+        open(p, "w").write(CORE.replace(old, new))
+        self.addCleanup(lambda: open(p, "w").write(CORE))
+        if off:
+            os.environ["PROVISO_OFF"] = "dyndoc"
+        try:
+            cur = S.snapshot(self.root, self.files, sys.executable)
+        finally:
+            os.environ.pop("PROVISO_OFF", None)
+        return set(S.diff(self.base, cur)["changed"])
+
+    def test_docstring_built_from_a_changed_value_is_reported(self):
+        got = self.changed("Old wording.", "New wording.")
+        self.assertIn("pkg.core:TEMPLATE", got)
+        self.assertIn("pkg.core:Array.total", got)
+        self.assertIn("pkg.core:Built.__doc__", got)
+
+    def test_docstrings_written_in_the_source_are_not_compared(self):
+        got = self.changed('"""Static docstring."""', '"""Static docstring, reworded."""')
+        self.assertNotIn("pkg.core:Array.plain", got)
+        got = self.changed('"""Static class docstring."""', '"""Static class docstring, reworded."""')
+        self.assertEqual({k for k in got if k.endswith("__doc__")}, set())
+
+    def test_no_change_reports_nothing(self):
+        self.assertEqual(self.changed("return 1", "return 1  # same"), set())
+
+
+if __name__ == "__main__":
+    unittest.main()

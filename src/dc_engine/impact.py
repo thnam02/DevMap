@@ -439,7 +439,7 @@ def _file_names(path: str) -> set[str]:
     root = os.path.dirname(os.path.abspath(path))
     while root != os.path.dirname(root) and not os.path.exists(os.path.join(root, ".git")):
         root = os.path.dirname(root)
-    store = os.path.join(root, STATE_DIR, "file_names.json")
+    store = os.path.join(root, STATE_DIR, "file_names.json" if _off("testimports") else "file_names2.json")
     cache = _FILE_NAMES.get(store)
     if cache is None:
         try:
@@ -478,6 +478,7 @@ def _file_names_uncached(path: str) -> set[str]:
     except (OSError, SyntaxError, ValueError):
         return set()
     out: set[str] = set()
+    imports = not _off("testimports")
     for sub in ast.walk(tree):
         if isinstance(sub, ast.Name):
             out.add(sub.id)
@@ -485,7 +486,69 @@ def _file_names_uncached(path: str) -> set[str]:
             out.add(sub.attr)
         elif isinstance(sub, ast.Constant) and isinstance(sub.value, str) and sub.value.isidentifier():
             out.add(sub.value)
+        elif imports and isinstance(sub, ast.ImportFrom):
+            # (v2.5) a name a file imports is a name it reads, used afterwards or not: the import itself fails when
+            # the name is removed
+            out.update(a.name for a in sub.names if a.name != "*")
     return out
+
+
+def _test_side_imports(root: str, tfile: str) -> list[str]:
+    """(v2.5) Test-side files whose module-level code runs when `tfile` is collected, besides its own: the test
+    modules and test helpers it imports, theirs in turn (four levels), and the conftest.py and package __init__.py
+    files above it. A test file fails as a whole when one of them fails to import (xarray: test_missing.py imports
+    test_cftime_offsets.py, which imports a class the change removed), so what they name, it names."""
+    seen: list[str] = []
+
+    def resolve(mod: str, here: str) -> list[str]:
+        level = len(mod) - len(mod.lstrip("."))
+        parts = [x for x in mod.lstrip(".").split(".") if x]
+        if level:
+            base = here.split("/")[:-1]
+            base = base[:len(base) - (level - 1)] if level > 1 else base
+            cands = ["/".join(base + parts)]
+        else:
+            cands = ["/".join(parts), "/".join(here.split("/")[:-1] + parts)]
+        out = []
+        for c in cands:
+            for f in (c + ".py", c + "/__init__.py"):
+                if f not in out and _is_test_path(f) and os.path.isfile(os.path.join(root, f)):
+                    out.append(f)
+        return out
+
+    def visit(f: str, depth: int) -> None:
+        try:
+            tree = ast.parse(_read(root, f))
+        except (SyntaxError, ValueError):
+            return
+        found: list[str] = []
+        for sub in ast.walk(tree):
+            if isinstance(sub, ast.Import):
+                for a in sub.names:
+                    found += resolve(a.name, f)
+            elif isinstance(sub, ast.ImportFrom):
+                mod = "." * sub.level + (sub.module or "")
+                found += resolve(mod, f)
+                for a in sub.names:   # `from pkg.tests import test_other`, `from . import helpers`
+                    found += resolve(mod + ("" if mod.endswith(".") or not mod else ".") + a.name, f)
+        for g in found:
+            if g != tfile and g not in seen:
+                seen.append(g)
+                if depth < 4:
+                    visit(g, depth + 1)
+
+    visit(tfile, 1)
+    d = tfile.split("/")[:-1]
+    while d:
+        for f in ("/".join(d) + "/conftest.py", "/".join(d) + "/__init__.py"):
+            if f not in seen and os.path.isfile(os.path.join(root, f)) and _is_test_path(f):
+                seen.append(f)
+                visit(f, 2)
+        d = d[:-1]
+    if "conftest.py" not in seen and os.path.isfile(os.path.join(root, "conftest.py")):
+        seen.append("conftest.py")
+        visit("conftest.py", 2)
+    return seen
 
 
 def _new_top_level_defs(root: str, files: set[str]) -> set[str]:
@@ -1014,6 +1077,7 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
     test_attrs_any: set[str] = set()  # the test code itself may read a changed value
     test_attrs_cls: dict[str, set[str]] = {}
     test_file_names: dict[str, set[str]] = {}
+    own_names: dict[str, set[str]] = {}   # (v2.5) of the test-side files a test file imports
     if read_names:
         idx = _name_index(root, sorted(map_files(covmap)))
         by_name: dict[str, set[tuple[str, int]]] = {}
@@ -1090,7 +1154,13 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
         if test_attrs_any or test_attrs_cls:
             tfile = node.split("::", 1)[0]
             if tfile not in test_file_names:
-                test_file_names[tfile] = _file_names(os.path.join(root, tfile))
+                names_all = set(_file_names(os.path.join(root, tfile)))
+                if not _off("testimports"):
+                    for g in _test_side_imports(root, tfile):
+                        if g not in own_names:
+                            own_names[g] = _file_names(os.path.join(root, g))
+                        names_all |= own_names[g]
+                test_file_names[tfile] = names_all
             names_here = test_file_names[tfile]
             if names_here & test_attrs_any or any(names_here & test_attrs_cls[c] for c in used & test_attrs_cls.keys()):
                 sel.append(node)

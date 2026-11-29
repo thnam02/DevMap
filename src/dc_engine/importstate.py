@@ -241,6 +241,8 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
             if id(v) in clock_alias:
                 return clock_alias[id(v)]
             r = f"fn:{v.__module__}.{v.__qualname__};"
+            if DYNDOC and dynamic_doc(v):
+                r += "doc:" + sha(v.__doc__) + ";"
             # a wrapper made at import (functools.wraps gives it the wrapped function's name, so its code's own name
             # differs): like a lambda or closure, the values it carries (deprecated(since=...)) are part of its state
             wrapper = hasattr(v, "__wrapped__") or getattr(v.__code__, "co_qualname", v.__qualname__) != v.__qualname__
@@ -490,6 +492,44 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
         except Exception as e:  # noqa: BLE001
             tree_errors[key] = f"{type(e).__name__}: {e}"[:200]
 
+    # (v2.5) Docstrings computed at import. A docstring written in the source changes only when its function or class
+    # is edited, which the line-level rules see. One built while the package is imported (xarray formats
+    # `DataArray.sum.__doc__` from a module-level template) changes with the values it is built from, and a test can
+    # read it: it is import-time state. A function's docstring is computed if it is not the literal in its own code
+    # (or in the code it wraps); a class's, if its lines are not in the module's source.
+    DYNDOC = os.environ.get("DC_DYNDOC", "1") != "0"
+    src_text: dict = {}
+
+    def dynamic_doc(f) -> bool:
+        d = f.__doc__
+        if not isinstance(d, str) or not d:
+            return False
+        g = f
+        for _ in range(8):
+            if d in g.__code__.co_consts:
+                return False
+            g = getattr(g, "__wrapped__", None)
+            if not isinstance(g, types.FunctionType):
+                break
+        return True
+
+    def dynamic_class_doc(cls) -> bool:
+        d = vars(cls).get("__doc__")
+        if not isinstance(d, str) or not d:
+            return False
+        fn = getattr(sys.modules.get(cls.__module__), "__file__", None)
+        if not fn:
+            return False
+        if fn not in src_text:
+            try:
+                src_text[fn] = open(fn, encoding="utf-8").read()
+            except (OSError, ValueError):
+                src_text[fn] = None
+        text = src_text[fn]
+        if text is None:
+            return False
+        return not all(ln.strip() in text for ln in d.splitlines() if ln.strip())
+
     out: dict[str, str] = {}
     overrides: list[str] = []
     done_classes = set()
@@ -501,6 +541,8 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
         out[f"{modname}:{prefix}.__mro__"] = one(cls.__mro__)
         if type(cls) is not type:
             out[f"{modname}:{prefix}.__class__"] = one(type(cls))
+        if DYNDOC and dynamic_class_doc(cls):
+            out[f"{modname}:{prefix}.__doc__"] = one(vars(cls)["__doc__"])
         for k, v in list(vars(cls).items()):
             if k in IGNORED_CLASS_KEYS:
                 continue
@@ -567,6 +609,8 @@ def snapshot(tree: str, files: list[str], python: str, heap_pad: int = 0, import
                "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": str(heap_pad % 97),
                "DC_HEAP_PAD": str(heap_pad), "DC_IMPORT_ONLY": "1" if import_only else "0",
                "DC_VALUE_BUDGET": os.environ.get("DC_VALUE_BUDGET", "200000")}
+        if _off("dyndoc"):
+            env["DC_DYNDOC"] = "0"
         if clock_shift:
             env["DC_CLOCK_SHIFT"] = str(clock_shift)
         if tree_keys:
@@ -596,7 +640,7 @@ def cache_key(root: str, tops: list[str], python: str, files: list[str] | None =
 
 # (v2.2) the base snapshot's cache format: more samples for finding order-unstable values (the maps keep FORMAT)
 # (v2.3.2) .b3: path and pydantic fingerprints changed, so base snapshots cached by v2.3.1 are taken again
-BASE_FORMAT = f"{FORMAT}.b4"
+BASE_FORMAT = f"{FORMAT}.b5"
 # heap shifts and export locations of the extra base samples. Values whose order follows memory addresses (sympy's
 # multipledispatch orderings: a topological sort over a set of classes) can come out in another order in any process;
 # with only two extra samples at one location such a value often looked stable and then "changed" on every edit.
