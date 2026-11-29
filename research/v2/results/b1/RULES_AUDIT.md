@@ -2,7 +2,7 @@
 
 Selection only, from the saved maps of every finished B1 pair (scenarios S and F) and every B1b instance; scored against the confirmed failures in the rows (b1.score: the selection within the item's universe, plus the tests of edited test files in F). Frozen Proviso v2.3.2 (src/ unchanged). `research/v2/rules_audit.py`.
 
-Reproduction: 723 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 723; 0 do not and are left out.
+Reproduction: 823 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 823; 0 do not and are left out.
 
 ## A. Why the full suite ran
 
@@ -12,9 +12,9 @@ Table 1: per reason. 'Off' is the selection with the fallback that matches the r
 
 | Reason | Items | Median % time, on | Switch | Median % time, off | Median % tests, off | Failing tests missed with it off |
 |---|---|---|---|---|---|---|
-| no fallback reason (reason field empty: a selection over 90% of time) | 119 | 98.5 | (none) | - | - | - |
-| 90% shortcut (edited functions reach most test time) | 65 | 100.0 | (none) | - | - | - |
-| config file changed | 10 | 100.0 | config | 10.6 | 6.9 | 17 |
+| no fallback reason (reason field empty: a selection over 90% of time) | 124 | 98.5 | (none) | - | - | - |
+| 90% shortcut (edited functions reach most test time) | 73 | 100.0 | (none) | - | - | - |
+| config file changed | 12 | 100.0 | config | 21.7 | 10.7 | 17 |
 | data file with no record | 7 | 100.0 | data | 1.1 | 0.2 | 0 |
 
 Every fallback switched off alone, on all these items (not only the matching reason):
@@ -22,7 +22,7 @@ Every fallback switched off alone, on all these items (not only the matching rea
 | Switch | Items where it changes the selection | Median % time off (those items) | Failing tests missed off |
 |---|---|---|---|
 | newfiles | 7 | 100.0 | 0 |
-| config | 7 | 0.2 | 17 |
+| config | 9 | 0.7 | 17 |
 | data | 12 | 46.0 | 0 |
 | syntax | 0 | 0.0 | 0 |
 
@@ -65,6 +65,12 @@ The map records that a test is always selected but not why. Grouped by what the 
 | datasette | Python subprocess | 4 | 2.4% |
 | datasette | other | 1 | 0.2% |
 | pvlib | (none) | 0 | 0% |
+| pylint | worker processes (in the file's helpers or fixtures) | 34 | 2.1% |
+| pylint | not recorded (the test's recording was lost) | 30 | 0.0% |
+| pylint | Python subprocess | 18 | 6.6% |
+| pylint | other | 7 | 5.4% |
+| pylint | Python subprocess (in the file's helpers or fixtures) | 4 | 0.9% |
+| pylint | worker processes | 2 | 0.1% |
 
 The three slowest always-selected tests per project:
 
@@ -80,6 +86,9 @@ The three slowest always-selected tests per project:
 - datasette: `tests/test_pytest_autoclose_plugin.py::test_auto_close_of_instances_made_in_test_body` (2.5 s): Python subprocess (in the file's helpers or fixtures) (`subprocess` in its code)
 - datasette: `tests/test_pytest_autoclose_plugin.py::test_opt_out_via_ini` (2.2 s): Python subprocess (in the file's helpers or fixtures) (`subprocess` in its code)
 - datasette: `tests/test_pytest_autoclose_plugin.py::test_fixture_scoped_instance_is_not_closed` (2.1 s): Python subprocess (in the file's helpers or fixtures) (`subprocess` in its code)
+- pylint: `tests/benchmark/test_baseline_benchmarks.py::TestEstablishBaselineBenchmarks::test_baseline_benchmark_j2_single_working_checker` (3.9 s): other
+- pylint: `tests/benchmark/test_baseline_benchmarks.py::TestEstablishBaselineBenchmarks::test_baseline_lots_of_files_j2` (1.7 s): other
+- pylint: `tests/test_self.py::TestRunTC::test_do_not_import_files_from_local_directory[args0]` (1.4 s): Python subprocess (`sys.executable` in its code)
 
 ## C. Precision rules, one at a time
 
@@ -94,6 +103,7 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | hints | pvlib | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pydata__xarray | 107 | 1 | +8.30 | +6.11 | 2 | 2 | |
 | hints | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| hints | pylint | 100 | 4 | +72.99 | +76.56 | 4 | 4 | |
 | hints | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | hints | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
@@ -105,6 +115,7 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | docs | pvlib | 100 | 24 | +4.35 | +2.67 | 0 | 0 | |
 | docs | pydata__xarray | 107 | 5 | +0.24 | +0.08 | 2 | 2 | |
 | docs | pygments | 104 | 2 | +3.22 | +2.80 | 0 | 0 | |
+| docs | pylint | 100 | 13 | +1.79 | +1.32 | 4 | 4 | |
 | docs | pylint-dev__pylint | 34 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | docs | sphinx-doc__sphinx | 32 | 0 | +0.00 | +0.00 | 0 | 0 | |
@@ -116,6 +127,7 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | callers | pvlib | 100 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | callers | pydata__xarray | 107 | 38 | +82.64 | +64.69 | 2 | 0 | |
 | callers | pygments | 104 | 5 | +1.21 | +0.05 | 0 | 0 | |
+| callers | pylint | 100 | 2 | +3.77 | +0.09 | 4 | 4 | |
 | callers | pylint-dev__pylint | 34 | 5 | +4.03 | +0.09 | 0 | 0 | |
 | callers | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | callers | sphinx-doc__sphinx | 32 | 9 | +7.97 | +3.70 | 0 | 0 | |
@@ -127,6 +139,7 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 | bindings | pvlib | 100 | 10 | +98.25 | +98.48 | 0 | 0 | |
 | bindings | pydata__xarray | 107 | 16 | +40.96 | +38.37 | 2 | 0 | |
 | bindings | pygments | 104 | 0 | +0.00 | +0.00 | 0 | 0 | |
+| bindings | pylint | 100 | 10 | +57.80 | +63.52 | 4 | 4 | |
 | bindings | pylint-dev__pylint | 34 | 8 | +2.08 | +0.10 | 0 | 0 | |
 | bindings | pytest-dev__pytest | 7 | 0 | +0.00 | +0.00 | 0 | 0 | |
 | bindings | sphinx-doc__sphinx | 32 | 3 | +10.84 | +3.55 | 0 | 0 | |
@@ -134,8 +147,8 @@ Each rule switched off alone (PROVISO_OFF=<rule>) on every item. Differs: items 
 
 Verdicts (nothing deleted):
 
-- hints: keep: switching it off costs +6.11 points of median % time over 1 items
-- docs: keep: switching it off costs +3.55 points of median % time over 70 items
+- hints: keep: switching it off costs +76.56 points of median % time over 5 items
+- docs: keep: switching it off costs +2.80 points of median % time over 83 items
 - callers: keep: switching it off changes the missed count (2)
 - bindings: keep: switching it off changes the missed count (2)
 
@@ -145,8 +158,8 @@ No-change check (ValueRTS's base snapshot of the unchanged parent against a snap
 
 ## Summary
 
-1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (119 items); switching its fallback off never lost a failing test.
+1. Costliest full-suite reason: no fallback reason (reason field empty: a selection over 90% of time) (124 items); switching its fallback off never lost a failing test.
 2. Fallbacks: switching one off lost 17 failing test(s) over all items (config).
-3. Share of suite time in always-selected tests: sqlglot 15.8%; pygments 0.1%; loguru 22.9%; datasette 7.8%; pvlib 0.0%.
+3. Share of suite time in always-selected tests: sqlglot 15.8%; pygments 0.1%; loguru 22.9%; datasette 7.8%; pvlib 0.0%; pylint 15.1%.
 4. Precision rules: keep: hints, docs, callers, bindings.
 5. pydantic case (datasette, v2.3.2): values that differ with no change, per pair: 0, 0, 0 (expected 0).
