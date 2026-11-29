@@ -2,7 +2,7 @@
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
-Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 266. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
+Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 271. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
@@ -142,33 +142,33 @@ Beside it: every instance that ran (7, included or not; the inclusion rule not a
 | testmon | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
 | traditional | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
 
-## sphinx-doc__sphinx: 80 bugs counted (0 excluded by the inclusion rule, 32 skipped, 0 errors); FAIL_TO_PASS reproduced in 74
+## sphinx-doc__sphinx: 85 bugs counted (0 excluded by the inclusion rule, 32 skipped, 0 errors); FAIL_TO_PASS reproduced in 78
 
-Main table: the 80 included instances.
+Main table: the 85 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 42 / 80 | 0/40 | 0/95 | 99.9 | 100.0 |
-| namerts | 42 / 80 | 6/40 | 12/95 | 57.4 | 63.5 |
-| proviso | 80 / 80 | 0/76 | 0/145 | 55.6 | 91.7 |
-| run_all | 80 / 80 | 0/76 | 0/145 | 100.0 | 100.0 |
-| tdad | 80 / 80 | 44/76 | 82/145 | 2.9 | 5.7 |
-| testmon | 80 / 80 | 0/76 | 0/145 | 34.8 | 52.9 |
-| traditional | 80 / 80 | 0/76 | 0/145 | 76.1 | 95.8 |
+| ekstap | 47 / 85 | 0/44 | 0/115 | 99.9 | 100.0 |
+| namerts | 47 / 85 | 6/44 | 12/115 | 55.8 | 63.0 |
+| proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
+| run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
+| tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
+| testmon | 85 / 85 | 0/80 | 0/165 | 36.3 | 48.3 |
+| traditional | 85 / 85 | 0/80 | 0/165 | 76.1 | 95.9 |
 
 ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
-Beside it: every instance that ran (80, included or not; the inclusion rule not applied).
+Beside it: every instance that ran (85, included or not; the inclusion rule not applied).
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 42 / 80 | 0/40 | 0/95 | 99.9 | 100.0 |
-| namerts | 42 / 80 | 6/40 | 12/95 | 57.4 | 63.5 |
-| proviso | 80 / 80 | 0/76 | 0/145 | 55.6 | 91.7 |
-| run_all | 80 / 80 | 0/76 | 0/145 | 100.0 | 100.0 |
-| tdad | 80 / 80 | 44/76 | 82/145 | 2.9 | 5.7 |
-| testmon | 80 / 80 | 0/76 | 0/145 | 34.8 | 52.9 |
-| traditional | 80 / 80 | 0/76 | 0/145 | 76.1 | 95.8 |
+| ekstap | 47 / 85 | 0/44 | 0/115 | 99.9 | 100.0 |
+| namerts | 47 / 85 | 6/44 | 12/115 | 55.8 | 63.0 |
+| proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
+| run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
+| tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
+| testmon | 85 / 85 | 0/80 | 0/165 | 36.3 | 48.3 |
+| traditional | 85 / 85 | 0/80 | 0/165 | 76.1 | 95.9 |
 
 ## sympy__sympy: 0 bugs counted (0 excluded by the inclusion rule, 0 skipped, 8 errors); FAIL_TO_PASS reproduced in 0
 
@@ -226,9 +226,9 @@ Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at
 | sphinx-doc__sphinx | 5.3 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.6% / 0.6% / 0.6% | 0 |
 | sphinx-doc__sphinx | 6.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.2% / 0.2% / 0.4% | 0 |
 | sphinx-doc__sphinx | 7.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% / 0.3% / 0.3% | 0 |
-| sphinx-doc__sphinx | 7.2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sphinx-doc__sphinx | 7.2 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.2% / 0.3% | 0 |
 | sympy__sympy | 1.10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 8 |
-| **all** | | **266** | **155** | **101** | **0** | **10** | **111** | **10** | **111** | | **89** |
+| **all** | | **271** | **160** | **101** | **0** | **10** | **111** | **10** | **111** | | **89** |
 
 ## Environment check: one dependencies-only hash per SWE environment
 
