@@ -1,0 +1,970 @@
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2389", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2457", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2576", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2813", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2846", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2848", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2853", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2946", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2979", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-2996", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3010", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3069", "scenario": "R", "removed": ["Nominal"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3180", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3187", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3190", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3202", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3216", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3217", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3276", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3394", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "mwaskom__seaborn", "item": "mwaskom__seaborn-3407", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4045", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4074", "scenario": "R", "removed": ["_split_blueprint_path", "lru_cache"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4160", "scenario": "R", "removed": ["decimal"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4169", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4575", "scenario": "R", "removed": ["BaseResponse", "_wz_redirect", "redirect"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4642", "scenario": "R", "removed": ["click", "is_running_from_reloader", "t"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4935", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-4992", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-5014", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pallets__flask", "item": "pallets__flask-5063", "scenario": "R", "removed": ["itemgetter"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-2905", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-2922", "scenario": "R", "removed": ["DataArray", "DataArrayWeighted", "Dataset", "DatasetWeighted", "Hashable", "Iterable", "Optional", "TYPE_CHECKING", "Union", "Weighted", "_SUM_OF_WEIGHTS_DOCSTRING", "_WEIGHTED_REDUCE_DOCSTRING_TEMPLATE", "_get_keep_attrs", "_inject_docstring", "dot", "overload", "weighted"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": [{"file": "xarray/core/weighted.py", "value": "_SUM_OF_WEIGHTS_DOCSTRING", "failing_tests": 952, "missed": []}, {"file": "xarray/core/weighted.py", "value": "_WEIGHTED_REDUCE_DOCSTRING_TEMPLATE", "failing_tests": 952, "missed": []}]}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3095", "scenario": "R", "removed": ["Any", "DTypeLike", "Tuple", "Union"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3114", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3151", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3156", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3159", "scenario": "R", "removed": ["_check_data_shape"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3239", "scenario": "R", "removed": ["_VALID_COMPAT", "_parse_datasets", "unique_variable"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3302", "scenario": "R", "removed": ["Hashable", "Number", "Union", "_get_nan_block_lengths", "ones_like"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3305", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3338", "scenario": "R", "removed": ["ALL_DIMS"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3364", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3406", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3520", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3527", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3631", "scenario": "R", "removed": ["datetime", "datetime_to_numeric", "dt", "np_timedelta64_to_float", "pd_timedelta_to_float", "py_timedelta_to_float", "timedelta_to_numeric"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3635", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3637", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3649", "scenario": "R", "removed": ["_check_dimension_depth_tile_ids"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3677", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3733", "scenario": "R", "removed": ["_nanpolyfit_1d", "get_clean_interp_index", "least_squares", "polyval"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3812", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3905", "scenario": "R", "removed": ["chain", "limit_lines"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3976", "scenario": "R", "removed": ["MergeError"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3979", "scenario": "R", "removed": ["is_scalar"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-3993", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4075", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4094", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4098", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4182", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4184", "scenario": "R", "removed": ["MultiIndexSeries", "np", "parameterized", "pd"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4248", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4339", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4356", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4419", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4423", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4442", "scenario": "R", "removed": ["np"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4493", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4510", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": [{"file": "xarray/core/rolling.py", "value": "_ROLLING_REDUCE_DOCSTRING_TEMPLATE", "failing_tests": 58, "missed": []}]}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4629", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4683", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4684", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4687", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4695", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4750", "scenario": "R", "removed": ["DISPLAY_MAX_ROWS"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4758", "scenario": "R", "removed": ["Microsecond", "Millisecond", "_NETCDF_TIME_UNITS_CFTIME", "_NETCDF_TIME_UNITS_NUMPY", "_US_PER_TIME_DELTA", "_unit_timedelta_cftime", "_unit_timedelta_numpy", "timedelta"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [{"test_file": "xarray/tests/test_missing.py", "via": ["xarray/tests/test_missing.py", "xarray/tests/test_cftime_offsets.py"], "names": ["Microsecond", "Millisecond"], "test_file_fails": true, "selected": false, "in_missed": true}], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4759", "scenario": "R", "removed": ["dtypes", "maybe_coerce_to_str"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4767", "scenario": "R", "removed": ["drop_missing_dims"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4802", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4819", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4827", "scenario": "R", "removed": ["equivalent"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4879", "scenario": "R", "removed": ["Hashable", "uuid"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4911", "scenario": "R", "removed": ["where"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": [{"file": "xarray/core/ops.py", "value": "_MINCOUNT_DOCSTRING", "failing_tests": 60, "missed": ["xarray/tests/test_duck_array_ops.py::test_docs"]}]}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4939", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4940", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4966", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-4994", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5033", "scenario": "R", "removed": ["BackendEntrypoint"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5126", "scenario": "R", "removed": ["DISPLAY_EXPAND_ATTRS", "DISPLAY_EXPAND_COORDS", "DISPLAY_EXPAND_DATA", "DISPLAY_EXPAND_DATA_VARS", "_get_boolean_with_default"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5131", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5180", "scenario": "R", "removed": ["_is_standard_calendar"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5187", "scenario": "R", "removed": ["push"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5233", "scenario": "R", "removed": ["CFTimeIndex", "_CALENDARS_WITHOUT_YEAR_ZERO", "_contains_datetime_like_objects", "_convert_to_new_calendar_with_new_day_of_year", "_datetime_to_decimal_year", "_days_in_year", "_interpolate_day_of_year", "_is_numpy_compatible_time_range", "_is_standard_calendar", "_should_cftime_be_used", "cftime", "convert_calendar", "convert_time_or_go_back", "convert_times", "date_range", "date_range_like", "datetime", "get_date_type", "infer_calendar_name", "interp_calendar", "is_duck_dask_array", "is_np_datetime_like", "np", "pd"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5362", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5365", "scenario": "R", "removed": ["DataArray", "cross"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5455", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5580", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5662", "scenario": "R", "removed": ["Collection", "Optional", "_element_formatter", "calc_max_rows_first", "calc_max_rows_last", "dim_summary_limited"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5682", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-5731", "scenario": "R", "removed": ["is_dask_collection"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6386", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6394", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6400", "scenario": "R", "removed": ["OPTIONS", "escape"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6461", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6548", "scenario": "R", "removed": ["NDEGS", "NX", "Polyval", "PolyvalDask", "_ensure_numeric", "datetime_to_numeric", "np", "overload", "parameterized", "randn", "requires_dask", "xr", "zeros_like"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6598", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6599", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6601", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6721", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6744", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6798", "scenario": "R", "removed": ["PandasMultiIndex", "drop_coords", "warnings"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6804", "scenario": "R", "removed": ["ArrayApiIndexingAdapter"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6823", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6857", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6882", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6889", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6938", "scenario": "R", "removed": ["NoReturn"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6971", "scenario": "R", "removed": ["Index", "PandasIndex", "PandasMultiIndex", "__all__"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6992", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-6999", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7003", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7019", "scenario": "R", "removed": ["ABC", "Any", "Callable", "ChunkManagerEntrypoint", "CubedArray", "DaskArray", "DaskManager", "EntryPoint", "Generic", "ImplicitToExplicitIndexingAdapter", "Iterable", "Sequence", "TYPE_CHECKING", "T_ChunkedArray", "T_Chunks", "T_NormalizedChunks", "TypeVar", "Version", "ZarrArray", "_chunked_array_with_chunks_hint", "_chunked_aware_interpnd", "_chunked_first_or_last", "_first_last_wrapper", "_resolve_doubly_passed_kwarg", "abstractmethod", "annotations", "astype", "chunked_nanfirst", "chunked_nanlast", "consolidate_dask_from_array_kwargs", "dask_available", "entry_points", "functools", "get_chunked_array_type", "guess_chunkmanager", "is_chunked_array", "is_duck_dask_array", "list_chunkmanagers", "load_chunkmanagers", "normalize_axis_index", "np", "partial", "sys"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7052", "scenario": "R", "removed": ["Any", "ArrayLike", "AspectOptions", "Axes", "AxesImage", "BarContainer", "Callable", "Colormap", "DataArray", "DataArrayPlotAccessor", "Dataset", "DatasetPlotAccessor", "ExtendOptions", "F", "FacetGrid", "FuncFormatter", "Generic", "Hashable", "HueStyleOptions", "Iterable", "Line3D", "LineCollection", "Literal", "ModType", "MutableMapping", "NoReturn", "Normalize", "PathCollection", "Poly3DCollection", "QuadContourSet", "QuadMesh", "Quiver", "ScaleOptions", "T", "TYPE_CHECKING", "T_DataArray", "T_DataWithCoords", "T_FacetGrid", "T_Xarray", "TypeVar", "Version", "_LINEWIDTH_RANGE", "_MARKERSIZE_RANGE", "_Normalize", "_add_colorbar", "_add_labels", "_add_legend", "_assert_valid_xy", "_determine_guide", "_easy_facetgrid", "_ensure_plottable", "_infer_interval_breaks", "_infer_line_data", "_infer_line_data2", "_infer_plot_dims", "_infer_xy_labels", "_plot1d", "_plot2d", "_process_cmap_cbar_kwargs", "_rescale_imshow_rgb", "_resolve_intervals_1dplot", "_resolve_intervals_2dplot", "_update_axes", "_update_doc_to_dataset", "annotations", "broadcast", "concat", "contour", "contourf", "dataarray_plot", "dataset_plot", "functools", "get_axis", "hist", "import_matplotlib_pyplot", "imshow", "label_from_attrs", "line", "np", "overload", "pcolormesh", "pd", "plot", "scatter", "step", "surface", "warnings"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": [{"file": "xarray/plot/dataset_plot.py", "value": "F", "failing_tests": 0, "missed": []}]}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7089", "scenario": "R", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7101", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7105", "scenario": "R", "removed": ["_maybe_cast_to_cftimeindex", "safe_cast_to_index"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7112", "scenario": "R", "removed": ["recursive_repr"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7120", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7147", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7150", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7203", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7229", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7233", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7347", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7391", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7393", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pydata__xarray", "item": "pydata__xarray-7400", "scenario": "R", "removed": ["reindex_variables"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4175", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4330", "scenario": "R", "removed": ["CODE_FLANKED_IN_BACKTICK_REGEX", "ForwardSlashChunker", "Pattern", "RegExFilter", "WordsWithDigitsFilter", "_strip_code_flanked_in_backticks"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4339", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4398", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4421", "scenario": "R", "removed": ["Tuple", "get_numversion_from_version"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4492", "scenario": "R", "removed": ["Any", "AnyFile", "AnyPath", "AnyStr", "BaseLayout", "BaseReporter", "Callable", "IO", "IReporter", "List", "Mapping", "MultiReporter", "Optional", "PyLinter", "Union", "_load_reporter_by_class", "os"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4516", "scenario": "R", "removed": ["List", "Pattern", "Tuple", "_is_in_ignore_list_re"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4551", "scenario": "R", "removed": ["Optional", "Union", "astroid", "get_annotation", "get_annotation_label", "infer_node"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4604", "scenario": "R", "removed": ["IS_PYPY", "platform"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4661", "scenario": "R", "removed": ["appdirs", "old_home"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4669", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4703", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4812", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4858", "scenario": "R", "removed": ["NodeNG"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-4970", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5136", "scenario": "R", "removed": ["List", "MSG_TYPES_LONG", "ManagedMessage", "Optional"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5175", "scenario": "R", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5201", "scenario": "R", "removed": ["GLOBAL_OPTION_PATTERN_LIST", "List", "Pattern", "_regexp_paths_csv_validator", "get_global_option", "pathlib"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5231", "scenario": "R", "removed": ["Set", "Tuple"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5446", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5595", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5613", "scenario": "R", "removed": ["List", "Optional"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5730", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5743", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5839", "scenario": "R", "removed": ["DELETED_MESSAGES", "DELETED_MSGID_PREFIXES", "DeletedMessage", "List", "NamedTuple", "Tuple"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5859", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-5951", "scenario": "R", "removed": ["DIRECTLY_SUPPORTED_FORMATS", "check_if_graphviz_supports_format", "subprocess"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6059", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6196", "scenario": "R", "removed": ["AstCallback", "BaseChecker", "CheckerT", "only_required_for_messages"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6357", "scenario": "R", "removed": ["Callable"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6358", "scenario": "R", "removed": ["argparse"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6386", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6412", "scenario": "R", "removed": ["warnings"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6506", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6517", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6526", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6528", "scenario": "R", "removed": ["_is_ignored_file"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-6556", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-8898", "scenario": "R", "removed": ["Iterable", "_check_regexp_csv", "deque"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pylint-dev__pylint", "item": "pylint-dev__pylint-8929", "scenario": "R", "removed": ["CONFIDENCE_MAP", "JSON2Reporter", "JSONMessage"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11125", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11143", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11148", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11160", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11178", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-11217", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "pytest-dev__pytest", "item": "pytest-dev__pytest-8428", "scenario": "R", "removed": ["MARKED_FIXTURE"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10021", "scenario": "R", "removed": ["parse_reftarget"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10048", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10067", "scenario": "R", "removed": ["RemovedInSphinx70Warning", "warnings"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10097", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10137", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10191", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10207", "scenario": "R", "removed": ["RemovedInSphinx60Warning", "is_invalid_builtin_class", "warnings"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10320", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10321", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10323", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10325", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10353", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10360", "scenario": "R", "removed": ["ASTAttributeList"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10427", "scenario": "R", "removed": ["Parameter"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10435", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10449", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10451", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10457", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10466", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10481", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10492", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10504", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10551", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10614", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10673", "scenario": "R", "removed": ["Dict", "Tuple"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10757", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10807", "scenario": "R", "removed": ["Sequence", "Union", "_make_anchor_name", "nested_parse_with_titles", "switch_source_input"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-10819", "scenario": "R", "removed": ["split_into"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11109", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11192", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11266", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11445", "scenario": "R", "removed": ["Body", "FIELD_NAME_RE"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11489", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11502", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11503", "scenario": "R", "removed": ["_Session"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11510", "scenario": "R", "removed": ["StateMachine", "os_path"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-11544", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-7961", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8284", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8509", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8593", "scenario": "R", "removed": ["RemovedInSphinx50Warning"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8595", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8599", "scenario": "R", "removed": ["RemovedInSphinx50Warning", "migrate_html_add_permalinks"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8620", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8621", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8627", "scenario": "R", "removed": ["Struct"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8633", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8638", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8658", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8674", "scenario": "R", "removed": ["convert_highlight_options"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8679", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8684", "scenario": "R", "removed": ["optional_int", "textwrap"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8697", "scenario": "R", "removed": ["posixpath"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8707", "scenario": "R", "removed": ["Builder", "RemovedInSphinx50Warning", "SphinxPostTransform", "ViewcodeAnchorTransform", "is_supported_builder", "viewcode_anchor", "warnings"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8713", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8719", "scenario": "R", "removed": ["List"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8721", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8729", "scenario": "R", "removed": ["Generator", "has_child_module", "walk"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8731", "scenario": "R", "removed": ["_convert_type_spec"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-8801", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9459", "scenario": "R", "removed": ["Domain", "Element", "InventoryItem", "Optional", "_create_element_from_result", "_resolve_reference", "_resolve_reference_in_domain", "_resolve_reference_in_domain_by_target", "inventory_exists", "resolve_reference_any_inventory", "resolve_reference_detect_inventory", "resolve_reference_in_inventory"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9547", "scenario": "R", "removed": ["_simple_type_sepcifiers_re"], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9591", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9602", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9654", "scenario": "R", "removed": ["getorigbases"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9658", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9665", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9673", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9698", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9711", "scenario": "R", "removed": ["InvalidVersion", "Version"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9797", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9798", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9799", "scenario": "R", "removed": ["List", "Optional", "get_default_value", "sys"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9828", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9829", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9902", "scenario": "R", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9931", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9982", "scenario": "R", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9987", "scenario": "R", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9997", "scenario": "R", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1b", "project": "sphinx-doc__sphinx", "item": "sphinx-doc__sphinx-9999", "scenario": "R", "removed": [], "sel_source": "R_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "a8e13cc489b4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "a8e13cc489b4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d0836ddedc50", "scenario": "S", "removed": ["Error", "_copytree", "copy", "copy2", "copystat", "copytree", "os"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d0836ddedc50", "scenario": "F", "removed": ["Error", "_copytree", "copy", "copy2", "copystat", "copytree", "os"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "8e17729ff3cd", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "8e17729ff3cd", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "aa8c2e36f73b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "aa8c2e36f73b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d9f9ed50276f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d9f9ed50276f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "25886343588b", "scenario": "S", "removed": ["assert_registry_covered"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "25886343588b", "scenario": "F", "removed": ["assert_registry_covered"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "05ca128c0286", "scenario": "S", "removed": ["Link", "get_current_span"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "05ca128c0286", "scenario": "F", "removed": ["Link", "get_current_span"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "daf1989ebe95", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "daf1989ebe95", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "caf238aac86e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "caf238aac86e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "926c6ed2cbc7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "926c6ed2cbc7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "faff4c8820b2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "faff4c8820b2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "82ed8d47f9c4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "82ed8d47f9c4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "784695aea6dc", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "784695aea6dc", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "15388328307d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "15388328307d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "92c7d4b60888", "scenario": "S", "removed": ["_derived_permission_stack"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "92c7d4b60888", "scenario": "F", "removed": ["_derived_permission_stack"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "3f8d8417f6ac", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "3f8d8417f6ac", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "506c4bb522e8", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "506c4bb522e8", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "c435a8003069", "scenario": "S", "removed": ["HASH_BLOCK_SIZE", "hashlib", "inspect_hash"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "c435a8003069", "scenario": "F", "removed": ["HASH_BLOCK_SIZE", "hashlib", "inspect_hash"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e1a4e036355d", "scenario": "S", "removed": ["_allow_authorizer_action", "_disable_authorizer", "sys", "timezone"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e1a4e036355d", "scenario": "F", "removed": ["_allow_authorizer_action", "_disable_authorizer", "sys", "timezone"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "90f2f1910f26", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "90f2f1910f26", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "5c9aa3e52ae3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "5c9aa3e52ae3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "287e8ba3b298", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "287e8ba3b298", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "b80535c48a21", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "b80535c48a21", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "8614bb777992", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "8614bb777992", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "9cdf95ac2c47", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "9cdf95ac2c47", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d2098e9f84f3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d2098e9f84f3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "6dd5297b3429", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "6dd5297b3429", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "4bf30aaf8e83", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "4bf30aaf8e83", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "920adc6880c0", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "920adc6880c0", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "cca08d288640", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "cca08d288640", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "b338c6f5f6b3", "scenario": "S", "removed": ["httpx"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "b338c6f5f6b3", "scenario": "F", "removed": ["httpx"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "f70edbfa6001", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "f70edbfa6001", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d334539a1e2d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d334539a1e2d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e429bd2efa5c", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e429bd2efa5c", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "95dc7f90701e", "scenario": "S", "removed": ["md5_not_usedforsecurity"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "95dc7f90701e", "scenario": "F", "removed": ["md5_not_usedforsecurity"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "7deb302aea0f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "7deb302aea0f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "34a7c28ba38b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "34a7c28ba38b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "83cef452ea76", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "83cef452ea76", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d9457d782e0f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "d9457d782e0f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "29a2e6605d5f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "29a2e6605d5f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "9bce2eec7c2b", "scenario": "S", "removed": ["contextvars"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "9bce2eec7c2b", "scenario": "F", "removed": ["contextvars"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "2eb2571fee3d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "2eb2571fee3d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "266eaddb7370", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "266eaddb7370", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "df4c0fde0f96", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "df4c0fde0f96", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "27b7240f3048", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "27b7240f3048", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "374b194ff51b", "scenario": "S", "removed": ["_resolve_plugin_name", "inspect"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "374b194ff51b", "scenario": "F", "removed": ["_resolve_plugin_name", "inspect"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "0c317785806d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "0c317785806d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "5e7cdaabbdda", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "5e7cdaabbdda", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e036907fc38f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "e036907fc38f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "628cec8f0cd4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "628cec8f0cd4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "c6ba7b3298a5", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "c6ba7b3298a5", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "ceef35162265", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "datasette", "item": "ceef35162265", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "940b7cfea0be", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "940b7cfea0be", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "268bd3c1638b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "268bd3c1638b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "6af1cafaa258", "scenario": "S", "removed": ["re", "setup"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "6af1cafaa258", "scenario": "F", "removed": ["re", "setup"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "3a901de465b0", "scenario": "S", "removed": ["asyncio"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "3a901de465b0", "scenario": "F", "removed": ["asyncio"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8c3c8e45448b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8c3c8e45448b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "11cc211966bb", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "11cc211966bb", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ed0daf8b6368", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ed0daf8b6368", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "06e0d3adfed7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "06e0d3adfed7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ab33cc010112", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ab33cc010112", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ef12cbbaf54f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ef12cbbaf54f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7455a070e557", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7455a070e557", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "f3830e1cc6e2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "f3830e1cc6e2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "b2a5f7328b7f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "b2a5f7328b7f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7b6f6e3741ee", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7b6f6e3741ee", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ab794fe877ae", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "ab794fe877ae", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "6219f2ffea51", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "6219f2ffea51", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8a4e85993a64", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8a4e85993a64", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "dcf42d962567", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "dcf42d962567", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "9311c763bb35", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "9311c763bb35", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "80f05fd2635a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "80f05fd2635a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "46fd1b3c5911", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "46fd1b3c5911", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "636666265c63", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "636666265c63", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "31d02f046d45", "scenario": "S", "removed": ["get_module_docstring"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "31d02f046d45", "scenario": "F", "removed": ["get_module_docstring"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "a486a6c00459", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "a486a6c00459", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "a068c14ba6a5", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "a068c14ba6a5", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "24c551305fbe", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "24c551305fbe", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "dfe9607a233f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "dfe9607a233f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "148da56181a1", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "148da56181a1", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "3ace6db5a8d7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "3ace6db5a8d7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "258326b74776", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "258326b74776", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7748b6cde698", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7748b6cde698", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "bc2ec9abe928", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "bc2ec9abe928", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7608a014df0f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "7608a014df0f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "92952b912c6e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "92952b912c6e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "76355dd97ce6", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "76355dd97ce6", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "83c9d118999f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "83c9d118999f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "91e3646e8c0f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "91e3646e8c0f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "08e7ccc8c77b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "08e7ccc8c77b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "620772ad0209", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "620772ad0209", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "280e584e9403", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "280e584e9403", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "296af975d854", "scenario": "S", "removed": ["_get_module_docstring", "os", "setup", "sys", "types"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "296af975d854", "scenario": "F", "removed": ["_get_module_docstring", "os", "setup", "sys", "types"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "5f3c3e96878e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "5f3c3e96878e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "57dbda17cf7d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "57dbda17cf7d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "c490ce0534c6", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "c490ce0534c6", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "b64e1d537ffb", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "b64e1d537ffb", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "2f7007afcba2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "2f7007afcba2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "e17479bd0701", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "e17479bd0701", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "f64b9e37ab23", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "f64b9e37ab23", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8854a12c8a61", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "8854a12c8a61", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "2e789f7a4bc8", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "loguru", "item": "2e789f7a4bc8", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b4916e11dd9a", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b4916e11dd9a", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "ae7de9738e97", "scenario": "S", "removed": ["deprecated", "first_solar_spectral_correction", "pvlib"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "ae7de9738e97", "scenario": "F", "removed": ["deprecated", "first_solar_spectral_correction", "pvlib"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "c18c79670528", "scenario": "S", "removed": ["sapm_spectral_loss"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "c18c79670528", "scenario": "F", "removed": ["sapm_spectral_loss"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7e34a320c450", "scenario": "S", "removed": ["_rsh_pvsyst"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7e34a320c450", "scenario": "F", "removed": ["_rsh_pvsyst"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "496b56819977", "scenario": "S", "removed": ["deprecated"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "496b56819977", "scenario": "F", "removed": ["deprecated"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "cb8be876664c", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "cb8be876664c", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "bedd9e13e396", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "bedd9e13e396", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "904faee333fd", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "904faee333fd", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "5be6b7f7a02f", "scenario": "S", "removed": ["_parse_pvgis_tmy_basic"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "5be6b7f7a02f", "scenario": "F", "removed": ["_parse_pvgis_tmy_basic"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "49528aa33d2b", "scenario": "S", "removed": ["parse_epw"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "49528aa33d2b", "scenario": "F", "removed": ["parse_epw"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "e4d3aa4f3065", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "e4d3aa4f3065", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b8c56c5e725e", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b8c56c5e725e", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "59d2e8ed7d7a", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "59d2e8ed7d7a", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "2aa17b4f0bfd", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "2aa17b4f0bfd", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "a994fb7e633e", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "a994fb7e633e", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "bc67019578db", "scenario": "S", "removed": ["azimuth", "tau500", "tilt", "water_vapor_content"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "bc67019578db", "scenario": "F", "removed": ["azimuth", "tau500", "tilt", "water_vapor_content"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "90af1f286f6e", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "90af1f286f6e", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "4b2580158725", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "4b2580158725", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "432c3b32bb7f", "scenario": "S", "removed": ["_recolumn", "pvlibDeprecationWarning", "warnings"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "432c3b32bb7f", "scenario": "F", "removed": ["_recolumn", "pvlibDeprecationWarning", "warnings"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "0b6e1690a600", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "0b6e1690a600", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7fb818b43f97", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7fb818b43f97", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "1428b6b33b65", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "1428b6b33b65", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "2093264f6f5e", "scenario": "S", "removed": ["parse_nsrdb_psm4"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "2093264f6f5e", "scenario": "F", "removed": ["parse_nsrdb_psm4"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "f33be832ec46", "scenario": "S", "removed": ["pvlibDeprecationWarning", "warnings"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "f33be832ec46", "scenario": "F", "removed": ["pvlibDeprecationWarning", "warnings"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "e711e9e78da0", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "e711e9e78da0", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "15d09111e219", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "15d09111e219", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "6e6a71bd32d5", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "6e6a71bd32d5", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "4ef281386778", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "4ef281386778", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "c1633dfcc4b4", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "c1633dfcc4b4", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "ded286719f3e", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "ded286719f3e", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "73b828da980f", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "73b828da980f", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "72404a872a28", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "72404a872a28", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "258f78f61c3c", "scenario": "S", "removed": ["ATTRIBUTES", "JSONDecodeError", "NSRDB_API_BASE", "PSM5MIN_URL", "PSM_URL", "PVLIB_PYTHON", "REQUEST_VARIABLE_MAP", "TMY_URL", "VARIABLE_MAP", "deprecated", "get_psm3", "io", "parse_psm3", "pd", "read_psm3", "requests", "tools"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "258f78f61c3c", "scenario": "F", "removed": ["ATTRIBUTES", "JSONDecodeError", "NSRDB_API_BASE", "PSM5MIN_URL", "PSM_URL", "PVLIB_PYTHON", "REQUEST_VARIABLE_MAP", "TMY_URL", "VARIABLE_MAP", "deprecated", "get_psm3", "io", "parse_psm3", "pd", "read_psm3", "requests", "tools"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b70fb0f70d0a", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "b70fb0f70d0a", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "40a213b74174", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "40a213b74174", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "9f5ac3f19d81", "scenario": "S", "removed": ["deprecated", "get_am15g"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "9f5ac3f19d81", "scenario": "F", "removed": ["deprecated", "get_am15g"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "56911eea9905", "scenario": "S", "removed": ["CONSTANTS", "_calc_theta_phi_exact", "_check_converge", "_extract_sdm_params", "_filter_params", "_first_order_centered_difference", "_fit_desoto_sandia_diode", "_fit_pvsyst_sandia_gamma", "_fit_sandia_cocontent", "_initial_iv_params", "_numdiff", "_rsh_pvsyst", "_system_of_equations_desoto", "_update_io", "_update_iv_params", "_update_rsh_fixed_pt", "bishop88_mpp", "calcparams_pvsyst", "constants", "fit_cec_sam", "fit_desoto", "fit_desoto_sandia", "fit_pvsyst_sandia", "lambertw", "np", "optimize", "pvsyst_temperature_coeff", "rectify_iv_curve", "singlediode", "v_from_i"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "56911eea9905", "scenario": "F", "removed": ["CONSTANTS", "_calc_theta_phi_exact", "_check_converge", "_extract_sdm_params", "_filter_params", "_first_order_centered_difference", "_fit_desoto_sandia_diode", "_fit_pvsyst_sandia_gamma", "_fit_sandia_cocontent", "_initial_iv_params", "_numdiff", "_rsh_pvsyst", "_system_of_equations_desoto", "_update_io", "_update_iv_params", "_update_rsh_fixed_pt", "bishop88_mpp", "calcparams_pvsyst", "constants", "fit_cec_sam", "fit_desoto", "fit_desoto_sandia", "fit_pvsyst_sandia", "lambertw", "np", "optimize", "pvsyst_temperature_coeff", "rectify_iv_curve", "singlediode", "v_from_i"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "665a076ca7a9", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "665a076ca7a9", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "47b8df2ad5fc", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "47b8df2ad5fc", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "a89e3c46ca27", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "a89e3c46ca27", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "3b352617b673", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "3b352617b673", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7b7e3c7b25c9", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "7b7e3c7b25c9", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "3bc67a23898f", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "3bc67a23898f", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "d7023536c414", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "d7023536c414", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "62535f8cf5cc", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "62535f8cf5cc", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "908d3da1f898", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "908d3da1f898", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "39867da0c6d3", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "39867da0c6d3", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "41d6022c2779", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "41d6022c2779", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "74ded020440f", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "74ded020440f", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "5953f82f30df", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pvlib", "item": "5953f82f30df", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a43b45dcf081", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a43b45dcf081", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "9992e0992ad2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "9992e0992ad2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "aabba32860b5", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "aabba32860b5", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "bc57a65d6154", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "bc57a65d6154", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6a7aa837d500", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6a7aa837d500", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7a45519e886f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7a45519e886f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "e1d0cd038c7e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "e1d0cd038c7e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8c7866d2265d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8c7866d2265d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6c2cf2819a23", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6c2cf2819a23", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "38c6c59e3f7e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "38c6c59e3f7e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7de59ba70ca4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7de59ba70ca4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7c1961504980", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7c1961504980", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "53750ec8def2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "53750ec8def2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "dab45b6e440a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "dab45b6e440a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ba6c1d6d6c15", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ba6c1d6d6c15", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "fa42af4eba48", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "fa42af4eba48", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "312dd03fafbb", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "312dd03fafbb", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "d8f14cb39502", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "d8f14cb39502", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "bd225771e856", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "bd225771e856", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "d3441d00a334", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "d3441d00a334", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "82e3442fa3c7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "82e3442fa3c7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b57beacc211", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b57beacc211", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b7a089b1578", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b7a089b1578", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "86ee7c61a533", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "86ee7c61a533", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "b6aaaca75fd3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "b6aaaca75fd3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6ea4ac519233", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6ea4ac519233", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f1a91515811a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f1a91515811a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7701d32e4647", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "7701d32e4647", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ce720cb81614", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ce720cb81614", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "2cad26420584", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "2cad26420584", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f7c11a0ff910", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f7c11a0ff910", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a21449839c91", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a21449839c91", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "4a8a7b2c28b4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "4a8a7b2c28b4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "857e46ae5bf7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "857e46ae5bf7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "19c581704c46", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "19c581704c46", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6a62df1d1fc7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "6a62df1d1fc7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8549c5a79686", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8549c5a79686", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "2f0d713b396d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "2f0d713b396d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "57c372782935", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "57c372782935", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f05190042c19", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "f05190042c19", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ee289546df0a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "ee289546df0a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "9c436b34ccaf", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "9c436b34ccaf", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "1d0e749f63a3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "1d0e749f63a3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8882fe3238a3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8882fe3238a3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8cc5e980a06f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "8cc5e980a06f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "c97c0b54f58d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "c97c0b54f58d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b198488bb33", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "5b198488bb33", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "85ded1d005aa", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "85ded1d005aa", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a0204f6906bb", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "a0204f6906bb", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "28e58aa93c0d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "28e58aa93c0d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "760627e5455f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "760627e5455f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "328319ca3481", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pygments", "item": "328319ca3481", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "0a1044b1d06c", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "0a1044b1d06c", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "1e0844804b87", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "1e0844804b87", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "5f26f32c8eac", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "5f26f32c8eac", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "e6cbd41e9322", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "e6cbd41e9322", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "9a6168d3041b", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "9a6168d3041b", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "cd7c012ea726", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "cd7c012ea726", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7422cf32b1cf", "scenario": "S", "removed": ["Any", "_lru_cache_wrapper", "_missing_member_hint", "clear_lru_caches"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7422cf32b1cf", "scenario": "F", "removed": ["Any", "_lru_cache_wrapper", "_missing_member_hint", "clear_lru_caches"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "77481a6e36fa", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "77481a6e36fa", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "a0c180dbb02b", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "a0c180dbb02b", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "eb0cf8af6fbb", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "eb0cf8af6fbb", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d69d13a459d7", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d69d13a459d7", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "cb3f1a456d06", "scenario": "S", "removed": ["sys"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "cb3f1a456d06", "scenario": "F", "removed": ["sys"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "eb1658e7efa6", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "eb1658e7efa6", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "31cf98e81f24", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "31cf98e81f24", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d9927e4c1471", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d9927e4c1471", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ba26b715e1cf", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ba26b715e1cf", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d363fca11072", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d363fca11072", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "38b63ac1d9c1", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "38b63ac1d9c1", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "2bb1a4494899", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "2bb1a4494899", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "512c8bee6cd2", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "512c8bee6cd2", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "bf9056e22741", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "bf9056e22741", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "f98805e130f5", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "f98805e130f5", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "48473141e7bd", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "48473141e7bd", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "6faf5b4da54f", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "6faf5b4da54f", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "1812899d04b5", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "1812899d04b5", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "0e406c1fa7a9", "scenario": "S", "removed": ["codecs"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "0e406c1fa7a9", "scenario": "F", "removed": ["codecs"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ad14b5bf9f2e", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ad14b5bf9f2e", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "25a0f9e03dac", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "25a0f9e03dac", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "58092f5273a8", "scenario": "S", "removed": ["Optional", "Union"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "58092f5273a8", "scenario": "F", "removed": ["Optional", "Union"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "8a041aa9574b", "scenario": "S", "removed": ["Optional", "Union"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "8a041aa9574b", "scenario": "F", "removed": ["Optional", "Union"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d4ef72cf2f90", "scenario": "S", "removed": ["MessageTypesFullName", "cast"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d4ef72cf2f90", "scenario": "F", "removed": ["MessageTypesFullName", "cast"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "8d4c687fc411", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "8d4c687fc411", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "44740e5e5cdd", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "44740e5e5cdd", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "945880e00d06", "scenario": "S", "removed": ["TYPING_FORWARD_REF_QNAME"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "945880e00d06", "scenario": "F", "removed": ["TYPING_FORWARD_REF_QNAME"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "c66868215665", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "c66868215665", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "553fd50d7c9b", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "553fd50d7c9b", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "78666e488de1", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "78666e488de1", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "21cf77eb4e4c", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "21cf77eb4e4c", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "c23674554a7f", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "c23674554a7f", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "447124279d69", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "447124279d69", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7d6f3f230e03", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7d6f3f230e03", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d396616db599", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "d396616db599", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "3356e5eac652", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "3356e5eac652", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ed5963235706", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "ed5963235706", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "b0c50ba7bc2e", "scenario": "S", "removed": ["PY310_PLUS"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "b0c50ba7bc2e", "scenario": "F", "removed": ["PY310_PLUS"], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "a964b20b3a50", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "a964b20b3a50", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7f5e9965f01a", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "7f5e9965f01a", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "52cad2e91896", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "52cad2e91896", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "85c8f50f7803", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "85c8f50f7803", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "9e72867c1ac4", "scenario": "S", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "pylint", "item": "9e72867c1ac4", "scenario": "F", "removed": [], "sel_source": null, "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "238603658164", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "238603658164", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "67a777a54dd1", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "67a777a54dd1", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "3d3d715989d1", "scenario": "S", "removed": ["_CategoricalAggFacetPlotter", "_CategoricalFacetPlotter", "_DistributionFacetPlotter", "partial", "share_init_params_with_map", "signature"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "3d3d715989d1", "scenario": "F", "removed": ["_CategoricalAggFacetPlotter", "_CategoricalFacetPlotter", "_DistributionFacetPlotter", "partial", "share_init_params_with_map", "signature"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ce02525ef40f", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ce02525ef40f", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "082486d8505c", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "082486d8505c", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "e71d95b661a0", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "e71d95b661a0", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "c01e103d79de", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "c01e103d79de", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9af5cfe3cf4b", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9af5cfe3cf4b", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "6b9e2fb93ba3", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "6b9e2fb93ba3", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "4888797c7aa9", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "4888797c7aa9", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "877ca7c0d516", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "877ca7c0d516", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ea51c41b51e3", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ea51c41b51e3", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "7e3da70b6b33", "scenario": "S", "removed": ["Nominal", "_version_predates", "scale_factory", "set_scale_obj"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "7e3da70b6b33", "scenario": "F", "removed": ["Nominal", "_version_predates", "scale_factory", "set_scale_obj"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "056413d7393e", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "056413d7393e", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "45a098fd254b", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "45a098fd254b", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d767578eceaf", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d767578eceaf", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "af613f1db95e", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "af613f1db95e", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "b3e6b8d62194", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "b3e6b8d62194", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "20db4d4e14f9", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "20db4d4e14f9", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "01fddcfa8724", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "01fddcfa8724", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "74a83017fd41", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "74a83017fd41", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "fbc44d57b34d", "scenario": "S", "removed": ["_RelationalPlotter", "get_legend_handles", "locator_to_legend_entries"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "fbc44d57b34d", "scenario": "F", "removed": ["_RelationalPlotter", "get_legend_handles", "locator_to_legend_entries"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "65d8692070aa", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "65d8692070aa", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "c8459c28da68", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "c8459c28da68", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d657c54add9e", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d657c54add9e", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d00a27df7501", "scenario": "S", "removed": ["MarkerStyle", "Nominal", "_normal_quantile_func", "_normalize_kwargs", "_version_predates", "scale_factory", "set_scale_obj"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "d00a27df7501", "scenario": "F", "removed": ["MarkerStyle", "Nominal", "_normal_quantile_func", "_normalize_kwargs", "_version_predates", "scale_factory", "set_scale_obj"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "acbb9cf8d447", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "acbb9cf8d447", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "aa3da42a006e", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "aa3da42a006e", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2bb945c01ad0", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2bb945c01ad0", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "cfa74b4c1ab0", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "cfa74b4c1ab0", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "785708f4a4b5", "scenario": "S", "removed": ["MarkerStyle", "_normal_quantile_func", "_normalize_kwargs"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "785708f4a4b5", "scenario": "F", "removed": ["MarkerStyle", "_normal_quantile_func", "_normalize_kwargs"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "58cf6285d729", "scenario": "S", "removed": ["DataFrame", "Hashable"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "58cf6285d729", "scenario": "F", "removed": ["DataFrame", "Hashable"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9049ddd2e767", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9049ddd2e767", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "07711372d1b7", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "07711372d1b7", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "0a64c1aec2ec", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "0a64c1aec2ec", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ff446eef75f8", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "ff446eef75f8", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "1f7882018229", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "1f7882018229", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "cbac948ef6ee", "scenario": "S", "removed": ["d", "n", "np", "p", "pd", "rs"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "cbac948ef6ee", "scenario": "F", "removed": ["d", "n", "np", "p", "pd", "rs"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "92c22bc69955", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "92c22bc69955", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "782b71ee81ba", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "782b71ee81ba", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "a8b6cac4c829", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "a8b6cac4c829", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2a469a2f5f3b", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2a469a2f5f3b", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9a2196d42a53", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "9a2196d42a53", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "03d703b80f0f", "scenario": "S", "removed": ["WeightedEstimateAggregator"], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "03d703b80f0f", "scenario": "F", "removed": ["WeightedEstimateAggregator"], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2c115ed7626a", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "2c115ed7626a", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "7aed2a044ce2", "scenario": "S", "removed": [], "sel_source": "S_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "seaborn", "item": "7aed2a044ce2", "scenario": "F", "removed": [], "sel_source": "F_selections.json", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "7f1cf60c8848", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "7f1cf60c8848", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f2b81bfb2d2c", "scenario": "S", "removed": ["_annotate_math_functions"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f2b81bfb2d2c", "scenario": "F", "removed": ["_annotate_math_functions"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "022bb41fc5f9", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "022bb41fc5f9", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "aa64321744bc", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "aa64321744bc", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b7e515399a58", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b7e515399a58", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "3096a591d65b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "3096a591d65b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "e1e0d2e52f45", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "e1e0d2e52f45", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "48beaa64b8d3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "48beaa64b8d3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5b7b413451e2", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5b7b413451e2", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fc8178edd3e4", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fc8178edd3e4", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "50d7ce4a9808", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "50d7ce4a9808", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "74d8bec7ddbd", "scenario": "S", "removed": ["_contains_sql"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "74d8bec7ddbd", "scenario": "F", "removed": ["_contains_sql"], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "7fb054f17f0b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "7fb054f17f0b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5e6887adc805", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5e6887adc805", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a6698b765b00", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a6698b765b00", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b65592b45831", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b65592b45831", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "1d2a99b9cc0a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "1d2a99b9cc0a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "13463de608e9", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "13463de608e9", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "db3931c8bac7", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "db3931c8bac7", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "15a77f1d89c3", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "15a77f1d89c3", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5d997d94d804", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5d997d94d804", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f8606fe8f97a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f8606fe8f97a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "818483464bf5", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "818483464bf5", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "30958d61522b", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "30958d61522b", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "d5d436bc3203", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "d5d436bc3203", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "ee7567c86d9a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "ee7567c86d9a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "51587ffdecfc", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "51587ffdecfc", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a980f017130a", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a980f017130a", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f337c70ee426", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f337c70ee426", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fc4964bbe8a8", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fc4964bbe8a8", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "0ceaf1319e65", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "0ceaf1319e65", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b12b50fc0687", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "b12b50fc0687", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "268ad021b8bf", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "268ad021b8bf", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "06fdfb4d20b0", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "06fdfb4d20b0", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fdc0339b219d", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "fdc0339b219d", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "c7778cf56d90", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "c7778cf56d90", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "cb5d8da1bac8", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "cb5d8da1bac8", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "6aeb6a0ab705", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "6aeb6a0ab705", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f5dd70bff7eb", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "f5dd70bff7eb", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "af9915fa4cc1", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "af9915fa4cc1", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "6de29fdce762", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "6de29fdce762", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "e3ed74860fd5", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "e3ed74860fd5", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "971d004474ff", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "971d004474ff", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "c7957e8c867e", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "c7957e8c867e", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "47b94d424a05", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "47b94d424a05", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a7fcf9e07f53", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "a7fcf9e07f53", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "8a713b6e4969", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "8a713b6e4969", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "bffcdefc16b0", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "bffcdefc16b0", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5fc93a9eab14", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5fc93a9eab14", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5fe5606b905f", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5fe5606b905f", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5cc5ef046e82", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "5cc5ef046e82", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "49d6ed436647", "scenario": "S", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
+{"kind": "b1", "project": "sqlglot", "item": "49d6ed436647", "scenario": "F", "removed": [], "sel_source": "rescore v232k (offline v2.3.2)", "hits": [], "doc": []}
