@@ -10,12 +10,12 @@ Selections of `v25` against the stored `v232k` ones, from each item's saved map 
 | b1 | sqlglot | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | mwaskom__seaborn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | pallets__flask | 10 | 6 | 4 | 0 | 299 | 0 | 0 | 0 |
-| b1b | pydata__xarray | 106 | 68 | 38 | 0 | 10542 | 2 | 2 | 0 |
-| b1b | pylint-dev__pylint | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | pydata__xarray | 107 | 69 | 38 | 0 | 10542 | 2 | 2 | 0 |
+| b1b | pylint-dev__pylint | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | pytest-dev__pytest | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| b1b | sphinx-doc__sphinx | 27 | 19 | 8 | 0 | 7209 | 0 | 0 | 0 |
+| b1b | sphinx-doc__sphinx | 81 | 46 | 35 | 0 | 28234 | 0 | 0 | 0 |
 
-Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
+Reproduction (v232k recomputed = the row's stored v2.3.2 size): 1 mismatches: [('sphinx-doc__sphinx', 'sphinx-doc', 'R', 1113, 1452)]
 
 ## Blockers: a confirmed failing test not selected by v25 (1)
 
@@ -23,7 +23,7 @@ Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
 |---|---|---|---|---|---|
 | b1b | pydata__xarray | pydata__xa | R | `xarray/tests/test_duck_array_ops.py::test_docs` | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` |
 
-## Items whose selection differs (50)
+## Items whose selection differs (77)
 
 | Set | Project | Pair | Scenario | Tests added | Tests removed | Values only in the old comparison | Values only in the new | Changed values old / new | Reason old / new |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,6 +36,27 @@ Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
 | b1b | pydata__xarray | pydata__xa | R | 0 | 695 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 70 / 55 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 24 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 22 / 7 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 1147 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 16 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 28 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 7 / 4 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 958 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 5 / 2 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 977 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 3 / 0 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 802 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 26 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 16 / 13 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1143 | - | `sphinx.builders.html.transforms:KeyboardTransform.is_multiwords_key`, `sphinx.builders.html.transforms:KeyboardTransform.multiwords_keys`, `sphinx.builders.html.transforms:List` | 0 / 3 | 'could not compare import-time state' / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1080 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 3 / 0 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 27 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1065 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 7 / 4 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 812 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1101 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 5 / 2 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 922 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1023 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1104 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1236 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 10 / 7 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 29 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 6 / 3 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1328 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 5 / 2 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 903 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 10 / 7 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1297 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 13 / 10 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1197 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1231 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 22 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 17 / 2 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 22 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 21 / 6 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 50 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 15 / 0 | None / None |
@@ -77,3 +98,9 @@ Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
 | b1b | pydata__xarray | pydata__xa | R | 0 | 1053 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 16 / 1 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 20 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 16 / 1 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 23 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 19 / 4 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1109 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 6 / 3 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 28 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 26 / 23 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 935 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 5 / 2 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 294 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE` | - | 3 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 185 | `sphinx.builders.gettext:local_time`, `sphinx.builders.gettext:timestamp`, `sphinx.builders.gettext:utc_time`, `sphinx.writers.texinfo:TEMPLATE` | - | 7 / 3 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 185 | `sphinx.builders.gettext:local_time`, `sphinx.builders.gettext:timestamp`, `sphinx.builders.gettext:utc_time`, `sphinx.writers.texinfo:TEMPLATE` | - | 4 / 0 | None / None |
