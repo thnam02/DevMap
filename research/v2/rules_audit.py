@@ -256,6 +256,10 @@ def write(projects):
          "Selection only, from the saved maps of every finished B1 pair (scenarios S and F) and every B1b instance; "
          "scored against the confirmed failures in the rows (b1.score: the selection within the item's universe, plus "
          "the tests of edited test files in F). Frozen Proviso v2.3.2 (src/ unchanged). `research/v2/rules_audit.py`.", ""]
+    sup = glob.glob(os.path.join(PL.BASE_WORK, "*", "audit", "superseded", "*.json"))
+    if sup:
+        L += [f"{len(sup)} items were rerun after being frozen during run (old records kept in audit/superseded/). "
+              "The freezes were caused by a guard that counted page cache, not by memory pressure.", ""]
     items = list(_items(projects))
     bad = [(k, p, r["id"][:10], sc, st, len(_score(a["variants"][""], u, pl, f, a.get("edited", []))["set"]))
            for k, p, r, sc, a, u, pl, f, st in items
