@@ -15,11 +15,11 @@ Selections of `v25` against the stored `v232k` ones, from each item's saved map 
 | b1b | pydata__xarray | 107 | 69 | 38 | 0 | 10542 | 2 | 2 | 0 |
 | b1b | pylint-dev__pylint | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | pytest-dev__pytest | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| b1b | sphinx-doc__sphinx | 81 | 46 | 35 | 0 | 27895 | 0 | 0 | 0 |
+| b1b | sphinx-doc__sphinx | 85 | 47 | 38 | 0 | 28870 | 0 | 0 | 0 |
 
 Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
 
-## Superseded records (4)
+## Superseded records (6)
 
 Records replaced by a rerun of the same item; the old record is kept, the tables use the new one. Some were frozen during run. The freezes were caused by a guard that counted page cache, not by memory pressure.
 
@@ -29,6 +29,8 @@ Records replaced by a rerun of the same item; the old record is kept, the tables
 | v25 | 3b352617b673568dbb745ba8bd5e24f94e7b6e54 | S: 10, 10, None; F: 11, 10, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 | v25 | 47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd | S: 155, 155, None; F: 157, 155, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 | v25 | 5be6b7f7a02f6cff8125b6b49bc5f8eef654f939 | S: 18, 18, None; F: 19, 18, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
+| v25 | pylint-dev__pylint-5613 | R: 967, 827, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
+| v25 | sphinx-doc__sphinx-10207 | R: 526, 514, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 
 ## Blockers: a confirmed failing test not selected by v25 (2)
 
@@ -37,7 +39,7 @@ Records replaced by a rerun of the same item; the old record is kept, the tables
 | b1 | pylint | b0c50ba7bc | F | `tests/test_functional.py::test_functional[alternative_union_syntax_error]`, `tests/test_functional.py::test_functional[deprecated_methods_py39]`, `tests/test_functional.py::test_functional[deprecated_module_py39]`, `tests/test_functional.py::test_functional[deprecated_module_py39_earlier_pyversion]` | - |
 | b1b | pydata__xarray | pydata__xa | R | `xarray/tests/test_duck_array_ops.py::test_docs` | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` |
 
-## Items whose selection differs (77)
+## Items whose selection differs (80)
 
 | Set | Project | Pair | Scenario | Tests added | Tests removed | Values only in the old comparison | Values only in the new | Changed values old / new | Reason old / new |
 |---|---|---|---|---|---|---|---|---|---|
@@ -71,6 +73,9 @@ Records replaced by a rerun of the same item; the old record is kept, the tables
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1297 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 13 / 10 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1197 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1231 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 36 | `sphinx.builders.gettext:ctime`, `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE` | - | 5 / 2 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 513 | `sphinx.builders.gettext:local_time`, `sphinx.builders.gettext:timestamp`, `sphinx.builders.gettext:utc_time`, `sphinx.writers.texinfo:TEMPLATE` | - | 5 / 1 | None / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 426 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE` | - | 9 / 7 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 22 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 17 / 2 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 22 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 21 / 6 | None / None |
 | b1b | pydata__xarray | pydata__xa | R | 0 | 50 | `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK` | - | 15 / 0 | None / None |
