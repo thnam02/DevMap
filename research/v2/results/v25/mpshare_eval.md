@@ -2,23 +2,25 @@
 
 Recorder: v2.5-dev 28cdcbe (workers that outlive their test become a shared group, listed by every test they overlap; PROVISO_OFF=mpshare restores the previous v2.5, where such a worker makes every later test of the process always), run in its own worktree with eval-pc's harness; B1 and B1b stayed on the frozen tool. Per B1 pair, the test files that start worker processes and hold an always test in the stored map are recorded whole at the parent with each setting and replace those files' records in a copy of the stored map (part B, whole-file variant). The three maps are scored with the same selection code (this checkout's) against the row's confirmed failures. Selection only, no test run for scoring. `research/v2/mpshare_eval.py`.
 
-## sqlglot: 34 of 52 pairs (0 errors)
+5 pairs were rerun after being frozen during run (old records kept in v25/mpshare/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.
+
+## sqlglot: 52 of 52 pairs (0 errors)
 
 | Variant | Always tests (median per pair) | Their share of suite time (median) | Groups per pair (median) | Tests listing a group (median per group) | Functions per group (median) | Groups marked always | S: median % tests / % time | F: median % tests / % time | Missed failing tests (S+F, pairs) |
 |---|---|---|---|---|---|---|---|---|---|
-| v2.3.2 map as stored | 4.0 | 63.7% | 0.0 | - | - | 0 of 0 | 12.2 / 73.8 | 15.8 / 75.9 | 0 |
-| v2.5, PROVISO_OFF=mpshare | 86.0 | 16.9% | 0.0 | - | - | 0 of 0 | 16.8 / 71.6 | 21.5 / 75.0 | 0 |
-| v2.5 default (28cdcbe) | 1.0 | 0.6% | 1.0 | 86.0 | 1383.0 | 0 of 34 | 15.5 / 70.9 | 18.6 / 73.1 | 0 |
+| v2.3.2 map as stored | 4.0 | 63.7% | 0.0 | - | - | 0 of 0 | 12.3 / 74.5 | 16.4 / 78.2 | 0 |
+| v2.5, PROVISO_OFF=mpshare | 86.0 | 16.3% | 0.0 | - | - | 0 of 0 | 15.5 / 71.6 | 21.8 / 73.6 | 0 |
+| v2.5 default (28cdcbe) | 1.0 | 0.6% | 1.0 | 86 | 1383 | 0 of 47 | 15.5 / 70.9 | 21.5 / 71.7 | 0 |
 
 Groups marked always (default): none.
 
-## loguru: 0 of 50 pairs (0 errors)
+## loguru: 50 of 50 pairs (0 errors)
 
 | Variant | Always tests (median per pair) | Their share of suite time (median) | Groups per pair (median) | Tests listing a group (median per group) | Functions per group (median) | Groups marked always | S: median % tests / % time | F: median % tests / % time | Missed failing tests (S+F, pairs) |
 |---|---|---|---|---|---|---|---|---|---|
-| v2.3.2 map as stored | - | -% | - | - | - | 0 of 0 | - / - | - / - | 0 |
-| v2.5, PROVISO_OFF=mpshare | - | -% | - | - | - | 0 of 0 | - / - | - / - | 0 |
-| v2.5 default (28cdcbe) | - | -% | - | - | - | 0 of 0 | - / - | - / - | 0 |
+| v2.3.2 map as stored | 122.0 | 25.9% | 0.0 | - | - | 0 of 0 | 12.2 / 30.0 | 15.3 / 43.0 | 0 |
+| v2.5, PROVISO_OFF=mpshare | 93.0 | 12.6% | 0.0 | - | - | 0 of 0 | 10.3 / 16.2 | 14.0 / 36.3 | 0 |
+| v2.5 default (28cdcbe) | 93.0 | 12.6% | 0.0 | - | - | 0 of 0 | 10.3 / 16.2 | 14.0 / 36.3 | 0 |
 
 Groups marked always (default): none.
 
