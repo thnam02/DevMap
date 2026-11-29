@@ -10,11 +10,13 @@ a changed data file) to that file's universe tests before the cut to the univers
 
   gaps_eval.py select TAG b1 PROJECT [ID ...]   B1 ok pairs (S, F)  -> <PROVISO_WORK>/<project>/rescore/TAG/<id12>.json
   gaps_eval.py select TAG b1b [ID ...]          B1b instances (R)   -> <PROVISO_WORK>/swe/rescore/TAG/<id>.json
-  gaps_eval.py top3 [PROJECT ...]               ids of the three largest increases per project (g5967 over g28)
+  gaps_eval.py top3 [PROJECT ...]               ids of the three largest increases per project (GAPS_TAG over g28)
   gaps_eval.py nochange TAG PROJECT             part 4 on one pair of PROJECT -> <PROVISO_WORK>/<project>/gaps/nochange-TAG.json
   gaps_eval.py write [PART ...]                 results/v25/gaps_eval.md from what is there (parts 1-5)
 
-Tags: g28 (28cdcbe), g5967 (5967dab), g5967-offti (testimports off), g5967-offdd (dyndoc off), g232 (v2.3.2, part 5).
+Tags: g28 (28cdcbe), g232 (v2.3.2, part 5), and the tool under test's tag, GAPS_TAG (default g5967; g<commit>), with
+<tag>-offti / -offdd for testimports / dyndoc off. GAPS_LABEL names that commit in the report.
+The 5967dab records (g5967...) stay and are shown beside a later commit's in parts 1 and 2.
 """
 from __future__ import annotations
 
@@ -38,6 +40,9 @@ PART1 = {"pydata__xarray-4758": "xarray/tests/test_missing.py",
          "pydata__xarray-4911": "xarray/tests/test_duck_array_ops.py::test_docs"}
 PART2 = ["pydata__xarray-2922", "pydata__xarray-4510", "pydata__xarray-7052"]
 PART5 = ("pylint", "b0c50ba7bc")
+TAG = os.environ.get("GAPS_TAG", "g5967")
+LABEL = os.environ.get("GAPS_LABEL", {"g5967": "5967dab"}.get(TAG, TAG[1:]))
+OFF = {"testimports": f"{TAG}-offti", "dyndoc": f"{TAG}-offdd"}
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUT = os.path.join(RES, "v25", "gaps_eval.md")
 
@@ -146,28 +151,37 @@ def _pct(x, n):
 # --------------------------------------------------------------------------------------------- part 3 items
 
 def _items():
-    """(kind, project, id, scenario, rec28, rec5967, universe, plain, truth, edited) for every item both tags scored."""
-    for kind, proj, r, sc, fa, fb, d in RS.items("g28", "g5967", _b1_projects()):
+    """(kind, project, row, scenario, rec28, recTAG, universe, plain, truth, edited) for every item both tags scored."""
+    for kind, proj, r, sc, fa, fb, d in RS.items("g28", TAG, _b1_projects()):
         A, Bv = fa[sc], fb[sc]
         if "error" in A or "error" in Bv:
-            yield kind, proj, r["id"], sc, A, Bv, None, None, None, None
+            yield kind, proj, r, sc, A, Bv, None, None, None, None
             continue
         universe, plain = RS._universe(d)
-        yield kind, proj, r["id"], sc, A, Bv, universe, plain, r[sc].get("failing", []), A.get("edited_test_files", [])
+        yield kind, proj, r, sc, A, Bv, universe, plain, r[sc].get("failing", []), A.get("edited_test_files", [])
+
+
+def _rec(kind, proj, i, sc, tag):
+    if kind == "b1b":
+        return _b1b_rec(tag, i).get("R")
+    b1.use(proj)
+    return (PL.jload(os.path.join(PL.WORK, "rescore", tag, f"{i[:12]}.json")) or {}).get(sc)
 
 
 def _deltas():
     out = []
-    for kind, proj, i, sc, A, Bv, U, plain, truth, ed in _items():
+    for kind, proj, r, sc, A, Bv, U, plain, truth, ed in _items():
+        i = r["id"]
         if U is None:
             out.append({"kind": kind, "proj": proj, "id": i, "sc": sc, "error": (A.get("error") or Bv.get("error"))})
             continue
         sa, seta = _score(A, U, plain, truth, ed)
         sb, setb = _score(Bv, U, plain, truth, ed)
         lost = sorted(set(truth) & set(U) & seta - setb)
-        missed = {"g28": sorted(set(truth) & set(U) - seta), "g5967": sorted(set(truth) & set(U) - setb)}
+        missed = {"g28": sorted(set(truth) & set(U) - seta), TAG: sorted(set(truth) & set(U) - setb)}
         out.append({"kind": kind, "proj": proj, "id": i, "sc": sc, "n": len(U), "same": seta == setb,
-                    "sel28": sa["selected"], "sel5967": sb["selected"],
+                    "sel28": sa["selected"], "selT": sb["selected"],
+                    "selT_raw": len(U) if Bv.get("sel") is None else len(Bv["sel"]),
                     "dtests": _pct(sb["selected"] - sa["selected"], len(U)),
                     "dtime": round(100 * (sb["time_share"] - sa["time_share"]), 2),
                     "lost": lost, "missed": missed,
@@ -187,7 +201,7 @@ def top3(projects=None):
         if projects and proj not in projects:
             continue
         for d in sorted(L, key=lambda x: -x["dtests"])[:3]:
-            print(kind, proj, d["id"])
+            print(kind, proj, d["id"], d["sc"])
 
 
 # --------------------------------------------------------------------------------------------- part 4
@@ -263,10 +277,18 @@ def _cell(rec, U, truth, plain, ed):
             "set": s, "keys": rec.get("keys") or [], "links": rec.get("links") or {}, "reason": rec.get("reason")}
 
 
+def _part1_tags():
+    if TAG == "g5967":
+        return [("g28", "28cdcbe"), ("g5967", "5967dab, both switches on"), ("g5967-offti", "5967dab, testimports off"),
+                ("g5967-offdd", "5967dab, dyndoc off")]
+    return [("g28", "28cdcbe"), ("g5967", "5967dab (testimports, dyndoc)"), (TAG, f"{LABEL}, all switches on"),
+            (OFF["dyndoc"], f"{LABEL}, dyndoc off"),
+            (OFF["testimports"], f"{LABEL}, testimports off")]
+
+
 def _part1_2(L):
     rows = _b1b_rows()
-    tags = [("g28", "28cdcbe"), ("g5967", "5967dab, both switches on"), ("g5967-offti", "5967dab, testimports off"),
-            ("g5967-offdd", "5967dab, dyndoc off")]
+    tags = _part1_tags()
     L += ["## Part 1: the two misses", ""]
     for i, want in PART1.items():
         r = rows.get(i)
@@ -275,8 +297,10 @@ def _part1_2(L):
             continue
         U, plain = RS._universe(_b1b_dir(r))
         truth = (r.get("R") or {}).get("failing", [])
-        cells = {t: _cell(_b1b_rec(t, i)["R"] if "R" in _b1b_rec(t, i) else _b1b_rec(t, i), U, truth, plain, [])
-                 for t, _ in tags}
+        cells = {}
+        for t, _ in tags:
+            rec = _b1b_rec(t, i)
+            cells[t] = _cell(rec["R"] if "R" in rec else rec, U, truth, plain, [])
         L += [f"### {i}", "", f"Universe {len(U)} tests; {len(truth)} failing: " + ", ".join(f"`{t}`" for t in truth[:4])
               + (f" and {len(truth) - 4} more" if len(truth) > 4 else ""), ""]
         target = sorted(n for n in U if n == want or n.split("::", 1)[0] == want) if "::" not in want else [want]
@@ -291,54 +315,55 @@ def _part1_2(L):
                 L.append(f"| {label} | error: {c['error'][:120]} | | | |")
             else:
                 hit = len(set(target) & c["set"])
+                miss = c["missed"]
                 L.append(f"| {label} | {c['selected']} ({_pct(c['selected'], len(U))}%) | {c['n_raw']} | {hit} of {len(target)} | "
-                         f"{', '.join('`' + m + '`' for m in c['missed']) or 'none'} |")
-        c5, c28, cdd = cells["g5967"], cells["g28"], cells["g5967-offdd"]
-        if c5 and "error" not in c5:
+                         + (", ".join("`" + m + "`" for m in miss[:3]) + (f" and {len(miss) - 3} more" if len(miss) > 3 else "")
+                            if miss else "none") + " |")
+        cT, c28, cdd = cells[TAG], cells["g28"], cells[OFF["dyndoc"]]
+        if cT and "error" not in cT:
             if i.endswith("4758"):
-                tf = want
-                links = c5["links"].get(tf)
-                L += ["", "Link (5967dab): the test-side files `" + tf + "` imports that name a changed value the file itself "
+                links = cT["links"].get(want)
+                L += ["", f"Link ({LABEL}): the test-side files `{want}` imports that name a changed value the file itself "
                       "does not name:", ""]
                 L += [f"- `{g}`: {', '.join('`' + n + '`' for n in names)}" for g, names in (links or [])] or \
                      ["- none recorded (the file is not selected, or its own names already link it)"]
             else:
-                new = sorted(set(c5["keys"]) - set((cdd or {}).get("keys") or []) - set((c28 or {}).get("keys") or []))
-                L += ["", f"Changed import-time values with dyndoc on and not without it ({len(new)}):", ""]
-                L += [", ".join(f"`{k}`" for k in new[:40]) or "none", ""]
-                L += [f"All changed values at 5967dab: {len(c5['keys'])}."]
+                new = sorted(set(cT["keys"]) - set((cdd or {}).get("keys") or []) - set((c28 or {}).get("keys") or []))
+                L += ["", f"Changed import-time values with dyndoc on and not without it ({len(new)}):", "",
+                      ", ".join(f"`{k}`" for k in new[:40]) or "none", "", f"All changed values at {LABEL}: {len(cT['keys'])}."]
         L.append("")
+    later = TAG != "g5967"
     L += ["## Part 2: the other pattern B instances", "",
-          "| Instance | 28cdcbe selected | 5967dab selected | Change (% tests) | Failing tests missed 28cdcbe / 5967dab |",
-          "|---|---|---|---|---|"]
+          f"| Instance | 28cdcbe selected | 5967dab selected |{f' {LABEL} selected |' if later else ''} Change vs 28cdcbe (% tests) | "
+          f"Failing tests missed 28cdcbe / 5967dab{f' / {LABEL}' if later else ''} |",
+          "|---|---|---|---|---|" + ("---|" if later else "")]
     for i in PART2:
         r = rows.get(i)
         if not r:
-            L.append(f"| {i} | not in the B1b rows | | | |")
+            L.append(f"| {i} | not in the B1b rows | | | |" + (" |" if later else ""))
             continue
         U, plain = RS._universe(_b1b_dir(r))
         truth = (r.get("R") or {}).get("failing", [])
-        a = _cell(_b1b_rec("g28", i).get("R"), U, truth, plain, [])
-        b = _cell(_b1b_rec("g5967", i).get("R"), U, truth, plain, [])
-        if not a or not b or "error" in a or "error" in b:
-            L.append(f"| {i} | {'error' if a and 'error' in a else (a or {}).get('selected', 'not run')} | "
-                     f"{'error' if b and 'error' in b else (b or {}).get('selected', 'not run')} | | |")
-            continue
-        L.append(f"| {i} | {a['selected']} | {b['selected']} | {_pct(b['selected'] - a['selected'], len(U)):+} | "
-                 f"{len(a['missed'])} / {len(b['missed'])} |")
+        cs = [_cell(_b1b_rec(t, i).get("R"), U, truth, plain, []) for t in (["g28", "g5967"] + ([TAG] if later else []))]
+        sel = ["not run" if c is None else ("error" if "error" in c else c["selected"]) for c in cs]
+        last = cs[-1]
+        ch = (f"{_pct(last['selected'] - cs[0]['selected'], len(U)):+}" if all(c and "error" not in c for c in (cs[0], last))
+              else "")
+        mi = " / ".join("" if not c or "error" in c else str(len(c["missed"])) for c in cs)
+        L.append(f"| {i} | " + " | ".join(str(s) for s in sel) + f" | {ch} | {mi} |")
     L.append("")
 
 
 def _part3(L):
     ds = _deltas()
-    L += ["## Part 3: precision cost, 5967dab against 28cdcbe", ""]
+    L += [f"## Part 3: precision cost, {LABEL} against 28cdcbe", ""]
     if not ds:
         L += ["Not run yet.", ""]
         return
     lost = [d for d in ds if d.get("lost")]
-    L += [f"**Failing tests lost: {sum(len(d['lost']) for d in lost)}**" + (" (blocker)" if lost else "") + ".", ""]
+    L += [f"**Failing tests lost against 28cdcbe: {sum(len(d['lost']) for d in lost)}**" + (" (blocker)" if lost else "") + ".", ""]
     for d in lost:
-        L.append(f"- BLOCKER {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost"]))
+        L.append(f"- BLOCKER vs 28cdcbe {d['kind']} {d['proj']} {d['id'][:12]} {d['sc']}: " + ", ".join(f"`{t}`" for t in d["lost"]))
     L += ["", "| Set | Project | Items | Identical | Differ | Errors | Median change, % tests | Max | Median change, % time | Max |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     by = {}
@@ -351,7 +376,8 @@ def _part3(L):
         dm = [d["dtime"] for d in ok] or [0]
         L.append(f"| {kind} | {proj} | {len(Ls)} | {len(ok) - len(diff)} | {len(diff)} | {len(Ls) - len(ok)} | "
                  f"{statistics.median(dt):+} | {max(dt):+} | {statistics.median(dm):+} | {max(dm):+} |")
-    L += ["", "### The three largest increases per project", ""]
+    L += ["### The three largest increases per project", "",
+          "Each with the selection when one switch is off (the switch whose removal undoes the increase causes it).", ""]
     for (kind, proj), Ls in sorted(by.items()):
         diff = sorted((d for d in Ls if "error" not in d and not d["same"]), key=lambda x: -x["dtests"])[:3]
         if not diff:
@@ -364,40 +390,39 @@ def _part3(L):
                 why.append("test-side imports: " + "; ".join(
                     f"`{f}` via " + ", ".join(f"`{g}` ({', '.join(n[:3])})" for g, n in v[:2]) for f, v in list(d["links"].items())[:3]))
             if d["new_keys"]:
-                why.append("values only at 5967dab (computed docstrings): " + ", ".join(f"`{k}`" for k in d["new_keys"][:5]))
-            L.append(f"- {d['id'][:12]} {d['sc']}: {d['sel28']} -> {d['sel5967']} ({d['dtests']:+}% tests, {d['dtime']:+}% time)"
+                why.append(f"values only at {LABEL}: " + ", ".join(f"`{k}`" for k in d["new_keys"][:5]))
+            L.append(f"- {d['id'][:12]} {d['sc']}: {d['sel28']} -> {d['selT']} ({d['dtests']:+}% tests, {d['dtime']:+}% time)"
                      f"{'; ' + rule if rule else ''}; " + ("; ".join(why) or "gained files: " + ", ".join(f"`{f}`" for f in d["gained_files"][:4])))
         L.append("")
 
 
 def _rule(kind, proj, d):
-    """Which switch removes the increase, from the attribution runs (g5967-offti, g5967-offdd) if they exist."""
-    out = []
-    for tag, name in (("g5967-offti", "testimports"), ("g5967-offdd", "dyndoc")):
-        if kind == "b1b":
-            rec = _b1b_rec(tag, d["id"]).get("R")
-        else:
-            b1.use(proj)
-            rec = (PL.jload(os.path.join(PL.WORK, "rescore", tag, f"{d['id'][:12]}.json")) or {}).get(d["sc"])
+    """The selection with each switch off alone (attribution runs), and which switch(es) undo the increase."""
+    out, cause = [], []
+    for name, tag in OFF.items():
+        rec = _rec(kind, proj, d["id"], d["sc"], tag)
         if rec and "error" not in rec and rec.get("sel") is not None:
-            out.append(f"without {name}: {len(rec['sel'])}")
-    return ", ".join(out)
+            n = len(rec["sel"])
+            out.append(f"{name} off: {n}")
+            if n < d["selT_raw"]:
+                cause.append(name)
+    if not out:
+        return ""
+    return ", ".join(out) + (f" (caused by {', '.join(cause)})" if cause else "")
 
 
 def _part4(L):
-    L += ["## Part 4: no-change check at 5967dab", "",
+    L += [f"## Part 4: no-change check at {LABEL}", "",
           "One pair per B1 project, at its parent. (a) A comment appended to one package module the snapshot imports: "
           "import-time values reported (must be 0). (b) Two imports of the same code: computed docstrings that differ.", "",
           "| Project | Pair | Edited module | (a) values reported | (b) values compared | (b) differ | Computed docstrings that differ |",
           "|---|---|---|---|---|---|---|"]
-    n = 0
     for name in _b1_projects():
         b1.use(name)
-        res = PL.jload(os.path.join(PL.WORK, "gaps", "nochange-g5967.json"))
+        res = PL.jload(os.path.join(PL.WORK, "gaps", f"nochange-{TAG}.json"))
         if not res:
             L.append(f"| {name} | not run yet | | | | | |")
             continue
-        n += 1
         if res.get("error"):
             L.append(f"| {name} | | | error: {res['error']} | | | |")
             continue
@@ -421,7 +446,7 @@ def _part5(L):
     U, plain = RS._universe(d)
     truth = row["F"].get("failing", [])
     L += ["| Tool | Whole-file entries | Added by the expansion | Selected | Failing tests selected |", "|---|---|---|---|---|"]
-    for tag, label in (("g232", "v2.3.2"), ("g5967", "5967dab")):
+    for tag, label in (("g232", "v2.3.2"), (TAG, LABEL)):
         rec = (PL.jload(os.path.join(PL.WORK, "rescore", tag, f"{row['id'][:12]}.json")) or {}).get("F")
         c = _cell(rec, U, truth, plain, (rec or {}).get("edited_test_files", []))
         if not c or "error" in c:
@@ -434,10 +459,11 @@ def _part5(L):
 
 def write(parts=None):
     parts = set(parts or ["1", "2", "3", "4", "5"])
-    L = ["# gaps_eval: v2.5-dev 5967dab (the two B1b gaps closed) against 28cdcbe", "",
-         f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/gaps_eval.py write`. Selection only, from "
-         "the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its own tree and base "
-         "snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests before scoring.", ""]
+    L = [f"# gaps_eval: v2.5-dev {LABEL} (the B1b gaps) against 28cdcbe", "",
+         f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/gaps_eval.py write` (tag `{TAG}`). "
+         "Selection only, from the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its "
+         "own tree and base snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests "
+         "before scoring.", ""]
     if parts & {"1", "2"}:
         _part1_2(L)
     if "3" in parts:
