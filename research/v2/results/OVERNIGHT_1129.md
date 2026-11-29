@@ -153,6 +153,7 @@ The single missed test behind the `callers` and `bindings` verdicts is in xarray
   B1b sphinx-9828; Part 1 sqlglot pairs 35, 45, 46, 47, 49; EkstaP pydata__xarray-4419, 4423, 4442, 4493.
   26 more items had only shorter freezes (under 300 s) inside their run; they are listed in
   `overnight/frozen_items_past.jsonl` and not rerun.
+  The freezes were caused by a guard that counted page cache, not by memory pressure (section 9).
 - **Task 3 resumed:** pvlib v2.5, then pylint, then the B1b v2.5 top-up, then the frozen Task 4 items.
   `volatile_rescore.md` now lists superseded records with the reason.
 - **Two diagnoses:** `results/b1/MISS_DIAGNOSIS_B1.md` (pylint b0c50ba7bc F is a harness scoring defect: a whole-file
