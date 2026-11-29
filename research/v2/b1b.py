@@ -431,6 +431,21 @@ def report():
                   f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
                   f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", ""]
         lines += tool_table(inc, f"Main table: the {len(inc)} included instances.")
+        # (2026-11-29) a project's "0 missed" never stands without the misses in the instances the rule excludes
+        exc = [r for r in ok if r not in inc]
+        miss = {}
+        for r in exc:
+            for t in ("proviso", "proviso-v2.3.2"):
+                g = r["R"]["tools"].get(t) or {}
+                if g and "error" not in g and not g.get("did_not_run") and g.get("missed"):
+                    miss.setdefault(r["id"], {}).setdefault(tuple(g["missed"]), []).append(t)
+        lines += ["ValueRTS misses in the instances the inclusion rule excludes "
+                  f"({len(exc)} excluded): "
+                  + ("; ".join(f"`{i}` (" + "; ".join(f"{', '.join(ts)}: " + ", ".join(f"`{m}`" for m in ms[:3])
+                                                     + (f" and {len(ms) - 3} more" if len(ms) > 3 else "")
+                                                     for ms, ts in v.items()) + ")"
+                               for i, v in sorted(miss.items())) + " (results/b1b/MISS_DIAGNOSIS.md)"
+                     if miss else "none") + ".", ""]
         lines += tool_table(ok, f"Beside it: every instance that ran ({len(ok)}, included or not; the inclusion rule "
                                 "not applied).")
     # the inclusion rule per environment: what each criterion excludes, alone and together; share failing at base
