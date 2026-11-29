@@ -39,7 +39,9 @@ TPCDS = "tests/test_executor.py::TestExecutor::test_execute_tpcds"
 TPCH = "tests/test_executor.py::TestExecutor::test_execute_tpch"
 
 
-def wait_load():
+def wait_load(item=""):
+    import sidegate   # waits here, between items, while the memory guard pauses side lanes
+    sidegate.gate(item)
     while os.getloadavg()[0] > MAX_LOAD:
         time.sleep(60)
 
