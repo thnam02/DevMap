@@ -122,9 +122,9 @@
  {
   "benchmark": "RQ2",
   "item": "ablation from saved maps",
-  "done": 306,
+  "done": 356,
   "total": 600,
-  "status": "running",
+  "status": "queued",
   "hours_left": null
  }
 ]
