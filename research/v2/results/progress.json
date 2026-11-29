@@ -90,10 +90,10 @@
  {
   "benchmark": "B1",
   "item": "sympy",
-  "done": 0,
+  "done": 3,
   "total": 50,
   "status": "running",
-  "hours_left": 36.0
+  "hours_left": 44.1
  },
  {
   "benchmark": "B1b",
