@@ -108,6 +108,25 @@ class Built:
 
 
 Built.__doc__ = "Built from: " + TEMPLATE
+
+import dataclasses
+
+
+@dataclasses.dataclass
+class Param:
+    name: str
+    convert: object = lambda x: x
+
+
+def hook(x):
+    return x
+
+
+def described():
+    pass
+
+
+described.__doc__ = f"Uses {hook!r} and {TEMPLATE}"
 '''
 
 
@@ -155,6 +174,16 @@ class ComputedDocstrings(unittest.TestCase):
 
     def test_no_change_reports_nothing(self):
         self.assertEqual(self.changed("return 1", "return 1  # same"), set())
+
+    def test_dataclass_signature_docstring_is_not_a_computed_docstring(self):
+        # pvlib: `ParameterMap(..., conversion: callable = <function <lambda> at 0x...>)` differed on every import
+        self.assertNotIn("pkg.core:Param.__doc__", self.base["state"])
+
+    def test_address_inside_a_computed_docstring_is_not_a_change(self):
+        self.assertIn("pkg.core:described.__doc__", self.base["state"])
+        for pad in (0, 5003, 30011):
+            cur = S.snapshot(self.root, self.files, sys.executable, heap_pad=pad)
+            self.assertEqual(S.diff(self.base, cur)["changed"], [], pad)
 
 
 class DocReaders(unittest.TestCase):

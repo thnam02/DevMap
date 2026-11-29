@@ -511,7 +511,13 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
             f = f.fget
         if DYNDOC and isinstance(f, types.FunctionType) and dynamic_doc(f):
             doc_apart.add(id(f))
-            out[key + ".__doc__"] = sha(f.__doc__)
+            doc_out(key + ".__doc__", f.__doc__)
+
+    def doc_out(key, d):
+        # an address inside a docstring (the repr of a default: `<function <lambda> at 0x7f..>`) differs per process
+        d = addr.sub("", d)
+        out[key] = one(d)
+        tree_of(key, d)
 
     def dynamic_doc(f) -> bool:
         d = f.__doc__
@@ -529,6 +535,10 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
     def dynamic_class_doc(cls) -> bool:
         d = vars(cls).get("__doc__")
         if not isinstance(d, str) or not d:
+            return False
+        if "__dataclass_fields__" in vars(cls) and d.startswith(cls.__name__ + "("):
+            # the signature text a dataclass gets when it has no docstring: it follows from the fields, which are
+            # compared as class attributes (pvlib's ParameterMap; it also holds a lambda's address)
             return False
         fn = getattr(sys.modules.get(cls.__module__), "__file__", None)
         if not fn:
@@ -555,7 +565,7 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
         if type(cls) is not type:
             out[f"{modname}:{prefix}.__class__"] = one(type(cls))
         if DYNDOC and dynamic_class_doc(cls):
-            out[f"{modname}:{prefix}.__doc__"] = one(vars(cls)["__doc__"])
+            doc_out(f"{modname}:{prefix}.__doc__", vars(cls)["__doc__"])
         for k, v in list(vars(cls).items()):
             if k in IGNORED_CLASS_KEYS:
                 continue
@@ -655,7 +665,7 @@ def cache_key(root: str, tops: list[str], python: str, files: list[str] | None =
 
 # (v2.2) the base snapshot's cache format: more samples for finding order-unstable values (the maps keep FORMAT)
 # (v2.3.2) .b3: path and pydantic fingerprints changed, so base snapshots cached by v2.3.1 are taken again
-BASE_FORMAT = f"{FORMAT}.b6"
+BASE_FORMAT = f"{FORMAT}.b7"
 # heap shifts and export locations of the extra base samples. Values whose order follows memory addresses (sympy's
 # multipledispatch orderings: a topological sort over a set of classes) can come out in another order in any process;
 # with only two extra samples at one location such a value often looked stable and then "changed" on every edit.
