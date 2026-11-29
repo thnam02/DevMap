@@ -138,3 +138,24 @@ The single missed test behind the `callers` and `bindings` verdicts is in xarray
 - **Test-name rule:** should it follow a test file's imports of other test modules? (MISS_DIAGNOSIS, 4758.)
 - **Docstrings:** should docstrings built at import from a changed value be compared? (MISS_DIAGNOSIS, 4911.)
 - **RULES_AUDIT verdicts:** should the "keep" verdicts for `callers` and `bindings` say that their one missed test comes back only by coincidence?
+
+## 8. After your 06:00Z instructions
+
+- **Guard changed.** Above 21 GB the side lanes now pause between items (`overnight/side.pause`; each lane waits at
+  `research/v2/sidegate.py` before its next item and the current item finishes); they resume below 19 GB. A freeze
+  happens only above 23 GB, as a last resort; every item in flight is then written to `overnight/frozen_items.jsonl` as
+  "frozen during run" and rerun. Tested at 06:13-06:19Z: lanes paused, no freeze. The two lanes started before the
+  change (Part 1 sqlglot, EkstaP rerun) have no gate until they finish.
+- **The old guard froze side units 19 times on 2026-11-29 (8390 s in all), not once.** Items whose own timed run
+  contained a freeze of 300 s or more (the snapshot timeout) are rerun, each old record kept as superseded
+  (`overnight/superseded.jsonl`): Task 3 sphinx-8719 (done: 1113 = stored), pvlib v2.5 47b8df2ad5, 3b352617b6,
+  5be6b7f7a0, B1b v2.5 pylint-5613, sphinx-10207; Task 4 seaborn 4888797c7a, d00a27df75, 877ca7c0d5, 03d703b80f and
+  B1b sphinx-9828; Part 1 sqlglot pairs 35, 45, 46, 47, 49; EkstaP pydata__xarray-4419, 4423, 4442, 4493.
+  26 more items had only shorter freezes (under 300 s) inside their run; they are listed in
+  `overnight/frozen_items_past.jsonl` and not rerun.
+- **Task 3 resumed:** pvlib v2.5, then pylint, then the B1b v2.5 top-up, then the frozen Task 4 items.
+  `volatile_rescore.md` now lists superseded records with the reason.
+- **Two diagnoses:** `results/b1/MISS_DIAGNOSIS_B1.md` (pylint b0c50ba7bc F is a harness scoring defect: a whole-file
+  selection cut away by `set(sel) & universe`; the only ValueRTS misses in B1/B1b are that row and xarray-4758/-4911)
+  and `results/v25/MPSHARE_COMPLETENESS.md` (15 of the 16 functions are import-time code; `optimizer/__init__.py:50`
+  `__getattr__` is not, and is covered for test_optimize by the session fixture record).
