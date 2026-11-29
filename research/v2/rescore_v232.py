@@ -293,7 +293,9 @@ def _superseded(*tags):
     if not rows:
         return []
     L = [f"## Superseded records ({len(rows)})", "",
-         "Records replaced by a rerun of the same item; the old record is kept, the tables use the new one.", "",
+         "Records replaced by a rerun of the same item; the old record is kept, the tables use the new one."
+         + (" Some were frozen during run. The freezes were caused by a guard that counted page cache, not by memory pressure."
+            if any("frozen during run" in str(w) for _, _, _, w, _ in rows) else ""), "",
          "| Tag | Item | Old record (scenario: n_raw, selected in the universe, reason) | Why superseded | Replaced by |",
          "|---|---|---|---|---|"]
     for t, i, old, why, by in rows:
