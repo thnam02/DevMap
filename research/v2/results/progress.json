@@ -50,10 +50,10 @@
  {
   "benchmark": "B1",
   "item": "seaborn",
-  "done": 41,
+  "done": 44,
   "total": 50,
   "status": "running",
-  "hours_left": 1.7
+  "hours_left": 1.1
  },
  {
   "benchmark": "B1",
@@ -98,10 +98,10 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 353,
+  "done": 355,
   "total": 437,
-  "status": "paused (76 skip, 13 error)",
-  "hours_left": 3.6
+  "status": "running (76 skip, 13 error)",
+  "hours_left": 3.5
  },
  {
   "benchmark": "B3",
