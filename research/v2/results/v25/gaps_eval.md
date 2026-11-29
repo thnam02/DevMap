@@ -1,6 +1,6 @@
-# gaps_eval: v2.5-dev 5967dab (the two B1b gaps closed) against 28cdcbe
+# gaps_eval: v2.5-dev 64bf9e0 (the B1b gaps) against 28cdcbe
 
-Written 2026-11-29 07:55Z by `research/v2/gaps_eval.py write`. Selection only, from the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its own tree and base snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests before scoring.
+Written 2026-11-29 08:49Z by `research/v2/gaps_eval.py write` (tag `g64bf9e0`). Selection only, from the saved maps, `PROVISO_OFF=mprecord` throughout (the maps are v2.3.x). Each tag has its own tree and base snapshot cache. A whole-file entry in a selection is expanded to that file's universe tests before scoring.
 
 ## Part 1: the two misses
 
@@ -13,11 +13,13 @@ Target: universe tests of `xarray/tests/test_missing.py` (14 in the universe).
 | Tool | Selected (in the universe, whole files expanded) | Raw entries | Target tests selected | Failing tests missed |
 |---|---|---|---|---|
 | 28cdcbe | 3288 (36.36%) | 3889 | 0 of 14 | none |
-| 5967dab, both switches on | 3302 (36.51%) | 3940 | 14 of 14 | none |
-| 5967dab, testimports off | 3288 (36.36%) | 3889 | 0 of 14 | none |
-| 5967dab, dyndoc off | 3302 (36.51%) | 3940 | 14 of 14 | none |
+| 5967dab (testimports, dyndoc) | 3302 (36.51%) | 3940 | 14 of 14 | none |
+| 64bf9e0, all switches on | 3302 (36.51%) | 3940 | 14 of 14 | none |
+| 64bf9e0, dyndoc off | 3302 (36.51%) | 3940 | 14 of 14 | none |
+| 64bf9e0, clsnames off | 3302 (36.51%) | 3940 | 14 of 14 | none |
+| 64bf9e0, testimports off | 3288 (36.36%) | 3889 | 0 of 14 | none |
 
-Link (5967dab): the test-side files `xarray/tests/test_missing.py` imports that name a changed value the file itself does not name:
+Link (64bf9e0): the test-side files `xarray/tests/test_missing.py` imports that name a changed value the file itself does not name:
 
 - `xarray/tests/test_cftime_offsets.py`: `Microsecond`, `Millisecond`
 
@@ -30,21 +32,23 @@ Target: `xarray/tests/test_duck_array_ops.py::test_docs` (1 in the universe).
 | Tool | Selected (in the universe, whole files expanded) | Raw entries | Target tests selected | Failing tests missed |
 |---|---|---|---|---|
 | 28cdcbe | 424 (4.63%) | 521 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
-| 5967dab, both switches on | 5377 (58.69%) | 6419 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
-| 5967dab, testimports off | 5377 (58.69%) | 6419 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
-| 5967dab, dyndoc off | 424 (4.63%) | 521 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
+| 5967dab (testimports, dyndoc) | 5377 (58.69%) | 6419 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
+| 64bf9e0, all switches on | 2107 (23.0%) | 2273 | 1 of 1 | none |
+| 64bf9e0, dyndoc off | 424 (4.63%) | 521 | 0 of 1 | `xarray/tests/test_duck_array_ops.py::test_docs` |
+| 64bf9e0, clsnames off | 2107 (23.0%) | 2273 | 1 of 1 | none |
+| 64bf9e0, testimports off | 2107 (23.0%) | 2273 | 1 of 1 | none |
 
-Changed import-time values with dyndoc on and not without it (18):
+Changed import-time values at 64bf9e0 (21; 18 end in `.__doc__`; bare `DataArray.sum` absent):
 
-`xarray.core.dataarray:DataArray.prod`, `xarray.core.dataarray:DataArray.sum`, `xarray.core.dataset:Dataset.prod`, `xarray.core.dataset:Dataset.sum`, `xarray.core.groupby:DataArrayGroupBy.prod`, `xarray.core.groupby:DataArrayGroupBy.sum`, `xarray.core.groupby:DatasetGroupBy.prod`, `xarray.core.groupby:DatasetGroupBy.sum`, `xarray.core.resample:DataArrayResample.prod`, `xarray.core.resample:DataArrayResample.sum`, `xarray.core.resample:DatasetResample.prod`, `xarray.core.resample:DatasetResample.sum`, `xarray.core.rolling:DataArrayCoarsen.prod`, `xarray.core.rolling:DataArrayCoarsen.sum`, `xarray.core.rolling:DatasetCoarsen.prod`, `xarray.core.rolling:DatasetCoarsen.sum`, `xarray.core.variable:Variable.prod`, `xarray.core.variable:Variable.sum`
+`xarray.core.dataarray:DataArray.prod.__doc__`, `xarray.core.dataarray:DataArray.sum.__doc__`, `xarray.core.dataset:Dataset.prod.__doc__`, `xarray.core.dataset:Dataset.sum.__doc__`, `xarray.core.dtypes:NAT_TYPES`, `xarray.core.groupby:DataArrayGroupBy.prod.__doc__`, `xarray.core.groupby:DataArrayGroupBy.sum.__doc__`, `xarray.core.groupby:DatasetGroupBy.prod.__doc__`, `xarray.core.groupby:DatasetGroupBy.sum.__doc__`, `xarray.core.nanops:where`, `xarray.core.ops:_MINCOUNT_DOCSTRING`, `xarray.core.resample:DataArrayResample.prod.__doc__`, `xarray.core.resample:DataArrayResample.sum.__doc__`, `xarray.core.resample:DatasetResample.prod.__doc__`, `xarray.core.resample:DatasetResample.sum.__doc__`, `xarray.core.rolling:DataArrayCoarsen.prod.__doc__`, `xarray.core.rolling:DataArrayCoarsen.sum.__doc__`, `xarray.core.rolling:DatasetCoarsen.prod.__doc__`, `xarray.core.rolling:DatasetCoarsen.sum.__doc__`, `xarray.core.variable:Variable.prod.__doc__`, `xarray.core.variable:Variable.sum.__doc__`
 
-All changed values at 5967dab: 21.
+Of these, present only with dyndoc on: 18.
 
 ## Part 2: the other pattern B instances
 
-| Instance | 28cdcbe selected | 5967dab selected | Change (% tests) | Failing tests missed 28cdcbe / 5967dab |
-|---|---|---|---|---|
-| pydata__xarray-2922 | 954 | 954 | +0.0 | 0 / 0 |
-| pydata__xarray-4510 | 1043 | 1043 | +0.0 | 0 / 0 |
-| pydata__xarray-7052 | 9638 | 10719 | +9.21 | 0 / 0 |
+| Instance | 28cdcbe selected | 5967dab selected | 64bf9e0 selected | Change vs 28cdcbe (% tests) | Failing tests missed 28cdcbe / 5967dab / 64bf9e0 |
+|---|---|---|---|---|---|
+| pydata__xarray-2922 | 954 | 954 | 954 | +0.0 | 0 / 0 / 0 |
+| pydata__xarray-4510 | 1043 | 1043 | 2419 | +19.13 | 0 / 0 / 0 |
+| pydata__xarray-7052 | 9638 | 10719 | 10758 | +9.54 | 0 / 0 / 0 |
 
