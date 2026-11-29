@@ -6,6 +6,7 @@ Selections of `v25` against the stored `v232k` ones, from each item's saved map 
 |---|---|---|---|---|---|---|---|---|---|
 | b1 | datasette | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1 | loguru | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | pvlib | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1 | pygments | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1 | sqlglot | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | mwaskom__seaborn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -13,9 +14,20 @@ Selections of `v25` against the stored `v232k` ones, from each item's saved map 
 | b1b | pydata__xarray | 107 | 69 | 38 | 0 | 10542 | 2 | 2 | 0 |
 | b1b | pylint-dev__pylint | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | b1b | pytest-dev__pytest | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| b1b | sphinx-doc__sphinx | 81 | 46 | 35 | 0 | 28234 | 0 | 0 | 0 |
+| b1b | sphinx-doc__sphinx | 81 | 46 | 35 | 0 | 27895 | 0 | 0 | 0 |
 
-Reproduction (v232k recomputed = the row's stored v2.3.2 size): 1 mismatches: [('sphinx-doc__sphinx', 'sphinx-doc', 'R', 1113, 1452)]
+Reproduction (v232k recomputed = the row's stored v2.3.2 size): 0 mismatches
+
+## Superseded records (4)
+
+Records replaced by a rerun of the same item; the old record is kept, the tables use the new one. Some were frozen during run. The freezes were caused by a guard that counted page cache, not by memory pressure.
+
+| Tag | Item | Old record (scenario: n_raw, selected in the universe, reason) | Why superseded | Replaced by |
+|---|---|---|---|---|
+| v232k | sphinx-doc__sphinx-8719 | R: None, 0, 'could not compare import-time state' | frozen during run: the side-slice memory guard froze the unit 03:57:29Z-04:27:05Z while this item's import-time snapshot ran; the snapshot's 300 s timeout expired, so the tool fell back to selecting all (could not compare import-time state) | rerun 2026-11-29 ~06:20Z, same frozen tool: 1113 selected in the universe (n_raw 1256, 22.5 s) = the row's stored 1113 |
+| v25 | 3b352617b673568dbb745ba8bd5e24f94e7b6e54 | S: 10, 10, None; F: 11, 10, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
+| v25 | 47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd | S: 155, 155, None; F: 157, 155, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
+| v25 | 5be6b7f7a02f6cff8125b6b49bc5f8eef654f939 | S: 18, 18, None; F: 19, 18, None | frozen during run: the old side guard froze the unit for 5 min or more inside this item's timed run (2026-11-29) | rerun of the same item (see the record at the old path) |
 
 ## Blockers: a confirmed failing test not selected by v25 (1)
 
@@ -41,7 +53,7 @@ Reproduction (v232k recomputed = the row's stored v2.3.2 size): 1 mismatches: [(
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 977 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 3 / 0 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 802 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 26 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 16 / 13 | None / None |
-| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1143 | - | `sphinx.builders.html.transforms:KeyboardTransform.is_multiwords_key`, `sphinx.builders.html.transforms:KeyboardTransform.multiwords_keys`, `sphinx.builders.html.transforms:List` | 0 / 3 | 'could not compare import-time state' / None |
+| b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 804 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 6 / 3 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1080 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 3 / 0 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 27 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 4 / 1 | None / None |
 | b1b | sphinx-doc__sphinx | sphinx-doc | R | 0 | 1065 | `sphinx.builders.gettext:timestamp`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret` | - | 7 / 4 | None / None |
