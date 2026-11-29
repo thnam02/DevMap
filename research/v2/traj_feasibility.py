@@ -439,9 +439,14 @@ def tools_for(rec):
     key = (rec["instance"], rec["submission"], str(rec["case"]))
     out = {}
     for name, f in (("Proviso v2.3", "eval-v2.3.jsonl"), ("NameRTS", "eval_namerts.jsonl")):
-        r = next((x for x in rows(f) if (x["instance"], x["submission"], str(x["case"])) == key), None)
-        if not r:
-            out[name] = "no B3 row"
+        R = rows(f)
+        r = next((x for x in R if (x.get("instance"), x.get("submission"), str(x.get("case"))) == key), None)
+        if not r:   # an error row has no submission: match it by instance and case
+            e = next((x for x in R if "error" in x and (x.get("instance"), str(x.get("case"))) == (key[0], key[2])), None)
+            out[name] = f"B3 error: {str(e['error'])[:80]}" if e else "no B3 row"
+            continue
+        if "error" in r:
+            out[name] = f"B3 error: {str(r['error'])[:80]}"
             continue
         rep = r.get("reproduced") or []
         if not rep:
