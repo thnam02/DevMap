@@ -151,3 +151,101 @@ One pair per B1 project, at its parent. (a) A comment appended to one package mo
 | v2.3.2 | `tests/functional/a/alternative/alternative_union_syntax_error.py`, `tests/functional/d/deprecated/deprecated_class_py33.py`, `tests/functional/r/regression/regression_4439.py`, `tests/functional/w/wrong_exception_operation_py37.py`, `tests/test_functional.py` | 854 | 970 | 4 of 4 |
 | 64bf9e0 | `tests/functional/a/alternative/alternative_union_syntax_error.py`, `tests/functional/d/deprecated/deprecated_class_py33.py`, `tests/functional/r/regression/regression_4439.py`, `tests/functional/w/wrong_exception_operation_py37.py`, `tests/test_functional.py` | 854 | 970 | 4 of 4 |
 
+## Part 6: 59dc1e8 against 64bf9e0
+
+Written 2026-11-29 20:13Z by `research/v2/gaps_eval.py write6` (tag `g59dc1e8` against `g64bf9e0`). 59dc1e8 changes only how computed docstrings are fingerprinted: dataclass signature docstrings are excluded and addresses are stripped. Same scoring as above (selection only, saved maps, `PROVISO_OFF=mprecord`, whole-file entries expanded); its own tree and base snapshot cache.
+
+**Failing tests lost against 64bf9e0: 0**.
+**Failing tests lost against v2.3.2 (the rows' own v2.3.2 column, 1000 items): 0**.
+
+### 6.1 No-change check at 59dc1e8
+
+One pair per B1 project, at its parent. (a) A comment appended to one package module the snapshot imports: import-time values reported (must be 0). (b) Two imports of the same code: computed docstrings that differ.
+
+| Project | Pair | Edited module | (a) values reported | (b) values compared | (b) differ | Computed docstrings that differ |
+|---|---|---|---|---|---|---|
+| datasette | a8e13cc489 | `datasette/__init__.py` | 0 | 4 | 0 | none |
+| loguru | 940b7cfea0 | `loguru/__init__.py` | 0 | 4 | 0 | none |
+| pvlib | b4916e11dd | `pvlib/__init__.py` | 0 | 4 | 0 | none |
+| pygments | a43b45dcf0 | `pygments/__init__.py` | 0 | 4 | 1 | `state` |
+| pylint | 0a1044b1d0 | `pylint/__init__.py` | 0 | 4 | 1 | none |
+| seaborn | 2386036581 | `seaborn/__init__.py` | 0 | 4 | 0 | none |
+| sqlglot | 7f1cf60c88 | `sqlglot/__init__.py` | 0 | 4 | 1 | none |
+| sympy | d854b099d0 | `sympy/__init__.py` | 0 | 4 | 2 | none |
+
+Values reported in (a): 0.
+
+### 6.2 pvlib, every item, against 64bf9e0
+
+100 items: 60 identical, 40 smaller, 0 larger, 0 the same size with other tests, 0 errors.
+
+- b1 pvlib 56911eea9905 S: 38 -> 33 (-0.37% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 56911eea9905 F: 47 -> 42 (-0.37% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib b4916e11dd9a S: 148 -> 143 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib b4916e11dd9a F: 164 -> 159 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 7e34a320c450 S: 49 -> 44 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 7e34a320c450 F: 49 -> 44 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 496b56819977 S: 65 -> 60 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 496b56819977 F: 68 -> 63 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 5be6b7f7a02f S: 23 -> 18 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 5be6b7f7a02f F: 24 -> 19 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 59d2e8ed7d7a S: 5 -> 0 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 59d2e8ed7d7a F: 5 -> 0 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 2aa17b4f0bfd S: 45 -> 40 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 2aa17b4f0bfd F: 46 -> 41 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 432c3b32bb7f S: 20 -> 15 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 432c3b32bb7f F: 21 -> 16 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 1428b6b33b65 S: 5 -> 0 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 1428b6b33b65 F: 8 -> 3 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 2093264f6f5e S: 8 -> 3 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 2093264f6f5e F: 39 -> 34 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib c1633dfcc4b4 S: 110 -> 105 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib c1633dfcc4b4 F: 127 -> 122 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 665a076ca7a9 S: 5 -> 0 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 665a076ca7a9 F: 7 -> 2 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 47b8df2ad5fc S: 160 -> 155 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 47b8df2ad5fc F: 440 -> 435 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib a89e3c46ca27 S: 470 -> 465 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib a89e3c46ca27 F: 470 -> 465 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 3b352617b673 S: 15 -> 10 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 3b352617b673 F: 15 -> 10 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 3bc67a23898f S: 441 -> 436 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 3bc67a23898f F: 441 -> 436 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 908d3da1f898 S: 121 -> 116 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 908d3da1f898 F: 121 -> 116 (-0.36% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 90af1f286f6e S: 5 -> 0 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 90af1f286f6e F: 65 -> 60 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib b70fb0f70d0a S: 5 -> 0 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib b70fb0f70d0a F: 5 -> 0 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 5953f82f30df S: 40 -> 35 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+- b1 pvlib 5953f82f30df F: 222 -> 217 (-0.35% tests); explained: values only at 64bf9e0: `pvlib.iotools.solargis:ParameterMap.__doc__` (dataclass), `pvlib.iotools.solcast:ParameterMap.__doc__` (dataclass)
+
+### 6.3 The five xarray instances of parts 1 and 2
+
+| Instance | 64bf9e0 selected | 59dc1e8 selected | Check | Failing tests missed 64bf9e0 / 59dc1e8 |
+|---|---|---|---|---|
+| pydata__xarray-4758 | 3302 (36.51%) | 3302 (36.51%) | 14 of 14 target tests (ok) | 0 / 0 |
+| pydata__xarray-4911 | 2107 (23.0%) | 2107 (23.0%) | `test_docs` selected (ok) | 0 / 0 |
+| pydata__xarray-2922 | 954 (15.64%) | 954 (15.64%) |  | 0 / 0 |
+| pydata__xarray-4510 | 2419 (33.63%) | 2419 (33.63%) |  | 0 / 0 |
+| pydata__xarray-7052 | 10758 (91.62%) | 10758 (91.62%) |  | 0 / 0 |
+
+### 6.4 Every other project, against 64bf9e0
+
+An item may differ only where a computed docstring with an address or a dataclass signature docstring was involved: every value only at the earlier commit is a computed docstring and no value is new. A dataclass is read from the module source (a class with a `dataclass` decorator); for another computed docstring the address is inferred, since stripping addresses is the only change to its fingerprint.
+
+| Set | Project | Items | Identical | Smaller | Larger | Same size, other tests | Errors | Explained | Not explained |
+|---|---|---|---|---|---|---|---|---|---|
+| b1 | datasette | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | loguru | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | pygments | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | pylint | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | seaborn | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | sqlglot | 104 | 104 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1 | sympy | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | mwaskom__seaborn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | pallets__flask | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | pydata__xarray | 107 | 107 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | pylint-dev__pylint | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | pytest-dev__pytest | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| b1b | sphinx-doc__sphinx | 85 | 85 | 0 | 0 | 0 | 0 | 0 | 0 |
