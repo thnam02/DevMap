@@ -433,9 +433,14 @@ def report():
         lines += tool_table(inc, f"Main table: the {len(inc)} included instances.")
         # (2026-11-29) a project's "0 missed" never stands without the misses in the instances the rule excludes
         frz = glob.glob(os.path.join(PL.BASE_WORK, f"b1b-{repo}", "ekfix", "superseded", "*.json"))
-        if frz:
-            lines += [f"EkstaP rerun: {len(frz)} instances were rerun after being frozen during run (old records kept in "
-                      "ekfix/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.", ""]
+        # (2026-11-30) one instance can have several kept records (frozen run, then a rerun that reused its cache)
+        ids_frz = sorted({os.path.basename(f).split(".")[0] for f in frz if ".frozen-" in f})
+        ids_cache = sorted({os.path.basename(f).split(".")[0] for f in frz if ".cache-" in f})
+        if ids_frz:
+            lines += [f"EkstaP rerun: {len(ids_frz)} instances were rerun after being frozen during run (old records kept "
+                      "in ekfix/superseded/). The freezes were caused by a guard that counted page cache, not by memory "
+                      "pressure." + (f" {len(ids_cache)} of them were rerun once more, with the frozen run's EkstaP cache "
+                                     "moved aside: the first rerun had reused it and ran no tests." if ids_cache else ""), ""]
         exc = [r for r in ok if r not in inc]
         miss = {}
         for r in exc:
