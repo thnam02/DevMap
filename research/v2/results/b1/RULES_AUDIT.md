@@ -2,7 +2,7 @@
 
 Selection only, from the saved maps of every finished B1 pair (scenarios S and F) and every B1b instance; scored against the confirmed failures in the rows (b1.score: the selection within the item's universe, plus the tests of edited test files in F). Frozen Proviso v2.3.2 (src/ unchanged). `research/v2/rules_audit.py`.
 
-5 items were rerun after being frozen during run (old records kept in audit/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.
+8 items were rerun after being frozen during run (old records kept in audit/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure.
 
 Reproduction: 982 items audited; the normal selection recomputed here equals the stored v2.3.2 one in 982; 0 do not and are left out.
 
