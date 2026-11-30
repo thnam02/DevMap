@@ -364,18 +364,26 @@ def rows() -> dict:
 SUITE_LIMIT = {"sympy__sympy": 3600}
 DEFAULT_LIMIT = 1800
 # (2026-11-30, user) sympy: a fixed-order subset, the first 25 of its sampled instances in the sample's own (seeded)
-# order, not picked by version or result; the others stay queued and run only on the user's word
+# order, not picked by version or result; the others stay queued and run only on the user's word. The order is the
+# stored sample B1b ran (sample_list.txt, 437 instances): sample() today gives another order, since the set of working
+# environments has changed since the list was written (its shuffle is per repository over the instances with one).
 SUBSET = {"sympy__sympy": 25}
+SAMPLE_LIST = os.path.join(OUT, "sample_list.txt")
 
 
-def subset(insts: list) -> list:
-    seen: collections.Counter = collections.Counter()
-    out = []
-    for x in insts:
-        repo = x["instance_id"].rsplit("-", 1)[0]
-        seen[repo] += 1
-        if seen[repo] <= SUBSET.get(repo, len(insts)):
-            out.append(x)
+def fixed_order(repo: str) -> list[str]:
+    return [l.split()[0] for l in open(SAMPLE_LIST) if l.strip() and l.split()[0].rsplit("-", 1)[0] == repo]
+
+
+def subset(insts: list, repos=None) -> list:
+    """insts without the SUBSET repositories' instances, then each SUBSET repository's first N in the stored order."""
+    meta = None
+    out = [x for x in insts if x["instance_id"].rsplit("-", 1)[0] not in SUBSET]
+    for repo, k in SUBSET.items():
+        if repos and repo not in repos:
+            continue
+        meta = meta or P.load_instances()
+        out += [meta[i] for i in fixed_order(repo)[:k]]
     return out
 
 
@@ -387,7 +395,7 @@ def worker(i: int, n: int, want: int, repos):
     os.makedirs(OUT, exist_ok=True)
     done = rows()
     envs = envs_ok()
-    insts = [x for x in subset(sample(want, repos))
+    insts = [x for x in subset(sample(want, repos), repos)
              if SUITE_LIMIT.get(x["instance_id"].rsplit("-", 1)[0], DEFAULT_LIMIT) == run_limit()]
     groups: dict = {}
     for x in insts:
@@ -533,7 +541,7 @@ def main():
     if "--list" in a:
         k = a.index("--list")
         n = int(a[k + 1]) if len(a) > k + 1 and a[k + 1].isdigit() else 500
-        for x in subset(sample(n, repos)):
+        for x in subset(sample(n, repos), repos):
             print(x["instance_id"], x["version"], f"limit {SUITE_LIMIT.get(x['instance_id'].rsplit('-', 1)[0], DEFAULT_LIMIT)} s")
         return
     if "--worker" in a:
