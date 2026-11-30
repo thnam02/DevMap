@@ -2,7 +2,7 @@
 
 **Failing tests missed by ValueRTS v2.5 so far: 0**
 
-Written 2026-11-30 04:34Z by `research/v2/vo_report.py`. v2.5 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5`): a new map recorded at P with v2.5, the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from the new map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
+Written 2026-11-30 09:46Z by `research/v2/vo_report.py`. v2.5 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5`): a new map recorded at P with v2.5, the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from the new map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
 
 ## B1 pvlib
 
@@ -38,7 +38,35 @@ Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s
 
 ## B1 pygments
 
-Not run yet.
+52 rows on v2.5 (of 52 stored).
+
+**Failing tests missed by ValueRTS v2.5: 0**
+
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| S | v2.3.2 (stored universe) | 0 / 0 | 0.3 | 1.9 | 1 of 52 |
+| S | v2.5 (plain-run universe) | 0 / 0 | 0.3 | 1.9 | 1 of 52 |
+| F | v2.3.2 (stored universe) | 0 / 0 | 0.5 | 2.2 | 6 of 52 |
+| F | v2.5 (plain-run universe) | 0 / 0 | 0.5 | 2.2 | 6 of 52 |
+
+Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
+
+| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
+|---|---|---|---|---|---|---|
+| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 46 of 52 | 52 of 52 |
+| S | testmon | 4 / 4 | 1.1 | 4.7 | 0 of 52 | 0 of 52 |
+| S | NameRTS | 7 / 8 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
+| S | EkstaP | 7 / 8 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
+| S | TDAD | 8 / 9 | 3.2 | 0.4 | 0 of 52 | 49 of 52 |
+| S | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
+| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 46 of 52 | 52 of 52 |
+| F | testmon | 2 / 2 | 1.1 | 4.7 | 0 of 52 | 0 of 52 |
+| F | NameRTS | 1 / 1 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
+| F | EkstaP | 1 / 1 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
+| F | TDAD | 2 / 2 | 3.2 | 0.4 | 0 of 52 | 49 of 52 |
+| F | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
+
+Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
 
 ## B1 loguru
 
