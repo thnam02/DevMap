@@ -62,8 +62,8 @@ Main table: the 37 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 0 / 37 | 0/0 | 0/0 | n/a | n/a |
-| namerts | 0 / 37 | 0/0 | 0/0 | n/a | n/a |
+| ekstap | 37 / 37 | 0/35 | 0/113 | 100.0 | 100.0 |
+| namerts | 34 / 37 | 0/32 | 0/107 | 19.7 | 36.5 |
 | proviso | 37 / 37 | 0/35 | 0/113 | 9.3 | 17.5 |
 | proviso-v2.3.2 | 7 / 37 | 0/7 | 0/28 | 13.5 | 27.7 |
 | run_all | 37 / 37 | 0/35 | 0/113 | 100.0 | 100.0 |
@@ -71,14 +71,16 @@ Main table: the 37 included instances.
 | testmon | 37 / 37 | 1/35 | 1/113 | 9.3 | 17.6 |
 | traditional | 37 / 37 | 0/35 | 0/113 | 9.6 | 19.7 |
 
+EkstaP rerun: 4 instances were rerun after being frozen during run (old records kept in ekfix/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure. 4 of them were rerun once more, with the frozen run's EkstaP cache moved aside: the first rerun had reused it and ran no tests.
+
 ValueRTS misses in the instances the inclusion rule excludes (70 excluded): `pydata__xarray-4758` (proviso, proviso-v2.3.2: `xarray/tests/test_missing.py`); `pydata__xarray-4911` (proviso: `xarray/tests/test_duck_array_ops.py::test_docs`) (results/b1b/MISS_DIAGNOSIS.md).
 
 Beside it: every instance that ran (107, included or not; the inclusion rule not applied).
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 0 / 107 | 0/0 | 0/0 | n/a | n/a |
-| namerts | 0 / 107 | 0/0 | 0/0 | n/a | n/a |
+| ekstap | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
+| namerts | 104 / 107 | 8/101 | 1058/1698 | 30.5 | 43.9 |
 | proviso | 107 / 107 | 2/104 | 2/1704 | 7.0 | 14.0 |
 | proviso-v2.3.2 | 54 / 107 | 1/53 | 1/1386 | 7.9 | 14.1 |
 | run_all | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
@@ -92,8 +94,8 @@ Main table: the 21 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 10 / 21 | 0/9 | 0/28 | 99.8 | 100.0 |
-| namerts | 10 / 21 | 0/9 | 0/28 | 48.2 | 92.8 |
+| ekstap | 21 / 21 | 1/19 | 1/73 | 99.8 | 100.0 |
+| namerts | 11 / 21 | 0/10 | 0/29 | 47.2 | 92.7 |
 | proviso | 21 / 21 | 0/19 | 0/73 | 87.3 | 99.8 |
 | run_all | 21 / 21 | 0/19 | 0/73 | 100.0 | 100.0 |
 | tdad | 21 / 21 | 12/19 | 40/73 | 3.9 | 0.2 |
@@ -106,8 +108,8 @@ Beside it: every instance that ran (40, included or not; the inclusion rule not 
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 10 / 40 | 0/9 | 0/28 | 99.8 | 100.0 |
-| namerts | 10 / 40 | 0/9 | 0/28 | 48.2 | 92.8 |
+| ekstap | 40 / 40 | 1/36 | 1/106 | 99.8 | 100.0 |
+| namerts | 25 / 40 | 2/22 | 2/51 | 54.6 | 87.5 |
 | proviso | 40 / 40 | 0/36 | 0/106 | 85.0 | 99.8 |
 | run_all | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
 | tdad | 40 / 40 | 25/36 | 66/106 | 3.9 | 1.7 |
@@ -148,8 +150,8 @@ Main table: the 85 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 47 / 85 | 0/44 | 0/115 | 99.9 | 100.0 |
-| namerts | 47 / 85 | 6/44 | 12/115 | 55.8 | 63.0 |
+| ekstap | 85 / 85 | 0/80 | 0/165 | 99.9 | 100.0 |
+| namerts | 64 / 85 | 7/59 | 13/136 | 57.4 | 63.5 |
 | proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
 | run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
 | tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
@@ -162,8 +164,8 @@ Beside it: every instance that ran (85, included or not; the inclusion rule not 
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
 |---|---|---|---|---|---|
-| ekstap | 47 / 85 | 0/44 | 0/115 | 99.9 | 100.0 |
-| namerts | 47 / 85 | 6/44 | 12/115 | 55.8 | 63.0 |
+| ekstap | 85 / 85 | 0/80 | 0/165 | 99.9 | 100.0 |
+| namerts | 64 / 85 | 7/59 | 13/136 | 57.4 | 63.5 |
 | proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
 | run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
 | tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
