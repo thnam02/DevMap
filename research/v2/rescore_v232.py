@@ -53,7 +53,8 @@ def wait_load(item=""):
 def _sel(tree, cov, universe):
     t = time.time()
     sel, why = I.selection(tree, cov, PL.PY)
-    return {"sel": None if sel is None else sorted(set(sel) & universe), "n_raw": None if sel is None else len(sel),
+    return {"sel": None if sel is None else sorted(PL.within(sel, universe)), "n_raw": None if sel is None else len(sel),
+            "whole": [] if sel is None else sorted(s for s in sel if "::" not in s),
             "reason": why.get("reason"), "import_state_n": why.get("import_state_n"),
             "keys": sorted(why.get("import_state_changed", []))[:300],
             "changed_functions": len(why.get("changed_functions", [])), "secs": round(time.time() - t, 1)}
