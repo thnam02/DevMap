@@ -90,10 +90,10 @@
  {
   "benchmark": "B1",
   "item": "sympy",
-  "done": 32,
+  "done": 33,
   "total": 50,
   "status": "running",
-  "hours_left": 18.4
+  "hours_left": 17.3
  },
  {
   "benchmark": "B1b",
@@ -154,17 +154,17 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "datasette",
-  "done": 40,
+  "done": 52,
   "total": 52,
-  "status": "running (side slice; timing not for overhead)",
-  "hours_left": 0.4
+  "status": "done",
+  "hours_left": 0.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "sqlglot",
   "done": 0,
   "total": 52,
-  "status": "queued (side slice; timing not for overhead)",
+  "status": "running (side slice; timing not for overhead)",
   "hours_left": 3.7
  },
  {
@@ -187,7 +187,7 @@
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "sympy",
   "done": 0,
-  "total": 32,
+  "total": 33,
   "status": "queued (main slice, after B1 sphinx xarray dask sqlalchemy)",
   "hours_left": 11.0
  },
