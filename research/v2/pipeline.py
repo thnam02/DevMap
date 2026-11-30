@@ -157,6 +157,19 @@ def jdump(x, p):
 
 # ---------------------------------------------------------------------------------------------------- trees and runs
 
+def within(sel, universe):
+    """(2026-11-30) A ValueRTS-family selection (ValueRTS, its variants, its traditional mode) cut to the evaluation
+    universe with whole-file entries kept: an entry without "::" is a test file the tool runs whole (e.g. one whose
+    collection reads a changed file: new cases have no id yet) and stands for every universe test of that file. The
+    plain `set(sel) & universe` dropped such entries (results/b1/MISS_DIAGNOSIS_B1.md, pylint b0c50ba7bc)."""
+    u = universe if isinstance(universe, (set, frozenset)) else set(universe)
+    out = set(sel) & u
+    whole = {s for s in sel if "::" not in s}
+    if whole:
+        out |= {n for n in u if n.split("::", 1)[0] in whole}
+    return out
+
+
 def src_repo():
     d = os.path.join(WORK, "src")
     if not os.path.isdir(os.path.join(d, ".git")):
@@ -836,7 +849,7 @@ def _proviso_row(tree, cov, universe, truth, plain):
     t = time.time()
     psel, why = I.selection(tree, cov, PY)
     sel_s = time.time() - t
-    s = universe if psel is None else set(psel) & universe
+    s = universe if psel is None else within(psel, universe)
     return {"selected": len(s), "time_share": round(sum(plain.get(n, 0) for n in s) / tot, 4),
             "missed": SEL.missed(truth, s), "selection_s": round(sel_s, 2), "reason": why.get("reason")}
 
@@ -1008,7 +1021,7 @@ def _classic_row(tree, cov, universe, db, nr_cache, nr_tree, tdad_tree, files):
     any of its tests is selected, as NameRTS's metric counts files)."""
     ch = SEL.Change(tree, [CFG["pkg"]])
     tsel, twhy = _traditional_selection(tree, cov)
-    ref = {"exec": set(universe) if tsel is None else set(tsel) & universe}
+    ref = {"exec": set(universe) if tsel is None else within(tsel, universe)}
     if not ch.new_files:
         funcs, _ = ch.units()
         ref["func"] = {n for n in universe if I.test_funcs(cov, n) & funcs}
@@ -1016,7 +1029,7 @@ def _classic_row(tree, cov, universe, db, nr_cache, nr_tree, tdad_tree, files):
     if "proviso" in CLASSIC_SELECTORS:
         I.selection(tree, cov, PY)
         p, _ = I.selection(tree, cov, PY)
-        sets["proviso"] = set(universe) if p is None else set(p) & universe
+        sets["proviso"] = set(universe) if p is None else within(p, universe)
     always = {n for n in universe if n.split("::", 1)[0] in set(_noext_test_files(tree))}
     if "testmon" in CLASSIC_SELECTORS and db:
         try:
