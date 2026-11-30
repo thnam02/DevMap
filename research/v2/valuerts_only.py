@@ -46,6 +46,9 @@ import pipeline as PL  # noqa: E402
 from dc_engine import impact as I  # noqa: E402
 
 TIMING = {"record_s", "secs", "selection_s", "selection_cold_s"}
+# (2026-11-30) Why this run's timing fields are not to be used (e.g. a run in the side slice beside B1), written into
+# every row as timing_unusable; unset: the row's timing fields are usable.
+TIMING_NOTE = os.environ.get("VO_TIMING_NOTE", "").strip()
 OWN = ("proviso", "traditional")          # redone from the new map
 REPRO = ("selected", "files", "missed")   # what a rerun selection must reproduce
 METRICS = ("selected", "files", "testr", "time_share", "test_s", "missed")   # a tool's numbers on a universe
@@ -215,6 +218,8 @@ def _gate(item):
 
 
 def _write(out_dir, row):
+    if TIMING_NOTE:
+        row["timing_unusable"] = TIMING_NOTE
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "rows.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
