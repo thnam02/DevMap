@@ -74,7 +74,7 @@ for iid, target in CASES.items():
         attrs = {k.rsplit(":", 1)[1].rsplit(".", 1)[-1] for k in keys}
         tn = cur.get("test_file_names") or set()
         sel_t = None if sel is None else sorted(n for n in sel if n == target or n.startswith(target + "::"))
-        print(f"--- PROVISO_OFF={off or '(none)'}: selected {None if sel is None else len(set(sel) & universe)}; "
+        print(f"--- PROVISO_OFF={off or '(none)'}: selected {None if sel is None else len(PL.within(sel, universe))}; "
               f"target selected: {'FULL' if sel is None else len(sel_t)}", flush=True)
         seen = set()
         for L in cur["links"]:
