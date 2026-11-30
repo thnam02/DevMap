@@ -205,6 +205,15 @@ def _new_map(d, vd, tree, commit, map_from):
     return cov, round(time.time() - t, 1)
 
 
+def _gate(item):
+    """(2026-11-30) Wait at the side-lane gate (research/v2/sidegate.py) before an item, as the other side lanes do."""
+    try:
+        import sidegate
+    except ImportError:
+        return
+    sidegate.gate(item)
+
+
 def _write(out_dir, row):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "rows.jsonl"), "a") as fh:
@@ -240,6 +249,7 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
     for r in rows:
         if r["id"] in done:
             continue
+        _gate(f"valuerts_only {name} {r['id'][:10]}")
         t0 = time.time()
         p, c = r["parent"], r["id"]
         d = os.path.join(PL.WORK, "b1", c[:12])
@@ -305,6 +315,7 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
     for r in rows:
         if r["id"] in done:
             continue
+        _gate(f"valuerts_only b1b {r['id']}")
         t0 = time.time()
         x, repo = meta[r["id"]], r["repo"]
         B.configure(repo, envs[(repo, r["version"])])
