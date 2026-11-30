@@ -100,7 +100,7 @@
   "item": "reversed SWE-bench fixes",
   "done": 352,
   "total": 377,
-  "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5, 3600 s limit, main slice after B1 sqlalchemy), 60 held (76 skip, 5 error)",
+  "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5, 3600 s limit, main slice after B1 sqlalchemy), 60 held (81 skip)",
   "hours_left": 10.4
  },
  {
@@ -138,10 +138,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "pygments",
-  "done": 32,
+  "done": 33,
   "total": 52,
   "status": "running (side slice; timing not for overhead)",
-  "hours_left": 1.9
+  "hours_left": 1.8
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
