@@ -4,6 +4,8 @@
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
+**Suite limit**: 1800 s per suite run (the plain run at P, each scenario's runs, confirmation re-runs), for every project and tool version. A pair in which a suite run hits it is rerun once, whole, at 3600 s (research/v2/b1_limit_rerun.py); the new row replaces the old one and says so (`limit_rerun`: both limits, what hit the first one), the old row goes to the project's superseded.jsonl. The pair is neither recorded as an error nor dropped: whatever the rerun gives, a second timeout included, is its row. Pairs rerun so far: none.
+
 ## datasette
 
 Proviso: proviso-v2.3.2 (52 pairs).
