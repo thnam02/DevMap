@@ -47,7 +47,9 @@ SRC_LAYOUT = {"pytest-dev__pytest": ["src"], "pallets__flask": ["src"]}   # src 
 # (2026-11-29) universe definition (b1.universe_at): the repositories started before the switch to P's plain run keep
 # the map's universe until the ValueRTS-only redo (all seven had rows when the switch was decided: instances are taken
 # round-robin over the repositories, so no repository boundary was left); any other repository: "plain"
-MAP_UNIVERSE = {"mwaskom__seaborn", "pallets__flask", "pydata__xarray", "pylint-dev__pylint", "pytest-dev__pytest",
+MAP_UNIVERSE = set()   # (2026-11-30, user) B1b on P's plain run, as B1: every instance run from now on; stored rows
+# keep their definition (map) until the ValueRTS-only redo, which scores them on the plain run
+MAP_UNIVERSE_BEFORE = {"mwaskom__seaborn", "pallets__flask", "pydata__xarray", "pylint-dev__pylint", "pytest-dev__pytest",
                 "sphinx-doc__sphinx", "sympy__sympy"}
 
 
