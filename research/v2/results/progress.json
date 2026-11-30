@@ -162,10 +162,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "sqlglot",
-  "done": 38,
+  "done": 45,
   "total": 52,
   "status": "running (side slice; timing not for overhead)",
-  "hours_left": 0.8
+  "hours_left": 0.4
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
