@@ -369,6 +369,23 @@ DEFAULT_LIMIT = 1800
 # environments has changed since the list was written (its shuffle is per repository over the instances with one).
 SUBSET = {"sympy__sympy": 25}
 SAMPLE_LIST = os.path.join(OUT, "sample_list.txt")
+# (2026-11-30, user) install errors left as they are (no separate environment): counted as skipped for every tool, with
+# the cause found when the decided install fix was tested on copies of the environments (ENV_NOTES.md). The stored rows
+# keep their status "error"; the report counts them as skipped and says why.
+_PYLINT30 = ("not runnable on Python 3.12 here (ENV_NOTES.md): the isolated build fails (setuptools~=62.6 uses "
+             "pkgutil.ImpImporter, removed in 3.12); without build isolation the tree installs, but pylint does not "
+             "import with the environment's astroid 3.0.1 (no nodes.TryExcept), and no astroid fits the whole group")
+NOT_RUNNABLE = {**{f"pylint-dev__pylint-{n}": _PYLINT30 for n in (8683, 8757, 8799, 8819)},
+                "pytest-dev__pytest-8250": "not runnable on Python 3.12 here (ENV_NOTES.md): no setuptools both accepts "
+                                           "the commit's setup.cfg (setup_requires >=>=42.0) and builds on 3.12; the "
+                                           "other pytest 6.3 instances install but collect nothing on 3.12"}
+
+
+def counted(r: dict) -> dict:
+    """The row as the report counts it: a NOT_RUNNABLE install error is a skip, with its cause."""
+    if r.get("id") in NOT_RUNNABLE and r.get("status") == "error":
+        return {**r, "status": "skip", "why": NOT_RUNNABLE[r["id"]], "stored_status": "error"}
+    return r
 
 
 def fixed_order(repo: str) -> list[str]:
@@ -433,11 +450,18 @@ def worker(i: int, n: int, want: int, repos):
 
 def report():
     """B1b's tables with b1.py's report layout (one 'project' per repository, scenario R)."""
-    rs = list(rows().values())
+    rs = [counted(r) for r in rows().values()]
     by: dict = {}
     for r in rs:
         by.setdefault(r["repo"], []).append(r)
+    nr = [r for r in rs if r.get("stored_status")]
     lines = ["# B1b: reversed SWE-bench fixes", "",
+             f"**Not runnable here, counted as skipped for every tool** (user decision, 2026-11-30): {len(nr)} instances "
+             "whose stored rows are install errors; no separate environment is made for them (results/b1b/ENV_NOTES.md). "
+             + "; ".join(f"{k} ({', '.join(i.rsplit('-', 1)[1] for i in sorted(NOT_RUNNABLE) if NOT_RUNNABLE[i] == why)}): "
+                         f"{why.split(': ', 1)[1]}"
+                         for k, why in sorted({(r['repo'] + ' ' + r['version'], NOT_RUNNABLE[r['id']]) for r in nr}))
+             + ".", "",
              "Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least "
              "5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run "
              "did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that "
