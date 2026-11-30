@@ -180,7 +180,7 @@ def _selections(tree, p, c, r, cov, universe):
             b1.apply_full(tree, p, c)
             edited = [f for _, f in b1._changed(tree, p, c) if I._is_test_path(f) and f.endswith(".py")]
         sel, why = I.selection(tree, cov, PL.PY)
-        out[sc] = {"sel": None if sel is None else sorted(set(sel) & universe), "edited": edited,
+        out[sc] = {"sel": None if sel is None else sorted(PL.within(sel, universe)), "edited": edited,
                    "reason": why.get("reason")}
     b1.to_parent(tree, p)
     return out
