@@ -60,7 +60,7 @@
   "item": "sphinx",
   "done": 0,
   "total": 50,
-  "status": "queued",
+  "status": "queued (v2.5, after B1 sympy)",
   "hours_left": 3.4
  },
  {
@@ -68,7 +68,7 @@
   "item": "xarray",
   "done": 0,
   "total": 50,
-  "status": "queued",
+  "status": "queued (v2.5, after B1 sympy)",
   "hours_left": 21.2
  },
  {
@@ -76,7 +76,7 @@
   "item": "dask",
   "done": 0,
   "total": 50,
-  "status": "queued",
+  "status": "queued (v2.5, after B1 sympy)",
   "hours_left": 29.8
  },
  {
@@ -84,7 +84,7 @@
   "item": "sqlalchemy",
   "done": 0,
   "total": 50,
-  "status": "queued",
+  "status": "queued (v2.5, after B1 sympy)",
   "hours_left": 37.6
  },
  {
@@ -124,7 +124,79 @@
   "item": "ablation from saved maps",
   "done": 356,
   "total": 600,
-  "status": "queued",
+  "status": "queued (v2.3.2 maps; sympy next; no v2.5 ablation)",
   "hours_left": null
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "pvlib",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 2.4
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "pygments",
+  "done": 0,
+  "total": 52,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 9.3
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "loguru",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 1.5
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "datasette",
+  "done": 0,
+  "total": 52,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 3.9
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "sqlglot",
+  "done": 0,
+  "total": 52,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 4.7
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "pylint",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 3.6
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "seaborn",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 5.0
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "item": "sympy",
+  "done": 0,
+  "total": 23,
+  "status": "queued (main slice, after B1 sphinx xarray dask sqlalchemy)",
+  "hours_left": 3.0
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1b)",
+  "item": "b1b",
+  "done": 0,
+  "total": 270,
+  "status": "queued (side slice, after the B1 projects)",
+  "hours_left": 19.0
  }
 ]
