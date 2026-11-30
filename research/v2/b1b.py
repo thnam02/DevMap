@@ -343,14 +343,17 @@ def env_check(rs: list) -> list:
 
 
 def rows() -> dict:
+    """(2026-11-30) rows of this maps format whatever Proviso version wrote them (B1b's stored rows are v2.3.2's, its new
+    instances run on v2.5: a run must not redo the stored ones, and the report shows both)."""
     out = {}
+    fmt = PL.ROW_FORMAT.split("/")[0]
     for path in sorted(glob.glob(os.path.join(OUT, "rows.w*.jsonl"))):
         for line in open(path):
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
-            if r.get("format") == PL.ROW_FORMAT:
+            if str(r.get("format", "")).split("/")[0] == fmt:
                 out[r["id"]] = r
     return out
 
