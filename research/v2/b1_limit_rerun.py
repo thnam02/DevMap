@@ -30,7 +30,7 @@ REASON = (f"superseded {time.strftime('%Y-%m-%d')}: a suite run hit the {FIRST} 
 
 
 def hit(r: dict) -> str | None:
-    if r.get("limit_rerun"):
+    if "limit_rerun" in r:
         return None
     if r.get("status") == "skip" and "timed out" in (r.get("why") or ""):
         return "the plain run at P"
