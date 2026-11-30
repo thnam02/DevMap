@@ -99,3 +99,6 @@ the 5 rows stay as they are (install errors).
 - **pytest 6.3.** No setuptools both accepts 8250's `setup.cfg` and builds on Python 3.12. Its 7 siblings in the
   environment install but collect nothing on Python 3.12 (above), so 8250 would be skipped like them even if it
   installed. It is not runnable here; its row stays an install error.
+
+**Decision (user, 2026-11-30).** The 5 rows stay install errors as stored; no separate environment is made for them.
+The report counts them as skipped for every tool, with the cause above (`b1b.NOT_RUNNABLE`).
