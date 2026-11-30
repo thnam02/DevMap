@@ -653,15 +653,19 @@ def run_pair(p, c, info, i):
 
 # --------------------------------------------------------------------------------------------- driver
 
-def rows(name=None):
+def rows(name=None, any_version=False):
+    """The project's rows of this checkout's ROW_FORMAT (maps format / Proviso version; a run recomputes others).
+    any_version (2026-11-30, the report): rows of this maps format whatever Proviso version wrote them, since the
+    projects run on v2.3.2 and on v2.5 share the report."""
     out = {}
+    fmt = PL.ROW_FORMAT.split("/")[0]
     for path in sorted(glob.glob(os.path.join(OUT, name or PL.REPO, "rows.w*.jsonl"))):
         for line in open(path):
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
-            if r.get("format") == PL.ROW_FORMAT:
+            if r.get("format") == PL.ROW_FORMAT or (any_version and str(r.get("format", "")).split("/")[0] == fmt):
                 out[r["id"]] = r
     return out
 
@@ -786,7 +790,7 @@ def report(names):
     lines = ["# B1: real consecutive history", ""]
     defs = {}
     for name in names:
-        for r in rows(name).values():
+        for r in rows(name, any_version=True).values():
             if r.get("status") == "ok":
                 defs.setdefault(name, collections.Counter())[r.get("universe_def", "map")] += 1
     lines += ["**Universe** (until every project is redone): \"map\" = tests in ValueRTS's map minus tests failing (or in "
@@ -799,11 +803,14 @@ def report(names):
               "identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).",
               ""]
     for name in names:
-        rs = list(rows(name).values())
+        rs = list(rows(name, any_version=True).values())
         ok = [r for r in rs if r.get("status") == "ok"]
         if not rs:
             continue
-        lines += [f"## {name}", "", f"Pairs: {len(ok)} ok, {sum(r.get('status') == 'skip' for r in rs)} skipped "
+        vers = collections.Counter((r.get("proviso") or {}).get("tag") or f"commit {(r.get('proviso') or {}).get('commit')}"
+                                   for r in ok)
+        lines += [f"## {name}", "", "Proviso: " + ", ".join(f"{k} ({v} pairs)" for k, v in sorted(vers.items())) + ".", "",
+                  f"Pairs: {len(ok)} ok, {sum(r.get('status') == 'skip' for r in rs)} skipped "
                   f"(do not build here), {sum(r.get('status') == 'error' for r in rs)} errors. Environment hashes: "
                   f"{sorted({r['env']['hash'] for r in rs if 'env' in r})}.", ""]
         for sc in ("S", "F"):
