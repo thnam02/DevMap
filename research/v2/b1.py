@@ -314,7 +314,7 @@ def _proviso(tree, cov, universe, off=None):
                 os.environ.pop("PROVISO_OFF", None)
             else:
                 os.environ["PROVISO_OFF"] = old
-    return (None if sel is None else set(sel) & universe), why, round(cold, 2), round(warm, 2)
+    return (None if sel is None else PL.within(sel, universe)), why, round(cold, 2), round(warm, 2)
 
 
 def selections(tree, cov, universe, assets, p, apply_to, changed_src):
@@ -330,7 +330,7 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
                         "import_state_changed": len(why.get("import_state_changed", []))}
     tsel, twhy = PL._traditional_selection(tree, cov)
     raw["traditional"] = None if tsel is None else sorted(tsel)
-    sets["traditional"] = set(universe) if tsel is None else set(tsel) & universe
+    sets["traditional"] = set(universe) if tsel is None else PL.within(tsel, universe)
     extra["traditional"] = {"full": tsel is None, "reason": twhy.get("reason")}
     for part in ABLATE:
         s, why, _, warm = _proviso(tree, cov, universe, part)
@@ -398,7 +398,7 @@ def affected(tree, cov, universe):
     """The 'affected tests' references for the current change (see the module docstring)."""
     ch = SEL.Change(tree, [PL.CFG["pkg"]])
     tsel, _ = PL._traditional_selection(tree, cov)
-    ref = {"exec": set(universe) if tsel is None else set(tsel) & universe}
+    ref = {"exec": set(universe) if tsel is None else PL.within(tsel, universe)}
     if ch.new_files:   # a new source file: no recorded test can have run it; "func" is undefined
         ref["func"] = None
     else:
