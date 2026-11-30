@@ -76,7 +76,7 @@ def _arg(a, k, default=None):
     return a[a.index(k) + 1] if k in a else default
 
 
-def saved_assets(d, tag, side, tmp, nr_sub="nr-cache"):
+def saved_assets(d, tag, side, tmp, nr_sub="nr-cache", ek_sub="ek-cache"):
     """Assets for b1.selections from the pair's saved tool data (copies), and per tool why it cannot be reused."""
     a, why = {}, {}
     avail = b1.tools_available()
@@ -88,7 +88,7 @@ def saved_assets(d, tag, side, tmp, nr_sub="nr-cache"):
     else:
         why["testmon"] = "saved data missing: testmondata not kept for this pair"
     for tool, sub, key, tkey, short in (("namerts", nr_sub, "nr_cache", "nr_tree", "nr"),
-                                        ("ekstap", "ek-cache", "ek_cache", "ek_tree", "ek")):
+                                        ("ekstap", ek_sub, "ek_cache", "ek_tree", "ek")):
         src = os.path.join(d, sub)
         if not avail[tool]:
             why[tool] = f"{tool} not available in this run"
@@ -361,7 +361,12 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
         _universe_fields(new, u_old, old_def, u_new, plain)
         fix = B.source_part(x["patch"])
         with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
-            assets, why = saved_assets(d, tag, B.side_tree(tree, f), tmp)
+            # (2026-11-30) a tool entry written from a B1b re-run (namerts_rerun.py write-rows) is reproduced
+            # from the re-run's cache (nr-cache-fix / ek-cache-fix), not the first run's
+            rt = r["R"]["tools"]
+            assets, why = saved_assets(d, tag, B.side_tree(tree, f), tmp,
+                                       "nr-cache-fix" if (rt.get("namerts") or {}).get("rerun") else "nr-cache",
+                                       "ek-cache-fix" if (rt.get("ekstap") or {}).get("rerun") else "ek-cache")
             try:
                 changed = B.reverse(tree, f, fix)
                 new["R"], dropped = _scenario(tree, r["R"], cov_new, u_old, u_new, old_def, plain, base, assets, why,
