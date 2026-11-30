@@ -1,10 +1,12 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 24. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
 ## datasette
+
+Proviso: proviso-v2.3.2 (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
 
@@ -49,6 +51,8 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a
 | 118.8 | 77.5 | 5.9 / 1.3 | 47.2 | 123.2 | 1.7 |
 
 ## loguru
+
+Proviso: commit 9e6e45f6da7b (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['07ac6be4b356a695'].
 
@@ -96,6 +100,8 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['07a
 
 ## pvlib
 
+Proviso: proviso-v2.3.2 (50 pairs).
+
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22c8d188e303cdb'].
 
 ### Scenario S (behaviour change): 50 pairs, 14 break a test; flaky failures dropped 0, flaky at parent 0
@@ -105,11 +111,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22
 | ekstap | 50 | 0/14 | 0/54 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
 | namerts | 50 | 3/14 | 3/54 | 32/45 | 944.5 | 0.9 | 0.3 | 95.2 | 0 |
 | proviso | 50 | 0/14 | 0/54 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
-| proviso-fallbacks | 17 | 0/6 | 0/9 | 11/16 | 1232 | 1.3 | 0.9 | 88.3 | 1 |
-| proviso-files | 17 | 0/6 | 0/9 | 12/16 | 1232 | 1.3 | 0.9 | 88.3 | 1 |
-| proviso-nameindex | 17 | 0/6 | 0/9 | 12/16 | 950 | 1.3 | 1.1 | 82.3 | 1 |
-| proviso-nofixattr | 17 | 0/6 | 0/9 | 12/16 | 1232 | 1.3 | 0.9 | 88.3 | 1 |
-| proviso-snapshot | 17 | 2/6 | 2/9 | 13/16 | 912 | 3.0 | 4.3 | 81.3 | 2 |
+| proviso-fallbacks | 50 | 0/14 | 0/54 | 34/45 | 373.5 | 0.9 | 0.4 | 84.3 | 6 |
+| proviso-files | 50 | 0/14 | 0/54 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| proviso-nameindex | 50 | 0/14 | 0/54 | 35/45 | 742.5 | 0.7 | 0.7 | 86.1 | 2 |
+| proviso-nofixattr | 50 | 0/14 | 0/54 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| proviso-snapshot | 50 | 2/14 | 2/54 | 40/45 | 31.5 | 1.5 | 1.5 | 78.3 | 8 |
 | run_all | 50 | 0/14 | 0/54 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 11/14 | 31/54 | 26/45 | 1293.5 | 0.6 | 0.7 | 96.9 | 0 |
 | testmon | 50 | 3/14 | 3/54 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 |
@@ -122,11 +128,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22
 | ekstap | 50 | 0/0 | 0/0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
 | namerts | 50 | 0/0 | 0/0 | 35/45 | 944.5 | 2.4 | 1.1 | 94.5 | 0 |
 | proviso | 50 | 0/0 | 0/0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
-| proviso-fallbacks | 17 | 0/0 | 0/0 | 12/16 | 1216 | 1.7 | 1.1 | 87.8 | 1 |
-| proviso-files | 17 | 0/0 | 0/0 | 13/16 | 950 | 3.0 | 1.9 | 82.1 | 2 |
-| proviso-nameindex | 17 | 0/0 | 0/0 | 13/16 | 950 | 3.0 | 2.0 | 81.9 | 1 |
-| proviso-nofixattr | 17 | 0/0 | 0/0 | 13/16 | 1216 | 1.7 | 1.1 | 87.8 | 1 |
-| proviso-snapshot | 17 | 0/0 | 0/0 | 13/16 | 912 | 10.6 | 6.9 | 81.1 | 2 |
+| proviso-fallbacks | 50 | 0/0 | 0/0 | 36/45 | 350.5 | 2.0 | 1.0 | 83.9 | 6 |
+| proviso-files | 50 | 0/0 | 0/0 | 37/45 | 928.0 | 2.7 | 1.9 | 83.8 | 6 |
+| proviso-nameindex | 50 | 0/0 | 0/0 | 37/45 | 742.5 | 2.7 | 1.6 | 85.7 | 2 |
+| proviso-nofixattr | 50 | 0/0 | 0/0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
+| proviso-snapshot | 50 | 0/0 | 0/0 | 40/45 | 30.0 | 2.7 | 2.8 | 78.2 | 8 |
 | run_all | 50 | 0/0 | 0/0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 0/0 | 0/0 | 27/45 | 1215.0 | 3.8 | 1.7 | 96.3 | 0 |
 | testmon | 50 | 0/0 | 0/0 | 44/45 | 880.0 | 3.7 | 4.9 | 87.8 | 0 |
@@ -139,6 +145,8 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22
 | 57.6 | 52.5 | 5.6 / 1.1 | 92.5 | 63.1 | 0.5 |
 
 ## pygments
+
+Proviso: commit 9e6e45f6da7b (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1d39129f10abf7'].
 
@@ -186,6 +194,8 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 
 ## pylint
 
+Proviso: proviso-v2.3.2 (50 pairs).
+
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3742ef662846f2'].
 
 ### Scenario S (behaviour change): 50 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
@@ -195,6 +205,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3
 | ekstap | 50 | 0/10 | 0/84 | 49/49 | 2.0 | 99.9 | 100.0 | 9.2 | 0 |
 | namerts | 50 | 0/10 | 0/84 | 42/49 | 593.0 | 59.7 | 90.2 | 79.1 | 0 |
 | proviso | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
+| proviso-fallbacks | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 10.2 | 28.8 | 76.4 | 4 |
+| proviso-files | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 10.2 | 28.8 | 75.4 | 5 |
+| proviso-nameindex | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 25.8 | 50.9 | 70.7 | 5 |
+| proviso-nofixattr | 50 | 0/10 | 0/84 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
+| proviso-snapshot | 50 | 0/10 | 0/84 | 47/49 | 0.0 | 25.8 | 50.9 | 71.6 | 5 |
 | run_all | 50 | 0/10 | 0/84 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 9/10 | 83/84 | 10/49 | 1478.5 | 3.8 | 16.1 | 92.1 | 0 |
 | testmon | 50 | 0/10 | 0/84 | 48/49 | 430.5 | 28.7 | 39.4 | 78.2 | 0 |
@@ -207,6 +222,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3
 | ekstap | 50 | 0/2 | 0/5 | 49/49 | 2.0 | 99.9 | 100.0 | 7.2 | 0 |
 | namerts | 50 | 0/2 | 0/5 | 42/49 | 593.0 | 59.7 | 90.2 | 79.0 | 0 |
 | proviso | 50 | 1/2 | 4/5 | 34/49 | 309.0 | 8.3 | 25.0 | 74.2 | 5 |
+| proviso-fallbacks | 50 | 1/2 | 4/5 | 38/49 | 309.0 | 8.3 | 26.5 | 75.5 | 4 |
+| proviso-files | 50 | 0/2 | 0/5 | 47/49 | 0.0 | 100.0 | 100.0 | 30.9 | 31 |
+| proviso-nameindex | 50 | 1/2 | 4/5 | 34/49 | 106.0 | 12.7 | 33.0 | 69.8 | 5 |
+| proviso-nofixattr | 50 | 1/2 | 4/5 | 34/49 | 309.0 | 8.3 | 25.0 | 74.2 | 5 |
+| proviso-snapshot | 50 | 1/2 | 4/5 | 36/49 | 299.0 | 11.7 | 33.0 | 70.7 | 5 |
 | run_all | 50 | 0/2 | 0/5 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 2/2 | 5/5 | 10/49 | 1457.5 | 5.4 | 17.5 | 91.5 | 0 |
 | testmon | 50 | 0/2 | 0/5 | 48/49 | 430.5 | 32.6 | 43.6 | 78.0 | 0 |
@@ -220,6 +240,8 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3
 
 ## seaborn
 
+Proviso: proviso-v2.3.2 (50 pairs).
+
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e500703d5bb7602e'].
 
 ### Scenario S (behaviour change): 50 pairs, 9 break a test; flaky failures dropped 0, flaky at parent 0
@@ -229,6 +251,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e50
 | ekstap | 50 | 0/9 | 0/64 | 50/50 | 0.0 | 100.0 | 100.0 | 26.8 | 0 |
 | namerts | 50 | 3/9 | 3/64 | 40/50 | 510.5 | 26.1 | 30.1 | 83.9 | 0 |
 | proviso | 50 | 0/9 | 0/64 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-fallbacks | 50 | 0/9 | 0/64 | 42/50 | 700.5 | 10.2 | 12.1 | 82.6 | 1 |
+| proviso-files | 50 | 0/9 | 0/64 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-nameindex | 50 | 0/9 | 0/64 | 44/50 | 236.5 | 10.2 | 12.3 | 77.3 | 3 |
+| proviso-nofixattr | 50 | 0/9 | 0/64 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-snapshot | 50 | 0/9 | 0/64 | 48/50 | 131.5 | 18.8 | 25.4 | 73.7 | 4 |
 | run_all | 50 | 0/9 | 0/64 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 9/9 | 63/64 | 5/50 | 2199.0 | 2.3 | 0.4 | 94.9 | 0 |
 | testmon | 50 | 4/9 | 4/64 | 46/50 | 725.5 | 20.4 | 26.5 | 77.2 | 0 |
@@ -241,6 +268,11 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e50
 | ekstap | 50 | 0/2 | 0/4 | 50/50 | 0.0 | 100.0 | 100.0 | 26.6 | 0 |
 | namerts | 50 | 0/2 | 0/4 | 42/50 | 422.0 | 26.1 | 30.8 | 82.9 | 0 |
 | proviso | 50 | 0/2 | 0/4 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-fallbacks | 50 | 0/2 | 0/4 | 42/50 | 634.5 | 25.8 | 25.1 | 81.8 | 1 |
+| proviso-files | 50 | 0/2 | 0/4 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-nameindex | 50 | 0/2 | 0/4 | 44/50 | 77.5 | 25.9 | 26.5 | 76.8 | 3 |
+| proviso-nofixattr | 50 | 0/2 | 0/4 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-snapshot | 50 | 0/2 | 0/4 | 48/50 | 1.0 | 26.1 | 29.5 | 73.3 | 4 |
 | run_all | 50 | 0/2 | 0/4 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 50 | 0/2 | 0/4 | 15/50 | 1453.5 | 10.9 | 13.5 | 90.7 | 0 |
 | testmon | 50 | 0/2 | 0/4 | 49/50 | 553.5 | 26.1 | 29.5 | 75.3 | 0 |
@@ -253,6 +285,8 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e50
 | 283.9 | 129.0 | 4.2 / 1.4 | 447.4 | 278.8 | 1.3 |
 
 ## sqlglot
+
+Proviso: commit 9e6e45f6da7b (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1d39129f10abf7'].
 
@@ -297,4 +331,40 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
 | 74.6 | 114.1 | 6.0 / 1.5 | 161.1 | 87.2 | 2.4 |
+
+## sympy
+
+Proviso: proviso-v2.3.2 (24 pairs).
+
+Pairs: 24 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
+
+### Scenario S (behaviour change): 24 pairs, 8 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 4.2 | 0 |
+| namerts | 24 | 0/8 | 0/10 | 17/23 | 4434.5 | 0.6 | 2.0 | 71.6 | 0 |
+| proviso | 24 | 0/8 | 0/10 | 18/23 | 11350.0 | 0.1 | 1.9 | 74.1 | 0 |
+| run_all | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
+| testmon | 24 | 2/8 | 2/10 | 18/23 | 13066.0 | 0.8 | 2.6 | 85.1 | 0 |
+| traditional | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 20.7 | 19 |
+
+### Scenario F (full commit): 24 pairs, 3 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 24 | 1/3 | 1/5 | 19/23 | 4434.5 | 0.6 | 2.0 | 71.5 | 0 |
+| proviso | 24 | 0/3 | 0/5 | 20/23 | 11303.5 | 0.6 | 2.9 | 74.1 | 0 |
+| run_all | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
+| testmon | 24 | 1/3 | 1/5 | 18/23 | 13063.5 | 0.8 | 2.6 | 85.0 | 0 |
+| traditional | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 20.7 | 19 |
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 1129.7 | 1481.2 | 26.4 / 4.7 | 3168.4 | 1411.1 | n/a |
 
