@@ -73,7 +73,7 @@ def variants(tree, cov, universe, plain, total):
         try:
             t = time.time()
             sel, why = I.selection(tree, cov, PL.PY)
-            s = None if sel is None else sorted(set(sel) & universe)
+            s = None if sel is None else sorted(PL.within(sel, universe))
             return {"sel": s, "reason": why.get("reason"), "secs": round(time.time() - t, 1),
                     "time_share": 1.0 if s is None else round(sum(plain.get(n, 0) for n in s) / total, 4)}
         finally:
