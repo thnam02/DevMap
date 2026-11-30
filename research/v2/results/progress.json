@@ -90,10 +90,10 @@
  {
   "benchmark": "B1",
   "item": "sympy",
-  "done": 23,
+  "done": 24,
   "total": 50,
   "status": "running",
-  "hours_left": 27.8
+  "hours_left": 26.9
  },
  {
   "benchmark": "B1b",
@@ -130,10 +130,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "pvlib",
-  "done": 0,
+  "done": 5,
   "total": 50,
-  "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 2.4
+  "status": "running (side slice; timing not for overhead)",
+  "hours_left": 1.4
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -141,7 +141,7 @@
   "done": 0,
   "total": 52,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 9.3
+  "hours_left": 7.2
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -149,7 +149,7 @@
   "done": 0,
   "total": 50,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 1.5
+  "hours_left": 1.1
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -157,7 +157,7 @@
   "done": 0,
   "total": 52,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 3.9
+  "hours_left": 3.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -165,7 +165,7 @@
   "done": 0,
   "total": 52,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 4.7
+  "hours_left": 3.7
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -173,7 +173,7 @@
   "done": 0,
   "total": 50,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 3.6
+  "hours_left": 2.8
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
@@ -181,15 +181,15 @@
   "done": 0,
   "total": 50,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 5.0
+  "hours_left": 4.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "sympy",
   "done": 0,
-  "total": 23,
+  "total": 24,
   "status": "queued (main slice, after B1 sphinx xarray dask sqlalchemy)",
-  "hours_left": 3.0
+  "hours_left": 11.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1b)",
@@ -197,6 +197,6 @@
   "done": 0,
   "total": 270,
   "status": "queued (side slice, after the B1 projects)",
-  "hours_left": 19.0
+  "hours_left": 14.0
  }
 ]
