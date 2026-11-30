@@ -154,10 +154,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
   "item": "datasette",
-  "done": 13,
+  "done": 26,
   "total": 52,
   "status": "running (side slice; timing not for overhead)",
-  "hours_left": 1.5
+  "hours_left": 1.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
