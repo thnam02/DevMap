@@ -26,19 +26,31 @@ import pipeline as PL  # noqa: E402
 import rescore_v232 as RS  # noqa: E402
 
 
+def parse_log(f):
+    txt = open(f, errors="replace").read()
+    summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
+    if not summ:
+        return None, txt
+    return {"summary": summ[-1], "interrupted": bool(re.search(r"Interrupted: \d+ errors? during collection", txt)),
+            "file": os.path.basename(f)}, txt
+
+
 def run_log(tree, since):
-    out = None
+    """The pytest log of the run started at `since`. (2026-11-30) A log file is named by its creation time
+    (NameBDP_trees_<epoch>.log): only logs created during this run count, the first with a summary. The earlier
+    rule (modified after since - 5 s) also took the previous instance's log, finished within those 5 s, since every
+    instance runs in the same tree."""
+    cands = []
     for f in glob.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
-        if os.path.getmtime(f) < since - 5:
-            continue
-        txt = open(f, errors="replace").read()
-        if tree not in txt:
-            continue
-        summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
-        if summ:
-            out = {"summary": summ[-1], "interrupted": bool(re.search(r"Interrupted: \d+ errors? during collection", txt)),
-                   "file": os.path.basename(f)}
-    return out
+        m = re.search(r"_(\d+(?:\.\d+)?)\.log$", f)
+        born = float(m.group(1)) if m else os.path.getmtime(f)
+        if born >= since - 1:
+            cands.append((born, f))
+    for _, f in sorted(cands):
+        out, txt = parse_log(f)
+        if out and tree in txt:
+            return out
+    return None
 
 
 TOOL = os.environ.get("RERUN_TOOL", "namerts")   # namerts | ekstap
