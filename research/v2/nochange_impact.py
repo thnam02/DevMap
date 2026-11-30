@@ -126,7 +126,7 @@ def analyse(name):
         vals[k]["extra_samples_distinct"] = len(set(fps))
         vals[k]["extra_samples_unordered_distinct"] = len({(f or "").split("~")[-1] for f in fps})
         vals[k]["base_vs_cur_unordered_equal"] = (vals[k]["base"] or "").split("~")[-1] == (vals[k]["cur"] or "").split("~")[-1]
-    selset = universe if sel is None else set(sel) & universe
+    selset = universe if sel is None else PL.within(sel, universe)
     res = {"project": name, "parent": p, "map": meta, "universe": len(universe), "always": len(always),
            "always_time_pct": round(100 * sum(times[n] for n in always) / total_t, 2),
            "edit": init, "full": sel is None, "reason": why.get("reason"), "values": vals,
