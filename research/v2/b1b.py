@@ -447,6 +447,23 @@ def report():
              + ", ".join(f"{k} {v}" for k, v in sorted(collections.Counter(
                  r.get("universe_def", "map") for r in rs if r.get("status") == "ok").items()))
              + ". The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).", ""]
+    # (2026-11-30) the suite limit per repository, and the fixed-order subsets
+    lims: dict = {}
+    for r in rs:
+        lims.setdefault(r["repo"], collections.Counter())[r.get("suite_limit_s", DEFAULT_LIMIT)] += 1
+    lines += ["**Suite limit** (seconds per suite run; rows written before the field existed ran at 1800 s): "
+              + "; ".join(f"{repo} {SUITE_LIMIT.get(repo, DEFAULT_LIMIT)} s"
+                          + (" (rows: " + ", ".join(f"{k} s x {v}" for k, v in sorted(lims[repo].items())) + ")"
+                             if set(lims.get(repo, {})) - {SUITE_LIMIT.get(repo, DEFAULT_LIMIT)} else "")
+                          for repo in sorted(set(by) | set(SUITE_LIMIT) | set(SUBSET))) + ".", ""]
+    for repo, k in SUBSET.items():
+        n_all = len(fixed_order(repo))
+        lines += [f"**{repo}: a fixed-order subset**, the first {k} of its {n_all} sampled instances in the sample's own "
+                  "seeded order (results/b1b/sample_list.txt), not picked by version or result; the other "
+                  f"{n_all - k} stay queued and are not run. {sum(r['repo'] == repo for r in rs)} of the {k} have a row "
+                  "so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit "
+                  "(superseded.jsonl), not counted as errors.", ""]
+
     def tool_table(xs_all, label):
         out = [f"{label}", "",
                "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
@@ -469,6 +486,10 @@ def report():
         lines += [f"## {repo}: {len(inc)} bugs counted ({len(ok) - len(inc)} excluded by the inclusion rule, "
                   f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
                   f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", ""]
+        if repo in SUBSET or repo in SUITE_LIMIT:
+            lines += [f"Suite limit {SUITE_LIMIT.get(repo, DEFAULT_LIMIT)} s"
+                      + (f"; a fixed-order subset of {SUBSET[repo]} of {len(fixed_order(repo))} sampled instances"
+                         if repo in SUBSET else "") + " (above).", ""]
         lines += tool_table(inc, f"Main table: the {len(inc)} included instances.")
         # (2026-11-29) a project's "0 missed" never stands without the misses in the instances the rule excludes
         frz = glob.glob(os.path.join(PL.BASE_WORK, f"b1b-{repo}", "ekfix", "superseded", "*.json"))
