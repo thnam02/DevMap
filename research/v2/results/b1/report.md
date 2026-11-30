@@ -1,6 +1,6 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 33. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 36. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -336,37 +336,37 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 
 ## sympy
 
-Proviso: proviso-v2.3.2 (33 pairs).
+Proviso: proviso-v2.3.2 (36 pairs).
 
-Pairs: 33 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
+Pairs: 36 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
 
-### Scenario S (behaviour change): 33 pairs, 12 break a test; flaky failures dropped 0, flaky at parent 0
-
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 33 | 0/12 | 0/18 | 31/31 | 0 | 100.0 | 100.0 | 3.0 | 0 |
-| namerts | 33 | 1/12 | 1/18 | 23/31 | 4180 | 0.7 | 2.7 | 70.0 | 0 |
-| proviso | 33 | 0/12 | 0/18 | 24/31 | 11516 | 0.1 | 2.1 | 77.7 | 0 |
-| run_all | 33 | 0/12 | 0/18 | 31/31 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
-| testmon | 33 | 3/12 | 3/18 | 22/31 | 12920 | 0.8 | 2.5 | 85.9 | 0 |
-| traditional | 33 | 0/12 | 0/18 | 31/31 | 0 | 100.0 | 100.0 | 24.1 | 25 |
-
-### Scenario F (full commit): 33 pairs, 5 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario S (behaviour change): 36 pairs, 12 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|
-| ekstap | 33 | 0/5 | 0/10 | 31/31 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 33 | 2/5 | 2/10 | 25/31 | 4180 | 0.7 | 2.7 | 70.0 | 0 |
-| proviso | 33 | 0/5 | 0/10 | 26/31 | 11423 | 0.6 | 3.3 | 77.7 | 0 |
-| run_all | 33 | 0/5 | 0/10 | 31/31 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| ekstap | 36 | 0/12 | 0/18 | 34/34 | 0.0 | 100.0 | 100.0 | 2.8 | 0 |
+| namerts | 36 | 1/12 | 1/18 | 26/34 | 2896.5 | 0.7 | 2.8 | 70.2 | 0 |
+| proviso | 36 | 0/12 | 0/18 | 27/34 | 11574.0 | 0.1 | 2.0 | 79.2 | 0 |
+| run_all | 36 | 0/12 | 0/18 | 34/34 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
-| testmon | 33 | 2/5 | 2/10 | 22/31 | 12915 | 0.8 | 2.5 | 85.9 | 0 |
-| traditional | 33 | 0/5 | 0/10 | 31/31 | 0 | 100.0 | 100.0 | 24.1 | 25 |
+| testmon | 36 | 3/12 | 3/18 | 24/34 | 12899.5 | 0.8 | 2.5 | 86.7 | 0 |
+| traditional | 36 | 0/12 | 0/18 | 34/34 | 0.0 | 100.0 | 100.0 | 24.8 | 27 |
+
+### Scenario F (full commit): 36 pairs, 5 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 36 | 0/5 | 0/10 | 34/34 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 36 | 2/5 | 2/10 | 28/34 | 2896.5 | 0.7 | 2.8 | 70.2 | 0 |
+| proviso | 36 | 0/5 | 0/10 | 29/34 | 11457.5 | 0.6 | 2.9 | 79.1 | 0 |
+| run_all | 36 | 0/5 | 0/10 | 34/34 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
+| testmon | 36 | 2/5 | 2/10 | 24/34 | 12849.5 | 0.8 | 2.5 | 86.7 | 0 |
+| traditional | 36 | 0/5 | 0/10 | 34/34 | 0.0 | 100.0 | 100.0 | 24.8 | 27 |
 
 ### Overhead (seconds, median over ok pairs)
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1141.4 | 1314.5 | 18.2 / 4.7 | 3303.8 | 1455.1 | n/a |
+| 1141.0 | 1284.7 | 18.2 / 4.7 | 3306.6 | 1447.3 | n/a |
 
