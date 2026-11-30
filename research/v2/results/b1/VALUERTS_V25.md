@@ -1,0 +1,70 @@
+# Phase 2: ValueRTS v2.3.2 beside v2.5 (proviso-v2.5, frozen)
+
+**Failing tests missed by ValueRTS v2.5 so far: 0**
+
+Written 2026-11-30 04:34Z by `research/v2/vo_report.py`. v2.5 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5`): a new map recorded at P with v2.5, the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from the new map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
+
+## B1 pvlib
+
+50 rows on v2.5 (of 50 stored).
+
+**Failing tests missed by ValueRTS v2.5: 0**
+
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| S | v2.3.2 (stored universe) | 0 / 0 | 0.7 | 0.3 | 2 of 50 |
+| S | v2.5 (plain-run universe) | 0 / 0 | 0.8 | 0.3 | 2 of 50 |
+| F | v2.3.2 (stored universe) | 0 / 0 | 1.4 | 0.9 | 2 of 50 |
+| F | v2.5 (plain-run universe) | 0 / 0 | 1.7 | 1.0 | 2 of 50 |
+
+Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
+
+| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
+|---|---|---|---|---|---|---|
+| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 |
+| S | testmon | 3 / 3 | 1.3 | 1.8 | 0 of 50 | 50 of 50 |
+| S | NameRTS | 3 / 3 | 0.9 | 0.3 | 1 of 50 | 50 of 50 |
+| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 46 of 50 | 50 of 50 |
+| S | TDAD | 11 / 31 | 0.6 | 0.7 | 0 of 50 | 49 of 50 |
+| S | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
+| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 |
+| F | testmon | 0 / 0 | 3.7 | 4.9 | 0 of 50 | 50 of 50 |
+| F | NameRTS | 0 / 0 | 2.4 | 1.1 | 1 of 50 | 50 of 50 |
+| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 46 of 50 | 50 of 50 |
+| F | TDAD | 0 / 0 | 3.8 | 1.7 | 0 of 50 | 49 of 50 |
+| F | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
+
+Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+
+## B1 pygments
+
+Not run yet.
+
+## B1 loguru
+
+Not run yet.
+
+## B1 datasette
+
+Not run yet.
+
+## B1 sqlglot
+
+Not run yet.
+
+## B1 pylint
+
+Not run yet.
+
+## B1 seaborn
+
+Not run yet.
+
+## B1 sympy
+
+Not run yet.
+
+## B1b (all repositories)
+
+Not run yet.
+
