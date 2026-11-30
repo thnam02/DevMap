@@ -1,5 +1,7 @@
 # B1b: reversed SWE-bench fixes
 
+**Not runnable here, counted as skipped for every tool** (user decision, 2026-11-30): 5 instances whose stored rows are install errors; no separate environment is made for them (results/b1b/ENV_NOTES.md). pylint-dev__pylint 3.0 (8683, 8757, 8799, 8819): the isolated build fails (setuptools~=62.6 uses pkgutil.ImpImporter, removed in 3.12); without build isolation the tree installs, but pylint does not import with the environment's astroid 3.0.1 (no nodes.TryExcept), and no astroid fits the whole group; pytest-dev__pytest 6.3 (8250): no setuptools both accepts the commit's setup.cfg (setup_requires >=>=42.0) and builds on 3.12; the other pytest 6.3 instances install but collect nothing on 3.12.
+
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
 Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 271. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
@@ -92,7 +94,7 @@ Beside it: every instance that ran (107, included or not; the inclusion rule not
 | testmon | 107 / 107 | 9/104 | 15/1704 | 13.7 | 33.5 |
 | traditional | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
 
-## pylint-dev__pylint: 21 bugs counted (19 excluded by the inclusion rule, 0 skipped, 4 errors); FAIL_TO_PASS reproduced in 15
+## pylint-dev__pylint: 21 bugs counted (19 excluded by the inclusion rule, 4 skipped, 0 errors); FAIL_TO_PASS reproduced in 15
 
 Main table: the 21 included instances.
 
@@ -120,7 +122,7 @@ Beside it: every instance that ran (40, included or not; the inclusion rule not 
 | testmon | 40 / 40 | 7/36 | 10/106 | 77.9 | 95.3 |
 | traditional | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
 
-## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 43 skipped, 1 errors); FAIL_TO_PASS reproduced in 0
+## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 44 skipped, 0 errors); FAIL_TO_PASS reproduced in 0
 
 Main table: the 7 included instances.
 
