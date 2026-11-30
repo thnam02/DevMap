@@ -69,7 +69,7 @@ def select_once(tree, cov, universe, off=None):
                 os.environ.pop("PROVISO_OFF", None)
             else:
                 os.environ["PROVISO_OFF"] = old
-    return (set(universe) if sel is None else set(sel) & universe), sel is None, secs
+    return (set(universe) if sel is None else PL.within(sel, universe)), sel is None, secs
 
 
 def ablate(tree, cov, cov_nofix, universe, plain, truth, ref, edited, row_tools):
