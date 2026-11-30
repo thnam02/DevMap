@@ -6,6 +6,12 @@ version on PYTHONPATH, no install). Candidate fixes were tested without touching
 scratch folder on PYTHONPATH, or a throwaway copy of the environment with the tree installed. Environments were changed
 only while B1b was stopped between instances.
 
+## Rule for environment changes (user decision, 2026-11-30; applies from then on, B1 and B1b alike)
+
+An environment may be changed only to make a project install or collect on Python 3.12, only when no job uses it, never
+for one tool only, and every change is listed in this file with the instances it affects. A candidate change is tested
+first on a throwaway copy of the environment. The fixes listed in the next section predate this rule.
+
 ## Fixed (a test dependency was missing or too new)
 
 | Environment | Symptom | Installed | After (collected tests, one instance) | Rows |
