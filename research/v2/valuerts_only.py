@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import collections
 import copy
+import glob
 import json
 import os
 import shutil
@@ -52,6 +53,23 @@ TIMING_NOTE = os.environ.get("VO_TIMING_NOTE", "").strip()
 OWN = ("proviso", "traditional")          # redone from the new map
 REPRO = ("selected", "files", "missed")   # what a rerun selection must reproduce
 METRICS = ("selected", "files", "testr", "time_share", "test_s", "missed")   # a tool's numbers on a universe
+
+
+def _stored_rows(out_dir):
+    """(2026-11-30) The stored rows whatever Proviso version wrote them: b1.rows / b1b's rows keep only rows of this
+    checkout's ROW_FORMAT (maps format / Proviso version), so a tool checkout of another version (v2.5: "23/2.5")
+    would see none of the stored "23/2.3" rows. Rows of this checkout's maps format, the last one per id."""
+    fmt = PL.ROW_FORMAT.split("/")[0]
+    out = {}
+    for path in sorted(glob.glob(os.path.join(out_dir, "rows.w*.jsonl"))):
+        for line in open(path):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if str(r.get("format", "")).split("/")[0] == fmt:
+                out[r["id"]] = r
+    return out
 
 
 def _arg(a, k, default=None):
@@ -244,7 +262,7 @@ def _meta(r, tag, dropped, vd, t0, record_s):
 
 def redo_b1(name, tag, ids=None, first=None, map_from=None):
     b1.use(name)
-    rows = sorted((r for r in b1.rows(name).values() if r.get("status") == "ok"), key=lambda r: r.get("rank", 0))
+    rows = sorted((r for r in _stored_rows(b1.res()).values() if r.get("status") == "ok"), key=lambda r: r.get("rank", 0))
     if ids:
         rows = [r for r in rows if any(r["id"].startswith(i) for i in ids)]
     elif first:
@@ -293,6 +311,7 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, p)
         new["record_s"] = record_s
+        new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
         _write(out_dir, new)
@@ -309,7 +328,7 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
     import swe_probe as P
     B = RS._b1b()
     meta, envs = P.load_instances(), B.envs_ok()
-    rows = sorted((r for r in B.rows().values() if r.get("status") == "ok" and "tools" in (r.get("R") or {})),
+    rows = sorted((r for r in _stored_rows(B.OUT).values() if r.get("status") == "ok" and "tools" in (r.get("R") or {})),
                   key=lambda r: r["id"])
     if ids:
         rows = [r for r in rows if r["id"] in ids]
@@ -350,6 +369,7 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, f)
         new["record_s"] = record_s
+        new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
         _write(out_dir, new)
@@ -379,7 +399,7 @@ def compare(kind, name, tag):
     every other tool (stored numbers kept; SafeR re-scored or not), the rest of the row (copied); and per tool how many
     pair-scenarios were re-scored."""
     b1.use(name)
-    stored = b1.rows(name)
+    stored = _stored_rows(b1.res())
     path = os.path.join(b1.res(), f"valuerts-{tag}", "rows.jsonl")
     counts = collections.defaultdict(collections.Counter)
     for line in open(path):
