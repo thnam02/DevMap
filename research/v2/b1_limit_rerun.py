@@ -1,4 +1,5 @@
-"""B1: a pair that hit the suite limit is rerun once with a longer limit (user decision, 2026-11-30, B1 sympy).
+"""B1: a pair that hit the suite limit is rerun once with a longer limit (user decision, 2026-11-30: first B1 sympy,
+then every B1 project on any tool version).
 
 The B1 limit stays 1800 s (PROVISO_TEST_TIMEOUT). After a project's run, every pair whose row shows that a suite run hit
 the limit (the plain run at P: status skip "the suite timed out at the parent"; a scenario's run: S or F "timeout";
@@ -6,8 +7,9 @@ any other suite run, e.g. a confirmation re-run: status error TimeoutExpired) is
 B1_LIMIT_RERUN_S (3600 s). The new row replaces the old one in place and says so ("limit_rerun": the limit used, the
 first limit, what hit it); the old row goes to the project's superseded.jsonl. The pair is neither recorded as an error
 nor dropped: whatever the rerun gives (also a second timeout) is its row. A row that already has "limit_rerun" is not
-rerun again. Run it from the checkout whose Proviso wrote the project's rows, after the project's b1.py run (it takes
-the same lock).
+rerun again. Run it from the checkout whose Proviso wrote the project's rows (it reruns only rows of that checkout's
+row format, i.e. its tool version, and lists hits in rows of another version, to be rerun from that version's
+checkout), after the project's b1.py run (it takes the same lock).
 
 Usage: python research/v2/b1_limit_rerun.py PROJECT [--check]"""
 from __future__ import annotations
@@ -26,7 +28,7 @@ import b1  # noqa: E402
 import pipeline as PL  # noqa: E402
 
 REASON = (f"superseded {time.strftime('%Y-%m-%d')}: a suite run hit the {FIRST} s limit; the pair was rerun once with "
-          f"{LIMIT} s (user decision, B1 sympy) and the new row replaces this one")
+          f"{LIMIT} s (user decision, every B1 project, any tool version) and the new row replaces this one")
 
 
 def hit(r: dict) -> str | None:
@@ -47,15 +49,20 @@ def main():
     check = "--check" in sys.argv
     b1.use(name)
     found = []   # (file, line index, row, what)
+    other = []   # hits in rows another tool version wrote: rerun from that version's checkout
     for path in sorted(os.path.join(b1.res(), f) for f in os.listdir(b1.res()) if f.startswith("rows.w")):
         for k, line in enumerate(open(path)):
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
-            if r.get("format") == PL.ROW_FORMAT and hit(r):
-                found.append((path, k, r, hit(r)))
-    print(f"{name}: {len(found)} pair(s) hit the {FIRST} s limit" + "".join(f"\n  {r['id'][:12]}: {w}" for _, _, r, w in found))
+            if hit(r):
+                (found if r.get("format") == PL.ROW_FORMAT else other).append((path, k, r, hit(r)))
+    print(f"{name}: {len(found)} pair(s) of row format {PL.ROW_FORMAT} hit the {FIRST} s limit"
+          + "".join(f"\n  {r['id'][:12]}: {w}" for _, _, r, w in found))
+    if other:
+        print(f"{name}: {len(other)} pair(s) of another row format hit it; rerun them from that version's checkout"
+              + "".join(f"\n  {r['id'][:12]} ({r.get('format')}): {w}" for _, _, r, w in other))
     if check or not found:
         return
     import fcntl
