@@ -74,3 +74,28 @@ APIs. So no pandas pin both supports Python 3.12 and removes the failures: left 
 pylint 2.11 (`py._path`), pylint 2.14 (`git`, `py._path`), pylint 3.0 (`git`, `pytest_benchmark`), sphinx 4.2 and 4.3
 (`_testcapi`): 1,583-2,095 tests collect; the files that fail to import are excluded at the fixed version like any
 collection error.
+
+## pylint 3.0 and pytest 6.3: decided install fix tested, not applied (2026-11-30)
+
+Decided: install these trees without build isolation, with a setuptools that works on Python 3.12, and setuptools<77
+for pytest 6.3, then run the 5 instances. Before changing anything, it was tested on throwaway copies of the two
+environments, as B1b installs a tree (`uv pip install --no-deps -e`). Nothing was changed in either environment, and
+the 5 rows stay as they are (install errors).
+
+| Instances | As B1b ran them | Test on a copy | Result |
+|---|---|---|---|
+| pylint 3.0: 8683, 8757, 8799, 8819 (base commits 2023-05-12 to 2023-07-03) | install fails: the isolated build installs the project's pinned `setuptools~=62.6`, whose `pkg_resources` uses `pkgutil.ImpImporter`, removed in Python 3.12 | no build isolation, the environment's setuptools 68.2.2: uv asks for `wheel`, which the environment lacks; with `wheel` 0.41.3 added, the tree (8799) installs | collection fails when pylint itself is imported: `module 'astroid.nodes' has no attribute 'TryExcept'` |
+| pytest 6.3: 8250 | install fails: the newest setuptools rejects the license metadata | isolated build with a build constraint (no change to the environment): `setuptools<77`, `<67`, `<66.1`, `<66` | still fails. With setuptools 66.1 to 76, the commit's own `setup.cfg` is rejected (`setup_requires = setuptools>=>=42.0`: "no such comparison operator `>=>=`"). With setuptools before 66.1, the build backend fails (exit status 1) |
+
+- **pylint 3.0.** The environment has astroid 3.0.1. The 4 commits accept `astroid>=3.0.0a2` to `a5`, `<=3.1.0-dev0`, but
+  they still use `nodes.TryExcept`, which astroid 3.0.0 removed. On the same copy, with astroid 3.0.0a6 (installed only
+  to find the cause), 8799 collects 2,082 tests, with 4 collection errors (`git`, `pytest_benchmark`, as for the rest
+  of the group).
+  - No single astroid fits the whole group: the 2 pylint 3.0 instances that ran (8898, 8929) require astroid 3.0.0a8
+    or a9 or later and use the new node names.
+  - astroid is not a Python 3.12 problem, so the rule above does not allow pinning it.
+  - `wheel` alone was not applied either. It would make the 4 trees install but not collect, so their rows would only
+    change from install error to skipped, and the group's dependencies hash would change.
+- **pytest 6.3.** No setuptools both accepts 8250's `setup.cfg` and builds on Python 3.12. Its 7 siblings in the
+  environment install but collect nothing on Python 3.12 (above), so 8250 would be skipped like them even if it
+  installed. It is not runnable here; its row stays an install error.
