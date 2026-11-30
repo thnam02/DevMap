@@ -4,7 +4,8 @@ by namerts_driver.py to NameRTS's test-file list; NameRTS's own logic unchanged)
 
   python research/v2/namerts_rerun.py run ID [ID ...]     # $PROVISO_WORK/b1b-<repo>/nrfix/<id>.json
   python research/v2/namerts_rerun.py all                 # every instance marked namerts did_not_run
-  python research/v2/namerts_rerun.py write-rows          # replace R.tools.namerts where the re-run passed the checks
+  python research/v2/namerts_rerun.py write-rows [--force ID ...]   # re-runs into R.tools (rows already written: only --force ids)
+  python research/v2/namerts_rerun.py relog ID=LOGFILE ...           # correct a record's log (RERUN_TOOL picks the records)
 
 Checks before scoring (else the row stays "tool did not run"): NameRTS's pytest run executed tests (its log: not
 interrupted, some passed/failed); its dynamic data (`use_critical`, collected while the tests run) names project files;
@@ -134,7 +135,9 @@ def main():
     meta, envs = P.load_instances(), B.envs_ok()
     rows = B.rows()
     if a[0] == "write-rows":
-        return write_rows()
+        return write_rows(set(a[a.index("--force") + 1:]) if "--force" in a else set())
+    if a[0] == "relog":
+        return relog(a[1:])
     ids = a[1:] if a[0] == "run" else sorted(i for i, r in rows.items() if r.get("status") == "ok" and
                                               ((r.get("R") or {}).get("tools") or {}).get(TOOL, {}).get("did_not_run"))
     for i in ids:
@@ -156,8 +159,33 @@ def main():
               "| before: selected", old.get("selected"), "missed", len(old.get("missed") or []), flush=True)
 
 
-def write_rows():
-    """Both tools' re-runs into the rows; each row changed is first copied to superseded.jsonl, marked."""
+def relog(pairs):
+    """(2026-11-30) Correct the log of existing re-run records, no tool run: ID=LOGFILE names the run's own pytest log
+    (in nr-logs/NameBDP_trees of the instance's repository). The record keeps the old entry under log_corrected; the
+    'run executed tests' check is taken again from the right log."""
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    for p in pairs:
+        i, fn = p.split("=", 1)
+        d = os.path.join(PL.BASE_WORK, f"b1b-{i.rsplit('-', 1)[0]}")
+        out = os.path.join(d, SUB[0], f"{i}.json")
+        res = PL.jload(out)
+        lg, _ = parse_log(os.path.join(d, "nr-logs", "NameBDP_trees", fn))
+        if not res or not lg:
+            print(i, "no record or no summary in", fn, flush=True)
+            continue
+        ran = bool(not lg["interrupted"] and re.search(r"\d+ (passed|failed)", lg["summary"]))
+        res["log_corrected"] = {"was": res.get("log"), "at": now,
+                                "why": "the first lookup took the previous instance's log (same tree, finished within "
+                                       "its 5 s tolerance); this is the run's own log"}
+        res["log"], res["ran"] = lg, ran
+        res.setdefault("checks", {})["run executed tests"] = ran
+        PL.jdump(res, out)
+        print(i, "log ->", fn, lg["summary"], "| ran", ran, "| checks", res["checks"], flush=True)
+
+
+def write_rows(force=frozenset()):
+    """Both tools' re-runs into the rows; each row changed is first copied to superseded.jsonl, marked. Rows already
+    written are skipped, except ids in force (a re-run record corrected since)."""
     B = RS._b1b()
     n, sup = collections.Counter(), []
     for path in sorted(glob.glob(os.path.join(B.OUT, "rows.w*.jsonl"))):
@@ -167,11 +195,14 @@ def write_rows():
             t = ((r.get("R") or {}).get("tools") or {})
             res_by = {tool: PL.jload(os.path.join(PL.BASE_WORK, f"b1b-{r['repo']}", sub, f"{r['id']}.json"))
                       for tool, sub in (("namerts", "nrfix"), ("ekstap", "ekfix"))}
-            res_by = {tool: v for tool, v in res_by.items() if v and tool in t and not t[tool].get("rerun")}
+            res_by = {tool: v for tool, v in res_by.items()
+                      if v and tool in t and (not t[tool].get("rerun") or r["id"] in force)}
             if not res_by:
                 continue
-            sup.append({"superseded": "superseded 2026-11-28: " + " and ".join(res_by) + " re-run with the test files "
-                                      "that fail to collect at base left out of their test list", **json.loads(json.dumps(r))})
+            why = ("superseded 2026-11-30: " + " and ".join(res_by) + " re-run record corrected (its log)") \
+                if r["id"] in force else ("superseded 2026-11-28: " + " and ".join(res_by) + " re-run with the test "
+                                          "files that fail to collect at base left out of their test list")
+            sup.append({"superseded": why, **json.loads(json.dumps(r))})
             for tool, res in res_by.items():
                 old = t[tool]
                 if res.get("score"):
