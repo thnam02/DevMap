@@ -72,13 +72,17 @@ def select_once(tree, cov, universe, off=None):
     return (set(universe) if sel is None else PL.within(sel, universe)), sel is None, secs
 
 
-def ablate(tree, cov, cov_nofix, universe, plain, truth, ref, edited, row_tools):
+def ablate(tree, cov, cov_nofix, universe, plain, truth, ref, edited, row_tools, missing=()):
+    """missing: universe tests the map lacks (rows on P's plain-run universe), selected by every variant as b1.py's
+    add_missing does for ValueRTS."""
     sets, extra = {}, {}
     sets["proviso"], _, _ = select_once(tree, cov, universe)
     for name, off in VARIANTS:
         s, full, secs = select_once(tree, cov_nofix if name == "nofixattr" else cov, universe, off)
         sets[f"proviso-{name}"] = s
         extra[f"proviso-{name}"] = {"full": full, "selection_s": secs}
+    if missing:
+        sets = {k: (v | set(missing) if k.startswith("proviso") and isinstance(v, set) else v) for k, v in sets.items()}
     scored = b1.score(sets, extra, universe, plain, truth, ref, edited)
     mine, old = scored.pop("proviso"), row_tools.get("proviso", {})
     check = {"selected": mine["selected"], "row_selected": old.get("selected"),
@@ -112,7 +116,9 @@ def main():
                 continue
             cov_nofix = no_fixture_attribution(cov)
             plain = {k: tt for k, (ok_, tt) in base.items()}
-            universe = PL.universe_of(cov, PL.failing(base))
+            # (2026-11-30) the row's own universe definition (B1 sympy and later rows: P's plain run), not always the map's
+            universe, missing = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def", "map"))
+            universe = set(universe)
             tree = PL.make_tree("b1-ablate", p)
             b1.use_targets(tree)
             if PL.CFG.get("sync"):
@@ -131,7 +137,7 @@ def main():
                     edited = [f for _, f in b1._changed(tree, p, c) if I._is_test_path(f) and f.endswith(".py")]
                 ref, _ = b1.affected(tree, cov, universe)
                 scored, checks[sc] = ablate(tree, cov, cov_nofix, universe, plain, set(r[sc]["failing"]), ref,
-                                            edited, r[sc]["tools"])
+                                            edited, r[sc]["tools"], missing)
                 r[sc]["tools"].update(scored)
                 if dry:
                     print(f"  {c[:10]} {sc}: " + "; ".join(
