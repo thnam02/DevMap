@@ -73,6 +73,34 @@ class ImportedTestModules(unittest.TestCase):
     def test_import_of_a_test_helper(self):
         self.check("from tests.helpers import CALENDARS", helper_path="tests/helpers.py")
 
+    def test_name_the_helper_defines_itself_is_not_a_read_of_the_package(self):
+        # datasette: tests/fixtures.py has its own `def cli`; a change to the package's `cli` value selected every
+        # test file that imports fixtures.py
+        root, cov = self.repo("from tests.helpers import CALENDARS", helper_path="tests/helpers.py")
+        _write(root, "pkg/mod.py", self.MOD + "\nRATE = 1\n")
+        _write(root, "tests/helpers.py", "CALENDARS = ['a']\n\n\ndef RATE():\n    return 0\n\n\nx = RATE()\n")
+        _git(root, "add", "-A")
+        _git(root, "commit", "-qm", "rate")
+        _write(root, "pkg/mod.py", self.MOD + "\nRATE = 2\n")
+        sel, _ = I.selection(root, cov, sys.executable)
+        self.assertNotIn("tests/test_missing.py::test_fill", set(cov) if sel is None else set(sel))
+        os.environ["PROVISO_OFF"] = "helpernames"
+        try:
+            off, _ = I.selection(root, cov, sys.executable)
+        finally:
+            del os.environ["PROVISO_OFF"]
+        self.assertIn("tests/test_missing.py::test_fill", set(cov) if off is None else set(off))
+
+    def test_name_the_helper_imports_and_also_uses_still_counts(self):
+        root, cov = self.repo("from tests.helpers import CALENDARS", helper_path="tests/helpers.py")
+        _write(root, "pkg/mod.py", self.MOD + "\nRATE = 1\n")
+        _write(root, "tests/helpers.py", "from pkg.mod import RATE\n\nCALENDARS = ['a'] * RATE\n")
+        _git(root, "add", "-A")
+        _git(root, "commit", "-qm", "rate")
+        _write(root, "pkg/mod.py", self.MOD + "\nRATE = 2\n")
+        sel, _ = I.selection(root, cov, sys.executable)
+        self.assertIn("tests/test_missing.py::test_fill", set(cov) if sel is None else set(sel))
+
     def test_conftest_above_the_test_file(self):
         root, cov = self.repo("CALENDARS = ['a']")
         _write(root, "tests/conftest.py", "from pkg.mod import Micro\n")

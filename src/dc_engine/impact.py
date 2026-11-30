@@ -311,7 +311,7 @@ def packages(covmap: dict) -> list[str]:
 
 # The Proviso version these selection rules belong to (evaluation rows record it; the dependency maps' format is
 # importstate.FORMAT, which a selection-only change leaves as it is).
-VERSION = "2.5"
+VERSION = "2.5.1"
 
 IMPORT_STATE_MAX_NAMES = 200
 EARLY_FULL_SHARE = 0.9  # run everything without a snapshot when edited functions reach this share of test time
@@ -491,6 +491,44 @@ def _file_names_uncached(path: str) -> set[str]:
             # the name is removed
             out.update(a.name for a in sub.names if a.name != "*")
     return out
+
+
+def _helper_names(path: str) -> set[str]:
+    """(v2.5.1) The names an imported test-side file takes from outside itself: like _file_names, without the plain
+    names the file binds itself (a def, a class, an assignment, a parameter) and does not import. datasette's
+    tests/fixtures.py defines its own `cli` command; counted as a reader of the name, it made every test file that
+    imports it a reader of the package's `datasette.cli:cli`. Attribute names, imported names and identifier-like
+    strings are kept as they are."""
+    names = _file_names(path)
+    if _off("helpernames"):
+        return names
+    try:
+        tree = ast.parse(open(path, encoding="utf-8").read())
+    except (OSError, SyntaxError, ValueError):
+        return names
+    bound: set[str] = set()
+    kept: set[str] = set()
+    for sub in ast.walk(tree):
+        if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound.add(sub.name)
+        elif isinstance(sub, ast.Name) and not isinstance(sub.ctx, ast.Load):
+            bound.add(sub.id)
+        elif isinstance(sub, ast.arg):
+            bound.add(sub.arg)
+        elif isinstance(sub, ast.ExceptHandler) and sub.name:
+            bound.add(sub.name)
+        elif isinstance(sub, ast.ImportFrom):
+            kept.update(a.name for a in sub.names)
+            kept.update(a.asname for a in sub.names if a.asname)
+        elif isinstance(sub, ast.Import):
+            kept.update((a.asname or a.name).split(".")[0] for a in sub.names)
+        elif isinstance(sub, ast.Attribute):
+            kept.add(sub.attr)
+        elif isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+            kept.add(sub.value)
+        elif isinstance(sub, (ast.Global, ast.Nonlocal)):
+            kept.update(sub.names)
+    return {n for n in names if n not in bound or n in kept}
 
 
 def _test_side_imports(root: str, tfile: str) -> list[str]:
@@ -1165,7 +1203,7 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
                 if not _off("testimports"):
                     for g in _test_side_imports(root, tfile):
                         if g not in own_names:
-                            own_names[g] = _file_names(os.path.join(root, g))
+                            own_names[g] = _helper_names(os.path.join(root, g))
                         names_all |= own_names[g]
                 test_file_names[tfile] = names_all
             names_here = test_file_names[tfile]
