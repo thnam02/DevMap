@@ -1,6 +1,6 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 24. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 30. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -179,9 +179,9 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 | proviso | 52 | 0/2 | 0/2 | 50/51 | 5273.5 | 0.5 | 2.2 | 83.7 | 5 |
 | proviso-fallbacks | 52 | 0/2 | 0/2 | 50/51 | 5281.0 | 0.4 | 1.9 | 89.6 | 1 |
 | proviso-files | 52 | 0/2 | 0/2 | 50/51 | 0.0 | 58.2 | 82.7 | 47.7 | 25 |
-| proviso-nameindex | 52 | 0/2 | 0/2 | 50/51 | 5273.5 | 0.5 | 2.2 | 83.4 | 5 |
-| proviso-nofixattr | 52 | 0/2 | 0/2 | 50/51 | 5273.5 | 0.5 | 2.2 | 83.7 | 5 |
-| proviso-snapshot | 52 | 0/2 | 0/2 | 51/51 | 5142.0 | 2.0 | 4.1 | 80.1 | 6 |
+| proviso-nameindex | 52 | 0/2 | 0/2 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.4 | 5 |
+| proviso-nofixattr | 52 | 0/2 | 0/2 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.7 | 5 |
+| proviso-snapshot | 52 | 0/2 | 0/2 | 51/51 | 5116.0 | 2.9 | 4.2 | 80.1 | 6 |
 | proviso-v2.3.2 | 52 | 0/2 | 0/2 | 51/51 | n/a | 0.5 | 2.2 | 83.7 | 5 |
 | run_all | 52 | 0/2 | 0/2 | 51/51 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 52 | 2/2 | 2/2 | 44/51 | 5144.5 | 3.2 | 0.4 | 99.8 | 0 |
@@ -336,37 +336,37 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 
 ## sympy
 
-Proviso: proviso-v2.3.2 (24 pairs).
+Proviso: proviso-v2.3.2 (30 pairs).
 
-Pairs: 24 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
+Pairs: 30 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
 
-### Scenario S (behaviour change): 24 pairs, 8 break a test; flaky failures dropped 0, flaky at parent 0
-
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 4.2 | 0 |
-| namerts | 24 | 0/8 | 0/10 | 17/23 | 4434.5 | 0.6 | 2.0 | 71.6 | 0 |
-| proviso | 24 | 0/8 | 0/10 | 18/23 | 11350.0 | 0.1 | 1.9 | 74.1 | 0 |
-| run_all | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
-| testmon | 24 | 2/8 | 2/10 | 18/23 | 13066.0 | 0.8 | 2.6 | 85.1 | 0 |
-| traditional | 24 | 0/8 | 0/10 | 23/23 | 0.0 | 100.0 | 100.0 | 20.7 | 19 |
-
-### Scenario F (full commit): 24 pairs, 3 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario S (behaviour change): 30 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|
-| ekstap | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 24 | 1/3 | 1/5 | 19/23 | 4434.5 | 0.6 | 2.0 | 71.5 | 0 |
-| proviso | 24 | 0/3 | 0/5 | 20/23 | 11303.5 | 0.6 | 2.9 | 74.1 | 0 |
-| run_all | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| ekstap | 30 | 0/10 | 0/13 | 28/28 | 0.0 | 100.0 | 100.0 | 3.3 | 0 |
+| namerts | 30 | 0/10 | 0/13 | 20/28 | 4204.0 | 0.7 | 2.7 | 70.0 | 0 |
+| proviso | 30 | 0/10 | 0/13 | 22/28 | 11350.5 | 0.1 | 2.3 | 76.2 | 0 |
+| run_all | 30 | 0/10 | 0/13 | 28/28 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
 | tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
-| testmon | 24 | 1/3 | 1/5 | 18/23 | 13063.5 | 0.8 | 2.6 | 85.0 | 0 |
-| traditional | 24 | 0/3 | 0/5 | 23/23 | 0.0 | 100.0 | 100.0 | 20.7 | 19 |
+| testmon | 30 | 2/10 | 2/13 | 21/28 | 12921.5 | 0.8 | 2.6 | 85.2 | 0 |
+| traditional | 30 | 0/10 | 0/13 | 28/28 | 0.0 | 100.0 | 100.0 | 23.2 | 23 |
+
+### Scenario F (full commit): 30 pairs, 3 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 30 | 0/3 | 0/5 | 28/28 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 30 | 1/3 | 1/5 | 22/28 | 4204.0 | 0.7 | 2.7 | 70.0 | 0 |
+| proviso | 30 | 0/3 | 0/5 | 24/28 | 11304.0 | 0.6 | 3.3 | 76.2 | 0 |
+| run_all | 30 | 0/3 | 0/5 | 28/28 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | |
+| testmon | 30 | 1/3 | 1/5 | 21/28 | 12916.5 | 0.8 | 2.6 | 85.1 | 0 |
+| traditional | 30 | 0/3 | 0/5 | 28/28 | 0.0 | 100.0 | 100.0 | 23.2 | 23 |
 
 ### Overhead (seconds, median over ok pairs)
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1129.7 | 1481.2 | 26.4 / 4.7 | 3168.4 | 1411.1 | n/a |
+| 1143.7 | 1415.2 | 26.4 / 4.7 | 3279.6 | 1456.3 | n/a |
 
