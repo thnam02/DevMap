@@ -51,13 +51,25 @@ def wait_load(item=""):
 
 
 def _sel(tree, cov, universe):
+    """ValueRTS's selection (sel: cut to the universe with whole-file entries expanded; ids: the plain cut, test ids
+    only; whole: the whole-file entries) and, for the whole-file re-score (wholefile_rescore.py), its traditional mode
+    the same way (traditional)."""
     t = time.time()
     sel, why = I.selection(tree, cov, PL.PY)
-    return {"sel": None if sel is None else sorted(PL.within(sel, universe)), "n_raw": None if sel is None else len(sel),
-            "whole": [] if sel is None else sorted(s for s in sel if "::" not in s),
-            "reason": why.get("reason"), "import_state_n": why.get("import_state_n"),
-            "keys": sorted(why.get("import_state_changed", []))[:300],
-            "changed_functions": len(why.get("changed_functions", [])), "secs": round(time.time() - t, 1)}
+    res = {"sel": None if sel is None else sorted(PL.within(sel, universe)), "n_raw": None if sel is None else len(sel),
+           "ids": None if sel is None else sorted(set(sel) & universe),
+           "whole": [] if sel is None else sorted(s for s in sel if "::" not in s),
+           "reason": why.get("reason"), "import_state_n": why.get("import_state_n"),
+           "keys": sorted(why.get("import_state_changed", []))[:300],
+           "changed_functions": len(why.get("changed_functions", [])), "secs": round(time.time() - t, 1)}
+    try:
+        tsel, twhy = PL._traditional_selection(tree, cov)
+        res["traditional"] = {"ids": None if tsel is None else sorted(set(tsel) & universe),
+                              "whole": [] if tsel is None else sorted(s for s in tsel if "::" not in s),
+                              "reason": twhy.get("reason")}
+    except Exception as e:  # noqa: BLE001
+        res["traditional"] = {"error": repr(e)[:300]}
+    return res
 
 
 def select_b1(tag, name):
