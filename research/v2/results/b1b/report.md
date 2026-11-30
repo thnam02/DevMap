@@ -4,6 +4,10 @@ Counted instances: those the inclusion rule keeps (at most 10% of tests failing 
 
 Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 271. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
+**Suite limit** (seconds per suite run; rows written before the field existed ran at 1800 s): mwaskom__seaborn 1800 s; pallets__flask 1800 s; pydata__xarray 1800 s; pylint-dev__pylint 1800 s; pytest-dev__pytest 1800 s; sphinx-doc__sphinx 1800 s; sympy__sympy 3600 s.
+
+**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 0 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors.
+
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
 Main table: the 9 included instances.
@@ -172,20 +176,6 @@ Beside it: every instance that ran (85, included or not; the inclusion rule not 
 | testmon | 85 / 85 | 0/80 | 0/165 | 36.3 | 48.3 |
 | traditional | 85 / 85 | 0/80 | 0/165 | 76.1 | 95.9 |
 
-## sympy__sympy: 0 bugs counted (0 excluded by the inclusion rule, 0 skipped, 8 errors); FAIL_TO_PASS reproduced in 0
-
-Main table: the 0 included instances.
-
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-
-ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
-
-Beside it: every instance that ran (0, included or not; the inclusion rule not applied).
-
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-
 ## Inclusion rule per environment
 
 Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at base; B = universe under 5 s. "A only" / "B only": excluded by that criterion alone (the other one passes); "A and B": both fail; "A (any)" / "B (any)": excluded by that criterion whatever the other. Share failing at base = tests failing at base / tests at base, per instance.
@@ -229,12 +219,11 @@ Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at
 | sphinx-doc__sphinx | 6.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.2% / 0.2% / 0.4% | 0 |
 | sphinx-doc__sphinx | 7.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% / 0.3% / 0.3% | 0 |
 | sphinx-doc__sphinx | 7.2 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.2% / 0.3% | 0 |
-| sympy__sympy | 1.10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 8 |
-| **all** | | **271** | **160** | **101** | **0** | **10** | **111** | **10** | **111** | | **89** |
+| **all** | | **271** | **160** | **101** | **0** | **10** | **111** | **10** | **111** | | **81** |
 
 ## Environment check: one dependencies-only hash per SWE environment
 
 `env_deps.hash`: the environment's packages without the project under test (whose own editable install changes per instance, and with it `env.hash`).
 
-38 of 38 environments with rows have a single dependencies-only hash.
+37 of 37 environments with rows have a single dependencies-only hash.
 
