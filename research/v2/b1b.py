@@ -358,11 +358,37 @@ def rows() -> dict:
     return out
 
 
+# (2026-11-30, user) sympy: every suite run limited at 3600 s (8 of its instances timed out at 1800 s; those rows are
+# superseded by the limit, not errors); the other repositories keep 1800 s. A run's limit is PROVISO_TEST_TIMEOUT: a
+# worker runs only the instances whose repository's limit is the run's, and the row records it (suite_limit_s).
+SUITE_LIMIT = {"sympy__sympy": 3600}
+DEFAULT_LIMIT = 1800
+# (2026-11-30, user) sympy: a fixed-order subset, the first 25 of its sampled instances in the sample's own (seeded)
+# order, not picked by version or result; the others stay queued and run only on the user's word
+SUBSET = {"sympy__sympy": 25}
+
+
+def subset(insts: list) -> list:
+    seen: collections.Counter = collections.Counter()
+    out = []
+    for x in insts:
+        repo = x["instance_id"].rsplit("-", 1)[0]
+        seen[repo] += 1
+        if seen[repo] <= SUBSET.get(repo, len(insts)):
+            out.append(x)
+    return out
+
+
+def run_limit() -> int:
+    return int(os.environ.get("PROVISO_TEST_TIMEOUT", str(DEFAULT_LIMIT)))
+
+
 def worker(i: int, n: int, want: int, repos):
     os.makedirs(OUT, exist_ok=True)
     done = rows()
     envs = envs_ok()
-    insts = sample(want, repos)
+    insts = [x for x in subset(sample(want, repos))
+             if SUITE_LIMIT.get(x["instance_id"].rsplit("-", 1)[0], DEFAULT_LIMIT) == run_limit()]
     groups: dict = {}
     for x in insts:
         groups.setdefault((x["instance_id"].rsplit("-", 1)[0], x["version"]), []).append(x)
@@ -385,7 +411,7 @@ def worker(i: int, n: int, want: int, repos):
             except Exception as e:  # noqa: BLE001
                 r = {"status": "error", "error": repr(e)[:500]}
             r = {"id": x["instance_id"], "repo": repo, "version": version, **r, "secs": round(time.time() - t, 1),
-                 "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
+                 "suite_limit_s": run_limit(), "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
             r["inclusion"] = inclusion(r)
             with open(os.path.join(OUT, f"rows.w{i}.jsonl"), "a") as fh:
@@ -507,8 +533,8 @@ def main():
     if "--list" in a:
         k = a.index("--list")
         n = int(a[k + 1]) if len(a) > k + 1 and a[k + 1].isdigit() else 500
-        for x in sample(n, repos):
-            print(x["instance_id"], x["version"])
+        for x in subset(sample(n, repos)):
+            print(x["instance_id"], x["version"], f"limit {SUITE_LIMIT.get(x['instance_id'].rsplit('-', 1)[0], DEFAULT_LIMIT)} s")
         return
     if "--worker" in a:
         k = a.index("--worker")
