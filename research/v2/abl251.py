@@ -276,6 +276,11 @@ def write():
         rows = v251_rows(name)
         errs = [x for x in _records(name).values() if "error" in x]
         L += [f"## {name}", ""]
+        try:
+            import recwatch
+            L += [recwatch.line(name), ""]
+        except Exception:  # noqa: BLE001
+            pass
         if not recs:
             L += ["Not run yet" + (f" ({len(rows)} v2.5.1 rows)." if rows else " (no v2.5.1 rows yet)."), ""]
             continue
