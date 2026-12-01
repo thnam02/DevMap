@@ -1,228 +1,154 @@
-# Phase 2: ValueRTS v2.3.2 beside v2.5 (proviso-v2.5, frozen) and v2.5.1 (proviso-v2.5.1)
+# Phase 2: ValueRTS v2.3.2 beside v2.5.1 (proviso-v2.5.1, frozen)
 
-**Failing tests missed by ValueRTS v2.5 so far: 0**
+**Failing tests missed by ValueRTS v2.5.1 so far: 0**
 
-Written 2026-12-01 00:43Z by `research/v2/vo_report.py`. v2.5 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5`): a new map recorded at P with v2.5, the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from the new map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test. v2.5.1 rows: the same redo on proviso-v2.5.1 (6de5486, `valuerts_only.py`, tag `v2.5.1`), for the projects where v2.5.1 selects differently from v2.5 (results/v25/V251_EVAL.md); a project marked identical at 2.5.1 keeps its v2.5 rows. Projects run in full on v2.5.1 are read from their own rows.
+Written 2026-12-01 05:42Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
+
+**v2.5 is superseded by v2.5.1.** The v2.5 rows (`valuerts-v2.5/`, proviso-v2.5 = 91cdb64) stay on disk, each directory marked `SUPERSEDED.md`, and are not read here. Why: v2.5 counted a name that an imported test helper binds itself as a read of the package's changed value, so it selected tests the change cannot reach. In datasette, `tests/fixtures.py` defines its own `cli`, which matched the changed `datasette.cli` values (3 pairs selected every test at v2.5 against 20%, 20% and 80% at v2.5.1; scenario S median 28.8% of tests at v2.5.1 against 57.2% at v2.5). In pygments, `tests/conftest.py` has its own parameter and local `tokens`, which matched the lexer classes' changed `tokens` (10 scenario-pairs, up to 884 extra tests each). v2.5.1 (proviso-v2.5.1 = 6de5486) no longer counts such names (results/v25/V251_EVAL.md: no failing test lost, every v2.5.1 selection equal to or a subset of v2.5's). It changes the selection only; the recorder is the same, so a pair already redone on v2.5 is re-selected at v2.5.1 on its v2.5 map, and the others record a new map with v2.5.1.
 
 ## B1 pvlib
 
-**Identical at 2.5.1:** all 100 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (v2.5 redo 100); results/v25/V251_EVAL.md.
-
-50 rows on v2.5 (of 50 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+v2.5.1 rows: none yet (of 50 stored); queued.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0.7 | 0.3 | 2 of 50 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 0.8 | 0.3 | 2 of 50 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
 | F | v2.3.2 (stored universe) | 0 / 0 | 1.4 | 0.9 | 2 of 50 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 1.7 | 1.0 | 2 of 50 |
-
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
-
-| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
-|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 |
-| S | testmon | 3 / 3 | 1.3 | 1.8 | 0 of 50 | 50 of 50 |
-| S | NameRTS | 3 / 3 | 0.9 | 0.3 | 1 of 50 | 50 of 50 |
-| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 46 of 50 | 50 of 50 |
-| S | TDAD | 11 / 31 | 0.6 | 0.7 | 0 of 50 | 49 of 50 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 |
-| F | testmon | 0 / 0 | 3.7 | 4.9 | 0 of 50 | 50 of 50 |
-| F | NameRTS | 0 / 0 | 2.4 | 1.1 | 1 of 50 | 50 of 50 |
-| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 46 of 50 | 50 of 50 |
-| F | TDAD | 0 / 0 | 3.8 | 1.7 | 0 of 50 | 49 of 50 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
-
-Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 pygments
 
-**Not identical at 2.5.1:** 10 of 104 items select fewer tests at v2.5.1 (results/v25/V251_EVAL.md); the v2.5.1 redo rows are beside the v2.5 rows.
-
-52 rows on v2.5 (of 52 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+v2.5.1 rows: none yet (of 52 stored); queued.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0.3 | 1.9 | 1 of 52 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 0.3 | 1.9 | 1 of 52 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0.5 | 2.2 | 6 of 52 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 0.5 | 2.2 | 6 of 52 |
-
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
-
-| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
-|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 46 of 52 | 52 of 52 |
-| S | testmon | 4 / 4 | 1.1 | 4.7 | 0 of 52 | 0 of 52 |
-| S | NameRTS | 7 / 8 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
-| S | EkstaP | 7 / 8 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
-| S | TDAD | 8 / 9 | 3.2 | 0.4 | 0 of 52 | 49 of 52 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 46 of 52 | 52 of 52 |
-| F | testmon | 2 / 2 | 1.1 | 4.7 | 0 of 52 | 0 of 52 |
-| F | NameRTS | 1 / 1 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
-| F | EkstaP | 1 / 1 | 0.0 | 0.0 | 0 of 52 | 52 of 52 |
-| F | TDAD | 2 / 2 | 3.2 | 0.4 | 0 of 52 | 49 of 52 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-
-Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 loguru
 
-**Identical at 2.5.1:** all 100 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (v2.5 redo 100); results/v25/V251_EVAL.md.
-
-50 rows on v2.5 (of 50 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+v2.5.1 rows: none yet (of 50 stored); queued.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 12.2 | 30.0 | 10 of 50 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 10.3 | 16.2 | 10 of 50 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
 | F | v2.3.2 (stored universe) | 0 / 0 | 15.3 | 43.0 | 12 of 50 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 14.0 | 36.3 | 12 of 50 |
-
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
-
-| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
-|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 37 of 50 | 50 of 50 |
-| S | testmon | 0 / 0 | 62.5 | 81.5 | 6 of 50 | 50 of 50 |
-| S | NameRTS | 1 / 17 | 19.2 | 14.3 | 6 of 50 | 50 of 50 |
-| S | EkstaP | 0 / 0 | 98.2 | 95.3 | 20 of 50 | 50 of 50 |
-| S | TDAD | 3 / 26 | 1.5 | 0.0 | 0 of 50 | 49 of 50 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 38 of 50 | 50 of 50 |
-| F | testmon | 0 / 0 | 70.8 | 86.0 | 12 of 50 | 50 of 50 |
-| F | NameRTS | 2 / 31 | 26.2 | 42.6 | 6 of 50 | 50 of 50 |
-| F | EkstaP | 2 / 31 | 98.2 | 95.5 | 24 of 50 | 50 of 50 |
-| F | TDAD | 4 / 33 | 5.1 | 0.4 | 0 of 50 | 43 of 50 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 |
-
-Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 datasette
 
-**Not identical at 2.5.1:** 6 of 104 items select fewer tests at v2.5.1 (results/v25/V251_EVAL.md); the v2.5.1 redo rows are beside the v2.5 rows.
+27 rows on v2.5.1 (of 52 stored): 27 on a map recorded with v2.5.1.
 
-52 rows on v2.5 (of 52 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+**Failing tests missed by ValueRTS v2.5.1: 0**
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 28.8 | 63.7 | 6 of 52 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 57.2 | 86.6 | 9 of 52 |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 34.5 | 70.3 | 2 of 27 |
 | F | v2.3.2 (stored universe) | 0 / 0 | 46.5 | 76.7 | 10 of 52 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 58.6 | 90.6 | 13 of 52 |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 58.6 | 83.0 | 6 of 27 |
 
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
+Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
 | Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
 |---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 34 of 52 | 52 of 52 |
-| S | testmon | 1 / 1 | 92.6 | 93.7 | 1 of 52 | 52 of 52 |
-| S | NameRTS | 0 / 0 | 62.5 | 77.7 | 1 of 52 | 52 of 52 |
-| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 51 of 52 | 52 of 52 |
-| S | TDAD | 4 / 31 | 1.9 | 1.2 | 0 of 52 | 37 of 52 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 35 of 52 | 52 of 52 |
-| F | testmon | 0 / 0 | 94.4 | 95.0 | 1 of 52 | 52 of 52 |
-| F | NameRTS | 0 / 0 | 62.5 | 77.7 | 1 of 52 | 52 of 52 |
-| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-| F | TDAD | 0 / 0 | 3.2 | 3.0 | 0 of 52 | 37 of 52 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
+| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 19 of 27 | 27 of 27 |
+| S | testmon | 1 / 1 | 91.4 | 92.3 | 1 of 27 | 27 of 27 |
+| S | NameRTS | 0 / 0 | 62.8 | 80.2 | 0 of 27 | 27 of 27 |
+| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 26 of 27 | 27 of 27 |
+| S | TDAD | 1 / 3 | 1.8 | 1.1 | 0 of 27 | 25 of 27 |
+| S | run all | 0 / 0 | 100.0 | 100.0 | 27 of 27 | 27 of 27 |
+| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 20 of 27 | 27 of 27 |
+| F | testmon | 0 / 0 | 94.7 | 95.0 | 1 of 27 | 27 of 27 |
+| F | NameRTS | 0 / 0 | 62.8 | 80.2 | 0 of 27 | 27 of 27 |
+| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 27 of 27 | 27 of 27 |
+| F | TDAD | 0 / 0 | 3.2 | 3.3 | 0 of 27 | 25 of 27 |
+| F | run all | 0 / 0 | 100.0 | 100.0 | 27 of 27 | 27 of 27 |
 
 Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
 
 ## B1 sqlglot
 
-**Identical at 2.5.1:** all 104 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (v2.5 redo 104); results/v25/V251_EVAL.md.
-
-52 rows on v2.5 (of 52 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+v2.5.1 rows: none yet (of 52 stored); queued.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 12.3 | 74.5 | 10 of 52 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 15.5 | 70.9 | 10 of 52 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
 | F | v2.3.2 (stored universe) | 0 / 0 | 16.4 | 78.2 | 10 of 52 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 21.6 | 71.7 | 10 of 52 |
-
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
-
-| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
-|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 44 of 52 | 52 of 52 |
-| S | testmon | 1 / 1 | 25.5 | 45.4 | 0 of 52 | 0 of 52 |
-| S | NameRTS | 2 / 2 | 84.5 | 97.7 | 0 of 52 | 52 of 52 |
-| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 50 of 52 | 52 of 52 |
-| S | TDAD | 13 / 17 | 3.8 | 1.4 | 0 of 52 | 50 of 52 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 44 of 52 | 52 of 52 |
-| F | testmon | 0 / 0 | 26.3 | 70.5 | 0 of 52 | 0 of 52 |
-| F | NameRTS | 0 / 0 | 84.5 | 97.7 | 0 of 52 | 52 of 52 |
-| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 50 of 52 | 52 of 52 |
-| F | TDAD | 0 / 0 | 7.5 | 2.6 | 0 of 52 | 50 of 52 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 52 of 52 | 52 of 52 |
-
-Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 pylint
 
-**Identical at 2.5.1:** all 100 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (stored 14, v2.5 redo 86); results/v25/V251_EVAL.md.
-
-43 rows on v2.5 (of 50 stored).
-
-**Failing tests missed by ValueRTS v2.5: 0**
+v2.5.1 rows: none yet (of 50 stored); queued.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
 |---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 10.2 | 28.8 | 5 of 50 |
-| S | v2.5 (plain-run universe) | 0 / 0 | 5.1 | 14.1 | 4 of 43 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
 | F | v2.3.2 (stored universe) | 1 / 4 | 8.3 | 25.0 | 5 of 50 |
-| F | v2.5 (plain-run universe) | 0 / 0 | 20.3 | 35.5 | 4 of 43 |
-
-Other tools (from the v2.5 rows; re-scored = on the plain-run universe, else the stored numbers):
-
-| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
-|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 42.3 | 61.6 | 21 of 43 | 43 of 43 |
-| S | testmon | 0 / 0 | 8.2 | 14.9 | 0 of 43 | 28 of 43 |
-| S | NameRTS | 0 / 0 | 58.7 | 85.0 | 0 of 43 | 43 of 43 |
-| S | EkstaP | 0 / 0 | 99.9 | 100.0 | 0 of 43 | 43 of 43 |
-| S | TDAD | 8 / 82 | 4.0 | 14.9 | 0 of 43 | 33 of 43 |
-| S | run all | 0 / 0 | 100.0 | 100.0 | 43 of 43 | 43 of 43 |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 42.3 | 61.6 | 21 of 43 | 43 of 43 |
-| F | testmon | 0 / 0 | 15.8 | 20.9 | 0 of 43 | 27 of 43 |
-| F | NameRTS | 0 / 0 | 58.7 | 85.0 | 0 of 43 | 43 of 43 |
-| F | EkstaP | 0 / 0 | 99.9 | 100.0 | 0 of 43 | 43 of 43 |
-| F | TDAD | 2 / 5 | 5.6 | 17.4 | 0 of 43 | 33 of 43 |
-| F | run all | 0 / 0 | 100.0 | 100.0 | 43 of 43 | 43 of 43 |
-
-Timing: side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead.
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 seaborn
 
-**Identical at 2.5.1:** all 100 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (stored 100); results/v25/V251_EVAL.md.
+v2.5.1 rows: none yet (of 50 stored); queued.
 
-Not run yet.
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| S | v2.3.2 (stored universe) | 0 / 0 | 10.2 | 12.1 | 3 of 50 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
+| F | v2.3.2 (stored universe) | 0 / 0 | 25.8 | 25.1 | 3 of 50 |
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
 
 ## B1 sympy
 
-**Identical at 2.5.1:** all 84 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (stored 84); results/v25/V251_EVAL.md.
+v2.5.1 rows: none yet (of 50 stored); queued.
 
-Not run yet.
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| S | v2.3.2 (stored universe) | 0 / 0 | 1.6 | 4.2 | 5 of 50 |
+| S | v2.5.1 (plain-run universe) | - | - | - | - |
+| F | v2.3.2 (stored universe) | 0 / 0 | 1.6 | 4.2 | 5 of 50 |
+| F | v2.5.1 (plain-run universe) | - | - | - | - |
+
+## B1 sphinx (run in full on v2.5.1)
+
+9 rows run in full on v2.5.1. No v2.3.2 rows: this project ran on v2.5.1 only.
+
+**Failing tests missed by ValueRTS v2.5.1: 0**
+
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| S | v2.5.1 (its own run) | 0 / 0 | 27.1 | 51.5 | 3 of 9 |
+| F | v2.5.1 (its own run) | 0 / 0 | 27.3 | 51.5 | 3 of 9 |
+
+Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
+
+| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |
+|---|---|---|---|---|---|---|
+| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 7 of 9 | 9 of 9 |
+| S | testmon | 0 / 0 | 70.9 | 95.4 | 0 of 9 | 9 of 9 |
+| S | NameRTS | 0 / 0 | 28.0 | 58.1 | 1 of 9 | 9 of 9 |
+| S | EkstaP | 0 / 0 | 100.0 | 100.0 | 8 of 9 | 9 of 9 |
+| S | TDAD | - | - | - | - | 9 of 9 |
+| S | run all | 0 / 0 | 100.0 | 100.0 | 9 of 9 | 9 of 9 |
+| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 100.0 | 100.0 | 7 of 9 | 9 of 9 |
+| F | testmon | 0 / 0 | 70.9 | 95.4 | 1 of 9 | 9 of 9 |
+| F | NameRTS | 0 / 0 | 28.0 | 58.1 | 1 of 9 | 9 of 9 |
+| F | EkstaP | 0 / 0 | 100.0 | 100.0 | 8 of 9 | 9 of 9 |
+| F | TDAD | - | - | - | - | 9 of 9 |
+| F | run all | 0 / 0 | 100.0 | 100.0 | 9 of 9 | 9 of 9 |
 
 ## B1b (all repositories)
 
-**Identical at 2.5.1:** all 270 items select the same tests at v2.5.1 (6de5486) as at v2.5 (91cdb64), on the same maps (stored 270); results/v25/V251_EVAL.md.
+v2.5.1 rows: none yet (of 270 stored); queued.
 
-Not run yet.
+| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |
+|---|---|---|---|---|---|
+| R | v2.3.2 (stored universe) | 2 / 2 | 16.0 | 56.1 | 42 of 270 |
+| R | v2.5.1 (plain-run universe) | - | - | - | - |
 
