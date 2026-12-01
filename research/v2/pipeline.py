@@ -300,15 +300,39 @@ def baseline(tree=None, out=None):
     return jload(out)
 
 
+LAST_STALLS = [0]
+
+
 def covmap(tree=None, out=None, workers=None):
     out = out or os.path.join(WORK, "covmap.json")
+    LAST_STALLS[0] = 0
     if not jload(out):
         tree = tree or make_tree("base", CFG["commit"])
         reset(tree)
         t = time.time()
         e = env(tree, [PLUG])
-        REC.record(tree, CFG["pkg"], out, PY, CFG["targets"], workers or WORKERS, CFG["before_test"],
-                   ["-p", "no:randomly", *CFG["pytest_args"]], e)
+        # (2026-12-01) recwatch: a recording that stalls is killed by the watchdog; retried once here, and a second
+        # stall raises recwatch.RecorderStalled (the lane marks the pair "recorder stalled"). LAST_STALLS[0]: how many
+        # attempts of this map stalled (its timing is then not used for overhead).
+        import recwatch as RW
+        while True:
+            reg = RW.begin(out, LAST_STALLS[0] + 1)
+            try:
+                REC.record(tree, CFG["pkg"], out, PY, CFG["targets"], workers or WORKERS, CFG["before_test"],
+                           ["-p", "no:randomly", *CFG["pytest_args"]], e)
+            finally:
+                verdict = RW.end(reg)
+            if not verdict:
+                break
+            LAST_STALLS[0] += 1
+            if os.path.exists(out):
+                os.remove(out)
+            log(f"recording stalled ({verdict.get('stall_id')}; in flight: {verdict.get('test_files_in_flight')}), "
+                f"attempt {LAST_STALLS[0]}")
+            if LAST_STALLS[0] >= 2:
+                raise RW.RecorderStalled(f"recorder stalled twice ({verdict.get('stall_id')}; in flight: "
+                                         f"{', '.join(verdict.get('test_files_in_flight') or [])[:300]})")
+            reset(tree)
         m = jload(out, {})
         n_tests = sum(1 for k in m if not k.startswith("__"))
         if not n_tests:   # never keep an empty map: a re-run would reuse it
