@@ -1,9 +1,10 @@
 # Order-dependent failing tests
 
-Written 2026-12-01 10:44Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit), where the full plain run passed it. The reports keep their counts and add a second column with these tests excluded.
+Written 2026-12-01 11:52Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit), where the full plain run passed it. The reports keep their counts and add a second column with these tests excluded.
 
 | Set | Project | Breaking pairs checked | Files run alone | Failing entries | Order-dependent |
 |---|---|---|---|---|---|
+| b1 | pygments | 8 | 9 | 9 | 0 |
 | b1 | sphinx | 16 | 97 | 813 | 5 |
 | b1 | sqlglot | 15 | 19 | 21 | 0 |
 
