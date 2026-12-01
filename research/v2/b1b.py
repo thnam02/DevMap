@@ -407,6 +407,17 @@ def subset(insts: list, repos=None) -> list:
     return out
 
 
+_TMP = {}
+
+
+def _tmp_b1b(i):
+    """(2026-12-01) The worker's own TMPDIR (pairclean), emptied after each instance."""
+    if i not in _TMP:
+        import pairclean
+        _TMP[i] = pairclean.lane_tmpdir(f"b1b-w{i}")
+    return _TMP[i]
+
+
 def run_limit() -> int:
     return int(os.environ.get("PROVISO_TEST_TIMEOUT", str(DEFAULT_LIMIT)))
 
@@ -420,6 +431,7 @@ def worker(i: int, n: int, want: int, repos):
     groups: dict = {}
     for x in insts:
         groups.setdefault((x["instance_id"].rsplit("-", 1)[0], x["version"]), []).append(x)
+    _tmp_b1b(i)   # the worker's TMPDIR, set before any test run
     for g, key in enumerate(sorted(groups)):
         if g % n != i:
             continue
@@ -432,6 +444,8 @@ def worker(i: int, n: int, want: int, repos):
             pause = os.environ.get("B1B_PAUSE_FILE", os.path.join(P.WORK, "b1b.pause"))
             while os.path.exists(pause):
                 time.sleep(30)
+            import pairclean as PC   # (2026-12-01) per-pair cleanup and the disk pause, as B1
+            PC.wait_disk()
             t = time.time()
             try:
                 configure(repo, envs[key])
@@ -443,6 +457,11 @@ def worker(i: int, n: int, want: int, repos):
                  "suite_limit_s": run_limit(), "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
             r["inclusion"] = inclusion(r)
+            try:
+                import glob as _g
+                r["cleanup"] = PC.clean(_tmp_b1b(i), _g.glob(os.path.join(PL.WORK, "trees", f"*-w{i}")) if PL.WORK else [])
+            except Exception as e:  # noqa: BLE001
+                r["cleanup"] = {"error": repr(e)[:200]}
             with open(os.path.join(OUT, f"rows.w{i}.jsonl"), "a") as fh:
                 fh.write(json.dumps(r) + "\n")
             pv = r.get("R", {}).get("tools", {}).get("proviso", {})
