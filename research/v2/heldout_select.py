@@ -566,6 +566,8 @@ def _busy():
         return "the v2.5.1 validation"
     if subprocess.run(["tmux", "has-session", "-t", "vo"], capture_output=True).returncode == 0:
         return "the ValueRTS-only redo (tmux vo)"
+    if os.path.exists(os.path.join(W, "overnight", "abl251.pending")):   # (2026-12-01) lane251.sh: ablation goes first
+        return "the v2.5.1 ablation"
     units = subprocess.run(["systemctl", "--user", "list-units", "--state=active", "--no-legend", "side-vo-*",
                             "side-v232w-*", "v251-*"], capture_output=True, text=True).stdout.strip()
     return units.split()[0] if units else None
