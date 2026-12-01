@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 18,
+  "done": 19,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 21.4
+  "hours_left": 20.7
  },
  {
   "benchmark": "B1",
@@ -122,9 +122,9 @@
  {
   "benchmark": "RQ2",
   "item": "ablation on v2.5.1 from the v2.5.1 maps",
-  "done": 34,
+  "done": 59,
   "total": 600,
-  "status": "running pvlib",
+  "status": "running pygments",
   "hours_left": null
  },
  {
