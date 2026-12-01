@@ -130,10 +130,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "pvlib",
-  "done": 9,
+  "done": 50,
   "total": 50,
-  "status": "running (side slice; timing not for overhead)",
-  "hours_left": 0.3
+  "status": "done",
+  "hours_left": 0.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
@@ -146,10 +146,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "loguru",
-  "done": 0,
+  "done": 50,
   "total": 50,
-  "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 1.1
+  "status": "done",
+  "hours_left": 0.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
@@ -162,10 +162,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "sqlglot",
-  "done": 0,
+  "done": 6,
   "total": 52,
-  "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 3.7
+  "status": "running (side slice; timing not for overhead)",
+  "hours_left": 0.7
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
