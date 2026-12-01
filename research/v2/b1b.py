@@ -254,6 +254,9 @@ def run_instance(x: dict, i: int) -> dict:
            "universe": len(universe), "universe_s": round(sum(plain.get(n, 0) for n in universe), 2),
            "record_s": record_s, **asset_s, "tools_available": avail,
            "f2p": len(f2p), "f2p_failing_at_fixed": sorted(t_ for t_ in f2p if t_ in base_fail)[:10]}
+    if PL.LAST_STALLS[0]:   # (2026-12-01) recwatch: the recording stalled once and was retried
+        row["recorder_stalls"] = PL.LAST_STALLS[0]
+        row["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
     try:
         changed = reverse(tree, f, fix)
         ref, ch = b1.affected(tree, cov, universe)
@@ -434,7 +437,8 @@ def worker(i: int, n: int, want: int, repos):
                 configure(repo, envs[key])
                 r = run_instance(x, i)
             except Exception as e:  # noqa: BLE001
-                r = {"status": "error", "error": repr(e)[:500]}
+                r = {"status": "recorder stalled", "why": str(e)[:500]} if type(e).__name__ == "RecorderStalled" \
+                    else {"status": "error", "error": repr(e)[:500]}
             r = {"id": x["instance_id"], "repo": repo, "version": version, **r, "secs": round(time.time() - t, 1),
                  "suite_limit_s": run_limit(), "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
@@ -509,7 +513,7 @@ def report():
         f2p_ok = sum(bool(r["R"]["f2p_failing"]) for r in inc)
         lines += [f"## {repo}: {len(inc)} bugs counted ({len(ok) - len(inc)} excluded by the inclusion rule, "
                   f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
-                  f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", ""]
+                  f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", "", b1._stall_line(f"b1b {repo}", rr), ""]
         if repo in SUBSET or repo in SUITE_LIMIT:
             lines += [f"Suite limit {SUITE_LIMIT.get(repo, DEFAULT_LIMIT)} s"
                       + (f"; a fixed-order subset of {SUBSET[repo]} of {len(fixed_order(repo))} sampled instances"
