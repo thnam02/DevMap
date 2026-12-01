@@ -106,8 +106,21 @@ def _maps(new):
     return "; ".join(parts)
 
 
-def section(title, stored, new, scs, native=False):
+def _stalls(key):
+    """(2026-12-01) Recorder stalls (recwatch) for a project (key "b1b": every B1b repository)."""
+    try:
+        import recwatch
+        c = recwatch.counts()
+    except Exception:  # noqa: BLE001
+        return 0
+    return sum(n for k, n in c.items() if k == key or (key == "b1b" and k.startswith("b1b")))
+
+
+def section(title, stored, new, scs, native=False, key=None):
     L = [f"## {title}", ""]
+    if key:
+        n = _stalls(key)
+        L += [f"Recorder stalls (recwatch): {n}" + ("; a stalled pair's timing is not used for overhead." if n else ".") + f" Pairs marked recorder stalled: {sum(1 for r in (new or {}).values() if r.get('status') == 'recorder stalled')}.", ""]
     if native:
         L += [f"{len(new)} rows run in full on v2.5.1. No v2.3.2 rows: this project ran on v2.5.1 only.", ""]
     elif not new:
@@ -180,16 +193,16 @@ def main():
         native = _rows(files, "/2.5.1")
         new = _rows([os.path.join(d, f"valuerts-{TAG}", "rows.jsonl")])
         if stored:
-            L += section(f"B1 {p}", stored, new, ("S", "F"))
+            L += section(f"B1 {p}", stored, new, ("S", "F"), key=p)
             allm += [("b1 " + p, *m) for m in _misses(new, ("S", "F"), lambda r, t: "proviso")]
         if native:
-            L += section(f"B1 {p} (run in full on v2.5.1)", {}, native, ("S", "F"), native=True)
+            L += section(f"B1 {p} (run in full on v2.5.1)", {}, native, ("S", "F"), native=True, key=p)
             allm += [("b1 " + p, *m) for m in _misses(native, ("S", "F"), lambda r, t: "proviso")]
     files = sorted(glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl")))
     stored = _rows(files, skip=("/2.5", "/2.5.1"))
     stored = {k: v for k, v in stored.items() if "tools" in (v.get("R") or {})}
     new = _rows([os.path.join(RES, "b1b", f"valuerts-{TAG}", "rows.jsonl")])
-    L += section("B1b (all repositories)", stored, new, ("R",))
+    L += section("B1b (all repositories)", stored, new, ("R",), key="b1b")
     allm += [("b1b", *m) for m in _misses(new, ("R",), lambda r, t: "proviso")]
     native = _rows(files, "/2.5.1")
     if native:
