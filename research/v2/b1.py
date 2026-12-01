@@ -273,6 +273,17 @@ def _files(ns):
     return {n.split("::", 1)[0] for n in ns}
 
 
+def _od_cell(name, bb, sc, t, kind="b1"):
+    """(2026-12-01) Missed pairs / missed tests with the pair's order-dependent failing tests left out (orderdep.py);
+    the existing counts are not changed."""
+    try:
+        import orderdep as OD
+    except ImportError:
+        return "-"
+    w = [OD.missed_wo(kind, name, r["id"], r[sc]["tools"][t].get("missed")) for r in bb]
+    return f"{sum(bool(x) for x in w)} / {sum(len(x) for x in w)}"
+
+
 def _stall_line(name, rs):
     """(2026-12-01) The project's recorder stalls (recwatch) and its pairs marked "recorder stalled"."""
     try:
@@ -856,14 +867,15 @@ def report(names):
             lines += [f"### Scenario {sc} ({'behaviour change' if sc == 'S' else 'full commit'}): {len(have)} pairs, "
                       f"{len(brk)} break a test; flaky failures dropped {sum(len(r[sc]['flaky']) for r in have)}, "
                       f"flaky at parent {sum(len(r[sc]['flaky_at_parent']) for r in have)}", "",
-                      "| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | "
+                      "| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests "
+                      "excluded (pairs / tests) | SafeR (func, files) | "
                       "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |",
-                      "|---|---|---|---|---|---|---|---|---|---|"]
+                      "|---|---|---|---|---|---|---|---|---|---|---|"]
             for t in tools:
                 rr = [r for r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})]
                 if not rr:
                     err = next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"])
-                    lines.append(f"| {t} | 0 | n/a: {err[:80]} | | | | | | | |")
+                    lines.append(f"| {t} | 0 | n/a: {err[:80]} | | | | | | | | |")
                     continue
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
@@ -871,6 +883,7 @@ def report(names):
                 lines.append(
                     f"| {t} | {len(rr)} | {sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
                     f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                    f"{_od_cell(name, bb, sc, t)} | "
                     f"{sum(g(r).get('skipped_func_files', 0) == 0 for r in safe)}/{len(safe)} | "
                     f"{_med(g(r).get('skipped_exec') for r in rr)} | "
                     f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for r in rr)} | "
