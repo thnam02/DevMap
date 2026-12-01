@@ -68,21 +68,29 @@ def _v232_key(r, tools):
 
 
 def _stats(entries):
-    """entries: [(tool entry, universe size)] -> dict of the report's numbers."""
-    ok = [(e, u) for e, u in entries if e and "error" not in e and u]
+    """entries: [(tool entry, universe size[, (kind, project, pair)])] -> dict of the report's numbers. pairs_missed_wo /
+    tests_missed_wo: the same with the pair's order-dependent failing tests left out (orderdep.py)."""
+    ok = [(x[0], x[1], x[2] if len(x) > 2 else None) for x in entries if x[0] and "error" not in x[0] and x[1]]
     if not ok:
         return None
-    miss = [len(e.get("missed") or []) for e, _ in ok]
+    try:
+        import orderdep as OD
+        wo = [OD.missed_wo(*k, e.get("missed")) if k else (e.get("missed") or []) for e, _, k in ok]
+    except ImportError:
+        wo = [e.get("missed") or [] for e, _, _ in ok]
+    miss = [len(e.get("missed") or []) for e, _, _ in ok]
     return {"n": len(ok), "pairs_missed": sum(1 for m in miss if m), "tests_missed": sum(miss),
-            "pct_tests": statistics.median(100 * e["selected"] / u for e, u in ok),
-            "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _ in ok),
-            "full": sum(1 for e, u in ok if e.get("full") or e["selected"] >= u)}
+            "pairs_missed_wo": sum(1 for m in wo if m), "tests_missed_wo": sum(len(m) for m in wo),
+            "pct_tests": statistics.median(100 * e["selected"] / u for e, u, _ in ok),
+            "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _, _ in ok),
+            "full": sum(1 for e, u, _ in ok if e.get("full") or e["selected"] >= u)}
 
 
 def _fmt(s):
     if not s:
-        return "| - | - | - | - |"
-    return (f"| {s['pairs_missed']} / {s['tests_missed']} | {s['pct_tests']:.1f} | {s['pct_time']:.1f} | "
+        return "| - | - | - | - | - |"
+    return (f"| {s['pairs_missed']} / {s['tests_missed']} | {s['pairs_missed_wo']} / {s['tests_missed_wo']} | "
+            f"{s['pct_tests']:.1f} | {s['pct_time']:.1f} | "
             f"{s['full']} of {s['n']} |")
 
 
@@ -116,7 +124,12 @@ def _stalls(key):
     return sum(n for k, n in c.items() if k == key or (key == "b1b" and k.startswith("b1b")))
 
 
+KIND, PROJ = "b1", None
+
+
 def section(title, stored, new, scs, native=False, key=None):
+    global KIND, PROJ
+    KIND, PROJ = ("b1b", None) if key == "b1b" else ("b1", key)
     L = [f"## {title}", ""]
     if key:
         n = _stalls(key)
@@ -134,8 +147,8 @@ def section(title, stored, new, scs, native=False, key=None):
             L.append(f"- MISS v2.5.1 {i[:12]} {sc}: `{t}`")
         if m:
             L.append("")
-    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite |",
-          "|---|---|---|---|---|---|"]
+    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Median % tests | Median % time | Full suite |",
+          "|---|---|---|---|---|---|---|"]
     for sc in scs:
         if not native:
             e232 = []
@@ -143,15 +156,15 @@ def section(title, stored, new, scs, native=False, key=None):
                 t = (r.get(sc) or {}).get("tools") or {}
                 k = _v232_key(r, t)
                 if k:
-                    e232.append((t.get(k), r.get("universe")))
+                    e232.append((t.get(k), r.get("universe"), (KIND, PROJ, r["id"])))
             L.append(f"| {sc} | v2.3.2 (stored universe) " + _fmt(_stats(e232)))
-        e251 = [(((r.get(sc) or {}).get("tools") or {}).get("proviso"), r.get("universe")) for r in new.values()]
+        e251 = [(((r.get(sc) or {}).get("tools") or {}).get("proviso"), r.get("universe"), (KIND, PROJ, r["id"])) for r in new.values()]
         L.append(f"| {sc} | v2.5.1 ({'its own run' if native else 'plain-run universe'}) " + _fmt(_stats(e251)))
     if not new:
         return L + [""]
     L += ["", "Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):", "",
-          "| Scenario | Tool | Pairs with a miss / tests missed | Median % tests | Median % time | Full suite | Re-scored |",
-          "|---|---|---|---|---|---|---|"]
+          "| Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Median % tests | Median % time | Full suite | Re-scored |",
+          "|---|---|---|---|---|---|---|---|"]
     for sc in scs:
         for t in OTHERS:
             ents, rs, n = [], 0, 0
@@ -164,7 +177,7 @@ def section(title, stored, new, scs, native=False, key=None):
                 st = (x.get("rescore_status") or {}).get(t, "")
                 rs += native or st in ("re-scored", "redone from the new map") or t == "run_all"
                 ents.append((e, r.get("universe") if native or (st != "" and not st.startswith("not")) or t == "run_all"
-                             else (r.get("universe_stored") or {}).get("size", r.get("universe"))))
+                             else (r.get("universe_stored") or {}).get("size", r.get("universe")), (KIND, PROJ, r["id"])))
             if not n:
                 continue
             L.append(f"| {sc} | {LABEL[t]} " + _fmt(_stats(ents)) + f" {rs} of {n} |")
