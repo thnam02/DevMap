@@ -1,0 +1,108 @@
+# RQ2 ablation on v2.5.1 (proviso-v2.5.1, frozen)
+
+Written 2026-12-01 23:04Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
+
+For sphinx, xarray, dask and sqlalchemy (run in full on v2.5.1) the `volatile off` row against `all on` is the comparison that shows what the run-varying mechanism does on real commits.
+
+## pvlib
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+50 of 50 pairs; maps: its v2.5 redo map (same recorder) 50. All on reproduces the row's ValueRTS selection in 100 of 100 scenario-pairs.
+
+| Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) | Missed, order-dependent tests excluded |
+|---|---|---|---|---|---|---|---|
+| all on | 0.8 | 0.3 | 1.7 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| import-time snapshot | 1.5 | 1.5 | 2.7 | 2.8 | 8 / 8 | 2 / 2 | 2 / 2 |
+| per-test file records | 0.8 | 0.3 | 3.0 | 2.3 | 2 / 6 | 0 / 0 | 0 / 0 |
+| name index (callers, bindings) | 0.8 | 0.7 | 3.0 | 2.3 | 5 / 5 | 0 / 0 | 0 / 0 |
+| fallbacks (config, data, syntax, new files) | 1.1 | 0.4 | 2.4 | 1.2 | 6 / 6 | 0 / 0 | 0 / 0 |
+| fixture attribution (map emulated) | 0.8 | 0.3 | 1.7 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| traditional rule (PROVISO_MODE=traditional) | 100.0 | 100.0 | 100.0 | 100.0 | 31 / 31 | 0 / 0 | 0 / 0 |
+| test-side imports (v2.5) | 0.8 | 0.3 | 1.4 | 0.9 | 2 / 2 | 0 / 0 | 0 / 0 |
+| class names a test names (v2.5) | 0.8 | 0.3 | 1.7 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| test helper's own names (v2.5.1) | 0.8 | 0.3 | 1.7 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| run-varying values (v2.5) | 0.8 | 0.3 | 1.7 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| docstrings made at import (v2.5) | 0.7 | 0.3 | 1.6 | 1.0 | 2 / 2 | 0 / 0 | 0 / 0 |
+
+Volatile off against all on: 0 of 100 scenario-pairs select differently.
+
+## pygments
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (52 v2.5.1 rows).
+
+## loguru
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (50 v2.5.1 rows).
+
+## datasette
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 1; a stalled pair's timing is not used for overhead.
+
+Not run yet (52 v2.5.1 rows).
+
+## sqlglot
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (52 v2.5.1 rows).
+
+## pylint
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (50 v2.5.1 rows).
+
+## seaborn
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (50 v2.5.1 rows).
+
+## sympy
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (no v2.5.1 rows yet).
+
+## sphinx
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (50 v2.5.1 rows).
+
+## xarray
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (no v2.5.1 rows yet).
+
+## dask
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (18 v2.5.1 rows).
+
+## sqlalchemy
+
+Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
+
+Not run yet (no v2.5.1 rows yet).
+
+## Worker recording (mprecord): not switchable offline
+
+Worker recording is a recorder part, so it cannot be turned off on a saved map. The result already measured with three maps recorded from the same parents (results/v25/mpshare_eval.md; recorder v2.5-dev 28cdcbe, not v2.5.1) is repeated here:
+
+| Project | Variant | S: median % tests / % time | F: median % tests / % time | Missed failing tests (S+F, pairs) |
+|---|---|---|---|---|
+| sqlglot | v2.3.2 map as stored | 0 of 0 | 12.3 / 74.5 | 16.4 / 78.2 |
+| sqlglot | v2.5, PROVISO_OFF=mpshare | 0 of 0 | 15.5 / 71.6 | 21.8 / 73.6 |
+| sqlglot | v2.5 default (28cdcbe) | 0 of 47 | 15.5 / 70.9 | 21.5 / 71.7 |
+| loguru | v2.3.2 map as stored | 0 of 0 | 12.2 / 30.0 | 15.3 / 43.0 |
+| loguru | v2.5, PROVISO_OFF=mpshare | 0 of 0 | 10.3 / 16.2 | 14.0 / 36.3 |
+| loguru | v2.5 default (28cdcbe) | 0 of 0 | 10.3 / 16.2 | 14.0 / 36.3 |
+
