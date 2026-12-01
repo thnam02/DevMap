@@ -1,10 +1,48 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlglot map 52; sympy plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 8; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlglot map 52; sympy plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
 **Suite limit**: 1800 s per suite run (the plain run at P, each scenario's runs, confirmation re-runs), for every project and tool version. A pair in which a suite run hits it is rerun once, whole, at 3600 s (research/v2/b1_limit_rerun.py); the new row replaces the old one and says so (`limit_rerun`: both limits, what hit the first one), the old row goes to the project's superseded.jsonl. The pair is neither recorded as an error nor dropped: whatever the rerun gives, a second timeout included, is its row. Pairs rerun so far: none.
+
+## dask
+
+Proviso: proviso-v2.5.1 (8 pairs).
+
+Pairs: 8 ok, 1 skipped (do not build here), 0 errors. Environment hashes: ['c5efda39da68c6f2'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+### Scenario S (behaviour change): 8 pairs, 1 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 8 | 0/1 | 0/10 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 8 | 0/1 | 0/10 | 0 / 0 | 5/6 | 8.0 | 82.8 | 91.7 | 40.1 | 0 |
+| proviso | 8 | 0/1 | 0/10 | 0 / 0 | 5/6 | 0.0 | 54.0 | 70.1 | 42.6 | 1 |
+| run_all | 8 | 0/1 | 0/10 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 8 | 1/1 | 10/10 | 1 / 10 | 0/6 | 17221.5 | 0.6 | 0.2 | 94.5 | 0 |
+| testmon | 8 | 0/1 | 0/10 | 0 / 0 | 6/6 | 4876.5 | 58.9 | 69.6 | 52.3 | 0 |
+| traditional | 8 | 0/1 | 0/10 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 18.5 | 6 |
+
+### Scenario F (full commit): 8 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 8 | 0/0 | 0/0 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 8 | 0/0 | 0/0 | 0 / 0 | 5/6 | 8.0 | 82.8 | 91.7 | 40.0 | 0 |
+| proviso | 8 | 0/0 | 0/0 | 0 / 0 | 5/6 | 0.0 | 54.0 | 70.4 | 42.5 | 1 |
+| run_all | 8 | 0/0 | 0/0 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 8 | 0/0 | 0/0 | 0 / 0 | 0/6 | 16482.5 | 0.9 | 0.7 | 93.5 | 0 |
+| testmon | 8 | 0/0 | 0/0 | 0 / 0 | 6/6 | 2188.0 | 71.9 | 83.6 | 40.7 | 0 |
+| traditional | 8 | 0/0 | 0/0 | 0 / 0 | 6/6 | 0.0 | 100.0 | 100.0 | 18.5 | 6 |
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 977.9 | 691.4 | 29.0 / 4.8 | 1612.2 | 1064.9 | 8.1 |
 
 ## datasette
 
@@ -334,7 +372,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 100.3 | 67.1 | 10.6 / 1.8 | 192.1 | 114.1 | 2.5 |
+| 100.3 | 107.1 | 14.0 / 2.0 | 192.1 | 114.1 | 2.5 |
 
 ## sqlglot
 
@@ -422,7 +460,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1141.0 | 1047.7 | 17.0 / 4.6 | 3279.3 | 1429.3 | n/a |
+| 1141.0 | 1207.8 | 17.0 / 4.6 | 3279.3 | 1429.3 | n/a |
 
 ## xarray
 
