@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 7,
+  "done": 9,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 24.2
+  "hours_left": 26.1
  },
  {
   "benchmark": "B1",
@@ -130,18 +130,18 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "pvlib",
-  "done": 0,
+  "done": 9,
   "total": 50,
-  "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 1.5
+  "status": "running (side slice; timing not for overhead)",
+  "hours_left": 0.3
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "pygments",
-  "done": 36,
+  "done": 52,
   "total": 52,
-  "status": "running (side slice; timing not for overhead)",
-  "hours_left": 0.4
+  "status": "done",
+  "hours_left": 0.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
