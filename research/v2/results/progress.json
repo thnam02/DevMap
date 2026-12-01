@@ -68,15 +68,15 @@
   "item": "xarray",
   "done": 0,
   "total": 50,
-  "status": "running (v2.5.1) (40 skip)",
-  "hours_left": 0.7
+  "status": "queued (v2.5.1, after B1 sympy) (50 skip)",
+  "hours_left": 21.2
  },
  {
   "benchmark": "B1",
   "item": "dask",
   "done": 0,
   "total": 50,
-  "status": "queued (v2.5.1, after B1 sympy)",
+  "status": "running (v2.5.1)",
   "hours_left": 29.8
  },
  {
