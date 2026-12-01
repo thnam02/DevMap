@@ -407,6 +407,16 @@ def subset(insts: list, repos=None) -> list:
     return out
 
 
+def _od_b1b(brk, t):
+    """(2026-12-01) Bugs / tests missed with order-dependent failing tests left out (orderdep.py)."""
+    try:
+        import orderdep as OD
+    except ImportError:
+        return "-"
+    w = [OD.missed_wo("b1b", r["repo"], r["id"], r["R"]["tools"][t].get("missed")) for r in brk]
+    return f"{sum(bool(x) for x in w)} / {sum(len(x) for x in w)}"
+
+
 _TMP = {}
 
 
@@ -513,8 +523,9 @@ def report():
 
     def tool_table(xs_all, label):
         out = [f"{label}", "",
-               "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |",
-               "|---|---|---|---|---|---|"]
+               "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent "
+               "tests excluded (bugs / tests) | Median % tests | Median % time |",
+               "|---|---|---|---|---|---|---|"]
         for t in sorted({t for r in xs_all for t in r["R"]["tools"]}):
             xs = [r for r in xs_all if "error" not in r["R"]["tools"].get(t, {"error": 1})
                   and not r["R"]["tools"][t].get("did_not_run")]
@@ -522,6 +533,7 @@ def report():
             g = lambda r: r["R"]["tools"][t]
             out.append(f"| {t} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
                        f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
+                       f"{_od_b1b(brk, t)} | "
                        f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
                        f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
         return out + [""]
