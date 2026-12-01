@@ -424,3 +424,17 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 |---|---|---|---|---|---|
 | 1141.0 | 1047.7 | 17.0 / 4.6 | 3279.3 | 1429.3 | n/a |
 
+## xarray
+
+Proviso: .
+
+Pairs: 0 ok, 18 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| n/a | n/a | n/a / n/a | n/a | n/a | n/a |
+
