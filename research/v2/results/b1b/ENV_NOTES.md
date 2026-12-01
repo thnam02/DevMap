@@ -102,3 +102,20 @@ the 5 rows stay as they are (install errors).
 
 **Decision (user, 2026-11-30).** The 5 rows stay install errors as stored; no separate environment is made for them.
 The report counts them as skipped for every tool, with the cause above (`b1b.NOT_RUNNABLE`).
+
+## Python per environment, B1 and B1b (2026-12-01)
+
+Proviso needs Python 3.12 or later (it records with `sys.monitoring`). Which interpreter each project runs on:
+
+| Set | Project | Python | Environment | Why this version |
+|---|---|---|---|---|
+| B1 | sqlglot, pygments, datasette | 3.12.16 (uv's CPython) | the shared venv `~/proviso-work/venv` | the history projects' shared venv (results/env_check/PC_SETUP.md); uv's build bundles its own SQLite, because the system python3.12 (SQLite 3.45.1) segfaults in sqlite3 during sqlalchemy's suite |
+| B1 | sqlalchemy | 3.12.16 | `nrbench-venvs/sqlalchemy` | a history project, kept on the same 3.12.16 as the shared venv |
+| B1 | loguru, pvlib, pylint, seaborn, sympy, sphinx, xarray, dask | 3.13.18 (uv's CPython) | `nrbench-venvs/<project>`, NameRTS's pinned deps in `nr-deps-3.13` | NameRTS's projects: their venvs use Python 3.13 as NameRTS's own evaluation does (`research/v2/run_nrbench.sh`: older commits break on newer Pythons, e.g. 3.14's deprecation warnings turned into errors by a project's filterwarnings) |
+| B1b | every repository (seaborn, flask, requests, xarray, pylint, pytest, sphinx, sympy) | 3.12.16 | the SWE environments (`swe_probe.py`) | the oldest Python Proviso runs on, closest to the instances' own Pythons (the groups that still fail on 3.12 are listed above) |
+
+Sphinx in B1 is therefore on 3.13, not 3.12, because it is one of NameRTS's projects, not because sphinx needs it (its
+`requires-python` is >=3.11). One consequence found on 2026-12-01: sphinx's test root `test-ext-apidoc-duplicates`
+ships its native module only as `halibut.cpython-38-x86_64-linux-gnu.so` (with `halibut.pyi`), which no Python after 3.8
+loads, so `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` fails when run alone on
+3.13, and would on 3.12 too (results/b1/MISS_DIAGNOSIS_SPHINX.md).
