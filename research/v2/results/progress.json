@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 11,
+  "done": 12,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 25.2
+  "hours_left": 24.9
  },
  {
   "benchmark": "B1",
@@ -178,10 +178,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "seaborn",
-  "done": 4,
+  "done": 9,
   "total": 50,
   "status": "running (side slice; timing not for overhead)",
-  "hours_left": 3.9
+  "hours_left": 3.5
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
