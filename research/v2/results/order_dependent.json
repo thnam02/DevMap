@@ -1,0 +1,21 @@
+{
+ "b1": {
+  "sphinx": {
+   "1156555fcc63a065424ee5718ea037884745943a": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "465b758a35f6cb5be066997ef970ad69fe879cf8": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "dcfaa98e80727418b3f5ad631ecdf82507180584": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "f7b98a03c631ea5ea970ba9ece562a2fde888e80": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "fdf5411c1c329c8242eef939dfc639e03f1ba42c": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ]
+  }
+ }
+}
