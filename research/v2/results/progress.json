@@ -138,10 +138,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "pygments",
-  "done": 0,
+  "done": 17,
   "total": 52,
-  "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 7.2
+  "status": "running (side slice; timing not for overhead)",
+  "hours_left": 0.9
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
