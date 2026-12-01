@@ -691,7 +691,8 @@ def _worker_tmpdir(i):
     worker can empty its own after each pair without touching the files of the pairs running beside it."""
     base = os.environ.get("TMPDIR", "")
     if not os.path.basename(base.rstrip("/")).startswith("proviso-tmp"):
-        return None
+        # (2026-12-01) every project gets one: a folder of the worker's own under /tmp, emptied after each pair
+        base = os.path.join(base or "/tmp", f"proviso-tmp-b1-{PL.REPO}")
     d = os.path.join(base, f"w{i}")
     os.makedirs(d, exist_ok=True)
     os.environ["TMPDIR"] = d   # pipeline.env passes it to every test run
@@ -754,6 +755,11 @@ def worker(i, n, limit, want):
         ok_ = sum(r.get("status") == "ok" for r in rows().values())
         if ok_ >= want:
             break
+        try:   # (2026-12-01) the guard's disk rule: wait between pairs while /dev/shm, /tmp or the results disk is above 80%
+            import pairclean
+            pairclean.wait_disk()
+        except ImportError:
+            pass
         t = time.time()
         try:
             r = run_pair(p, c, info, i)
