@@ -36,7 +36,8 @@ OFFS = [("snapshot", {"PROVISO_OFF": "snapshot"}), ("files", {"PROVISO_OFF": "fi
 
 
 def _row(name, pair):
-    for f in glob.glob(os.path.join(b1.res(), "rows.w*.jsonl")):
+    # (DIAG_ROWS: a redo's rows file, e.g. valuerts-v2.5.1/rows.jsonl, with DIAG_MAP its map, for a miss in a redo row)
+    for f in ([os.environ["DIAG_ROWS"]] if os.environ.get("DIAG_ROWS") else glob.glob(os.path.join(b1.res(), "rows.w*.jsonl"))):
         for line in open(f):
             r = json.loads(line)
             if r["id"].startswith(pair):
@@ -115,10 +116,12 @@ def run(name, pair, sc, test):
     out_dir = os.path.join(PL.WORK, "diag-miss")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{c[:12]}-{sc}.json")
-    cov, base = PL.jload(os.path.join(d, "covmap.json")), PL.jload(os.path.join(d, "base_outcomes.json"))
+    mp = os.environ.get("DIAG_MAP") or os.path.join(d, "covmap.json")
+    cov, base = PL.jload(mp), PL.jload(os.path.join(d, "base_outcomes.json"))
     universe, missing = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def", "map"))
     plain = {k: tt for k, (ok_, tt) in base.items()}
     res = {"project": name, "pair": c, "parent": p, "scenario": sc, "test": test, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "map": os.path.relpath(mp, PL.BASE_WORK),
            "proviso": b1.proviso_version()}
     x = r[sc]
     res["failing"] = x["failing"]
@@ -197,7 +200,7 @@ def v232(name, pair, sc, test):
     r = _row(name, pair)
     p, c = r["parent"], r["id"]
     d = os.path.join(PL.WORK, "b1", c[:12])
-    cov = PL.jload(os.path.join(d, "covmap.json"))
+    cov = PL.jload(os.environ.get("DIAG_MAP") or os.path.join(d, "covmap.json"))
     tree = PL.make_tree("diag-miss-v232", p)
     b1.use_targets(tree)
     _scenario(tree, p, c, sc)
@@ -211,6 +214,90 @@ def v232(name, pair, sc, test):
     print(out, res["v232_on_saved_map"])
 
 
+def _msg(run_out):
+    rc, text = run_out
+    lines = [l for l in text.splitlines() if l.strip()]
+    keep = [l for l in lines if l.startswith(("E ", "FAILED", "ERROR")) or "Error" in l][:12]
+    return rc, "\n".join(keep or lines[-8:])
+
+
+def write(name):
+    """results/b1/MISS_DIAGNOSIS_<PROJECT>.md from every diagnosis record of the project."""
+    b1.use(name)
+    recs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(PL.WORK, "diag-miss", "*.json")))]
+    recs = [r for r in recs if r.get("project") == name and "fresh" in r]
+    L = [f"# ValueRTS misses in B1 {name}: diagnosis", "",
+         f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/diag_miss.py` (read-only; the tool "
+         "is not changed). One section per missed failing test: the failure, what the change touches, the test's record "
+         "in the saved map and why it does not link to the change, the test under the recorder, a fresh recording, each "
+         "switch off on the saved map, and v2.3.2's selection on the same map.", ""]
+    for r in recs:
+        t = r["test"]
+        rec = r.get("record") or {}
+        L += [f"## {r['pair'][:12]} {r['scenario']}: `{t}`", "",
+              f"Pair {r['pair'][:12]} (parent {r['parent'][:10]}), scenario {r['scenario']}; Proviso "
+              f"{(r.get('proviso') or {}).get('tag') or (r.get('proviso') or {}).get('version')}.", "",
+              "### 1. Failing tests and who misses them", "",
+              f"Failing (confirmed) in the scenario: {len(r['failing'])} entries: " +
+              ", ".join(f"`{x}`" for x in r["failing"][:15]) + ("" if len(r["failing"]) <= 15 else " ..."), ""]
+        for tool in ("proviso", "namerts", "testmon", "ekstap", "tdad", "traditional"):
+            if tool in r["missed"]:
+                m = r["missed"][tool]
+                L.append(f"- {tool}: selected {r['selected'].get(tool)}, missed "
+                         f"{'-' if m is None else len(m)}" + ("" if not m else ": " + ", ".join(f"`{x}`" for x in m[:6]) +
+                                                              (" ..." if len(m) > 6 else "")))
+        rc, msg = _msg(r["scenario_run"])
+        L += ["", f"The test run again in the scenario (exit {rc}):", "", "```", msg, "```", "",
+              "### 2. What the commit changes", "",
+              "```", r.get("diff_stat", "").strip()[-1500:], "```", "",
+              f"Changed functions: {', '.join(f'`{f}:{n}`' for f, n in r['why'].get('changed_functions', [])[:20]) or 'none'}.",
+              f"Changed import-time values: {', '.join(f'`{k}`' for k in r['why'].get('import_state_changed', [])[:20]) or 'none'}.",
+              f"Selection reason: {r['why'].get('reason')}. Selected now on the saved map: {r['selected_now']}.", "",
+              "### 3. The test's record in the saved map", "",
+              f"In the plain run at P: {r.get('plain_at_P')}. Record: ok {rec.get('ok')}, always {rec.get('always')}, "
+              f"{len(rec.get('funcs', []))} functions " +
+              (f"({', '.join(f'`{f}:{n}`' for f, n in rec.get('funcs', [])[:8])})" if rec.get('funcs') else "") +
+              f", classes {len(rec.get('classes', []))}, fixtures {len(rec.get('fx', []))}.",
+              f"Changed functions in its own record: {r['link']['changed_in_record'] or 'none'}; in its fixtures' records: "
+              f"{r['link']['changed_in_fixtures'] or 'none'}. Files in its record and fixtures: "
+              f"{', '.join(f'`{f}`' for f in r['link']['record_files'][:10])}.", "", "Fixtures:", ""]
+        for k, v in (r.get("record_fixtures") or {}).items():
+            L.append(f"- `{k}`: {len(v.get('funcs', []))} functions, always {v.get('always')}")
+        rc1, m1 = _msg(r["plain_run_at_P"])
+        rc2, m2 = _msg(r["under_recorder_at_P"])
+        L += ["", f"At P, the test alone: plain exit {rc1}; under the recorder (`-p dc_engine.covplugin`) exit {rc2}:", "",
+              "```", m2, "```", "", "### 4. Shared build", ""]
+        sb = r.get("shared_build") or {}
+        shared_fx = [k for k in rec.get("fx", []) if "shared_result" in k]
+        L += [f"The test's fixtures that come from sphinx's shared-result machinery: "
+              f"{', '.join(f'`{k}`' for k in shared_fx) or 'none'}.", "",
+              "### 5. A fresh recording", ""]
+        for label, f in (r.get("fresh") or {}).items():
+            fr = f.get("record") or {}
+            L.append(f"- {label} ({f.get('secs')} s): ok {fr.get('ok')}, always {fr.get('always')}, {f.get('funcs')} functions"
+                     + (f"; selected on it: {f.get('selected_test')}" if "selected_test" in f else ""))
+        L += ["", "### 6. Each switch off on the saved map; v2.3.2", "",
+              "| Off | Test selected | Selected (cut to the universe) |", "|---|---|---|"]
+        for nm, x in (r.get("switch_off") or {}).items():
+            L.append(f"| {nm} | {x['selected_test']} | {x['n']} |")
+        v = r.get("v232_on_saved_map")
+        L += ["", f"v2.3.2 on the same map: " + (f"selects the test: {v['selected_test']} (reason {v['reason']})" if v else "not run yet"),
+              "", "### 7. Tests using a shared build in this project (at P)", "",
+              f"{sb.get('functions')} test functions mark a shared build (`shared_result`), {sb.get('test_ids')} test ids of "
+              f"{sb.get('universe')} ({100 * (sb.get('share_tests') or 0):.1f}% of the tests, "
+              f"{100 * (sb.get('share_time') or 0):.1f}% of the suite's time).", ""]
+    out = os.path.join(RES_DIR(), f"MISS_DIAGNOSIS_{name.upper()}.md")
+    open(out, "w").write("\n".join(L) + "\n")
+    print(out)
+
+
+def RES_DIR():
+    return os.path.join(os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results"), "b1")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"run": run, "v232": v232}[a[0]](*a[1:5])
+    if a[0] == "write":
+        write(a[1])
+    else:
+        {"run": run, "v232": v232}[a[0]](*a[1:5])
