@@ -87,8 +87,8 @@ def _shared_build(tree, universe, plain):
             continue
 
         def shared(decos):
-            return any(isinstance(d, ast.Call) and "sphinx" in ast.unparse(d.func) and
-                       any(k.arg == "shared_result" for k in d.keywords) for d in decos)
+            # sphinx passes it as @pytest.mark.test_params(shared_result=...) (or inside @pytest.mark.sphinx)
+            return any(isinstance(d, ast.Call) and any(k.arg == "shared_result" for k in d.keywords) for d in decos)
         mod_shared = any(isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "pytestmark" for t in n.targets) and
                          "shared_result" in ast.unparse(n.value) for n in mod.body)
         for n in mod.body:
@@ -231,6 +231,9 @@ def write(name):
          "is not changed). One section per missed failing test: the failure, what the change touches, the test's record "
          "in the saved map and why it does not link to the change, the test under the recorder, a fresh recording, each "
          "switch off on the saved map, and v2.3.2's selection on the same map.", ""]
+    summ = os.path.join(PL.WORK, "diag-miss", "SUMMARY.md")   # the findings, written by hand after reading the records
+    if os.path.exists(summ):
+        L += [open(summ).read().strip(), ""]
     for r in recs:
         t = r["test"]
         rec = r.get("record") or {}
@@ -286,6 +289,43 @@ def write(name):
               f"{sb.get('functions')} test functions mark a shared build (`shared_result`), {sb.get('test_ids')} test ids of "
               f"{sb.get('universe')} ({100 * (sb.get('share_tests') or 0):.1f}% of the tests, "
               f"{100 * (sb.get('share_time') or 0):.1f}% of the suite's time).", ""]
+    # (2026-12-01) test independence: the missed test alone (plain pytest) at the parent and the commit, and which
+    # earlier test of the full plain run makes it pass (orderdep.py bisect)
+    alone_f = os.path.join(PL.WORK, "diag-miss-alone.jsonl")
+    alone = [json.loads(l) for l in open(alone_f)] if os.path.exists(alone_f) else []
+    bis = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(os.path.dirname(PL.WORK), "orderdep", "bisect-*.json")))]
+    bis = [b for b in bis if b.get("project") == name]
+    if alone or bis:
+        L += ["## Test independence", "",
+              "Each missed test run alone with plain pytest (no recorder, no xdist), in a tree of its own, at the pair's "
+              "parent and at its commit:", "", "| Commit | Exit | Result | Message |", "|---|---|---|---|"]
+        for x in alone:
+            L.append(f"| {x['commit']} | {x['rc']} | {x['summary']} | {x['message'].splitlines()[-2] if x['message'].count(chr(10)) else x['message']} |")
+        for b in bis:
+            L += ["", f"Which earlier test makes `{b['test']}` pass in the full plain run at {b['commit'][:10]} (one "
+                  f"process, collection order; {b['tests_before']} tests in {b['files_before']} files run before it): "
+                  f"alone it {'passes' if b['alone'] else 'fails'}; after every earlier file it "
+                  f"{'passes' if b['full_prefix'] else 'fails'}."]
+            if b.get("enabler_file"):
+                L.append(f"Bisected: the first earlier file after which it passes is `{b['enabler_file']}` (that file "
+                         f"followed by the test: {'passes' if b['enabler_file_alone_passes'] else 'fails'}); within it, "
+                         f"`{b.get('enabler_test')}` (that test followed by the missed test: "
+                         f"{'passes' if b.get('enabler_test_alone_passes') else 'fails'}).")
+            ens = b.get("enabler_test")
+            if ens:
+                L += ["", f"`{ens}` in each pair's scenario (its outcome in the scenario's full run; selected by ValueRTS "
+                      "or not):", ""]
+                for r in recs:
+                    d = os.path.join(PL.WORK, "b1", r["pair"][:12])
+                    oc = (PL.jload(os.path.join(d, f"{r['scenario']}_outcomes.json")) or {}).get(ens)
+                    sel = (PL.jload(os.path.join(d, f"{r['scenario']}_selections.json")) or {}).get("proviso")
+                    outs = PL.jload(os.path.join(d, f"{r['scenario']}_outcomes.json")) or {}
+                    fe = outs.get(ens.split("::", 1)[0])
+                    what = (f"not run: its file `{ens.split('::', 1)[0]}` failed as a whole (did not collect)"
+                            if oc is None and fe is not None and not fe[0] else f"outcome {oc}")
+                    L.append(f"- {r['pair'][:12]} {r['scenario']}: {what}; ValueRTS selects it: "
+                             f"{'full suite' if sel is None else ens in set(sel)}")
+        L.append("")
     out = os.path.join(RES_DIR(), f"MISS_DIAGNOSIS_{name.upper()}.md")
     open(out, "w").write("\n".join(L) + "\n")
     print(out)
