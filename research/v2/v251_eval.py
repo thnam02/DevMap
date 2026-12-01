@@ -99,11 +99,11 @@ def select_b1(tag, name):
                   key=lambda r: r.get("rank", 0))
     for k, r in enumerate(rows):
         f = os.path.join(out, f"{r['id'][:12]}.json")
-        if os.path.exists(f):
-            continue
+        mp, kind = _map_of(name, r, redo)
+        if os.path.exists(f) and json.load(open(f)).get("map") == kind:
+            continue   # a record on a stored map is redone once the pair has its v2.5 redo map
         RS.wait_load(r["id"])
         p, c = r["parent"], r["id"]
-        mp, kind = _map_of(name, r, redo)
         cov = PL.jload(mp)
         res = {"id": c, "tag": tag, "map": kind, "map_path": os.path.relpath(mp, PL.BASE_WORK)}
         if not cov or (cov.get("__base__") or {}).get("commit") != p:
