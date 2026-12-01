@@ -58,17 +58,17 @@
  {
   "benchmark": "B1",
   "item": "sphinx",
-  "done": 3,
+  "done": 12,
   "total": 50,
-  "status": "running (v2.5)",
-  "hours_left": 3.5
+  "status": "running (v2.5.1)",
+  "hours_left": 2.7
  },
  {
   "benchmark": "B1",
   "item": "xarray",
   "done": 0,
   "total": 50,
-  "status": "queued (v2.5, after B1 sympy)",
+  "status": "queued (v2.5.1, after B1 sympy)",
   "hours_left": 21.2
  },
  {
@@ -76,7 +76,7 @@
   "item": "dask",
   "done": 0,
   "total": 50,
-  "status": "queued (v2.5, after B1 sympy)",
+  "status": "queued (v2.5.1, after B1 sympy)",
   "hours_left": 29.8
  },
  {
@@ -84,7 +84,7 @@
   "item": "sqlalchemy",
   "done": 0,
   "total": 50,
-  "status": "queued (v2.5, after B1 sympy)",
+  "status": "queued (v2.5.1, after B1 sympy)",
   "hours_left": 37.6
  },
  {
@@ -100,7 +100,7 @@
   "item": "reversed SWE-bench fixes",
   "done": 352,
   "total": 377,
-  "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5, 3600 s limit, main slice after B1 sqlalchemy), 60 held (81 skip)",
+  "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5.1, 3600 s limit, main slice after B1 sqlalchemy), 60 held (81 skip)",
   "hours_left": 10.4
  },
  {
@@ -124,59 +124,59 @@
   "item": "ablation from saved maps",
   "done": 356,
   "total": 600,
-  "status": "queued (v2.3.2 maps; sympy next; no v2.5 ablation)",
+  "status": "queued (v2.3.2 maps; sympy next; no v2.5.1 ablation)",
   "hours_left": null
  },
  {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "pvlib",
-  "done": 50,
-  "total": 50,
-  "status": "done",
-  "hours_left": 0.0
- },
- {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
-  "item": "pygments",
-  "done": 52,
-  "total": 52,
-  "status": "done",
-  "hours_left": 0.0
- },
- {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
-  "item": "loguru",
-  "done": 50,
-  "total": 50,
-  "status": "done",
-  "hours_left": 0.0
- },
- {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
-  "item": "datasette",
-  "done": 52,
-  "total": 52,
-  "status": "done",
-  "hours_left": 0.0
- },
- {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
-  "item": "sqlglot",
-  "done": 52,
-  "total": 52,
-  "status": "done",
-  "hours_left": 0.0
- },
- {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
-  "item": "pylint",
-  "done": 43,
+  "done": 0,
   "total": 50,
   "status": "queued (side slice; timing not for overhead)",
-  "hours_left": 0.2
+  "hours_left": 1.5
  },
  {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
+  "item": "pygments",
+  "done": 0,
+  "total": 52,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 7.2
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
+  "item": "loguru",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 1.1
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
+  "item": "datasette",
+  "done": 27,
+  "total": 52,
+  "status": "running (side slice; timing not for overhead)",
+  "hours_left": 1.0
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
+  "item": "sqlglot",
+  "done": 0,
+  "total": 52,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 3.7
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
+  "item": "pylint",
+  "done": 0,
+  "total": 50,
+  "status": "queued (side slice; timing not for overhead)",
+  "hours_left": 2.8
+ },
+ {
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "seaborn",
   "done": 0,
   "total": 50,
@@ -184,7 +184,7 @@
   "hours_left": 4.0
  },
  {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1)",
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "sympy",
   "done": 0,
   "total": 50,
@@ -192,7 +192,7 @@
   "hours_left": 11.0
  },
  {
-  "benchmark": "Phase 2: ValueRTS-only redo on v2.5 (B1b)",
+  "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1b)",
   "item": "b1b",
   "done": 0,
   "total": 270,
