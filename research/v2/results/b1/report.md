@@ -1,6 +1,6 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sqlglot map 52; sympy plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 30; sqlglot map 52; sympy plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -11,6 +11,8 @@
 Proviso: proviso-v2.3.2 (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
+
+Recorder stalls (recwatch): 1; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 ### Scenario S (behaviour change): 52 pairs, 6 break a test; flaky failures dropped 0, flaky at parent 0
 
@@ -57,6 +59,8 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a
 Proviso: commit 9e6e45f6da7b (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['07ac6be4b356a695'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 ### Scenario S (behaviour change): 50 pairs, 5 break a test; flaky failures dropped 23, flaky at parent 3
 
@@ -106,6 +110,8 @@ Proviso: proviso-v2.3.2 (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22c8d188e303cdb'].
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 ### Scenario S (behaviour change): 50 pairs, 14 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
@@ -151,6 +157,8 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['a22
 Proviso: commit 9e6e45f6da7b (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1d39129f10abf7'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 ### Scenario S (behaviour change): 52 pairs, 8 break a test; flaky failures dropped 0, flaky at parent 0
 
@@ -200,6 +208,8 @@ Proviso: proviso-v2.3.2 (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['bb3742ef662846f2'].
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 ### Scenario S (behaviour change): 50 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
@@ -246,6 +256,8 @@ Proviso: proviso-v2.3.2 (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e500703d5bb7602e'].
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 ### Scenario S (behaviour change): 50 pairs, 9 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
@@ -286,11 +298,51 @@ Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e50
 |---|---|---|---|---|---|
 | 283.9 | 129.0 | 4.2 / 1.4 | 447.4 | 278.8 | 1.3 |
 
+## sphinx
+
+Proviso: proviso-v2.5.1 (30 pairs).
+
+Pairs: 30 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['07322e6247b0029e'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+### Scenario S (behaviour change): 30 pairs, 7 break a test; flaky failures dropped 1, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 30 | 0/7 | 0/122 | 28/28 | 0.0 | 100.0 | 100.0 | 6.7 | 0 |
+| namerts | 30 | 2/7 | 2/122 | 10/28 | 1552.0 | 32.4 | 62.0 | 54.5 | 0 |
+| proviso | 30 | 2/7 | 2/122 | 25/28 | 2062.0 | 11.2 | 20.9 | 60.7 | 3 |
+| run_all | 30 | 0/7 | 0/122 | 28/28 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 3 | 0/0 | 0/0 | 0/3 | 2280 | 2.1 | 1.8 | 99.0 | 0 |
+| testmon | 30 | 2/7 | 4/122 | 11/28 | 1887.5 | 14.8 | 22.0 | 61.2 | 0 |
+| traditional | 30 | 0/7 | 0/122 | 28/28 | 0.0 | 100.0 | 100.0 | 9.1 | 27 |
+
+### Scenario F (full commit): 30 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 30 | 0/0 | 0/0 | 28/28 | 0.0 | 100.0 | 100.0 | 3.3 | 0 |
+| namerts | 30 | 0/0 | 0/0 | 10/28 | 1552.0 | 32.5 | 62.0 | 54.0 | 0 |
+| proviso | 30 | 0/0 | 0/0 | 25/28 | 2058.5 | 11.2 | 20.9 | 59.7 | 3 |
+| run_all | 30 | 0/0 | 0/0 | 28/28 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 3 | 0/0 | 0/0 | 0/3 | 2280 | 2.1 | 1.8 | 99.0 | 0 |
+| testmon | 30 | 0/0 | 0/0 | 13/28 | 1887.5 | 16.5 | 22.3 | 59.9 | 0 |
+| traditional | 30 | 0/0 | 0/0 | 28/28 | 0.0 | 100.0 | 100.0 | 8.2 | 27 |
+
+### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 94.9 | 67.0 | 9.9 / 1.7 | 183.8 | 108.8 | 2.4 |
+
 ## sqlglot
 
 Proviso: commit 9e6e45f6da7b (52 pairs).
 
 Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1d39129f10abf7'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 ### Scenario S (behaviour change): 52 pairs, 15 break a test; flaky failures dropped 0, flaky at parent 0
 
@@ -339,6 +391,8 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['7c1
 Proviso: proviso-v2.3.2 (50 pairs).
 
 Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['3e9a6f03c1f6e29e'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 ### Scenario S (behaviour change): 50 pairs, 17 break a test; flaky failures dropped 0, flaky at parent 0
 
