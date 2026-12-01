@@ -22,6 +22,33 @@ import rescore_v232 as RS  # noqa: E402
 from v251_eval import NEW, OLD, OUT, PROJECTS, RES  # noqa: E402
 
 LABEL = {NEW: "v2.5.1 (6de5486)", OLD: "v2.5 (91cdb64)", "v232w": "v2.3.2"}
+
+# Names checked by hand (2026-12-01) where the trace above records none: the trace lists a test file's helper links only
+# when the file's own names match no changed value, so a test file that names the class itself and gets the attribute
+# name from a helper shows no link. Sources: the v2.5/v2.5.1 records, both maps, DATASETTE_V25.md Q2/Q4, the pair's commit.
+HAND = {
+    "after1": [
+        "- **e1a4e03635 S (92 tests):** the testimports and clsnames rules. `tests/conftest.py` imports `Event` from "
+        "`datasette.events` and subclasses it (`class OneEvent(Event)`); the changed values are the `Event` subclasses' "
+        "`__init__` and `__dataclass_fields__`. `Event` is imported, not bound by conftest, so v2.5.1 keeps it; its record "
+        "links `tests/conftest.py`: `Event` for 33 test files (DATASETTE_V25.md Q4).",
+        "- **d334539a1e (223 tests):** 220 through `tests/conftest.py`: `from datasette.plugins import pm` and `pm.register(...)`, "
+        "a real use of the package; 3 from a map difference (DATASETTE_V25.md Q4).",
+        "- **df4c0fde0f and e429bd2efa (1 test each, `tests/test_html.py::test_sql_time_limit`):** a recording difference, no "
+        "helper name. In the stored map (v2.3.2's) the test's recording failed (`ok` false, 55 functions); in the v2.5 redo "
+        "map it records 246 and 224 functions, including the changed one (`datasette/utils/asgi.py:113`, "
+        "`datasette/views/database.py:707`).",
+        "- **a8e13cc489 (1 test):** unrecorded in the v2.5 redo map, so always selected (DATASETTE_V25.md Q2).",
+    ],
+    "after3": [
+        "- **pygments, all 10 items:** the changed values are lexer classes' `tokens` (e.g. `MatlabLexer.tokens`, "
+        "`CLexer.tokens`). The dropped tests run or name the lexer class, and the attribute name `tokens` came only from "
+        "`tests/conftest.py`, where it is conftest's own parameter and local variable (`_prettyprint_tokens(cls, tokens)`, "
+        "`tokens = list(lexer.get_tokens(...))`). None of the dropped test files names `tokens` itself (checked at the "
+        "pair's commit for `test_markup.py`). v2.5.1 no longer counts it. Where the trace did record a link, it is the same: "
+        "`tests/conftest.py`: tokens.",
+    ],
+}
 PART1 = {"pydata__xarray-4758": "xarray/tests/test_missing.py",
          "pydata__xarray-4911": "xarray/tests/test_duck_array_ops.py::test_docs"}
 _MT: dict = {}
@@ -210,6 +237,7 @@ def write():
         L.append(f"| {d['id'][:10]} | {d['sc']} | {d['pct'].get('v232w')} | {d['pct'][OLD]} | {d['pct'][NEW]} | {len(d['extra_232'])} | "
                  f"{why} | {', '.join('`' + k + '`' for k in d['keys'][:4])}{' ...' if len(d['keys']) > 4 else ''} |")
     L.append("")
+    L += ["The name behind each, checked by hand:", ""] + HAND["after1"] + [""]
     # ---------------------------------------------------------------------------------------- 2. xarray
     L += ["## 2. The two xarray cases (B1b)", "",
           "Universe here: the map universe, as in gaps_eval (its 14 tests of test_missing.py).", "",
@@ -265,7 +293,7 @@ def write():
     by = collections.defaultdict(list)
     for d in ds:
         by[(d["kind"], d["proj"] if d["kind"] == "b1" else "all repositories")].append(d)
-    identical = {}
+    identical, setinfo = {}, {}
     for (k, p), xs in sorted(by.items()):
         o = [d for d in xs if "error" not in d]
         eq = sum(d["rel"] == "equal" for d in o)
@@ -273,6 +301,8 @@ def write():
         drops = [len(d["dropped"]) for d in o if d["rel"] == "subset"] or [0]
         maps = collections.Counter(d["map"] for d in o)
         identical[(k, p)] = eq == len(xs)
+        setinfo[f"{k} {p}"] = {"identical": eq == len(xs), "items": len(xs), "equal": eq, "subset": sub,
+                               "maps": dict(maps), "on_stored_map": sorted({d["id"] for d in o if d["map"] == "stored"})}
         L.append(f"| {k} | {p} | {len(xs)} | {eq} | {sub} | {sum(d['rel'].startswith('NOT') for d in o)} | {len(xs) - len(o)} | "
                  f"{', '.join(f'{m} {n}' for m, n in sorted(maps.items()))} | {statistics.median(drops)} | {max(drops)} |")
     L.append("")
@@ -285,6 +315,7 @@ def write():
                      f"({d['pct'][OLD]}% -> {d['pct'][NEW]}% of tests); "
                      + ("; ".join(f"`{g}`: {n} ({c} test files)" for (g, n), c in nm.most_common(3)) or "no helper link recorded"))
         L.append("")
+        L += ["Checked by hand:", ""] + HAND["after3"] + [""]
     # ---------------------------------------------------------------------------------------- 4. medians
     L += ["## 4. The paper's medians, per project, on the same universe", "",
           "% tests / % time, median over the project's items; full suite: items that select every test.", "",
@@ -338,5 +369,9 @@ def write():
             f"- 5 (no-change values): {'0' if verdict['5'] else 'NOT clean'}.", ""]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w").write("\n".join(head + summ + L[4:]) + "\n")
+    # sidecar for vo_report.py: which sets are identical at 2.5.1, on which maps (items on a stored map are rechecked
+    # on their v2.5 redo map once it exists)
+    json.dump({"written": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "new": "6de5486", "old": "91cdb64",
+               "sets": setinfo}, open(os.path.join(os.path.dirname(OUT), "identical-2.5.1.json"), "w"), indent=1)
     print("\n".join(summ))
     print(f"written {OUT} in {round(time.time() - t0)} s; items {len(ds)}")
