@@ -273,6 +273,19 @@ def _files(ns):
     return {n.split("::", 1)[0] for n in ns}
 
 
+def _stall_line(name, rs):
+    """(2026-12-01) The project's recorder stalls (recwatch) and its pairs marked "recorder stalled"."""
+    try:
+        import recwatch
+        n = recwatch.counts().get(name, 0)
+    except Exception:  # noqa: BLE001
+        n = 0
+    marked = sum(r.get("status") == "recorder stalled" for r in rs)
+    retried = sum(bool(r.get("recorder_stalls")) for r in rs if r.get("status") == "ok")
+    return (f"Recorder stalls (recwatch): {n}; pairs marked recorder stalled: {marked}; pairs whose recording was "
+            f"retried after a stall: {retried} (their timing is not used for overhead).")
+
+
 def _timed(fn, *a):
     t = time.time()
     v = fn(*a)
@@ -634,6 +647,9 @@ def run_pair(p, c, info, i):
            "test_files": len(test_files), "collect_errors": len(broken), "collect_error_files": sorted(broken)[:20], "universe": len(universe), "universe_s": round(sum(plain.get(n, 0)
                                                                                            for n in universe), 2),
            "record_s": record_s, **asset_s, "tools_available": avail}
+    if PL.LAST_STALLS[0]:   # (2026-12-01) recwatch: the recording stalled once and was retried
+        row["recorder_stalls"] = PL.LAST_STALLS[0]
+        row["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
     try:
         row["S"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "S", d, missing)
         if FULL:
@@ -742,7 +758,8 @@ def worker(i, n, limit, want):
         try:
             r = run_pair(p, c, info, i)
         except Exception as e:  # noqa: BLE001
-            r = {"status": "error", "error": repr(e)[:500]}
+            r = {"status": "recorder stalled", "why": str(e)[:500]} if type(e).__name__ == "RecorderStalled" else \
+                {"status": "error", "error": repr(e)[:500]}
         secs = round(time.time() - t, 1)
         r["cleanup"] = cleanup_after_pair(i, tmp)
         r = {"id": c, "parent": p, "rank": k, **{kk: v for kk, v in info.items() if not kk.startswith("namerts_")},
@@ -822,7 +839,8 @@ def report(names):
         lines += [f"## {name}", "", "Proviso: " + ", ".join(f"{k} ({v} pairs)" for k, v in sorted(vers.items())) + ".", "",
                   f"Pairs: {len(ok)} ok, {sum(r.get('status') == 'skip' for r in rs)} skipped "
                   f"(do not build here), {sum(r.get('status') == 'error' for r in rs)} errors. Environment hashes: "
-                  f"{sorted({r['env']['hash'] for r in rs if 'env' in r})}.", ""]
+                  f"{sorted({r['env']['hash'] for r in rs if 'env' in r})}.", "",
+                  _stall_line(name, rs), ""]
         for sc in ("S", "F"):
             have = [r for r in ok if sc in r and not r[sc].get("timeout")]
             if not have:
@@ -857,7 +875,7 @@ def report(names):
         lines += ["### Overhead (seconds, median over ok pairs)", "",
                   "| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | "
                   "NameRTS init | TDAD index |", "|---|---|---|---|---|---|",
-                  f"| {_med(r['base_s'] for r in ok)} | {_med(r['record_s'] for r in ok)} | "
+                  f"| {_med(r['base_s'] for r in ok)} | {_med(r['record_s'] for r in ok if not r.get('recorder_stalls'))} | "
                   f"{_med(r['S']['tools']['proviso'].get('selection_cold_s') for r in ok if 'tools' in r.get('S', {}))} / "
                   f"{_med(r['S']['tools']['proviso'].get('selection_s') for r in ok if 'tools' in r.get('S', {}))} | "
                   f"{_med(r.get('testmon_record_s') for r in ok)} | {_med(r.get('namerts_init_s') for r in ok)} | "
