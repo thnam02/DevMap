@@ -276,9 +276,14 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
         rows = rows[:int(first)]
     out_dir = os.path.join(b1.res(), f"valuerts-{tag}")
     done = _done(out_dir)
+    import pairclean as PC   # (2026-12-01) per-pair cleanup and the disk pause, as B1
+    tmp = PC.lane_tmpdir(f"vo-{name}")
+    trees = [os.path.join(PL.WORK, "trees", f"vo{s}-{tag}") for s in ("", "-nr", "-ek", "-tdad")]
     for r in rows:
         if r["id"] in done:
             continue
+        PC.wait_disk()
+        PC.clean(tmp, trees)
         _gate(f"valuerts_only {name} {r['id'][:10]}")
         t0 = time.time()
         p, c = r["parent"], r["id"]
@@ -330,6 +335,7 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
         new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
+        new["cleanup"] = PC.clean(tmp, [])
         _write(out_dir, new)
         print(time.strftime("%H:%M:%S"), name, c[:10],
               {sc: (new[sc]["tools"]["proviso"]["selected"], len(new[sc]["tools"]["proviso"]["missed"]),
@@ -351,10 +357,14 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
     elif first:
         rows = rows[:int(first)]
     out_dir = os.path.join(B.OUT, f"valuerts-{tag}")
+    import pairclean as PC   # (2026-12-01) per-pair cleanup and the disk pause, as B1
+    tmp = PC.lane_tmpdir("vo-b1b")
     done = _done(out_dir)
     for r in rows:
         if r["id"] in done:
             continue
+        PC.wait_disk()
+        PC.clean(tmp, [os.path.join(PL.WORK, "trees", f"vo{s}-{tag}") for s in ("", "-nr", "-ek", "-tdad")] if PL.WORK else [])
         _gate(f"valuerts_only b1b {r['id']}")
         t0 = time.time()
         x, repo = meta[r["id"]], r["repo"]
@@ -402,6 +412,7 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
         new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
+        new["cleanup"] = PC.clean(tmp, [])
         _write(out_dir, new)
         print(time.strftime("%H:%M:%S"), r["id"], new["R"]["tools"]["proviso"]["selected"],
               len(new["R"]["tools"]["proviso"]["missed"]),
