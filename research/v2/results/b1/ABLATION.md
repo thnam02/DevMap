@@ -1,5 +1,7 @@
 # RQ2 ablation in B1: how the rows are produced
 
+> **v2.3.2, not used for the paper's RQ2 table.** The tools `proviso-<variant>` in the B1 rows were selected with v2.3.2 on the v2.3.2 maps. The runner was stopped on 2026-12-01 before its next item (sympy and the projects after it not done); the rows are kept as they are. The RQ2 table comes from the v2.5.1 ablation: `research/v2/abl251.py`, results/b1/<project>/ablation-v2.5.1.jsonl, results/b1/ABLATION_V251.md.
+
 B1 itself runs without `B1_ABLATE` (decision of 2026-11-27: no inline ablation). Every pair's map stays on disk
 (`$PROVISO_WORK/<project>/b1/<pair>/covmap.json`, with `base_outcomes.json`). The ablation is added afterwards,
 selection only, by `research/v2/b1_ablate_rows.py`, as a low-priority job that runs only while B1b has yielded the CPU
