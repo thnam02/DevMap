@@ -1,6 +1,6 @@
 # Maps recorded while /dev/shm was filling (2026-12-01)
 
-Written 2026-12-01 10:43Z by `research/v2/shm_window.py`.
+Written 2026-12-01 11:53Z by `research/v2/shm_window.py`.
 
 ## The window
 
@@ -107,6 +107,10 @@ Every pair below: the old row (map recorded in the window) and the new row (map 
 | datasette d2098e9f84f3 | F | 206 -> 206 | 0 -> 0 | 206 -> 206 | same |
 | datasette daf1989ebe95 | S | 1988 -> 2697 | 0 -> 0 | 2697 -> 2697 | CHANGED |
 | datasette daf1989ebe95 | F | 2697 -> 2697 | 0 -> 0 | 2697 -> 2697 | same |
+| sympy cf7fec37fe80 | S | 10 -> 10 | 0 -> 0 | 8 -> 8 | same |
+| sympy cf7fec37fe80 | F | 81 -> 81 | 0 -> 0 | 79 -> 79 | same |
+| sympy d10bf4a174b2 | S | 635 -> 634 | 0 -> 0 | 13361 -> 13361 | CHANGED |
+| sympy d10bf4a174b2 | F | 730 -> 729 | 0 -> 0 | 13361 -> 13361 | CHANGED |
 | sphinx 046151a2d5ae | S | 0 -> 0 | 0 -> 0 | 0 -> 0 | same |
 | sphinx 046151a2d5ae | F | 429 -> 429 | 0 -> 0 | 429 -> 429 | same |
 | sphinx 10a7a6c56919 | S | 302 -> 302 | 0 -> 0 | 2330 -> 2330 | same |
