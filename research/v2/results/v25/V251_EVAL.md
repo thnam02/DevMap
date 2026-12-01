@@ -1,0 +1,150 @@
+# v2.5.1 (6de5486) against v2.5 (91cdb64) and v2.3.2: selection only
+
+Written 2026-12-01 00:43Z by `research/v2/v251_eval.py write` (`v251_write.py`). v2.5.1 makes one change in `src/dc_engine/impact.py`: the names an imported test-side file binds itself (a `def`, a class, an assignment, a parameter) no longer count as reads of the package (`PROVISO_OFF=helpernames` restores 2.5). Both commits selected on the same map, each from its own checkout and its own tree and cache: a B1 pair's v2.5 redo map where the ValueRTS-only redo has a row for it, else its stored map; a B1b instance's stored map. v2.3.2: its offline selection on the stored map (rescore_v232, whole-file entries kept). Scoring, the same for all three: the plain-run universe; whole-file entries expanded; universe tests the map lacks count as selected; tests of edited test files added (F).
+
+## Verdict
+
+- 1 (datasette): no failing test lost; table in section 1.
+- 2 (xarray-4758, xarray-4911): ok.
+- 3 (equal or subset; failing tests lost against v2.5 and v2.3.2): clean.
+- 4 (per-project medians): the table in section 4.
+- 5 (no-change values): 0.
+
+Items scored: 1066 (796 B1 pair-scenarios, 270 B1b instances); errors: 0.
+
+## 1. datasette, all pairs
+
+| Scenario | Version | Median % tests | Mean % tests | Median % time | Mean % time | Full suite |
+|---|---|---|---|---|---|---|
+| S | v2.3.2 | 28.8 | 40.4 | 63.7 | 58.1 | 6 of 52 |
+| S | v2.5 (91cdb64) | 57.2 | 43.8 | 86.6 | 60.8 | 9 of 52 |
+| S | v2.5.1 (6de5486) | 28.8 | 40.4 | 63.7 | 58.1 | 6 of 52 |
+| F | v2.3.2 | 46.5 | 44.4 | 76.7 | 60.6 | 10 of 52 |
+| F | v2.5 (91cdb64) | 58.6 | 47.8 | 90.6 | 63.2 | 13 of 52 |
+| F | v2.5.1 (6de5486) | 46.5 | 44.3 | 76.7 | 60.6 | 10 of 52 |
+
+Pair-scenarios where v2.5.1 still selects tests v2.3.2 does not: 9 of 104.
+
+| Pair | Sc | v2.3.2 % tests | v2.5 | v2.5.1 | Tests beyond v2.3.2 | Name behind them (test-side file: names, test files linked) | Changed values |
+|---|---|---|---|---|---|---|---|
+| a8e13cc489 | F | 1.55 | 1.58 | 1.58 | 1 | always selected in that map: 1 |  |
+| a8e13cc489 | S | 0.42 | 0.46 | 0.46 | 1 | always selected in that map: 1 |  |
+| d334539a1e | F | 90.79 | 100.0 | 100.0 | 223 | `tests/conftest.py`: pm (10 test files) | `datasette.app:DEFAULT_PLUGINS`, `datasette.app:pm`, `datasette.cli:pm`, `datasette.plugins:DEFAULT_PLUGINS` ... |
+| d334539a1e | S | 90.79 | 100.0 | 100.0 | 223 | `tests/conftest.py`: pm (10 test files) | `datasette.app:DEFAULT_PLUGINS`, `datasette.app:pm`, `datasette.cli:pm`, `datasette.plugins:DEFAULT_PLUGINS` ... |
+| df4c0fde0f | F | 63.25 | 63.29 | 63.29 | 1 | no test-side helper link: the test files' own names, or recorded code | `datasette.utils.asgi:_RequestHeaders`, `datasette.utils.asgi:_RequestHeaders.__contains__`, `datasette.utils.asgi:_RequestHeaders.__getitem__`, `datasette.utils.asgi:_RequestHeaders.__mro__` ... |
+| df4c0fde0f | S | 62.91 | 62.95 | 62.95 | 1 | no test-side helper link: the test files' own names, or recorded code | `datasette.utils.asgi:_RequestHeaders`, `datasette.utils.asgi:_RequestHeaders.__contains__`, `datasette.utils.asgi:_RequestHeaders.__getitem__`, `datasette.utils.asgi:_RequestHeaders.__mro__` ... |
+| e1a4e03635 | S | 58.02 | 61.25 | 61.25 | 92 | no test-side helper link: the test files' own names, or recorded code | `datasette.events:AlterTableEvent.__dataclass_fields__`, `datasette.events:AlterTableEvent.__init__`, `datasette.events:CreateTableEvent.__dataclass_fields__`, `datasette.events:CreateTableEvent.__init__` ... |
+| e429bd2efa | F | 6.71 | 6.75 | 6.75 | 1 | no test-side helper link: the test files' own names, or recorded code |  |
+| e429bd2efa | S | 6.71 | 6.75 | 6.75 | 1 | no test-side helper link: the test files' own names, or recorded code |  |
+
+The name behind each, checked by hand:
+
+- **e1a4e03635 S (92 tests):** the testimports and clsnames rules. `tests/conftest.py` imports `Event` from `datasette.events` and subclasses it (`class OneEvent(Event)`); the changed values are the `Event` subclasses' `__init__` and `__dataclass_fields__`. `Event` is imported, not bound by conftest, so v2.5.1 keeps it; its record links `tests/conftest.py`: `Event` for 33 test files (DATASETTE_V25.md Q4).
+- **d334539a1e (223 tests):** 220 through `tests/conftest.py`: `from datasette.plugins import pm` and `pm.register(...)`, a real use of the package; 3 from a map difference (DATASETTE_V25.md Q4).
+- **df4c0fde0f and e429bd2efa (1 test each, `tests/test_html.py::test_sql_time_limit`):** a recording difference, no helper name. In the stored map (v2.3.2's) the test's recording failed (`ok` false, 55 functions); in the v2.5 redo map it records 246 and 224 functions, including the changed one (`datasette/utils/asgi.py:113`, `datasette/views/database.py:707`).
+- **a8e13cc489 (1 test):** unrecorded in the v2.5 redo map, so always selected (DATASETTE_V25.md Q2).
+
+## 2. The two xarray cases (B1b)
+
+Universe here: the map universe, as in gaps_eval (its 14 tests of test_missing.py).
+
+| Instance | Target | v2.5 | v2.5.1 | Check |
+|---|---|---|---|---|
+| pydata__xarray-4758 | `xarray/tests/test_missing.py` (14 tests) | 14 of 14 | 14 of 14 | ok |
+| pydata__xarray-4911 | `xarray/tests/test_duck_array_ops.py::test_docs` (1 tests) | 1 of 1 | 1 of 1 | ok |
+
+## 3. Every item: v2.5.1 against v2.5
+
+**Items where v2.5.1's selection is not equal to or a subset of v2.5's: 0.**
+**Failing tests lost against v2.5: 0.**
+**Failing tests lost against v2.3.2 (1066 items with a v2.3.2 selection): 0.**
+
+| Set | Project | Items | Equal | Subset (smaller) | Not a subset | Errors | Selection on | Median tests dropped (raw) | Max |
+|---|---|---|---|---|---|---|---|---|---|
+| b1 | datasette | 104 | 98 | 6 | 0 | 0 | v2.5 redo 104 | 2000.0 | 2000 |
+| b1 | loguru | 100 | 100 | 0 | 0 | 0 | v2.5 redo 100 | 0 | 0 |
+| b1 | pvlib | 100 | 100 | 0 | 0 | 0 | v2.5 redo 100 | 0 | 0 |
+| b1 | pygments | 104 | 94 | 10 | 0 | 0 | v2.5 redo 104 | 684.0 | 884 |
+| b1 | pylint | 100 | 100 | 0 | 0 | 0 | stored 14, v2.5 redo 86 | 0 | 0 |
+| b1 | seaborn | 100 | 100 | 0 | 0 | 0 | stored 100 | 0 | 0 |
+| b1 | sqlglot | 104 | 104 | 0 | 0 | 0 | v2.5 redo 104 | 0 | 0 |
+| b1 | sympy | 84 | 84 | 0 | 0 | 0 | stored 84 | 0 | 0 |
+| b1b | all repositories | 270 | 270 | 0 | 0 | 0 | stored 270 | 0 | 0 |
+
+Items where v2.5.1 selects fewer (the helper names behind the dropped tests, from v2.5's record):
+
+- b1 datasette 2eb2571fee3d F: 2695 -> 532 raw (100.0% -> 19.72% of tests); `tests/fixtures.py`: cli (60 test files)
+- b1 datasette 2eb2571fee3d S: 2695 -> 532 raw (100.0% -> 19.72% of tests); `tests/fixtures.py`: cli (60 test files)
+- b1 datasette 5e7cdaabbdda F: 2547 -> 517 raw (100.0% -> 20.28% of tests); `tests/fixtures.py`: cli (59 test files)
+- b1 datasette 5e7cdaabbdda S: 2547 -> 517 raw (100.0% -> 20.28% of tests); `tests/fixtures.py`: cli (59 test files)
+- b1 datasette aa8c2e36f73b F: 2840 -> 2259 raw (100.0% -> 79.51% of tests); `tests/fixtures.py`: cli (25 test files)
+- b1 datasette aa8c2e36f73b S: 2840 -> 2259 raw (100.0% -> 79.51% of tests); `tests/fixtures.py`: cli (25 test files)
+- b1 pygments 312dd03fafbb F: 46 -> 44 raw (13.78% -> 13.74% of tests); no helper link recorded
+- b1 pygments 312dd03fafbb S: 44 -> 42 raw (0.83% -> 0.79% of tests); no helper link recorded
+- b1 pygments 857e46ae5bf7 F: 720 -> 37 raw (13.61% -> 0.7% of tests); no helper link recorded
+- b1 pygments 857e46ae5bf7 S: 717 -> 33 raw (13.55% -> 0.62% of tests); no helper link recorded
+- b1 pygments 8cc5e980a06f F: 1075 -> 391 raw (20.28% -> 7.38% of tests); no helper link recorded
+- b1 pygments 8cc5e980a06f S: 1075 -> 391 raw (20.28% -> 7.38% of tests); no helper link recorded
+- b1 pygments bd225771e856 F: 3771 -> 2887 raw (70.63% -> 54.07% of tests); no helper link recorded
+- b1 pygments bd225771e856 S: 3771 -> 2887 raw (70.63% -> 54.07% of tests); no helper link recorded
+- b1 pygments fa42af4eba48 F: 824 -> 140 raw (15.56% -> 2.64% of tests); no helper link recorded
+- b1 pygments fa42af4eba48 S: 824 -> 140 raw (15.56% -> 2.64% of tests); no helper link recorded
+
+Checked by hand:
+
+- **pygments, all 10 items:** the changed values are lexer classes' `tokens` (e.g. `MatlabLexer.tokens`, `CLexer.tokens`). The dropped tests run or name the lexer class, and the attribute name `tokens` came only from `tests/conftest.py`, where it is conftest's own parameter and local variable (`_prettyprint_tokens(cls, tokens)`, `tokens = list(lexer.get_tokens(...))`). None of the dropped test files names `tokens` itself (checked at the pair's commit for `test_markup.py`). v2.5.1 no longer counts it. Where the trace did record a link, it is the same: `tests/conftest.py`: tokens.
+
+## 4. The paper's medians, per project, on the same universe
+
+% tests / % time, median over the project's items; full suite: items that select every test.
+
+| Set | Project | Sc | Items | v2.3.2 | v2.5 (91cdb64) | v2.5.1 (6de5486) | Full suite v2.3.2 / v2.5 / v2.5.1 |
+|---|---|---|---|---|---|---|---|
+| b1 | sqlglot | F | 52 | 16.4 / 78.2 | 21.6 / 71.7 | 21.6 / 71.7 | 10 / 10 / 10 |
+| b1 | sqlglot | S | 52 | 12.3 / 74.5 | 15.5 / 70.9 | 15.5 / 70.9 | 10 / 10 / 10 |
+| b1 | pygments | F | 52 | 0.5 / 2.2 | 0.5 / 2.2 | 0.5 / 2.2 | 6 / 6 / 6 |
+| b1 | pygments | S | 52 | 0.3 / 1.9 | 0.3 / 1.9 | 0.3 / 1.9 | 1 / 1 / 1 |
+| b1 | datasette | F | 52 | 46.5 / 76.7 | 58.6 / 90.6 | 46.5 / 76.7 | 10 / 13 / 10 |
+| b1 | datasette | S | 52 | 28.8 / 63.7 | 57.2 / 86.6 | 28.8 / 63.7 | 6 / 9 / 6 |
+| b1 | loguru | F | 50 | 15.3 / 43.0 | 14.0 / 36.3 | 14.0 / 36.3 | 12 / 12 / 12 |
+| b1 | loguru | S | 50 | 12.2 / 30.0 | 10.3 / 16.2 | 10.3 / 16.2 | 10 / 10 / 10 |
+| b1 | pvlib | F | 50 | 1.4 / 0.9 | 1.7 / 1.0 | 1.7 / 1.0 | 2 / 2 / 2 |
+| b1 | pvlib | S | 50 | 0.7 / 0.3 | 0.8 / 0.3 | 0.8 / 0.3 | 2 / 2 / 2 |
+| b1 | pylint | F | 50 | 40.6 / 51.3 | 39.0 / 49.3 | 39.0 / 49.3 | 5 / 5 / 5 |
+| b1 | pylint | S | 50 | 10.2 / 28.8 | 8.4 / 19.4 | 8.4 / 19.4 | 5 / 5 / 5 |
+| b1 | seaborn | F | 50 | 25.8 / 25.1 | 25.8 / 25.1 | 25.8 / 25.1 | 3 / 3 / 3 |
+| b1 | seaborn | S | 50 | 10.2 / 12.1 | 10.2 / 12.1 | 10.2 / 12.1 | 3 / 3 / 3 |
+| b1 | sympy | F | 42 | 0.8 / 3.4 | 0.8 / 3.4 | 0.8 / 3.4 | 5 / 5 / 5 |
+| b1 | sympy | S | 42 | 0.8 / 2.9 | 0.8 / 2.9 | 0.8 / 2.9 | 5 / 5 / 5 |
+| b1b | mwaskom__seaborn | R | 21 | 5.5 / 3.8 | 5.5 / 3.8 | 5.5 / 3.8 | 0 / 0 / 0 |
+| b1b | pallets__flask | R | 10 | 49.3 / 87.5 | 4.9 / 74.4 | 4.9 / 74.4 | 4 / 0 / 0 |
+| b1b | pydata__xarray | R | 107 | 7.0 / 14.0 | 4.6 / 11.8 | 4.6 / 11.8 | 21 / 21 / 21 |
+| b1b | pylint-dev__pylint | R | 40 | 85.1 / 99.8 | 100.0 / 100.0 | 100.0 / 100.0 | 12 / 27 / 27 |
+| b1b | pytest-dev__pytest | R | 7 | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 4 / 4 / 4 |
+| b1b | sphinx-doc__sphinx | R | 85 | 35.1 / 90.1 | 8.6 / 35.1 | 8.6 / 35.1 | 1 / 1 / 1 |
+
+## 5. No-change check at 6de5486
+
+One pair per B1 project, at its parent: a comment appended to one package module the snapshot imports; the import-time values the tool reports must be 0 (gaps_eval.py nochange).
+
+| Project | Pair | Edited module | Values reported |
+|---|---|---|---|
+| sqlglot | 7f1cf60c88 | `sqlglot/__init__.py` | 0 |
+| pygments | a43b45dcf0 | `pygments/__init__.py` | 0 |
+| datasette | a8e13cc489 | `datasette/__init__.py` | 0 |
+| loguru | 940b7cfea0 | `loguru/__init__.py` | 0 |
+| pvlib | b4916e11dd | `pvlib/__init__.py` | 0 |
+| pylint | 0a1044b1d0 | `pylint/__init__.py` | 0 |
+| seaborn | 2386036581 | `seaborn/__init__.py` | 0 |
+| sympy | d854b099d0 | `sympy/__init__.py` | 0 |
+
+Values reported: 0.
+
+## Identical at 2.5.1
+
+Sets whose every item has the same raw selection at v2.5.1 as at v2.5:
+
+b1 loguru, b1 pvlib, b1 pylint, b1 seaborn, b1 sqlglot, b1 sympy, b1b all repositories
+
+Sets with a difference: b1 datasette, b1 pygments.
+
