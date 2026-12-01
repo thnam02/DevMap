@@ -58,10 +58,10 @@
  {
   "benchmark": "B1",
   "item": "sphinx",
-  "done": 24,
+  "done": 31,
   "total": 50,
   "status": "running (v2.5.1)",
-  "hours_left": 1.9
+  "hours_left": 1.4
  },
  {
   "benchmark": "B1",
@@ -154,10 +154,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "datasette",
-  "done": 27,
+  "done": 52,
   "total": 52,
-  "status": "running (side slice; timing not for overhead)",
-  "hours_left": 1.0
+  "status": "done",
+  "hours_left": 0.0
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
