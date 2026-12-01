@@ -185,6 +185,8 @@ def write():
           "map at all.", ""]
     # re-recordings
     L += ["## Re-recorded (old rows kept as superseded)", "",
+          "Every pair below: the old row (map recorded in the window) and the new row (map recorded again). The new row "
+          "replaces the old one whatever the result, better or worse; the old row stays in superseded.jsonl.", "",
           "| Pair | Scenario | ValueRTS selected (old -> new) | Missed (old -> new) | Traditional selected | |", "|---|---|---|---|---|---|"]
     for proj, oldf, newf in (("datasette", "valuerts-v2.5.1/superseded.jsonl", "valuerts-v2.5.1/rows.jsonl"),
                              ("sympy", "superseded.jsonl", "rows.w*.jsonl"), ("sphinx", "superseded.jsonl", "rows.w*.jsonl")):
