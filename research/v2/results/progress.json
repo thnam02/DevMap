@@ -58,10 +58,10 @@
  {
   "benchmark": "B1",
   "item": "sphinx",
-  "done": 12,
+  "done": 18,
   "total": 50,
   "status": "running (v2.5.1)",
-  "hours_left": 2.7
+  "hours_left": 2.3
  },
  {
   "benchmark": "B1",
@@ -121,10 +121,10 @@
  },
  {
   "benchmark": "RQ2",
-  "item": "ablation from saved maps",
-  "done": 356,
+  "item": "ablation on v2.5.1 from the v2.5.1 maps",
+  "done": 0,
   "total": 600,
-  "status": "queued (v2.3.2 maps; sympy next; no v2.5.1 ablation)",
+  "status": "queued (side lane step d: after the held-out probe and the redo; per project once its v2.5.1 rows exist)",
   "hours_left": null
  },
  {
