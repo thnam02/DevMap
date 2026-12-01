@@ -215,6 +215,13 @@ def _universe_fields(new, u_old, old_def, u_new, plain):
                               "only_plain_n": len(u_new - u_old)}
 
 
+def _stalled(out_dir, r, tag, e):
+    """(2026-12-01) recwatch: the recording stalled twice: the pair is marked "recorder stalled" and the redo moves on."""
+    _write(out_dir, {"id": r["id"], "status": "recorder stalled", "why": str(e)[:500],
+                     "valuerts_only": {"tag": tag, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}})
+    print(time.strftime("%H:%M:%S"), r["id"][:10], "recorder stalled:", str(e)[:200], flush=True)
+
+
 def _new_map(d, vd, tree, commit, map_from):
     """(new map, record seconds or the redo it was taken from)."""
     if map_from == "stored":   # a logic check only: the stored row's own map
@@ -286,7 +293,13 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)   # the snapshot is taken fresh
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        cov_new, record_s = _new_map(d, vd, tree, p, map_from)
+        try:
+            cov_new, record_s = _new_map(d, vd, tree, p, map_from)
+        except Exception as e:  # noqa: BLE001
+            if type(e).__name__ != "RecorderStalled":
+                raise
+            _stalled(out_dir, r, tag, e)
+            continue
         new, dropped = copy.deepcopy(r), set()
         _universe_fields(new, u_old, old_def, u_new, plain)
         with tempfile.TemporaryDirectory(prefix="vo-assets-") as tmp:
@@ -311,6 +324,9 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, p)
         new["record_s"] = record_s
+        if PL.LAST_STALLS[0] and not map_from:   # (2026-12-01) recwatch: stalled once, retried
+            new["recorder_stalls"] = PL.LAST_STALLS[0]
+            new["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
         new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
@@ -356,7 +372,13 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
-        cov_new, record_s = _new_map(d, vd, tree, f, map_from)
+        try:
+            cov_new, record_s = _new_map(d, vd, tree, f, map_from)
+        except Exception as e:  # noqa: BLE001
+            if type(e).__name__ != "RecorderStalled":
+                raise
+            _stalled(out_dir, r, tag, e)
+            continue
         new = copy.deepcopy(r)
         _universe_fields(new, u_old, old_def, u_new, plain)
         fix = B.source_part(x["patch"])
@@ -374,6 +396,9 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, f)
         new["record_s"] = record_s
+        if PL.LAST_STALLS[0] and not map_from:   # (2026-12-01) recwatch: stalled once, retried
+            new["recorder_stalls"] = PL.LAST_STALLS[0]
+            new["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
         new["format"] = PL.ROW_FORMAT
         new["proviso"] = b1.proviso_version()
         new["valuerts_only"] = _meta(r, tag, dropped, vd, t0, record_s)
