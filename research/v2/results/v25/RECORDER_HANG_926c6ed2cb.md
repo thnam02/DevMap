@@ -74,3 +74,27 @@ Start times are computed from /proc's elapsed time, which runs about 9 minutes b
 
 Raw capture: `~/proviso-logs/hang-926c6ed2cb.json` (not in the repository).
 
+## Tool findings (reported, not fixed)
+
+1. **The recorder's forked workers exit without running the tests' cleanup.** `dc_engine/forkrec.py` ends each forked
+   worker with `os._exit(rc)` after `pytest.main`, which skips the interpreter's exit handlers (`atexit`, finalizers).
+   Temporary files that a test suite removes at interpreter exit are therefore left behind after every recording. Here
+   that was 182,022 entries (13 GB) in datasette's TMPDIR (`/dev/shm/proviso-tmp-datasette`): 69,673
+   `datasette_temp_*.db` with 55,699 `-wal` and 55,699 `-shm` files, from the datasette recordings of 2026-11-30 and
+   2026-12-01 (by hour of last write: 11-30 10h-12h, the v2.5 redo, 7.1 GB; 11-30 16h, 2.0 GB; 12-01 00h-02h, the v2.5.1
+   redo, 3.1 GB). B1's own lane empties each worker's TMPDIR after each pair (`b1.cleanup_after_pair`), which is why the
+   B1 datasette run of 11-28 left nothing; the redo lanes did not, so the files piled up until `/dev/shm` was full.
+   Where else it is easy to measure (2026-12-01 07:50Z): `/tmp` holds 5,518 top-level entries, among them 411
+   `sphinx-err-*.log` and 262 `tmp*-sphinx-imgmath` folders from sphinx's test runs (B1 sphinx, main slice), and 3,499
+   other `tmp*` entries not attributed to a project. The other projects' recordings use `/tmp`, on the results disk
+   (13% used), so they had no effect on memory.
+2. **The recorder waits on its workers with no time limit.** With `PROVISO_RECORD_FILE_TIMEOUT` unset (as for every v2
+   result), the fork server (`forkrec.main`, timeout 0) waits on each worker for as long as it runs, and `record.forked`
+   waits on the fork server's output pipe. A worker that blocks (here three, each waiting on a lock after the filesystem
+   filled) therefore stalls the whole recording, and nothing reports it: the job sat for 4 h 45 min. A file whose
+   worker ends without writing its part (the 12 empty parts here) is left out of the map (`result()` returns `{}` when
+   the timeout setting is off), so its tests are missing from the map rather than marked always.
+
+Harness measures taken (2026-12-01): the recording watchdog (`research/v2/recwatch.py`), per-pair cleanup in every
+recording lane (`research/v2/pairclean.py`), and a disk rule in the guard (`sidewatch2.sh`: /dev/shm, /tmp or the
+results disk above 80% pauses the lanes between items and raises an event).
