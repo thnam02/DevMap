@@ -234,14 +234,24 @@ def _append(name, rec):
 # ------------------------------------------------------------------------------------------------- report
 
 def _cell(recs, sc, key):
-    ents = [(x[sc][key], x["universe"]) for x in recs if sc in x and key in x[sc] and x.get("universe")]
+    ents = [(x[sc][key], x["universe"], x["id"]) for x in recs if sc in x and key in x[sc] and x.get("universe")]
     if not ents:
         return None
+    try:
+        import orderdep as OD
+        wo = [OD.missed_wo("b1", PROJECT[0], i, e.get("missed")) for e, _, i in ents]
+    except ImportError:
+        wo = [e.get("missed") or [] for e, _, _ in ents]
+    ents = [(e, u) for e, u, _ in ents]
     return {"n": len(ents), "pct_tests": statistics.median(100 * e["selected"] / u for e, u in ents),
             "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _ in ents),
             "full": sum(1 for e, u in ents if e.get("full") or e["selected"] >= u),
             "pairs_missed": sum(1 for e, _ in ents if e.get("missed")),
-            "tests_missed": sum(len(e.get("missed") or []) for e, _ in ents)}
+            "tests_missed": sum(len(e.get("missed") or []) for e, _ in ents),
+            "pairs_missed_wo": sum(1 for m in wo if m), "tests_missed_wo": sum(len(m) for m in wo)}
+
+
+PROJECT = [None]   # the project _cell is reporting (for the order-dependent exclusion)
 
 
 def _mpshare():
@@ -272,6 +282,7 @@ def write():
          "For sphinx, xarray, dask and sqlalchemy (run in full on v2.5.1) the `volatile off` row against `all on` is "
          "the comparison that shows what the run-varying mechanism does on real commits.", ""]
     for name in B1_ORDER:
+        PROJECT[0] = name
         recs = [x for x in _records(name).values() if "error" not in x]
         rows = v251_rows(name)
         errs = [x for x in _records(name).values() if "error" in x]
@@ -291,8 +302,9 @@ def write():
         L += [f"{len(recs)} of {len(rows)} pairs" + (f" ({len(errs)} without a usable map)" if errs else "") + "; maps: " +
               ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) +
               f". All on reproduces the row's ValueRTS selection in {sum(chk)} of {len(chk)} scenario-pairs.", "",
-              "| Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) |",
-              "|---|---|---|---|---|---|---|"]
+              "| Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) | "
+              "Missed, order-dependent tests excluded |",
+              "|---|---|---|---|---|---|---|---|"]
         for v in ["proviso"] + [v for v, _ in VARIANTS]:
             key = "proviso" if v == "proviso" else f"proviso-{v}"
             s, f = _cell(recs, "S", key), _cell(recs, "F", key)
@@ -302,8 +314,10 @@ def write():
             full = f"{s['full'] if s else '-'} / {f['full'] if f else '-'}"
             pm = sum(c["pairs_missed"] for c in (s, f) if c)
             tm = sum(c["tests_missed"] for c in (s, f) if c)
+            pm2 = sum(c["pairs_missed_wo"] for c in (s, f) if c)
+            tm2 = sum(c["tests_missed_wo"] for c in (s, f) if c)
             L.append(f"| {'all on' if v == 'proviso' else WHAT[v]} | {g(s, 'pct_tests')} | {g(s, 'pct_time')} | "
-                     f"{g(f, 'pct_tests')} | {g(f, 'pct_time')} | {full} | {pm} / {tm} |")
+                     f"{g(f, 'pct_tests')} | {g(f, 'pct_time')} | {full} | {pm} / {tm} | {pm2} / {tm2} |")
         diff = [(x[sc]["proviso-volatile"]["selected"] - x[sc]["proviso"]["selected"])
                 for x in recs for sc in x.get("scenarios", []) if sc in x and "proviso-volatile" in x[sc]]
         more = [d for d in diff if d]
