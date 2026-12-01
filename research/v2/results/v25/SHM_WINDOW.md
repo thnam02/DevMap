@@ -1,6 +1,6 @@
 # Maps recorded while /dev/shm was filling (2026-12-01)
 
-Written 2026-12-01 09:20Z by `research/v2/shm_window.py`.
+Written 2026-12-01 10:43Z by `research/v2/shm_window.py`.
 
 ## The window
 
@@ -107,4 +107,60 @@ Every pair below: the old row (map recorded in the window) and the new row (map 
 | datasette d2098e9f84f3 | F | 206 -> 206 | 0 -> 0 | 206 -> 206 | same |
 | datasette daf1989ebe95 | S | 1988 -> 2697 | 0 -> 0 | 2697 -> 2697 | CHANGED |
 | datasette daf1989ebe95 | F | 2697 -> 2697 | 0 -> 0 | 2697 -> 2697 | same |
+| sphinx 046151a2d5ae | S | 0 -> 0 | 0 -> 0 | 0 -> 0 | same |
+| sphinx 046151a2d5ae | F | 429 -> 429 | 0 -> 0 | 429 -> 429 | same |
+| sphinx 10a7a6c56919 | S | 302 -> 302 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 10a7a6c56919 | F | 302 -> 302 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 1156555fcc63 | S | 1694 -> 1694 | 1 -> 1 | 2330 -> 2330 | same |
+| sphinx 1156555fcc63 | F | 1695 -> 1695 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 11a0ddca44fe | S | 2319 -> 2319 | 0 -> 0 | 2319 -> 2319 | same |
+| sphinx 11a0ddca44fe | F | 2319 -> 2319 | 0 -> 0 | 2319 -> 2319 | same |
+| sphinx 2b5c693c86cf | S | 751 -> 751 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 2b5c693c86cf | F | 751 -> 751 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 2e8cedb8b616 | S | 249 -> 249 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 2e8cedb8b616 | F | 249 -> 249 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 342b30e1de39 | S | 627 -> 627 | 0 -> 0 | 2315 -> 2315 | same |
+| sphinx 342b30e1de39 | F | 633 -> 633 | 0 -> 0 | 2315 -> 2315 | same |
+| sphinx 3dec8620aea3 | S | 192 -> 192 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 3dec8620aea3 | F | 192 -> 192 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 44a98961b281 | S | 2323 -> 2323 | 0 -> 0 | 2323 -> 2323 | same |
+| sphinx 44a98961b281 | F | 2323 -> 2323 | 0 -> 0 | 2323 -> 2323 | same |
+| sphinx 4c89a82c1db1 | S | 1694 -> 1694 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 4c89a82c1db1 | F | 1694 -> 1694 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx 5e0b3ef9e17b | S | 259 -> 259 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 5e0b3ef9e17b | F | 260 -> 260 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 8923f086769e | S | 272 -> 272 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 8923f086769e | F | 275 -> 275 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 8dd7a23feceb | S | 38 -> 38 | 0 -> 0 | 2316 -> 2316 | same |
+| sphinx 8dd7a23feceb | F | 60 -> 60 | 0 -> 0 | 2316 -> 2316 | same |
+| sphinx 9664829e1baa | S | 39 -> 39 | 0 -> 0 | 39 -> 39 | same |
+| sphinx 9664829e1baa | F | 39 -> 39 | 0 -> 0 | 39 -> 39 | same |
+| sphinx 99e5ccb22f60 | S | 248 -> 248 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx 99e5ccb22f60 | F | 248 -> 248 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx a4a8accbd5c5 | S | 262 -> 262 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx a4a8accbd5c5 | F | 262 -> 262 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx ad3f3cc062ed | S | 796 -> 796 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx ad3f3cc062ed | F | 796 -> 796 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx b5870e6904d4 | S | 249 -> 249 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx b5870e6904d4 | F | 249 -> 249 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx c58caeffd71a | S | 262 -> 262 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx c58caeffd71a | F | 262 -> 262 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx c76c2ad63c17 | S | 34 -> 34 | 0 -> 0 | 2319 -> 2319 | same |
+| sphinx c76c2ad63c17 | F | 34 -> 34 | 0 -> 0 | 2319 -> 2319 | same |
+| sphinx dcfaa98e8072 | S | 1694 -> 1694 | 1 -> 1 | 2330 -> 2330 | same |
+| sphinx dcfaa98e8072 | F | 1694 -> 1694 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx e281d26b5e7f | S | 262 -> 262 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx e281d26b5e7f | F | 262 -> 262 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx f1941789674e | S | 262 -> 262 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx f1941789674e | F | 266 -> 266 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx f224e043bc42 | S | 251 -> 251 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx f224e043bc42 | F | 251 -> 251 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx f265d50a14e9 | S | 2318 -> 2318 | 0 -> 0 | 2318 -> 2318 | same |
+| sphinx f265d50a14e9 | F | 2318 -> 2318 | 0 -> 0 | 2318 -> 2318 | same |
+| sphinx f3e8999a5336 | S | 248 -> 248 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx f3e8999a5336 | F | 252 -> 252 | 0 -> 0 | 2329 -> 2329 | same |
+| sphinx f578eedb106f | S | 162 -> 162 | 0 -> 0 | 162 -> 162 | same |
+| sphinx f578eedb106f | F | 178 -> 178 | 0 -> 0 | 178 -> 178 | same |
+| sphinx ff3e1d23e308 | S | 356 -> 356 | 0 -> 0 | 2330 -> 2330 | same |
+| sphinx ff3e1d23e308 | F | 370 -> 370 | 0 -> 0 | 2330 -> 2330 | same |
 
