@@ -311,11 +311,11 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
-| namerts | 50 | 3/16 | 3/813 | 3 / 3 | 15/42 | 1552.0 | 29.9 | 61.8 | 54.0 | 0 |
-| proviso | 50 | 3/16 | 3/813 | 3 / 3 | 39/42 | 2059.5 | 11.2 | 20.3 | 60.4 | 3 |
+| namerts | 50 | 3/16 | 3/813 | 0 / 0 | 15/42 | 1552.0 | 29.9 | 61.8 | 54.0 | 0 |
+| proviso | 50 | 3/16 | 3/813 | 0 / 0 | 39/42 | 2059.5 | 11.2 | 20.3 | 60.4 | 3 |
 | run_all | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 23 | 7/9 | 591/691 | 7 / 591 | 4/17 | 2280 | 2.1 | 1.7 | 98.6 | 0 |
-| testmon | 50 | 7/16 | 33/813 | 7 / 33 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 |
+| tdad | 23 | 7/9 | 591/691 | 7 / 589 | 4/17 | 2280 | 2.1 | 1.7 | 98.6 | 0 |
+| testmon | 50 | 7/16 | 33/813 | 7 / 29 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 |
 | traditional | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 9.5 | 45 |
 
 ### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
@@ -428,7 +428,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Proviso: .
 
-Pairs: 0 ok, 18 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
+Pairs: 0 ok, 50 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
