@@ -993,9 +993,9 @@
   }
  ],
  "stopped": {
-  "rank": 10,
-  "package": "setuptools",
-  "why": "the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1)"
+  "rank": 13,
+  "package": "pyyaml",
+  "why": "the repository root's project is None, not 'pyyaml' (the package is not at the root)"
  },
  "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is"
 }
