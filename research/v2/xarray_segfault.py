@@ -97,10 +97,124 @@ def alone(commit, target):
               open(os.path.join(d, f"alone-{commit[:10]}-{re.sub(r'[^A-Za-z0-9]+', '_', target)[-60:]}.json"), "w"), indent=1)
 
 
+def variant(commit, target, n, block_h5py):
+    """TARGET n times (B1's 10 GB cap); block_h5py=1 puts a stub first on the path whose import of h5py fails, so h5py's
+    HDF5 is never loaded beside netCDF4's (no environment is changed)."""
+    tree = _tree(commit)
+    d = os.path.join(PL.WORK, "segv")
+    stub = os.path.join(d, "no-h5py")
+    os.makedirs(stub, exist_ok=True)
+    open(os.path.join(stub, "h5py.py"), "w").write("raise ImportError('h5py blocked for the diagnosis')\n")
+    out = []
+    for k in range(int(n)):
+        e = PL.env(tree, [PL.PLUG])
+        e["PYTHONFAULTHANDLER"] = "1"
+        if block_h5py == "1":
+            e["PYTHONPATH"] = stub + os.pathsep + e.get("PYTHONPATH", "")
+        t = time.time()
+        r = subprocess.run([PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "-q", "--tb=no",
+                            *PL.CFG["pytest_args"], target], cwd=tree, env=e, capture_output=True, text=True,
+                           timeout=3600, preexec_fn=_cap(PL.mem_limit_gb()))
+        text = r.stdout + r.stderr
+        m = re.search(r'File "([^"]+)", line (\d+) in (\w+)', text.split("most recent call first", 1)[-1]) if "Fatal Python" in text else None
+        summary = next((l for l in reversed(text.splitlines()) if re.search(r"\d+ (passed|failed|error)", l)), "")
+        rec = {"run": k + 1, "h5py_blocked": block_h5py == "1", "rc": r.returncode, "crashed": r.returncode == -11 or "Fatal Python" in text,
+               "top_frame": f"{os.path.basename(m.group(1))}:{m.group(2)} {m.group(3)}" if m else None,
+               "summary": summary.strip("= "), "secs": round(time.time() - t)}
+        out.append(rec)
+        print(json.dumps(rec), flush=True)
+    json.dump(out, open(os.path.join(d, f"variant-{'noh5py' if block_h5py == '1' else 'asis'}.json"), "w"), indent=1)
+
+
+def _watched(cmd, cwd, env, cap_gb, so, se, timeout=3600):
+    """Run CMD with the address-space cap; sample the process's threads, VmPeak and VmHWM every 0.5 s."""
+    import threading
+    peak = {"threads": 0, "vmpeak_kb": 0, "vmhwm_kb": 0}
+    with open(so, "w") as o, open(se, "w") as er:
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=o, stderr=er, preexec_fn=_cap(cap_gb))
+        def mon():
+            while p.poll() is None:
+                try:
+                    for line in open(f"/proc/{p.pid}/status"):
+                        k, _, v = line.partition(":")
+                        if k == "Threads":
+                            peak["threads"] = max(peak["threads"], int(v))
+                        elif k == "VmPeak":
+                            peak["vmpeak_kb"] = max(peak["vmpeak_kb"], int(v.split()[0]))
+                        elif k == "VmHWM":
+                            peak["vmhwm_kb"] = max(peak["vmhwm_kb"], int(v.split()[0]))
+                except OSError:
+                    pass
+                time.sleep(0.5)
+        th = threading.Thread(target=mon, daemon=True)
+        th.start()
+        t = time.time()
+        try:
+            rc = p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            rc = "timeout"
+        th.join(2)
+    return rc, round(time.time() - t), peak
+
+
+def capruns(commit, only=None):
+    """(user, 2026-12-02) The plain run exactly as B1 runs it (its command, environment and CPU allowance, inside the
+    main-slice unit this is started in), at COMMIT: (a) 10 GB address-space cap, (b) no cap, (c) 32 GB if (a) crashed and
+    (b) did not. Per run: exit code, crashing test, peak threads, VmPeak, peak resident memory."""
+    tree = _tree(commit)
+    d = os.path.join(PL.WORK, "segv", "capruns")
+    os.makedirs(d, exist_ok=True)
+    tmp = os.path.join("/tmp", "proviso-tmp-b1-xarray", "w0")   # B1's worker TMPDIR
+    os.makedirs(tmp, exist_ok=True)
+    res = json.load(open(os.path.join(d, "capruns.json"))) if only and os.path.exists(os.path.join(d, "capruns.json")) else []
+    plan = [only] if only else [("a", 10), ("b", 0)]
+    k = 0
+    while k < len(plan):
+        label, gb = plan[k]
+        b1.to_parent(tree, commit)
+        e = PL.env(tree, [PL.PLUG])
+        e["TMPDIR"] = tmp
+        out = os.path.join(d, f"{label}-outcomes.json")
+        if os.path.exists(out):
+            os.remove(out)
+        e["OUTCOMES_OUT"] = out
+        e["PYTHONFAULTHANDLER"] = "1"
+        cmd = [PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PL.PYTEST, *PL.CFG["pytest_args"],
+               *PL.CFG["targets"]]
+        so, se = os.path.join(d, f"{label}.stdout"), os.path.join(d, f"{label}.stderr")
+        rc, secs, peak = _watched(cmd, tree, e, gb, so, se)
+        err = open(se).read()
+        m = re.search(r"Fatal Python error: (\w+).*?\n\n(Current thread.*?)(?:\n\n|\Z)", err, re.S)
+        frames = re.findall(r'File "([^"]+)", line (\d+) in (\w+)', m.group(2)) if m else []
+        test = None
+        for f, ln, fn in frames:
+            if "/tests/" in f:
+                test = f"{f.split('/xarray/tests/')[-1] if '/xarray/tests/' in f else f}:{ln} {fn}"
+                break
+        rec = {"run": label, "cap_gb": gb or "none", "rc": rc, "crashed": rc == -11, "secs": secs,
+               "outcomes_written": os.path.exists(out), "outcomes": len(json.load(open(out))) if os.path.exists(out) else 0,
+               "crash_test_frame": test, "crash_top_frame": (lambda f: f"{os.path.basename(f[0])}:{f[1]} {f[2]}")(frames[0]) if frames else None,
+               "threads_peak": peak["threads"], "vmpeak_gb": round(peak["vmpeak_kb"] / 2 ** 20, 2),
+               "rss_peak_gb": round(peak["vmhwm_kb"] / 2 ** 20, 2), "stderr": se}
+        res.append(rec)
+        print(json.dumps(rec), flush=True)
+        if not only and label == "b" and res[0]["crashed"] and not rec["crashed"]:
+            plan.append(("c", 32))
+        k += 1
+    json.dump(res, open(os.path.join(d, "capruns.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "full":
         full(a[1])
+    elif a[0] == "capruns":
+        capruns(a[1])
+    elif a[0] == "capruns-one":
+        capruns(a[1], only=(a[2], float(a[3])))
+    elif a[0] == "variant":
+        variant(a[1], a[2], a[3], a[4])
     elif a[0] == "alone":
         alone(a[1], a[2])
     else:
