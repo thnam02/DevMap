@@ -21,7 +21,15 @@ outcomes, so the pair folders are empty and the project has no B1 row.
 
 **With 4 CPUs (2026-12-02, CPUQuota 400%, 10 GB cap)** the full plain run at 60bc816cd1 crashed again (exit -11, 229 s, at 12%) in `xarray/tests/test_backends.py::TestDask::test_load_dataset`: a dask worker thread writing a chunk through `xarray/backends/netCDF4_.py` line 82 (`BaseNetCDF4Array.__setitem__`, inside the datastore's lock) into netCDF4's C extension. The native frame is not available (no debugger; Python 3.13's faulthandler prints Python frames only). The earlier crash was at 55%, elsewhere in the suite: the crash point moves.
 
-**Two HDF5 libraries in one process:** the B1 xarray environment (Python 3.13.18) has netCDF4 1.7.5.1.post1, which bundles HDF5 2.2.0 (netcdf-c 4.10.1), and h5py 3.16.0, which bundles HDF5 2.0.0; xarray's tests load both. B1b's xarray environments (Python 3.12.16, where 108 of 109 instances ran) have netCDF4 1.6.5 with HDF5 1.12.2. Tested with 4 CPUs: `test_backends.py` alone, as is, twice: no crash either time (21 and 20 failed, 2,005 and 2,006 passed, 262 s and 239 s), so the crash in the full suite needs tests that run before it. With h5py blocked (a stub first on the path, no environment changed) pytest stopped at once with exit 4 (usage/collection error), so that variant gives no answer: the two-HDF5 explanation is neither confirmed nor ruled out.
+**Two HDF5 libraries in one process:** the B1 xarray environment (Python 3.13.18) has netCDF4 1.7.5.1.post1, which bundles HDF5 2.2.0 (netcdf-c 4.10.1), and h5py 3.16.0, which bundles HDF5 2.0.0; xarray's tests load both. B1b's xarray environments (Python 3.12.16, where 108 of 109 instances ran) have netCDF4 1.6.5 with HDF5 1.12.2. Three arms, `test_backends.py` alone, 4 CPUs, at 60bc816cd1 (2026-12-02):
+
+| Arm | Runs | Crashed (SIGSEGV, in a dask worker thread) |
+|---|---|---|
+| as is, 10 GB cap | 2 | 0 (21 and 20 failed, 2,005 and 2,006 passed) |
+| h5py and h5netcdf blocked (stubs first on the path; collection unchanged at 2,300 tests), 10 GB cap | 2 | 2 (after 192 s and 293 s) |
+| as is, no cap | 5 | 3 |
+
+Blocking h5py alone stopped collection (`xarray/tests/__init__.py` imports h5py whenever h5netcdf is importable), so h5netcdf was blocked too. **The crash happens with h5py's HDF5 never loaded and with no address-space cap: neither the two-HDF5 clash nor the cap explains it.** It is a race in native code under dask's threads; which library is not identified (no native frame). With one CPU it has not crashed.
 
 **Next (user, 2026-12-02):** between dask and sqlalchemy, with the main slice to itself, the plain run exactly as B1 runs it (12-CPU allowance, its command and environment) at 60bc816cd1: (a) 10 GB cap, (b) no cap, (c) 32 GB if only (a) crashes; per run the exit code, crashing test, peak thread count, VmPeak and peak resident memory. Hypothesis: the cap is reached through per-thread address-space reservations (thread stacks, malloc arenas) when many CPUs are available, not through real memory use.
 
@@ -53,7 +61,7 @@ datasette is configured with no cap); every B1b repository runs under it too.
 | B1b | pytest-dev__pytest | 51 | 44 | 15 x 7.2: the suite produced no outcomes at the fixed version; 11 x 7.0: the suite produced no outcomes at the fixed version; 7 x 6.3: the suite produced no outcomes at the fixed version; 5 x 7.4: the suite produced no outcomes at the fixed version; 5 x 7.1: the suite produced no outcomes at the fixed version; 1 x 6.3: RuntimeError('install: uides/writing-pyproject-toml/#license for detai | no: Python 3.12 incompatibility (ENV_NOTES.md); no: install or Python 3.12 (ENV_NOTES.md); open: 7.2 no outcomes, to test without the cap |
 | B1b | sphinx-doc__sphinx | 117 | 32 | 19 x 4.1: the suite produced no outcomes at the fixed version; 11 x 4.0: the suite produced no outcomes at the fixed version; 2 x 4.2: the suite produced no outcomes at the fixed version | no: Python 3.12 incompatibility (ENV_NOTES.md); open: 4.2 no outcomes, to test without the cap |
 
-"open": an empty plain run whose cause is not known yet. The dask pair c68e71d204b3 has xarray's symptom ("0 of 0 test
+"open": an empty plain run whose cause is not known yet. Their plain-run output was not kept (the harness captures and discards it), but each row records how long it took: pytest 7.2 (15) and sphinx 4.2 (2) took 1-5 s for the whole instance, so pytest failed at startup or collection (not a crash mid-run, not a timeout; the cap is not a plausible cause); xarray-7444 (2022.09) stopped after 36 s; the dask pair c68e71d204b3 ran about 5 min before giving no outcomes, as xarray's crash does. The dask pair c68e71d204b3 has xarray's symptom ("0 of 0 test
 files"); the B1b groups pytest 7.2 (15), sphinx 4.2 (2) and xarray 2022.09 (1) produced no outcomes and are not among
 the groups ENV_NOTES.md explains. They were to be rerun without the cap if the cap were the cause; it is not shown to be,
 so they are not rerun yet; they will be, without the cap, if (a) crashes and (b) does not.
