@@ -191,7 +191,18 @@ def write():
     L += ["## Step 4 (for the later runs)", "",
           "A pair that fails the inclusion rule (over 10% failing at the parent) is skipped like any other. If fewer "
           "than 40 of a project's 50 pairs are usable, the project is dropped and the next package in the ranking takes "
-          "its place, decided from plain runs only.", ""]
+          "its place, decided from plain runs only.", "",
+          "**Clarification of Step 4 (2026-12-02, decided before any tool ran on any held-out project):**", "",
+          "1. Step 4 is applied once, before any tool runs, and never afterwards, as a pre-check of plain setup only "
+          "(side slice, low priority, one CPU, no RTS tool and no map): for each of the six projects, at each of the 50 "
+          "pairs' parents, does the project install in its environment and does pytest collect tests (collect-only, "
+          "offline). Usable pairs per project are recorded in USABLE_PAIRS.md (`research/v2/heldout_precheck.py`).",
+          "2. A project with fewer than 40 usable pairs in this pre-check is replaced by the next package in the ranking "
+          "that passes C0 to C8 and the same pre-check. The replacement is reported before it is made.",
+          "3. Once the pre-check is committed, the list is locked. From the first tool run on, no project is replaced "
+          "for any reason: a project that ends below 40 usable pairs stays, and its count and the reasons are reported.",
+          "4. The pre-check runs when the side slice is free and never beside a timed main-slice job with more than one "
+          "CPU of its own (it is held to one CPU).", ""]
     os.makedirs(H.OUTD, exist_ok=True)
     open(os.path.join(H.OUTD, "SELECTION.md"), "w").write("\n".join(L) + "\n")
     H.jdump({"fixed_date": H.FIXED, "top_pypi": {k: top.get(k) for k in ("tag", "published_at", "url")},
