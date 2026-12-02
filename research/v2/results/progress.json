@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 44,
+  "done": 46,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 3.9
+  "hours_left": 2.6
  },
  {
   "benchmark": "B1",
@@ -194,9 +194,9 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1b)",
   "item": "b1b",
-  "done": 120,
+  "done": 128,
   "total": 270,
   "status": "running (side slice, after the B1 projects)",
-  "hours_left": 4.6
+  "hours_left": 4.4
  }
 ]
