@@ -523,6 +523,9 @@ def check_run(name, rec):
                                                                              "skipped", "fail_share", "timeout")}, flush=True)
         if r.get("timeout"):
             rec["runs"] = _slim(runs)
+            if offline:   # (2026-12-02, user) C7: the plain suite finishes offline within the limit at both commits
+                return {**rec, "pass": False, "failed": "C7",
+                        "reason": f"the plain suite did not finish within {SUITE_LIMIT} s offline ({label}, {commit[:10]})"}
             raise Judgement(f"the plain suite did not finish within {SUITE_LIMIT} s ({label}, {commit[:10]})")
     rec["runs"] = _slim(runs)
     on, off, old = runs["newest_online"], runs["newest_offline"], runs["oldest_offline"]
