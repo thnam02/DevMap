@@ -97,7 +97,7 @@ def alone(commit, target):
               open(os.path.join(d, f"alone-{commit[:10]}-{re.sub(r'[^A-Za-z0-9]+', '_', target)[-60:]}.json"), "w"), indent=1)
 
 
-def variant(commit, target, n, block_h5py):
+def variant(commit, target, n, block_h5py, cap=None):
     """TARGET n times (B1's 10 GB cap); block_h5py=1 puts a stub first on the path whose import of h5py fails, so h5py's
     HDF5 is never loaded beside netCDF4's (no environment is changed)."""
     tree = _tree(commit)
@@ -105,6 +105,9 @@ def variant(commit, target, n, block_h5py):
     stub = os.path.join(d, "no-h5py")
     os.makedirs(stub, exist_ok=True)
     open(os.path.join(stub, "h5py.py"), "w").write("raise ImportError('h5py blocked for the diagnosis')\n")
+    # xarray/tests/__init__.py imports h5py unguarded when h5netcdf is importable: h5netcdf is blocked too
+    open(os.path.join(stub, "h5netcdf.py"), "w").write("raise ImportError('h5netcdf blocked for the diagnosis (it needs h5py)')\n")
+    gb = PL.mem_limit_gb() if cap is None else float(cap)
     out = []
     for k in range(int(n)):
         e = PL.env(tree, [PL.PLUG])
@@ -114,16 +117,18 @@ def variant(commit, target, n, block_h5py):
         t = time.time()
         r = subprocess.run([PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "-q", "--tb=no",
                             *PL.CFG["pytest_args"], target], cwd=tree, env=e, capture_output=True, text=True,
-                           timeout=3600, preexec_fn=_cap(PL.mem_limit_gb()))
+                           timeout=3600, preexec_fn=_cap(gb))
         text = r.stdout + r.stderr
         m = re.search(r'File "([^"]+)", line (\d+) in (\w+)', text.split("most recent call first", 1)[-1]) if "Fatal Python" in text else None
         summary = next((l for l in reversed(text.splitlines()) if re.search(r"\d+ (passed|failed|error)", l)), "")
-        rec = {"run": k + 1, "h5py_blocked": block_h5py == "1", "rc": r.returncode, "crashed": r.returncode == -11 or "Fatal Python" in text,
+        rec = {"run": k + 1, "h5py_blocked": block_h5py == "1", "cap_gb": gb or "none", "rc": r.returncode, "crashed": r.returncode == -11 or "Fatal Python" in text,
                "top_frame": f"{os.path.basename(m.group(1))}:{m.group(2)} {m.group(3)}" if m else None,
                "summary": summary.strip("= "), "secs": round(time.time() - t)}
         out.append(rec)
         print(json.dumps(rec), flush=True)
-    json.dump(out, open(os.path.join(d, f"variant-{'noh5py' if block_h5py == '1' else 'asis'}.json"), "w"), indent=1)
+    name = f"variant-{'noh5py' if block_h5py == '1' else 'asis'}-{'nocap' if not gb else str(int(gb)) + 'gb'}.json"
+    prev = json.load(open(os.path.join(d, name))) if os.path.exists(os.path.join(d, name)) else []
+    json.dump(prev + out, open(os.path.join(d, name), "w"), indent=1)
 
 
 def _watched(cmd, cwd, env, cap_gb, so, se, timeout=3600):
@@ -214,7 +219,7 @@ if __name__ == "__main__":
     elif a[0] == "capruns-one":
         capruns(a[1], only=(a[2], float(a[3])))
     elif a[0] == "variant":
-        variant(a[1], a[2], a[3], a[4])
+        variant(a[1], a[2], a[3], a[4], *(a[5:6]))
     elif a[0] == "alone":
         alone(a[1], a[2])
     else:
