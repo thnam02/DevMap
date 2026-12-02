@@ -1,5 +1,4 @@
 {
- "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is",
  "fixed_date": "2026-12-01T00:00:00Z",
  "top_pypi": {
   "tag": "2026.10.1",
@@ -997,5 +996,6 @@
   "rank": 10,
   "package": "setuptools",
   "why": "the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1)"
- }
+ },
+ "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is"
 }
