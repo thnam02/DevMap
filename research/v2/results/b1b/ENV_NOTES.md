@@ -133,3 +133,19 @@ One instance of each collected once on one CPU in the tree B1b builds (`collect_
 The address-space cap plays no part in either (each fails at import, in under a second). From 2026-12-02 a plain run
 that gives no outcomes keeps its exit status and last 50 lines (`pipeline.run_tests`), in the skipped row
 (`plain_run_tail`) and next to its outcomes file.
+
+## pytest 7.2 with `py` added: probe in a scratch copy (2026-12-02)
+
+A scratch copy of the 7.2 environment (`<work>/pytest72/env-7.2-py`) with py 1.11.0 added; the real environment is
+unchanged. One instance's plain suite as B1b runs it (`pytest72_probe.py`: `b1b.fixed_tree`, `pipeline.run_tests`, the
+repository's suite limit), output in `<work>/pytest72/pytest-dev__pytest-10051.json`. No tool ran.
+
+| Instance | Collects | Tests | Failing at base | Suite seconds | B1b inclusion |
+|---|---|---|---|---|---|
+| pytest-dev__pytest-10051 | no (exit 4) | 0 | - | 0.3 | not included (status skip) |
+
+With `py` present the import gets past `_pytest/compat.py` and stops at the next cause, the one the 7.0, 7.1 and 7.4
+groups have: loading `testing/conftest.py` raises `DeprecationWarning: ast.Str is deprecated and will be removed in
+Python 3.14`, which the project's own `filterwarnings = ["error", ...]` (pyproject.toml) turns into an error. So adding
+`py` alone would not bring the 15 instances in; the second cause is Python 3.12, as for the other pytest groups above.
+The entry "not Python 3.12" in the table above holds for the first failure only.
