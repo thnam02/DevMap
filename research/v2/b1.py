@@ -273,6 +273,34 @@ def _files(ns):
     return {n.split("::", 1)[0] for n in ns}
 
 
+def skip_alarm(name, files, kind="B1", key=lambda r: True):
+    """(2026-12-02) A project (B1b: a repository) whose first 3 finished pairs of this run are all unusable (skip or
+    error) stops: a GUARD EVENT goes to overnight.log and a stop file makes the workers leave the project, so 50
+    skipped pairs cannot pass silently again (B1 xarray, 2026-12-01). Returns True when the project is stopped."""
+    stop = os.path.join(PL.WORK, f"{kind.lower()}-stop-{name}")
+    if os.path.exists(stop):
+        return True
+    fmt = PL.ROW_FORMAT
+    rs = []
+    for f in files:
+        for line in open(f) if os.path.exists(f) else []:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("format") == fmt and key(r):
+                rs.append(r)
+    if len(rs) >= 3 and not any(r.get("status") == "ok" for r in rs):
+        why = sorted({(r.get("why") or r.get("error") or "")[:120] for r in rs})
+        with open(stop, "w") as fh:
+            fh.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": len(rs), "why": why}) + "\n")
+        with open(os.path.expanduser("~/proviso-logs/overnight.log"), "a") as fh:
+            fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + f" GUARD EVENT: {kind} {name}: its first "
+                     f"{len(rs)} pairs are all unusable ({'; '.join(why)[:300]}); the project is stopped ({stop})\n")
+        return True
+    return False
+
+
 def _od_cell(name, bb, sc, t, kind="b1"):
     """(2026-12-01) Missed pairs / missed tests with the pair's order-dependent failing tests left out (orderdep.py);
     the existing counts are not changed."""
@@ -763,6 +791,9 @@ def worker(i, n, limit, want):
     for k, (p, c, info) in enumerate(cands):
         if k % n != i or c in done:
             continue
+        if skip_alarm(PL.REPO, sorted(glob.glob(os.path.join(res(), "rows.w*.jsonl")))):
+            log(f"stopped: the project's first pairs are all unusable (skip alarm)")
+            break
         ok_ = sum(r.get("status") == "ok" for r in rows().values())
         if ok_ >= want:
             break
