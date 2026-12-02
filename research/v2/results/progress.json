@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 28,
+  "done": 31,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 14.4
+  "hours_left": 12.4
  },
  {
   "benchmark": "B1",
