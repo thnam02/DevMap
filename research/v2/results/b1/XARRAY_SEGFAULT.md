@@ -17,13 +17,13 @@ outcomes, so the pair folders are empty and the project has no B1 row.
 | `xarray/tests/test_duck_array_wrapping.py` alone (the tests at the 55% mark) | same parent | one CPU | 10 GB / none / 32 GB | passes all three: 206 passed, 196 skipped, 85 xfailed; peak RSS 609 / 609 / 616 MB |
 | `xarray/tests/test_duck_array_ops.py` alone (the tests just before) | same parent | one CPU | 10 GB / none / 32 GB | passes all three: 1,044 passed, 209 skipped; peak RSS 495 / 493 / 496 MB |
 
-**The cap is not shown to be the cause:** with the same 10 GB cap the whole suite completes on one CPU, and the files at
-the crash point pass under every cap with about 0.5 GB resident. The crash appears only when the suite runs with several
-CPUs free (B1's three workers each run the suite in one process; the first reproduction had no CPU limit). That points to
-a race in native code under concurrency (xarray's tests drive dask's threaded scheduler, numpy, scipy and the I/O
-libraries together), not to memory. The crashing test and native frame are **not yet identified**: no debugger is
-installed (nothing was installed), Python 3.13's faulthandler prints Python frames only, and the one run that crashed kept
-only the tail of stderr. The xarray environment is Python 3.13.18 (`nrbench-venvs/xarray`, ENV_NOTES.md).
+**The cap alone, on one CPU, does not crash it; the cap with several CPUs is not yet tested.** With the same 10 GB cap the whole suite completes on one CPU, and the files at the earlier crash point pass under every cap with about 0.5 GB resident. Every crash so far was with several CPUs available.
+
+**With 4 CPUs (2026-12-02, CPUQuota 400%, 10 GB cap)** the full plain run at 60bc816cd1 crashed again (exit -11, 229 s, at 12%) in `xarray/tests/test_backends.py::TestDask::test_load_dataset`: a dask worker thread writing a chunk through `xarray/backends/netCDF4_.py` line 82 (`BaseNetCDF4Array.__setitem__`, inside the datastore's lock) into netCDF4's C extension. The native frame is not available (no debugger; Python 3.13's faulthandler prints Python frames only). The earlier crash was at 55%, elsewhere in the suite: the crash point moves.
+
+**Two HDF5 libraries in one process:** the B1 xarray environment (Python 3.13.18) has netCDF4 1.7.5.1.post1, which bundles HDF5 2.2.0 (netcdf-c 4.10.1), and h5py 3.16.0, which bundles HDF5 2.0.0; xarray's tests load both. B1b's xarray environments (Python 3.12.16, where 108 of 109 instances ran) have netCDF4 1.6.5 with HDF5 1.12.2. Being tested: `test_backends.py` alone with 4 CPUs, as is and with h5py blocked (a stub first on the path; no environment changed); first as-is run: no crash (21 failed, 2,005 passed, 261 s).
+
+**Next (user, 2026-12-02):** between dask and sqlalchemy, with the main slice to itself, the plain run exactly as B1 runs it (12-CPU allowance, its command and environment) at 60bc816cd1: (a) 10 GB cap, (b) no cap, (c) 32 GB if only (a) crashes; per run the exit code, crashing test, peak thread count, VmPeak and peak resident memory. Hypothesis: the cap is reached through per-thread address-space reservations (thread stacks, malloc arenas) when many CPUs are available, not through real memory use.
 
 The 11-28 B1 run never ran xarray (its xarray step exited at once: another B1 run held the project lock), so there is no
 earlier B1 xarray run to compare. B1b's xarray instances (Python 3.12, other commits) ran: 108 of 109 have rows.
@@ -45,7 +45,7 @@ datasette is configured with no cap); every B1b repository runs under it too.
 | B1 | sphinx | 50 (v2.5.1 50) | 0 | - | no: no empty plain run |
 | B1 | sqlglot | 52 (v2.3 52) | 0 | - | no: no empty plain run |
 | B1 | sympy | 50 (v2.3 50) | 0 | - | no: no empty plain run |
-| B1 | xarray | 50 (v2.5.1 50) | 50 | 50 x does not build here: N of M test files fail to collect at the parent | open: the suite segfaults under B1's conditions; at one CPU it completes with the 10 GB cap |
+| B1 | xarray | 50 (v2.5.1 50) | 50 | 50 x does not build here: N of M test files fail to collect at the parent | open: segfaults with several CPUs; with one CPU it completes under the 10 GB cap; cap with many CPUs being tested |
 | B1b | mwaskom__seaborn | 21 | 0 | - | no |
 | B1b | pallets__flask | 10 | 0 | - | no |
 | B1b | pydata__xarray | 109 | 1 | 1 x 2022.09: the suite produced no outcomes at the fixed version | open: 2022.09 no outcomes, to test without the cap |
@@ -56,7 +56,7 @@ datasette is configured with no cap); every B1b repository runs under it too.
 "open": an empty plain run whose cause is not known yet. The dask pair c68e71d204b3 has xarray's symptom ("0 of 0 test
 files"); the B1b groups pytest 7.2 (15), sphinx 4.2 (2) and xarray 2022.09 (1) produced no outcomes and are not among
 the groups ENV_NOTES.md explains. They were to be rerun without the cap if the cap were the cause; it is not shown to be,
-so they are not rerun yet.
+so they are not rerun yet; they will be, without the cap, if (a) crashes and (b) does not.
 
 ## Alarm (added 2026-12-02)
 
@@ -67,5 +67,5 @@ it). Dask's rows so far are real: 34 ok, 1 skip, about 17,360 tests in each univ
 
 ## No change proposed yet
 
-Since the cap is not shown to be the cause, no harness change is proposed. Any change, once approved, will apply to every
+No harness change is proposed until the cap runs (a)-(c) are done. Any change, once approved, will apply to every
 tool on xarray equally and be listed in ENV_NOTES.md; xarray reruns after sqlalchemy on the main slice once approved.
