@@ -40,6 +40,13 @@ DRAFT = ("> **Draft, not final** (2026-12-02): this list is not confirmed. No to
          "TDAD) runs on any held-out project until the user confirms it.")
 FINAL = ("> **Final, awaiting confirmation** (2026-12-02): six projects accepted by the rule. No tool (ValueRTS, testmon, "
          "NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms the list.")
+CONFIRMED_ON = "2026-12-02"   # (user) the list confirmed; from this commit on the list and the criteria do not change
+CONFIRMED = (f"> **Final, confirmed by the user on {CONFIRMED_ON}**: networkx, boto3, packaging, urllib3, s3transfer, "
+             "fsspec, in that order. From this commit on the list and the criteria do not change. Held-out runs start "
+             "only after B1 sqlalchemy and xarray, on the main slice, in list order, with the B1 protocol (50 pairs, "
+             "scenarios S and F, all six tools, plain-run universe, v2.5.1); before the first one, the no-change check "
+             "and the \"every tool ran\" check are run on it and reported. A miss or cost problem on a held-out project "
+             "is diagnosed and reported; the tool is not changed.")
 RECHECK = {   # candidates first rejected for a reason of our tooling, then checked again (user, 2026-12-02)
     "aiobotocore": "first check failed C6 on our uv (0.13.10; the project requires uv >=0.8.4,<0.10); checked again "
                    "with a separate uv in that range, for this probe only (the installed uv and every environment "
@@ -68,7 +75,7 @@ def write():
     ex = H.jload(os.path.join(H.OUTD, "exclusions.json")) or {}
     taken = [r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")]
     n_taken = len([r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")])
-    L = ["# Held-out projects: selection by a fixed rule", "", FINAL if n_taken >= H.WANT else DRAFT, "",
+    L = ["# Held-out projects: selection by a fixed rule", "", (CONFIRMED if CONFIRMED_ON else FINAL) if n_taken >= H.WANT else DRAFT, "",
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/heldout_select.py` (walk) and "
          "`heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any "
          "candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and "
@@ -189,6 +196,8 @@ def write():
     open(os.path.join(H.OUTD, "SELECTION.md"), "w").write("\n".join(L) + "\n")
     H.jdump({"fixed_date": H.FIXED, "top_pypi": {k: top.get(k) for k in ("tag", "published_at", "url")},
              "projects": sel, "stopped": walk.get("stopped"),
-             "status": ("final, awaiting confirmation (2026-12-02)" if len(sel) >= H.WANT else "draft, not final (2026-12-02)")
-                       + ": no tool runs on these projects until the user confirms the list"}, os.path.join(H.OUTD, "selection.json"))
+             "status": (f"final, confirmed by the user on {CONFIRMED_ON}: the list and the criteria do not change"
+                        if CONFIRMED_ON and len(sel) >= H.WANT else
+                        ("final, awaiting confirmation (2026-12-02)" if len(sel) >= H.WANT else "draft, not final (2026-12-02)")
+                        + ": no tool runs on these projects until the user confirms the list")}, os.path.join(H.OUTD, "selection.json"))
     print("\n".join(L[:12]))
