@@ -1,6 +1,6 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-02 11:49Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-02 13:45Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
