@@ -447,6 +447,9 @@ def worker(i: int, n: int, want: int, repos):
             continue
         repo, version = key
         for x in groups[key]:
+            if b1.skip_alarm(repo, sorted(glob.glob(os.path.join(OUT, "rows.w*.jsonl"))), "B1b",
+                             key=lambda r, repo=repo: r.get("repo") == repo):
+                break
             if x["instance_id"] in done:
                 continue
             # pause between instances while the pause file exists (another job has priority); an instance is never
