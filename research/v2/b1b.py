@@ -229,8 +229,10 @@ def run_instance(x: dict, i: int) -> dict:
     base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
     base_s = round(time.time() - t, 1)
     if not base:
+        tail = PL.LAST_NO_OUTCOMES[0] or {}   # (2026-12-02) the plain run's exit status and last 50 lines
         return {"status": "skip", "why": (f"{OLD_BUILD_WHY}; without install the tests do not collect" if inst else
-                                          "the suite produced no outcomes at the fixed version"), **inst}
+                                          "the suite produced no outcomes at the fixed version")
+                + (f" (exit {tail.get('rc')})" if tail else ""), "plain_run_tail": tail.get("tail"), **inst}
     f2p = json.loads(x["FAIL_TO_PASS"]) if isinstance(x["FAIL_TO_PASS"], str) else x["FAIL_TO_PASS"]
     if inst:   # how much of the suite collects without install; every FAIL_TO_PASS test must be collected
         inst.update(collection(tree, base, f2p, x.get("test_patch") or ""))
