@@ -1,8 +1,8 @@
 # Held-out projects: selection by a fixed rule
 
-> **Final, awaiting confirmation** (2026-12-02): six projects accepted by the rule. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms the list.
+> **Final, confirmed by the user on 2026-12-02**: networkx, boto3, packaging, urllib3, s3transfer, fsspec, in that order. From this commit on the list and the criteria do not change. Held-out runs start only after B1 sqlalchemy and xarray, on the main slice, in list order, with the B1 protocol (50 pairs, scenarios S and F, all six tools, plain-run universe, v2.5.1); before the first one, the no-change check and the "every tool ran" check are run on it and reported. A miss or cost problem on a held-out project is diagnosed and reported; the tool is not changed.
 
-Written 2026-12-02 14:57Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 15:06Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
