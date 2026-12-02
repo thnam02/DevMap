@@ -1,0 +1,132 @@
+{
+ "written": "2026-12-02T09:48:06Z",
+ "windows_multi_cpu": [
+  [
+   "2026-12-01T11:53:58Z",
+   "2026-12-01T11:59:28Z",
+   "xarray full plain run, no CPU limit (crash reproduction)"
+  ],
+  [
+   "2026-12-02T09:01:54Z",
+   "2026-12-02T09:05:39Z",
+   "xarray full plain run, 4 CPUs"
+  ],
+  [
+   "2026-12-02T09:06:40Z",
+   "2026-12-02T09:15:29Z",
+   "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try"
+  ],
+  [
+   "2026-12-02T09:17:40Z",
+   "2026-12-02T09:47:21Z",
+   "xarray test_backends.py arms, 9 runs (4 CPUs)"
+  ]
+ ],
+ "windows_one_cpu": [
+  [
+   "2026-12-02T08:27:06Z",
+   "2026-12-02T08:49:45Z",
+   "xarray full plain run, 1 CPU"
+  ],
+  [
+   "2026-12-02T08:50:52Z",
+   "2026-12-02T08:54:14Z",
+   "xarray two files alone x3 caps, 1 CPU"
+  ]
+ ],
+ "pairs": [
+  {
+   "pair": "0194ef495f50",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-01T10:13:07Z",
+    "2026-12-01T12:26:07Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, no CPU limit (crash reproduction)"
+   ],
+   "one_cpu": []
+  },
+  {
+   "pair": "14f5a90e5628",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-01T10:13:07Z",
+    "2026-12-01T12:22:42Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, no CPU limit (crash reproduction)"
+   ],
+   "one_cpu": []
+  },
+  {
+   "pair": "267272a71604",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-02T08:13:24Z",
+    "2026-12-02T09:32:00Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, 4 CPUs",
+    "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try",
+    "xarray test_backends.py arms, 9 runs (4 CPUs)"
+   ],
+   "one_cpu": [
+    "xarray full plain run, 1 CPU",
+    "xarray two files alone x3 caps, 1 CPU"
+   ]
+  },
+  {
+   "pair": "8639b6e7edbb",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-01T10:13:07Z",
+    "2026-12-01T12:22:11Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, no CPU limit (crash reproduction)"
+   ],
+   "one_cpu": []
+  },
+  {
+   "pair": "cf5bf12850c3",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-02T08:01:32Z",
+    "2026-12-02T09:35:46Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, 4 CPUs",
+    "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try",
+    "xarray test_backends.py arms, 9 runs (4 CPUs)"
+   ],
+   "one_cpu": [
+    "xarray full plain run, 1 CPU",
+    "xarray two files alone x3 caps, 1 CPU"
+   ]
+  },
+  {
+   "pair": "f704b959d251",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-02T08:23:51Z",
+    "2026-12-02T09:42:46Z"
+   ],
+   "multi_cpu": [
+    "xarray full plain run, 4 CPUs",
+    "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try",
+    "xarray test_backends.py arms, 9 runs (4 CPUs)"
+   ],
+   "one_cpu": [
+    "xarray full plain run, 1 CPU",
+    "xarray two files alone x3 caps, 1 CPU"
+   ]
+  }
+ ]
+}
