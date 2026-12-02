@@ -119,3 +119,17 @@ Sphinx in B1 is therefore on 3.13, not 3.12, because it is one of NameRTS's proj
 ships its native module only as `halibut.cpython-38-x86_64-linux-gnu.so` (with `halibut.pyi`), which no Python after 3.8
 loads, so `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` fails when run alone on
 3.13, and would on 3.12 too (results/b1/MISS_DIAGNOSIS_SPHINX.md).
+
+## B1b groups that gave no outcomes in 1-5 s: why (2026-12-02)
+
+One instance of each collected once on one CPU in the tree B1b builds (`collect_once.py`, output in
+`<work>/collect/<instance>.txt`); no tool ran.
+
+| Group | Instances | Instance collected | What fails | Cause |
+|---|---|---|---|---|
+| pytest 7.2 | 15 | pytest-dev__pytest-10051 | `src/_pytest/compat.py`: `import py` -> `ModuleNotFoundError: No module named 'py'` (exit 1, 0.1 s) | the 7.2 environment lacks the `py` library that these commits still import (the 7.0 and 7.1 environments have py 1.11.0); not Python 3.12. Installing `py` 1.11.0 there would be an environment change, made only when no job uses it and only if decided |
+| sphinx 4.2 | 2 | sphinx-doc__sphinx-9464 | `sphinx/util/typing.py`: `from types import Union` -> ImportError (exit 1, 0.4 s) | sphinx's own code on Python 3.12, as for 4.0 and 4.1 above |
+
+The address-space cap plays no part in either (each fails at import, in under a second). From 2026-12-02 a plain run
+that gives no outcomes keeps its exit status and last 50 lines (`pipeline.run_tests`), in the skipped row
+(`plain_run_tail`) and next to its outcomes file.
