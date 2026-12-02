@@ -1,8 +1,8 @@
 # Held-out projects: selection by a fixed rule
 
-> **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms it.
+> **Final, awaiting confirmation** (2026-12-02): six projects accepted by the rule. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms the list.
 
-Written 2026-12-02 10:23Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 13:05Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
@@ -15,7 +15,9 @@ Written 2026-12-02 10:23Z by `research/v2/heldout_select.py` (walk) and `heldout
 - **C7** (added 2026-12-02 by the user, applied to every candidate from then on) The plain suite finishes within 3600 s at the newest and at the oldest qualifying commit, offline. Reason: feasibility on one machine; decided before any tool ran on any candidate. setuptools (rank 10) is excluded by it.
 - **C8** (added 2026-12-02 by the user, decided before any tool ran on any candidate) The project's build configuration (pyproject.toml, setup.py or setup.cfg) is at the root of its repository; source in a subfolder (src/, lib/) is fine. A project that is one directory of a larger repository fails C8: the tool's documented limit since v2.2 is that the project is the whole git repository.
 - **Order** (2026-12-02): the criteria are evaluated in order, C1 to C8, before any judgement call; the first that fails is recorded (the suite runs for C3's time, C4, C6 and C7 happen only for a candidate that passes the cheap ones). Candidates checked before that date keep the result recorded then.
-- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata (nothing can be read without it); a suite not finished within 3600 s online; a check that could not be carried out (shown with its error).
+- **C0** (added 2026-12-02 by the user, decided before any tool ran on any candidate) The package's PyPI metadata names a source repository; without one no criterion can be checked (protobuf, rank 32, fails it).
+- **Test dependencies** (2026-12-02): a lock file next to its source file (`requirements-dev-lock.txt` beside `requirements-dev.txt`) is not installed together with it, since the two can pin different versions; the source file is used.
+- **Judgement calls**: none remain (2026-12-02). A check that could not be carried out at all stops the walk with its error.
 
 ## C5: exclusion list
 
@@ -47,16 +49,17 @@ Built from the repository: every GitHub repository named in `research/` by URL o
 
 Not excluded: a project named in `research/` only by its bare package name (a dependency pin, a requirements line, a test or module name, prose), not by its repository or as an instance id. For the plan's candidates and the projects taken:
 
-- networkx: `research/v2/heldout_select.py`, `research/v2/namerts_driver.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/tdad_deps.sh` and 3 more
+- networkx: `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/namerts_driver.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh` and 4 more
 - mypy: `research/agent/results/interception.json`, `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/pin_round2.sh`, `research/v2/results/env_check/pc_bin/pin_xarray.sh` and 8 more
 - astropy: `research/agent/nocode_tasks.py`, `research/v2/heldout_select.py`
 - hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/b1/XARRAY_SEGFAULT.md`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh` and 3 more
 - black: `research/v2/heldout_select.py`
 - pandas: `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl`, `research/agent/results-nocode-haiku/rejected.tsv`, `research/agent/results-nocode-haiku/results.jsonl`, `research/agent/results-nocode/rejected.tsv`, `research/agent/results-nocode/results.jsonl` and 38 more
-- boto3: `research/agent/fetch_patches.py`, `research/agent/replay_tasks.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/dask_round5.sh`, `research/v2/swe_regressions.py`
-- packaging: `research/v2/pipeline.py`, `research/v2/results/importtime_agent_all.jsonl`
-- urllib3: `research/v2/requirements-namerts.txt`, `research/v2/results/importtime_agent_all.jsonl`
-- s3transfer: not named
+- boto3: `research/agent/fetch_patches.py`, `research/agent/replay_tasks.py`, `research/v2/heldout_write.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/dask_round5.sh` and 1 more
+- packaging: `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/pipeline.py`, `research/v2/results/importtime_agent_all.jsonl`
+- urllib3: `research/v2/heldout_write.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/importtime_agent_all.jsonl`
+- s3transfer: `research/v2/heldout_write.py`
+- fsspec: not named
 
 ## Step 1: the plan's six candidates
 
@@ -77,7 +80,7 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 
 | Rank | Package | Repository | Result | Test files | Suite s | Tests | Failing, newest | Failing, oldest |
 |---|---|---|---|---|---|---|---|---|
-| 1 | boto3 | https://github.com/boto/boto3 | **pass** | 52 | 595.0 | 1627 | 89 of 1604 (5.5%) | 89 of 1601 (5.6%) |
+| 1 | boto3 | https://github.com/boto/boto3 | **pass** | 52 | 566.0 | 1627 | 89 of 1604 (5.5%) | 89 of 1601 (5.6%) |
 | 2 | packaging | https://github.com/pypa/packaging | **pass** | 35 | 40.9 | 64207 | 0 of 64204 (0.0%) | 0 of 63591 (0.0%) |
 | 3 | typing-extensions | https://github.com/python/typing_extensions | fail C3: 1 test files (< 20) | 1 | - | - | - | - |
 | 4 | idna | https://github.com/kjd/idna | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
@@ -93,7 +96,7 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 | 14 | python-dateutil | https://github.com/dateutil/dateutil | fail C3: 17 test files (< 20) | 17 | - | - | - | - |
 | 15 | six | https://github.com/benjaminp/six | fail C3: 1 test files (< 20) | 1 | - | - | - | - |
 | 16 | pluggy | https://github.com/pytest-dev/pluggy | fail C3: 9 test files (< 20) | 9 | - | - | - | - |
-| 17 | botocore | https://github.com/boto/botocore | fail C6: does not install at the newest commit 8ccc694fe1:   cause: Because you require packaging==25.0 and packaging==24.1, we can conclude that your requirements are unsatisfiable. | 185 | - | - | - | - |
+| 17 | botocore | https://github.com/boto/botocore | fail C4: 52 test(s) pass online and fail offline with a network error, e.g. tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception | 185 | 505.6 | 85370 | 260 of 85234 (0.3%) | 260 of 80983 (0.3%) |
 | 18 | pydantic | https://github.com/pydantic/pydantic | fail C6: pytest collected no tests at the oldest commit (exit 4: pydantic-core/python/pydantic_core/__init__.py:8: in <module> |     from ._pydantic_core import ( | E   ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core' (unknown locati) | 260 | 46.2 | 11604 | 1 of 10504 (0.0%) | - |
 | 19 | pycparser | https://github.com/eliben/pycparser | fail C1: no pytest configuration, conftest.py or pytest in nox/CI | - | - | - | - | - |
 | 20 | click | https://github.com/pallets/click | fail C3: the plain suite takes 5.4 s (<= 30 s) | 43 | 5.4 | 2653 | 0 of 2628 (0.0%) | 1 of 1423 (0.1%) |
@@ -106,11 +109,33 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 | 27 | h11 | https://github.com/python-hyper/h11 | fail C3: 9 test files (< 20) | 9 | - | - | - | - |
 | 28 | typing-inspection | https://github.com/pydantic/typing-inspection | fail C3: 4 test files (< 20) | 4 | - | - | - | - |
 | 29 | attrs | https://github.com/python-attrs/attrs | fail C3: the plain suite takes 9.4 s (<= 30 s) | 26 | 9.4 | 1432 | 0 of 1421 (0.0%) | 0 of 1340 (0.0%) |
-| 30 | s3transfer | https://github.com/boto/s3transfer | **pass** | 31 | 34.8 | 820 | 57 of 739 (7.7%) | 45 of 661 (6.8%) |
-| 31 | aiobotocore | https://github.com/aio-libs/aiobotocore | fail C6: does not install at the oldest commit 1609736045: error: Required uv version `>=0.8.4, <0.10` does not match the running version `0.13.10` | 51 | 72.4 | 1765 | 7 of 1303 (0.5%) | - |
-| 32 | protobuf | - | **judgement call, stopped**: no GitHub source repository in the package's PyPI metadata | - | - | - | - | - |
+| 30 | s3transfer | https://github.com/boto/s3transfer | **pass** | 31 | 35.0 | 820 | 57 of 739 (7.7%) | 45 of 661 (6.8%) |
+| 31 | aiobotocore | https://github.com/aio-libs/aiobotocore | fail C6: 14.2% of tests fail at the oldest commit (80 failed, 73 errors of 1078) | 51 | 64.5 | 1764 | 7 of 1302 (0.5%) | 153 of 1078 (14.2%) |
+| 32 | protobuf | - | fail C0: no GitHub source repository in the package's PyPI metadata | - | - | - | - | - |
+| 33 | httpx | https://github.com/encode/httpx | fail C6: pytest collected no tests at the newest commit (exit 1:   File "/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py", line 2489, in apply_warning_filters |     warnings.warn( | pytest.PytestConfigWarning: ) | 31 | 0.3 | - | - | - |
+| 34 | markupsafe | https://github.com/pallets/markupsafe | fail C3: 5 test files (< 20) | 5 | - | - | - | - |
+| 35 | httpcore | https://github.com/encode/httpcore | fail C3: 17 test files (< 20) | 17 | - | - | - | - |
+| 36 | python-dotenv | https://github.com/theskumar/python-dotenv | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
+| 37 | pyjwt | https://github.com/jpadilla/pyjwt | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
+| 38 | platformdirs | https://github.com/tox-dev/platformdirs | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
+| 39 | fsspec | https://github.com/fsspec/filesystem_spec | **pass** | 58 | 67.2 | 3753 | 1 of 3510 (0.0%) | 1 of 3273 (0.0%) |
 
-**Stopped for your answer at protobuf (rank 32): no GitHub source repository in the package's PyPI metadata.**
+Checked again because the first rejection was a reason of our tooling, not of the project (2026-12-02):
+
+- cffi (rank 11): fails C2 because the wheel build needs the system header ffi.h, which this machine lacks (a system package was not installed); the outcome would be C2 anyway: the repository builds a C extension (src/c/_cffi_backend.c), so its wheel cannot be none-any; result: fail C2: the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0`
+- botocore (rank 17): first check failed C6 because our test-dependency rule installed requirements-dev.txt together with its lock file (packaging 24.1 / 25.0); checked again with the lock file left out; result: fail C4: 52 test(s) pass online and fail offline with a network error, e.g. tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception
+- aiobotocore (rank 31): first check failed C6 on our uv (0.13.10; the project requires uv >=0.8.4,<0.10); checked again with a separate uv in that range, for this probe only (the installed uv and every environment untouched); result: fail C6: 14.2% of tests fail at the oldest commit (80 failed, 73 errors of 1078)
+
+## Accepted projects
+
+| Project | Repository | Tests (newest commit, offline) | Suite seconds | Maintained by |
+|---|---|---|---|---|
+| networkx | https://github.com/networkx/networkx | 9729 | 77.0 | NetworkX developers (networkx org) |
+| boto3 | https://github.com/boto/boto3 | 1627 | 566.0 | Amazon Web Services (boto org) |
+| packaging | https://github.com/pypa/packaging | 64207 | 40.9 | Python Packaging Authority (pypa) |
+| urllib3 | https://github.com/urllib3/urllib3 | 3047 | 55.7 | urllib3 maintainers (urllib3 org) |
+| s3transfer | https://github.com/boto/s3transfer | 820 | 35.0 | Amazon Web Services (boto org) |
+| fsspec | https://github.com/fsspec/filesystem_spec | 3753 | 67.2 | fsspec |
 
 ## Step 3: final order
 
@@ -124,7 +149,7 @@ Pairs (commit / parent), newest first: `892de25b36`/`e33fa19ae7`, `8452f83512`/`
 
 ### 2. boto3
 
-Repository https://github.com/boto/boto3 (branch `origin/develop`); suite 595.0 s and 1627 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev-lock.txt', 'requirements-dev.txt']}; 20 pinned packages (selection.json).
+Repository https://github.com/boto/boto3 (branch `origin/develop`); suite 566.0 s and 1627 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev.txt']}; 18 pinned packages (selection.json).
 
 Pairs (commit / parent), newest first: `8367ea9380`/`1ed03968e7`, `1ed03968e7`/`c810942ef9`, `c810942ef9`/`52040c72bf`, `52040c72bf`/`90060c7df7`, `a0eb97d2bd`/`b0ef46593f`, `b0ef46593f`/`7c4ea12f13`, `7c4ea12f13`/`51cc771b0f`, `51cc771b0f`/`22ba32b4b0`, `22ba32b4b0`/`589452046d`, `7910982073`/`c5b893f63a`, `b227dd1631`/`6240ee14da`, `af133c5551`/`3755d3acd7`, `3755d3acd7`/`f87bd41580`, `f87bd41580`/`5f71de5799`, `5f71de5799`/`9b4cfdaff5`, `9b4cfdaff5`/`e56de7bb59`, `024beed3da`/`cad6fc2479`, `cad6fc2479`/`1dcbb0fb91`, `ed37b7307d`/`6b6c175381`, `6b6c175381`/`6b03fe3f84`, `6b03fe3f84`/`fa83b4c2a1`, `8497462b46`/`f0464ef1e8`, `f0464ef1e8`/`807ecf8232`, `807ecf8232`/`bb4b50f165`, `117bf30473`/`3fa3f507d5`, `3fa3f507d5`/`41e4d29823`, `c0c0756bdd`/`69e35c33ec`, `ea13634873`/`cfa48089b7`, `fd4bd17d95`/`ca7458baca`, `ca7458baca`/`3701f39273`, `899bd858c1`/`3abaa49c8b`, `3abaa49c8b`/`f5581ba376`, `f5581ba376`/`3557491c6c`, `3557491c6c`/`9b19947c3c`, `9b19947c3c`/`76f85a723a`, `1a2fc5c27d`/`97c94267be`, `97c94267be`/`65340debb6`, `65340debb6`/`c2a321bb8a`, `fac0859a53`/`82c6dbe501`, `82c6dbe501`/`f2605d9b8b`, `f2605d9b8b`/`378d6705ec`, `378d6705ec`/`76d6266fbb`, `76d6266fbb`/`931d5a2314`, `931d5a2314`/`50dcfb23f7`, `9506482f32`/`399bd00bf6`, `399bd00bf6`/`79f46cc4d5`, `79f46cc4d5`/`fba1e41a69`, `fba1e41a69`/`bc6248938c`, `bc6248938c`/`238d6ecf82`, `238d6ecf82`/`2d18ca8b7b`
 
@@ -142,11 +167,15 @@ Pairs (commit / parent), newest first: `d9f9b0ad5b`/`01f386e3fa`, `6da1f82193`/`
 
 ### 5. s3transfer
 
-Repository https://github.com/boto/s3transfer (branch `origin/develop`); suite 34.8 s and 820 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev-lock.txt', 'requirements-dev.txt']}; 21 pinned packages (selection.json).
+Repository https://github.com/boto/s3transfer (branch `origin/develop`); suite 35.0 s and 820 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev.txt']}; 19 pinned packages (selection.json).
 
 Pairs (commit / parent), newest first: `3f46a178ef`/`cddafab89e`, `cddafab89e`/`0ab921d7a0`, `077dddd830`/`43e29784c0`, `43e29784c0`/`992085b116`, `30b8295ba1`/`9be530df91`, `9be530df91`/`314b559c55`, `0adbd15052`/`7386d40e11`, `7386d40e11`/`8cba86bedc`, `7b476f7a09`/`69136db4bb`, `69136db4bb`/`700d5b1110`, `700d5b1110`/`6a428faef3`, `6a428faef3`/`3aef34e5d2`, `3aef34e5d2`/`a392251381`, `e4aecdbd60`/`6e147eb3ee`, `6e147eb3ee`/`bf4262882b`, `9281a7c9a5`/`fb16ad371f`, `127fc61600`/`1c927ba2b6`, `5c1cedc75e`/`3d602128ee`, `3d602128ee`/`2d09805478`, `2d09805478`/`dd5ba2a1e7`, `dd5ba2a1e7`/`1461069ce3`, `5454d970c3`/`5dbc94dea9`, `5dbc94dea9`/`44a8fb2909`, `c3bc3c0103`/`54cdf1dc47`, `54cdf1dc47`/`6234b47394`, `6234b47394`/`623a61490a`, `a7e4a61585`/`f4341ad2ce`, `f4341ad2ce`/`5f876effa4`, `5f876effa4`/`f030a390d1`, `d637c121d5`/`860ecf9fa9`, `860ecf9fa9`/`0bdf38af3b`, `0bdf38af3b`/`8fdaa347ce`, `8fdaa347ce`/`e6a2ac3ebd`, `e6a2ac3ebd`/`87f7c6a7a6`, `87f7c6a7a6`/`ed9afc51b6`, `e62ef2bf73`/`0b00ce1cb2`, `0b00ce1cb2`/`67f9820d43`, `67f9820d43`/`e4c1f404a2`, `e4c1f404a2`/`a2037b3e08`, `a2037b3e08`/`1cf8b4d478`, `1cf8b4d478`/`9b1b8e1dbc`, `136b3c2b5e`/`bc23c928b5`, `bc23c928b5`/`cb67175a34`, `cb67175a34`/`c4d0f878c3`, `c4d0f878c3`/`136d00a525`, `136d00a525`/`d03ee7d213`, `d03ee7d213`/`7b8a5cdb0b`, `7b8a5cdb0b`/`f250895265`, `f6e0cf3b5f`/`0d7a87f8c1`, `0d7a87f8c1`/`da68b50bb5`
 
-5 of 6 taken so far.
+### 6. fsspec
+
+Repository https://github.com/fsspec/filesystem_spec (branch `origin/master`); suite 67.2 s and 3753 tests at the newest commit (offline); test dependencies: {'rule': 'test extras/groups/requirements', 'extras': ['test'], 'groups': [], 'requirements': []}; 33 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `06f0a251c1`/`601d6221e2`, `601d6221e2`/`8d90f41a27`, `8d90f41a27`/`ffe25dae8e`, `ffe25dae8e`/`d2976be444`, `d2976be444`/`a2c1deed3c`, `a2c1deed3c`/`4c89729433`, `4c89729433`/`df7208decf`, `df7208decf`/`bf64bdf40c`, `9557b405b0`/`8e34330484`, `8e34330484`/`cf6f1e7dc3`, `cf6f1e7dc3`/`1b7b27461d`, `1b7b27461d`/`31b8ea8989`, `31b8ea8989`/`3909ada63b`, `3909ada63b`/`9b5f9f0d17`, `9b5f9f0d17`/`10e3167776`, `289287f8c0`/`1d1a786bac`, `1d1a786bac`/`53264a4ced`, `53264a4ced`/`51e838fe80`, `51e838fe80`/`baeaac93e2`, `baeaac93e2`/`b9af96a854`, `b9af96a854`/`a229362845`, `a229362845`/`9fa501a4e5`, `9fa501a4e5`/`94422ebb7b`, `94422ebb7b`/`14caf74fcd`, `14caf74fcd`/`f515dd9d71`, `f515dd9d71`/`6278e1e488`, `6278e1e488`/`ca4684ef5c`, `ca4684ef5c`/`02445cb18c`, `02445cb18c`/`a9b970f4fa`, `a9b970f4fa`/`e87faad370`, `e87faad370`/`60fdb39595`, `60fdb39595`/`3b81b1b542`, `3b81b1b542`/`3b32e8ff46`, `3b32e8ff46`/`ee067dc09b`, `ee067dc09b`/`995c16b687`, `995c16b687`/`f906a5012a`, `f906a5012a`/`2289743aeb`, `2289743aeb`/`0cb6da13ca`, `0cb6da13ca`/`594d254a03`, `594d254a03`/`290ce94cb1`, `290ce94cb1`/`e05e025bed`, `e05e025bed`/`5fa73770cb`, `5fa73770cb`/`4c2e6538eb`, `4c2e6538eb`/`70cec57e52`, `70cec57e52`/`ddbf75dcb2`, `ddbf75dcb2`/`c8638eb2db`, `c8638eb2db`/`1c509bf267`, `1c509bf267`/`35e0ed4f81`, `35e0ed4f81`/`12c823bc90`, `12c823bc90`/`b13312fc1f`
 
 ## Step 4 (for the later runs)
 
