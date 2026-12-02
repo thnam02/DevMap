@@ -79,8 +79,15 @@ def write():
          f"- **C7** (added 2026-12-02 by the user, applied to every candidate from then on) The plain suite finishes "
          f"within {H.SUITE_LIMIT} s at the newest and at the oldest qualifying commit, offline. Reason: feasibility on one "
          "machine; decided before any tool ran on any candidate. setuptools (rank 10) is excluded by it.",
+         "- **C8** (added 2026-12-02 by the user, decided before any tool ran on any candidate) The project's build "
+         "configuration (pyproject.toml, setup.py or setup.cfg) is at the root of its repository; source in a subfolder "
+         "(src/, lib/) is fine. A project that is one directory of a larger repository fails C8: the tool's documented "
+         "limit since v2.2 is that the project is the whole git repository.",
+         "- **Order** (2026-12-02): the criteria are evaluated in order, C1 to C8, before any judgement call; the first "
+         "that fails is recorded (the suite runs for C3's time, C4, C6 and C7 happen only for a candidate that passes the "
+         "cheap ones). Candidates checked before that date keep the result recorded then.",
          "- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in "
-         "the package's PyPI metadata; the package not at the root of its repository; a suite not finished within "
+         "the package's PyPI metadata (nothing can be read without it); a suite not finished within "
          f"{H.SUITE_LIMIT} s online; a check that could not be carried out (shown with its error).", ""]
     L += ["## C5: exclusion list", "",
           "Built from the repository: every GitHub repository named in `research/` by URL or as an instance id "
