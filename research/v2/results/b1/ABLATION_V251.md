@@ -1,6 +1,6 @@
 # RQ2 ablation on v2.5.1 (proviso-v2.5.1, frozen)
 
-Written 2026-12-02 00:41Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
+Written 2026-12-02 01:30Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
 
 For sphinx, xarray, dask and sqlalchemy (run in full on v2.5.1) the `volatile off` row against `all on` is the comparison that shows what the run-varying mechanism does on real commits.
 
@@ -77,7 +77,24 @@ Volatile off against all on: 0 of 100 scenario-pairs select differently.
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 1; a stalled pair's timing is not used for overhead.
 
-Not run yet (52 v2.5.1 rows).
+52 of 52 pairs; maps: its v2.5 redo map (same recorder) 25, recorded with v2.5.1 27. All on reproduces the row's ValueRTS selection in 104 of 104 scenario-pairs.
+
+| Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) | Missed, order-dependent tests excluded |
+|---|---|---|---|---|---|---|---|
+| all on | 28.8 | 63.7 | 46.5 | 76.7 | 7 / 10 | 0 / 0 | 0 / 0 |
+| import-time snapshot | 37.2 | 70.0 | 53.3 | 83.6 | 9 / 11 | 1 / 2 | 1 / 2 |
+| per-test file records | 28.5 | 63.1 | 46.2 | 76.5 | 9 / 12 | 0 / 0 | 0 / 0 |
+| name index (callers, bindings) | 45.5 | 76.5 | 58.5 | 86.7 | 9 / 11 | 0 / 0 | 0 / 0 |
+| fallbacks (config, data, syntax, new files) | 45.5 | 76.5 | 58.4 | 86.7 | 9 / 11 | 0 / 0 | 0 / 0 |
+| fixture attribution (map emulated) | 21.7 | 55.0 | 30.7 | 64.8 | 5 / 9 | 0 / 0 | 0 / 0 |
+| traditional rule (PROVISO_MODE=traditional) | 100.0 | 100.0 | 100.0 | 100.0 | 34 / 35 | 0 / 0 | 0 / 0 |
+| test-side imports (v2.5) | 28.8 | 63.7 | 46.5 | 76.7 | 6 / 9 | 0 / 0 | 0 / 0 |
+| class names a test names (v2.5) | 28.8 | 63.7 | 46.5 | 76.7 | 7 / 10 | 0 / 0 | 0 / 0 |
+| test helper's own names (v2.5.1) | 57.2 | 86.6 | 58.6 | 90.6 | 10 / 13 | 0 / 0 | 0 / 0 |
+| run-varying values (v2.5) | 28.8 | 63.7 | 46.5 | 76.7 | 7 / 10 | 0 / 0 | 0 / 0 |
+| docstrings made at import (v2.5) | 28.8 | 63.7 | 46.5 | 76.7 | 7 / 10 | 0 / 0 | 0 / 0 |
+
+Volatile off against all on: 0 of 104 scenario-pairs select differently.
 
 ## sqlglot
 
@@ -119,7 +136,7 @@ Not run yet (no v2.5.1 rows yet).
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-Not run yet (21 v2.5.1 rows).
+Not run yet (22 v2.5.1 rows).
 
 ## sqlalchemy
 
