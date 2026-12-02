@@ -823,6 +823,14 @@ def worker(i, n, limit, want):
 
 def main_project(name, want, workers):
     use(name)
+    # (2026-12-02, user) overnight/b1.hold: a project waits here before it starts (no pair in flight), e.g. while a
+    # diagnosis needs the main slice to itself between two projects
+    hold = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1.hold")
+    if os.path.exists(hold):
+        log(f"held before {name}: {hold} exists")
+        while os.path.exists(hold):
+            time.sleep(60)
+        log(f"hold lifted: {name} starts")
     import fcntl
     lock = open(os.path.join(PL.WORK, "b1.lock"), "w")
     try:   # two runs on one project would share its trees (b1-w<i>) and break each other's checkouts
