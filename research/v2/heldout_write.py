@@ -36,12 +36,16 @@ def _verdict(r):
     return f"fail {r.get('failed')}: {r.get('reason')}"
 
 
+DRAFT = ("> **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, "
+         "TDAD) runs on any held-out project until the user confirms it.")
+
+
 def write():
     walk = H.jload(os.path.join(H.OUTD, "walk.json")) or {"plan": [], "walk": []}
     top = H.jload(os.path.join(H.OUTD, "top-pypi-packages.json")) or {}
     ex = H.jload(os.path.join(H.OUTD, "exclusions.json")) or {}
     taken = [r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")]
-    L = ["# Held-out projects: selection by a fixed rule", "",
+    L = ["# Held-out projects: selection by a fixed rule", "", DRAFT, "",
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/heldout_select.py` (walk) and "
          "`heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any "
          "candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and "
@@ -72,9 +76,12 @@ def write():
          "--continue-on-collection-errors` with the project's own configuration, serial unless that configuration says "
          f"otherwise, limit {H.SUITE_LIMIT} s. \"Building\" was checked at the two ends; the pairs between are checked "
          "by the later runs (step 4).",
+         f"- **C7** (added 2026-12-02 by the user, applied to every candidate from then on) The plain suite finishes "
+         f"within {H.SUITE_LIMIT} s at the newest and at the oldest qualifying commit, offline. Reason: feasibility on one "
+         "machine; decided before any tool ran on any candidate. setuptools (rank 10) is excluded by it.",
          "- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in "
          "the package's PyPI metadata; the package not at the root of its repository; a suite not finished within "
-         f"{H.SUITE_LIMIT} s; a check that could not be carried out (shown with its error).", ""]
+         f"{H.SUITE_LIMIT} s online; a check that could not be carried out (shown with its error).", ""]
     L += ["## C5: exclusion list", "",
           "Built from the repository: every GitHub repository named in `research/` by URL or as an instance id "
           "(`owner__repo-N`), B1 (`b1.PROJECTS`), B1b (`results/b1b-*`), NameRTS's benchmark (`nrbench.py` and the "
@@ -94,6 +101,8 @@ def write():
           "|---|---|---|---|---|---|---|---|"]
     for r in walk["plan"]:
         L.append(f"| {r['package']} | {r.get('repository') or '-'} | {_verdict(r)} | " + " | ".join(str(x) for x in _nums(r)) + " |")
+    L += ["", "mypy: 20 of 15,220 tests fail offline with a network error; the rule was fixed before probing and is "
+          "applied as written (user, 2026-12-02)."]
     L += ["", "## Step 2: replacements from the top PyPI packages", "",
           f"List: hugovk/top-pypi-packages release `{top.get('tag')}` (published {top.get('published_at')}, the release "
           f"closest before 2026-11-01; data of {top.get('last_update')}), {top.get('url')} ({top.get('release')}). "
@@ -132,5 +141,6 @@ def write():
     os.makedirs(H.OUTD, exist_ok=True)
     open(os.path.join(H.OUTD, "SELECTION.md"), "w").write("\n".join(L) + "\n")
     H.jdump({"fixed_date": H.FIXED, "top_pypi": {k: top.get(k) for k in ("tag", "published_at", "url")},
-             "projects": sel, "stopped": walk.get("stopped")}, os.path.join(H.OUTD, "selection.json"))
+             "projects": sel, "stopped": walk.get("stopped"),
+             "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is"}, os.path.join(H.OUTD, "selection.json"))
     print("\n".join(L[:12]))
