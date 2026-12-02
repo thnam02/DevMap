@@ -990,12 +990,255 @@
     "werkzeug==3.1.9",
     "wsproto==1.3.2"
    ]
+  },
+  {
+   "order": 5,
+   "package": "s3transfer",
+   "repository": "https://github.com/boto/s3transfer",
+   "branch": "origin/develop",
+   "pairs": [
+    {
+     "commit": "3f46a178efdf0db6821ee5ef749b174833c8ca1a",
+     "parent": "cddafab89e1d8d48e7ed0f00462f34793733b883"
+    },
+    {
+     "commit": "cddafab89e1d8d48e7ed0f00462f34793733b883",
+     "parent": "0ab921d7a0eb79c2a87d7a8b99d44c5066406c6b"
+    },
+    {
+     "commit": "077dddd830f7d4424c60369e9d5e4da4d6cab0a0",
+     "parent": "43e29784c05d5769bfac7bed3c2eed3d52da600a"
+    },
+    {
+     "commit": "43e29784c05d5769bfac7bed3c2eed3d52da600a",
+     "parent": "992085b116e10071564decf07853bd85ebf08cec"
+    },
+    {
+     "commit": "30b8295ba11409b7c7910aa1a39304f43b493c16",
+     "parent": "9be530df91b9f974665414b1c5cbeb661464c55e"
+    },
+    {
+     "commit": "9be530df91b9f974665414b1c5cbeb661464c55e",
+     "parent": "314b559c5589e3559549da70bedd6facad0a33b7"
+    },
+    {
+     "commit": "0adbd15052b7c6bd26a79a13da0f58f28ed491f0",
+     "parent": "7386d40e119da5b7af5d27a89fbbdd792cf6a579"
+    },
+    {
+     "commit": "7386d40e119da5b7af5d27a89fbbdd792cf6a579",
+     "parent": "8cba86bedcdaae656ac536a5cd398fcbdffcf74d"
+    },
+    {
+     "commit": "7b476f7a09cf8656937eea5017c00b6f66f33078",
+     "parent": "69136db4bb15741d8d7c7827368a350e3e882b5f"
+    },
+    {
+     "commit": "69136db4bb15741d8d7c7827368a350e3e882b5f",
+     "parent": "700d5b1110b761cc81d867b147ffad48c856a847"
+    },
+    {
+     "commit": "700d5b1110b761cc81d867b147ffad48c856a847",
+     "parent": "6a428faef393e35d279b7206ffc6d4230f3994fa"
+    },
+    {
+     "commit": "6a428faef393e35d279b7206ffc6d4230f3994fa",
+     "parent": "3aef34e5d2381dfdd3a0ab87ae435a6b8e95e37d"
+    },
+    {
+     "commit": "3aef34e5d2381dfdd3a0ab87ae435a6b8e95e37d",
+     "parent": "a3922513811c7fa2345f22c51bc60828cb27b7fc"
+    },
+    {
+     "commit": "e4aecdbd60fc513861f373412b8f5a12fabbaf69",
+     "parent": "6e147eb3ee8a1138124a2314d2a92d43a4ea14ff"
+    },
+    {
+     "commit": "6e147eb3ee8a1138124a2314d2a92d43a4ea14ff",
+     "parent": "bf4262882ba285aea84daee2adbbd1359c23eec6"
+    },
+    {
+     "commit": "9281a7c9a5a54728db0087bbe5860303de44cd0b",
+     "parent": "fb16ad371ffdb271f53efce7d9fd1ca66b69951e"
+    },
+    {
+     "commit": "127fc61600f30fa9c1e4c9bf5e7bb84fbb9b9c00",
+     "parent": "1c927ba2b694b1c59e5d974df01e26691ece0277"
+    },
+    {
+     "commit": "5c1cedc75ea972d6980f0a1505a8c536adf7df08",
+     "parent": "3d602128ee6392e7daaf84561d672533d47de5a4"
+    },
+    {
+     "commit": "3d602128ee6392e7daaf84561d672533d47de5a4",
+     "parent": "2d09805478b4efe0a10356aba46aae800e513b9b"
+    },
+    {
+     "commit": "2d09805478b4efe0a10356aba46aae800e513b9b",
+     "parent": "dd5ba2a1e708a484ad91148c403204224a226e60"
+    },
+    {
+     "commit": "dd5ba2a1e708a484ad91148c403204224a226e60",
+     "parent": "1461069ce3cd9bd57b45a027cd9505d93f5deb9d"
+    },
+    {
+     "commit": "5454d970c3eaa29ae44ae96bf3644c2b94d5ad39",
+     "parent": "5dbc94dea9284007461bb42bc301e0e48fe04f24"
+    },
+    {
+     "commit": "5dbc94dea9284007461bb42bc301e0e48fe04f24",
+     "parent": "44a8fb2909c5beb1b424231c83131f77b5a21285"
+    },
+    {
+     "commit": "c3bc3c0103dbd6257bcff165c57394cd4d5b870f",
+     "parent": "54cdf1dc47ca3184b88564a611b13502bf2ef077"
+    },
+    {
+     "commit": "54cdf1dc47ca3184b88564a611b13502bf2ef077",
+     "parent": "6234b47394b2365364c5a9a33209dfd9cb88e12c"
+    },
+    {
+     "commit": "6234b47394b2365364c5a9a33209dfd9cb88e12c",
+     "parent": "623a61490a8c27b9bc84dafa9019d8a0ab314cd4"
+    },
+    {
+     "commit": "a7e4a61585d6a8cc546237f5f954b7aa188d0bae",
+     "parent": "f4341ad2ce17f4253de60d4678b97aabfd9d2b81"
+    },
+    {
+     "commit": "f4341ad2ce17f4253de60d4678b97aabfd9d2b81",
+     "parent": "5f876effa4666e13d931cff9f403704ed603f000"
+    },
+    {
+     "commit": "5f876effa4666e13d931cff9f403704ed603f000",
+     "parent": "f030a390d1f314108890ec53932dcc28e6490b56"
+    },
+    {
+     "commit": "d637c121d52c6523a2842a188d8d73d83113fc5b",
+     "parent": "860ecf9fa9150009bd730c3a17abffb9c7dd9599"
+    },
+    {
+     "commit": "860ecf9fa9150009bd730c3a17abffb9c7dd9599",
+     "parent": "0bdf38af3b1f8b15b0ab2dd4895c3e403af44f2f"
+    },
+    {
+     "commit": "0bdf38af3b1f8b15b0ab2dd4895c3e403af44f2f",
+     "parent": "8fdaa347ce1ffd058375c104523c9e342024b691"
+    },
+    {
+     "commit": "8fdaa347ce1ffd058375c104523c9e342024b691",
+     "parent": "e6a2ac3ebd17380d9f94be00bb5021fac8e0b48b"
+    },
+    {
+     "commit": "e6a2ac3ebd17380d9f94be00bb5021fac8e0b48b",
+     "parent": "87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff"
+    },
+    {
+     "commit": "87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff",
+     "parent": "ed9afc51b68972f84d909be793ef1c5b45976395"
+    },
+    {
+     "commit": "e62ef2bf735b7b56fe1f96790c77f5696778311d",
+     "parent": "0b00ce1cb23d3ef733b6dbaab791aa0980358903"
+    },
+    {
+     "commit": "0b00ce1cb23d3ef733b6dbaab791aa0980358903",
+     "parent": "67f9820d43180cdc4b9f546f43930459cd270729"
+    },
+    {
+     "commit": "67f9820d43180cdc4b9f546f43930459cd270729",
+     "parent": "e4c1f404a22e80b251089ac8de49b02aa3af2734"
+    },
+    {
+     "commit": "e4c1f404a22e80b251089ac8de49b02aa3af2734",
+     "parent": "a2037b3e0821f4e5a40e1f0b414821c3f8d8ab9a"
+    },
+    {
+     "commit": "a2037b3e0821f4e5a40e1f0b414821c3f8d8ab9a",
+     "parent": "1cf8b4d478a4f6baf9eae1e68cbd00c72688beff"
+    },
+    {
+     "commit": "1cf8b4d478a4f6baf9eae1e68cbd00c72688beff",
+     "parent": "9b1b8e1dbc25eb0864f2e2eb2396342169768fb7"
+    },
+    {
+     "commit": "136b3c2b5e05420ca125491989ab583cb1e96f97",
+     "parent": "bc23c928b5d918ed002ea474243336670b3e0c68"
+    },
+    {
+     "commit": "bc23c928b5d918ed002ea474243336670b3e0c68",
+     "parent": "cb67175a34448e5d10458af4857f8282f313c167"
+    },
+    {
+     "commit": "cb67175a34448e5d10458af4857f8282f313c167",
+     "parent": "c4d0f878c38cf19bc0540a9b921b0a33f5724eb7"
+    },
+    {
+     "commit": "c4d0f878c38cf19bc0540a9b921b0a33f5724eb7",
+     "parent": "136d00a525418b819154698d60f06830dd908ca7"
+    },
+    {
+     "commit": "136d00a525418b819154698d60f06830dd908ca7",
+     "parent": "d03ee7d213a156e46a15fd1eddd751620550e83d"
+    },
+    {
+     "commit": "d03ee7d213a156e46a15fd1eddd751620550e83d",
+     "parent": "7b8a5cdb0bb4142d866ffbf86177d225d5823f9c"
+    },
+    {
+     "commit": "7b8a5cdb0bb4142d866ffbf86177d225d5823f9c",
+     "parent": "f250895265cd91f3191160df391f81cc32556b48"
+    },
+    {
+     "commit": "f6e0cf3b5f470d6822550958035cd9d609e488d2",
+     "parent": "0d7a87f8c103488dce93c2dfece51c802cf2a0cc"
+    },
+    {
+     "commit": "0d7a87f8c103488dce93c2dfece51c802cf2a0cc",
+     "parent": "da68b50bb5a6b0c342ad0d87f9b1f80ab81dffce"
+    }
+   ],
+   "suite_secs": 34.8,
+   "tests": 820,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "no test extra/group/requirements: dev extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": [
+     "requirements-dev-lock.txt",
+     "requirements-dev.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/s3transfer/venv",
+    "atomicwrites==1.4.1",
+    "botocore==1.44.15",
+    "colorama==0.4.6",
+    "coverage==7.2.7",
+    "exceptiongroup==1.2.2",
+    "iniconfig==2.0.0",
+    "jmespath==1.1.0",
+    "packaging==24.1",
+    "pluggy==1.5.0",
+    "psutil==7.2.2",
+    "pygments==2.20.0",
+    "pytest==9.0.3",
+    "pytest-cov==5.0.0",
+    "python-dateutil==2.9.0.post0",
+    "setuptools==80.10.2",
+    "six==1.17.0",
+    "tabulate==0.7.5",
+    "tomli==2.0.1",
+    "urllib3==2.8.0",
+    "wheel==0.46.3"
+   ]
   }
  ],
  "stopped": {
-  "rank": 13,
-  "package": "pyyaml",
-  "why": "the repository root's project is None, not 'pyyaml' (the package is not at the root)"
+  "rank": 32,
+  "package": "protobuf",
+  "why": "no GitHub source repository in the package's PyPI metadata"
  },
  "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is"
 }
