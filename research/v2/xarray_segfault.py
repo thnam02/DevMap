@@ -25,6 +25,8 @@ OUT = None
 
 def _tree(commit):
     b1.use("xarray")
+    if os.environ.get("XRSEG_PY"):   # (2026-12-02) a scratch copy of the environment (the real one untouched)
+        PL.PY = os.environ["XRSEG_PY"]
     tree = PL.make_tree("segv", commit)
     b1.use_targets(tree)
     b1.to_parent(tree, commit)
@@ -126,7 +128,8 @@ def variant(commit, target, n, block_h5py, cap=None):
                "summary": summary.strip("= "), "secs": round(time.time() - t)}
         out.append(rec)
         print(json.dumps(rec), flush=True)
-    name = f"variant-{'noh5py' if block_h5py == '1' else 'asis'}-{'nocap' if not gb else str(int(gb)) + 'gb'}.json"
+    name = (f"variant-{'noh5py' if block_h5py == '1' else 'asis'}-{'nocap' if not gb else str(int(gb)) + 'gb'}"
+            f"{('-' + os.environ['XRSEG_LABEL']) if os.environ.get('XRSEG_LABEL') else ''}.json")
     prev = json.load(open(os.path.join(d, name))) if os.path.exists(os.path.join(d, name)) else []
     json.dump(prev + out, open(os.path.join(d, name), "w"), indent=1)
 
