@@ -215,6 +215,50 @@ def _universe_fields(new, u_old, old_def, u_new, plain):
                               "only_plain_n": len(u_new - u_old)}
 
 
+def _b1b_targets(tree):
+    """(2026-12-02) As b1b.run_instance: the repository's test folder moved over its history (seaborn: seaborn/tests,
+    later tests); when no configured target exists at this commit, use <package>/tests if it does. Without it the redo
+    recorded no tests for seaborn's older instances (mwaskom__seaborn-2389)."""
+    if not any(os.path.exists(os.path.join(tree, t_)) for t_ in PL.CFG["targets"]):
+        alt = os.path.join(PL.CFG["pkg"], "tests")
+        if os.path.isdir(os.path.join(tree, alt)):
+            PL.CFG["targets"] = [alt]
+            PL.CFG["test_dirs"] = alt
+
+
+def selftest_b1b_layout(iid="mwaskom__seaborn-2389"):
+    """The redo's tree for a B1b instance whose tests live under <package>/tests: the map it records must hold tests
+    there (written to <work>/b1b/<id>/selftest-layout/covmap.json; the redo's own rows are not touched)."""
+    import rescore_v232 as RS
+    import swe_probe as P
+    B = RS._b1b()
+    meta, envs = P.load_instances(), B.envs_ok()
+    r = _stored_rows(B.OUT)[iid]
+    B.configure(r["repo"], envs[(r["repo"], r["version"])])
+    d = os.path.join(PL.WORK, "b1b", iid)
+    cov_old = PL.jload(os.path.join(d, "covmap.json"))
+    tree = os.path.join(PL.WORK, "trees", "vo-selftest")
+    want = (cov_old.get("__base__") or {}).get("commit", "")
+    f = RS._fetch_commit(tree, P.repo_clone(r["repo"]), want) or RS._fixed_commit(tree, P.repo_clone(r["repo"]), meta[iid])
+    before = list(PL.CFG["targets"])
+    _b1b_targets(tree)
+    out = os.path.join(d, "selftest-layout", "covmap.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.exists(out):
+        os.remove(out)
+    cov = b1.covmap_at(tree, out, f, int(os.environ.get("PROVISO_WORKERS", PL.WORKERS)))
+    keys = [k for k in cov if not k.startswith("__")]
+    old = [k for k in cov_old if not k.startswith("__")]
+    res = {"instance": iid, "fixed_commit_matches_map": f == want, "targets_configured": before,
+           "targets_used": PL.CFG["targets"], "tests_recorded": len(keys),
+           "under_pkg_tests": sum(1 for k in keys if k.startswith(PL.CFG["pkg"] + "/tests/")),
+           "original_map_tests": len(old), "same_test_ids": len(set(keys) & set(old)),
+           "passed": bool(keys) and all(k.startswith(PL.CFG["pkg"] + "/tests/") for k in keys)}
+    PL.jdump(res, os.path.join(d, "selftest-layout", "result.json"))
+    print(json.dumps(res))
+    return res
+
+
 def _stalled(out_dir, r, tag, e):
     """(2026-12-01) recwatch: the recording stalled twice: the pair is marked "recorder stalled" and the redo moves on."""
     _write(out_dir, {"id": r["id"], "status": "recorder stalled", "why": str(e)[:500],
@@ -380,6 +424,7 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
             print(r["id"], f"fixed commit {f[:10]} is not the map's {want[:10]}: skipped", flush=True)
             continue
         shutil.rmtree(os.path.join(tree, ".dc-engine"), ignore_errors=True)
+        _b1b_targets(tree)
         vd = os.path.join(d, f"valuerts-{tag}")
         os.makedirs(vd, exist_ok=True)
         try:
@@ -490,6 +535,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     ids = _arg(a, "--ids")
     ids = ids.split(",") if ids else None
+    if a[0] == "selftest-b1b-layout":
+        selftest_b1b_layout(*(a[1:2] or []))
+        sys.exit(0)
     if a[0] == "compare":
         compare(a[1], a[2], _arg(a, "--tag"))
     elif a[0] == "b1":
