@@ -122,9 +122,9 @@
  {
   "benchmark": "RQ2",
   "item": "ablation on v2.5.1 from the v2.5.1 maps",
-  "done": 446,
+  "done": 455,
   "total": 600,
-  "status": "running dask",
+  "status": "queued (side lane step d: after the held-out probe and the redo; per project once its v2.5.1 rows exist)",
   "hours_left": null
  },
  {
