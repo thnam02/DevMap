@@ -324,21 +324,17 @@ def _wheel_check(d):
 
 
 def check_meta(name, repo_hint=None):
-    """C5, C1, C2, C3 (file count): the cheap checks, cheapest first. Returns a record."""
+    """The cheap checks in the criteria's order (user, 2026-12-02: C1..C8 before any judgement call; the only judgement
+    call left is no GitHub repository, without which nothing can be read): C1, C2, C3 (file count), C5, C8. The first
+    that fails is recorded. Returns a record."""
     rec = {"package": name, "checked": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     info, rel = _pypi(name)
     rec["release"] = rel[1] if rel else None
     classifiers = info.get("classifiers") or []
     repo = repo_hint or _repo_url(info)
     rec["repository"] = repo and f"https://github.com/{repo}"
-    pr = _pytest_rule(name, repo, classifiers)
-    if pr:
-        return {**rec, "pass": False, "failed": "C5", "reason": pr}
     if not repo:
         raise Judgement("no GitHub source repository in the package's PyPI metadata")
-    ex = jload(os.path.join(OUTD, "exclusions.json"), {})
-    if repo in ex:
-        return {**rec, "pass": False, "failed": "C5", "reason": f"excluded: {', '.join(ex[repo]['roles'])} ({ex[repo]['where'][0]})"}
     # C2 from the release's wheels (no clone needed)
     wheels = [f["filename"] for f in (rel[2] if rel else []) if f["filename"].endswith(".whl")]
     rec["wheels"] = len(wheels)
@@ -347,10 +343,7 @@ def check_meta(name, repo_hint=None):
     rec.update(branch=branch, head_at_fixed_date=head)
     _checkout(d, head)
     files = _files(d)
-    pn = _project_name(d)
-    rec["root_project"] = pn
-    if not pn or norm(pn) != norm(name):
-        raise Judgement(f"the repository root's project is {pn!r}, not {name!r} (the package is not at the root)")
+    rec["root_project"] = _project_name(d)
     # C1
     by = {}
     for f in files:
@@ -383,6 +376,19 @@ def check_meta(name, repo_hint=None):
         rec["c2"] = detail + (f" (release {rel[1]} has platform wheels)" if wheels else " (no wheel on PyPI)")
         if not pure:
             return {**rec, "pass": False, "failed": "C2", "reason": detail}
+    # C5
+    pr = _pytest_rule(name, repo, classifiers)
+    if pr:
+        return {**rec, "pass": False, "failed": "C5", "reason": pr}
+    ex = jload(os.path.join(OUTD, "exclusions.json"), {})
+    if repo in ex:
+        return {**rec, "pass": False, "failed": "C5", "reason": f"excluded: {', '.join(ex[repo]['roles'])} ({ex[repo]['where'][0]})"}
+    # C8 (user, 2026-12-02): the build configuration is at the repository's root (the source may be in a subfolder)
+    root_cfg = [f for f in ("pyproject.toml", "setup.py", "setup.cfg") if os.path.isfile(os.path.join(d, f))]
+    rec["root_build_config"] = root_cfg
+    if not root_cfg:
+        return {**rec, "pass": False, "failed": "C8", "reason": "no pyproject.toml, setup.py or setup.cfg at the repository's "
+                                                               "root: the project is one directory of a larger repository"}
     return {**rec, "pass": True}
 
 
