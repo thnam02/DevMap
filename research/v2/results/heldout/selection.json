@@ -1484,5 +1484,5 @@
   }
  ],
  "stopped": null,
- "status": "final, awaiting confirmation (2026-12-02): no tool runs on these projects until the user confirms the list"
+ "status": "final, confirmed by the user on 2026-12-02: the list and the criteria do not change"
 }
