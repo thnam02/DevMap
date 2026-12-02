@@ -265,10 +265,24 @@ def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_
     if os.path.exists(out):
         os.remove(out)
     # a hang raises TimeoutExpired: the caller leaves that change out (its ground truth is unknown), as before
-    subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
-                    *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
-                   preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
-    return jload(out, {})
+    r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
+                        *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
+                       preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
+    got = jload(out, {})
+    LAST_NO_OUTCOMES[0] = None
+    if not got:   # (2026-12-02, user) a run with no outcomes keeps the last 50 lines of its output, and its exit status
+        text = (r.stdout or b"").decode(errors="replace") + (r.stderr or b"").decode(errors="replace")
+        tail = text.splitlines()[-50:]
+        LAST_NO_OUTCOMES[0] = {"rc": r.returncode, "tail": tail}
+        try:
+            with open(out + ".no-outcomes.txt", "w") as fh:
+                fh.write(f"exit {r.returncode}\n" + "\n".join(tail) + "\n")
+        except OSError:
+            pass
+    return got
+
+
+LAST_NO_OUTCOMES = [None]   # the last run_tests that gave no outcomes: {"rc", "tail"} (its last 50 lines)
 
 
 def failing(outcomes):
