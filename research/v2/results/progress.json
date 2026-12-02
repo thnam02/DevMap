@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 21,
+  "done": 22,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 19.2
+  "hours_left": 18.5
  },
  {
   "benchmark": "B1",
@@ -122,7 +122,7 @@
  {
   "benchmark": "RQ2",
   "item": "ablation on v2.5.1 from the v2.5.1 maps",
-  "done": 156,
+  "done": 192,
   "total": 600,
   "status": "running datasette",
   "hours_left": null
