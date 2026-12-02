@@ -668,6 +668,9 @@ def run_pair(p, c, info, i):
     base_s = round(time.time() - t, 1)
     test_files = {n for n in base if "::" not in n} | _files(n for n in base if "::" in n)
     broken = {n for n in base if "::" not in n and not base[n][0]}
+    if not base and PL.LAST_NO_OUTCOMES[0]:   # (2026-12-02) why: the plain run's exit status and last 50 lines
+        return {"status": "skip", "why": f"does not build here: the plain run at the parent gave no outcomes (exit "
+                                         f"{PL.LAST_NO_OUTCOMES[0]['rc']})", "plain_run_tail": PL.LAST_NO_OUTCOMES[0]["tail"]}
     if not base or len(broken) * 2 > len(test_files):
         return {"status": "skip", "why": f"does not build here: {len(broken)} of {len(test_files)} test files fail to "
                                          f"collect at the parent", "outcomes": len(base)}
