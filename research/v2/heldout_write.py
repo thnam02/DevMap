@@ -38,6 +38,21 @@ def _verdict(r):
 
 DRAFT = ("> **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, "
          "TDAD) runs on any held-out project until the user confirms it.")
+FINAL = ("> **Final, awaiting confirmation** (2026-12-02): six projects accepted by the rule. No tool (ValueRTS, testmon, "
+         "NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms the list.")
+RECHECK = {   # candidates first rejected for a reason of our tooling, then checked again (user, 2026-12-02)
+    "aiobotocore": "first check failed C6 on our uv (0.13.10; the project requires uv >=0.8.4,<0.10); checked again "
+                   "with a separate uv in that range, for this probe only (the installed uv and every environment "
+                   "untouched)",
+    "botocore": "first check failed C6 because our test-dependency rule installed requirements-dev.txt together with "
+                "its lock file (packaging 24.1 / 25.0); checked again with the lock file left out",
+    "cffi": "fails C2 because the wheel build needs the system header ffi.h, which this machine lacks (a system package "
+            "was not installed); the outcome would be C2 anyway: the repository builds a C extension "
+            "(src/c/_cffi_backend.c), so its wheel cannot be none-any",
+}
+ORG = {"networkx": "NetworkX developers (networkx org)", "boto3": "Amazon Web Services (boto org)",
+       "packaging": "Python Packaging Authority (pypa)", "urllib3": "urllib3 maintainers (urllib3 org)",
+       "s3transfer": "Amazon Web Services (boto org)", "aiobotocore": "aio-libs community (aio-libs org)"}
 
 
 def write():
@@ -45,7 +60,8 @@ def write():
     top = H.jload(os.path.join(H.OUTD, "top-pypi-packages.json")) or {}
     ex = H.jload(os.path.join(H.OUTD, "exclusions.json")) or {}
     taken = [r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")]
-    L = ["# Held-out projects: selection by a fixed rule", "", DRAFT, "",
+    n_taken = len([r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")])
+    L = ["# Held-out projects: selection by a fixed rule", "", FINAL if n_taken >= H.WANT else DRAFT, "",
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/heldout_select.py` (walk) and "
          "`heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any "
          "candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and "
@@ -86,9 +102,13 @@ def write():
          "- **Order** (2026-12-02): the criteria are evaluated in order, C1 to C8, before any judgement call; the first "
          "that fails is recorded (the suite runs for C3's time, C4, C6 and C7 happen only for a candidate that passes the "
          "cheap ones). Candidates checked before that date keep the result recorded then.",
-         "- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in "
-         "the package's PyPI metadata (nothing can be read without it); a suite not finished within "
-         f"{H.SUITE_LIMIT} s online; a check that could not be carried out (shown with its error).", ""]
+         "- **C0** (added 2026-12-02 by the user, decided before any tool ran on any candidate) The package's PyPI "
+         "metadata names a source repository; without one no criterion can be checked (protobuf, rank 32, fails it).",
+         "- **Test dependencies** (2026-12-02): a lock file next to its source file (`requirements-dev-lock.txt` beside "
+         "`requirements-dev.txt`) is not installed together with it, since the two can pin different versions; the "
+         "source file is used.",
+         "- **Judgement calls**: none remain (2026-12-02). A check that could not be carried out at all stops the walk "
+         "with its error.", ""]
     L += ["## C5: exclusion list", "",
           "Built from the repository: every GitHub repository named in `research/` by URL or as an instance id "
           "(`owner__repo-N`), B1 (`b1.PROJECTS`), B1b (`results/b1b-*`), NameRTS's benchmark (`nrbench.py` and the "
@@ -123,6 +143,19 @@ def write():
         s = walk["stopped"]
         L += ["", f"**Stopped for your answer at {s.get('package')}" + (f" (rank {s['rank']})" if s.get("rank") else "")
               + f": {s.get('why')}.**"]
+    rc = [(r, RECHECK[r["package"]]) for r in walk["walk"] if r.get("package") in RECHECK]
+    if rc:
+        L += ["", "Checked again because the first rejection was a reason of our tooling, not of the project (2026-12-02):", ""]
+        for r, why in rc:
+            L.append(f"- {r['package']} (rank {r.get('rank')}): {why}; result: {_verdict(r)}")
+    acc = [r for r in walk["plan"] if r.get("pass")] + [r for r in walk["walk"] if r.get("pass")]
+    if acc:
+        L += ["", "## Accepted projects", "", "| Project | Repository | Tests (newest commit, offline) | Suite seconds | Maintained by |",
+              "|---|---|---|---|---|"]
+        for r in acc:
+            off = (r.get("runs") or {}).get("newest_offline") or {}
+            L.append(f"| {r['package']} | {r.get('repository')} | {off.get('tests', '-')} | {off.get('secs', '-')} | "
+                     f"{ORG.get(r['package'], (r.get('repository') or '').split('/')[-2] if r.get('repository') else '-')} |")
     L += ["", "## Step 3: final order", "",
           "Surviving plan candidates in the plan's order, then replacements in rank order.", ""]
     sel = []
@@ -149,5 +182,6 @@ def write():
     open(os.path.join(H.OUTD, "SELECTION.md"), "w").write("\n".join(L) + "\n")
     H.jdump({"fixed_date": H.FIXED, "top_pypi": {k: top.get(k) for k in ("tag", "published_at", "url")},
              "projects": sel, "stopped": walk.get("stopped"),
-             "status": "draft, not final (2026-12-02): not confirmed by the user; no tool runs on these projects until it is"}, os.path.join(H.OUTD, "selection.json"))
+             "status": ("final, awaiting confirmation (2026-12-02)" if len(sel) >= H.WANT else "draft, not final (2026-12-02)")
+                       + ": no tool runs on these projects until the user confirms the list"}, os.path.join(H.OUTD, "selection.json"))
     print("\n".join(L[:12]))
