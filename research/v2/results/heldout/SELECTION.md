@@ -2,7 +2,7 @@
 
 > **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms it.
 
-Written 2026-12-02 09:01Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 09:03Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
@@ -83,9 +83,12 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 | 7 | requests | https://github.com/psf/requests | fail C5: excluded: instance id in research/ (research/v2/results/importtime_agent_all.jsonl) | - | - | - | - | - |
 | 8 | charset-normalizer | https://github.com/jawah/charset_normalizer | fail C3: 15 test files (< 20) | 15 | - | - | - | - |
 | 9 | cryptography | https://github.com/pyca/cryptography | fail C2: build backend maturin compiles extensions | 96 | - | - | - | - |
-| 10 | setuptools | https://github.com/pypa/setuptools | **judgement call, stopped**: the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1) | 81 | 0.4 | - | - | - |
+| 10 | setuptools | https://github.com/pypa/setuptools | fail C7: the plain suite did not finish within 3600 s offline (oldest_offline, e7b80848f1). Seen without further runs: a hang at exit, not a slow suite: its 1,093 tests finished in 233 s (JUnit report written 4 min in: 28 failures, 23 errors), then the process did not exit until the limit; at the newest commit pytest ran no tests at all (0.4 s), which C6 would also reject | 81 | 0.4 | - | - | - |
+| 11 | cffi | https://github.com/python-cffi/cffi | fail C2: the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0` | 36 | - | - | - | - |
+| 12 | pygments | https://github.com/pygments/pygments | fail C5: excluded: repository URL in research/, B1 (research/v2/pipeline.py) | - | - | - | - | - |
+| 13 | pyyaml | - | **judgement call, stopped**: the repository root's project is None, not 'pyyaml' (the package is not at the root) | - | - | - | - | - |
 
-**Stopped for your answer at setuptools (rank 10): the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1).**
+**Stopped for your answer at pyyaml (rank 13): the repository root's project is None, not 'pyyaml' (the package is not at the root).**
 
 ## Step 3: final order
 
