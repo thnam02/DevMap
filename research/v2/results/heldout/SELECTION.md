@@ -1,0 +1,120 @@
+# Held-out projects: selection by a fixed rule
+
+> **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms it.
+
+Written 2026-12-01 14:57Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+
+## Rule as applied
+
+- **C1** Python is the language with the most bytes among tracked source-code files; pytest is configured (pyproject `[tool.pytest]`, pytest.ini, setup.cfg `[tool:pytest]`, tox.ini), or there is a conftest.py, or the noxfile or a CI workflow runs pytest.
+- **C2** Every wheel of the latest release before the fixed date is `none-any`. Otherwise: a build backend that always compiles (meson-python, maturin, scikit-build-core, setuptools-rust, py-build-cmake) fails; any other backend has a wheel built from the default branch at the fixed date with no build options, and passes only if that wheel is `none-any`.
+- **C3** At least 20 test files (pytest's default names `test_*.py`, `*_test.py`); the plain suite at the newest qualifying commit, offline, takes over 30 s here (side slice, nice 19).
+- **C4** The suite runs at the newest qualifying commit online and offline (a network namespace with loopback only). A test that passes online and fails offline with a network error (DNS, connection, URL errors) fails C4.
+- **C5** The repository is not in the exclusion list below, and the package is not pytest, a pytest-dev project or a pytest plugin (name `pytest-*`, or the classifier `Framework :: Pytest`).
+- **C6** Python 3.12. The 50 most recent qualifying commits: first-parent history of the default branch before the fixed date, each with its first parent, changing at least one non-test `.py` file (a test path: a `test`/`tests`/`testing` directory, `test_*.py`, `*_test.py`, `conftest.py`). One environment, built at the newest of them: the project editable with its test extras (`test`, `tests`, `testing`), dependency groups of those names and requirements files with `test` in the name, plus pytest; if it declares none of these, its `dev` ones. At the newest and at the oldest commit (the project reinstalled there, same environment) it installs, pytest collects tests, and at most 10% of the tests that ran fail (failed + errors over passed + failed + errors), offline. `pytest -p no:cacheprovider -p no:randomly --continue-on-collection-errors` with the project's own configuration, serial unless that configuration says otherwise, limit 3600 s. "Building" was checked at the two ends; the pairs between are checked by the later runs (step 4).
+- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata; the package not at the root of its repository; a suite not finished within 3600 s; a check that could not be carried out (shown with its error).
+
+## C5: exclusion list
+
+Built from the repository: every GitHub repository named in `research/` by URL or as an instance id (`owner__repo-N`), B1 (`b1.PROJECTS`), B1b (`results/b1b-*`), NameRTS's benchmark (`nrbench.py` and the paper's list); plus pytest, pytest-dev projects and pytest plugins.
+
+| Repository | Why | Named in (first files) |
+|---|---|---|
+| dask/dask | repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1 | `research/v2/nrbench.py`, `paper/main.tex` |
+| delgan/loguru | repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1 | `research/v2/namerts_repro.py`, `research/v2/nrbench.py` |
+| matplotlib/matplotlib | NameRTS's benchmark (paper/main.tex) | `paper/main.tex` |
+| mwaskom/seaborn | instance id in research/; repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1; B1b | `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl` |
+| pallets/flask | instance id in research/; B1b | `research/agent/results-swe-pilot/results.jsonl`, `research/v2/results/b1b/BASE_FAILURES.md` |
+| pepealonso95/tdad | repository URL in research/ | `research/v2/run_overnight.sh`, `research/v2/tdad_select.py` |
+| psf/requests | instance id in research/ | `research/v2/results/importtime_agent_all.jsonl`, `research/v2/results/swe/container_probe/probe.jsonl` |
+| pvlib/pvlib-python | repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1 | `research/v2/nrbench.py`, `paper/main.tex` |
+| pydata/xarray | instance id in research/; repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1; B1b | `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate-haiku/rejected.tsv` |
+| pygments/pygments | repository URL in research/; B1 | `research/v2/pipeline.py`, `research/v2/results/b1/pygments` |
+| pylint-dev/pylint | instance id in research/; repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1; B1b | `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate-haiku/rejected.tsv` |
+| pytest-dev/pytest | instance id in research/; B1b | `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl` |
+| scikit-learn/scikit-learn | NameRTS's benchmark (paper/main.tex) | `paper/main.tex` |
+| simonw/datasette | repository URL in research/; B1 | `research/v2/pipeline.py`, `research/v2/results/b1/datasette` |
+| simonw/datasette-render-markdown | repository URL in research/ | `research/v2/results/datasette/ablate-off-snapshot.w5.jsonl`, `research/v2/results/datasette/ablate-off-snapshot.w6.jsonl` |
+| sphinx-doc/sphinx | instance id in research/; repository URL in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1; B1b | `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate-haiku/rejected.tsv` |
+| sqlalchemy/sqlalchemy | repository URL in research/; B1 | `research/v2/pipeline.py`, `research/v2/results/b1/sqlalchemy` |
+| swe-bench/experiments | repository URL in research/ | `research/v2/swe_regressions.py` |
+| sympy/sympy | repository URL in research/; instance id in research/; NameRTS's benchmark (paper/main.tex); NameRTS's benchmark (nrbench.py); B1; B1b | `research/v2/namerts_repro.py`, `research/v2/nrbench.py` |
+| tobymao/sqlglot | repository URL in research/; B1 | `research/agent/eval/tasks/03744a2a83-fix-hive-spark-parse-alter-table-replace.json`, `research/agent/eval/tasks/1e6c6c58e1-fix-tsql-stop-json-query-json-value-doub.json` |
+| zju-ctag/namerts | repository URL in research/ | `research/v2/namerts_driver.py`, `research/v2/nrbench.py` |
+
+Not excluded: a project named in `research/` only by its bare package name (a dependency pin, a requirements line, a test or module name, prose), not by its repository or as an instance id. For the plan's candidates and the projects taken:
+
+- networkx: `research/v2/heldout_select.py`, `research/v2/namerts_driver.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/tdad_deps.sh` and 3 more
+- mypy: `research/agent/results/interception.json`, `research/v2/heldout_select.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/pin_round2.sh`, `research/v2/results/env_check/pc_bin/pin_xarray.sh`, `research/v2/results/env_check/xarray.json` and 7 more
+- astropy: `research/agent/nocode_tasks.py`, `research/v2/heldout_select.py`
+- hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh`, `research/v2/run_nrbench.sh` and 2 more
+- black: `research/v2/heldout_select.py`
+- pandas: `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl`, `research/agent/results-nocode-haiku/rejected.tsv`, `research/agent/results-nocode-haiku/results.jsonl`, `research/agent/results-nocode/rejected.tsv`, `research/agent/results-nocode/results.jsonl` and 38 more
+- boto3: `research/agent/fetch_patches.py`, `research/agent/replay_tasks.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/dask_round5.sh`, `research/v2/swe_regressions.py`
+- packaging: `research/v2/pipeline.py`, `research/v2/results/importtime_agent_all.jsonl`
+- urllib3: `research/v2/requirements-namerts.txt`, `research/v2/results/importtime_agent_all.jsonl`
+
+## Step 1: the plan's six candidates
+
+| Candidate | Repository | Result | Test files | Suite s (newest, offline) | Tests | Failing, newest | Failing, oldest |
+|---|---|---|---|---|---|---|---|
+| networkx | https://github.com/networkx/networkx | **pass** | 269 | 77.0 | 9729 | 0 of 8613 (0.0%) | 0 of 8435 (0.0%) |
+| mypy | https://github.com/python/mypy | fail C4: 20 test(s) pass online and fail offline with a network error, e.g. mypy.test.testpep561.PEP561Suite.pep561.test::testMissingPytypedFlag | 44 | 1603.0 | 15220 | 22 of 14842 (0.1%) | 21 of 14715 (0.1%) |
+| astropy | https://github.com/astropy/astropy | fail C2: built astropy-9.0.0.dev13+g7cd83da4e-cp312-cp312-linux_x86_64.whl | 387 | - | - | - | - |
+| hypothesis | https://github.com/hypothesisworks/hypothesis | fail C5: a pytest plugin (classifier Framework :: Pytest) | - | - | - | - | - |
+| black | https://github.com/psf/black | fail C3: 15 test files (< 20) | 15 | - | - | - | - |
+| pandas | https://github.com/pandas-dev/pandas | fail C2: build backend mesonpy compiles extensions | 994 | - | - | - | - |
+
+## Step 2: replacements from the top PyPI packages
+
+List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:12Z, the release closest before 2026-11-01; data of 2026-10-01 12:40:51), https://raw.githubusercontent.com/hugovk/top-pypi-packages/2026.10.1/top-pypi-packages.min.json (https://github.com/hugovk/top-pypi-packages/releases/tag/2026.10.1). Walked from rank 1; every package looked at is listed, up to the last one taken.
+
+| Rank | Package | Repository | Result | Test files | Suite s | Tests | Failing, newest | Failing, oldest |
+|---|---|---|---|---|---|---|---|---|
+| 1 | boto3 | https://github.com/boto/boto3 | **pass** | 52 | 595.0 | 1627 | 89 of 1604 (5.5%) | 89 of 1601 (5.6%) |
+| 2 | packaging | https://github.com/pypa/packaging | **pass** | 35 | 40.9 | 64207 | 0 of 64204 (0.0%) | 0 of 63591 (0.0%) |
+| 3 | typing-extensions | https://github.com/python/typing_extensions | fail C3: 1 test files (< 20) | 1 | - | - | - | - |
+| 4 | idna | https://github.com/kjd/idna | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
+| 5 | urllib3 | https://github.com/urllib3/urllib3 | **pass** | 31 | 55.7 | 3047 | 0 of 2401 (0.0%) | 1 of 1974 (0.1%) |
+| 6 | certifi | https://github.com/certifi/python-certifi | fail C3: 1 test files (< 20) | 1 | - | - | - | - |
+| 7 | requests | https://github.com/psf/requests | fail C5: excluded: instance id in research/ (research/v2/results/importtime_agent_all.jsonl) | - | - | - | - | - |
+| 8 | charset-normalizer | https://github.com/jawah/charset_normalizer | fail C3: 15 test files (< 20) | 15 | - | - | - | - |
+| 9 | cryptography | https://github.com/pyca/cryptography | fail C2: build backend maturin compiles extensions | 96 | - | - | - | - |
+| 10 | setuptools | https://github.com/pypa/setuptools | **judgement call, stopped**: the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1) | 81 | 0.4 | - | - | - |
+
+**Stopped for your answer at setuptools (rank 10): the plain suite did not finish within 3600 s (oldest_offline, e7b80848f1).**
+
+## Step 3: final order
+
+Surviving plan candidates in the plan's order, then replacements in rank order.
+
+### 1. networkx
+
+Repository https://github.com/networkx/networkx (branch `origin/main`); suite 77.0 s and 9729 tests at the newest commit (offline); test dependencies: {'rule': 'test extras/groups/requirements', 'extras': ['test'], 'groups': [], 'requirements': ['requirements/test-extras.txt', 'requirements/test.txt']}; 24 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `892de25b36`/`e33fa19ae7`, `8452f83512`/`3739ec9b18`, `2e0ae8ad95`/`ada19dd800`, `6855cd5869`/`5f9d15fb7e`, `5f9d15fb7e`/`c32b376b53`, `c32b376b53`/`d42ee47c09`, `d42ee47c09`/`010548255c`, `010548255c`/`e59d71890e`, `e59d71890e`/`6561ca28db`, `6561ca28db`/`e178cad23b`, `9d866a5f44`/`a2c859eb56`, `a2c859eb56`/`971eee9bd4`, `971eee9bd4`/`abf2feda22`, `abf2feda22`/`6da4704cbf`, `92f497e2eb`/`c1ebe046ec`, `c1ebe046ec`/`9f6079c012`, `9f6079c012`/`4a72b69adc`, `4a72b69adc`/`bbc0dfcd35`, `141985b49f`/`e925a69809`, `f1baf03185`/`b69beb2c4f`, `b69beb2c4f`/`49ca2290b8`, `49ca2290b8`/`bd45cfe38f`, `fee1ebc14f`/`4106c33b2a`, `4106c33b2a`/`083e47255d`, `083e47255d`/`8977f1cfba`, `4e74880b0d`/`c94928ed94`, `c94928ed94`/`9ec50e8477`, `9ec50e8477`/`eb92c282bd`, `56c7b0d0b6`/`9058e2f302`, `9058e2f302`/`31ab6fd7e1`, `31ab6fd7e1`/`675034adb1`, `675034adb1`/`caa3b60b52`, `caa3b60b52`/`0db8227000`, `0db8227000`/`5377a1bd53`, `5377a1bd53`/`9979772bb5`, `68206456ba`/`301b9a9381`, `301b9a9381`/`cc8987fd86`, `8da1628bfa`/`6f39270c57`, `6f39270c57`/`8e0b38e1a1`, `8e0b38e1a1`/`c279073cc3`, `c279073cc3`/`0e3f58edd8`, `0e3f58edd8`/`73cb92bbae`, `73cb92bbae`/`a7d049b499`, `a7d049b499`/`3abb1a9c0b`, `3abb1a9c0b`/`39f3ffae93`, `39f3ffae93`/`39c1671bbc`, `39c1671bbc`/`853bb2c8ca`, `853bb2c8ca`/`e8981d0308`, `e8981d0308`/`d66d81f54f`, `d66d81f54f`/`0c0c31bc54`
+
+### 2. boto3
+
+Repository https://github.com/boto/boto3 (branch `origin/develop`); suite 595.0 s and 1627 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev-lock.txt', 'requirements-dev.txt']}; 20 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `8367ea9380`/`1ed03968e7`, `1ed03968e7`/`c810942ef9`, `c810942ef9`/`52040c72bf`, `52040c72bf`/`90060c7df7`, `a0eb97d2bd`/`b0ef46593f`, `b0ef46593f`/`7c4ea12f13`, `7c4ea12f13`/`51cc771b0f`, `51cc771b0f`/`22ba32b4b0`, `22ba32b4b0`/`589452046d`, `7910982073`/`c5b893f63a`, `b227dd1631`/`6240ee14da`, `af133c5551`/`3755d3acd7`, `3755d3acd7`/`f87bd41580`, `f87bd41580`/`5f71de5799`, `5f71de5799`/`9b4cfdaff5`, `9b4cfdaff5`/`e56de7bb59`, `024beed3da`/`cad6fc2479`, `cad6fc2479`/`1dcbb0fb91`, `ed37b7307d`/`6b6c175381`, `6b6c175381`/`6b03fe3f84`, `6b03fe3f84`/`fa83b4c2a1`, `8497462b46`/`f0464ef1e8`, `f0464ef1e8`/`807ecf8232`, `807ecf8232`/`bb4b50f165`, `117bf30473`/`3fa3f507d5`, `3fa3f507d5`/`41e4d29823`, `c0c0756bdd`/`69e35c33ec`, `ea13634873`/`cfa48089b7`, `fd4bd17d95`/`ca7458baca`, `ca7458baca`/`3701f39273`, `899bd858c1`/`3abaa49c8b`, `3abaa49c8b`/`f5581ba376`, `f5581ba376`/`3557491c6c`, `3557491c6c`/`9b19947c3c`, `9b19947c3c`/`76f85a723a`, `1a2fc5c27d`/`97c94267be`, `97c94267be`/`65340debb6`, `65340debb6`/`c2a321bb8a`, `fac0859a53`/`82c6dbe501`, `82c6dbe501`/`f2605d9b8b`, `f2605d9b8b`/`378d6705ec`, `378d6705ec`/`76d6266fbb`, `76d6266fbb`/`931d5a2314`, `931d5a2314`/`50dcfb23f7`, `9506482f32`/`399bd00bf6`, `399bd00bf6`/`79f46cc4d5`, `79f46cc4d5`/`fba1e41a69`, `fba1e41a69`/`bc6248938c`, `bc6248938c`/`238d6ecf82`, `238d6ecf82`/`2d18ca8b7b`
+
+### 3. packaging
+
+Repository https://github.com/pypa/packaging (branch `origin/main`); suite 40.9 s and 64207 tests at the newest commit (offline); test dependencies: {'rule': 'test extras/groups/requirements', 'extras': [], 'groups': ['test'], 'requirements': []}; 11 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `38b09627c2`/`8fb1b46eda`, `8fb1b46eda`/`19a13d0652`, `19a13d0652`/`20de131f39`, `56402fd893`/`641a31f7ef`, `641a31f7ef`/`efc0071b27`, `efc0071b27`/`a6308d48ab`, `a6308d48ab`/`126bc239ab`, `126bc239ab`/`3be01d3d5b`, `b8ecefd3f4`/`dbddf5b012`, `dbddf5b012`/`98f4f0222b`, `98f4f0222b`/`1ea6d93143`, `1ea6d93143`/`cf2cdf0993`, `cf2cdf0993`/`f91ea7931f`, `f91ea7931f`/`dec6213e56`, `6a69a83d8d`/`2a23b52ea9`, `2a23b52ea9`/`f1c57155f9`, `f1c57155f9`/`0efe21aa39`, `0efe21aa39`/`46167dcdb1`, `46167dcdb1`/`ecf963ad0d`, `ecf963ad0d`/`72f951fde6`, `72f951fde6`/`72475e5f85`, `72475e5f85`/`882c95dccf`, `882c95dccf`/`f4c6fa754a`, `f4c6fa754a`/`3a124d720d`, `3a124d720d`/`1a62128470`, `1a62128470`/`154b7c8759`, `154b7c8759`/`5a7d3386d2`, `5a7d3386d2`/`a00861f4cb`, `a00861f4cb`/`4d7875f85e`, `4d7875f85e`/`7f97c25756`, `7f97c25756`/`a48d678b3c`, `a48d678b3c`/`8b564133a5`, `8b564133a5`/`8efde605cc`, `8efde605cc`/`8e21512a57`, `8e21512a57`/`268e4549b5`, `268e4549b5`/`799d70f457`, `799d70f457`/`71de7cb379`, `71de7cb379`/`5fc2cf50f2`, `5fc2cf50f2`/`284ff8900e`, `284ff8900e`/`b32ed54d81`, `b32ed54d81`/`20d631af92`, `20d631af92`/`d53a4f8886`, `d53a4f8886`/`ba519f1305`, `ba8c80de88`/`7d0611d420`, `7d0611d420`/`491af5d517`, `491af5d517`/`a03bde12d5`, `a03bde12d5`/`cd91074b05`, `cd91074b05`/`15d3516502`, `15d3516502`/`8c37b0476f`, `8c37b0476f`/`7f843b213b`
+
+### 4. urllib3
+
+Repository https://github.com/urllib3/urllib3 (branch `origin/main`); suite 55.7 s and 3047 tests at the newest commit (offline); test dependencies: {'rule': 'test extras/groups/requirements', 'extras': [], 'groups': ['test'], 'requirements': []}; 42 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `d9f9b0ad5b`/`01f386e3fa`, `6da1f82193`/`6ddeb83d01`, `6ddeb83d01`/`a35bf900be`, `a35bf900be`/`fdbc9b7007`, `fdbc9b7007`/`c5347bbd39`, `2aa7e9c352`/`5feb993421`, `5feb993421`/`96449eb1ac`, `96449eb1ac`/`8883fd9000`, `8883fd9000`/`d07367de92`, `257a7dfa16`/`5a2177893d`, `5a2177893d`/`c284372e2e`, `c284372e2e`/`ef8b211bc9`, `ef8b211bc9`/`01cd60b539`, `01cd60b539`/`e349d97f2b`, `a37bc93b65`/`e1d8025ee2`, `b066a98bb5`/`5ebe9bf9f6`, `5ebe9bf9f6`/`25edc55a15`, `a164d79c8c`/`089176c179`, `089176c179`/`3ce7096bf5`, `796d200d30`/`8a26020bc5`, `8a26020bc5`/`8b05e57c47`, `ed0ed075c6`/`48113e7a5f`, `48113e7a5f`/`a0cab2d084`, `911bc94d22`/`12acc92da6`, `56b546f495`/`57a4c07326`, `09217b75d5`/`b1d30ab61f`, `9101f581a8`/`cd770b059b`, `cd770b059b`/`ea2ad7b21a`, `ea2ad7b21a`/`0716e31534`, `0716e31534`/`43c68c8b43`, `308b279b3f`/`53fa0731b2`, `c34a8bec65`/`10794eabe1`, `10794eabe1`/`9a97e7b945`, `3f587c61a1`/`9a209d2108`, `9a209d2108`/`adde463f32`, `adde463f32`/`a5d70ebfd6`, `278d98d7bf`/`7a802a49bb`, `7a802a49bb`/`26fceebd6b`, `7bf6c6c728`/`546f5d2419`, `0cb21c7b2c`/`c5d9a29182`, `52dfb19e05`/`824d97bb1e`, `ba8b97b0df`/`f5a5dae331`, `f5a5dae331`/`bb77aad298`, `bb77aad298`/`627636551e`, `627636551e`/`6e42ff11a1`, `07408cec79`/`e6cc4bf157`, `e6cc4bf157`/`6a8536b6e1`, `13fa1e033b`/`470374abd4`, `8f5c1b4638`/`4e5ce63872`, `e18a0d1a15`/`c420e267ac`
+
+4 of 6 taken so far.
+
+## Step 4 (for the later runs)
+
+A pair that fails the inclusion rule (over 10% failing at the parent) is skipped like any other. If fewer than 40 of a project's 50 pairs are usable, the project is dropped and the next package in the ranking takes its place, decided from plain runs only.
+
