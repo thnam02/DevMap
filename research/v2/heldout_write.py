@@ -52,7 +52,8 @@ RECHECK = {   # candidates first rejected for a reason of our tooling, then chec
 }
 ORG = {"networkx": "NetworkX developers (networkx org)", "boto3": "Amazon Web Services (boto org)",
        "packaging": "Python Packaging Authority (pypa)", "urllib3": "urllib3 maintainers (urllib3 org)",
-       "s3transfer": "Amazon Web Services (boto org)", "aiobotocore": "aio-libs community (aio-libs org)"}
+       "s3transfer": "Amazon Web Services (boto org)", "aiobotocore": "aio-libs community (aio-libs org)",
+       "fsspec": "fsspec maintainers (fsspec org)"}
 
 
 def write():
