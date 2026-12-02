@@ -2,7 +2,7 @@
 
 > **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms it.
 
-Written 2026-12-01 14:57Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 09:01Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
@@ -12,7 +12,8 @@ Written 2026-12-01 14:57Z by `research/v2/heldout_select.py` (walk) and `heldout
 - **C4** The suite runs at the newest qualifying commit online and offline (a network namespace with loopback only). A test that passes online and fails offline with a network error (DNS, connection, URL errors) fails C4.
 - **C5** The repository is not in the exclusion list below, and the package is not pytest, a pytest-dev project or a pytest plugin (name `pytest-*`, or the classifier `Framework :: Pytest`).
 - **C6** Python 3.12. The 50 most recent qualifying commits: first-parent history of the default branch before the fixed date, each with its first parent, changing at least one non-test `.py` file (a test path: a `test`/`tests`/`testing` directory, `test_*.py`, `*_test.py`, `conftest.py`). One environment, built at the newest of them: the project editable with its test extras (`test`, `tests`, `testing`), dependency groups of those names and requirements files with `test` in the name, plus pytest; if it declares none of these, its `dev` ones. At the newest and at the oldest commit (the project reinstalled there, same environment) it installs, pytest collects tests, and at most 10% of the tests that ran fail (failed + errors over passed + failed + errors), offline. `pytest -p no:cacheprovider -p no:randomly --continue-on-collection-errors` with the project's own configuration, serial unless that configuration says otherwise, limit 3600 s. "Building" was checked at the two ends; the pairs between are checked by the later runs (step 4).
-- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata; the package not at the root of its repository; a suite not finished within 3600 s; a check that could not be carried out (shown with its error).
+- **C7** (added 2026-12-02 by the user, applied to every candidate from then on) The plain suite finishes within 3600 s at the newest and at the oldest qualifying commit, offline. Reason: feasibility on one machine; decided before any tool ran on any candidate. setuptools (rank 10) is excluded by it.
+- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata; the package not at the root of its repository; a suite not finished within 3600 s online; a check that could not be carried out (shown with its error).
 
 ## C5: exclusion list
 
@@ -45,7 +46,7 @@ Built from the repository: every GitHub repository named in `research/` by URL o
 Not excluded: a project named in `research/` only by its bare package name (a dependency pin, a requirements line, a test or module name, prose), not by its repository or as an instance id. For the plan's candidates and the projects taken:
 
 - networkx: `research/v2/heldout_select.py`, `research/v2/namerts_driver.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/tdad_deps.sh` and 3 more
-- mypy: `research/agent/results/interception.json`, `research/v2/heldout_select.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/pin_round2.sh`, `research/v2/results/env_check/pc_bin/pin_xarray.sh`, `research/v2/results/env_check/xarray.json` and 7 more
+- mypy: `research/agent/results/interception.json`, `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/pin_round2.sh`, `research/v2/results/env_check/pc_bin/pin_xarray.sh` and 8 more
 - astropy: `research/agent/nocode_tasks.py`, `research/v2/heldout_select.py`
 - hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh`, `research/v2/run_nrbench.sh` and 2 more
 - black: `research/v2/heldout_select.py`
@@ -64,6 +65,8 @@ Not excluded: a project named in `research/` only by its bare package name (a de
 | hypothesis | https://github.com/hypothesisworks/hypothesis | fail C5: a pytest plugin (classifier Framework :: Pytest) | - | - | - | - | - |
 | black | https://github.com/psf/black | fail C3: 15 test files (< 20) | 15 | - | - | - | - |
 | pandas | https://github.com/pandas-dev/pandas | fail C2: build backend mesonpy compiles extensions | 994 | - | - | - | - |
+
+mypy: 20 of 15,220 tests fail offline with a network error; the rule was fixed before probing and is applied as written (user, 2026-12-02).
 
 ## Step 2: replacements from the top PyPI packages
 
