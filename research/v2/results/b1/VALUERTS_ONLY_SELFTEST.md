@@ -66,3 +66,19 @@ test ids for ValueRTS, traditional and testmon; test files for NameRTS and Eksta
 per pair and scenario, `<pair work dir>/<S|F|R>_selections.json`, referenced from the row (`selections`: file, sha256,
 tools). B1 from seaborn on (pylint finishes on the code it started with); B1b since its restart at an instance boundary
 (2026-11-28 16:32Z); the EkstaP re-run and the ValueRTS-only redo as well.
+
+## Fix (2026-12-02): B1b's test folder at older commits
+
+The B1b redo stopped on its first instance, `mwaskom__seaborn-2389` ("coverage map recorded no tests ... (missing test
+dependency?)"). Cause: seaborn's tests moved over its history (`seaborn/tests`, later `tests`); the original B1b run
+(`b1b.run_instance`) switches to `<package>/tests` when no configured target exists at the commit, and the redo did not.
+Not the environment, the per-lane temp folder or the instance: in the redo's tree, environment and temp folder, `tests`
+collects nothing ("file or directory not found") and `seaborn/tests` collects 1,004 tests. 4 of the 21 seaborn instances
+need the switch; every instance of the other repositories was recorded inside its configured folders.
+
+The redo (`valuerts_only._b1b_targets`) now makes the same switch as `b1b.run_instance`. Self-test
+(`valuerts_only.py selftest-b1b-layout`, side slice, the redo's own rows untouched):
+
+| Instance | Fixed commit = the map's | Targets configured -> used | Tests recorded | Under `seaborn/tests/` | Same test ids as the original B1b map |
+|---|---|---|---|---|---|
+| mwaskom__seaborn-2389 | yes | `tests` -> `seaborn/tests` | 994 | 994 | 994 of 994 |
