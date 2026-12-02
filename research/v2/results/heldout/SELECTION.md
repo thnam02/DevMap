@@ -2,7 +2,7 @@
 
 > **Final, awaiting confirmation** (2026-12-02): six projects accepted by the rule. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms the list.
 
-Written 2026-12-02 13:05Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 14:57Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
@@ -54,12 +54,12 @@ Not excluded: a project named in `research/` only by its bare package name (a de
 - astropy: `research/agent/nocode_tasks.py`, `research/v2/heldout_select.py`
 - hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/b1/XARRAY_SEGFAULT.md`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh` and 3 more
 - black: `research/v2/heldout_select.py`
-- pandas: `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl`, `research/agent/results-nocode-haiku/rejected.tsv`, `research/agent/results-nocode-haiku/results.jsonl`, `research/agent/results-nocode/rejected.tsv`, `research/agent/results-nocode/results.jsonl` and 38 more
+- pandas: `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl`, `research/agent/results-nocode-haiku/rejected.tsv`, `research/agent/results-nocode-haiku/results.jsonl`, `research/agent/results-nocode/rejected.tsv`, `research/agent/results-nocode/results.jsonl` and 39 more
 - boto3: `research/agent/fetch_patches.py`, `research/agent/replay_tasks.py`, `research/v2/heldout_write.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/dask_round5.sh` and 1 more
 - packaging: `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/pipeline.py`, `research/v2/results/importtime_agent_all.jsonl`
 - urllib3: `research/v2/heldout_write.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/importtime_agent_all.jsonl`
 - s3transfer: `research/v2/heldout_write.py`
-- fsspec: not named
+- fsspec: `research/v2/heldout_write.py`
 
 ## Step 1: the plan's six candidates
 
@@ -112,7 +112,7 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 | 30 | s3transfer | https://github.com/boto/s3transfer | **pass** | 31 | 35.0 | 820 | 57 of 739 (7.7%) | 45 of 661 (6.8%) |
 | 31 | aiobotocore | https://github.com/aio-libs/aiobotocore | fail C6: 14.2% of tests fail at the oldest commit (80 failed, 73 errors of 1078) | 51 | 64.5 | 1764 | 7 of 1302 (0.5%) | 153 of 1078 (14.2%) |
 | 32 | protobuf | - | fail C0: no GitHub source repository in the package's PyPI metadata | - | - | - | - | - |
-| 33 | httpx | https://github.com/encode/httpx | fail C6: pytest collected no tests at the newest commit (exit 1:   File "/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py", line 2489, in apply_warning_filters |     warnings.warn( | pytest.PytestConfigWarning: ) | 31 | 0.3 | - | - | - |
+| 33 | httpx | https://github.com/encode/httpx | fail C3: the plain suite takes 6.3 s (<= 30 s) | 31 | 6.3 | 1418 | 3 of 1417 (0.2%) | 4 of 852 (0.5%) |
 | 34 | markupsafe | https://github.com/pallets/markupsafe | fail C3: 5 test files (< 20) | 5 | - | - | - | - |
 | 35 | httpcore | https://github.com/encode/httpcore | fail C3: 17 test files (< 20) | 17 | - | - | - | - |
 | 36 | python-dotenv | https://github.com/theskumar/python-dotenv | fail C3: 10 test files (< 20) | 10 | - | - | - | - |
@@ -125,6 +125,7 @@ Checked again because the first rejection was a reason of our tooling, not of th
 - cffi (rank 11): fails C2 because the wheel build needs the system header ffi.h, which this machine lacks (a system package was not installed); the outcome would be C2 anyway: the repository builds a C extension (src/c/_cffi_backend.c), so its wheel cannot be none-any; result: fail C2: the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0`
 - botocore (rank 17): first check failed C6 because our test-dependency rule installed requirements-dev.txt together with its lock file (packaging 24.1 / 25.0); checked again with the lock file left out; result: fail C4: 52 test(s) pass online and fail offline with a network error, e.g. tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception
 - aiobotocore (rank 31): first check failed C6 on our uv (0.13.10; the project requires uv >=0.8.4,<0.10); checked again with a separate uv in that range, for this probe only (the installed uv and every environment untouched); result: fail C6: 14.2% of tests fail at the oldest commit (80 failed, 73 errors of 1078)
+- httpx (rank 33): first check failed C6: pytest stopped before collecting (PytestConfigWarning: Failed to import filter module 'trio', raised as an error by the project's own filterwarnings = ["error", ...] in pyproject.toml). trio was absent because our test-dependency rule found no test or dev requirements and installed none; the project's own scripts/install, run by its CI, installs the root requirements.txt, which pins trio 0.31.0 and pytest 8.4.1 at the fixed date. So the failure was ours, not the project's; checked again with the root requirements.txt as the rule's last step (only httpx reaches that step); result: fail C3: the plain suite takes 6.3 s (<= 30 s)
 
 ## Accepted projects
 
@@ -135,7 +136,7 @@ Checked again because the first rejection was a reason of our tooling, not of th
 | packaging | https://github.com/pypa/packaging | 64207 | 40.9 | Python Packaging Authority (pypa) |
 | urllib3 | https://github.com/urllib3/urllib3 | 3047 | 55.7 | urllib3 maintainers (urllib3 org) |
 | s3transfer | https://github.com/boto/s3transfer | 820 | 35.0 | Amazon Web Services (boto org) |
-| fsspec | https://github.com/fsspec/filesystem_spec | 3753 | 67.2 | fsspec |
+| fsspec | https://github.com/fsspec/filesystem_spec | 3753 | 67.2 | fsspec maintainers (fsspec org) |
 
 ## Step 3: final order
 
