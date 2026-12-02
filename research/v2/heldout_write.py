@@ -46,6 +46,12 @@ RECHECK = {   # candidates first rejected for a reason of our tooling, then chec
                    "untouched)",
     "botocore": "first check failed C6 because our test-dependency rule installed requirements-dev.txt together with "
                 "its lock file (packaging 24.1 / 25.0); checked again with the lock file left out",
+    "httpx": "first check failed C6: pytest stopped before collecting (PytestConfigWarning: Failed to import filter "
+             "module 'trio', raised as an error by the project's own filterwarnings = [\"error\", ...] in pyproject.toml). "
+             "trio was absent because our test-dependency rule found no test or dev requirements and installed none; the "
+             "project's own scripts/install, run by its CI, installs the root requirements.txt, which pins trio 0.31.0 "
+             "and pytest 8.4.1 at the fixed date. So the failure was ours, not the project's; checked again with the root "
+             "requirements.txt as the rule's last step (only httpx reaches that step)",
     "cffi": "fails C2 because the wheel build needs the system header ffi.h, which this machine lacks (a system package "
             "was not installed); the outcome would be C2 anyway: the repository builds a C extension "
             "(src/c/_cffi_backend.c), so its wheel cannot be none-any",
@@ -53,7 +59,7 @@ RECHECK = {   # candidates first rejected for a reason of our tooling, then chec
 ORG = {"networkx": "NetworkX developers (networkx org)", "boto3": "Amazon Web Services (boto org)",
        "packaging": "Python Packaging Authority (pypa)", "urllib3": "urllib3 maintainers (urllib3 org)",
        "s3transfer": "Amazon Web Services (boto org)", "aiobotocore": "aio-libs community (aio-libs org)",
-       "fsspec": "fsspec maintainers (fsspec org)"}
+       "fsspec": "fsspec maintainers (fsspec org)", "httpx": "Encode (encode org)"}
 
 
 def write():
