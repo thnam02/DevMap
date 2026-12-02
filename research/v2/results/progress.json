@@ -74,10 +74,10 @@
  {
   "benchmark": "B1",
   "item": "dask",
-  "done": 22,
+  "done": 25,
   "total": 50,
   "status": "running (v2.5.1) (1 skip)",
-  "hours_left": 18.5
+  "hours_left": 16.4
  },
  {
   "benchmark": "B1",
@@ -122,7 +122,7 @@
  {
   "benchmark": "RQ2",
   "item": "ablation on v2.5.1 from the v2.5.1 maps",
-  "done": 235,
+  "done": 254,
   "total": 600,
   "status": "running sqlglot",
   "hours_left": null
