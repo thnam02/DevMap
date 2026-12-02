@@ -1,0 +1,2570 @@
+{
+ "plan": [
+  {
+   "package": "networkx",
+   "checked": "2026-12-01T07:15:26Z",
+   "release": "3.7",
+   "repository": "https://github.com/networkx/networkx",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "c220ac4fa9ee3f42ef927b8bf13fc933924ae763",
+   "root_project": "networkx",
+   "languages": {
+    "Python": 7056880,
+    "JavaScript": 4857,
+    "Shell": 2750
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 269,
+   "c2": "every wheel of 3.7 is none-any (1)",
+   "pass": true,
+   "commits": [
+    {
+     "commit": "892de25b36a610a2b7664653138f30849f509e6d",
+     "parent": "e33fa19ae7d8fc1d7872a19543dbb5d1204a4a07",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8452f83512c72302ed21ed21fcb3fac35972ef34",
+     "parent": "3739ec9b18de3cf217ccb7510fefec76b79578ef",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2e0ae8ad957821e4ad545b50bc246aa89b7f5c0e",
+     "parent": "ada19dd8000ec550fd45cf72841c416319dc568d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6855cd586982cc2e4710b8eb87251ccf56674bf1",
+     "parent": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+     "parent": "c32b376b53229f2b2a2d06029c25a852737efdc2",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c32b376b53229f2b2a2d06029c25a852737efdc2",
+     "parent": "d42ee47c09901f074e73e45e2016edf40d1b154a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "d42ee47c09901f074e73e45e2016edf40d1b154a",
+     "parent": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+     "parent": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+     "parent": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d",
+     "src_py_changed": 78
+    },
+    {
+     "commit": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d",
+     "parent": "e178cad23be90570e92b45354e213fb810ba9bd0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9d866a5f447d9fe1c989b31f90c520dc2813ee26",
+     "parent": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+     "parent": "971eee9bd4e075811bc82069936bcddbd97d1330",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "971eee9bd4e075811bc82069936bcddbd97d1330",
+     "parent": "abf2feda2252ee4e0d5a66964addf179225dfe76",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "abf2feda2252ee4e0d5a66964addf179225dfe76",
+     "parent": "6da4704cbf32ba6f50f6d9c46cc0a071e3a87985",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "92f497e2eb8192d1ce9205595f512294e4a9b696",
+     "parent": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+     "parent": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+     "parent": "4a72b69adcf22da900710cd39cf6212b9420db12",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4a72b69adcf22da900710cd39cf6212b9420db12",
+     "parent": "bbc0dfcd35e26c2a224673d158c1628490e4394a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "141985b49f66591f27c12111fff8469591c707ee",
+     "parent": "e925a69809a152c211da4a9023a049d7f0697a62",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f1baf0318551bb74aa084802085ee5fcb1e60277",
+     "parent": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+     "parent": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+     "parent": "bd45cfe38f6e4eb3aac1aca073acad24285b87de",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "fee1ebc14f482add9bb9288bf6a5aabc2cf354b5",
+     "parent": "4106c33b2ad8582804241d4352d08f213b45c05d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4106c33b2ad8582804241d4352d08f213b45c05d",
+     "parent": "083e47255d7087340e97ec13d256e9241ec25e77",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "083e47255d7087340e97ec13d256e9241ec25e77",
+     "parent": "8977f1cfbae61ed7f33a33d19a40fd2c3f16c05c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "4e74880b0da01977da79915167c64e5c2af38b47",
+     "parent": "c94928ed94899033126c9d47f797a1f698584b20",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c94928ed94899033126c9d47f797a1f698584b20",
+     "parent": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+     "parent": "eb92c282bdf9bc136ee5192016344af412453560",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "56c7b0d0b6141ec0ffa6a9ebb5494417120b7f50",
+     "parent": "9058e2f3029d1dd3b1952448049cb0d8302a06a8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9058e2f3029d1dd3b1952448049cb0d8302a06a8",
+     "parent": "31ab6fd7e1e149e887282b83a91752c486d071b6",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "31ab6fd7e1e149e887282b83a91752c486d071b6",
+     "parent": "675034adb14a790336121e4e0f9d8097b880ec41",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "675034adb14a790336121e4e0f9d8097b880ec41",
+     "parent": "caa3b60b526afe51f0120d22b91df10f10972352",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "caa3b60b526afe51f0120d22b91df10f10972352",
+     "parent": "0db8227000872d7a9f6ce84c54ba1e5e99429122",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0db8227000872d7a9f6ce84c54ba1e5e99429122",
+     "parent": "5377a1bd531faef7e35af10df949c753404f7628",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5377a1bd531faef7e35af10df949c753404f7628",
+     "parent": "9979772bb51fb52164e5dd67afd5e16fd6205dbd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "68206456ba00ec15c9e557330f58e2d8052b21b6",
+     "parent": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+     "parent": "cc8987fd8675a85c09a54b0a7cf2cd948d388000",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8da1628bfaa979fbbc239fba99fa5bf74a0f6e53",
+     "parent": "6f39270c5765b258abeec42f479d69b89b744ecd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6f39270c5765b258abeec42f479d69b89b744ecd",
+     "parent": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+     "parent": "c279073cc33dab38777e701370210d0a7a98849a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c279073cc33dab38777e701370210d0a7a98849a",
+     "parent": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+     "parent": "73cb92bbaed12828848f2609340442119e7e0fe8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "73cb92bbaed12828848f2609340442119e7e0fe8",
+     "parent": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+     "parent": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+     "parent": "39f3ffae934c3812b56e725f615e7dce97fd4250",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "39f3ffae934c3812b56e725f615e7dce97fd4250",
+     "parent": "39c1671bbc29e45a48ec824e4e202e47fa867294",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "39c1671bbc29e45a48ec824e4e202e47fa867294",
+     "parent": "853bb2c8caa3293378675f2c38683c3b34221314",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "853bb2c8caa3293378675f2c38683c3b34221314",
+     "parent": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+     "parent": "d66d81f54f9d3b609bdbb29e4367acecadd6326c",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "d66d81f54f9d3b609bdbb29e4367acecadd6326c",
+     "parent": "0c0c31bc54c563bb31771ef6420454a697aed12c",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [
+     "test"
+    ],
+    "groups": [],
+    "requirements": [
+     "requirements/test-extras.txt",
+     "requirements/test.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/networkx/venv",
+    "contourpy==1.4.0",
+    "coverage==7.18.0",
+    "cycler==0.12.1",
+    "execnet==2.1.2",
+    "fonttools==4.69.1",
+    "iniconfig==2.3.1",
+    "jinja2==3.1.6",
+    "kiwisolver==1.5.1",
+    "markupsafe==3.0.4",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
+    "pyparsing==3.3.3",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-mpl==0.19.0",
+    "pytest-randomly==5.1.0",
+    "pytest-xdist==3.8.0",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 0,
+     "secs": 76.0,
+     "tail": [
+      "........................................................................ [ 99%]",
+      ".................................................                        [100%]",
+      "8613 passed, 375 skipped, 741 xfailed in 74.33s (0:01:14)"
+     ],
+     "junit": true,
+     "passed": 8613,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 1116,
+     "tests": 9729,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 0,
+     "secs": 77.0,
+     "tail": [
+      "........................................................................ [ 99%]",
+      ".................................................                        [100%]",
+      "8613 passed, 375 skipped, 741 xfailed in 75.26s (0:01:15)"
+     ],
+     "junit": true,
+     "passed": 8613,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 1116,
+     "tests": 9729,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "oldest_offline": {
+     "rc": 0,
+     "secs": 82.6,
+     "tail": [
+      "........................................................................ [ 99%]",
+      "....................................................                     [100%]",
+      "8435 passed, 340 skipped, 741 xfailed in 80.81s (0:01:20)"
+     ],
+     "junit": true,
+     "passed": 8435,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 1081,
+     "tests": 9516,
+     "fail_share": 0.0,
+     "failing_sample": []
+    }
+   },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 0,
+   "suite_secs": 77.0,
+   "tests": 9729,
+   "plan": true
+  },
+  {
+   "package": "mypy",
+   "checked": "2026-12-01T07:19:28Z",
+   "release": "2.4.1",
+   "repository": "https://github.com/python/mypy",
+   "wheels": 51,
+   "branch": "origin/master",
+   "head_at_fixed_date": "601fcf8727896c70cceb0002edb9075c5b7f3a29",
+   "root_project": "mypy",
+   "languages": {
+    "Python": 10385897,
+    "C": 2014383,
+    "C++": 357366,
+    "Shell": 4304
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 44,
+   "c2": "built mypy-2.5.0+dev.601fcf8727896c70cceb0002edb9075c5b7f3a29-py3-none-any.whl (release 2.4.1 has platform wheels)",
+   "pass": false,
+   "commits": [
+    {
+     "commit": "601fcf8727896c70cceb0002edb9075c5b7f3a29",
+     "parent": "8824606acc08f021d481b1a66daa9034246bdd1d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8824606acc08f021d481b1a66daa9034246bdd1d",
+     "parent": "f79a5082f4483195f7f578d5fb3c61f971b0c32a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f79a5082f4483195f7f578d5fb3c61f971b0c32a",
+     "parent": "0570905586f270327e51ed71710786ebf8b2a272",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "0570905586f270327e51ed71710786ebf8b2a272",
+     "parent": "62b39706e419cd600ac293bd12d6f20b9c26dcaa",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "62b39706e419cd600ac293bd12d6f20b9c26dcaa",
+     "parent": "cf7282f29c07fa96081d983af90b1e5041e6306a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cf7282f29c07fa96081d983af90b1e5041e6306a",
+     "parent": "d2e92393df604e15322b3ecfe737da4e177d5c20",
+     "src_py_changed": 8
+    },
+    {
+     "commit": "d2e92393df604e15322b3ecfe737da4e177d5c20",
+     "parent": "dd565a8767b1fac1476a8d79c074216bc347bfb6",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "a881213404993ffec03e224391b72ab84e511f88",
+     "parent": "b3b2e1dcd9f7a1a2b94bb685f331492daabc352a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b3b2e1dcd9f7a1a2b94bb685f331492daabc352a",
+     "parent": "f43d77a027a2d8da18ff9aa17e0cce4c040f71da",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "f43d77a027a2d8da18ff9aa17e0cce4c040f71da",
+     "parent": "8674b65fd5834622523d59297dbebdd66cba00e0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8674b65fd5834622523d59297dbebdd66cba00e0",
+     "parent": "8e4b3c28b46f96abba599f0e54edc879bfcb8da3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8e4b3c28b46f96abba599f0e54edc879bfcb8da3",
+     "parent": "d3eb16b08af1ec6a45253a54ec6ad464589c0724",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "dedaba9c1017521b7594bb34693269c1bc295146",
+     "parent": "1572a18848d181f5cd91877aa3ab4e1644b14f20",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "98295b7ec198ebbfecfc7f28cf2622c7c704f634",
+     "parent": "a98ea67f4ebaee0c4746173d80bd6e84a76abcc3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4ad3a3c5d1aaa618200bf54e9a253f59bbc4a6ab",
+     "parent": "dd73c5d190e9cd08f88f9b616c321e10511b81ba",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "1a2cbf71e6d8003e5254b7f03894228874dbc166",
+     "parent": "c71c85bcc8084d1fcc526aad2019c2597f31cab1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "068e8b74031deb1c2411467a3bc735914e7d51dd",
+     "parent": "f658f8c5144eddc05dee199182eaef7c76ff85ab",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "bd6f0324694c3cc41b77c365eccb249da6a729ae",
+     "parent": "22b03fed047204e80a76921957ab8b5f3b4d2896",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "22b03fed047204e80a76921957ab8b5f3b4d2896",
+     "parent": "7ba681974e1eae6350c0bc0842a0de832a4e5ec5",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7ba681974e1eae6350c0bc0842a0de832a4e5ec5",
+     "parent": "5f390532d58c32eb5eb35c0167044a6ca722ae06",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "5f390532d58c32eb5eb35c0167044a6ca722ae06",
+     "parent": "c2a762edac076b2a97aea657fc4e9e99a28ed7fc",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "c2a762edac076b2a97aea657fc4e9e99a28ed7fc",
+     "parent": "809ffcc2077b4dc2207290452cddb4ffc4bc4449",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "809ffcc2077b4dc2207290452cddb4ffc4bc4449",
+     "parent": "3e61c1a1fd633cb738c1c1a81b29680f5af33af1",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "be5731d8538f7bf87e8e6ac57f5c73671eb037bf",
+     "parent": "d1bad9f73f82d3a81fd5226a5c8f3d643885f184",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "d1bad9f73f82d3a81fd5226a5c8f3d643885f184",
+     "parent": "d16ded7e1c76b7bd0f4c4662a5d26c9d6f7c3285",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "d16ded7e1c76b7bd0f4c4662a5d26c9d6f7c3285",
+     "parent": "57b4b4d2831977e32b2cf665c63a8642c40ab2af",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "17f7a85d929ade9bc7980915dd2085ddb3b99534",
+     "parent": "7100f3e4397715b55603d75baabacf3ed893c07b",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "7100f3e4397715b55603d75baabacf3ed893c07b",
+     "parent": "dbe8bc007a2c967d9e64f247f01d58d3843d1049",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "dbe8bc007a2c967d9e64f247f01d58d3843d1049",
+     "parent": "4ceccf0ebf5011dc77086f7a04a65632cdb0bfa9",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4ceccf0ebf5011dc77086f7a04a65632cdb0bfa9",
+     "parent": "283eb21c52894b6c0c318dc50838023ac18cead5",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "283eb21c52894b6c0c318dc50838023ac18cead5",
+     "parent": "09520295d5591cc18799f4556c9465af76e8e886",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "09520295d5591cc18799f4556c9465af76e8e886",
+     "parent": "c76426e811c0f95c227266acec0bcf5ba1e9b44b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c76426e811c0f95c227266acec0bcf5ba1e9b44b",
+     "parent": "027819c75b770055bfc26f1c72eb3e169901f736",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "027819c75b770055bfc26f1c72eb3e169901f736",
+     "parent": "a0329ee0df01356bea8ea0f60e3fe65ebfb9da3e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a0329ee0df01356bea8ea0f60e3fe65ebfb9da3e",
+     "parent": "91643beb01c7f2e99011165e0291457988e2bd91",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "91643beb01c7f2e99011165e0291457988e2bd91",
+     "parent": "c59a7a76fe47cba2b78dc3a5b732ec3eb1b37097",
+     "src_py_changed": 7
+    },
+    {
+     "commit": "c59a7a76fe47cba2b78dc3a5b732ec3eb1b37097",
+     "parent": "0be912d9dfcb2e7abe9687020a7b92dd26b865f5",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0be912d9dfcb2e7abe9687020a7b92dd26b865f5",
+     "parent": "0a2a29160771a99bca0729fd53f4df25dec7c9de",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "0a2a29160771a99bca0729fd53f4df25dec7c9de",
+     "parent": "a079a4f8221e00cabcc7b96026d4f62fc7d5aa2a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "c3c7a2353bf0a5276aba412206d4bf74568f39d5",
+     "parent": "33b8e5f095ba0afc7f6587647d72898b13fd1fd2",
+     "src_py_changed": 7
+    },
+    {
+     "commit": "33b8e5f095ba0afc7f6587647d72898b13fd1fd2",
+     "parent": "ef1c0b891c21bec5706561cea8e36a7dd095597e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a48ee3b6c4343950b882b9fa355c50e331c540b1",
+     "parent": "332915e151c64a804bdd37b08b45700d14b0e219",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "332915e151c64a804bdd37b08b45700d14b0e219",
+     "parent": "d5eee850f3fd05a023ce05b16577e306c30bb12d",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "d5eee850f3fd05a023ce05b16577e306c30bb12d",
+     "parent": "ec03448ed8028780ff93779875f719bc51d8ec34",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ec03448ed8028780ff93779875f719bc51d8ec34",
+     "parent": "7827987647ca5a7c7bcb9952c896eb835bff82a2",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "7827987647ca5a7c7bcb9952c896eb835bff82a2",
+     "parent": "a0dda1c08e861018029fea6aaa2140e4d6c58333",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a0dda1c08e861018029fea6aaa2140e4d6c58333",
+     "parent": "6349140cd6f206947cb106a6239fae73364b4002",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6349140cd6f206947cb106a6239fae73364b4002",
+     "parent": "b53c712057b5516f416c7f17fdf0744326d79c6c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "b53c712057b5516f416c7f17fdf0744326d79c6c",
+     "parent": "fed26e06e2c2d89d6f400504624220b31515565f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "fed26e06e2c2d89d6f400504624220b31515565f",
+     "parent": "533e32e06f66b7bc51097eeb535422936c6fab67",
+     "src_py_changed": 2
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": [
+     "test-requirements.txt",
+     "test-requirements.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/mypy/venv",
+    "ast-serialize==0.13.1",
+    "attrs==26.1.0",
+    "coverage==7.15.4",
+    "execnet==2.1.2",
+    "filelock==3.32.3",
+    "iniconfig==2.3.0",
+    "librt==0.17.0",
+    "lxml==6.1.2",
+    "mypy-extensions==1.2.0",
+    "packaging==26.3",
+    "pathspec==1.1.1",
+    "pluggy==1.6.0",
+    "psutil==7.2.2",
+    "pygments==2.21.0",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "pytest-xdist==3.8.0",
+    "setuptools==84.0.0",
+    "tomli==2.4.1",
+    "types-psutil==7.2.2.20260518",
+    "types-setuptools==84.0.0.20260812",
+    "typing-extensions==4.16.0"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 1,
+     "secs": 1684.2,
+     "tail": [
+      "FAILED mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCacheInvalidatedForNoLocalPartialTypesParallelVsSequential",
+      "FAILED mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testShadowFileWithNativeParserParallel",
+      "3 failed, 14839 passed, 367 skipped, 11 xfailed, 50 subtests passed in 1682.91s (0:28:02)"
+     ],
+     "junit": true,
+     "passed": 14839,
+     "failed": 3,
+     "errors": 0,
+     "skipped": 378,
+     "tests": 15220,
+     "fail_share": 0.0002,
+     "failing_sample": [
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testCacheInvalidatedForNoLocalPartialTypesParallelVsSequential",
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testCheckingStubPackagesWorksInParallelMode",
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testShadowFileWithNativeParserParallel"
+     ]
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 1603.0,
+     "tail": [
+      "FAILED mypy/test/testpep561.py::PEP561Suite::pep561.test::testPartiallyTypedNamespacePackageNoCrash",
+      "FAILED mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCheckingStubPackagesWorksInParallelMode",
+      "22 failed, 14820 passed, 367 skipped, 11 xfailed, 50 subtests passed in 1601.87s (0:26:41)"
+     ],
+     "junit": true,
+     "passed": 14820,
+     "failed": 22,
+     "errors": 0,
+     "skipped": 378,
+     "tests": 15220,
+     "fail_share": 0.0015,
+     "failing_sample": [
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testCheckingStubPackagesWorksInParallelMode",
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testShadowFileWithNativeParserParallel",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testMissingPytypedFlag",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubs",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubsWithNamespacePackagesFlag",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testPartiallyTypedNamespacePackageNoCrash",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testPep561TestIncremental",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testStubPrecedence",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedNamespaceSubpackage",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceImportAs"
+     ]
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 1533.1,
+     "tail": [
+      "FAILED mypy/test/testpep561.py::PEP561Suite::pep561.test::testPartiallyTypedNamespacePackageNoCrash",
+      "FAILED mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCheckingStubPackagesWorksInParallelMode",
+      "21 failed, 14694 passed, 367 skipped, 11 xfailed, 50 subtests passed in 1532.02s (0:25:32)"
+     ],
+     "junit": true,
+     "passed": 14694,
+     "failed": 21,
+     "errors": 0,
+     "skipped": 378,
+     "tests": 15093,
+     "fail_share": 0.0014,
+     "failing_sample": [
+      "mypy.test.testcmdline.PythonCmdlineSuite.cmdline.test::testCheckingStubPackagesWorksInParallelMode",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testMissingPytypedFlag",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubs",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubsWithNamespacePackagesFlag",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testPartiallyTypedNamespacePackageNoCrash",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testPep561TestIncremental",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testStubPrecedence",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedNamespaceSubpackage",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceImportAs",
+      "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceImportFrom"
+     ]
+    }
+   },
+   "c4_network_tests": [
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testMissingPytypedFlag",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubs",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testNamespacePkgWStubsWithNamespacePackagesFlag",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testPartiallyTypedNamespacePackageNoCrash",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testPep561TestIncremental",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testStubPrecedence",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedNamespaceSubpackage",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceImportAs",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceImportFrom",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceRegFromImportTwice",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceRegFromImportTwiceMissing",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceRegFromImportTwiceMissing2",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNamespaceRegImport",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgNoSitePkgsIgnoredImports",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgSimple",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgSimpleEditable",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgSimplePackageSearchPath",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkgStubs",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkg_args_nositepackages",
+    "mypy.test.testpep561.PEP561Suite.pep561.test::testTypedPkg_config_nositepackages"
+   ],
+   "c4_offline_only_failures": 20,
+   "suite_secs": 1603.0,
+   "tests": 15220,
+   "failed": "C4",
+   "reason": "20 test(s) pass online and fail offline with a network error, e.g. mypy.test.testpep561.PEP561Suite.pep561.test::testMissingPytypedFlag",
+   "plan": true
+  },
+  {
+   "package": "astropy",
+   "checked": "2026-12-01T11:55:26Z",
+   "release": "7.2.4",
+   "repository": "https://github.com/astropy/astropy",
+   "wheels": 8,
+   "branch": "origin/main",
+   "head_at_fixed_date": "7cd83da4e2e07acce1a254d051a827e0abe564c8",
+   "root_project": "astropy",
+   "languages": {
+    "Python": 14999230,
+    "C": 6488079,
+    "Cython": 84961,
+    "Shell": 2875
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 387,
+   "c2": "built astropy-9.0.0.dev13+g7cd83da4e-cp312-cp312-linux_x86_64.whl (release 7.2.4 has platform wheels)",
+   "pass": false,
+   "failed": "C2",
+   "reason": "built astropy-9.0.0.dev13+g7cd83da4e-cp312-cp312-linux_x86_64.whl",
+   "plan": true
+  },
+  {
+   "package": "hypothesis",
+   "checked": "2026-12-01T12:03:12Z",
+   "release": "6.170.27",
+   "repository": "https://github.com/hypothesisworks/hypothesis",
+   "pass": false,
+   "failed": "C5",
+   "reason": "a pytest plugin (classifier Framework :: Pytest)",
+   "plan": true
+  },
+  {
+   "package": "black",
+   "checked": "2026-12-01T12:13:00Z",
+   "release": "26.10.1",
+   "repository": "https://github.com/psf/black",
+   "wheels": 26,
+   "branch": "origin/main",
+   "head_at_fixed_date": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+   "root_project": "black",
+   "languages": {
+    "Python": 5765046
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 15,
+   "pass": false,
+   "failed": "C3",
+   "reason": "15 test files (< 20)",
+   "plan": true
+  },
+  {
+   "package": "pandas",
+   "checked": "2026-12-01T12:19:27Z",
+   "release": "3.1.2",
+   "repository": "https://github.com/pandas-dev/pandas",
+   "wheels": 57,
+   "branch": "origin/main",
+   "head_at_fixed_date": "86df64e50951eb6b7b5814254c2a0d43c02c929b",
+   "root_project": "pandas",
+   "languages": {
+    "Python": 26527487,
+    "Cython": 1863359,
+    "C": 360943,
+    "C++": 110761
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 994,
+   "pass": false,
+   "failed": "C2",
+   "reason": "build backend mesonpy compiles extensions",
+   "plan": true
+  }
+ ],
+ "walk": [
+  {
+   "package": "boto3",
+   "checked": "2026-12-01T12:19:40Z",
+   "release": "1.44.15",
+   "repository": "https://github.com/boto/boto3",
+   "wheels": 1,
+   "branch": "origin/develop",
+   "head_at_fixed_date": "2ead59dc92841eabbc4859b59479caf1811550e2",
+   "root_project": "boto3",
+   "languages": {
+    "Python": 748925,
+    "JavaScript": 8632
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 52,
+   "c2": "every wheel of 1.44.15 is none-any (1)",
+   "pass": true,
+   "commits": [
+    {
+     "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+     "parent": "1ed03968e75360fefc605171905b86b0e64f7549",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "1ed03968e75360fefc605171905b86b0e64f7549",
+     "parent": "c810942ef93dc922a52a890edfed35cf40151982",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "c810942ef93dc922a52a890edfed35cf40151982",
+     "parent": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+     "parent": "90060c7df787e8ffb731f8349adb8d77c5c66c8d",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "a0eb97d2bd10fa51b7ec212609acb1c6160f6998",
+     "parent": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+     "parent": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+     "parent": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+     "parent": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+     "parent": "589452046d39783b6235e4beae37058c96cc9b9c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "79109820731d82542af19c600f7f2cbfa9876b17",
+     "parent": "c5b893f63a704f55264067a7c2e58d8dfa746636",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "b227dd16318b4a8eb6a10370f4fd642bd6aa8a9d",
+     "parent": "6240ee14da114396e5134a801cf32c048076c445",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "af133c55518b2804d9299e5d7cde8cdc422fde73",
+     "parent": "3755d3acd73da0fc52c079965e271724e0f68044",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "3755d3acd73da0fc52c079965e271724e0f68044",
+     "parent": "f87bd415809edb1f1c010241e94a974010dae153",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f87bd415809edb1f1c010241e94a974010dae153",
+     "parent": "5f71de5799f75541ad26071ee0f21450636782df",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "5f71de5799f75541ad26071ee0f21450636782df",
+     "parent": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+     "parent": "e56de7bb5906009088518397a38988bbc3be3162",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "024beed3da4a8d86dd8d5b89eb18d7924da748ae",
+     "parent": "cad6fc24790294a409d84a0dc69be2209894f674",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "cad6fc24790294a409d84a0dc69be2209894f674",
+     "parent": "1dcbb0fb9132e3b017a12411181a79fff95d6960",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d",
+     "parent": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+     "parent": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+     "parent": "fa83b4c2a1d763a88fac52a6600871f23f4af186",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "8497462b46b68dce45949279ca7cd10f884d1a9e",
+     "parent": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+     "parent": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+     "parent": "bb4b50f1658d6bd9c2ad673bebf7648086bce240",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "117bf30473f73a2398e54a01a466292e81ea6262",
+     "parent": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+     "parent": "41e4d29823648423d424a301126d69f7c4b6d0c5",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "c0c0756bdd5154d1261479348fa06831189f1858",
+     "parent": "69e35c33ecdb461f226c479190ee8909b10a279c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "ea1363487385e9c0788b08208a33f0c3e0c25951",
+     "parent": "cfa48089b7c2d51815e49c7aeac1398ce955d83f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "fd4bd17d950135fdfe27e249d5f44481263ab248",
+     "parent": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+     "parent": "3701f39273ca475587170a8caec92dc33e286068",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "899bd858c1116f2bacdf614b3af4ed0f7f5a0dee",
+     "parent": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+     "parent": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+     "parent": "3557491c6c13cc69596d5391f77b7febef579065",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "3557491c6c13cc69596d5391f77b7febef579065",
+     "parent": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+     "parent": "76f85a723a20f562fc0d7eb1437d7b1865e01b7a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "1a2fc5c27d8830186f75423e25293dc5a97694bc",
+     "parent": "97c94267beacd31360bdcde884cd294215bb3341",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "97c94267beacd31360bdcde884cd294215bb3341",
+     "parent": "65340debb6393c434f864f86245c46aad08ab3fe",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "65340debb6393c434f864f86245c46aad08ab3fe",
+     "parent": "c2a321bb8a8513706b906703fc9945e6de62e400",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "fac0859a5381737c27dd088886e99286031db120",
+     "parent": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+     "parent": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+     "parent": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+     "parent": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+     "parent": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+     "parent": "50dcfb23f7007694067549bff55036292db1cdc1",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "9506482f327a433726a9498a3946c09e209ebfae",
+     "parent": "399bd00bf646ab04c63c00a20847975cb8920d30",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "399bd00bf646ab04c63c00a20847975cb8920d30",
+     "parent": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+     "parent": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+     "parent": "bc6248938c188c427b902be1362e85e0bce2be32",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "bc6248938c188c427b902be1362e85e0bce2be32",
+     "parent": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+     "parent": "2d18ca8b7ba0a13858ac958962bac4946afe33b0",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "no test extra/group/requirements: dev extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": [
+     "requirements-dev-lock.txt",
+     "requirements-dev.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/boto3/venv",
+    "atomicwrites==1.4.1",
+    "botocore==1.44.15",
+    "colorama==0.4.6",
+    "coverage==7.2.7",
+    "exceptiongroup==1.2.2",
+    "iniconfig==2.0.0",
+    "jmespath==1.1.0",
+    "packaging==24.1",
+    "pluggy==1.5.0",
+    "pygments==2.20.0",
+    "pytest==9.0.3",
+    "pytest-cov==5.0.0",
+    "python-dateutil==2.9.0.post0",
+    "s3transfer==0.19.3",
+    "setuptools==71.1.0",
+    "six==1.17.0",
+    "tomli==2.0.1",
+    "urllib3==2.8.0",
+    "wheel==0.46.3"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 1,
+     "secs": 2844.2,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
+      "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
+      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 2834.29s (0:47:14)"
+     ],
+     "junit": true,
+     "passed": 1515,
+     "failed": 37,
+     "errors": 52,
+     "skipped": 23,
+     "tests": 1627,
+     "fail_share": 0.0555,
+     "failing_sample": [
+      "tests.integration.test_collections::test_all_collections[collection0]",
+      "tests.integration.test_collections::test_all_collections[collection10]",
+      "tests.integration.test_collections::test_all_collections[collection11]",
+      "tests.integration.test_collections::test_all_collections[collection12]",
+      "tests.integration.test_collections::test_all_collections[collection13]",
+      "tests.integration.test_collections::test_all_collections[collection14]",
+      "tests.integration.test_collections::test_all_collections[collection15]",
+      "tests.integration.test_collections::test_all_collections[collection16]",
+      "tests.integration.test_collections::test_all_collections[collection17]",
+      "tests.integration.test_collections::test_all_collections[collection18]"
+     ]
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 595.0,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
+      "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
+      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 584.65s (0:09:44)"
+     ],
+     "junit": true,
+     "passed": 1515,
+     "failed": 37,
+     "errors": 52,
+     "skipped": 23,
+     "tests": 1627,
+     "fail_share": 0.0555,
+     "failing_sample": [
+      "tests.integration.test_collections::test_all_collections[collection0]",
+      "tests.integration.test_collections::test_all_collections[collection10]",
+      "tests.integration.test_collections::test_all_collections[collection11]",
+      "tests.integration.test_collections::test_all_collections[collection12]",
+      "tests.integration.test_collections::test_all_collections[collection13]",
+      "tests.integration.test_collections::test_all_collections[collection14]",
+      "tests.integration.test_collections::test_all_collections[collection15]",
+      "tests.integration.test_collections::test_all_collections[collection16]",
+      "tests.integration.test_collections::test_all_collections[collection17]",
+      "tests.integration.test_collections::test_all_collections[collection18]"
+     ]
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 620.7,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
+      "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
+      "37 failed, 1512 passed, 23 skipped, 1 warning, 52 errors in 610.17s (0:10:10)"
+     ],
+     "junit": true,
+     "passed": 1512,
+     "failed": 37,
+     "errors": 52,
+     "skipped": 23,
+     "tests": 1624,
+     "fail_share": 0.0556,
+     "failing_sample": [
+      "tests.integration.test_collections::test_all_collections[collection0]",
+      "tests.integration.test_collections::test_all_collections[collection10]",
+      "tests.integration.test_collections::test_all_collections[collection11]",
+      "tests.integration.test_collections::test_all_collections[collection12]",
+      "tests.integration.test_collections::test_all_collections[collection13]",
+      "tests.integration.test_collections::test_all_collections[collection14]",
+      "tests.integration.test_collections::test_all_collections[collection15]",
+      "tests.integration.test_collections::test_all_collections[collection16]",
+      "tests.integration.test_collections::test_all_collections[collection17]",
+      "tests.integration.test_collections::test_all_collections[collection18]"
+     ]
+    }
+   },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 0,
+   "suite_secs": 595.0,
+   "tests": 1627,
+   "plan": false,
+   "rank": 1
+  },
+  {
+   "package": "packaging",
+   "checked": "2026-12-01T13:33:27Z",
+   "release": "26.4",
+   "repository": "https://github.com/pypa/packaging",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "38b09627c236ace5fa663d59254d67374900e562",
+   "root_project": "packaging",
+   "languages": {
+    "Python": 1628262,
+    "Shell": 3443,
+    "C": 92
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 35,
+   "c2": "every wheel of 26.4 is none-any (1)",
+   "pass": true,
+   "commits": [
+    {
+     "commit": "38b09627c236ace5fa663d59254d67374900e562",
+     "parent": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+     "parent": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+     "parent": "20de131f397a24a2d1723ff90c17f2e5b33d2766",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "56402fd893884645375adffedd54a765779f4040",
+     "parent": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+     "parent": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+     "parent": "a6308d48ab469499d9cb617501876132255dc7be",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "a6308d48ab469499d9cb617501876132255dc7be",
+     "parent": "126bc239ab46477f18f2344f03300a0aa20867c1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "126bc239ab46477f18f2344f03300a0aa20867c1",
+     "parent": "3be01d3d5bb6fa5a9f6d7bd391e09ff2f3c4f95a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b8ecefd3f425c09d0e843b9263314a5d51a3e276",
+     "parent": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+     "parent": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a",
+     "parent": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+     "parent": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+     "parent": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+     "parent": "dec6213e562b69ffb680d5b9a82a899fafe4dc02",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6a69a83d8d89c6a01d554a8ad1b420cbb45fb4bc",
+     "parent": "2a23b52ea95a064fb0183523d542486dfc2f86a7",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2a23b52ea95a064fb0183523d542486dfc2f86a7",
+     "parent": "f1c57155f97329b1723b3c088dd664f9294f3d25",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f1c57155f97329b1723b3c088dd664f9294f3d25",
+     "parent": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+     "parent": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+     "parent": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+     "parent": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+     "parent": "72475e5f85c951804ac3273f13e0541edb1ec512",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "72475e5f85c951804ac3273f13e0541edb1ec512",
+     "parent": "882c95dccf1228673a10d81ab4d4ed398d942ed4",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "882c95dccf1228673a10d81ab4d4ed398d942ed4",
+     "parent": "f4c6fa754a59f757492d13caab039dc7b0b006fb",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f4c6fa754a59f757492d13caab039dc7b0b006fb",
+     "parent": "3a124d720dcad5d47183ff64503ac1335507fce2",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3a124d720dcad5d47183ff64503ac1335507fce2",
+     "parent": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+     "parent": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+     "parent": "5a7d3386d2777180a381eb947f21293124ce8df5",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "5a7d3386d2777180a381eb947f21293124ce8df5",
+     "parent": "a00861f4cb12f5705a95e277862cdcd7387abfde",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a00861f4cb12f5705a95e277862cdcd7387abfde",
+     "parent": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+     "parent": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+     "parent": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+     "parent": "8b564133a5add5c6117d656329c202c000fa2d14",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8b564133a5add5c6117d656329c202c000fa2d14",
+     "parent": "8efde605cc2666f4ab75e028b578b395ba288401",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8efde605cc2666f4ab75e028b578b395ba288401",
+     "parent": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+     "parent": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+     "parent": "799d70f457e7e50323a372d5eb90e5473e90c33e",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "799d70f457e7e50323a372d5eb90e5473e90c33e",
+     "parent": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+     "parent": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313",
+     "parent": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75",
+     "parent": "b32ed54d81d3986dc440d855d382e01d95309603",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b32ed54d81d3986dc440d855d382e01d95309603",
+     "parent": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+     "parent": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+     "parent": "ba519f13051254c1a3e1636ea1e41703bb4abee4",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "ba8c80de88a2b961e9a54fc0e87d884cdb74726c",
+     "parent": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+     "parent": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+     "parent": "a03bde12d560b16b175c336c373040347773ce03",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a03bde12d560b16b175c336c373040347773ce03",
+     "parent": "cd91074b050056e2013c08611370abb4138165e7",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cd91074b050056e2013c08611370abb4138165e7",
+     "parent": "15d35165020680d21772aea2a552c00dab30ed11",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "15d35165020680d21772aea2a552c00dab30ed11",
+     "parent": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+     "parent": "7f843b213ba9a19b6d2d45be5c1be2397443996b",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [],
+    "groups": [
+     "test"
+    ],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/packaging/venv",
+    "coverage==7.18.0",
+    "hypothesis==6.170.27",
+    "iniconfig==2.3.1",
+    "pip==26.3",
+    "pluggy==1.7.0",
+    "pretend==1.0.9",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "sortedcontainers==2.4.0",
+    "tomli-w==1.2.0"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 0,
+     "secs": 41.3,
+     "tail": [
+      "SKIPPED [1] tests/test_specifiers.py:89: copy.replace requires Python 3.13",
+      "SKIPPED [1] tests/test_specifiers.py:1495: copy.replace requires Python 3.13",
+      "64204 passed, 3 skipped, 446 deselected in 39.63s"
+     ],
+     "junit": true,
+     "passed": 64204,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 3,
+     "tests": 64207,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 0,
+     "secs": 40.9,
+     "tail": [
+      "SKIPPED [1] tests/test_specifiers.py:89: copy.replace requires Python 3.13",
+      "SKIPPED [1] tests/test_specifiers.py:1495: copy.replace requires Python 3.13",
+      "64204 passed, 3 skipped, 446 deselected in 39.31s"
+     ],
+     "junit": true,
+     "passed": 64204,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 3,
+     "tests": 64207,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "oldest_offline": {
+     "rc": 0,
+     "secs": 40.0,
+     "tail": [
+      "SKIPPED [1] tests/test_specifiers.py:88: copy.replace requires Python 3.13",
+      "SKIPPED [1] tests/test_specifiers.py:1431: copy.replace requires Python 3.13",
+      "63591 passed, 3 skipped, 442 deselected in 38.48s"
+     ],
+     "junit": true,
+     "passed": 63591,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 3,
+     "tests": 63594,
+     "fail_share": 0.0,
+     "failing_sample": []
+    }
+   },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 0,
+   "suite_secs": 40.9,
+   "tests": 64207,
+   "plan": false,
+   "rank": 2
+  },
+  {
+   "package": "typing-extensions",
+   "checked": "2026-12-01T13:38:15Z",
+   "release": "4.16.0",
+   "repository": "https://github.com/python/typing_extensions",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "3d0d49268f04e86b4ded6751068dfaf52d3c235e",
+   "root_project": "typing_extensions",
+   "languages": {
+    "Python": 492309
+   },
+   "pytest": ".github/workflows/third_party.yml",
+   "test_files": 1,
+   "pass": false,
+   "failed": "C3",
+   "reason": "1 test files (< 20)",
+   "plan": false,
+   "rank": 3
+  },
+  {
+   "package": "idna",
+   "checked": "2026-12-01T13:42:22Z",
+   "release": "3.20",
+   "repository": "https://github.com/kjd/idna",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "2c0ef1ea01f778c40244000eee1a17a3813d9538",
+   "root_project": "idna",
+   "languages": {
+    "Python": 1882520
+   },
+   "pytest": ".github/workflows/deploy.yml",
+   "test_files": 10,
+   "pass": false,
+   "failed": "C3",
+   "reason": "10 test files (< 20)",
+   "plan": false,
+   "rank": 4
+  },
+  {
+   "package": "urllib3",
+   "checked": "2026-12-01T13:53:47Z",
+   "release": "2.8.0",
+   "repository": "https://github.com/urllib3/urllib3",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "3db5970fcc56666ed5e7d450816ece9cce55589f",
+   "root_project": "urllib3",
+   "languages": {
+    "Python": 1287953,
+    "JavaScript": 3677,
+    "Shell": 183
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 31,
+   "c2": "every wheel of 2.8.0 is none-any (1)",
+   "pass": true,
+   "commits": [
+    {
+     "commit": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+     "parent": "01f386e3fa31aa2cc5787c044a3dc2640e6fd660",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6da1f82193a6665544381002914aa82563386191",
+     "parent": "6ddeb83d01964d2b043704fd73072c3de14ca251",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6ddeb83d01964d2b043704fd73072c3de14ca251",
+     "parent": "a35bf900be46b7f29e66d80d20db02579570cf9a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a35bf900be46b7f29e66d80d20db02579570cf9a",
+     "parent": "fdbc9b7007b69458439df1d374839cd96308568a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "fdbc9b7007b69458439df1d374839cd96308568a",
+     "parent": "c5347bbd39203d68d7b0e3ffb83ced3e3b4b9109",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+     "parent": "5feb993421a48a508bc70c78e745337cc6415265",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5feb993421a48a508bc70c78e745337cc6415265",
+     "parent": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+     "parent": "8883fd900057ee65f553586389ecd70269f05e04",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8883fd900057ee65f553586389ecd70269f05e04",
+     "parent": "d07367de9244fe44109aa2f04ae88240bece22b9",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "257a7dfa161cad030f5cba99b24fca7672af1881",
+     "parent": "5a2177893de299c9693b82ab11ec9e20169ba0bc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5a2177893de299c9693b82ab11ec9e20169ba0bc",
+     "parent": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+     "parent": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+     "parent": "01cd60b539f808a65e9c5aa93db1c48292432176",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "01cd60b539f808a65e9c5aa93db1c48292432176",
+     "parent": "e349d97f2bf234b95d5dd9e689d056a521dfc3b0",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "a37bc93b65d6bcf00d3dc43d966bab6bd130ecd8",
+     "parent": "e1d8025ee25a64fc3e74cc5a8ce0a1230d1fb60a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b066a98bb505d197b201a3caa76921ffef58d382",
+     "parent": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+     "parent": "25edc55a15d88c8c83295d4dd0bdcbdf46fd4cf1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a164d79c8cf760f222daa2dc7f67d0e1ca7fb17c",
+     "parent": "089176c179a8173188bda92ab5eef796b12f57fc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "089176c179a8173188bda92ab5eef796b12f57fc",
+     "parent": "3ce7096bf5c72e3081a9b176d49a064e9ef0cdcb",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "796d200d3070ead69ec3a5d848fecf52a2249b59",
+     "parent": "8a26020bc5a06282e8e5f030e22ce12f49bf3ccb",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8a26020bc5a06282e8e5f030e22ce12f49bf3ccb",
+     "parent": "8b05e57c47f7f2d17eaea0b9ada1fc1b85255550",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+     "parent": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207",
+     "parent": "a0cab2d084bd49fe347aea118daf0a26acd2c93c",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "911bc94d227519483c82e516e2bf10860396afd5",
+     "parent": "12acc92da6170848ff8dc53b16778a35f86727c2",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "56b546f495d1bde32258d0d6fc2f4c534700732e",
+     "parent": "57a4c073260462a7b09f169314ffa42ad5af08fe",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "09217b75d51f3c74d089b587f1be813b6bdfc7d7",
+     "parent": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9101f581a8b3659af23b6ff335ae77200ca33533",
+     "parent": "cd770b059b543be29298ea5c52afb0b1b090f5ed",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cd770b059b543be29298ea5c52afb0b1b090f5ed",
+     "parent": "ea2ad7b21a80da3632f80016526a18864586077f",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ea2ad7b21a80da3632f80016526a18864586077f",
+     "parent": "0716e31534345dc1599ea95d903c79f276239bd8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0716e31534345dc1599ea95d903c79f276239bd8",
+     "parent": "43c68c8b43a9dcb44ed2cf4ec91384ca0d46b37d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "308b279b3fb28e7bee952e152ec5baeb5bfd0817",
+     "parent": "53fa0731b27d4b71ab0755ea5b896422d005d706",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c34a8bec6534661d5d225ccbbbe6ee604a7192b1",
+     "parent": "10794eabe13e9141e180d528e1e8d79b535c0ee8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "10794eabe13e9141e180d528e1e8d79b535c0ee8",
+     "parent": "9a97e7b945c1d0286ffdbb5b876714b72aba0370",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3f587c61a1a6c72c71c76193e5b863fb0c1180a1",
+     "parent": "9a209d21087de10b300b2530de023989a71a3f7e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9a209d21087de10b300b2530de023989a71a3f7e",
+     "parent": "adde463f32b7c52727211d10f45ae961650ffd4c",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "adde463f32b7c52727211d10f45ae961650ffd4c",
+     "parent": "a5d70ebfd6a30ceba0e9cc322089a6497dcd643e",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "278d98d7bf6cbafbccc924e7aa73dbbe06474dc2",
+     "parent": "7a802a49bb7880624b5fa0053dd7cc77b94966c2",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7a802a49bb7880624b5fa0053dd7cc77b94966c2",
+     "parent": "26fceebd6b66ea06f37cec55486a0859dc65d937",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7bf6c6c728a4c81a5ba710aff7cb15a58b054aa7",
+     "parent": "546f5d2419ee1331cc2a22cdf80e6bad46e92dbc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0cb21c7b2c267df927ef8c97f28fc14c8c349d21",
+     "parent": "c5d9a29182a37282032c4fe714fb28a1367658b2",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+     "parent": "824d97bb1e36f8ac9d3445d9ca1726f0a48b4b78",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ba8b97b0df7ce88111751350d4bd21a2174461d1",
+     "parent": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+     "parent": "bb77aad29820b66f4b3f59919c488bdcb374ee6a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "bb77aad29820b66f4b3f59919c488bdcb374ee6a",
+     "parent": "627636551e0e0159996b0f28dd21a60372cc5b10",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "627636551e0e0159996b0f28dd21a60372cc5b10",
+     "parent": "6e42ff11a1ba5c1542f38c67ec17238d0b779552",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "07408cec79d1856d81bb42c74a904a24fdb9e465",
+     "parent": "e6cc4bf15798176c22bfcec7e4854cc42b6e25e2",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "e6cc4bf15798176c22bfcec7e4854cc42b6e25e2",
+     "parent": "6a8536b6e1b0cbe69ae801337c599951e527ae29",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "13fa1e033b37405b228599ee590af485dc3e38aa",
+     "parent": "470374abd485b6705dfea82689b1e29c345785f1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8f5c1b46387b4d86aa54c2c526e4930ae58200a7",
+     "parent": "4e5ce638723118dc41f218cd6715f91a9f321908",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e18a0d1a159210a5b64354a435b6e5437c80e0d6",
+     "parent": "c420e267acb739917bee96e021ad9a2d27de8aae",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [],
+    "groups": [
+     "test"
+    ],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/urllib3/venv",
+    "aiofiles==25.1.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "blinker==1.9.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cryptography==50.0.2",
+    "exceptiongroup==1.3.2",
+    "flask==3.1.3",
+    "h11==0.16.0",
+    "h2==4.4.1",
+    "hpack==4.2.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "hypercorn @ git+https://github.com/urllib3/hypercorn@851cf5998398310f9e2912938924f753e9bed6b4",
+    "hyperframe==6.1.0",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "outcome==1.3.0.post0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "priority==2.0.0",
+    "pycparser==3.12",
+    "pygments==2.21.0",
+    "pysocks==1.7.1",
+    "pytest==9.2.0",
+    "pytest-socket==0.8.1",
+    "pytest-timeout==2.4.0",
+    "quart==0.22.0",
+    "quart-trio==0.12.0",
+    "sniffio==1.3.1",
+    "sortedcontainers==2.4.0",
+    "trio==0.35.0",
+    "trustme==1.2.1",
+    "typing-extensions==4.16.0",
+    "werkzeug==3.1.9",
+    "wsproto==1.3.2"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 0,
+     "secs": 59.1,
+     "tail": [
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "2433 passed, 612 skipped, 2 xfailed, 227 warnings in 57.14s"
+     ],
+     "junit": true,
+     "passed": 2433,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 614,
+     "tests": 3047,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 0,
+     "secs": 55.7,
+     "tail": [
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "2401 passed, 644 skipped, 2 xfailed, 226 warnings in 54.10s"
+     ],
+     "junit": true,
+     "passed": 2401,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 646,
+     "tests": 3047,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 50.1,
+     "tail": [
+      "=========================== short test summary info ============================",
+      "FAILED test/test_ssltransport.py::SingleTLSLayerTestCase::test_start_closed_socket",
+      "1 failed, 1973 passed, 611 skipped, 2 xfailed, 212 warnings in 48.09s"
+     ],
+     "junit": true,
+     "passed": 1973,
+     "failed": 1,
+     "errors": 0,
+     "skipped": 613,
+     "tests": 2587,
+     "fail_share": 0.0005,
+     "failing_sample": [
+      "test.test_ssltransport.SingleTLSLayerTestCase::test_start_closed_socket"
+     ]
+    }
+   },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 0,
+   "suite_secs": 55.7,
+   "tests": 3047,
+   "plan": false,
+   "rank": 5
+  },
+  {
+   "package": "certifi",
+   "checked": "2026-12-01T13:56:43Z",
+   "release": "2026.11.20",
+   "repository": "https://github.com/certifi/python-certifi",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "bf6a4859116b0cba96673893e394298bbe529b1f",
+   "root_project": "certifi",
+   "languages": {
+    "Python": 6469
+   },
+   "pytest": ".github/workflows/ci.yml",
+   "test_files": 1,
+   "pass": false,
+   "failed": "C3",
+   "reason": "1 test files (< 20)",
+   "plan": false,
+   "rank": 6
+  },
+  {
+   "package": "requests",
+   "checked": "2026-12-01T13:56:46Z",
+   "release": "2.34.2",
+   "repository": "https://github.com/psf/requests",
+   "pass": false,
+   "failed": "C5",
+   "reason": "excluded: instance id in research/ (research/v2/results/importtime_agent_all.jsonl)",
+   "plan": false,
+   "rank": 7
+  },
+  {
+   "package": "charset-normalizer",
+   "checked": "2026-12-01T13:56:46Z",
+   "release": "3.5.3",
+   "repository": "https://github.com/jawah/charset_normalizer",
+   "wheels": 171,
+   "branch": "origin/master",
+   "head_at_fixed_date": "0b45fe26ec06006533c4b038fe239a01957e9d71",
+   "root_project": "charset-normalizer",
+   "languages": {
+    "Python": 298173,
+    "Cython": 79597
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 15,
+   "pass": false,
+   "failed": "C3",
+   "reason": "15 test files (< 20)",
+   "plan": false,
+   "rank": 8
+  },
+  {
+   "package": "cryptography",
+   "checked": "2026-12-01T13:56:48Z",
+   "release": "50.0.2",
+   "repository": "https://github.com/pyca/cryptography",
+   "wheels": 58,
+   "branch": "origin/main",
+   "head_at_fixed_date": "bfc038cdec83d6808fe909da982fc140c3f8484f",
+   "root_project": "cryptography",
+   "languages": {
+    "Python": 2782341,
+    "Rust": 1366299,
+    "Go": 15523,
+    "Java": 14456
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 96,
+   "pass": false,
+   "failed": "C2",
+   "reason": "build backend maturin compiles extensions",
+   "plan": false,
+   "rank": 9
+  },
+  {
+   "package": "setuptools",
+   "checked": "2026-12-01T13:56:56Z",
+   "release": "84.2.1",
+   "repository": "https://github.com/pypa/setuptools",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "049ae8e3083514378aedb352a2017fbc306bd126",
+   "root_project": "setuptools",
+   "languages": {
+    "Python": 3409264,
+    "C": 36473
+   },
+   "pytest": "pytest.ini",
+   "test_files": 81,
+   "c2": "every wheel of 84.2.1 is none-any (1)",
+   "commits": [
+    {
+     "commit": "5d7ecb2cbaede19241a871ca89c1e51d38eb118d",
+     "parent": "52fb1ffd1147ea076f4215cb1708403da3779c62",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "52fb1ffd1147ea076f4215cb1708403da3779c62",
+     "parent": "f18f77cfd3ef3757d4a691f493c78ef7962c470b",
+     "src_py_changed": 21
+    },
+    {
+     "commit": "7c5cb7a14aaa61d5fec6144a4a08a3911257f0d2",
+     "parent": "873b29c064a6981cb9764c064f6c5fe0c56b0954",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "873b29c064a6981cb9764c064f6c5fe0c56b0954",
+     "parent": "d8bc01b24240f8d6418f6b2855e87a2c523f6ef4",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "39a7c2ecd80bb1c393b3867d9673027d490322cb",
+     "parent": "b3985b6d08f595de4bd123e86f83d1680c2e3e0b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b3985b6d08f595de4bd123e86f83d1680c2e3e0b",
+     "parent": "0c3f3c44592ba8273ffd649d70d5a64220a3d1cc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0c3f3c44592ba8273ffd649d70d5a64220a3d1cc",
+     "parent": "77b7ace0aaf660beeb9b3f9da4aabf21cbcf3fa9",
+     "src_py_changed": 21
+    },
+    {
+     "commit": "e66004c64eaf6cf2f8c53ccdfac75cf7abce7ccf",
+     "parent": "8419f006d4e34c4ecfc7a0bd1bc6993855adc3cc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8419f006d4e34c4ecfc7a0bd1bc6993855adc3cc",
+     "parent": "4e612f9e44ecfad130d0b2a27a2dce0740599b4b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2707b4e4a731ff93aef0b5ddab9a05659e4fc98f",
+     "parent": "7d531288b7c8708d4cc186213da93eaf5d11833d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ee6fdd710e9f466ea06777b4eca32083fdfc9376",
+     "parent": "cbd1195692917f432ddc2b56babbf2e536f4fd68",
+     "src_py_changed": 51
+    },
+    {
+     "commit": "bd3594ebfe6c18e161bbc90ef2a91d19881464b1",
+     "parent": "e9904b0c7e5e249b535832b88efa847ee097de3a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "e9904b0c7e5e249b535832b88efa847ee097de3a",
+     "parent": "8fc2c84965a23cfcbf677739dcb102128392ebf4",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "d3c5189760ea58a6750c70f71fc0a361517bbd7f",
+     "parent": "cb3f8d2570aa60ade25bfb10c3324663bc68f3f6",
+     "src_py_changed": 41
+    },
+    {
+     "commit": "14cc4452199818e60cf01cd9cea96e90761abce7",
+     "parent": "bafaf62c46405ba2af2bd04b766c755ba4592d29",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "72376722a410ad29aa9ed6f00e133d9917bdf8d7",
+     "parent": "cf28631389bf7ed7088f565f77f624e8d8a5028a",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "d1151b125b29a6ee1c7db860f7ee6c365d525b5f",
+     "parent": "3c43897420f25a1be1afe6eaa905d056009cc736",
+     "src_py_changed": 13
+    },
+    {
+     "commit": "725b3e7fd20ca2e46d223812c32ad7c54b76fc52",
+     "parent": "84ed5913724df5a12dc804e1d5efe12508e706d2",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "84ed5913724df5a12dc804e1d5efe12508e706d2",
+     "parent": "5a13876673a41e3cd21d4d6e587f53d0fb4fd8e5",
+     "src_py_changed": 14
+    },
+    {
+     "commit": "f9c37b20bb0ed11203f676f9683452a4c3ace6f6",
+     "parent": "749258b1a96c7accc05ea7d842fb19fc378866fe",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2019c16701667db1010c62ec11c6ef78c2e58206",
+     "parent": "b809c86a37d97fcce290d5f51d4c293ab40bc685",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b809c86a37d97fcce290d5f51d4c293ab40bc685",
+     "parent": "aa99ad0592654f0e407a1c964655ef5bca269859",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "7065935874df3c620e8064ee77415b303ef2fe54",
+     "parent": "41595afe43f6c51d3f77fb107dcad96c5cf30414",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "530d11498af526c4210d8eeaa1ed6c63f44a390f",
+     "parent": "11efe9f552290bf536515d458aa85752a0606aa8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "326bdb8fa7dd9a98814140beadadf51b1beb9486",
+     "parent": "7e37efa4535a8c32ac660adc56ace6e7bd487b86",
+     "src_py_changed": 37
+    },
+    {
+     "commit": "7308942329bff7078bff4e16b89964b2bc6df616",
+     "parent": "a64911f9eb3a31776e9aa146abd2ffc5917c0b81",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "852cd5e9fa507c91f5f6683425f157649715d268",
+     "parent": "89a598167c614ebaf7da441389bce35534b7cd7f",
+     "src_py_changed": 46
+    },
+    {
+     "commit": "c0114af5484625c25e48cd85429445f9d6a1cfc0",
+     "parent": "de076038f164a3629c91e3f2bc88a7b9c4f5312d",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "83ce7ff9239a1d6ff51438c1d1a3df8c8a8035a0",
+     "parent": "db2a0579e0a334146af7a49bdc80a375d8aa9ca2",
+     "src_py_changed": 60
+    },
+    {
+     "commit": "db2a0579e0a334146af7a49bdc80a375d8aa9ca2",
+     "parent": "d198e86f57231e83de87975c5c82bc40c196da79",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "ff7681867239dbb0b5b65e08d89cd4a79e1ccf4e",
+     "parent": "a49f6b927d83b97630b4fb030de8035ed32436fd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "1fe0c5d2f46e141d6097910d2905a3fce5e30c52",
+     "parent": "27df3f6f0c3e2dcf4e80c3cb9cd88a496f7106da",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "c3f486f0f7ebf8fa141dfd7314cbcaba7370db0b",
+     "parent": "e7e35eb45e7d596fb99d50dc7ec23af8817c455b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b8f8bcc9665a73521fa88b75d77839189db23ee8",
+     "parent": "d126744ecffbc556de1864810bde63550e713500",
+     "src_py_changed": 10
+    },
+    {
+     "commit": "525037e22564cc36caa16ed0be8af788bdb2eb81",
+     "parent": "94ac34e36b69f74f5af8b88a5c586616e39d9f65",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "94ac34e36b69f74f5af8b88a5c586616e39d9f65",
+     "parent": "f9bf42241cc345988e6acdb99f0cbaf634e8c15f",
+     "src_py_changed": 18
+    },
+    {
+     "commit": "f9bf42241cc345988e6acdb99f0cbaf634e8c15f",
+     "parent": "32f1c2c869ef0ed2a57882ed8464793c68ad9066",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "32f1c2c869ef0ed2a57882ed8464793c68ad9066",
+     "parent": "9c4d383631d3951fcae0afd73b5d08ff5a262976",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "05cb3c84f1422f3b26ccfb00f4c43886dc55b9bc",
+     "parent": "a3bfef95193bf0ff78ef6e0fb8c63a3728f443b0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a3bfef95193bf0ff78ef6e0fb8c63a3728f443b0",
+     "parent": "3250c25197b299658cfd4d0db67770fc29b47277",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6f937df223c38eed24645ca32ba71091032c1c18",
+     "parent": "ae480ff7c2b40442dc97fff712312549a9ed76e6",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "31f8cac5faa7837e15a6716744034dff52ebcb8c",
+     "parent": "486081e9eff38c6ed19aa24eab8200d9bba4cdce",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f2748d1c1c5046814d929cb270724c2b35ee6020",
+     "parent": "1089223a382ca11ba70fcd9f1081ca22cd9997dc",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "1089223a382ca11ba70fcd9f1081ca22cd9997dc",
+     "parent": "00c16df484fa3ec67223037846eff4a280dccb80",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "10d495c37fc75fdcf3bece3b9f73096430cd48df",
+     "parent": "75fd24e009c5de3f93fb96239e74d419be647e1e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f1b19d5502067083822d8b200cd3ba9a0acf7503",
+     "parent": "6d9280d1aa87b7694b385f1de6692935d07f0d64",
+     "src_py_changed": 6
+    },
+    {
+     "commit": "8bfc812c4e2b1a65f7d7cef324b5e7ccc5c5328f",
+     "parent": "90265a01f2be6606b9b37e8cc3704e25bc90212b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "aa4bdf8281e7d4e716abcff7ad2a916e0f05e27b",
+     "parent": "f37845bce6bb06ec25c24cf30210a485e945d21e",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "a6f8db0c3932879f5e1876d97d32b3a7b567b9d5",
+     "parent": "af8b3228487554d93ed15ec69cfe45f7c086e9b4",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e7b80848f1d72a06ed042e5f41c3e72203c54c6a",
+     "parent": "5061e67caa9452ea63319709c2cda9902cf548cd",
+     "src_py_changed": 5
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [
+     "test"
+    ],
+    "groups": [],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/setuptools/venv",
+    "alabaster==1.0.0",
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "autocommand==2.2.2",
+    "babel==2.19.0",
+    "build==1.6.1",
+    "cachetools==8.0.4",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "charset-normalizer==3.5.3",
+    "coherent-deps==1.7.0",
+    "colorama==0.4.6",
+    "configupdater==3.2",
+    "cryptography==50.0.2",
+    "distlib==0.4.4",
+    "dnspython==2.9.2",
+    "docutils==0.22.4",
+    "domdf-python-tools==3.11.0",
+    "execnet==2.1.2",
+    "filelock==4.3.2",
+    "idna==3.20",
+    "imagesize==2.0.1",
+    "inflect==7.6.0",
+    "ini2toml==0.15",
+    "iniconfig==2.3.1",
+    "jaraco-classes==3.4.0",
+    "jaraco-collections==5.2.1",
+    "jaraco-compat==4.4.0",
+    "jaraco-context==6.1.2",
+    "jaraco-develop==8.17.6",
+    "jaraco-env==1.0.0",
+    "jaraco-envs==2.6.0",
+    "jaraco-functools==4.6.0",
+    "jaraco-itertools==6.4.3",
+    "jaraco-logging==3.4.0",
+    "jaraco-mongodb==12.4.2",
+    "jaraco-packaging==10.4.0",
+    "jaraco-path==3.7.2",
+    "jaraco-services==4.0.0",
+    "jaraco-test==5.7.0",
+    "jaraco-text==4.3.0",
+    "jaraco-ui==2.4.0",
+    "jaraco-vcs==2.4.1",
+    "jaraco-versioning==1.1.0",
+    "jeepney==0.9.0",
+    "jinja2==3.1.6",
+    "keyring==25.7.0",
+    "markdown-it-py==4.3.0",
+    "markupsafe==3.0.4",
+    "mdurl==0.1.2",
+    "more-itertools==11.2.1",
+    "named==1.4.2",
+    "natsort==8.4.0",
+    "packaging==26.4",
+    "path==17.1.1",
+    "pip==26.3",
+    "pip-run==16.1.0",
+    "platformdirs==4.14.9",
+    "pluggy==1.7.0",
+    "portend==3.2.1",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.0",
+    "pymongo==4.20.2",
+    "pynacl==1.6.2",
+    "pyproject-api==1.12.6",
+    "pyproject-hooks==1.3.3",
+    "pytest==9.2.0",
+    "pytest-home==0.6.0",
+    "pytest-perf==1.0.0",
+    "pytest-subprocess==1.6.0",
+    "pytest-timeout==2.4.0",
+    "pytest-xdist==3.8.0",
+    "python-dateutil==4.0.0",
+    "python-discovery==1.9.9",
+    "pytimeparse==1.1.10",
+    "requests==2.34.2",
+    "requests-file==3.0.1",
+    "requests-toolbelt==1.0.0",
+    "retry-requests==2.0.0",
+    "rich==15.0.0",
+    "roman-numerals==4.1.0",
+    "secretstorage==3.5.0",
+    "shellingham==1.5.4",
+    "snowballstemmer==3.1.1",
+    "sphinx==9.1.1",
+    "sphinxcontrib-applehelp==2.0.0",
+    "sphinxcontrib-devhelp==2.0.0",
+    "sphinxcontrib-htmlhelp==2.1.0",
+    "sphinxcontrib-jsmath==2.0.0",
+    "sphinxcontrib-qthelp==2.0.0",
+    "sphinxcontrib-serializinghtml==2.0.0",
+    "subprocess-tee==0.4.2",
+    "tempora==5.13.0",
+    "tomli-w==1.2.0",
+    "tomlkit==0.15.3",
+    "tox==4.67.17",
+    "tqdm==4.70.1",
+    "typeguard==4.6.1",
+    "typer==0.29.3",
+    "typer-slim==0.24.0",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "tzdata==2026.6",
+    "urllib3==2.8.0",
+    "virtualenv==21.15.14",
+    "wheel==0.48.0",
+    "zipp==4.1.2"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 1,
+     "secs": 0.4,
+     "tail": [
+      "  File \"/home/thnam/proviso-work/v2/heldout/setuptools/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters",
+      "    warnings.warn(",
+      "pytest.PytestConfigWarning: Failed to import filter module 'coverage': ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning"
+     ],
+     "junit": false,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 0.4,
+     "tail": [
+      "  File \"/home/thnam/proviso-work/v2/heldout/setuptools/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters",
+      "    warnings.warn(",
+      "pytest.PytestConfigWarning: Failed to import filter module 'coverage': ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning"
+     ],
+     "junit": false,
+     "failing_sample": []
+    },
+    "oldest_offline": {
+     "timeout": true,
+     "secs": 3600.1,
+     "failing_sample": []
+    }
+   },
+   "plan": false,
+   "pass": false,
+   "failed": "C7",
+   "decided": "user, 2026-12-02",
+   "reason": "the plain suite did not finish within 3600 s offline (oldest_offline, e7b80848f1). Seen without further runs: a hang at exit, not a slow suite: its 1,093 tests finished in 233 s (JUnit report written 4 min in: 28 failures, 23 errors), then the process did not exit until the limit; at the newest commit pytest ran no tests at all (0.4 s), which C6 would also reject",
+   "rank": 10
+  },
+  {
+   "package": "cffi",
+   "checked": "2026-12-02T09:03:11Z",
+   "release": "2.1.1",
+   "repository": "https://github.com/python-cffi/cffi",
+   "wheels": 99,
+   "branch": "origin/main",
+   "head_at_fixed_date": "aa7584b5a3fab435cfc412d04804a3b2e06c3fd4",
+   "root_project": "cffi",
+   "languages": {
+    "Python": 1240129,
+    "C": 607324
+   },
+   "pytest": "conftest.py",
+   "test_files": 36,
+   "c2": "the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0` (release 2.1.1 has platform wheels)",
+   "pass": false,
+   "failed": "C2",
+   "reason": "the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0`",
+   "plan": false,
+   "rank": 11
+  },
+  {
+   "package": "pygments",
+   "checked": "2026-12-02T09:03:16Z",
+   "release": "2.21.0",
+   "repository": "https://github.com/pygments/pygments",
+   "pass": false,
+   "failed": "C5",
+   "reason": "excluded: repository URL in research/, B1 (research/v2/pipeline.py)",
+   "plan": false,
+   "rank": 12
+  },
+  {
+   "package": "pyyaml",
+   "judgement": "the repository root's project is None, not 'pyyaml' (the package is not at the root)",
+   "plan": false,
+   "rank": 13
+  }
+ ],
+ "stopped": {
+  "rank": 13,
+  "package": "pyyaml",
+  "why": "the repository root's project is None, not 'pyyaml' (the package is not at the root)"
+ }
+}
