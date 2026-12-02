@@ -2,7 +2,7 @@
 
 > **Draft, not final** (2026-12-02): this list is not confirmed. No tool (ValueRTS, testmon, NameRTS, EkstaP, TDAD) runs on any held-out project until the user confirms it.
 
-Written 2026-12-02 09:03Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
+Written 2026-12-02 10:23Z by `research/v2/heldout_select.py` (walk) and `heldout_write.py`. Plain test suites only: no ValueRTS, testmon, NameRTS, EkstaP or TDAD run on any candidate, no map recorded; a candidate's source was read only for the criteria (language bytes, build and pytest configuration, test file names, test dependency declarations). Fixed date: 2026-12-01T00:00:00Z; commits, releases and dependencies (`uv --exclude-newer`) are taken before it.
 
 ## Rule as applied
 
@@ -13,7 +13,9 @@ Written 2026-12-02 09:03Z by `research/v2/heldout_select.py` (walk) and `heldout
 - **C5** The repository is not in the exclusion list below, and the package is not pytest, a pytest-dev project or a pytest plugin (name `pytest-*`, or the classifier `Framework :: Pytest`).
 - **C6** Python 3.12. The 50 most recent qualifying commits: first-parent history of the default branch before the fixed date, each with its first parent, changing at least one non-test `.py` file (a test path: a `test`/`tests`/`testing` directory, `test_*.py`, `*_test.py`, `conftest.py`). One environment, built at the newest of them: the project editable with its test extras (`test`, `tests`, `testing`), dependency groups of those names and requirements files with `test` in the name, plus pytest; if it declares none of these, its `dev` ones. At the newest and at the oldest commit (the project reinstalled there, same environment) it installs, pytest collects tests, and at most 10% of the tests that ran fail (failed + errors over passed + failed + errors), offline. `pytest -p no:cacheprovider -p no:randomly --continue-on-collection-errors` with the project's own configuration, serial unless that configuration says otherwise, limit 3600 s. "Building" was checked at the two ends; the pairs between are checked by the later runs (step 4).
 - **C7** (added 2026-12-02 by the user, applied to every candidate from then on) The plain suite finishes within 3600 s at the newest and at the oldest qualifying commit, offline. Reason: feasibility on one machine; decided before any tool ran on any candidate. setuptools (rank 10) is excluded by it.
-- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata; the package not at the root of its repository; a suite not finished within 3600 s online; a check that could not be carried out (shown with its error).
+- **C8** (added 2026-12-02 by the user, decided before any tool ran on any candidate) The project's build configuration (pyproject.toml, setup.py or setup.cfg) is at the root of its repository; source in a subfolder (src/, lib/) is fine. A project that is one directory of a larger repository fails C8: the tool's documented limit since v2.2 is that the project is the whole git repository.
+- **Order** (2026-12-02): the criteria are evaluated in order, C1 to C8, before any judgement call; the first that fails is recorded (the suite runs for C3's time, C4, C6 and C7 happen only for a candidate that passes the cheap ones). Candidates checked before that date keep the result recorded then.
+- **Judgement calls** stop the walk at that package for the user's answer: no GitHub source repository in the package's PyPI metadata (nothing can be read without it); a suite not finished within 3600 s online; a check that could not be carried out (shown with its error).
 
 ## C5: exclusion list
 
@@ -48,12 +50,13 @@ Not excluded: a project named in `research/` only by its bare package name (a de
 - networkx: `research/v2/heldout_select.py`, `research/v2/namerts_driver.py`, `research/v2/requirements-namerts.txt`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/tdad_deps.sh` and 3 more
 - mypy: `research/agent/results/interception.json`, `research/v2/heldout_select.py`, `research/v2/heldout_write.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/pin_round2.sh`, `research/v2/results/env_check/pc_bin/pin_xarray.sh` and 8 more
 - astropy: `research/agent/nocode_tasks.py`, `research/v2/heldout_select.py`
-- hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh`, `research/v2/run_nrbench.sh` and 2 more
+- hypothesis: `research/v2/heldout_select.py`, `research/v2/namerts_repro.py`, `research/v2/results/b1/XARRAY_SEGFAULT.md`, `research/v2/results/env_check/pc_bin/build_venvs.sh`, `research/v2/results/env_check/pc_bin/setup_round3.sh`, `research/v2/run_all.sh` and 3 more
 - black: `research/v2/heldout_select.py`
 - pandas: `research/agent/results-gate-haiku/cases.jsonl`, `research/agent/results-gate/cases.jsonl`, `research/agent/results-nocode-haiku/rejected.tsv`, `research/agent/results-nocode-haiku/results.jsonl`, `research/agent/results-nocode/rejected.tsv`, `research/agent/results-nocode/results.jsonl` and 38 more
 - boto3: `research/agent/fetch_patches.py`, `research/agent/replay_tasks.py`, `research/v2/results/env_check/PC_SETUP.md`, `research/v2/results/env_check/pc_bin/dask_round4.sh`, `research/v2/results/env_check/pc_bin/dask_round5.sh`, `research/v2/swe_regressions.py`
 - packaging: `research/v2/pipeline.py`, `research/v2/results/importtime_agent_all.jsonl`
 - urllib3: `research/v2/requirements-namerts.txt`, `research/v2/results/importtime_agent_all.jsonl`
+- s3transfer: not named
 
 ## Step 1: the plan's six candidates
 
@@ -86,9 +89,28 @@ List: hugovk/top-pypi-packages release `2026.10.1` (published 2026-10-01T12:45:1
 | 10 | setuptools | https://github.com/pypa/setuptools | fail C7: the plain suite did not finish within 3600 s offline (oldest_offline, e7b80848f1). Seen without further runs: a hang at exit, not a slow suite: its 1,093 tests finished in 233 s (JUnit report written 4 min in: 28 failures, 23 errors), then the process did not exit until the limit; at the newest commit pytest ran no tests at all (0.4 s), which C6 would also reject | 81 | 0.4 | - | - | - |
 | 11 | cffi | https://github.com/python-cffi/cffi | fail C2: the wheel build failed: hint: This error likely indicates that you need to install a library that provides `ffi.h` for `cffi@2.2.0.dev0` | 36 | - | - | - | - |
 | 12 | pygments | https://github.com/pygments/pygments | fail C5: excluded: repository URL in research/, B1 (research/v2/pipeline.py) | - | - | - | - | - |
-| 13 | pyyaml | - | **judgement call, stopped**: the repository root's project is None, not 'pyyaml' (the package is not at the root) | - | - | - | - | - |
+| 13 | pyyaml | https://github.com/yaml/pyyaml | fail C2: built pyyaml-7.0.0.dev0-cp312-cp312-linux_x86_64.whl | 24 | - | - | - | - |
+| 14 | python-dateutil | https://github.com/dateutil/dateutil | fail C3: 17 test files (< 20) | 17 | - | - | - | - |
+| 15 | six | https://github.com/benjaminp/six | fail C3: 1 test files (< 20) | 1 | - | - | - | - |
+| 16 | pluggy | https://github.com/pytest-dev/pluggy | fail C3: 9 test files (< 20) | 9 | - | - | - | - |
+| 17 | botocore | https://github.com/boto/botocore | fail C6: does not install at the newest commit 8ccc694fe1:   cause: Because you require packaging==25.0 and packaging==24.1, we can conclude that your requirements are unsatisfiable. | 185 | - | - | - | - |
+| 18 | pydantic | https://github.com/pydantic/pydantic | fail C6: pytest collected no tests at the oldest commit (exit 4: pydantic-core/python/pydantic_core/__init__.py:8: in <module> |     from ._pydantic_core import ( | E   ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core' (unknown locati) | 260 | 46.2 | 11604 | 1 of 10504 (0.0%) | - |
+| 19 | pycparser | https://github.com/eliben/pycparser | fail C1: no pytest configuration, conftest.py or pytest in nox/CI | - | - | - | - | - |
+| 20 | click | https://github.com/pallets/click | fail C3: the plain suite takes 5.4 s (<= 30 s) | 43 | 5.4 | 2653 | 0 of 2628 (0.0%) | 1 of 1423 (0.1%) |
+| 21 | pydantic-core | https://github.com/pydantic/pydantic | fail C6: pytest collected no tests at the oldest commit (exit 4: pydantic-core/python/pydantic_core/__init__.py:8: in <module> |     from ._pydantic_core import ( | E   ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core' (unknown locati) | 260 | 40.1 | 11604 | 1 of 10504 (0.0%) | - |
+| 22 | anyio | https://github.com/agronholm/anyio | fail C4: 311 test(s) pass online and fail offline with a network error, e.g. tests.test_sockets.TestConnectedUDPSocket::test_aclose_in_cancelled_scope_raises_cancelled_exc[asyncio+eager-ipv4] | 29 | 120.5 | 4908 | 381 of 3653 (10.4%) | 294 of 3195 (9.2%) |
+| 23 | numpy | https://github.com/numpy/numpy | fail C2: build backend mesonpy compiles extensions | 184 | - | - | - | - |
+| 24 | pytest | https://github.com/pytest-dev/pytest | fail C5: pytest or a pytest plugin (pytest) | 123 | - | - | - | - |
+| 25 | iniconfig | https://github.com/pytest-dev/iniconfig | fail C3: 2 test files (< 20) | 2 | - | - | - | - |
+| 26 | annotated-types | https://github.com/annotated-types/annotated-types | fail C3: 3 test files (< 20) | 3 | - | - | - | - |
+| 27 | h11 | https://github.com/python-hyper/h11 | fail C3: 9 test files (< 20) | 9 | - | - | - | - |
+| 28 | typing-inspection | https://github.com/pydantic/typing-inspection | fail C3: 4 test files (< 20) | 4 | - | - | - | - |
+| 29 | attrs | https://github.com/python-attrs/attrs | fail C3: the plain suite takes 9.4 s (<= 30 s) | 26 | 9.4 | 1432 | 0 of 1421 (0.0%) | 0 of 1340 (0.0%) |
+| 30 | s3transfer | https://github.com/boto/s3transfer | **pass** | 31 | 34.8 | 820 | 57 of 739 (7.7%) | 45 of 661 (6.8%) |
+| 31 | aiobotocore | https://github.com/aio-libs/aiobotocore | fail C6: does not install at the oldest commit 1609736045: error: Required uv version `>=0.8.4, <0.10` does not match the running version `0.13.10` | 51 | 72.4 | 1765 | 7 of 1303 (0.5%) | - |
+| 32 | protobuf | - | **judgement call, stopped**: no GitHub source repository in the package's PyPI metadata | - | - | - | - | - |
 
-**Stopped for your answer at pyyaml (rank 13): the repository root's project is None, not 'pyyaml' (the package is not at the root).**
+**Stopped for your answer at protobuf (rank 32): no GitHub source repository in the package's PyPI metadata.**
 
 ## Step 3: final order
 
@@ -118,7 +140,13 @@ Repository https://github.com/urllib3/urllib3 (branch `origin/main`); suite 55.7
 
 Pairs (commit / parent), newest first: `d9f9b0ad5b`/`01f386e3fa`, `6da1f82193`/`6ddeb83d01`, `6ddeb83d01`/`a35bf900be`, `a35bf900be`/`fdbc9b7007`, `fdbc9b7007`/`c5347bbd39`, `2aa7e9c352`/`5feb993421`, `5feb993421`/`96449eb1ac`, `96449eb1ac`/`8883fd9000`, `8883fd9000`/`d07367de92`, `257a7dfa16`/`5a2177893d`, `5a2177893d`/`c284372e2e`, `c284372e2e`/`ef8b211bc9`, `ef8b211bc9`/`01cd60b539`, `01cd60b539`/`e349d97f2b`, `a37bc93b65`/`e1d8025ee2`, `b066a98bb5`/`5ebe9bf9f6`, `5ebe9bf9f6`/`25edc55a15`, `a164d79c8c`/`089176c179`, `089176c179`/`3ce7096bf5`, `796d200d30`/`8a26020bc5`, `8a26020bc5`/`8b05e57c47`, `ed0ed075c6`/`48113e7a5f`, `48113e7a5f`/`a0cab2d084`, `911bc94d22`/`12acc92da6`, `56b546f495`/`57a4c07326`, `09217b75d5`/`b1d30ab61f`, `9101f581a8`/`cd770b059b`, `cd770b059b`/`ea2ad7b21a`, `ea2ad7b21a`/`0716e31534`, `0716e31534`/`43c68c8b43`, `308b279b3f`/`53fa0731b2`, `c34a8bec65`/`10794eabe1`, `10794eabe1`/`9a97e7b945`, `3f587c61a1`/`9a209d2108`, `9a209d2108`/`adde463f32`, `adde463f32`/`a5d70ebfd6`, `278d98d7bf`/`7a802a49bb`, `7a802a49bb`/`26fceebd6b`, `7bf6c6c728`/`546f5d2419`, `0cb21c7b2c`/`c5d9a29182`, `52dfb19e05`/`824d97bb1e`, `ba8b97b0df`/`f5a5dae331`, `f5a5dae331`/`bb77aad298`, `bb77aad298`/`627636551e`, `627636551e`/`6e42ff11a1`, `07408cec79`/`e6cc4bf157`, `e6cc4bf157`/`6a8536b6e1`, `13fa1e033b`/`470374abd4`, `8f5c1b4638`/`4e5ce63872`, `e18a0d1a15`/`c420e267ac`
 
-4 of 6 taken so far.
+### 5. s3transfer
+
+Repository https://github.com/boto/s3transfer (branch `origin/develop`); suite 34.8 s and 820 tests at the newest commit (offline); test dependencies: {'rule': 'no test extra/group/requirements: dev extras/groups/requirements', 'extras': [], 'groups': [], 'requirements': ['requirements-dev-lock.txt', 'requirements-dev.txt']}; 21 pinned packages (selection.json).
+
+Pairs (commit / parent), newest first: `3f46a178ef`/`cddafab89e`, `cddafab89e`/`0ab921d7a0`, `077dddd830`/`43e29784c0`, `43e29784c0`/`992085b116`, `30b8295ba1`/`9be530df91`, `9be530df91`/`314b559c55`, `0adbd15052`/`7386d40e11`, `7386d40e11`/`8cba86bedc`, `7b476f7a09`/`69136db4bb`, `69136db4bb`/`700d5b1110`, `700d5b1110`/`6a428faef3`, `6a428faef3`/`3aef34e5d2`, `3aef34e5d2`/`a392251381`, `e4aecdbd60`/`6e147eb3ee`, `6e147eb3ee`/`bf4262882b`, `9281a7c9a5`/`fb16ad371f`, `127fc61600`/`1c927ba2b6`, `5c1cedc75e`/`3d602128ee`, `3d602128ee`/`2d09805478`, `2d09805478`/`dd5ba2a1e7`, `dd5ba2a1e7`/`1461069ce3`, `5454d970c3`/`5dbc94dea9`, `5dbc94dea9`/`44a8fb2909`, `c3bc3c0103`/`54cdf1dc47`, `54cdf1dc47`/`6234b47394`, `6234b47394`/`623a61490a`, `a7e4a61585`/`f4341ad2ce`, `f4341ad2ce`/`5f876effa4`, `5f876effa4`/`f030a390d1`, `d637c121d5`/`860ecf9fa9`, `860ecf9fa9`/`0bdf38af3b`, `0bdf38af3b`/`8fdaa347ce`, `8fdaa347ce`/`e6a2ac3ebd`, `e6a2ac3ebd`/`87f7c6a7a6`, `87f7c6a7a6`/`ed9afc51b6`, `e62ef2bf73`/`0b00ce1cb2`, `0b00ce1cb2`/`67f9820d43`, `67f9820d43`/`e4c1f404a2`, `e4c1f404a2`/`a2037b3e08`, `a2037b3e08`/`1cf8b4d478`, `1cf8b4d478`/`9b1b8e1dbc`, `136b3c2b5e`/`bc23c928b5`, `bc23c928b5`/`cb67175a34`, `cb67175a34`/`c4d0f878c3`, `c4d0f878c3`/`136d00a525`, `136d00a525`/`d03ee7d213`, `d03ee7d213`/`7b8a5cdb0b`, `7b8a5cdb0b`/`f250895265`, `f6e0cf3b5f`/`0d7a87f8c1`, `0d7a87f8c1`/`da68b50bb5`
+
+5 of 6 taken so far.
 
 ## Step 4 (for the later runs)
 
