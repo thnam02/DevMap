@@ -52,7 +52,8 @@ WANT = 6
 N_COMMITS = 50
 MIN_FILES, MIN_SECS, MAX_FAIL = 20, 30.0, 0.10
 SUITE_LIMIT = int(os.environ.get("HELDOUT_SUITE_LIMIT", "3600"))
-UV = shutil.which("uv") or os.path.expanduser("~/.local/bin/uv")
+# HELDOUT_UV: another uv binary for one probe only (2026-12-02: aiobotocore requires uv >=0.8.4,<0.10)
+UV = os.environ.get("HELDOUT_UV") or shutil.which("uv") or os.path.expanduser("~/.local/bin/uv")
 UA = {"User-Agent": "heldout-select/1.0"}
 COMPILE_BACKENDS = ("mesonpy", "maturin", "scikit_build_core", "setuptools_rust", "py_build_cmake")
 NET_RE = re.compile(r"ConnectionError|ConnectError|NewConnectionError|MaxRetryError|URLError|gaierror|Name or service "
@@ -333,8 +334,8 @@ def check_meta(name, repo_hint=None):
     classifiers = info.get("classifiers") or []
     repo = repo_hint or _repo_url(info)
     rec["repository"] = repo and f"https://github.com/{repo}"
-    if not repo:
-        raise Judgement("no GitHub source repository in the package's PyPI metadata")
+    if not repo:   # C0 (user, 2026-12-02): without a source repository no criterion can be checked
+        return {**rec, "pass": False, "failed": "C0", "reason": "no GitHub source repository in the package's PyPI metadata"}
     # C2 from the release's wheels (no clone needed)
     wheels = [f["filename"] for f in (rel[2] if rel else []) if f["filename"].endswith(".whl")]
     rec["wheels"] = len(wheels)
@@ -440,6 +441,9 @@ def _test_deps(d):
         tg = sorted(g for g in groups if g.lower() == "dev")
         reqs = sorted(glob.glob(os.path.join(d, "requirements-dev*.txt")) + glob.glob(os.path.join(d, "requirements", "dev*.txt")))
         rule = "no test extra/group/requirements: dev extras/groups/requirements"
+    # (2026-12-02) a lock file next to its source file (requirements-dev-lock.txt beside requirements-dev.txt) is not
+    # combined with it: the two can pin different versions (botocore: packaging 25.0 / 24.1); the source file is used
+    reqs = [r for r in reqs if not (r.endswith("-lock.txt") and r[:-len("-lock.txt")] + ".txt" in reqs)]
     target = "." + (f"[{','.join(tx)}]" if tx else "")
     args = ["-e", target] + sum((["--group", g] for g in tg), []) + sum((["-r", os.path.relpath(r, d)] for r in reqs), []) + ["pytest"]
     return args, {"rule": rule, "extras": tx, "groups": tg, "requirements": [os.path.relpath(r, d) for r in reqs]}
