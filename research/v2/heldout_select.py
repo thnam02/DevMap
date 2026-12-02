@@ -441,6 +441,12 @@ def _test_deps(d):
         tg = sorted(g for g in groups if g.lower() == "dev")
         reqs = sorted(glob.glob(os.path.join(d, "requirements-dev*.txt")) + glob.glob(os.path.join(d, "requirements", "dev*.txt")))
         rule = "no test extra/group/requirements: dev extras/groups/requirements"
+    # (2026-12-02, user) neither test nor dev files: the root requirements.txt, the one file the project keeps for its
+    # development environment (httpx: its scripts/install, run by its CI, installs it; it pins trio, which its own
+    # filterwarnings setting names). Of the candidates checked so far only httpx reaches this step.
+    if not (tx or tg or reqs) and os.path.isfile(os.path.join(d, "requirements.txt")):
+        reqs = [os.path.join(d, "requirements.txt")]
+        rule = "no test or dev extra/group/requirements: the root requirements.txt"
     # (2026-12-02) a lock file next to its source file (requirements-dev-lock.txt beside requirements-dev.txt) is not
     # combined with it: the two can pin different versions (botocore: packaging 25.0 / 24.1); the source file is used
     reqs = [r for r in reqs if not (r.endswith("-lock.txt") and r[:-len("-lock.txt")] + ".txt" in reqs)]
