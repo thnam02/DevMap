@@ -857,7 +857,7 @@
  "walk": [
   {
    "package": "boto3",
-   "checked": "2026-12-01T12:19:40Z",
+   "checked": "2026-12-02T10:47:38Z",
    "release": "1.44.15",
    "repository": "https://github.com/boto/boto3",
    "wheels": 1,
@@ -871,6 +871,11 @@
    "pytest": "pyproject [tool.pytest]",
    "test_files": 52,
    "c2": "every wheel of 1.44.15 is none-any (1)",
+   "root_build_config": [
+    "pyproject.toml",
+    "setup.py",
+    "setup.cfg"
+   ],
    "pass": true,
    "commits": [
     {
@@ -1129,7 +1134,6 @@
     "extras": [],
     "groups": [],
     "requirements": [
-     "requirements-dev-lock.txt",
      "requirements-dev.txt"
     ]
    },
@@ -1139,30 +1143,28 @@
     "botocore==1.44.15",
     "colorama==0.4.6",
     "coverage==7.2.7",
-    "exceptiongroup==1.2.2",
-    "iniconfig==2.0.0",
+    "iniconfig==2.3.1",
     "jmespath==1.1.0",
     "packaging==24.1",
-    "pluggy==1.5.0",
-    "pygments==2.20.0",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
     "pytest==9.0.3",
     "pytest-cov==5.0.0",
     "python-dateutil==2.9.0.post0",
     "s3transfer==0.19.3",
     "setuptools==71.1.0",
     "six==1.17.0",
-    "tomli==2.0.1",
     "urllib3==2.8.0",
     "wheel==0.46.3"
    ],
    "runs": {
     "newest_online": {
      "rc": 1,
-     "secs": 2844.2,
+     "secs": 2717.8,
      "tail": [
       "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
       "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
-      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 2834.29s (0:47:14)"
+      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 2707.91s (0:45:07)"
      ],
      "junit": true,
      "passed": 1515,
@@ -1186,11 +1188,11 @@
     },
     "newest_offline": {
      "rc": 1,
-     "secs": 595.0,
+     "secs": 566.0,
      "tail": [
       "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
       "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
-      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 584.65s (0:09:44)"
+      "37 failed, 1515 passed, 23 skipped, 1 warning, 52 errors in 556.46s (0:09:16)"
      ],
      "junit": true,
      "passed": 1515,
@@ -1214,11 +1216,11 @@
     },
     "oldest_offline": {
      "rc": 1,
-     "secs": 620.7,
+     "secs": 624.5,
      "tail": [
       "ERROR tests/integration/test_s3.py::TestS3Transfers::test_upload_via_path - b...",
       "ERROR tests/integration/test_s3.py::TestCustomS3BucketLoad::test_can_access_buckets_creation_date",
-      "37 failed, 1512 passed, 23 skipped, 1 warning, 52 errors in 610.17s (0:10:10)"
+      "37 failed, 1512 passed, 23 skipped, 1 warning, 52 errors in 613.66s (0:10:13)"
      ],
      "junit": true,
      "passed": 1512,
@@ -1243,7 +1245,7 @@
    },
    "c4_network_tests": [],
    "c4_offline_only_failures": 0,
-   "suite_secs": 595.0,
+   "suite_secs": 566.0,
    "tests": 1627,
    "plan": false,
    "rank": 1
@@ -2642,7 +2644,7 @@
   },
   {
    "package": "botocore",
-   "checked": "2026-12-02T10:05:31Z",
+   "checked": "2026-12-02T11:50:38Z",
    "release": "1.44.15",
    "repository": "https://github.com/boto/botocore",
    "wheels": 1,
@@ -2919,12 +2921,151 @@
     "extras": [],
     "groups": [],
     "requirements": [
-     "requirements-dev-lock.txt",
      "requirements-dev.txt"
     ]
    },
-   "failed": "C6",
-   "reason": "does not install at the newest commit 8ccc694fe1:   cause: Because you require packaging==25.0 and packaging==24.1, we can conclude that your requirements are unsatisfiable.",
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/botocore/venv",
+    "atomicwrites==1.4.1",
+    "attrs==26.1.0",
+    "behave==1.2.5",
+    "colorama==0.4.6",
+    "coverage==7.2.7",
+    "execnet==2.1.2",
+    "iniconfig==2.3.1",
+    "jmespath==1.1.0",
+    "jsonschema==4.23.0",
+    "jsonschema-specifications==2025.9.1",
+    "packaging==24.1",
+    "parse==1.22.4",
+    "parse-type==0.6.6",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
+    "pytest==9.0.3",
+    "pytest-cov==5.0.0",
+    "pytest-xdist==3.5.0",
+    "python-dateutil==2.9.0.post0",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "setuptools==71.1.0",
+    "six==1.17.0",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.0",
+    "wheel==0.46.3"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 1,
+     "secs": 1720.0,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestRegionRedirect::test_region_redirects_multiple_requests",
+      "ERROR tests/integration/test_s3.py::TestBucketWithVersions::test_create_versioned_bucket",
+      "139 failed, 85026 passed, 136 skipped, 1 warning, 69 errors, 2 subtests passed in 1670.79s (0:27:50)"
+     ],
+     "junit": true,
+     "passed": 85026,
+     "failed": 139,
+     "errors": 69,
+     "skipped": 136,
+     "tests": 85370,
+     "fail_share": 0.0024,
+     "failing_sample": [
+      "tests.integration.test_apigateway.TestApigateway::test_put_integration",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_datetime_object",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_epoch_format",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_unaware",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_utc",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8701_local",
+      "tests.integration.test_client.TestClientErrors::test_can_catch_client_exceptions_across_two_different_clients",
+      "tests.integration.test_client.TestClientErrors::test_client_modeled_exception",
+      "tests.integration.test_client.TestClientErrors::test_client_modeleded_exception_with_differing_code",
+      "tests.integration.test_client.TestMixedEndpointCasing::test_sigv4_is_correct_when_mixed_endpoint_casing"
+     ]
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 505.6,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestRegionRedirect::test_region_redirects_multiple_requests",
+      "ERROR tests/integration/test_s3.py::TestBucketWithVersions::test_create_versioned_bucket",
+      "191 failed, 84974 passed, 136 skipped, 1 warning, 69 errors, 2 subtests passed in 459.89s (0:07:39)"
+     ],
+     "junit": true,
+     "passed": 84974,
+     "failed": 191,
+     "errors": 69,
+     "skipped": 136,
+     "tests": 85370,
+     "fail_share": 0.0031,
+     "failing_sample": [
+      "tests.integration.test_apigateway.TestApigateway::test_put_integration",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_datetime_object",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_epoch_format",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_unaware",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_utc",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8701_local",
+      "tests.integration.test_client.TestClientErrors::test_can_catch_client_exceptions_across_two_different_clients",
+      "tests.integration.test_client.TestClientErrors::test_client_modeled_exception",
+      "tests.integration.test_client.TestClientErrors::test_client_modeleded_exception_with_differing_code",
+      "tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception"
+     ]
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 2073.2,
+     "tail": [
+      "ERROR tests/integration/test_s3.py::TestRegionRedirect::test_region_redirects_multiple_requests",
+      "ERROR tests/integration/test_s3.py::TestBucketWithVersions::test_create_versioned_bucket",
+      "191 failed, 80723 passed, 129 skipped, 1 warning, 69 errors in 2030.96s (0:33:50)"
+     ],
+     "junit": true,
+     "passed": 80723,
+     "failed": 191,
+     "errors": 69,
+     "skipped": 129,
+     "tests": 81112,
+     "fail_share": 0.0032,
+     "failing_sample": [
+      "tests.integration.test_apigateway.TestApigateway::test_put_integration",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_datetime_object",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_epoch_format",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_unaware",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8601_utc",
+      "tests.integration.test_client.TestAcceptedDateTimeFormats::test_accepts_iso_8701_local",
+      "tests.integration.test_client.TestClientErrors::test_can_catch_client_exceptions_across_two_different_clients",
+      "tests.integration.test_client.TestClientErrors::test_client_modeled_exception",
+      "tests.integration.test_client.TestClientErrors::test_client_modeleded_exception_with_differing_code",
+      "tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception"
+     ]
+    }
+   },
+   "c4_network_tests": [
+    "tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception",
+    "tests.integration.test_cloudformation.TestCloudformation::test_handles_errors_with_template_body",
+    "tests.integration.test_ec2.TestEC2::test_get_console_output_handles_error",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[apigateway-GetRestApi-kwargs0]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[autoscaling-CreateLaunchConfiguration-kwargs1]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cloudformation-CreateStack-kwargs2]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cloudfront-GetDistribution-kwargs3]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cloudhsmv2-ListTags-kwargs4]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cloudtrail-DeleteTrail-kwargs5]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cloudwatch-SetAlarmState-kwargs6]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[codecommit-ListBranches-kwargs8]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[codedeploy-GetDeployment-kwargs9]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[codepipeline-GetPipeline-kwargs10]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cognito-identity-DescribeIdentityPool-kwargs11]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[cognito-sync-DescribeIdentityPoolUsage-kwargs12]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[config-GetResourceConfigHistory-kwargs13]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[datapipeline-GetPipelineDefinition-kwargs14]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[devicefarm-GetDevice-kwargs15]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[directconnect-DescribeConnections-kwargs16]",
+    "tests.integration.test_smoke::test_can_make_request_and_understand_errors_with_client[ds-CreateDirectory-kwargs17]"
+   ],
+   "c4_offline_only_failures": 52,
+   "suite_secs": 505.6,
+   "tests": 85370,
+   "failed": "C4",
+   "reason": "52 test(s) pass online and fail offline with a network error, e.g. tests.integration.test_client.TestClientErrors::test_raises_general_client_error_for_non_modeled_exception",
    "plan": false,
    "rank": 17
   },
@@ -4955,7 +5096,7 @@
   },
   {
    "package": "s3transfer",
-   "checked": "2026-12-02T10:17:39Z",
+   "checked": "2026-12-02T13:00:03Z",
    "release": "0.19.3",
    "repository": "https://github.com/boto/s3transfer",
    "wheels": 1,
@@ -5231,7 +5372,6 @@
     "extras": [],
     "groups": [],
     "requirements": [
-     "requirements-dev-lock.txt",
      "requirements-dev.txt"
     ]
    },
@@ -5241,31 +5381,29 @@
     "botocore==1.44.15",
     "colorama==0.4.6",
     "coverage==7.2.7",
-    "exceptiongroup==1.2.2",
-    "iniconfig==2.0.0",
+    "iniconfig==2.3.1",
     "jmespath==1.1.0",
     "packaging==24.1",
-    "pluggy==1.5.0",
+    "pluggy==1.7.0",
     "psutil==7.2.2",
-    "pygments==2.20.0",
+    "pygments==2.21.0",
     "pytest==9.0.3",
     "pytest-cov==5.0.0",
     "python-dateutil==2.9.0.post0",
     "setuptools==80.10.2",
     "six==1.17.0",
     "tabulate==0.7.5",
-    "tomli==2.0.1",
     "urllib3==2.8.0",
     "wheel==0.46.3"
    ],
    "runs": {
     "newest_online": {
      "rc": 1,
-     "secs": 63.5,
+     "secs": 62.9,
      "tail": [
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_above_threshold",
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_below_threshold",
-      "682 passed, 81 skipped, 9 warnings, 57 errors, 16 subtests passed in 61.62s (0:01:01)"
+      "682 passed, 81 skipped, 9 warnings, 57 errors, 16 subtests passed in 61.05s (0:01:01)"
      ],
      "junit": true,
      "passed": 682,
@@ -5289,11 +5427,11 @@
     },
     "newest_offline": {
      "rc": 1,
-     "secs": 34.8,
+     "secs": 35.0,
      "tail": [
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_above_threshold",
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_below_threshold",
-      "682 passed, 81 skipped, 57 errors, 16 subtests passed in 33.09s"
+      "682 passed, 81 skipped, 1 warning, 57 errors, 16 subtests passed in 33.27s"
      ],
      "junit": true,
      "passed": 682,
@@ -5317,11 +5455,11 @@
     },
     "oldest_offline": {
      "rc": 1,
-     "secs": 30.1,
+     "secs": 32.2,
      "tail": [
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_above_threshold",
       "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_below_threshold",
-      "616 passed, 69 skipped, 45 errors in 28.22s"
+      "616 passed, 69 skipped, 1 warning, 45 errors in 30.35s"
      ],
      "junit": true,
      "passed": 616,
@@ -5346,14 +5484,14 @@
    },
    "c4_network_tests": [],
    "c4_offline_only_failures": 0,
-   "suite_secs": 34.8,
+   "suite_secs": 35.0,
    "tests": 820,
    "plan": false,
    "rank": 30
   },
   {
    "package": "aiobotocore",
-   "checked": "2026-12-02T10:20:04Z",
+   "checked": "2026-12-02T10:43:24Z",
    "release": "3.10.0",
    "repository": "https://github.com/aio-libs/aiobotocore",
    "wheels": 1,
@@ -5724,66 +5862,914 @@
    "runs": {
     "newest_online": {
      "rc": 1,
-     "secs": 134.6,
+     "secs": 132.8,
      "tail": [
       "ERROR tests/test_eventstreams.py::test_kinesis_stream_json_parser[asyncio-aiohttp]",
-      "ERROR tests/test_lambda.py::test_run_lambda[asyncio-aiohttp] - pytest.PytestU...",
-      "2 failed, 1296 passed, 462 skipped, 903 deselected, 1 warning, 7 errors in 130.05s (0:02:10)"
+      "ERROR tests/test_monitor.py::test_monitor_response_received[asyncio-aiohttp]",
+      "2 failed, 1295 passed, 462 skipped, 903 deselected, 1 warning, 7 errors in 129.49s (0:02:09)"
      ],
      "junit": true,
-     "passed": 1296,
+     "passed": 1295,
      "failed": 2,
      "errors": 5,
      "skipped": 462,
-     "tests": 1765,
+     "tests": 1764,
      "fail_share": 0.0054,
      "failing_sample": [
       "tests.test_basic_s3::test_presign_with_existing_query_string_values[asyncio-aiohttp-s3-us-east-1]",
       "tests.test_basic_s3::test_succeed_proxy_request[asyncio-aiohttp]",
       "tests.test_basic_s3::test_unicode_system_character[asyncio-aiohttp]",
       "tests.test_eventstreams::test_kinesis_stream_json_parser[asyncio-aiohttp]",
-      "tests.test_lambda::test_run_lambda[asyncio-aiohttp]"
+      "tests.test_lambda::test_run_lambda[asyncio-aiohttp]",
+      "tests.test_monitor::test_monitor_response_received[asyncio-aiohttp]"
      ]
     },
     "newest_offline": {
      "rc": 1,
-     "secs": 72.4,
+     "secs": 64.5,
      "tail": [
       "ERROR tests/test_eventstreams.py::test_kinesis_stream_json_parser[asyncio-aiohttp]",
-      "ERROR tests/test_lambda.py::test_run_lambda[asyncio-aiohttp] - pytest.PytestU...",
-      "2 failed, 1296 passed, 462 skipped, 903 deselected, 1 warning, 7 errors in 67.38s (0:01:07)"
+      "ERROR tests/test_monitor.py::test_monitor_response_received[asyncio-aiohttp]",
+      "2 failed, 1295 passed, 462 skipped, 903 deselected, 1 warning, 7 errors in 60.87s (0:01:00)"
      ],
      "junit": true,
-     "passed": 1296,
+     "passed": 1295,
      "failed": 2,
      "errors": 5,
      "skipped": 462,
-     "tests": 1765,
+     "tests": 1764,
      "fail_share": 0.0054,
      "failing_sample": [
       "tests.test_basic_s3::test_presign_with_existing_query_string_values[asyncio-aiohttp-s3-us-east-1]",
       "tests.test_basic_s3::test_succeed_proxy_request[asyncio-aiohttp]",
       "tests.test_basic_s3::test_unicode_system_character[asyncio-aiohttp]",
       "tests.test_eventstreams::test_kinesis_stream_json_parser[asyncio-aiohttp]",
-      "tests.test_lambda::test_run_lambda[asyncio-aiohttp]"
+      "tests.test_lambda::test_run_lambda[asyncio-aiohttp]",
+      "tests.test_monitor::test_monitor_response_received[asyncio-aiohttp]"
+     ]
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 54.7,
+     "tail": [
+      "ERROR tests/test_waiter.py::test_create_waiter_with_client[aiohttp] - TypeErr...",
+      "ERROR tests/test_waiter.py::test_sqs[aiohttp] - TypeError: ClientArgsCreator....",
+      "80 failed, 925 passed, 1084 skipped, 10 warnings, 73 errors in 51.93s"
+     ],
+     "junit": true,
+     "passed": 925,
+     "failed": 80,
+     "errors": 73,
+     "skipped": 1084,
+     "tests": 2162,
+     "fail_share": 0.1419,
+     "failing_sample": [
+      "::tests.test_version",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_does_not_use_bearer_auth[aiohttp-auth_scheme_preference_config_override]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_does_not_use_bearer_auth[aiohttp-botocore_unsigned_config_override]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_does_not_use_bearer_auth[aiohttp-invalid_token]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_does_not_use_bearer_auth[aiohttp-no_token_configured]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_does_not_use_bearer_auth[aiohttp-signature_version_config_override]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_uses_bearer_auth[aiohttp-token_overrides_auth_scheme_preference]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_service_uses_bearer_auth[aiohttp-valid_token]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_user_agent_does_not_have_bearer_service_env_vars_feature_id[aiohttp-auth_scheme_preference_config_override]",
+      "tests.botocore_tests.functional.test_bearer_auth::test_user_agent_does_not_have_bearer_service_env_vars_feature_id[aiohttp-botocore_unsigned_config_override]"
      ]
     }
    },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 0,
+   "suite_secs": 64.5,
+   "tests": 1764,
    "failed": "C6",
-   "reason": "does not install at the oldest commit 1609736045: error: Required uv version `>=0.8.4, <0.10` does not match the running version `0.13.10`",
+   "reason": "14.2% of tests fail at the oldest commit (80 failed, 73 errors of 1078)",
    "plan": false,
    "rank": 31
   },
   {
    "package": "protobuf",
-   "judgement": "no GitHub source repository in the package's PyPI metadata",
+   "checked": "2026-12-02T13:02:12Z",
+   "release": "7.37.0rc3",
+   "repository": null,
+   "pass": false,
+   "failed": "C0",
+   "reason": "no GitHub source repository in the package's PyPI metadata",
    "plan": false,
    "rank": 32
+  },
+  {
+   "package": "httpx",
+   "checked": "2026-12-02T13:02:12Z",
+   "release": "0.29.0",
+   "repository": "https://github.com/encode/httpx",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+   "root_project": "httpx",
+   "languages": {
+    "Python": 570031
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 31,
+   "c2": "every wheel of 0.29.0 is none-any (1)",
+   "root_build_config": [
+    "pyproject.toml"
+   ],
+   "pass": false,
+   "commits": [
+    {
+     "commit": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+     "parent": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c34809e815221374e8b334fc39a21063daac921e",
+     "parent": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ae1b9f66238f75ced3ced5e4485408435de10768",
+     "parent": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "364697efcafe39290358745da8be451a40a3eab2",
+     "parent": "89102021fcb44f6c3fab6304e5f951692723c908",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "336204f0121a9aefdebac5cacd81f912bafe8057",
+     "parent": "6c7af967734bafd011164f2a1653abc87905a62b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4189b7f051c6c51ce74c3bee1a5f269f9c50c6b2",
+     "parent": "e70d0b08c929e5140e38aa92a419de0c6d494148",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+     "parent": "89599a9541af14bcf906fc4ed58ccbdf403802ba",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "89599a9541af14bcf906fc4ed58ccbdf403802ba",
+     "parent": "8ecb86f0d74ffc52d4663214fae9526bee89358d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "15e21e9ea3cad4f06e22a7e704aabefdf43d2e29",
+     "parent": "80960fa31918d7663c3f4c3ad61661cf0e80628f",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "80960fa31918d7663c3f4c3ad61661cf0e80628f",
+     "parent": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+     "parent": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+     "parent": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+     "parent": "189fc4bcbe5f314128775dec66a616ac9a31ad48",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "7b19cd5f4b749064c6452892a5e58a3758da1d1b",
+     "parent": "b47d94c90445921dc74f42c8390a474892c3f097",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "2ea2286db4da3ba6d318e617ac03217225e9f962",
+     "parent": "1805ee0d22f96e2b29f0500dd3076e10020004bf",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "1805ee0d22f96e2b29f0500dd3076e10020004bf",
+     "parent": "41597adffa9d34171a63f7511fc0f702558dd08c",
+     "src_py_changed": 7
+    },
+    {
+     "commit": "41597adffa9d34171a63f7511fc0f702558dd08c",
+     "parent": "6212e8fa3bf90154b891c7721f6d29737caac861",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "6212e8fa3bf90154b891c7721f6d29737caac861",
+     "parent": "83a85189c79708b732d04e7b906e388fb0fbde94",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "83a85189c79708b732d04e7b906e388fb0fbde94",
+     "parent": "66225539796d819b5114ead2fd5e4d61865ab708",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "66225539796d819b5114ead2fd5e4d61865ab708",
+     "parent": "12be5c44caa7a34bfe19f82eace5150ddeba2612",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "12be5c44caa7a34bfe19f82eace5150ddeba2612",
+     "parent": "e9cabc8e1deb6548c5c5e2f453e343d39a2a5321",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "e9cabc8e1deb6548c5c5e2f453e343d39a2a5321",
+     "parent": "eeb5e3c2a3ff2403ec47b5926715ecd61143d92d",
+     "src_py_changed": 4
+    },
+    {
+     "commit": "5dda2aa30692e8529555f57efa7bcd203a7d5ac1",
+     "parent": "544038155382473ce87b17ef2238c96e48dee700",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ba2e51215e4e619540f2a24282b84ed8a738e6fd",
+     "parent": "d293374b6603816420a2bb8e7f4fe5a5f09cbfcc",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "d293374b6603816420a2bb8e7f4fe5a5f09cbfcc",
+     "parent": "489fef48ba8619c7604376165c7e8007398e1b5d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9fd6f0ca6616d0310a3ee0b0c6ef509a97995797",
+     "parent": "8e36f2bc685dfbe43cd7503bc1c422a6ed6e05a5",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8e36f2bc685dfbe43cd7503bc1c422a6ed6e05a5",
+     "parent": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+     "src_py_changed": 14
+    },
+    {
+     "commit": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+     "parent": "6f9b50990dad9645a6f9dc0e1eb90af0a6474c3b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "49d74a2e7f773f88a84dd4af900d7a8543636ae2",
+     "parent": "2e01aa0075327c5c30632207e8b7a1961dda5303",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "609df7ecc0f7cb10a1c998aa9c269bba77337c5f",
+     "parent": "1d6b6634331686c0701c75b6ff4830925269f23d",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "1bf1ba51242e6433f6a4cfa45a9338eb85bd7559",
+     "parent": "7c0cda153d301bde9a011e1dd7157d7e2b20889d",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "7c0cda153d301bde9a011e1dd7157d7e2b20889d",
+     "parent": "beb501fc28cb24ef7cd584159bc6ac55d2244dea",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "359f77d4f6ea722d02c3731e9581456c6386e188",
+     "parent": "b351a44fb6e97dbe3119b738ddff7125cc5dc7af",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "db9072f998b53ff66d50778bf5edee8e2cc8ede1",
+     "parent": "92e9dfb3997ab07353bbe98f9b5a6e69b7701c70",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "92e9dfb3997ab07353bbe98f9b5a6e69b7701c70",
+     "parent": "e186ecc9f82c9a45c031e70f0a153ac54235bd10",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "37593c1952f4972040f6163da67e3777fd3d2e94",
+     "parent": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+     "parent": "fa6dac8383541669f42086d4f07c71b0f8d6a279",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+     "parent": "be56b747350008b7b0456242691919f9086c0f32",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "392dbe45f086d0877bd288c5d68abf860653b680",
+     "parent": "7df47ce4d93a06f2c3310cd692b4c2336d7663ba",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "0006ed0547f8f8a3cbe2edf758e996c3c73b5e7d",
+     "parent": "f3eb3c90fdd19d2e4c5239e19a3588d072ff53fb",
+     "src_py_changed": 5
+    },
+    {
+     "commit": "f3eb3c90fdd19d2e4c5239e19a3588d072ff53fb",
+     "parent": "7e10342c2ad44955582e4fef96470f3e653347d4",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6045186f7d3a665b965c13dec413e3a346b1a01d",
+     "parent": "6d852d319acd5d97caf14037dff15ede04b37542",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6d852d319acd5d97caf14037dff15ede04b37542",
+     "parent": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4de13707ee0fbc6e3ea5b30c90cf64aae0af7fb2",
+     "parent": "87713d2172053c4ad05efacf3ab7e0a5c15616fc",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "87713d2172053c4ad05efacf3ab7e0a5c15616fc",
+     "parent": "77cb36f181b6ee728dd25c781ba5550a8804ee1d",
+     "src_py_changed": 17
+    },
+    {
+     "commit": "326b9431c761e1ef1e00b9f760d1f654c8db48c6",
+     "parent": "3faa4a8f2e0d406167b913bbfd3afab087662d03",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cabd1c095e52e2f67ab63ec17941d3a539d7c877",
+     "parent": "6f461522a5c58839c31be3c82b7bd47fba77109b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "371b6e946c9e70df3dce79590c195448eac3f635",
+     "parent": "4f6edf36e93fd9f83ff95b065718fd6bd0c4d3c5",
+     "src_py_changed": 19
+    },
+    {
+     "commit": "4f6edf36e93fd9f83ff95b065718fd6bd0c4d3c5",
+     "parent": "c7cd6aa5bdcf9f9d63e7dcea33cb78d6920aeed8",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "99cba6ac642b12f0331d069ae324402c54c4c600",
+     "parent": "ca51b4532a4495c38c8abf1a393dbd80099deae3",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "no test extra/group/requirements: dev extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/httpx/venv",
+    "anyio==4.16.0",
+    "certifi==2026.11.20",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "typing-extensions==4.16.0"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 1,
+     "secs": 0.4,
+     "tail": [
+      "  File \"/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters",
+      "    warnings.warn(",
+      "pytest.PytestConfigWarning: Failed to import filter module 'trio': ignore: trio.MultiError is deprecated since Trio 0.22.0:trio.TrioDeprecationWarning"
+     ],
+     "junit": false,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 0.3,
+     "tail": [
+      "  File \"/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters",
+      "    warnings.warn(",
+      "pytest.PytestConfigWarning: Failed to import filter module 'trio': ignore: trio.MultiError is deprecated since Trio 0.22.0:trio.TrioDeprecationWarning"
+     ],
+     "junit": false,
+     "failing_sample": []
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 0.3,
+     "tail": [
+      "  File \"/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters",
+      "    warnings.warn(",
+      "pytest.PytestConfigWarning: Failed to import filter module 'trio': ignore: trio.MultiError is deprecated since Trio 0.22.0:trio.TrioDeprecationWarning"
+     ],
+     "junit": false,
+     "failing_sample": []
+    }
+   },
+   "failed": "C6",
+   "reason": "pytest collected no tests at the newest commit (exit 1:   File \"/home/thnam/proviso-work/v2/heldout/httpx/venv/lib/python3.12/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters |     warnings.warn( | pytest.PytestConfigWarning: )",
+   "plan": false,
+   "rank": 33
+  },
+  {
+   "package": "markupsafe",
+   "checked": "2026-12-02T13:02:20Z",
+   "release": "3.0.4",
+   "repository": "https://github.com/pallets/markupsafe",
+   "wheels": 150,
+   "branch": "origin/main",
+   "head_at_fixed_date": "4e111271b1494995708a9e878a10829b5e10c7ba",
+   "root_project": "MarkupSafe",
+   "languages": {
+    "Python": 29223,
+    "C": 4327,
+    "Shell": 445
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 5,
+   "pass": false,
+   "failed": "C3",
+   "reason": "5 test files (< 20)",
+   "plan": false,
+   "rank": 34
+  },
+  {
+   "package": "httpcore",
+   "checked": "2026-12-02T13:02:23Z",
+   "release": "1.0.9",
+   "repository": "https://github.com/encode/httpcore",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "10a658221deb38a4c5b16db55ab554b0bf731707",
+   "root_project": "httpcore",
+   "languages": {
+    "Python": 460093
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 17,
+   "pass": false,
+   "failed": "C3",
+   "reason": "17 test files (< 20)",
+   "plan": false,
+   "rank": 35
+  },
+  {
+   "package": "python-dotenv",
+   "checked": "2026-12-02T13:02:27Z",
+   "release": "1.2.4",
+   "repository": "https://github.com/theskumar/python-dotenv",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "4fbc6ff07215367ece731006855e732d1405992c",
+   "root_project": "python-dotenv",
+   "languages": {
+    "Python": 115107
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 10,
+   "pass": false,
+   "failed": "C3",
+   "reason": "10 test files (< 20)",
+   "plan": false,
+   "rank": 36
+  },
+  {
+   "package": "pyjwt",
+   "checked": "2026-12-02T13:02:29Z",
+   "release": "2.15.1",
+   "repository": "https://github.com/jpadilla/pyjwt",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+   "root_project": "PyJWT",
+   "languages": {
+    "Python": 346500
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 10,
+   "pass": false,
+   "failed": "C3",
+   "reason": "10 test files (< 20)",
+   "plan": false,
+   "rank": 37
+  },
+  {
+   "package": "platformdirs",
+   "checked": "2026-12-02T13:02:31Z",
+   "release": "4.14.9",
+   "repository": "https://github.com/tox-dev/platformdirs",
+   "wheels": 1,
+   "branch": "origin/main",
+   "head_at_fixed_date": "9b3e5caac466ede000ca9430a8a076e34c9f22cd",
+   "root_project": "platformdirs",
+   "languages": {
+    "Python": 478429
+   },
+   "pytest": "conftest.py",
+   "test_files": 10,
+   "pass": false,
+   "failed": "C3",
+   "reason": "10 test files (< 20)",
+   "plan": false,
+   "rank": 38
+  },
+  {
+   "package": "fsspec",
+   "checked": "2026-12-02T13:02:34Z",
+   "release": "2026.9.0",
+   "repository": "https://github.com/fsspec/filesystem_spec",
+   "wheels": 1,
+   "branch": "origin/master",
+   "head_at_fixed_date": "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+   "root_project": "fsspec",
+   "languages": {
+    "Python": 1756628,
+    "Shell": 485
+   },
+   "pytest": "pyproject [tool.pytest]",
+   "test_files": 58,
+   "c2": "every wheel of 2026.9.0 is none-any (1)",
+   "root_build_config": [
+    "pyproject.toml",
+    "setup.cfg"
+   ],
+   "pass": true,
+   "commits": [
+    {
+     "commit": "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+     "parent": "601d6221e20ea09e5b6824fbcb6178d3b09b7d4e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "601d6221e20ea09e5b6824fbcb6178d3b09b7d4e",
+     "parent": "8d90f41a27382cdedcb462d2dd7bb5a6fbc4a2c6",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8d90f41a27382cdedcb462d2dd7bb5a6fbc4a2c6",
+     "parent": "ffe25dae8e9b145e919932d2e691c5d2722a2923",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ffe25dae8e9b145e919932d2e691c5d2722a2923",
+     "parent": "d2976be44438ce2652b796e911b0978ccb87e11b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "d2976be44438ce2652b796e911b0978ccb87e11b",
+     "parent": "a2c1deed3c623e9d60fb871cb1d689f4f9cc579e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a2c1deed3c623e9d60fb871cb1d689f4f9cc579e",
+     "parent": "4c8972943323a2a7ba99f34782c73f6dceb17558",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4c8972943323a2a7ba99f34782c73f6dceb17558",
+     "parent": "df7208decfbc8edae2a33ed017c9a337d58c9eb3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "df7208decfbc8edae2a33ed017c9a337d58c9eb3",
+     "parent": "bf64bdf40ca7047f86ae146ac36e5765bf581bf1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9557b405b0fd2d02705eac68ae9cdc820af6790b",
+     "parent": "8e34330484bc7c16bc76a5411319277ca5e1ba74",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "8e34330484bc7c16bc76a5411319277ca5e1ba74",
+     "parent": "cf6f1e7dc3735e751c7614a6b21b85fb83c165dd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "cf6f1e7dc3735e751c7614a6b21b85fb83c165dd",
+     "parent": "1b7b27461dd5fa77806c1ca7fe033f0a2d7356d7",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "1b7b27461dd5fa77806c1ca7fe033f0a2d7356d7",
+     "parent": "31b8ea8989374f2537f640bbc957400019efc983",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "31b8ea8989374f2537f640bbc957400019efc983",
+     "parent": "3909ada63ba86f1dbcf0c57f305fb3bfb1a597b1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3909ada63ba86f1dbcf0c57f305fb3bfb1a597b1",
+     "parent": "9b5f9f0d17716251941e2b925c8c9591d524b571",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9b5f9f0d17716251941e2b925c8c9591d524b571",
+     "parent": "10e31677766185cf960f910e6d41ac1245734ee1",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "289287f8c0734e0e55ce7bfeb065db3211ae1e8f",
+     "parent": "1d1a786baccce802902ce2a5e4c2097eacd88159",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "1d1a786baccce802902ce2a5e4c2097eacd88159",
+     "parent": "53264a4ceda12596dd890c3638aa37174066c548",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "53264a4ceda12596dd890c3638aa37174066c548",
+     "parent": "51e838fe800f9f50c7914db316e8fea08f52b3cd",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "51e838fe800f9f50c7914db316e8fea08f52b3cd",
+     "parent": "baeaac93e2688cd7bb67b35b75df6d335a42a62b",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "baeaac93e2688cd7bb67b35b75df6d335a42a62b",
+     "parent": "b9af96a85447ac2e70aa4d3daa02df022ee405f0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "b9af96a85447ac2e70aa4d3daa02df022ee405f0",
+     "parent": "a229362845d06ff67a4e8ca22c2db376b961d75a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a229362845d06ff67a4e8ca22c2db376b961d75a",
+     "parent": "9fa501a4e540f24ca00d39a633e68f20f3e4566a",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "9fa501a4e540f24ca00d39a633e68f20f3e4566a",
+     "parent": "94422ebb7b29e328743ad0df1133db40e1269b2e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "94422ebb7b29e328743ad0df1133db40e1269b2e",
+     "parent": "14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9",
+     "parent": "f515dd9d716197f7951ba27cfc7766bb1ecb1a18",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f515dd9d716197f7951ba27cfc7766bb1ecb1a18",
+     "parent": "6278e1e488e10e069ae0760692faef7bbef137e5",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "6278e1e488e10e069ae0760692faef7bbef137e5",
+     "parent": "ca4684ef5c6b26c2e3396b18f29337bc7c42b665",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ca4684ef5c6b26c2e3396b18f29337bc7c42b665",
+     "parent": "02445cb18c0bf3c9343d5a31343ca9ac1f4e38e3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "02445cb18c0bf3c9343d5a31343ca9ac1f4e38e3",
+     "parent": "a9b970f4fa04016bab11861d098c0aaa003199e3",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "a9b970f4fa04016bab11861d098c0aaa003199e3",
+     "parent": "e87faad3705edf436ab7012fd1595e02a303f223",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e87faad3705edf436ab7012fd1595e02a303f223",
+     "parent": "60fdb395957901dd77c3119f766377cf70e65596",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "60fdb395957901dd77c3119f766377cf70e65596",
+     "parent": "3b81b1b542c70687ecc8b13c30a4c15d2e381e12",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3b81b1b542c70687ecc8b13c30a4c15d2e381e12",
+     "parent": "3b32e8ff46d12594bc51af26d399aa35c518a907",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "3b32e8ff46d12594bc51af26d399aa35c518a907",
+     "parent": "ee067dc09bc7f94810ceca9a00ee5b63ba190cbc",
+     "src_py_changed": 3
+    },
+    {
+     "commit": "ee067dc09bc7f94810ceca9a00ee5b63ba190cbc",
+     "parent": "995c16b687c163ea6436816fc77473290321fed6",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "995c16b687c163ea6436816fc77473290321fed6",
+     "parent": "f906a5012a75560378f5edc0a00947a1cb7f6f5f",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "f906a5012a75560378f5edc0a00947a1cb7f6f5f",
+     "parent": "2289743aeb5ba036cef08cb276ace57aa1592828",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "2289743aeb5ba036cef08cb276ace57aa1592828",
+     "parent": "0cb6da13ca4e330566ac8f18470649656db03c63",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "0cb6da13ca4e330566ac8f18470649656db03c63",
+     "parent": "594d254a033a1f6a87ecdfdd6fe44d6d24dc6e37",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "594d254a033a1f6a87ecdfdd6fe44d6d24dc6e37",
+     "parent": "290ce94cb1029ad96c446a678d328bdf7eadea7b",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "290ce94cb1029ad96c446a678d328bdf7eadea7b",
+     "parent": "e05e025bed01f76291836ee75a9d6215e9236ac0",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "e05e025bed01f76291836ee75a9d6215e9236ac0",
+     "parent": "5fa73770cba460db4a363139996b080eb1e2509e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "5fa73770cba460db4a363139996b080eb1e2509e",
+     "parent": "4c2e6538eb04988a9444f151e0b7180c4d21872e",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "4c2e6538eb04988a9444f151e0b7180c4d21872e",
+     "parent": "70cec57e5231788a3cb5227cbb21e763b879300f",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "70cec57e5231788a3cb5227cbb21e763b879300f",
+     "parent": "ddbf75dcb2e5df6a988df7881496918f4d26c6fe",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "ddbf75dcb2e5df6a988df7881496918f4d26c6fe",
+     "parent": "c8638eb2dbaede548e052179822e4236cb20bf04",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "c8638eb2dbaede548e052179822e4236cb20bf04",
+     "parent": "1c509bf2678f21fdc6b3c0a4d118a2c6b8699e0f",
+     "src_py_changed": 2
+    },
+    {
+     "commit": "1c509bf2678f21fdc6b3c0a4d118a2c6b8699e0f",
+     "parent": "35e0ed4f81d9e0f63d22e650548b31a7c4224d21",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "35e0ed4f81d9e0f63d22e650548b31a7c4224d21",
+     "parent": "12c823bc90e237b063b12d313c2c5b87dd4803ac",
+     "src_py_changed": 1
+    },
+    {
+     "commit": "12c823bc90e237b063b12d313c2c5b87dd4803ac",
+     "parent": "b13312fc1f3634e2f3c5cd5dcaf812a11d03bdfe",
+     "src_py_changed": 1
+    }
+   ],
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [
+     "test"
+    ],
+    "groups": [],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/fsspec/venv",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "coverage==7.18.0",
+    "frozenlist==1.8.0",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "multidict==7.2.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "propcache==0.5.4",
+    "py-cpuinfo2==10.1.1",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-benchmark==5.3.1",
+    "pytest-cov==7.1.0",
+    "pytest-mock==3.17.0",
+    "pytest-recording==0.15.0",
+    "pytest-rerunfailures==16.7",
+    "pyyaml==6.0.4",
+    "requests==2.34.2",
+    "requests-toolbelt==1.0.0",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.0",
+    "vcrpy==9.4.2",
+    "wrapt==2.5.2",
+    "yarl==1.25.1"
+   ],
+   "runs": {
+    "newest_online": {
+     "rc": 0,
+     "secs": 60.3,
+     "tail": [
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "3510 passed, 241 skipped, 2 xfailed, 11 warnings in 59.24s"
+     ],
+     "junit": true,
+     "passed": 3510,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 243,
+     "tests": 3753,
+     "fail_share": 0.0,
+     "failing_sample": []
+    },
+    "newest_offline": {
+     "rc": 1,
+     "secs": 67.2,
+     "tail": [
+      "=========================== short test summary info ============================",
+      "FAILED fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges",
+      "1 failed, 3509 passed, 241 skipped, 2 xfailed, 11 warnings in 66.07s (0:01:06)"
+     ],
+     "junit": true,
+     "passed": 3509,
+     "failed": 1,
+     "errors": 0,
+     "skipped": 243,
+     "tests": 3753,
+     "fail_share": 0.0003,
+     "failing_sample": [
+      "fsspec.implementations.tests.test_reference::test_async_cat_file_ranges"
+     ]
+    },
+    "oldest_offline": {
+     "rc": 1,
+     "secs": 61.5,
+     "tail": [
+      "=========================== short test summary info ============================",
+      "FAILED fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges",
+      "1 failed, 3272 passed, 225 skipped, 2 xfailed, 3 warnings in 60.52s (0:01:00)"
+     ],
+     "junit": true,
+     "passed": 3272,
+     "failed": 1,
+     "errors": 0,
+     "skipped": 227,
+     "tests": 3500,
+     "fail_share": 0.0003,
+     "failing_sample": [
+      "fsspec.implementations.tests.test_reference::test_async_cat_file_ranges"
+     ]
+    }
+   },
+   "c4_network_tests": [],
+   "c4_offline_only_failures": 1,
+   "suite_secs": 67.2,
+   "tests": 3753,
+   "plan": false,
+   "rank": 39
   }
  ],
- "stopped": {
-  "rank": 32,
-  "package": "protobuf",
-  "why": "no GitHub source repository in the package's PyPI metadata"
- }
+ "stopped": null
 }
