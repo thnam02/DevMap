@@ -1,5 +1,5 @@
 {
- "written": "2026-12-02T09:48:06Z",
+ "written": "2026-12-02T18:53:19Z",
  "windows_multi_cpu": [
   [
    "2026-12-01T11:53:58Z",
@@ -63,11 +63,11 @@
   },
   {
    "pair": "267272a71604",
-   "row": false,
-   "status": null,
+   "row": true,
+   "status": "ok",
    "span": [
-    "2026-12-02T08:13:24Z",
-    "2026-12-02T09:32:00Z"
+    "2026-12-02T08:07:33Z",
+    "2026-12-02T10:06:56Z"
    ],
    "multi_cpu": [
     "xarray full plain run, 4 CPUs",
@@ -78,6 +78,19 @@
     "xarray full plain run, 1 CPU",
     "xarray two files alone x3 caps, 1 CPU"
    ]
+  },
+  {
+   "pair": "285c96f9f4a3",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-02T09:35:46Z",
+    "2026-12-02T11:30:38Z"
+   ],
+   "multi_cpu": [
+    "xarray test_backends.py arms, 9 runs (4 CPUs)"
+   ],
+   "one_cpu": []
   },
   {
    "pair": "8639b6e7edbb",
@@ -112,11 +125,11 @@
   },
   {
    "pair": "f704b959d251",
-   "row": false,
-   "status": null,
+   "row": true,
+   "status": "ok",
    "span": [
-    "2026-12-02T08:23:51Z",
-    "2026-12-02T09:42:46Z"
+    "2026-12-02T08:16:15Z",
+    "2026-12-02T10:16:40Z"
    ],
    "multi_cpu": [
     "xarray full plain run, 4 CPUs",
