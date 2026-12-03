@@ -85,6 +85,7 @@ def project(name, proj):
     rec = H.jload(path) or {"project": name, "pairs": {}}
     if rec.get("done"):
         return rec
+    rec.setdefault("start", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))   # (2026-12-03, user) per-project times
     d, py = _env(name, proj, rec)
     for i, p in enumerate(proj["pairs"], 1):
         if p["parent"] in rec["pairs"]:
@@ -110,6 +111,55 @@ def project(name, proj):
     return rec
 
 
+def _t(s):
+    import calendar
+    return calendar.timegm(time.strptime(s, "%Y-%m-%dT%H:%M:%SZ"))
+
+
+def _start(name, rec):
+    """The project's start: recorded since 2026-12-03; for the run of 2026-12-02, the creation (birth) time of its
+    env-precheck directory, the first thing the project's step makes (right after it took the side lock)."""
+    if rec.get("start"):
+        return rec["start"], "recorded"
+    import subprocess
+    try:
+        b = int(subprocess.run(["stat", "-c", "%W", os.path.join(H.HW, name, "env-precheck")], capture_output=True,
+                               text=True).stdout.strip())
+    except ValueError:
+        b = 0
+    return (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(b)), "env-precheck created") if b > 0 else (None, None)
+
+
+def _main_slice(start, end):
+    """B1 pairs on the main slice whose activity overlaps [start, end]: a pair's span as overlap_note.py takes it (from
+    its plain run's start, base_outcomes.json's write time minus the row's base_s, to the last file written in its
+    folder; the folder's first file minus 10 minutes when the row is unknown)."""
+    import glob
+    import json
+    s0, e0 = _t(start), _t(end)
+    out = []
+    for proj_dir in sorted(glob.glob(os.path.join(H.W, "*", "b1"))):
+        project = os.path.basename(os.path.dirname(proj_dir))
+        rows = {}
+        for f in glob.glob(os.path.join(H.HERE, "results", "b1", project, "rows.w*.jsonl")):
+            for line in open(f):
+                if line.strip():
+                    r = json.loads(line)
+                    rows[r["id"][:12]] = r
+        for d in sorted(glob.glob(os.path.join(proj_dir, "*/"))):
+            files = [os.path.join(dp, f) for dp, _, fs in os.walk(d) for f in fs]
+            if not files:
+                continue
+            mt = [os.path.getmtime(f) for f in files]
+            pair = os.path.basename(d.rstrip("/"))
+            r = rows.get(pair)
+            b = os.path.join(d, "base_outcomes.json")
+            s = (os.path.getmtime(b) - r["base_s"]) if (r and r.get("base_s") and os.path.exists(b)) else min(mt) - 600
+            if s < e0 and max(mt) > s0:
+                out.append(f"{project} {pair}")
+    return out
+
+
 def write():
     sel = _selection()
     L = ["# Held-out projects: usable pairs (Step 4 pre-check)", "",
@@ -126,7 +176,7 @@ def write():
          "replaced for any reason.", "",
          "| # | Project | Usable pairs | Install fails | No tests collected | Pairs with collection errors | Tests collected (min-max) | Environment matches selection.json pins |",
          "|---|---|---|---|---|---|---|---|"]
-    below, detail = [], []
+    below, detail, times = [], [], []
     for k, proj in enumerate(sel["projects"], 1):
         name = proj["package"]
         rec = H.jload(os.path.join(H.HW, name, "precheck.json")) or {"pairs": {}}
@@ -144,6 +194,9 @@ def write():
                  f"{'yes' if env.get('pins_match') else ('no: ' + ', '.join(env.get('only_here', [])[:3] + ['selection: ' + x for x in env.get('only_in_selection', [])[:3]]) if env else '-')} |")
         if len(done) == len(rows) and use < MIN_USABLE:
             below.append(name)
+        st, how = _start(name, rec)
+        if st or rec.get("done"):
+            times.append((k, name, st, how, rec.get("done")))
         bad = [(p, r) for p, r in zip(proj["pairs"], rows) if r and not r.get("usable")]
         if bad:
             detail += [f"### {name}", ""] + [f"- pair {r['i']} `{p['commit'][:10]}` (parent `{p['parent'][:10]}`): {r['why']}; "
@@ -151,6 +204,19 @@ def write():
                                              for p, r in bad] + [""]
     L += ["", ("**Below 40: " + ", ".join(below) + ".** Step 4 applies; the replacement is reported before it is made."
                if below else "Every checked project has 40 or more usable pairs.") , ""]
+    if times:   # (2026-12-03, user) so that overlaps with timed main-slice pairs can be traced
+        L += ["## When each project was checked (UTC)", "",
+              "One CPU (CPUQuota=100%), lowest priority, side slice. Start: the project's turn began (recorded from "
+              "2026-12-03; for the run of 2026-12-02, the creation time of its env-precheck directory, the first thing its "
+              "step makes). End: its last pair checked. Main-slice B1 pairs active in the window: a pair's span as "
+              "`overlap_note.py` takes it (plain-run start to the last file written in its folder).", "",
+              "| # | Project | Start | End | Minutes | Main-slice B1 pairs active in the window |", "|---|---|---|---|---|---|"]
+        for k, name, st, how, en in times:
+            mins = round((_t(en) - _t(st)) / 60, 1) if st and en else "-"
+            ms = _main_slice(st, en) if st and en else []
+            L.append(f"| {k} | {name} | {st or '-'}{' (' + how + ')' if how == 'env-precheck created' else ''} | {en or '-'} | "
+                     f"{mins} | {', '.join(ms) if ms else 'none'} |")
+        L.append("")
     if detail:
         L += ["## Pairs not usable", ""] + detail
     p = os.path.join(H.OUTD, "USABLE_PAIRS.md")
