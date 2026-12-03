@@ -517,6 +517,12 @@ def redo_b1(name, tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, p)
         new["record_s"] = record_s
+        prior = _prior_rows().get(r["id"]) if map_from == tag else None
+        if prior:   # (2026-12-03, user) re-scored from this tag's own recorded map: its recording time and date kept
+            new["record_s"] = prior.get("record_s")
+            new["map_reused"] = {"from": f"valuerts-{tag}/covmap.json",
+                                 "recorded": (prior.get("valuerts_only") or {}).get("at"),
+                                 "why": "re-scored with test ids renamed to the plain run's tree path"}
         if PL.LAST_STALLS[0] and not map_from:   # (2026-12-01) recwatch: stalled once, retried
             new["recorder_stalls"] = PL.LAST_STALLS[0]
             new["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
