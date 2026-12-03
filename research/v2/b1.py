@@ -375,9 +375,11 @@ def _proviso(tree, cov, universe, off=None):
     return (None if sel is None else PL.within(sel, universe)), why, round(cold, 2), round(warm, 2)
 
 
-def selections(tree, cov, universe, assets, p, apply_to, changed_src):
+def selections(tree, cov, universe, assets, p, apply_to, changed_src, rename=None):
     """{tool: set of selected tests (within universe) | {"error": ...}} and per-tool extras (times, reasons).
-    apply_to(t) puts another tree at P (NameRTS's) into the same changed state as `tree`."""
+    apply_to(t) puts another tree at P (NameRTS's) into the same changed state as `tree`. rename (2026-12-03, the
+    ValueRTS-only redo): a test id from a tool run in another tree than the universe's is renamed to the universe's
+    tree path before the cut (testmon's ids; the map's are renamed by the caller)."""
     sets, extra = {"run_all": set(universe)}, {}
     raw = {}   # (2026-11-28) each tool's full selection before the cut to the universe (save_selections)
     s, why, cold, warm = _proviso(tree, cov, universe)
@@ -401,6 +403,8 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src):
         try:
             got, secs = _timed(PL.testmon_select, tree, assets["testmon"])
             raw["testmon"] = sorted(got)
+            if rename:
+                got = [rename(n) for n in got]
             raw["testmon_always_added"] = sorted(always)
             sets["testmon"] = (set(got) & universe) | always
             extra["testmon"] = {"selection_s": secs}
