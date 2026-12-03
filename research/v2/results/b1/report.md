@@ -1,6 +1,6 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 5; sqlglot map 52; sympy plain 50; xarray plain 3. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 5; sqlglot map 52; sympy plain 50; xarray plain 4. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -16,27 +16,27 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 49 pairs, 7 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 49 | 0/7 | 0/28 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 48 | 0/6 | 0/17 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.9 | 0 |
-| proviso | 49 | 0/7 | 0/28 | 0 / 0 | 42/47 | 0 | 11.5 | 23.2 | 57.8 | 9 |
-| run_all | 49 | 0/7 | 0/28 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 49 | 5/7 | 25/28 | 5 / 25 | 2/47 | 16117 | 1.0 | 0.5 | 96.9 | 0 |
-| testmon | 49 | 0/7 | 0/28 | 0 / 0 | 38/47 | 1756 | 9.6 | 13.5 | 58.1 | 0 |
-| traditional | 49 | 0/7 | 0/28 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 37.0 | 28 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 48 | 0/6 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.9 | 0 |
+| proviso | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 42/47 | 0 | 11.5 | 23.2 | 57.8 | 9 |
+| run_all | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 49 | 5/7 | 25/28 | 5 / 25 | 5 / 25 | 5 / 25 | 2/47 | 16117 | 1.0 | 0.5 | 96.9 | 0 |
+| testmon | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 38/47 | 1756 | 9.6 | 13.5 | 58.1 | 0 |
+| traditional | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 37.0 | 28 |
 
 ### Scenario F (full commit): 49 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 49 | 0/0 | 0/0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 48 | 0/0 | 0/0 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.6 | 0 |
-| proviso | 49 | 0/0 | 0/0 | 0 / 0 | 42/47 | 0 | 15.7 | 28.2 | 57.7 | 9 |
-| run_all | 49 | 0/0 | 0/0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 49 | 0/0 | 0/0 | 0 / 0 | 3/47 | 15806 | 5.5 | 1.1 | 96.0 | 0 |
-| testmon | 49 | 0/0 | 0/0 | 0 / 0 | 38/47 | 1544 | 30.4 | 48.5 | 56.1 | 0 |
-| traditional | 49 | 0/0 | 0/0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 36.9 | 28 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.6 | 0 |
+| proviso | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 42/47 | 0 | 15.7 | 28.2 | 57.7 | 9 |
+| run_all | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/47 | 15806 | 5.5 | 1.1 | 96.0 | 0 |
+| testmon | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 38/47 | 1544 | 30.4 | 48.5 | 56.1 | 0 |
+| traditional | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 36.9 | 28 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -54,37 +54,37 @@ Recorder stalls (recwatch): 1; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 6 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 0/6 | 0/33 | 0 / 0 | 47/48 | 0.0 | 100.0 | 100.0 | 1.9 | 0 |
-| namerts | 52 | 0/6 | 0/33 | 0 / 0 | 21/48 | 323.0 | 62.5 | 77.7 | 58.6 | 0 |
-| proviso | 52 | 0/6 | 0/33 | 0 / 0 | 45/48 | 567.5 | 28.8 | 63.7 | 48.7 | 5 |
-| proviso-fallbacks | 52 | 0/6 | 0/33 | 0 / 0 | 45/48 | 0.5 | 45.5 | 76.5 | 46.3 | 9 |
-| proviso-files | 52 | 0/6 | 0/33 | 0 / 0 | 45/48 | 117.0 | 28.5 | 63.1 | 48.7 | 7 |
-| proviso-nameindex | 52 | 0/6 | 0/33 | 0 / 0 | 45/48 | 318.5 | 45.5 | 76.5 | 47.8 | 5 |
-| proviso-nofixattr | 52 | 0/6 | 0/33 | 0 / 0 | 45/48 | 641.5 | 21.7 | 55.0 | 48.7 | 4 |
-| proviso-snapshot | 52 | 1/6 | 2/33 | 1 / 2 | 46/48 | 0.5 | 37.2 | 70.0 | 46.4 | 9 |
-| run_all | 52 | 0/6 | 0/33 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 4/6 | 31/33 | 4 / 31 | 8/48 | 2483.5 | 1.9 | 1.2 | 94.2 | 0 |
-| testmon | 52 | 1/6 | 1/33 | 1 / 1 | 46/48 | 4.0 | 92.6 | 93.7 | 5.4 | 0 |
-| traditional | 52 | 0/6 | 0/33 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 24.5 | 34 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 47/48 | 0.0 | 100.0 | 100.0 | 1.9 | 0 |
+| namerts | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 21/48 | 323.0 | 62.5 | 77.7 | 58.6 | 0 |
+| proviso | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 567.5 | 28.8 | 63.7 | 48.7 | 5 |
+| proviso-fallbacks | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 0.5 | 45.5 | 76.5 | 46.3 | 9 |
+| proviso-files | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 117.0 | 28.5 | 63.1 | 48.7 | 7 |
+| proviso-nameindex | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 318.5 | 45.5 | 76.5 | 47.8 | 5 |
+| proviso-nofixattr | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 641.5 | 21.7 | 55.0 | 48.7 | 4 |
+| proviso-snapshot | 52 | 1/6 | 2/33 | 1 / 2 | 1 / 2 | 1 / 2 | 46/48 | 0.5 | 37.2 | 70.0 | 46.4 | 9 |
+| run_all | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 4/6 | 31/33 | 4 / 31 | 4 / 31 | 4 / 31 | 8/48 | 2483.5 | 1.9 | 1.2 | 94.2 | 0 |
+| testmon | 52 | 1/6 | 1/33 | 1 / 1 | 0 / 0 | 0 / 0 | 46/48 | 4.0 | 92.6 | 93.7 | 5.4 | 0 |
+| traditional | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 24.5 | 34 |
 
 ### Scenario F (full commit): 52 pairs, 0 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 0/0 | 0/0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 52 | 0/0 | 0/0 | 0 / 0 | 22/48 | 338.0 | 62.5 | 77.7 | 58.3 | 0 |
-| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 0.5 | 46.5 | 76.7 | 45.8 | 5 |
-| proviso-fallbacks | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 0.0 | 58.4 | 86.3 | 44.0 | 9 |
-| proviso-files | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 0.0 | 46.2 | 76.5 | 45.7 | 7 |
-| proviso-nameindex | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 0.5 | 58.5 | 86.3 | 45.0 | 5 |
-| proviso-nofixattr | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 210.0 | 30.7 | 64.8 | 45.8 | 4 |
-| proviso-snapshot | 52 | 0/0 | 0/0 | 0 / 0 | 47/48 | 0.0 | 53.3 | 83.6 | 44.1 | 9 |
-| run_all | 52 | 0/0 | 0/0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 10/48 | 2380.0 | 3.2 | 3.0 | 92.9 | 0 |
-| testmon | 52 | 0/0 | 0/0 | 0 / 0 | 46/48 | 4.0 | 94.4 | 95.0 | 5.2 | 0 |
-| traditional | 52 | 0/0 | 0/0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 22.7 | 34 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 22/48 | 338.0 | 62.5 | 77.7 | 58.3 | 0 |
+| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 0.5 | 46.5 | 76.7 | 45.8 | 5 |
+| proviso-fallbacks | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 0.0 | 58.4 | 86.3 | 44.0 | 9 |
+| proviso-files | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 0.0 | 46.2 | 76.5 | 45.7 | 7 |
+| proviso-nameindex | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 0.5 | 58.5 | 86.3 | 45.0 | 5 |
+| proviso-nofixattr | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 210.0 | 30.7 | 64.8 | 45.8 | 4 |
+| proviso-snapshot | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/48 | 0.0 | 53.3 | 83.6 | 44.1 | 9 |
+| run_all | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 10/48 | 2380.0 | 3.2 | 3.0 | 92.9 | 0 |
+| testmon | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 46/48 | 4.0 | 94.4 | 95.0 | 5.2 | 0 |
+| traditional | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 22.7 | 34 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -102,39 +102,39 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 5 break a test; flaky failures dropped 23, flaky at parent 3
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/5 | 0/29 | 0 / 0 | 48/49 | 0.0 | 98.2 | 95.3 | 26.7 | 0 |
-| namerts | 50 | 1/5 | 17/29 | 1 / 17 | 38/49 | 92.5 | 19.2 | 14.3 | 59.7 | 0 |
-| proviso | 50 | 0/5 | 0/29 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.2 | 9 |
-| proviso-fallbacks | 50 | 1/5 | 17/29 | 1 / 17 | 38/49 | 1231.5 | 10.6 | 27.0 | 67.6 | 6 |
-| proviso-files | 50 | 0/5 | 0/29 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.5 | 9 |
-| proviso-nameindex | 50 | 0/5 | 0/29 | 0 / 0 | 38/49 | 441.5 | 12.2 | 30.0 | 61.2 | 9 |
-| proviso-nofixattr | 50 | 0/5 | 0/29 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.2 | 9 |
-| proviso-snapshot | 50 | 0/5 | 0/29 | 0 / 0 | 43/49 | 163.0 | 59.5 | 81.1 | 46.4 | 9 |
-| proviso-v2.3.2 | 50 | 0/5 | 0/29 | 0 / 0 | 49/49 | n/a | 12.2 | 30.0 | 62.2 | 9 |
-| run_all | 50 | 0/5 | 0/29 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 3/5 | 26/29 | 3 / 26 | 15/49 | 1493.0 | 1.5 | 0.0 | 94.0 | 0 |
-| testmon | 50 | 0/5 | 0/29 | 0 / 0 | 46/49 | 260.0 | 62.5 | 81.5 | 42.1 | 0 |
-| traditional | 50 | 0/5 | 0/29 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 23.0 | 37 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 48/49 | 0.0 | 98.2 | 95.3 | 26.7 | 0 |
+| namerts | 50 | 1/5 | 17/29 | 1 / 17 | 1 / 17 | 1 / 17 | 38/49 | 92.5 | 19.2 | 14.3 | 59.7 | 0 |
+| proviso | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.2 | 9 |
+| proviso-fallbacks | 50 | 1/5 | 17/29 | 1 / 17 | 1 / 17 | 1 / 17 | 38/49 | 1231.5 | 10.6 | 27.0 | 67.6 | 6 |
+| proviso-files | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.5 | 9 |
+| proviso-nameindex | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 38/49 | 441.5 | 12.2 | 30.0 | 61.2 | 9 |
+| proviso-nofixattr | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 38/49 | 513.0 | 12.2 | 30.0 | 62.2 | 9 |
+| proviso-snapshot | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 43/49 | 163.0 | 59.5 | 81.1 | 46.4 | 9 |
+| proviso-v2.3.2 | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | n/a | 12.2 | 30.0 | 62.2 | 9 |
+| run_all | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 3/5 | 26/29 | 3 / 26 | 3 / 26 | 3 / 26 | 15/49 | 1493.0 | 1.5 | 0.0 | 94.0 | 0 |
+| testmon | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 46/49 | 260.0 | 62.5 | 81.5 | 42.1 | 0 |
+| traditional | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 23.0 | 37 |
 
 ### Scenario F (full commit): 50 pairs, 4 break a test; flaky failures dropped 19, flaky at parent 4
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 2/4 | 31/33 | 2 / 31 | 48/49 | 0.0 | 98.2 | 95.5 | 10.9 | 0 |
-| namerts | 50 | 2/4 | 31/33 | 2 / 31 | 38/49 | 120.5 | 26.2 | 42.6 | 56.8 | 0 |
-| proviso | 50 | 0/4 | 0/33 | 0 / 0 | 39/49 | 424.5 | 15.3 | 43.0 | 55.5 | 9 |
-| proviso-fallbacks | 50 | 0/4 | 0/33 | 0 / 0 | 39/49 | 697.0 | 14.6 | 32.5 | 58.8 | 6 |
-| proviso-files | 50 | 0/4 | 0/33 | 0 / 0 | 39/49 | 0.0 | 15.8 | 45.3 | 52.4 | 13 |
-| proviso-nameindex | 50 | 0/4 | 0/33 | 0 / 0 | 39/49 | 349.0 | 15.5 | 44.1 | 54.5 | 9 |
-| proviso-nofixattr | 50 | 0/4 | 0/33 | 0 / 0 | 39/49 | 424.5 | 15.3 | 43.0 | 55.5 | 9 |
-| proviso-snapshot | 50 | 0/4 | 0/33 | 0 / 0 | 44/49 | 53.5 | 67.8 | 92.6 | 40.2 | 9 |
-| proviso-v2.3.2 | 50 | 0/4 | 0/33 | 0 / 0 | 49/49 | n/a | 15.3 | 43.0 | 55.5 | 9 |
-| run_all | 50 | 0/4 | 0/33 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 4/4 | 33/33 | 4 / 33 | 15/49 | 1396.0 | 5.1 | 0.4 | 89.9 | 0 |
-| testmon | 50 | 0/4 | 0/33 | 0 / 0 | 46/49 | 74.0 | 70.8 | 86.0 | 30.3 | 0 |
-| traditional | 50 | 0/4 | 0/33 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 19.1 | 37 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 2/4 | 31/33 | 2 / 31 | 2 / 31 | 2 / 31 | 48/49 | 0.0 | 98.2 | 95.5 | 10.9 | 0 |
+| namerts | 50 | 2/4 | 31/33 | 2 / 31 | 2 / 31 | 2 / 31 | 38/49 | 120.5 | 26.2 | 42.6 | 56.8 | 0 |
+| proviso | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 424.5 | 15.3 | 43.0 | 55.5 | 9 |
+| proviso-fallbacks | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 697.0 | 14.6 | 32.5 | 58.8 | 6 |
+| proviso-files | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 0.0 | 15.8 | 45.3 | 52.4 | 13 |
+| proviso-nameindex | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 349.0 | 15.5 | 44.1 | 54.5 | 9 |
+| proviso-nofixattr | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 424.5 | 15.3 | 43.0 | 55.5 | 9 |
+| proviso-snapshot | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 53.5 | 67.8 | 92.6 | 40.2 | 9 |
+| proviso-v2.3.2 | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | n/a | 15.3 | 43.0 | 55.5 | 9 |
+| run_all | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 4/4 | 33/33 | 4 / 33 | 4 / 33 | 4 / 33 | 15/49 | 1396.0 | 5.1 | 0.4 | 89.9 | 0 |
+| testmon | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 46/49 | 74.0 | 70.8 | 86.0 | 30.3 | 0 |
+| traditional | 50 | 0/4 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 19.1 | 37 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -152,37 +152,37 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 14 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/14 | 0/54 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
-| namerts | 50 | 3/14 | 3/54 | 3 / 3 | 32/45 | 944.5 | 0.9 | 0.3 | 95.2 | 0 |
-| proviso | 50 | 0/14 | 0/54 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
-| proviso-fallbacks | 50 | 0/14 | 0/54 | 0 / 0 | 34/45 | 373.5 | 0.9 | 0.4 | 84.3 | 6 |
-| proviso-files | 50 | 0/14 | 0/54 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
-| proviso-nameindex | 50 | 0/14 | 0/54 | 0 / 0 | 35/45 | 742.5 | 0.7 | 0.7 | 86.1 | 2 |
-| proviso-nofixattr | 50 | 0/14 | 0/54 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
-| proviso-snapshot | 50 | 2/14 | 2/54 | 2 / 2 | 40/45 | 31.5 | 1.5 | 1.5 | 78.3 | 8 |
-| run_all | 50 | 0/14 | 0/54 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 11/14 | 31/54 | 11 / 31 | 26/45 | 1293.5 | 0.6 | 0.7 | 96.9 | 0 |
-| testmon | 50 | 3/14 | 3/54 | 3 / 3 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 |
-| traditional | 50 | 0/14 | 0/54 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
+| namerts | 50 | 3/14 | 3/54 | 3 / 3 | 3 / 3 | 3 / 3 | 32/45 | 944.5 | 0.9 | 0.3 | 95.2 | 0 |
+| proviso | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| proviso-fallbacks | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 34/45 | 373.5 | 0.9 | 0.4 | 84.3 | 6 |
+| proviso-files | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| proviso-nameindex | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 742.5 | 0.7 | 0.7 | 86.1 | 2 |
+| proviso-nofixattr | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 949.5 | 0.7 | 0.3 | 92.1 | 2 |
+| proviso-snapshot | 50 | 2/14 | 2/54 | 2 / 2 | 2 / 2 | 2 / 2 | 40/45 | 31.5 | 1.5 | 1.5 | 78.3 | 8 |
+| run_all | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 11/14 | 31/54 | 11 / 31 | 11 / 31 | 11 / 31 | 26/45 | 1293.5 | 0.6 | 0.7 | 96.9 | 0 |
+| testmon | 50 | 3/14 | 3/54 | 3 / 3 | 2 / 2 | 2 / 2 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 |
+| traditional | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
 
 ### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/0 | 0/0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
-| namerts | 50 | 0/0 | 0/0 | 0 / 0 | 35/45 | 944.5 | 2.4 | 1.1 | 94.5 | 0 |
-| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
-| proviso-fallbacks | 50 | 0/0 | 0/0 | 0 / 0 | 36/45 | 350.5 | 2.0 | 1.0 | 83.9 | 6 |
-| proviso-files | 50 | 0/0 | 0/0 | 0 / 0 | 37/45 | 928.0 | 2.7 | 1.9 | 83.8 | 6 |
-| proviso-nameindex | 50 | 0/0 | 0/0 | 0 / 0 | 37/45 | 742.5 | 2.7 | 1.6 | 85.7 | 2 |
-| proviso-nofixattr | 50 | 0/0 | 0/0 | 0 / 0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
-| proviso-snapshot | 50 | 0/0 | 0/0 | 0 / 0 | 40/45 | 30.0 | 2.7 | 2.8 | 78.2 | 8 |
-| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 0/0 | 0/0 | 0 / 0 | 27/45 | 1215.0 | 3.8 | 1.7 | 96.3 | 0 |
-| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 44/45 | 880.0 | 3.7 | 4.9 | 87.8 | 0 |
-| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
+| namerts | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 944.5 | 2.4 | 1.1 | 94.5 | 0 |
+| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
+| proviso-fallbacks | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 36/45 | 350.5 | 2.0 | 1.0 | 83.9 | 6 |
+| proviso-files | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 37/45 | 928.0 | 2.7 | 1.9 | 83.8 | 6 |
+| proviso-nameindex | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 37/45 | 742.5 | 2.7 | 1.6 | 85.7 | 2 |
+| proviso-nofixattr | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 37/45 | 948.0 | 1.4 | 0.9 | 91.7 | 2 |
+| proviso-snapshot | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 40/45 | 30.0 | 2.7 | 2.8 | 78.2 | 8 |
+| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 27/45 | 1215.0 | 3.8 | 1.7 | 96.3 | 0 |
+| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 44/45 | 880.0 | 3.7 | 4.9 | 87.8 | 0 |
+| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -200,39 +200,39 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 8 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 7/8 | 8/9 | 7 / 8 | 43/51 | 5301.5 | 0.0 | 0.0 | 99.8 | 0 |
-| namerts | 52 | 7/8 | 8/9 | 7 / 8 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 |
-| proviso | 52 | 0/8 | 0/9 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
-| proviso-fallbacks | 52 | 0/8 | 0/9 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 89.6 | 1 |
-| proviso-files | 52 | 0/8 | 0/9 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
-| proviso-nameindex | 52 | 0/8 | 0/9 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.2 | 0 |
-| proviso-nofixattr | 52 | 0/8 | 0/9 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
-| proviso-snapshot | 52 | 0/8 | 0/9 | 0 / 0 | 51/51 | 5222.5 | 1.1 | 3.8 | 89.6 | 1 |
-| proviso-v2.3.2 | 52 | 0/8 | 0/9 | 0 / 0 | 51/51 | n/a | 0.3 | 1.9 | 91.5 | 0 |
-| run_all | 52 | 0/8 | 0/9 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 8/8 | 9/9 | 8 / 9 | 42/51 | 5144.5 | 3.2 | 0.4 | 99.8 | 0 |
-| testmon | 52 | 4/8 | 4/9 | 4 / 4 | 49/51 | 5249.5 | 1.1 | 4.7 | 96.5 | 0 |
-| traditional | 52 | 0/8 | 0/9 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 10.3 | 46 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 7/8 | 8/9 | 7 / 8 | 7 / 8 | 7 / 8 | 43/51 | 5301.5 | 0.0 | 0.0 | 99.8 | 0 |
+| namerts | 52 | 7/8 | 8/9 | 7 / 8 | 7 / 8 | 7 / 8 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 |
+| proviso | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
+| proviso-fallbacks | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 89.6 | 1 |
+| proviso-files | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
+| proviso-nameindex | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.2 | 0 |
+| proviso-nofixattr | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.3 | 1.9 | 91.5 | 0 |
+| proviso-snapshot | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 5222.5 | 1.1 | 3.8 | 89.6 | 1 |
+| proviso-v2.3.2 | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | n/a | 0.3 | 1.9 | 91.5 | 0 |
+| run_all | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 8/8 | 9/9 | 8 / 9 | 8 / 9 | 8 / 9 | 42/51 | 5144.5 | 3.2 | 0.4 | 99.8 | 0 |
+| testmon | 52 | 4/8 | 4/9 | 4 / 4 | 4 / 4 | 4 / 4 | 49/51 | 5249.5 | 1.1 | 4.7 | 96.5 | 0 |
+| traditional | 52 | 0/8 | 0/9 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 10.3 | 46 |
 
 ### Scenario F (full commit): 52 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 1/2 | 1/2 | 1 / 1 | 43/51 | 5301.0 | 0.0 | 0.0 | 99.8 | 0 |
-| namerts | 52 | 1/2 | 1/2 | 1 / 1 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 |
-| proviso | 52 | 0/2 | 0/2 | 0 / 0 | 50/51 | 5273.5 | 0.5 | 2.2 | 83.7 | 5 |
-| proviso-fallbacks | 52 | 0/2 | 0/2 | 0 / 0 | 50/51 | 5281.0 | 0.4 | 1.9 | 89.6 | 1 |
-| proviso-files | 52 | 0/2 | 0/2 | 0 / 0 | 50/51 | 0.0 | 58.2 | 82.7 | 47.7 | 25 |
-| proviso-nameindex | 52 | 0/2 | 0/2 | 0 / 0 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.4 | 5 |
-| proviso-nofixattr | 52 | 0/2 | 0/2 | 0 / 0 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.7 | 5 |
-| proviso-snapshot | 52 | 0/2 | 0/2 | 0 / 0 | 51/51 | 5116.0 | 2.9 | 4.2 | 80.1 | 6 |
-| proviso-v2.3.2 | 52 | 0/2 | 0/2 | 0 / 0 | 51/51 | n/a | 0.5 | 2.2 | 83.7 | 5 |
-| run_all | 52 | 0/2 | 0/2 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 2/2 | 2/2 | 2 / 2 | 44/51 | 5144.5 | 3.2 | 0.4 | 99.8 | 0 |
-| testmon | 52 | 2/2 | 2/2 | 2 / 2 | 49/51 | 5249.5 | 1.1 | 4.7 | 96.5 | 0 |
-| traditional | 52 | 0/2 | 0/2 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 10.3 | 46 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 1/2 | 1/2 | 1 / 1 | 1 / 1 | 1 / 1 | 43/51 | 5301.0 | 0.0 | 0.0 | 99.8 | 0 |
+| namerts | 52 | 1/2 | 1/2 | 1 / 1 | 1 / 1 | 1 / 1 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 |
+| proviso | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5273.5 | 0.5 | 2.2 | 83.7 | 5 |
+| proviso-fallbacks | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5281.0 | 0.4 | 1.9 | 89.6 | 1 |
+| proviso-files | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 0.0 | 58.2 | 82.7 | 47.7 | 25 |
+| proviso-nameindex | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.4 | 5 |
+| proviso-nofixattr | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 50/51 | 5270.5 | 0.5 | 2.2 | 83.7 | 5 |
+| proviso-snapshot | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 5116.0 | 2.9 | 4.2 | 80.1 | 6 |
+| proviso-v2.3.2 | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | n/a | 0.5 | 2.2 | 83.7 | 5 |
+| run_all | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 2/2 | 2/2 | 2 / 2 | 2 / 2 | 2 / 2 | 44/51 | 5144.5 | 3.2 | 0.4 | 99.8 | 0 |
+| testmon | 52 | 2/2 | 2/2 | 2 / 2 | 2 / 2 | 2 / 2 | 49/51 | 5249.5 | 1.1 | 4.7 | 96.5 | 0 |
+| traditional | 52 | 0/2 | 0/2 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0.0 | 100.0 | 100.0 | 10.3 | 46 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -250,37 +250,37 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/10 | 0/84 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 9.2 | 0 |
-| namerts | 50 | 0/10 | 0/84 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.1 | 0 |
-| proviso | 50 | 0/10 | 0/84 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
-| proviso-fallbacks | 50 | 0/10 | 0/84 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 76.4 | 4 |
-| proviso-files | 50 | 0/10 | 0/84 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.4 | 5 |
-| proviso-nameindex | 50 | 0/10 | 0/84 | 0 / 0 | 44/49 | 0.0 | 25.8 | 50.9 | 70.7 | 5 |
-| proviso-nofixattr | 50 | 0/10 | 0/84 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
-| proviso-snapshot | 50 | 0/10 | 0/84 | 0 / 0 | 47/49 | 0.0 | 25.8 | 50.9 | 71.6 | 5 |
-| run_all | 50 | 0/10 | 0/84 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 9/10 | 83/84 | 9 / 83 | 10/49 | 1478.5 | 3.8 | 16.1 | 92.1 | 0 |
-| testmon | 50 | 0/10 | 0/84 | 0 / 0 | 48/49 | 430.5 | 28.7 | 39.4 | 78.2 | 0 |
-| traditional | 50 | 0/10 | 0/84 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 9.2 | 0 |
+| namerts | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.1 | 0 |
+| proviso | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
+| proviso-fallbacks | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 76.4 | 4 |
+| proviso-files | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.4 | 5 |
+| proviso-nameindex | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 0.0 | 25.8 | 50.9 | 70.7 | 5 |
+| proviso-nofixattr | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 44/49 | 0.0 | 10.2 | 28.8 | 75.1 | 5 |
+| proviso-snapshot | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 47/49 | 0.0 | 25.8 | 50.9 | 71.6 | 5 |
+| run_all | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 9/10 | 83/84 | 9 / 83 | 9 / 83 | 9 / 83 | 10/49 | 1478.5 | 3.8 | 16.1 | 92.1 | 0 |
+| testmon | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 48/49 | 430.5 | 28.7 | 39.4 | 78.2 | 0 |
+| traditional | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
 
 ### Scenario F (full commit): 50 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/2 | 0/5 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 7.2 | 0 |
-| namerts | 50 | 0/2 | 0/5 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.0 | 0 |
-| proviso | 50 | 0/2 | 0/5 | 0 / 0 | 45/49 | 0.0 | 40.6 | 51.3 | 73.7 | 5 |
-| proviso-fallbacks | 50 | 1/2 | 4/5 | 1 / 4 | 45/49 | 0.0 | 33.6 | 48.1 | 75.2 | 4 |
-| proviso-files | 50 | 0/2 | 0/5 | 0 / 0 | 47/49 | 0.0 | 100.0 | 100.0 | 30.9 | 31 |
-| proviso-nameindex | 50 | 0/2 | 0/5 | 0 / 0 | 45/49 | 0.0 | 43.3 | 67.9 | 69.3 | 5 |
-| proviso-nofixattr | 50 | 0/2 | 0/5 | 0 / 0 | 45/49 | 0.0 | 40.6 | 51.3 | 73.7 | 5 |
-| proviso-snapshot | 50 | 0/2 | 0/5 | 0 / 0 | 48/49 | 0.0 | 43.2 | 66.2 | 70.3 | 5 |
-| run_all | 50 | 0/2 | 0/5 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 2/2 | 5/5 | 2 / 5 | 10/49 | 1457.5 | 5.4 | 17.5 | 91.5 | 0 |
-| testmon | 50 | 0/2 | 0/5 | 0 / 0 | 48/49 | 430.5 | 32.6 | 43.6 | 78.0 | 0 |
-| traditional | 50 | 0/2 | 0/5 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 7.2 | 0 |
+| namerts | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.0 | 0 |
+| proviso | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 45/49 | 0.0 | 40.6 | 51.3 | 73.7 | 5 |
+| proviso-fallbacks | 50 | 1/2 | 4/5 | 1 / 4 | 1 / 4 | 1 / 4 | 45/49 | 0.0 | 33.6 | 48.1 | 75.2 | 4 |
+| proviso-files | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 47/49 | 0.0 | 100.0 | 100.0 | 30.9 | 31 |
+| proviso-nameindex | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 45/49 | 0.0 | 43.3 | 67.9 | 69.3 | 5 |
+| proviso-nofixattr | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 45/49 | 0.0 | 40.6 | 51.3 | 73.7 | 5 |
+| proviso-snapshot | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 48/49 | 0.0 | 43.2 | 66.2 | 70.3 | 5 |
+| run_all | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 2/2 | 5/5 | 2 / 5 | 2 / 5 | 2 / 5 | 10/49 | 1457.5 | 5.4 | 17.5 | 91.5 | 0 |
+| testmon | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 48/49 | 430.5 | 32.6 | 43.6 | 78.0 | 0 |
+| traditional | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 39.8 | 27 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -298,37 +298,37 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 9 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/9 | 0/64 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.8 | 0 |
-| namerts | 50 | 3/9 | 3/64 | 3 / 3 | 40/50 | 510.5 | 26.1 | 30.1 | 83.9 | 0 |
-| proviso | 50 | 0/9 | 0/64 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
-| proviso-fallbacks | 50 | 0/9 | 0/64 | 0 / 0 | 42/50 | 700.5 | 10.2 | 12.1 | 82.6 | 1 |
-| proviso-files | 50 | 0/9 | 0/64 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
-| proviso-nameindex | 50 | 0/9 | 0/64 | 0 / 0 | 44/50 | 236.5 | 10.2 | 12.3 | 77.3 | 3 |
-| proviso-nofixattr | 50 | 0/9 | 0/64 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
-| proviso-snapshot | 50 | 0/9 | 0/64 | 0 / 0 | 48/50 | 131.5 | 18.8 | 25.4 | 73.7 | 4 |
-| run_all | 50 | 0/9 | 0/64 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 9/9 | 63/64 | 9 / 63 | 5/50 | 2199.0 | 2.3 | 0.4 | 94.9 | 0 |
-| testmon | 50 | 4/9 | 4/64 | 4 / 4 | 46/50 | 725.5 | 20.4 | 26.5 | 77.2 | 0 |
-| traditional | 50 | 0/9 | 0/64 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 39.1 | 28 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.8 | 0 |
+| namerts | 50 | 3/9 | 3/64 | 3 / 3 | 3 / 3 | 3 / 3 | 40/50 | 510.5 | 26.1 | 30.1 | 83.9 | 0 |
+| proviso | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-fallbacks | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 42/50 | 700.5 | 10.2 | 12.1 | 82.6 | 1 |
+| proviso-files | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-nameindex | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 236.5 | 10.2 | 12.3 | 77.3 | 3 |
+| proviso-nofixattr | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 434.0 | 10.2 | 12.1 | 79.7 | 3 |
+| proviso-snapshot | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 48/50 | 131.5 | 18.8 | 25.4 | 73.7 | 4 |
+| run_all | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 9/9 | 63/64 | 9 / 63 | 9 / 63 | 9 / 63 | 5/50 | 2199.0 | 2.3 | 0.4 | 94.9 | 0 |
+| testmon | 50 | 4/9 | 4/64 | 4 / 4 | 0 / 0 | 0 / 0 | 46/50 | 725.5 | 20.4 | 26.5 | 77.2 | 0 |
+| traditional | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 39.1 | 28 |
 
 ### Scenario F (full commit): 50 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/2 | 0/4 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.6 | 0 |
-| namerts | 50 | 0/2 | 0/4 | 0 / 0 | 42/50 | 422.0 | 26.1 | 30.8 | 82.9 | 0 |
-| proviso | 50 | 0/2 | 0/4 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
-| proviso-fallbacks | 50 | 0/2 | 0/4 | 0 / 0 | 42/50 | 634.5 | 25.8 | 25.1 | 81.8 | 1 |
-| proviso-files | 50 | 0/2 | 0/4 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
-| proviso-nameindex | 50 | 0/2 | 0/4 | 0 / 0 | 44/50 | 77.5 | 25.9 | 26.5 | 76.8 | 3 |
-| proviso-nofixattr | 50 | 0/2 | 0/4 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
-| proviso-snapshot | 50 | 0/2 | 0/4 | 0 / 0 | 48/50 | 1.0 | 26.1 | 29.5 | 73.3 | 4 |
-| run_all | 50 | 0/2 | 0/4 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 50 | 0/2 | 0/4 | 0 / 0 | 15/50 | 1453.5 | 10.9 | 13.5 | 90.7 | 0 |
-| testmon | 50 | 0/2 | 0/4 | 0 / 0 | 49/50 | 553.5 | 26.1 | 29.5 | 75.3 | 0 |
-| traditional | 50 | 0/2 | 0/4 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 38.9 | 28 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.6 | 0 |
+| namerts | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 42/50 | 422.0 | 26.1 | 30.8 | 82.9 | 0 |
+| proviso | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-fallbacks | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 42/50 | 634.5 | 25.8 | 25.1 | 81.8 | 1 |
+| proviso-files | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-nameindex | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 77.5 | 25.9 | 26.5 | 76.8 | 3 |
+| proviso-nofixattr | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 44/50 | 101.0 | 25.8 | 25.1 | 79.1 | 3 |
+| proviso-snapshot | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 48/50 | 1.0 | 26.1 | 29.5 | 73.3 | 4 |
+| run_all | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 15/50 | 1453.5 | 10.9 | 13.5 | 90.7 | 0 |
+| testmon | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 553.5 | 26.1 | 29.5 | 75.3 | 0 |
+| traditional | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 38.9 | 28 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -346,27 +346,27 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 16 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
-| namerts | 50 | 3/16 | 3/813 | 0 / 0 | 15/42 | 1552.0 | 29.9 | 61.8 | 54.0 | 0 |
-| proviso | 50 | 3/16 | 3/813 | 0 / 0 | 39/42 | 2059.5 | 11.2 | 20.3 | 60.4 | 3 |
-| run_all | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 23 | 7/9 | 591/691 | 7 / 589 | 4/17 | 2280 | 2.1 | 1.7 | 98.6 | 0 |
-| testmon | 50 | 7/16 | 33/813 | 7 / 29 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 |
-| traditional | 50 | 0/16 | 0/813 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 9.5 | 45 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 8.0 | 0 |
+| namerts | 50 | 3/16 | 3/813 | 0 / 0 | 3 / 3 | 0 / 0 | 15/42 | 1552.0 | 29.9 | 61.8 | 54.0 | 0 |
+| proviso | 50 | 3/16 | 3/813 | 0 / 0 | 3 / 3 | 0 / 0 | 39/42 | 2059.5 | 11.2 | 20.3 | 60.4 | 3 |
+| run_all | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 23 | 7/9 | 591/691 | 7 / 589 | 7 / 591 | 7 / 589 | 4/17 | 2280 | 2.1 | 1.7 | 98.6 | 0 |
+| testmon | 50 | 7/16 | 33/813 | 7 / 29 | 4 / 4 | 0 / 0 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 |
+| traditional | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 9.5 | 45 |
 
 ### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/0 | 0/0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 2.0 | 0 |
-| namerts | 50 | 0/0 | 0/0 | 0 / 0 | 15/42 | 1552.0 | 30.8 | 62.0 | 51.6 | 0 |
-| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 39/42 | 2057.5 | 11.4 | 20.6 | 57.5 | 3 |
-| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 23 | 0/0 | 0/0 | 0 / 0 | 4/17 | 2244 | 3.7 | 3.3 | 98.0 | 0 |
-| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 19/42 | 2066.0 | 11.3 | 19.6 | 62.5 | 0 |
-| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 6.9 | 45 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 2.0 | 0 |
+| namerts | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 15/42 | 1552.0 | 30.8 | 62.0 | 51.6 | 0 |
+| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 39/42 | 2057.5 | 11.4 | 20.6 | 57.5 | 3 |
+| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 23 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/17 | 2244 | 3.7 | 3.3 | 98.0 | 0 |
+| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 19/42 | 2066.0 | 11.3 | 19.6 | 62.5 | 0 |
+| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 6.9 | 45 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -384,27 +384,27 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 5 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
-| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27713 | 0.0 | 0.0 | 99.8 | 0 |
-| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 21767 | 0.2 | 2.2 | 77.8 | 0 |
-| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27844 | 0.2 | 0.0 | 99.7 | 0 |
-| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.2 | 76.5 | 0 |
-| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
+| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/5 | 27713 | 0.0 | 0.0 | 99.8 | 0 |
+| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/5 | 21767 | 0.2 | 2.2 | 77.8 | 0 |
+| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/5 | 27844 | 0.2 | 0.0 | 99.7 | 0 |
+| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.2 | 76.5 | 0 |
+| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
 
 ### Scenario F (full commit): 5 pairs, 0 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
-| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27568 | 0.5 | 0.2 | 99.4 | 0 |
-| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 21766 | 0.7 | 2.3 | 77.8 | 0 |
-| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27718 | 0.7 | 0.1 | 99.3 | 0 |
-| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.5 | 75.4 | 0 |
-| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
+| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/5 | 27568 | 0.5 | 0.2 | 99.4 | 0 |
+| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/5 | 21766 | 0.7 | 2.3 | 77.8 | 0 |
+| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/5 | 27718 | 0.7 | 0.1 | 99.3 | 0 |
+| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.5 | 75.4 | 0 |
+| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -422,39 +422,39 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 15 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 0/15 | 0/21 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 |
-| namerts | 52 | 2/15 | 2/21 | 2 / 2 | 13/52 | 129.0 | 84.5 | 97.7 | 61.0 | 0 |
-| proviso | 52 | 0/15 | 0/21 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
-| proviso-fallbacks | 52 | 0/15 | 0/21 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
-| proviso-files | 52 | 0/15 | 0/21 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
-| proviso-nameindex | 52 | 0/15 | 0/21 | 0 / 0 | 49/52 | 768.5 | 12.3 | 74.5 | 45.8 | 10 |
-| proviso-nofixattr | 52 | 0/15 | 0/21 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
-| proviso-snapshot | 52 | 0/15 | 0/21 | 0 / 0 | 50/52 | 85.0 | 26.0 | 84.8 | 36.1 | 10 |
-| proviso-v2.3.2 | 52 | 0/15 | 0/21 | 0 / 0 | 52/52 | n/a | 12.3 | 74.5 | 46.5 | 10 |
-| run_all | 52 | 0/15 | 0/21 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 13/15 | 17/21 | 13 / 17 | 6/52 | 1249.0 | 3.8 | 1.4 | 97.0 | 0 |
-| testmon | 52 | 1/15 | 1/21 | 1 / 1 | 37/52 | 92.5 | 25.5 | 45.4 | 45.3 | 0 |
-| traditional | 52 | 0/15 | 0/21 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 13.3 | 44 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 |
+| namerts | 52 | 2/15 | 2/21 | 2 / 2 | 2 / 2 | 2 / 2 | 13/52 | 129.0 | 84.5 | 97.7 | 61.0 | 0 |
+| proviso | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
+| proviso-fallbacks | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
+| proviso-files | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
+| proviso-nameindex | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 768.5 | 12.3 | 74.5 | 45.8 | 10 |
+| proviso-nofixattr | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 12.3 | 74.5 | 46.5 | 10 |
+| proviso-snapshot | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 85.0 | 26.0 | 84.8 | 36.1 | 10 |
+| proviso-v2.3.2 | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | n/a | 12.3 | 74.5 | 46.5 | 10 |
+| run_all | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 13/15 | 17/21 | 13 / 17 | 13 / 17 | 13 / 17 | 6/52 | 1249.0 | 3.8 | 1.4 | 97.0 | 0 |
+| testmon | 52 | 1/15 | 1/21 | 1 / 1 | 1 / 1 | 1 / 1 | 37/52 | 92.5 | 25.5 | 45.4 | 45.3 | 0 |
+| traditional | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 13.3 | 44 |
 
 ### Scenario F (full commit): 52 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 52 | 0/0 | 0/0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 |
-| namerts | 52 | 0/0 | 0/0 | 0 / 0 | 14/52 | 129.0 | 84.5 | 97.7 | 60.4 | 0 |
-| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
-| proviso-fallbacks | 52 | 0/0 | 0/0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
-| proviso-files | 52 | 0/0 | 0/0 | 0 / 0 | 49/52 | 122.5 | 24.8 | 81.5 | 38.3 | 17 |
-| proviso-nameindex | 52 | 0/0 | 0/0 | 0 / 0 | 49/52 | 768.5 | 16.4 | 78.2 | 45.7 | 10 |
-| proviso-nofixattr | 52 | 0/0 | 0/0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
-| proviso-snapshot | 52 | 0/0 | 0/0 | 0 / 0 | 50/52 | 85.0 | 26.8 | 84.8 | 36.0 | 10 |
-| proviso-v2.3.2 | 52 | 0/0 | 0/0 | 0 / 0 | 52/52 | n/a | 16.4 | 78.2 | 46.4 | 10 |
-| run_all | 52 | 0/0 | 0/0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 10/52 | 1196.5 | 7.5 | 2.6 | 94.7 | 0 |
-| testmon | 52 | 0/0 | 0/0 | 0 / 0 | 37/52 | 92.5 | 26.3 | 70.5 | 45.1 | 0 |
-| traditional | 52 | 0/0 | 0/0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 13.3 | 44 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 |
+| namerts | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/52 | 129.0 | 84.5 | 97.7 | 60.4 | 0 |
+| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
+| proviso-fallbacks | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
+| proviso-files | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 122.5 | 24.8 | 81.5 | 38.3 | 17 |
+| proviso-nameindex | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 768.5 | 16.4 | 78.2 | 45.7 | 10 |
+| proviso-nofixattr | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 800.5 | 16.4 | 78.2 | 46.4 | 10 |
+| proviso-snapshot | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 85.0 | 26.8 | 84.8 | 36.0 | 10 |
+| proviso-v2.3.2 | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | n/a | 16.4 | 78.2 | 46.4 | 10 |
+| run_all | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 10/52 | 1196.5 | 7.5 | 2.6 | 94.7 | 0 |
+| testmon | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 37/52 | 92.5 | 26.3 | 70.5 | 45.1 | 0 |
+| traditional | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 13.3 | 44 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -472,27 +472,27 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 17 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/17 | 0/25 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 2.0 | 0 |
-| namerts | 50 | 1/17 | 1/25 | 1 / 1 | 36/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 |
-| proviso | 50 | 0/17 | 0/25 | 0 / 0 | 38/48 | 12118.5 | 1.6 | 4.2 | 80.8 | 0 |
-| run_all | 50 | 0/17 | 0/25 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | | |
-| testmon | 50 | 3/17 | 3/25 | 3 / 3 | 32/48 | 12741.0 | 0.8 | 3.2 | 86.4 | 0 |
-| traditional | 50 | 0/17 | 0/25 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 37 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 2.0 | 0 |
+| namerts | 50 | 1/17 | 1/25 | 1 / 1 | 1 / 1 | 1 / 1 | 36/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 |
+| proviso | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 38/48 | 12118.5 | 1.6 | 4.2 | 80.8 | 0 |
+| run_all | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | | | | |
+| testmon | 50 | 3/17 | 3/25 | 3 / 3 | 1 / 1 | 1 / 1 | 32/48 | 12741.0 | 0.8 | 3.2 | 86.4 | 0 |
+| traditional | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 37 |
 
 ### Scenario F (full commit): 50 pairs, 7 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 50 | 0/7 | 0/14 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 50 | 3/7 | 3/14 | 3 / 3 | 40/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 |
-| proviso | 50 | 0/7 | 0/14 | 0 / 0 | 43/48 | 11951.0 | 1.6 | 4.2 | 80.8 | 0 |
-| run_all | 50 | 0/7 | 0/14 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | | |
-| testmon | 50 | 3/7 | 3/14 | 3 / 3 | 34/48 | 12693.0 | 0.9 | 3.2 | 86.4 | 0 |
-| traditional | 50 | 0/7 | 0/14 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 37 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 50 | 0/7 | 0/14 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 50 | 3/7 | 3/14 | 3 / 3 | 3 / 3 | 3 / 3 | 40/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 |
+| proviso | 50 | 0/7 | 0/14 | 0 / 0 | 0 / 0 | 0 / 0 | 43/48 | 11951.0 | 1.6 | 4.2 | 80.8 | 0 |
+| run_all | 50 | 0/7 | 0/14 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | | | | |
+| testmon | 50 | 3/7 | 3/14 | 3 / 3 | 3 / 3 | 3 / 3 | 34/48 | 12693.0 | 0.9 | 3.2 | 86.4 | 0 |
+| traditional | 50 | 0/7 | 0/14 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 37 |
 
 ### Overhead (seconds, median over ok pairs)
 
@@ -502,39 +502,39 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ## xarray
 
-Proviso: proviso-v2.5.1 (3 pairs).
+Proviso: proviso-v2.5.1 (4 pairs).
 
-Pairs: 3 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
+Pairs: 4 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-### Scenario S (behaviour change): 3 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario S (behaviour change): 4 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 13 | 99.9 | 100.0 | 36.9 | 0 |
-| proviso | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 0 | 10.8 | 30.2 | 56.1 | 1 |
-| run_all | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 3 | 0/0 | 0/0 | 0 / 0 | 1/3 | 19605 | 4.0 | 0.3 | 98.0 | 0 |
-| testmon | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 5696 | 69.4 | 92.4 | 47.0 | 0 |
-| traditional | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 32.8 | 2 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 6.5 | 66.0 | 80.2 | 43.9 | 0 |
+| proviso | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 0.0 | 5.5 | 15.3 | 65.5 | 1 |
+| run_all | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/4 | 9810.5 | 2.2 | 0.2 | 97.7 | 0 |
+| testmon | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 2848.0 | 69.7 | 93.8 | 40.2 | 0 |
+| traditional | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 50.0 | 50.2 | 48.1 | 2 |
 
-### Scenario F (full commit): 3 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario F (full commit): 4 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 13 | 99.9 | 100.0 | 36.4 | 0 |
-| proviso | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 0 | 13.5 | 31.6 | 55.6 | 1 |
-| run_all | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 3 | 0/0 | 0/0 | 0 / 0 | 1/3 | 19456 | 6.6 | 2.7 | 97.0 | 0 |
-| testmon | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 5696 | 70.3 | 92.5 | 46.5 | 0 |
-| traditional | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 32.3 | 2 |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 6.5 | 66.0 | 80.2 | 43.6 | 0 |
+| proviso | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 0.0 | 13.1 | 26.3 | 64.8 | 1 |
+| run_all | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 1/4 | 9736.0 | 6.3 | 2.1 | 96.6 | 0 |
+| testmon | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 3/4 | 2848.0 | 70.2 | 93.8 | 39.8 | 0 |
+| traditional | 4 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 4/4 | 0.0 | 56.4 | 60.5 | 47.3 | 2 |
 
 ### Overhead (seconds, median over ok pairs)
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 493.0 | 917.9 | 1.8 / 1.8 | 798.0 | 586.7 | 7.0 |
+| 487.2 | 881.8 | 1.6 / 1.5 | 768.8 | 567.9 | 6.6 |
 
