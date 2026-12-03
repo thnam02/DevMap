@@ -178,7 +178,9 @@ the next pair runs in a fresh process, bound to CPUs 0-5, with the same setup (1
 v2.5.1). No pair in progress is interrupted. A fresh worker records, selects and scores a pair exactly as before (same
 b1.py, tool and environment; it resumes with the first pair without a row), and its rows have the same format. Each
 restart, with the worker's memory before and the fresh worker's after, is in overnight.log ("B1 SQLALCHEMY RESTART")
-and in SQLALCHEMY_OOM.md, which marks the pairs run in a fresh process.
+and in SQLALCHEMY_OOM.md, which marks the pairs run in a fresh process. First fired after row 5 (6721d16d5ff2) at
+2026-12-03 10:57Z: worker 11,295 MB before (unit b1 13,955 MB, 11,261 MB without page cache); the fresh worker, on
+CPUs 0-5, started pair ca87553c6aa3 at 29 MB (unit b1 87 MB).
 
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
