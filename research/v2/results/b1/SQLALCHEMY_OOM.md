@@ -1,6 +1,6 @@
 # B1 sqlalchemy: out of memory, and the recording's memory per pair
 
-Written 2026-12-03 05:13Z by `research/v2/sqla_oom.py`.
+Written 2026-12-03 10:58Z by `research/v2/sqla_oom.py`.
 
 ## The event (2026-12-02)
 
@@ -72,11 +72,54 @@ selection in itself) reached **11.6 GB** resident (`worker_maxrss_mb` 11,645) fo
 about 15 times the map's size on disk. Its peak is in the selection phases (map load and selection), not in the
 recording (4 processes, 3.9 GB in all). Two such workers at once passed 20 GB. The tool is not changed.
 
-Rows so far: 1 (1 ok); with memory measured: 1.
+Rows so far: 5 (5 ok); with memory measured: 5.
 
-Median / largest: map 769.3 / 769.3 MB; recording peak 3372 / 3372 MB; pair peak 11639 / 11639 MB.
+Median / largest: map 768.4 / 769.3 MB; recording peak 7776 / 9534 MB; pair peak 12200 / 12337 MB.
 
 | Pair | Recording processes | Map (MB) | Recording peak (MB) | Pair peak (MB) | Worker max RSS (MB) | Record s |
 |---|---|---|---|---|---|---|
 | 10f4d1e2d706 | 4 | 769.3 | 3372 | 11639 | 11645 | 252.3 |
+| 69e49c9c07e4 | 4 | 768.8 | 5617 | 10020 | 11645 | 240.1 |
+| a4ceb755ab60 | 4 | 768.4 | 7776 | 12200 | 12294 | 251.8 |
+| cab7d900f624 | 4 | 767.3 | 9389 | 12337 | 12431 | 279.2 |
+| 6721d16d5ff2 | 4 | 767.0 | 9534 | 12305 | 12431 | 274.8 |
+
+## The worker keeps memory between pairs; the restart rule (2026-12-03, user)
+
+With one worker, b1.py runs every pair in one process (the harness's worker; the tool's selection runs inside it).
+That process does not give back what it held between pairs: unit b1 at the start of each pair (the plain run at the
+parent, when the worker is alone with one test run) went 0.7 GB, 7.1 GB, 10.6 GB over the first three pairs. Two
+consequences: a pair's peak includes what the earlier pairs left in the process, and `worker_maxrss_mb` (the process's
+maximum resident size since it started, `getrusage`) is per process, not per pair. **The per-pair cost figure to
+report is the one from a pair run in a fresh process** (marked below); the other pairs' peaks carry the harness's
+leftover memory and are not the tool's cost of that pair.
+
+**Restart rule** (`~/proviso-logs/bin/sqla_lane.sh`, from 2026-12-03 10:33Z): when a pair ends with the worker's
+resident memory above 9 GB, the worker stops at that pair boundary and the lane is relaunched, so the next pair runs
+in a fresh process, still bound to CPUs 0-5, with the same setup (1 worker, 4 recording processes, v2.5.1). No pair in
+progress is interrupted. b1.py checks its stop file (`<work>/sqlalchemy/b1-stop-sqlalchemy`, the one used to stop
+xarray's lane) right after it writes a row, before the next pair starts; so the worker's resident size is read every
+2 s during the pair's last phase (plain run F and scoring, when the worker itself only waits on the test run), and the
+stop file is present while the latest reading is above 9 GB. The last reading before the row is the "before" figure;
+the fresh worker's resident size when it starts its next pair is the "after" figure. A fresh worker runs the same
+b1.py, the same tool (proviso-v2.5.1, src/ untouched) and the same environment, resumes with the first pair that has no
+row (b1.py skips pairs with a row; the candidate list is the project's fixed history), and writes rows of the same
+format; the only change in b1.py since the 03:05Z process started is the between-pairs pause gate, which acts only when
+`overnight/b1-pause-sqlalchemy` exists (it never does for sqlalchemy).
+
+Per pair, the floor (lowest in the pair's first 2 minutes) and the peak; unit b1 memory.current includes page cache, "anon" is anon + shmem without it (sampled from 06:06Z), worker RSS from `sqla_rss.log` (from 10:31Z). MB.
+
+| Rank | Pair | Fresh process | Unit b1 at start (current / anon) | Worker RSS at start | Unit b1 peak (current / anon) | Worker RSS peak | Row pair peak | Row worker max RSS |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 10f4d1e2d706 | yes | 97 / - | - | 13,450 / - | - | 11,639 | 11,645 |
+| 1 | 69e49c9c07e4 | no | 6,534 / - | - | 12,687 / - | - | 10,020 | 11,645 |
+| 2 | a4ceb755ab60 | no | 10,096 / 7,308 | - | 14,933 / 12,160 | - | 12,200 | 12,294 |
+| 3 | cab7d900f624 | no | 11,204 / 8,918 | - | 14,582 / 12,407 | - | 12,337 | 12,431 |
+| 4 | 6721d16d5ff2 | no | 10,734 / 9,103 | - | 15,022 / 12,287 | - | 12,305 | 12,431 |
+
+Restarts at a pair boundary: 1.
+
+| When (UTC) | After row | Stopped after pair | Worker RSS before | Unit b1 before (current / anon) | Next pair | Fresh worker RSS | Unit b1 after (current / anon) |
+|---|---|---|---|---|---|---|---|
+| 2026-12-03T10:57:20Z | 5 | 6721d16d5ff2 | 11295 | 13955 / 11261 | ca87553c6aa3 | 29 | 87 / 65 |
 
