@@ -1,10 +1,10 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-03 01:16Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-03 07:02Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
-- **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the same state: the changed functions (file: qualified name) and the changed import-time values (module: name), and whether it selected the missed test.
+- **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the same state: the changed functions (file: qualified name) and the changed import-time values (module: name), and whether it caught the missed test by the row's own score (`rts.missed`, the rule every report uses: a test file that fails to import or collect counts as caught when any of its universe tests is selected; results/b1/FILE_LEVEL_SCORING.md).
 - Several missed tests with the same message are shown once, with their names.
 
 B1 pairs: 30 (73 missed tests); B1b instances: 30 (1094 missed tests).
@@ -16,7 +16,7 @@ B1 pairs: 30 (73 missed tests); B1b instances: 30 (1094 missed tests).
 #### 25886343588b (parent b80535c48a)
 
 Missed: testmon 1.
-ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); it selected 1 of the 1 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -48,7 +48,7 @@ no tests collected, 1 error in 0.12s
 #### 9311c763bb35 (parent 268bd3c163)
 
 Missed: NameRTS 17.
-ValueRTS v2.3: the full suite (pytest's configuration changed (pyproject.toml)); it selected 17 of the 17 missed tests.
+ValueRTS v2.3: the full suite (pytest's configuration changed (pyproject.toml)); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 17 of the 17 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -381,7 +381,7 @@ E       ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/pytest-of-t
 #### 258f78f61c3c (parent bc67019578)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 4 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 4 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pvlib/iotools/psm3.py:line 64`, `pvlib/iotools/psm3.py:line 222`.
 Changed import-time values: `pvlib.iotools:get_psm3`, `pvlib.iotools:parse_psm3`, `pvlib.iotools:psm3`, `pvlib.iotools:read_psm3`.
 
@@ -411,7 +411,7 @@ no tests collected, 1 error in 0.12s
 #### ae7de9738e97 (parent 40a213b741)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 24 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 24 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pvlib.atmosphere:deprecated`, `pvlib.atmosphere:first_solar_spectral_correction`, `pvlib.atmosphere:pvlib`.
 
@@ -438,7 +438,7 @@ During handling of the above exception, another exception occurred:
 #### c18c79670528 (parent 9f5ac3f19d)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 420 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 420 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pvlib.pvsystem:sapm_spectral_loss`.
 
@@ -467,7 +467,7 @@ During handling of the above exception, another exception occurred:
 #### 4a8a7b2c28b4 (parent 28e58aa93c)
 
 Missed: testmon 1.
-ValueRTS v2.3: 241 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 241 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.styles:STYLES`, `pygments.styles:STYLE_MAP`, `pygments.styles:_STYLE_NAME_TO_MODULE_MAP`.
 New source files: `pygments/styles/night_owl.py`.
@@ -495,7 +495,7 @@ fail_if_improved = True
 #### 6a62df1d1fc7 (parent aabba32860)
 
 Missed: NameRTS 1, EkstaP 1.
-ValueRTS v2.3: 10 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 10 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.lexers.textedit:VimLexer.tokens`.
 
@@ -522,7 +522,7 @@ Run `tox -- tests/examplefiles --update-goldens` to update it.
 #### 7a45519e886f (parent 5b7a089b15)
 
 Missed: NameRTS 1, testmon 1, EkstaP 1.
-ValueRTS v2.3: 4535 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 4535 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.lexers.kusto:KUSTO_PUNCTUATION`, `pygments.lexers.kusto:KustoLexer.tokens`.
 
@@ -549,7 +549,7 @@ Run `tox -- tests/snippets --update-goldens` to update it.
 #### 7c1961504980 (parent ce720cb816)
 
 Missed: NameRTS 1, testmon 1, EkstaP 1.
-ValueRTS v2.3: 25 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 25 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.lexers.actionscript:ActionScriptLexer.tokens`, `pygments.lexers.business:CobolLexer.tokens`, `pygments.lexers.hdl:VerilogLexer.tokens`, `pygments.lexers.ml:FStarLexer.keywords`, `pygments.lexers.ml:FStarLexer.tokens`.
 
@@ -576,7 +576,7 @@ Run `tox -- tests/examplefiles --update-goldens` to update it.
 #### 9c436b34ccaf (parent 6c2cf2819a)
 
 Missed: NameRTS 1, testmon 1, EkstaP 1.
-ValueRTS v2.3: 10 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 10 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.lexers.go:GoLexer.tokens`.
 
@@ -603,7 +603,7 @@ Run `tox -- tests/examplefiles --update-goldens` to update it.
 #### ba6c1d6d6c15 (parent 21fb2b5d7b)
 
 Missed: NameRTS 2, EkstaP 2.
-ValueRTS v2.3: 4516 selected; it selected 2 of the 2 missed tests.
+ValueRTS v2.3: 4516 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 2 of the 2 missed tests.
 Changed functions: `pygments/lexers/_vim_builtins.py:_getcommand`, `pygments/lexers/_vim_builtins.py:_getcommand`, `pygments/lexers/_vim_builtins.py:_getoption`.
 Changed import-time values: `pygments.lexers._vim_builtins:auto`, `pygments.lexers._vim_builtins:command`, `pygments.lexers._vim_builtins:option`, `pygments.lexers.textedit:VimLexer.tokens`.
 
@@ -616,7 +616,7 @@ Changed import-time values: `pygments.lexers._vim_builtins:auto`, `pygments.lexe
 #### c97c0b54f58d (parent 53750ec8de)
 
 Missed: NameRTS 1, EkstaP 1.
-ValueRTS v2.3: 155 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 155 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pygments/formatters/html.py:HtmlFormatter`.
 Changed import-time values: `pygments.formatters.html:HtmlFormatter._translate_parts`.
 
@@ -643,7 +643,7 @@ def test_correct_output():
 #### dab45b6e440a (parent f7c11a0ff9)
 
 Missed: NameRTS 1, EkstaP 1.
-ValueRTS v2.3: 10 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 10 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pygments.lexers.objective:SwiftLexer.tokens`.
 
@@ -672,7 +672,7 @@ Run `tox -- tests/examplefiles --update-goldens` to update it.
 #### 03d703b80f0f (parent 2bb945c01a)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 423 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 423 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `seaborn/_stats/aggregation.py:Est.__call__`, `seaborn/categorical.py:line 2309`, `seaborn/categorical.py:line 2450`, `seaborn/categorical.py:line 2730`, `seaborn/relational.py:_LinePlotter.plot`, `seaborn/relational.py:line 465`, `seaborn/relational.py:line 688`.
 Changed import-time values: `seaborn._statistics:WeightedAggregator.__call__`, `seaborn._statistics:WeightedAggregator.__init__`, `seaborn._statistics:WeightedAggregator.__mro__`, `seaborn._statistics:WeightedEstimateAggregator`, `seaborn._statistics:WeightedEstimateAggregator.__call__`, `seaborn._statistics:WeightedEstimateAggregator.__init__`, `seaborn._statistics:WeightedEstimateAggregator.__mro__`, `seaborn._stats.aggregation:WeightedEstimateAggregator`, `seaborn.categorical:_categorical_docs`.
 
@@ -702,7 +702,7 @@ no tests collected, 1 error in 1.12s
 #### 3d3d715989d1 (parent 9049ddd2e7)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 1273 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1273 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `seaborn/_base.py:SemanticMapping._check_list_length`, `seaborn/_base.py:VectorPlotter.var_levels`, `seaborn/_base.py:VectorPlotter.assign_variables`, `seaborn/_base.py:VectorPlotter.assign_variables`, `seaborn/_decorators.py:line 4`, `seaborn/_marks/base.py:Mappable`, `seaborn/axisgrid.py:Grid.tight_layout`, `seaborn/axisgrid.py:Grid.add_legend`, `seaborn/axisgrid.py:FacetGrid.set_ylabels`, `seaborn/axisgrid.py:FacetGrid.set_xticklabels`, `seaborn/axisgrid.py:line 2182`, `seaborn/categorical.py:boxplot`, `seaborn/categorical.py:violinplot`, `seaborn/categorical.py:boxenplot`, `seaborn/categorical.py:stripplot`, `seaborn/categorical.py:swarmplot`, `seaborn/categorical.py:barplot`, `seaborn/categorical.py:pointplot`, `seaborn/categorical.py:countplot`, `seaborn/categorical.py:catplot`, `seaborn/distributions.py:histplot`, `seaborn/distributions.py:kdeplot`, `seaborn/distributions.py:ecdfplot`, `seaborn/distributions.py:rugplot`, `seaborn/distributions.py:displot`, `seaborn/matrix.py:_convert_colors`, `seaborn/miscplot.py:palplot`, `seaborn/miscplot.py:dogplot`, `seaborn/palettes.py:dark_palette`, `seaborn/palettes.py:light_palette` and 4 more.
 Changed import-time values: `seaborn._base:HueMapping.map`, `seaborn._base:SemanticMapping.map`, `seaborn._base:SizeMapping.map`, `seaborn._base:StyleMapping.map`, `seaborn._base:VectorPlotter._semantic_mappings`, `seaborn._base:VectorPlotter.get_semantics`, `seaborn._base:VectorPlotter.map_hue`, `seaborn._base:VectorPlotter.map_size`, `seaborn._base:VectorPlotter.map_style`, `seaborn._base:VectorPlotter.semantics`, `seaborn._base:partial`, `seaborn._base:share_init_params_with_map`, `seaborn.categorical:_CategoricalAggFacetPlotter`, `seaborn.categorical:_CategoricalAggFacetPlotter.__mro__`, `seaborn.categorical:_CategoricalFacetPlotter`, `seaborn.categorical:_CategoricalFacetPlotter.__mro__`, `seaborn.categorical:_CategoricalFacetPlotter.semantics`, `seaborn.categorical:_CategoricalPlotter.semantics`, `seaborn.distributions:_DistributionFacetPlotter`, `seaborn.distributions:_DistributionFacetPlotter.__mro__`, `seaborn.distributions:_DistributionFacetPlotter.semantics`, `seaborn.distributions:_DistributionPlotter.semantics`, `seaborn:_decorators`.
 
@@ -732,7 +732,7 @@ no tests collected, 1 error in 0.99s
 #### 785708f4a4b5 (parent 45a098fd25)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 1738 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1738 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `seaborn/_base.py:VectorPlotter._attach`, `seaborn/_compat.py:norm_from_scale`, `seaborn/_core/plot.py:Plot.theme`, `seaborn/_statistics.py:LetterValues`, `seaborn/categorical.py:_CategoricalPlotter.plot_boxes`, `seaborn/categorical.py:_CategoricalPlotter.plot_points`, `seaborn/categorical.py:barplot`, `seaborn/categorical.py:pointplot`, `seaborn/categorical.py:catplot`, `seaborn/distributions.py:_DistributionPlotter._artist_kws`, `seaborn/distributions.py:_DistributionPlotter.plot_univariate_density`, `seaborn/relational.py:_LinePlotter.plot`, `seaborn/relational.py:_ScatterPlotter.plot`, `seaborn/utils.py:_draw_figure`, `seaborn/utils.py:_default_color`, `seaborn/utils.py:locator_to_legend_entries`, `seaborn/utils.py:_assign_default_kwargs`, `seaborn/utils.py:line 906`.
 Changed import-time values: `seaborn._compat:MarkerStyle`, `seaborn._core.properties:MarkerPattern`, `seaborn._core.properties:MarkerStyle`, `seaborn._statistics:_normal_quantile_func`, `seaborn.categorical:MarkerStyle`, `seaborn.categorical:_normalize_kwargs`, `seaborn.distributions:_normalize_kwargs`, `seaborn.relational:_normalize_kwargs`, `seaborn.utils:_normal_quantile_func`, `seaborn.utils:_normalize_kwargs`.
 
@@ -762,7 +762,7 @@ no tests collected, 1 error in 0.93s
 #### d00a27df7501 (parent d657c54add)
 
 Missed: testmon 1.
-ValueRTS v2.3: 1931 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1931 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `seaborn/_base.py:VectorPlotter.iter_data`, `seaborn/_base.py:VectorPlotter`, `seaborn/_base.py:variable_type`, `seaborn/_compat.py:line 6`, `seaborn/_compat.py:register_colormap`, `seaborn/_compat.py:share_axis`, `seaborn/_compat.py:line 147`, `seaborn/_core/plot.py:Plot.on`, `seaborn/_core/plot.py:Plot.layout`, `seaborn/_core/plot.py:Plot`, `seaborn/_core/plot.py:Plotter._setup_figure`, `seaborn/_core/plot.py:Plotter._setup_scales`, `seaborn/_core/plot.py:Plotter._finalize_figure`, `seaborn/_core/rules.py:variable_type`, `seaborn/_core/scales.py:Nominal._setup`, `seaborn/_core/subplots.py:Subplots.init_figure`, `seaborn/_marks/bar.py:Bar._plot`, `seaborn/_statistics.py:WeightedAggregator.__call__`, `seaborn/_stats/aggregation.py:Est`, `seaborn/categorical.py:_CategoricalPlotter._dodge_needed`, `seaborn/categorical.py:_CategoricalPlotter.plot_swarms`, `seaborn/categorical.py:_CategoricalPlotter.plot_violins`, `seaborn/categorical.py:line 2310`, `seaborn/categorical.py:line 2451`, `seaborn/categorical.py:line 2731`, `seaborn/distributions.py:_DistributionPlotter._artist_kws`, `seaborn/distributions.py:_DistributionPlotter.plot_univariate_density`, `seaborn/distributions.py:kdeplot`, `seaborn/regression.py:lmplot`, `seaborn/relational.py:_LinePlotter.plot` and 8 more.
 Changed import-time values: `seaborn._compat:MarkerStyle`, `seaborn._compat:scale_factory`, `seaborn._compat:set_scale_obj`, `seaborn._core.plot:Nominal`, `seaborn._core.plot:_version_predates`, `seaborn._core.plot:set_scale_obj`, `seaborn._core.properties:MarkerPattern`, `seaborn._core.properties:MarkerStyle`, `seaborn._marks.bar:_version_predates`, `seaborn._statistics:WeightedAggregator.__call__`, `seaborn._statistics:WeightedAggregator.__init__`, `seaborn._statistics:WeightedAggregator.__mro__`, `seaborn._statistics:_normal_quantile_func`, `seaborn.categorical:MarkerStyle`, `seaborn.categorical:_categorical_docs`, `seaborn.categorical:_normalize_kwargs`, `seaborn.distributions:_normalize_kwargs`, `seaborn.relational:_normalize_kwargs`, `seaborn.relational:_param_docs`, `seaborn.utils:_normal_quantile_func`, `seaborn.utils:_normalize_kwargs`.
 
@@ -794,7 +794,7 @@ no tests collected, 1 error in 1.27s
 #### 1156555fcc63 (parent ff3e1d23e3)
 
 Missed: NameRTS 1, testmon 2.
-ValueRTS v2.5.1: 1701 selected; it selected 0 of the 2 missed tests.
+ValueRTS v2.5.1: 1701 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 2 missed tests; **ValueRTS missed** `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`.
 Changed functions: `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:_AutodocAttrGetter`, `sphinx/ext/autodoc/directive.py:DocumenterBridge`, `sphinx/ext/autodoc/directive.py:AutodocDirective`, `sphinx/ext/autosummary/__init__.py:Autosummary`.
 Changed import-time values: `sphinx.ext.autodoc._documenters:Documenter.get_attr`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__call__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__delattr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__init__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__mro__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__repr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__setattr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__slots__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter._attr_getters`, `sphinx.ext.autodoc._documenters:autodoc_attrgetter`, `sphinx.ext.autodoc:autodoc_attrgetter`.
 
@@ -843,7 +843,7 @@ modname = 'fish_licence.halibut', try_reload = False
 #### 465b758a35f6 (parent fdf5411c1c)
 
 Missed: testmon 2.
-ValueRTS v2.5.1: 2338 selected; it selected 1 of the 2 missed tests.
+ValueRTS v2.5.1: 2338 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 2 of the 2 missed tests.
 Changed functions: `sphinx/ext/autodoc/_docstrings.py:_process_docstrings`, `sphinx/ext/autodoc/_documenters.py:Documenter`, `sphinx/ext/autodoc/_documenters.py:FunctionDocumenter`, `sphinx/ext/autodoc/_documenters.py:ClassDocumenter`, `sphinx/ext/autodoc/_documenters.py:ClassDocumenter`, `sphinx/ext/autodoc/_documenters.py:line 152`, `sphinx/ext/autodoc/_documenters.py:line 188`, `sphinx/ext/autodoc/_documenters.py:line 258`, `sphinx/ext/autodoc/_documenters.py:line 512`, `sphinx/ext/autodoc/_documenters.py:line 517`, `sphinx/ext/autodoc/_documenters.py:line 524`, `sphinx/ext/autodoc/_documenters.py:line 527`, `sphinx/ext/autodoc/_documenters.py:line 531`, `sphinx/ext/autodoc/_documenters.py:line 536`, `sphinx/ext/autodoc/_member_finder.py:_gather_members`, `sphinx/ext/autodoc/directive.py:_AutodocAttrGetter`, `sphinx/ext/autodoc/directive.py:_AutodocAttrGetter.__setattr__`, `sphinx/ext/autodoc/directive.py:parse_generated_content`, `sphinx/ext/autosummary/__init__.py:_get_documenter`, `sphinx/ext/autosummary/__init__.py:_get_documenter`, `sphinx/ext/autosummary/__init__.py:Autosummary.get_items`.
 Changed import-time values: `sphinx.ext.autodoc._documenters:Documenter.__init__`, `sphinx.ext.autodoc._documenters:Documenter._assemble_more_content`, `sphinx.ext.autodoc._documenters:Documenter._generate`, `sphinx.ext.autodoc._documenters:Documenter.add_content`, `sphinx.ext.autodoc._documenters:Documenter.add_directive_header`, `sphinx.ext.autodoc._documenters:Documenter.add_line`, `sphinx.ext.autodoc._documenters:ModuleAnalyzer`, `sphinx.ext.autodoc._documenters:NewType`, `sphinx.ext.autodoc._documenters:PycodeError`, `sphinx.ext.autodoc._documenters:StringList`, `sphinx.ext.autodoc._documenters:TypeVar`, `sphinx.ext.autodoc._documenters:_`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__call__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__delattr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__init__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__mro__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__repr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__setattr__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter.__slots__`, `sphinx.ext.autodoc._documenters:_AutodocAttrGetter._attr_getters`, `sphinx.ext.autodoc._documenters:_add_content`, `sphinx.ext.autodoc._documenters:_directive_header_lines`, `sphinx.ext.autodoc._documenters:_docstring_source_name`, `sphinx.ext.autodoc._documenters:_document_members`, `sphinx.ext.autodoc._documenters:_get_render_mode`, `sphinx.ext.autodoc._documenters:_prepare_docstrings`, `sphinx.ext.autodoc._documenters:_process_docstrings`, `sphinx.ext.autodoc._documenters:inspect`, `sphinx.ext.autodoc._documenters:ismock` and 20 more.
 New source files: `sphinx/ext/autodoc/_generate.py`.
@@ -893,7 +893,7 @@ modname = 'fish_licence.halibut', try_reload = False
 #### dcfaa98e8072 (parent 2e8cedb8b6)
 
 Missed: NameRTS 1, testmon 2.
-ValueRTS v2.5.1: 1701 selected; it selected 0 of the 2 missed tests.
+ValueRTS v2.5.1: 1701 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 2 missed tests; **ValueRTS missed** `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`.
 Changed functions: `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:Documenter._load_object_by_name`, `sphinx/ext/autodoc/_documenters.py:Documenter._load_object_by_name`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_directive_header`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_content`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_content`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_content`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_content`, `sphinx/ext/autodoc/_documenters.py:Documenter._get_docstrings`, `sphinx/ext/autodoc/_documenters.py:Documenter._get_docstrings`, `sphinx/ext/autodoc/_documenters.py:Documenter._get_docstrings`, `sphinx/ext/autodoc/_documenters.py:_best_object_type_for_member`, `sphinx/ext/autodoc/_documenters.py:_best_object_type_for_member`, `sphinx/ext/autosummary/__init__.py:Autosummary.get_items`.
 Changed import-time values: `sphinx.ext.autodoc._documenters:AttributeDocumenter.is_function_or_method`, `sphinx.ext.autodoc._documenters:ClassDocumenter.get_canonical_fullname`, `sphinx.ext.autodoc._documenters:ClassLevelDocumenter`, `sphinx.ext.autodoc._documenters:ClassLevelDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:DataDocumenter.__uninitialized_global_variable__`, `sphinx.ext.autodoc._documenters:DocstringSignatureMixin`, `sphinx.ext.autodoc._documenters:DocstringSignatureMixin.__mro__`, `sphinx.ext.autodoc._documenters:Documenter.__uninitialized_global_variable__`, `sphinx.ext.autodoc._documenters:Documenter._call_format_args`, `sphinx.ext.autodoc._documenters:Documenter.check_module`, `sphinx.ext.autodoc._documenters:Documenter.documenters`, `sphinx.ext.autodoc._documenters:Documenter.format_args`, `sphinx.ext.autodoc._documenters:Documenter.format_name`, `sphinx.ext.autodoc._documenters:Documenter.get_real_modname`, `sphinx.ext.autodoc._documenters:Documenter.import_object`, `sphinx.ext.autodoc._documenters:Documenter.parse_name`, `sphinx.ext.autodoc._documenters:Documenter.resolve_name`, `sphinx.ext.autodoc._documenters:ModuleLevelDocumenter`, `sphinx.ext.autodoc._documenters:ModuleLevelDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:_resolve_name`, `sphinx.ext.autodoc:ClassLevelDocumenter`, `sphinx.ext.autodoc:DocstringSignatureMixin`, `sphinx.ext.autodoc:ModuleLevelDocumenter`.
 
@@ -942,7 +942,7 @@ modname = 'fish_licence.halibut', try_reload = False
 #### de745a9eaa2c (parent 7993a8b36a)
 
 Missed: testmon 1.
-ValueRTS v2.5.1: 1702 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.5.1: 1702 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/application.py:Sphinx.add_autodocumenter`, `sphinx/ext/autodoc/__init__.py:setup`, `sphinx/ext/autodoc/_directive_options.py:line 187`, `sphinx/ext/autodoc/directive.py:AutodocDirective.run`, `sphinx/ext/autosummary/generate.py:_underline`, `sphinx/ext/autosummary/generate.py:main`.
 Changed import-time values: `sphinx.ext.autodoc._directive_options:_OPTION_SPECS`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_ASSIGNMENT`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_CLASS_SPECIFIC`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_COMMON`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_DEPRECATED`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_FUNCTION_DEF`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_HAS_MEMBERS`, `sphinx.ext.autodoc._directive_options:_OPTION_SPEC_MODULE_SPECIFIC`, `sphinx.ext.autodoc._documenters:AttributeDocumenter`, `sphinx.ext.autodoc._documenters:AttributeDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:AttributeDocumenter.objtype`, `sphinx.ext.autodoc._documenters:AttributeDocumenter.option_spec`, `sphinx.ext.autodoc._documenters:ClassDocumenter`, `sphinx.ext.autodoc._documenters:ClassDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:ClassDocumenter.objtype`, `sphinx.ext.autodoc._documenters:ClassDocumenter.option_spec`, `sphinx.ext.autodoc._documenters:DataDocumenter`, `sphinx.ext.autodoc._documenters:DataDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:DataDocumenter.objtype`, `sphinx.ext.autodoc._documenters:DataDocumenter.option_spec`, `sphinx.ext.autodoc._documenters:DecoratorDocumenter`, `sphinx.ext.autodoc._documenters:DecoratorDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:DecoratorDocumenter.objtype`, `sphinx.ext.autodoc._documenters:Documenter.objtype`, `sphinx.ext.autodoc._documenters:Documenter.option_spec`, `sphinx.ext.autodoc._documenters:Documenter.titles_allowed`, `sphinx.ext.autodoc._documenters:ExceptionDocumenter`, `sphinx.ext.autodoc._documenters:ExceptionDocumenter.__mro__`, `sphinx.ext.autodoc._documenters:ExceptionDocumenter.objtype`, `sphinx.ext.autodoc._documenters:FunctionDocumenter` and 39 more.
 
@@ -972,7 +972,7 @@ no tests collected, 1 error in 0.06s
 #### e3175f44778c (parent f7b98a03c6)
 
 Missed: testmon 1.
-ValueRTS v2.5.1: 287 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.5.1: 287 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/ext/autodoc/_docstrings.py:_process_docstrings`, `sphinx/ext/autodoc/importer.py:line 37`, `sphinx/ext/autodoc/importer.py:line 57`, `sphinx/ext/autodoc/importer.py:line 70`, `sphinx/ext/autodoc/importer.py:line 74`, `sphinx/ext/autodoc/importer.py:line 85`, `sphinx/ext/autodoc/importer.py:line 129`, `sphinx/ext/autodoc/importer.py:line 152`, `sphinx/ext/autodoc/importer.py:line 165`, `sphinx/ext/autodoc/importer.py:line 175`, `sphinx/ext/autodoc/importer.py:line 189`, `sphinx/ext/autodoc/importer.py:line 283`, `sphinx/ext/autodoc/importer.py:line 331`, `sphinx/ext/autodoc/importer.py:line 354`, `sphinx/ext/autodoc/importer.py:line 397`, `sphinx/ext/autodoc/importer.py:line 407`, `sphinx/ext/autodoc/importer.py:line 428`, `sphinx/ext/autodoc/importer.py:line 448`, `sphinx/ext/autosummary/__init__.py:_import_by_name`, `sphinx/ext/autosummary/generate.py:_get_modules`.
 Changed import-time values: `sphinx.ext.autodoc._loader:_import_object`, `sphinx.ext.autodoc:importer`, `sphinx.ext.autosummary.generate:import_module`, `sphinx.ext.autosummary:import_module`.
 New source files: `sphinx/ext/autodoc/_importer.py`.
@@ -1003,7 +1003,7 @@ no tests collected, 1 error in 0.05s
 #### f7b98a03c631 (parent 796a5722e0)
 
 Missed: testmon 13.
-ValueRTS v2.5.1: 965 selected; it selected 0 of the 13 missed tests.
+ValueRTS v2.5.1: 965 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 13 of the 13 missed tests.
 Changed functions: `sphinx/ext/autodoc/importer.py:_import_object`, `sphinx/ext/autodoc/importer.py:line 464`, `sphinx/ext/autodoc/importer.py:line 475`.
 Changed import-time values: `sphinx.ext.autodoc._member_finder:_load_object_by_name`, `sphinx.ext.autodoc.directive:_load_object_by_name`, `sphinx.ext.autodoc.importer:NewType`, `sphinx.ext.autodoc.importer:Parameter`, `sphinx.ext.autodoc.importer:SLOTS_ATTR`, `sphinx.ext.autodoc.importer:SimpleNamespace`, `sphinx.ext.autodoc.importer:TypeVar`, `sphinx.ext.autodoc.importer:_AssignStatementProperties`, `sphinx.ext.autodoc.importer:_ClassDefProperties`, `sphinx.ext.autodoc.importer:_FunctionDefProperties`, `sphinx.ext.autodoc.importer:_ItemProperties`, `sphinx.ext.autodoc.importer:_ModuleProperties`, `sphinx.ext.autodoc.importer:_TypeStatementProperties`, `sphinx.ext.autodoc.importer:_docstring_lines_for_props`, `sphinx.ext.autodoc.importer:_ensure_annotations_from_type_comments`, `sphinx.ext.autodoc.importer:_format_signatures`, `sphinx.ext.autodoc.importer:_get_docstring_lines`, `sphinx.ext.autodoc.importer:_hide_value_re`, `sphinx.ext.autodoc.importer:_is_slots_attribute`, `sphinx.ext.autodoc.importer:_load_object_by_name`, `sphinx.ext.autodoc.importer:_parse_name`, `sphinx.ext.autodoc.importer:_update_annotations_using_type_comments`, `sphinx.ext.autodoc.importer:re`, `sphinx.ext.autodoc.importer:restify`, `sphinx.ext.autodoc.importer:stringify_annotation`, `sphinx.ext.autosummary:_load_object_by_name`.
 New source files: `sphinx/ext/autodoc/_loader.py`.
@@ -1034,7 +1034,7 @@ no tests collected, 1 error in 0.13s
 #### fdf5411c1c32 (parent 6083b5a550)
 
 Missed: NameRTS 1, testmon 12.
-ValueRTS v2.5.1: 946 selected; it selected 0 of the 12 missed tests.
+ValueRTS v2.5.1: 946 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 11 of the 12 missed tests; **ValueRTS missed** `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`.
 Changed functions: `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:Documenter.__init__`, `sphinx/ext/autodoc/_documenters.py:Documenter.add_directive_header`, `sphinx/ext/autodoc/_documenters.py:Documenter._assemble_more_content`, `sphinx/ext/autodoc/_member_finder.py:_document_members`, `sphinx/ext/autodoc/_member_finder.py:_document_members`, `sphinx/ext/autodoc/_member_finder.py:_best_object_type_for_member`, `sphinx/ext/autodoc/directive.py:process_documenter_options`, `sphinx/ext/autodoc/directive.py:AutodocDirective.run`, `sphinx/ext/autosummary/__init__.py:Autosummary.run`, `sphinx/ext/autosummary/__init__.py:Autosummary.get_items`, `sphinx/ext/autosummary/__init__.py:Autosummary.get_items`.
 Changed import-time values: `sphinx.ext.autodoc.directive:DocumenterBridge`, `sphinx.ext.autodoc.directive:DocumenterBridge.__init__`, `sphinx.ext.autodoc.directive:DocumenterBridge.__mro__`, `sphinx.ext.autosummary:Autosummary.create_documenter`, `sphinx.ext.autosummary:DocumenterBridge`.
 
@@ -1085,7 +1085,7 @@ modname = 'fish_licence.halibut', try_reload = False
 #### 5cc5ef046e82 (parent db3931c8ba)
 
 Missed: testmon 1.
-ValueRTS v2.3: 36 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 36 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `sqlglot.dialects.drill:Drill.BYTE_STRINGS_SUPPORT_ESCAPED_SEQUENCES`, `sqlglot.dialects.drill:Drill.ESCAPED_SEQUENCES`, `sqlglot.dialects.drill:Drill.STRINGS_SUPPORT_ESCAPED_SEQUENCES`, `sqlglot.dialects.drill:Drill.Tokenizer.BYTE_STRING_ESCAPES`, `sqlglot.dialects.drill:Drill.Tokenizer.STRING_ESCAPES`, `sqlglot.dialects.drill:Drill.Tokenizer._BYTE_STRING_ESCAPES`, `sqlglot.dialects.drill:Drill.Tokenizer._STRING_ESCAPES`, `sqlglot.dialects.drill:Drill.UNESCAPED_SEQUENCES`, `sqlglot.generators.drill:DrillGenerator.bytestring_sql`.
 
@@ -1107,7 +1107,7 @@ E   + '\\\\a'
 #### cb5d8da1bac8 (parent 03f96df1d3)
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 26 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 26 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sqlglot/generators/duckdb.py:DuckDBGenerator.regexpcount_sql`, `sqlglot/generators/duckdb.py:DuckDBGenerator.regexpinstr_sql`.
 Changed import-time values: none.
 
@@ -1129,7 +1129,7 @@ E   ?                  +++++++++++
 #### f5dd70bff7eb (parent e1e0d2e52f)
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 1095 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 1095 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sqlglot/generator.py:Generator.havingmax_sql`, `sqlglot/generator.py:Generator._truncated_div_sql`, `sqlglot/generators/postgres.py:PostgresGenerator.cast_sql`.
 Changed import-time values: `sqlglot.executor.context:ENV`, `sqlglot.executor.env:ENV`, `sqlglot.executor.python:ENV`, `sqlglot.generator:Generator.CAST_TO_INT_ROUNDS`, `sqlglot.generator:Generator.SAFE_INT_DIVISION`, `sqlglot.generator:Generator._truncated_div_sql`, `sqlglot.generators.bigquery:BigQueryGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.doris:DorisGenerator.TRANSFORMS`, `sqlglot.generators.dremio:DremioGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.drill:DrillGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.duckdb:DuckDBGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.duckdb:DuckDBGenerator.SAFE_INT_DIVISION`, `sqlglot.generators.materialize:MaterializeGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.materialize:MaterializeGenerator.TRANSFORMS`, `sqlglot.generators.mysql:MySQLGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.mysql:MySQLGenerator.TRANSFORMS`, `sqlglot.generators.oracle:OracleGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.presto:PrestoGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.redshift:RedshiftGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.redshift:RedshiftGenerator.TRANSFORMS`, `sqlglot.generators.risingwave:RisingWaveGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.risingwave:RisingWaveGenerator.TRANSFORMS`, `sqlglot.generators.singlestore:SingleStoreGenerator.TRANSFORMS`, `sqlglot.generators.snowflake:SnowflakeGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.starrocks:StarRocksGenerator.CAST_TO_INT_ROUNDS`, `sqlglot.generators.starrocks:StarRocksGenerator.TRANSFORMS`.
 
@@ -1158,7 +1158,7 @@ self = <tests.test_build.TestBuild testMethod=test_build>
 #### 4a092029634b (parent c9ae67e421)
 
 Missed: testmon 1.
-ValueRTS v2.3: 11 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 11 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:qs_factor`.
 Changed import-time values: `sympy.ntheory.qs:_initialize_first_polynomial`, `sympy.ntheory.qs:_initialize_ith_poly`.
 
@@ -1189,7 +1189,7 @@ Traceback (most recent call last):
 #### 8fcd3ac17435 (parent 93dae60ec5)
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 20 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 20 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sympy/physics/units/util.py:convert_to`.
 Changed import-time values: none.
 
@@ -1220,7 +1220,7 @@ Traceback (most recent call last):
 #### d5d4d8e4ddf2 (parent c9ae67e421)
 
 Missed: testmon 1.
-ValueRTS v2.3: 11 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 11 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:qs_factor`.
 Changed import-time values: `sympy.ntheory.qs:_initialize_first_polynomial`, `sympy.ntheory.qs:_initialize_ith_poly`.
 
@@ -1255,7 +1255,7 @@ Traceback (most recent call last):
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 952.
-ValueRTS v2.3: 982 selected; it selected 952 of the 952 missed tests.
+ValueRTS v2.3: 982 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 952 of the 952 missed tests.
 Changed functions: `xarray/core/common.py:DataWithCoords.rolling`, `xarray/core/weighted.py:line 71`, `xarray/core/weighted.py:line 75`, `xarray/core/weighted.py:line 79`, `xarray/core/weighted.py:line 112`, `xarray/core/weighted.py:line 137`, `xarray/core/weighted.py:line 152`, `xarray/core/weighted.py:line 162`, `xarray/core/weighted.py:line 176`, `xarray/core/weighted.py:line 180`, `xarray/core/weighted.py:line 190`, `xarray/core/weighted.py:line 201`, `xarray/core/weighted.py:line 212`, `xarray/core/weighted.py:line 221`, `xarray/core/weighted.py:line 236`, `xarray/core/weighted.py:line 241`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.common:DataWithCoords.weighted`, `xarray.core.dataarray:DataArray._weighted_cls`, `xarray.core.dataarray:weighted`, `xarray.core.dataset:Dataset._weighted_cls`, `xarray.core.dataset:weighted`, `xarray.core:weighted`.
 
@@ -19351,7 +19351,7 @@ xarray/tests/test_weighted.py:29:
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: testmon 1.
-ValueRTS v2.3: 214 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 214 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/core/dataarray.py:DataArray.interpolate_na`, `xarray/core/dataset.py:Dataset.interpolate_na`, `xarray/core/missing.py:BaseInterpolator`, `xarray/core/missing.py:get_clean_interp_index`, `xarray/core/missing.py:func_interpolate_na`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.missing:Hashable`, `xarray.core.missing:Number`, `xarray.core.missing:Union`, `xarray.core.missing:_get_nan_block_lengths`, `xarray.core.missing:ones_like`.
 
@@ -19382,7 +19382,7 @@ E   ImportError: cannot import name '_get_nan_block_lengths' from 'xarray.core.m
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: testmon 1.
-ValueRTS v2.3: 935 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 935 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/coding/cftimeindex.py:CFTimeIndex.__sub__`, `xarray/core/dataarray.py:DataArray.interpolate_na`, `xarray/core/dataset.py:Dataset.interpolate_na`, `xarray/core/duck_array_ops.py:datetime_to_numeric`, `xarray/core/duck_array_ops.py:mean`, `xarray/core/duck_array_ops.py:line 476`, `xarray/core/duck_array_ops.py:first`, `xarray/core/duck_array_ops.py:last`, `xarray/core/missing.py:get_clean_interp_index`, `xarray/core/missing.py:interp_na`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.dataarray:datetime`, `xarray.core.dataset:datetime`, `xarray.core.duck_array_ops:np_timedelta64_to_float`, `xarray.core.duck_array_ops:pd_timedelta_to_float`, `xarray.core.duck_array_ops:py_timedelta_to_float`, `xarray.core.duck_array_ops:timedelta_to_numeric`, `xarray.core.missing:datetime_to_numeric`, `xarray.core.missing:dt`, `xarray.core.missing:timedelta_to_numeric`.
 
@@ -19413,7 +19413,7 @@ E   ImportError: cannot import name 'py_timedelta_to_float' from 'xarray.core.du
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 2435 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 2435 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/core/computation.py:line 1311`, `xarray/core/dask_array_ops.py:line 100`, `xarray/core/dataarray.py:DataArray.pad`, `xarray/core/dataset.py:Dataset.pad`, `xarray/core/duck_array_ops.py:line 602`, `xarray/core/nputils.py:line 223`, `xarray/core/nputils.py:line 231`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.computation:polyval`, `xarray.core.dask_array_ops:least_squares`, `xarray.core.dataarray:DataArray.polyfit`, `xarray.core.dataset:Dataset.polyfit`, `xarray.core.dataset:get_clean_interp_index`, `xarray.core.duck_array_ops:least_squares`, `xarray.core.nputils:_nanpolyfit_1d`, `xarray.core.nputils:least_squares`, `xarray:polyval`.
 
@@ -19444,7 +19444,7 @@ xarray/__init__.py:1
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 2975 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 2975 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/core/dataarray.py:DataArray`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.dataarray:DataArray.__iadd__`, `xarray.core.dataarray:DataArray.__iand__`, `xarray.core.dataarray:DataArray.__ifloordiv__`, `xarray.core.dataarray:DataArray.__imod__`, `xarray.core.dataarray:DataArray.__imul__`, `xarray.core.dataarray:DataArray.__ior__`, `xarray.core.dataarray:DataArray.__ipow__`, `xarray.core.dataarray:DataArray.__isub__`, `xarray.core.dataarray:DataArray.__itruediv__`, `xarray.core.dataarray:DataArray.__ixor__`, `xarray.core.dataarray:MergeError`.
 
@@ -19471,7 +19471,7 @@ xarray/core/dataarray.py:2666: in func
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: testmon 2.
-ValueRTS v2.3: 4552 selected; it selected 0 of the 2 missed tests.
+ValueRTS v2.3: 4552 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 2 missed tests; **ValueRTS missed** `xarray/tests/test_missing.py`.
 Changed functions: `xarray/coding/cftime_offsets.py:line 582`, `xarray/coding/cftime_offsets.py:line 585`, `xarray/coding/cftime_offsets.py:line 592`, `xarray/coding/cftime_offsets.py:line 595`, `xarray/coding/times.py:decode_cf_datetime`, `xarray/coding/times.py:_infer_time_units_from_diff`, `xarray/coding/times.py:line 287`, `xarray/coding/times.py:infer_calendar_name`, `xarray/coding/times.py:format_cftime_datetime`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.coding.cftime_offsets:Microsecond`, `xarray.coding.cftime_offsets:Microsecond.__apply__`, `xarray.coding.cftime_offsets:Microsecond.__mro__`, `xarray.coding.cftime_offsets:Microsecond._freq`, `xarray.coding.cftime_offsets:Microsecond.as_timedelta`, `xarray.coding.cftime_offsets:Millisecond`, `xarray.coding.cftime_offsets:Millisecond.__apply__`, `xarray.coding.cftime_offsets:Millisecond.__mro__`, `xarray.coding.cftime_offsets:Millisecond._freq`, `xarray.coding.cftime_offsets:Millisecond.as_timedelta`, `xarray.coding.cftime_offsets:_FREQUENCIES`, `xarray.coding.cftime_offsets:_FREQUENCY_CONDITION`, `xarray.coding.cftime_offsets:_PATTERN`, `xarray.coding.times:_NETCDF_TIME_UNITS_CFTIME`, `xarray.coding.times:_NETCDF_TIME_UNITS_NUMPY` and 4 more.
 
@@ -19502,7 +19502,7 @@ xarray/__init__.py:1
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 3.
-ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); it selected 3 of the 3 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 3 of the 3 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -19562,7 +19562,7 @@ E       AttributeError: module 'xarray.core.utils' has no attribute 'maybe_coerc
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: testmon 2.
-ValueRTS v2.3: 1597 selected; it selected 1 of the 2 missed tests.
+ValueRTS v2.3: 1597 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 2 missed tests; **ValueRTS missed** `xarray/tests/test_duck_array_ops.py::test_docs`.
 Changed functions: `xarray/core/nanops.py:_maybe_null_out`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.dtypes:NAT_TYPES`, `xarray.core.nanops:where`, `xarray.core.ops:_MINCOUNT_DOCSTRING`.
 
@@ -19607,7 +19607,7 @@ def test_docs():
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 84.
-ValueRTS v2.3: 1170 selected; it selected 84 of the 84 missed tests.
+ValueRTS v2.3: 1170 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 84 of the 84 missed tests.
 Changed functions: `xarray/core/rolling.py:DataArrayCoarsen`, `xarray/core/rolling.py:DatasetCoarsen`, `xarray/core/rolling.py:DatasetCoarsen._reduce_method.wrapped_func`, `xarray/core/rolling.py:line 956`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.rolling:DataArrayCoarsen.reduce`, `xarray.core.rolling:DatasetCoarsen.reduce`.
 
@@ -21211,7 +21211,7 @@ window = 4, name = 'var'
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 1170 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1170 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/core/dask_array_ops.py:line 56`, `xarray/core/duck_array_ops.py:line 636`, `xarray/core/missing.py:_bfill`, `xarray/core/missing.py:line 402`, `xarray/core/missing.py:ffill`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.dask_array_ops:push`, `xarray.core.duck_array_ops:push`, `xarray.core.missing:push`.
 
@@ -21242,7 +21242,7 @@ xarray/__init__.py:1
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 2, testmon 5.
-ValueRTS v2.3: 7297 selected; it selected 0 of the 5 missed tests.
+ValueRTS v2.3: 7297 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 5 of the 5 missed tests.
 Changed functions: `xarray/coding/calendar_ops.py:line 23`, `xarray/coding/calendar_ops.py:line 33`, `xarray/coding/calendar_ops.py:line 217`, `xarray/coding/calendar_ops.py:line 230`, `xarray/coding/calendar_ops.py:line 258`, `xarray/coding/calendar_ops.py:line 286`, `xarray/coding/cftime_offsets.py:get_date_type`, `xarray/coding/cftime_offsets.py:to_cftime_datetime`, `xarray/coding/cftime_offsets.py:line 1026`, `xarray/coding/cftime_offsets.py:line 1121`, `xarray/coding/times.py:_netcdf_to_numpy_timeunit`, `xarray/coding/times.py:infer_datetime_units`, `xarray/coding/times.py:line 408`, `xarray/coding/times.py:encode_cf_datetime`, `xarray/coding/times.py:encode_cf_datetime`, `xarray/coding/times.py:CFDatetimeCoder.encode`, `xarray/core/accessor_dt.py:TimedeltaAccessor`, `xarray/core/dataarray.py:DataArray`, `xarray/core/dataarray.py:line 4784`, `xarray/core/dataset.py:line 7736`, `xarray/core/dataset.py:line 7859`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.coding.cftime_offsets:_contains_datetime_like_objects`, `xarray.coding.cftime_offsets:_is_standard_calendar`, `xarray.coding.cftime_offsets:_should_cftime_be_used`, `xarray.coding.cftime_offsets:convert_time_or_go_back`, `xarray.coding.cftime_offsets:date_range`, `xarray.coding.cftime_offsets:date_range_like`, `xarray.coding.cftime_offsets:datetime`, `xarray.coding.cftime_offsets:is_np_datetime_like`, `xarray.coding.cftime_offsets:pd`, `xarray.coding.times:_is_numpy_compatible_time_range`, `xarray.coding.times:_should_cftime_be_used`, `xarray.coding.times:convert_time_or_go_back`, `xarray.coding.times:convert_times`, `xarray.coding.times:is_duck_dask_array`, `xarray.coding.times:is_np_datetime_like` and 15 more.
 
@@ -21273,7 +21273,7 @@ E   ModuleNotFoundError: No module named 'xarray.coding.calendar_ops'
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: NameRTS 14.
-ValueRTS v2.3: 270 selected; it selected 14 of the 14 missed tests.
+ValueRTS v2.3: 270 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 14 of the 14 missed tests.
 Changed functions: `xarray/core/computation.py:dot`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.computation:cross`, `xarray:cross`.
 
@@ -21547,7 +21547,7 @@ ae = [1, 0, 2], be = [4, 5, 6], dim = 'cartesian', axis = -1, use_dask = True
 #### pydata__xarr, excluded by the inclusion rule
 
 Missed: testmon 1.
-ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); it selected 1 of the 1 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -21578,7 +21578,7 @@ E   ModuleNotFoundError: No module named 'xarray.core.daskmanager'
 #### pydata__xarr, included
 
 Missed: testmon 1.
-ValueRTS v2.3: 7780 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 7780 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `xarray/core/dataarray.py:DataArray.to_index`, `xarray/core/indexes.py:_sanitize_slice_element`, `xarray/core/indexes.py:_sanitize_slice_element`, `xarray/core/indexes.py:PandasIndex.from_variables`, `xarray/core/indexes.py:PandasMultiIndex.unstack`, `xarray/core/indexing.py:PandasIndexingAdapter`, `xarray/core/variable.py:Variable.to_index`, `xarray/core/variable.py:IndexVariable.to_index_variable`, `xarray/core/variable.py:IndexVariable.to_index`, `xarray/core/variable.py:IndexVariable.level_names`.
 Changed import-time values: `xarray.backends.cfgrib_:ECCODES_LOCK`, `xarray.backends.h5netcdf_:HDF5_LOCK`, `xarray.backends.locks:HDF5_LOCK`, `xarray.backends.locks:NETCDFC_LOCK`, `xarray.backends.netCDF4_:HDF5_LOCK`, `xarray.backends.netCDF4_:NETCDF4_PYTHON_LOCK`, `xarray.backends.netCDF4_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:HDF5_LOCK`, `xarray.backends.pseudonetcdf_:NETCDFC_LOCK`, `xarray.backends.pseudonetcdf_:PNETCDF_LOCK`, `xarray.backends.pynio_:HDF5_LOCK`, `xarray.backends.pynio_:NCL_LOCK`, `xarray.backends.pynio_:NETCDFC_LOCK`, `xarray.backends.pynio_:PYNIO_LOCK`, `xarray.backends.rasterio_:RASTERIO_LOCK`, `xarray.core.alignment:safe_cast_to_index`, `xarray.core.dataarray:DataArray._to_index`, `xarray.core.groupby:safe_cast_to_index`, `xarray.core.indexes:_maybe_cast_to_cftimeindex`, `xarray.core.indexes:safe_cast_to_index`, `xarray.core.variable:IndexVariable._to_index`, `xarray.core.variable:Variable._to_index`.
 
@@ -21611,7 +21611,7 @@ E   ImportError: cannot import name 'safe_cast_to_index' from 'xarray.core.index
 #### pylint-dev__, included
 
 Missed: testmon 1.
-ValueRTS v2.3: 1184 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1184 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pylint/__pkginfo__.py:line 13`.
 Changed import-time values: `pylint.__pkginfo__:Tuple`, `pylint.__pkginfo__:get_numversion_from_version`, `pylint.__pkginfo__:numversion`, `pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`.
 
@@ -21642,7 +21642,7 @@ pylint/__pkginfo__.py:4
 #### pylint-dev__, included
 
 Missed: testmon 1.
-ValueRTS v2.3: the full suite (your edited functions run in 91% of the test time); it selected 1 of the 1 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 91% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -21673,7 +21673,7 @@ pylint/__pkginfo__.py:5
 #### pylint-dev__, included
 
 Missed: testmon 3.
-ValueRTS v2.3: 1272 selected; it selected 0 of the 3 missed tests.
+ValueRTS v2.3: 1272 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 3 of the 3 missed tests.
 Changed functions: `pylint/pyreverse/diagrams.py:ClassDiagram.class_names`, `pylint/pyreverse/inspector.py:Linker.visit_assignname`, `pylint/pyreverse/inspector.py:Linker.visit_assignname`, `pylint/pyreverse/utils.py:line 221`, `pylint/pyreverse/utils.py:line 230`, `pylint/pyreverse/utils.py:line 265`, `pylint/pyreverse/writer.py:DotWriter.get_values`.
 Changed import-time values: `pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`, `pylint.pyreverse.utils:Optional`, `pylint.pyreverse.utils:Union`, `pylint.pyreverse.utils:astroid`, `pylint.pyreverse.utils:get_annotation`, `pylint.pyreverse.utils:get_annotation_label`, `pylint.pyreverse.utils:infer_node`, `pylint.pyreverse.writer:get_annotation_label`.
 
@@ -21704,7 +21704,7 @@ E   ImportError: cannot import name 'get_annotation' from 'pylint.pyreverse.util
 #### pylint-dev__, included
 
 Missed: testmon 1.
-ValueRTS v2.3: 1247 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1247 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pylint/checkers/variables.py:VariablesChecker._store_type_annotation_node`.
 Changed import-time values: `pylint.config:PYLINTRC`, `pylint.constants:IS_PYPY`, `pylint.constants:platform`, `pylint.lint.pylinter:MANAGER`.
 
@@ -21735,7 +21735,7 @@ E   ImportError: cannot import name 'IS_PYPY' from 'pylint.constants' (/home/thn
 #### pylint-dev__, included
 
 Missed: EkstaP 1.
-ValueRTS v2.3: 1163 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 1163 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pylint/extensions/docparams.py:DocstringParameterChecker.check_arguments_in_docstring`.
 Changed import-time values: `pylint.config:PYLINTRC`, `pylint.extensions._check_docs_utils:GoogleDocstring.re_param_line`, `pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line`, `pylint.extensions._check_docs_utils:SphinxDocstring.re_param_raw`, `pylint.lint.pylinter:MANAGER`.
 
@@ -21762,7 +21762,7 @@ E        122: missing-param-doc
 #### pylint-dev__, excluded by the inclusion rule
 
 Missed: testmon 1.
-ValueRTS v2.3: 1161 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1161 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: `pylint.checkers.unsupported_version:UnsupportedVersionChecker.msgs`, `pylint.config:PYLINTRC`, `pylint.constants:DELETED_MESSAGES`, `pylint.constants:DELETED_MSGID_PREFIXES`, `pylint.constants:DeletedMessage`, `pylint.constants:DeletedMessage.__getnewargs__`, `pylint.constants:DeletedMessage.__match_args__`, `pylint.constants:DeletedMessage.__mro__`, `pylint.constants:DeletedMessage.__new__`, `pylint.constants:DeletedMessage.__orig_bases__`, `pylint.constants:DeletedMessage.__repr__`, `pylint.constants:DeletedMessage.__slots__`, `pylint.constants:DeletedMessage._asdict`, `pylint.constants:DeletedMessage._field_defaults`, `pylint.constants:DeletedMessage._fields`, `pylint.constants:DeletedMessage._make`, `pylint.constants:DeletedMessage._replace`, `pylint.constants:DeletedMessage.msgid`, `pylint.constants:DeletedMessage.old_names`, `pylint.constants:DeletedMessage.symbol`, `pylint.constants:List`, `pylint.constants:NamedTuple`, `pylint.constants:Tuple`, `pylint.lint.pylinter:MANAGER`.
 
@@ -21793,7 +21793,7 @@ E   ImportError: cannot import name 'DELETED_MESSAGES' from 'pylint.constants' (
 #### pylint-dev__, excluded by the inclusion rule
 
 Missed: NameRTS 1.
-ValueRTS v2.3: the full suite (your edited functions run in 92% of the test time); it selected 1 of the 1 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 92% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -21817,7 +21817,7 @@ tests/checkers/unittest_base_checker.py:88: AssertionError
 #### pylint-dev__, excluded by the inclusion rule
 
 Missed: NameRTS 1, testmon 1.
-ValueRTS v2.3: 1245 selected; it selected 0 of the 1 missed tests.
+ValueRTS v2.3: 1245 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pylint/checkers/utils.py:check_messages.store_messages`, `pylint/checkers/utils.py:UnsupportedFormatCharacter.__init__`.
 Changed import-time values: `pylint.checkers.utils:AstCallback`, `pylint.checkers.utils:BaseChecker`, `pylint.checkers.utils:Callable`, `pylint.checkers.utils:CheckerT`, `pylint.checkers.utils:only_required_for_messages`, `pylint.config.environment_variable:PYLINTRC`, `pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`.
 
@@ -21848,7 +21848,7 @@ E   ImportError: cannot import name 'only_required_for_messages' from 'pylint.ch
 #### pylint-dev__, included
 
 Missed: testmon 2.
-ValueRTS v2.3: the full suite (your edited functions run in 91% of the test time); it selected 2 of the 2 missed tests.
+ValueRTS v2.3: the full suite (your edited functions run in 91% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 2 of the 2 missed tests.
 Changed functions: none.
 Changed import-time values: none.
 
@@ -21879,7 +21879,7 @@ no tests collected, 1 error in 0.03s
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 1367 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 1367 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/util/inspect.py:line 490`, `sphinx/util/inspect.py:TypeAliasModule`.
 Changed import-time values: `sphinx.builders.gettext:timestamp`, `sphinx.util.inspect:TypeAliasForwardRef.__hash__`, `sphinx.util.inspect:TypeAliasForwardRef.__repr__`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret`.
 
@@ -21902,7 +21902,7 @@ tests/test_util_inspect.py:21: AssertionError
 #### sphinx-doc__, included
 
 Missed: NameRTS 7.
-ValueRTS v2.3: 40 selected; it selected 7 of the 7 missed tests.
+ValueRTS v2.3: 40 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 7 of the 7 missed tests.
 Changed functions: `sphinx/pycode/ast.py:_UnparseVisitor.visit_BinOp`, `sphinx/pycode/ast.py:_UnparseVisitor.visit_Tuple`.
 Changed import-time values: none.
 
@@ -22043,7 +22043,7 @@ source = '~1', expected = '~1'
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 629 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 629 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/transforms/i18n.py:Locale.apply`.
 Changed import-time values: `sphinx.builders.gettext:local_time`, `sphinx.builders.gettext:timestamp`, `sphinx.builders.gettext:utc_time`, `sphinx.writers.texinfo:TEMPLATE`.
 
@@ -22070,7 +22070,7 @@ app = <SphinxTestApp buildername='html'>
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 1605 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 1605 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/builders/linkcheck.py:HyperlinkAvailabilityCheckWorker.__init__`, `sphinx/builders/linkcheck.py:HyperlinkAvailabilityCheckWorker.run`, `sphinx/builders/linkcheck.py:HyperlinkAvailabilityCheckWorker._check_uri`, `sphinx/builders/linkcheck.py:HyperlinkAvailabilityCheckWorker._check_uri`, `sphinx/util/requests.py:_get_tls_cacert`, `sphinx/util/requests.py:line 40`, `sphinx/util/requests.py:get`.
 Changed import-time values: `sphinx.builders.gettext:local_time`, `sphinx.builders.gettext:timestamp`, `sphinx.builders.gettext:utc_time`, `sphinx.builders.linkcheck:HyperlinkAvailabilityCheckWorker._retrieval_methods`, `sphinx.util.requests:_Session`, `sphinx.util.requests:_Session.__mro__`, `sphinx.util.requests:_Session.request`, `sphinx.writers.texinfo:TEMPLATE`.
 
@@ -22096,7 +22096,7 @@ tests/test_build_linkcheck.py:107: AssertionError
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 32 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 32 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/builders/linkcheck.py:HyperlinkAvailabilityCheckWorker._check_uri`.
 Changed import-time values: none.
 
@@ -22123,7 +22123,7 @@ app = <SphinxTestApp buildername='linkcheck'>
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 1332 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 1332 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/ext/autodoc/mock.py:_MockObject.__init__`, `sphinx/ext/autodoc/mock.py:_make_subclass`.
 Changed import-time values: `sphinx.builders.gettext:timestamp`, `sphinx.ext.autodoc.mock:_MockObject.__name__`, `sphinx.writers.texinfo:TEMPLATE`, `sphinx:ret`.
 
@@ -22149,7 +22149,7 @@ tests/test_util_typing.py:177: AssertionError
 #### sphinx-doc__, included
 
 Missed: NameRTS 1.
-ValueRTS v2.3: 186 selected; it selected 1 of the 1 missed tests.
+ValueRTS v2.3: 186 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `sphinx/pycode/parser.py:VariableCommentPicker.get_self`.
 Changed import-time values: none.
 
