@@ -149,3 +149,17 @@ groups have: loading `testing/conftest.py` raises `DeprecationWarning: ast.Str i
 Python 3.14`, which the project's own `filterwarnings = ["error", ...]` (pyproject.toml) turns into an error. So adding
 `py` alone would not bring the 15 instances in; the second cause is Python 3.12, as for the other pytest groups above.
 The entry "not Python 3.12" in the table above holds for the first failure only.
+
+## B1: workers and recording processes per project (2026-12-03)
+
+A worker is a lane over different pairs; each pair's map is recorded with PROVISO_WORKERS / workers processes (one
+test file per forked process, so the number changes how many files record at once, not what a file records).
+
+| Project | Workers | Recording processes in all (PROVISO_WORKERS) | Per map | Proviso |
+|---|---|---|---|---|
+| sqlglot, pygments, datasette, loguru, pvlib, pylint, seaborn, sympy | 3 | 12 | 4 | v2.3.2 |
+| sphinx, xarray, dask | 3 | 12 | 4 | v2.5.1 |
+| sqlalchemy, first run (2026-12-02, ended by the OOM killer, no rows) | 3 | 12 | 4 | v2.5.1 |
+| sqlalchemy, from 2026-12-03 01:42Z | 2 (1 if unit b1 passes 20 GB on the first 3 pairs) | 8 (4) | 4 | v2.5.1 |
+
+sqlalchemy's memory: results/b1/SQLALCHEMY_OOM.md.
