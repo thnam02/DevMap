@@ -4,7 +4,7 @@
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
-Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 271. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
+Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 7. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **Suite limit** (seconds per suite run; rows written before the field existed ran at 1800 s): mwaskom__seaborn 1800 s; pallets__flask 1800 s; pydata__xarray 1800 s; pylint-dev__pylint 1800 s; pytest-dev__pytest 1800 s; sphinx-doc__sphinx 1800 s; sympy__sympy 3600 s.
 
@@ -12,70 +12,76 @@ Universe (until every instance is redone): every repository's rows use "map" (te
 
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 Main table: the 9 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 9 / 9 | 0/9 | 0/12 | 96.4 | 99.4 |
-| namerts | 9 / 9 | 0/9 | 0/12 | 13.3 | 8.1 |
-| proviso | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
-| proviso-v2.3.2 | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
-| run_all | 9 / 9 | 0/9 | 0/12 | 100.0 | 100.0 |
-| tdad | 9 / 9 | 8/9 | 11/12 | 2.7 | 0.1 |
-| testmon | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
-| traditional | 9 / 9 | 0/9 | 0/12 | 10.5 | 6.2 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 96.4 | 99.4 |
+| namerts | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 13.3 | 8.1 |
+| proviso | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 10.5 | 6.2 |
+| proviso-v2.3.2 | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 10.5 | 6.2 |
+| run_all | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 9 / 9 | 8/9 | 11/12 | 8 / 11 | 8 / 11 | 8 / 11 | 2.7 | 0.1 |
+| testmon | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 10.5 | 6.2 |
+| traditional | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 10.5 | 6.2 |
 
 ValueRTS misses in the instances the inclusion rule excludes (12 excluded): none.
 
 Beside it: every instance that ran (21, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 21 / 21 | 0/21 | 0/34 | 92.2 | 99.2 |
-| namerts | 21 / 21 | 0/21 | 0/34 | 10.1 | 6.3 |
-| proviso | 21 / 21 | 0/21 | 0/34 | 5.5 | 3.8 |
-| proviso-v2.3.2 | 17 / 21 | 0/17 | 0/26 | 5.5 | 3.8 |
-| run_all | 21 / 21 | 0/21 | 0/34 | 100.0 | 100.0 |
-| tdad | 21 / 21 | 19/21 | 31/34 | 2.8 | 0.1 |
-| testmon | 20 / 21 | 0/20 | 0/32 | 6.6 | 4.1 |
-| traditional | 21 / 21 | 0/21 | 0/34 | 5.5 | 4.1 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 92.2 | 99.2 |
+| namerts | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 10.1 | 6.3 |
+| proviso | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 5.5 | 3.8 |
+| proviso-v2.3.2 | 17 / 21 | 0/17 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 5.5 | 3.8 |
+| run_all | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 21 / 21 | 19/21 | 31/34 | 19 / 31 | 19 / 31 | 19 / 31 | 2.8 | 0.1 |
+| testmon | 20 / 21 | 0/20 | 0/32 | 0 / 0 | 0 / 0 | 0 / 0 | 6.6 | 4.1 |
+| traditional | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 5.5 | 4.1 |
 
 ## pallets__flask: 0 bugs counted (10 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 0
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 Main table: the 0 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
 
 ValueRTS misses in the instances the inclusion rule excludes (10 excluded): none.
 
 Beside it: every instance that ran (10, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 10 / 10 | 0/4 | 0/5 | 100.0 | 100.0 |
-| namerts | 10 / 10 | 0/4 | 0/5 | 13.1 | 6.1 |
-| proviso | 10 / 10 | 0/4 | 0/5 | 49.3 | 87.5 |
-| proviso-v2.3.2 | 10 / 10 | 0/4 | 0/5 | 49.3 | 87.5 |
-| run_all | 10 / 10 | 0/4 | 0/5 | 100.0 | 100.0 |
-| tdad | 10 / 10 | 2/4 | 2/5 | 22.5 | 8.1 |
-| testmon | 10 / 10 | 0/4 | 0/5 | 20.7 | 13.2 |
-| traditional | 10 / 10 | 0/4 | 0/5 | 54.9 | 87.8 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 13.1 | 6.1 |
+| proviso | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49.3 | 87.5 |
+| proviso-v2.3.2 | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49.3 | 87.5 |
+| run_all | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 10 / 10 | 2/4 | 2/5 | 2 / 2 | 2 / 2 | 2 / 2 | 22.5 | 8.1 |
+| testmon | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 20.7 | 13.2 |
+| traditional | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 54.9 | 87.8 |
 
 ## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 Main table: the 37 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 37 / 37 | 0/35 | 0/113 | 100.0 | 100.0 |
-| namerts | 34 / 37 | 0/32 | 0/107 | 19.7 | 36.5 |
-| proviso | 37 / 37 | 0/35 | 0/113 | 9.3 | 17.5 |
-| proviso-v2.3.2 | 7 / 37 | 0/7 | 0/28 | 13.5 | 27.7 |
-| run_all | 37 / 37 | 0/35 | 0/113 | 100.0 | 100.0 |
-| tdad | 37 / 37 | 28/35 | 100/113 | 3.0 | 0.9 |
-| testmon | 37 / 37 | 1/35 | 1/113 | 9.3 | 17.6 |
-| traditional | 37 / 37 | 0/35 | 0/113 | 9.6 | 19.7 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts | 34 / 37 | 0/32 | 0/107 | 0 / 0 | 0 / 0 | 0 / 0 | 19.7 | 36.5 |
+| proviso | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 9.3 | 17.5 |
+| proviso-v2.3.2 | 7 / 37 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 13.5 | 27.7 |
+| run_all | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 37 / 37 | 28/35 | 100/113 | 28 / 100 | 28 / 100 | 28 / 100 | 3.0 | 0.9 |
+| testmon | 37 / 37 | 1/35 | 1/113 | 1 / 1 | 0 / 0 | 0 / 0 | 9.3 | 17.6 |
+| traditional | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 9.6 | 19.7 |
 
 EkstaP rerun: 4 instances were rerun after being frozen during run (old records kept in ekfix/superseded/). The freezes were caused by a guard that counted page cache, not by memory pressure. 4 of them were rerun once more, with the frozen run's EkstaP cache moved aside: the first rerun had reused it and ran no tests.
 
@@ -83,100 +89,106 @@ ValueRTS misses in the instances the inclusion rule excludes (70 excluded): `pyd
 
 Beside it: every instance that ran (107, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
-| namerts | 104 / 107 | 8/101 | 1058/1698 | 30.5 | 43.9 |
-| proviso | 107 / 107 | 2/104 | 2/1704 | 7.0 | 14.0 |
-| proviso-v2.3.2 | 54 / 107 | 1/53 | 1/1386 | 7.9 | 14.1 |
-| run_all | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
-| tdad | 107 / 107 | 83/104 | 1625/1704 | 1.3 | 0.9 |
-| testmon | 107 / 107 | 9/104 | 15/1704 | 13.7 | 33.5 |
-| traditional | 107 / 107 | 0/104 | 0/1704 | 100.0 | 100.0 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts | 104 / 107 | 8/101 | 1058/1698 | 8 / 1058 | 8 / 1058 | 8 / 1058 | 30.5 | 43.9 |
+| proviso | 107 / 107 | 2/104 | 2/1704 | 2 / 2 | 2 / 2 | 2 / 2 | 7.0 | 14.0 |
+| proviso-v2.3.2 | 54 / 107 | 1/53 | 1/1386 | 1 / 1 | 1 / 1 | 1 / 1 | 7.9 | 14.1 |
+| run_all | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 107 / 107 | 83/104 | 1625/1704 | 83 / 1625 | 83 / 1625 | 83 / 1625 | 1.3 | 0.9 |
+| testmon | 107 / 107 | 9/104 | 15/1704 | 9 / 15 | 2 / 3 | 2 / 3 | 13.7 | 33.5 |
+| traditional | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ## pylint-dev__pylint: 21 bugs counted (19 excluded by the inclusion rule, 4 skipped, 0 errors); FAIL_TO_PASS reproduced in 15
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 Main table: the 21 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 21 / 21 | 1/19 | 1/73 | 99.8 | 100.0 |
-| namerts | 11 / 21 | 0/10 | 0/29 | 47.2 | 92.7 |
-| proviso | 21 / 21 | 0/19 | 0/73 | 87.3 | 99.8 |
-| run_all | 21 / 21 | 0/19 | 0/73 | 100.0 | 100.0 |
-| tdad | 21 / 21 | 12/19 | 40/73 | 3.9 | 0.2 |
-| testmon | 21 / 21 | 5/19 | 8/73 | 100.0 | 100.0 |
-| traditional | 21 / 21 | 0/19 | 0/73 | 100.0 | 100.0 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 21 / 21 | 1/19 | 1/73 | 1 / 1 | 1 / 1 | 1 / 1 | 99.8 | 100.0 |
+| namerts | 11 / 21 | 0/10 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 47.2 | 92.7 |
+| proviso | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 87.3 | 99.8 |
+| run_all | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 21 / 21 | 12/19 | 40/73 | 12 / 40 | 12 / 40 | 12 / 40 | 3.9 | 0.2 |
+| testmon | 21 / 21 | 5/19 | 8/73 | 5 / 8 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| traditional | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ValueRTS misses in the instances the inclusion rule excludes (19 excluded): none.
 
 Beside it: every instance that ran (40, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 40 / 40 | 1/36 | 1/106 | 99.8 | 100.0 |
-| namerts | 25 / 40 | 2/22 | 2/51 | 54.6 | 87.5 |
-| proviso | 40 / 40 | 0/36 | 0/106 | 85.0 | 99.8 |
-| run_all | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
-| tdad | 40 / 40 | 25/36 | 66/106 | 3.9 | 1.7 |
-| testmon | 40 / 40 | 7/36 | 10/106 | 77.9 | 95.3 |
-| traditional | 40 / 40 | 0/36 | 0/106 | 100.0 | 100.0 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 40 / 40 | 1/36 | 1/106 | 1 / 1 | 1 / 1 | 1 / 1 | 99.8 | 100.0 |
+| namerts | 25 / 40 | 2/22 | 2/51 | 2 / 2 | 2 / 2 | 2 / 2 | 54.6 | 87.5 |
+| proviso | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 85.0 | 99.8 |
+| run_all | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 40 / 40 | 25/36 | 66/106 | 25 / 66 | 25 / 66 | 25 / 66 | 3.9 | 1.7 |
+| testmon | 40 / 40 | 7/36 | 10/106 | 7 / 10 | 0 / 0 | 0 / 0 | 77.9 | 95.3 |
+| traditional | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
-## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 44 skipped, 0 errors); FAIL_TO_PASS reproduced in 0
+## pytest-dev__pytest: 7 bugs counted (0 excluded by the inclusion rule, 44 skipped, 0 errors); FAIL_TO_PASS reproduced in 7
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 Main table: the 7 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 7 / 7 | 0/0 | 0/0 | 82.4 | 80.3 |
-| namerts | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
-| proviso | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
-| run_all | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
-| tdad | 7 / 7 | 0/0 | 0/0 | 1.6 | 1.0 |
-| testmon | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
-| traditional | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 7 / 7 | 3/7 | 5/26 | 3 / 5 | 3 / 5 | 3 / 5 | 82.4 | 80.9 |
+| namerts | 0 / 7 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| proviso | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| run_all | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 7 / 7 | 5/7 | 22/26 | 5 / 22 | 5 / 22 | 5 / 22 | 1.6 | 1.0 |
+| testmon | 6 / 7 | 0/6 | 0/10 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| traditional | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
 Beside it: every instance that ran (7, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 7 / 7 | 0/0 | 0/0 | 82.4 | 80.3 |
-| namerts | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
-| proviso | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
-| run_all | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
-| tdad | 7 / 7 | 0/0 | 0/0 | 1.6 | 1.0 |
-| testmon | 0 / 7 | 0/0 | 0/0 | n/a | n/a |
-| traditional | 7 / 7 | 0/0 | 0/0 | 100.0 | 100.0 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 7 / 7 | 3/7 | 5/26 | 3 / 5 | 3 / 5 | 3 / 5 | 82.4 | 80.9 |
+| namerts | 0 / 7 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| proviso | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| run_all | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 7 / 7 | 5/7 | 22/26 | 5 / 22 | 5 / 22 | 5 / 22 | 1.6 | 1.0 |
+| testmon | 6 / 7 | 0/6 | 0/10 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| traditional | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ## sphinx-doc__sphinx: 85 bugs counted (0 excluded by the inclusion rule, 32 skipped, 0 errors); FAIL_TO_PASS reproduced in 78
 
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
 Main table: the 85 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 85 / 85 | 0/80 | 0/165 | 99.9 | 100.0 |
-| namerts | 64 / 85 | 7/59 | 13/136 | 57.4 | 63.5 |
-| proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
-| run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
-| tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
-| testmon | 85 / 85 | 0/80 | 0/165 | 36.3 | 48.3 |
-| traditional | 85 / 85 | 0/80 | 0/165 | 76.1 | 95.9 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 99.9 | 100.0 |
+| namerts | 64 / 85 | 7/59 | 13/136 | 7 / 13 | 7 / 13 | 7 / 13 | 57.4 | 63.5 |
+| proviso | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 35.1 | 90.1 |
+| run_all | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 85 / 85 | 47/80 | 101/165 | 47 / 101 | 47 / 101 | 47 / 101 | 2.9 | 5.6 |
+| testmon | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 36.3 | 48.3 |
+| traditional | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 76.1 | 95.9 |
 
 ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
 Beside it: every instance that ran (85, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Median % tests | Median % time |
-|---|---|---|---|---|---|
-| ekstap | 85 / 85 | 0/80 | 0/165 | 99.9 | 100.0 |
-| namerts | 64 / 85 | 7/59 | 13/136 | 57.4 | 63.5 |
-| proviso | 85 / 85 | 0/80 | 0/165 | 35.1 | 90.1 |
-| run_all | 85 / 85 | 0/80 | 0/165 | 100.0 | 100.0 |
-| tdad | 85 / 85 | 47/80 | 101/165 | 2.9 | 5.6 |
-| testmon | 85 / 85 | 0/80 | 0/165 | 36.3 | 48.3 |
-| traditional | 85 / 85 | 0/80 | 0/165 | 76.1 | 95.9 |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 99.9 | 100.0 |
+| namerts | 64 / 85 | 7/59 | 13/136 | 7 / 13 | 7 / 13 | 7 / 13 | 57.4 | 63.5 |
+| proviso | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 35.1 | 90.1 |
+| run_all | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 85 / 85 | 47/80 | 101/165 | 47 / 101 | 47 / 101 | 47 / 101 | 2.9 | 5.6 |
+| testmon | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 36.3 | 48.3 |
+| traditional | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 76.1 | 95.9 |
 
 ## Inclusion rule per environment
 
