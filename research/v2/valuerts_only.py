@@ -177,19 +177,28 @@ def _truth(r_sc, u_old, u_new, outcomes, base):
     return [n for n in conf if inside(n)], [n for n in conf if not inside(n)], unconf
 
 
-TREE_RE = re.compile(r"/[^\s\[\]]*?/trees/[^/\s\]\[]+")
+# the original worker trees: <work>/<project folder>/trees/w<i> (B1b) or b1-w<i> (B1), the name ending at a non-digit
+WTREE_RE = re.compile(re.escape(os.path.abspath(PL.BASE_WORK)) + r"/[^/\s\[\]]+/trees/(?:b1-)?w\d+(?!\d)")
 
 
-def _retree(universe):
+def _retree(universe, redo_trees=()):
     """(2026-12-03, user) Test ids that hold the absolute path of the tree they ran in (parametrized tests: pylint's
-    test_crash[...], flask's test_prepare_import[...]) are renamed to the plain run's tree before scoring: the universe
-    comes from the original worker tree (trees/w<i>), the redo records and selects in trees/vo-<tag> and its side
-    trees. Returns the renaming function (identity when the universe holds no tree path)."""
-    paths = {m.group(0) for n in universe for m in [TREE_RE.search(n)] if m}
+    test_crash[...], flask's test_prepare_import[...], where pytest may join the path to the next parameter with '-')
+    are renamed to the plain run's tree before scoring: the universe comes from the original worker tree, the redo
+    records and selects in its own trees (redo_trees: their absolute paths, replaced as they are). None when the
+    universe names no worker tree (or more than one)."""
+    paths = {m.group(0) for n in universe for m in WTREE_RE.finditer(n)}
     if len(paths) != 1:
         return None
     up = paths.pop()
-    return lambda n: TREE_RE.sub(up, n) if "/trees/" in n else n
+    trees = sorted({os.path.abspath(t) for t in redo_trees if t}, key=len, reverse=True)
+
+    def rt(n):
+        if "/trees/" in n:
+            for t in trees:
+                n = n.replace(t, up)
+        return n
+    return rt
 
 
 def _retree_map(cov, rt):
@@ -205,7 +214,7 @@ def _retree_map(cov, rt):
 def _scenario(tree, r_sc, cov_new, u_old, u_new, old_def, plain, base, assets, why, p, apply_to, changed, edited, vd,
               which):
     """One scenario, the tree already in its changed state. u_old: the stored row's universe; u_new: P's plain run."""
-    rt = _retree(set(u_new) | set(u_old))
+    rt = _retree(set(u_new) | set(u_old), [tree, assets.get("nr_tree"), assets.get("ek_tree"), assets.get("tdad_tree")])
     cov_new = _retree_map(cov_new, rt)   # (2026-12-03) ids as in the plain run's tree, before any cut to the universe
     missing = sorted(set(u_new) - set(I.tests_of(cov_new)))
     ref, ch = b1.affected(tree, cov_new, u_new)
