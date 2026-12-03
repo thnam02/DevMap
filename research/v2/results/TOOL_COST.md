@@ -16,12 +16,12 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | datasette | – | – | 119 / not yet | 78 / not yet | 5.89 / 1.25 / not yet | – | 47.1 / not yet | 5.50 / not yet | 123.2 / not yet | 2.08 / not yet | 118.5 / not yet | 1.12 / not yet | 1.7 / not yet | 0.67 / not yet |
 | loguru | 1,514 | 3.3 | 78 / 237 | 32 / 435 | 0.64 / 0.21 / 74 | 22.4 | 88.8 / 239 | 1.15 / 79 | 70.3 / 326 | 0.83 / 89 | 73.7 / 304 | 0.69 / 85 | 0.2 / 98 | 0.03 / 87 |
 | pvlib | – | – | 58 / not yet | 52 / not yet | 5.60 / 1.13 / not yet | – | 92.5 / not yet | 1.89 / not yet | 63.1 / not yet | 1.11 / not yet | 58.0 / not yet | 0.85 / not yet | 0.5 / not yet | 0.12 / not yet |
-| pygments | – | – | 20 / not yet | 261 / not yet | 7.75 / 1.48 / not yet | – | 78.5 / not yet | 1.93 / not yet | 20.5 / not yet | 1.74 / not yet | 14.8 / not yet | 1.24 / not yet | 0.7 / not yet | 0.06 / not yet |
+| pygments | 5,339 | – | 20 / 202 | 261 / not yet | 7.75 / 1.48 / not yet | – | 78.5 / not yet | 1.93 / not yet | 20.5 / not yet | 1.74 / not yet | 14.8 / not yet | 1.24 / not yet | 0.7 / not yet | 0.06 / not yet |
 | pylint | – | – | 147 / not yet | 89 / not yet | 0.77 / 0.77 / not yet | – | 226.1 / not yet | 1.94 / not yet | 150.9 / not yet | 2.65 / not yet | 139.4 / not yet | 1.58 / not yet | 2.3 / not yet | 0.37 / not yet |
 | seaborn | – | – | 284 / not yet | 129 / not yet | 4.21 / 1.42 / not yet | – | 447.4 / not yet | 3.19 / not yet | 278.8 / not yet | 1.35 / not yet | 249.2 / not yet | 0.96 / not yet | 1.3 / not yet | 0.53 / not yet |
 | sphinx | – | – | 105 / not yet | 67 / not yet | 11.95 / 2.04 / not yet | – | 218.4 / not yet | 1.77 / not yet | 129.8 / not yet | 4.29 / not yet | 110.4 / not yet | 1.42 / not yet | 2.5 / not yet | 0.70 / not yet |
 | sqlalchemy | – | – | 1,001 / not yet | 256 / not yet | 13.00 / 3.71 / not yet | – | 1,959.9 / not yet | 65.13 / not yet | – / not yet | – / not yet | – / not yet | – / not yet | 18.9 / not yet | 10.62 / not yet |
-| sqlglot | 0 | – | 75 / killed (2,029+) | 114 / not yet | 5.96 / 1.48 / not yet | – | 161.1 / not yet | 2.18 / not yet | 87.2 / not yet | 5.70 / not yet | 69.9 / not yet | 1.40 / not yet | 2.4 / not yet | 1.23 / not yet |
+| sqlglot | – | – | 75 / killed (2,029+) | 114 / not yet | 5.96 / 1.48 / not yet | – | 161.1 / not yet | 2.18 / not yet | 87.2 / not yet | 5.70 / not yet | 69.9 / not yet | 1.40 / not yet | 2.4 / not yet | 1.23 / not yet |
 | sympy | – | – | 1,144 / not yet | 1,119 / not yet | 17.03 / 4.58 / not yet | – | 3,294.7 / not yet | 33.69 / not yet | 1,433.8 / not yet | 64.38 / not yet | 1,104.3 / not yet | 5.73 / not yet | – / not yet | – / not yet |
 | xarray | – | – | 491 / not yet | 853 / not yet | 14.53 / 2.45 / not yet | – | 755.8 / not yet | 12.00 / not yet | 550.1 / not yet | 2.62 / not yet | 514.6 / not yet | 1.33 / not yet | 8.1 / not yet | 2.88 / not yet |
 
@@ -83,7 +83,7 @@ Tests (plain run at P): 1,514; ValueRTS map on disk: 3.3 MB; ValueRTS selection 
 | EkstaP init | 73.65 (50) | 304 | 304 | 166 | 301 | 517 | 54 | 22 |  |
 | EkstaP select | 0.69 (50) | 85 | 85 | 84 | 68 | 138 | 2 | 22 |  |
 | TDAD index | 0.20 (50) | 98 | 98 | 89 | 93 | 177 | 5 | 22 |  |
-| TDAD select | 0.03 (50) | 87 | 0 | 87 | 0 | 152 | 1 | 22 |  |
+| TDAD select | 0.03 (50) | 87 | – | 87 | – | 152 | 1 | 22 | ended before the first sample (0.5 s): peak from its own maxrss |
 
 ### pvlib
 
@@ -105,11 +105,13 @@ Rows: 50 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not m
 
 ### pygments
 
-Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not measured yet.
+Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: running; pair a43b45dcf081 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
+
+Tests (plain run at P): 5,339; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| plain run  | 19.50 (52) | not yet | – | – | – | – | – | – |  |
+| plain run  | 19.50 (52) | 202 | 202 | 197 | 198 | 480 | 2 | 22 |  |
 | ValueRTS record | 260.70 (52) | not yet | – | – | – | – | – | – |  |
 | ValueRTS select | 7.75 (52) cold; 1.48 (52) warm | not yet | – | – | – | – | – | – |  |
 | testmon record | 78.55 (52) | not yet | – | – | – | – | – | – |  |
@@ -197,7 +199,7 @@ Rows: 6 ok, 0 left out of the medians (timing note); rows on 2.5.1. Memory: not 
 
 Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: killed at 2048 MB in plain: goes to the main slice; pair 7f1cf60c8848 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
 
-Tests (plain run at P): 0; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
+Tests (plain run at P): –; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
