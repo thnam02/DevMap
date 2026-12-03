@@ -109,6 +109,62 @@ def compare(tag):
     return out
 
 
+SUPERSEDE_WHY = "re-scored with test ids renamed to the plain run's tree path"
+
+
+def _tree_of(ids):
+    """The tree names (trees/<name>) found in test ids."""
+    return collections.Counter(m.group(0).rsplit("/", 1)[1] for n in ids for m in [TREE_RE.search(n)] if m)
+
+
+def selection_paths():
+    """(2026-12-03) Every saved tool selection (B1 S/F, the B1 and B1b redo's) whose test ids name another tree than
+    the plain run's: such ids never match the universe, so the tool is counted as not selecting those tests."""
+    found, checked = [], collections.Counter()
+    for sel in sorted(glob.glob(os.path.join(W, "**", "*_selections.json"), recursive=True)):
+        d = os.path.dirname(sel)
+        base = os.path.join(d if not os.path.basename(d).startswith("valuerts-") else os.path.dirname(d),
+                            "base_outcomes.json")
+        if not os.path.exists(base):
+            continue
+        group = ("B1b redo" if "/b1b-" in sel else "B1 redo") if "/valuerts-" in sel else ("B1b" if "/b1b-" in sel else "B1")
+        try:
+            raw = json.load(open(sel))
+        except ValueError:
+            continue
+        utrees = _tree_of(json.load(open(base)))
+        for tool, ids in raw.items():
+            if not isinstance(ids, list):
+                continue
+            checked[(group, tool)] += 1
+            other = {t: n for t, n in _tree_of(ids).items() if t not in utrees}
+            if other:
+                found.append({"group": group, "file": os.path.relpath(sel, W), "tool": tool, "ids_other_tree": other,
+                              "universe_tree": sorted(utrees)})
+    return found, checked
+
+
+def _old_new(tag):
+    """ValueRTS's selected count per re-scored instance: the superseded row's and the current one's."""
+    old = {}
+    p = os.path.join(RES, "b1b", "superseded.jsonl")
+    for line in (open(p) if os.path.exists(p) else []):
+        r = json.loads(line)
+        if SUPERSEDE_WHY in str(r.get("superseded", "")):
+            old[r["id"]] = r
+    cur = {}
+    f = os.path.join(RES, "b1b", f"valuerts-{tag}", "rows.jsonl")
+    for line in (open(f) if os.path.exists(f) else []):
+        r = json.loads(line)
+        cur[r["id"]] = r
+    pv = lambda r, k: (((r or {}).get("R") or {}).get("tools") or {}).get(k) or {}
+    return [(i, pv(o, "proviso").get("selected"), pv(cur.get(i), "proviso").get("selected"),
+             pv(o, "testmon").get("selected"), pv(cur.get(i), "testmon").get("selected"),
+             (((o.get("R") or {}).get("rescore_status") or {}).get("testmon") or "")[:60],
+             ((((cur.get(i) or {}).get("R") or {}).get("rescore_status") or {}).get("testmon") or "")[:60])
+            for i, o in sorted(old.items())]
+
+
 def write(tag="v2.5.1"):
     out = compare(tag)
     done = [x for x in out if x["state"] != "to do"]
@@ -156,6 +212,31 @@ def write(tag="v2.5.1"):
                   f"- whole test files only in the original: {x['files_only_orig'][:10]}; only in the redo: {x['files_only_redo'][:10]}",
                   f"- collected files only in the original: {x['collected_only_orig'][:10]}; only in the redo: {x['collected_only_redo'][:10]}",
                   f"- tests kept unrecorded (crashed file, safety setting): original {x['unrecorded'][0]}, redo {x['unrecorded'][1]}", ""]
+    on = _old_new(tag)
+    if on:
+        L += ["## Re-scored with the tree path renamed (2026-12-03)", "",
+              "The instances whose map ids differ only by the tree's path, re-scored from their recorded redo map with "
+              "every test id (the map's, the reference sets', testmon's) renamed to the plain run's tree before the cut "
+              "to the universe (`valuerts_only._retree`); the old rows are in `results/b1b/superseded.jsonl`.", "",
+              "| Instance | ValueRTS selected, old | new | testmon selected, old | new | testmon status, old | new |",
+              "|---|---|---|---|---|---|---|"]
+        L += [f"| {a} | {b} | {c} | {d_} | {e} | {f_} | {g} |" for a, b, c, d_, e, f_, g in on]
+        L.append("")
+    found, checked = selection_paths()
+    L += ["## Other tools' saved selections: test ids naming another tree (2026-12-03)", "",
+          "Every saved selection file (`<pair>/<scenario>_selections.json`, B1 and the redo's; the original B1b run kept "
+          "none) against the tree its plain run named in its test ids. A test id from another tree never matches the "
+          "universe, so the tool counts as not selecting it. NameRTS and EkstaP select test files (no tree path); "
+          "TDAD selects node-id bases (no parameters).", "",
+          "| Group | Tool | Selection files checked | With ids from another tree |", "|---|---|---|---|"]
+    by = collections.Counter((x["group"], x["tool"]) for x in found)
+    for k in sorted(checked):
+        L.append(f"| {k[0]} | {k[1]} | {checked[k]} | {by.get(k, 0)} |")
+    L.append("")
+    if found:
+        L += ["Files with ids from another tree:", ""] + [
+            f"- {x['group']} {x['tool']}: `{x['file']}`: {x['ids_other_tree']} (plain run's tree: {x['universe_tree']})"
+            for x in found[:60]] + [""]
     L += [PREP]
     p = os.path.join(RES, "b1b", "REDO_PARITY.md")
     open(p, "w").write("\n".join(L) + "\n")
