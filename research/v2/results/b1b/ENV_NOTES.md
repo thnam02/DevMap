@@ -165,17 +165,19 @@ test file per forked process, so the number changes how many files record at onc
 
 sqlalchemy's memory: results/b1/SQLALCHEMY_OOM.md.
 
-## B1 dask's 3 pairs and B1 xarray beside B1 sqlalchemy (2026-12-03, user)
+## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
 From its pair after the 2nd row of the 1-worker run, B1 sqlalchemy's worker and every process it starts are bound to
-CPUs 0-5 (`taskset`, `beside.sh`). Beside it, as unit b1x: B1 dask's 3 pairs run again (c68e71d204b3, bd14af0a9757,
-46751674abfc), 1 worker bound to CPU 9, 4 recording processes; then B1 xarray, 1 worker bound to CPU 9, 4 recording
+CPUs 0-5 (`taskset`, `beside.sh`). Beside it, as unit b1x: B1 xarray, 1 worker bound to CPU 9, 4 recording
 processes, at most 4 GB for its first pair; more workers (CPUs 10, 11) only if sqlalchemy's peak plus every xarray
 worker's first-pair peak stays under 19 GB. Side lanes stay on CPUs 6-8. b1x's workers wait between pairs while unit
 b1 + unit b1x pass 19 GB (`overnight/b1-pause-<project>`, b1.py); sqlalchemy is never paused for them. Every row
 written while both ran carries `timing_note_beside` (`overlap_note.py`, windows in `overnight/main_overlap.json`):
-absolute seconds of those rows are not comparable with pairs run alone. When sqlalchemy finishes, the rest of xarray
-runs with 3 workers, one CPU each (`after_sqla2.sh`).
+absolute seconds of those rows are not comparable with pairs run alone. When sqlalchemy finishes, xarray stops at its
+next pair boundary; B1 dask's 3 pairs (c68e71d204b3, bd14af0a9757, 46751674abfc) then run again alone on the main
+slice with dask's normal setup (3 workers, 12 recording processes, 4 per map, not bound), as its other 47 pairs, their
+old rows superseded when that rerun starts; then the rest of xarray runs with 3 workers, one CPU each
+(`after_sqla2.sh`).
 
 ## B1 xarray: each worker bound to one CPU (2026-12-03, user)
 
