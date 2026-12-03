@@ -493,7 +493,7 @@ def write():
         T = lambda col: (tm.get(col) or {}).get("median")
         mapmb = (S.get("vr_record") or {}).get("map_mb")
         selmb = (S.get("vr_select") or {}).get("peak_mb") if (S.get("vr_select") or {}).get("ok") else None
-        tests = (S.get("plain") or {}).get("tests")
+        tests = (S.get("plain") or {}).get("tests") if "killed" not in (S.get("plain") or {}) else None
         ratio = f"{selmb / mapmb:.1f}" if selmb and mapmb else "–"
         cells = [proj, _f(tests), _f(mapmb, 1), f"{_f(T('plain'))} / {_mem(S.get('plain'))}",
                  f"{_f(T('vr_record'))} / {_mem(S.get('vr_record'))}",
@@ -536,13 +536,16 @@ def write():
                     note.append("measured run: " + s["did_not_run"][:80])
                 if s and not s.get("ok", True) and not s.get("killed") and not s.get("skipped"):
                     note.append("error: " + " ".join((s.get("error") or "").split())[-120:])
+                unsampled = s.get("ok") and not s.get("pss_sum_peak_mb")
+                if unsampled:
+                    note.append("ended before the first sample (0.5 s): peak from its own maxrss")
                 if step == "vr_select" and s.get("rss_after_map_load_mb") is not None:
                     note.append(f"after the map's load {s['rss_after_map_load_mb']} MB")
                 if step == "vr_record" and s.get("processes"):
                     note.append(f"{s['processes']} recording processes")
                 q.append(f"| {label} {'' if step == 'plain' else step.split('_', 1)[1]} | {tcell} | {_mem(s)} | "
-                         f"{_f(s.get('pss_sum_peak_mb'))} | {_f(s.get('largest_process_mb'))} | "
-                         f"{_f(s.get('unit_anon_peak_mb'))} | {_f(s.get('unit_peak_with_cache_mb'))} | "
+                         f"{'–' if unsampled else _f(s.get('pss_sum_peak_mb'))} | {_f(s.get('largest_process_mb'))} | "
+                         f"{'–' if unsampled else _f(s.get('unit_anon_peak_mb'))} | {_f(s.get('unit_peak_with_cache_mb'))} | "
                          f"{_f(s.get('processes_max'))} | "
                          f"{_f(s.get('harness_rss_mb'))} | {'; '.join(note)} |")
         per += q + [""]
