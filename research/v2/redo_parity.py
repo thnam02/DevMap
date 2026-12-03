@@ -94,16 +94,57 @@ def _file(nid):
     return nid.split("::", 1)[0]
 
 
+def _redo_ids(tag):
+    f = os.path.join(RES, "b1b", f"valuerts-{tag}", "rows.jsonl")
+    return {json.loads(l)["id"] for l in (open(f) if os.path.exists(f) else []) if l.strip()}
+
+
+def _todo_why(repo):
+    """(2026-12-03) Why an instance has no redo map yet."""
+    if repo == "pytest-dev__pytest":
+        return ("deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side "
+                "lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it")
+    if repo == "sphinx-doc__sphinx":
+        return "not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy"
+    return "not reached yet"
+
+
+def coverage(tag):
+    """(2026-12-03, user) Which B1b instances the comparison covers and why the others are not in it: the B1b sample
+    (sample_list.txt) against the stored rows and the redo's maps and rows."""
+    sample = [l.split()[0] for l in open(os.path.join(RES, "b1b", "sample_list.txt")) if l.strip()]
+    stored = {}
+    for f in glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl")):
+        for line in open(f):
+            if line.strip():
+                r = json.loads(line)
+                stored[r["id"]] = r
+    why = collections.Counter()
+    for i in sample:
+        r = stored.get(i)
+        if r is None:
+            why[("no stored row", i.split("__")[0])] += 1
+        elif r.get("status") != "ok":
+            why[(f"stored row {r.get('status')}", i.split("__")[0])] += 1
+        elif "tools" not in (r.get("R") or {}):
+            why[("ok, but scenario R has no tool results (" + ", ".join(sorted((r.get("R") or {}).keys()))[:40] + ")",
+                 i.split("__")[0])] += 1
+    return len(sample), why
+
+
 def compare(tag):
     rows = _rows()
+    redo_rows = _redo_ids(tag)
     out = []
     for iid in sorted(rows):
         r = rows[iid]
         d = os.path.join(W, f"b1b-{r['repo']}", "b1b", iid)
         o, n = os.path.join(d, "covmap.json"), os.path.join(d, f"valuerts-{tag}", "covmap.json")
-        rec = {"id": iid, "repo": r["repo"], "version": r["version"], "orig_proviso": r.get("proviso")}
+        rec = {"id": iid, "repo": r["repo"], "version": r["version"], "orig_proviso": r.get("proviso"),
+               "redo_row": iid in redo_rows}
         if not os.path.exists(n):
             rec["state"] = "to do"
+            rec["todo_why"] = _todo_why(r["repo"])
             out.append(rec)
             continue
         ka, ba, ca, ua = _keys(o)
@@ -211,6 +252,24 @@ def write(tag="v2.5.1"):
     for (repo, ver), c in sorted(by.items()):
         L.append(f"| {repo} | {ver} | {c['same']} | {c[chr(39).join(['same but the tree', 's path'])]} | {c['differs']} | {c['to do']} |")
     L.append("")
+    n_sample, why = coverage(tag)
+    todo = [x for x in out if x["state"] == "to do"]
+    maponly = [x for x in done if not x["redo_row"]]
+    L += ["## Which instances are compared, and why not all (2026-12-03)", "",
+          f"The B1b sample has {n_sample} instances (`sample_list.txt`). The comparison takes the {len(out)} with a stored "
+          "row of status ok and tool results in scenario R (`_rows`); the others have no map of R to redo:", "",
+          "| Left out of the comparison | Repository | Instances |", "|---|---|---|"]
+    L += [f"| {k[0]} | {k[1]} | {v} |" for k, v in sorted(why.items())]
+    L += ["", f"Of the {len(out)}, an instance counts as compared once its redo map (`valuerts-{tag}/covmap.json`) "
+          f"exists: {len(done)}. The {len(todo)} without one:", "",
+          "| Instance | Repository | Version | State |", "|---|---|---|---|"]
+    L += [f"| {x['id']} | {x['repo']} | {x['version']} | {x['todo_why']} |" for x in todo]
+    L.append("")
+    if maponly:
+        L += [f"Compared on its map although its redo has no row yet ({len(maponly)}): "
+              + ", ".join(x["id"] for x in maponly)
+              + " (the map was written; the unit was then ended before its row; the map is the comparison's input, "
+                "the row comes when the instance is redone).", ""]
     pr = [x for x in done if x["state"] == "same but the tree's path"]
     if pr:
         L += ["Ids renamed by the tree's path, per instance: " + ", ".join(f"{x['id']} {x['path_renamed']}" for x in pr), ""]
