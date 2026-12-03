@@ -220,7 +220,8 @@ def _scenario(tree, r_sc, cov_new, u_old, u_new, old_def, plain, base, assets, w
     ref, ch = b1.affected(tree, cov_new, u_new)
     sets, extra = b1.selections(tree, cov_new, set(u_old) | set(u_new), assets, p, apply_to, ch.files or changed,
                                 rename=rt)
-    sel_ref = b1.save_selections(vd, which, extra.pop("_raw", {}))
+    raw = extra.pop("_raw", {})
+    sel_ref = b1.save_selections(vd, which, raw)
     chk = b1.score(_cut(sets, set(u_old)), extra, u_old, plain, r_sc.get("failing", []), {}, edited)
     sets = _cut(sets, set(u_new))
     for t in OWN:
@@ -233,7 +234,16 @@ def _scenario(tree, r_sc, cov_new, u_old, u_new, old_def, plain, base, assets, w
            "tools": tools, "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
            "ref_files": {k: (None if v is None else len(b1._files(v))) for k, v in ref.items()},
            "new_map_missing": missing, "selections": sel_ref, "rescore_status": status}
-    return out, sorted(k for k in r_sc["tools"] if k.startswith("proviso-"))
+    try:   # (2026-12-03, user) the visible rule beside the original: missed_visible, visible_rule
+        import visible
+        if status.get("testmon") in visible.RESCORED and isinstance(tools.get("testmon"), dict):
+            tools["testmon"]["collect_errors"] = raw.get("testmon_collect_errors")
+        d0 = os.path.dirname(vd)
+        visible.annotate_redo(out, raw, PL.jload(os.path.join(d0, f"{which}_selections.json")),
+                              ("b1b", os.path.basename(d0)) if "/b1b/" in d0 else (PL.REPO, os.path.basename(d0)))
+    except Exception as e:  # noqa: BLE001
+        out["visible_rule"] = {"error": repr(e)[:300]}
+    return out,sorted(k for k in r_sc["tools"] if k.startswith("proviso-"))
 
 
 def _universes(r, cov_old, base):
