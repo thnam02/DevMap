@@ -280,7 +280,8 @@ def run_instance(x: dict, i: int) -> dict:
         sets, extra = b1.selections(tree, cov, universe, assets, f, lambda t_: reverse(t_, f, fix),
                                     ch.files or changed)
         b1.add_missing(sets, missing)
-        sel_ref = b1.save_selections(d, "R", extra.pop("_raw", {}))   # every tool's full selection, side file
+        raw = extra.pop("_raw", {})
+        sel_ref = b1.save_selections(d, "R", raw)   # every tool's full selection, side file
         t = time.time()
         try:
             outc = PL.run_tests(tree, os.path.join(d, "R_outcomes.json"))
@@ -302,6 +303,11 @@ def run_instance(x: dict, i: int) -> dict:
                     "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
                     "ref_files": {k: (None if v is None else len(b1._files(v))) for k, v in ref.items()},
                     "tools": b1.score(sets, extra, universe, plain, conf, ref)}
+        try:   # (2026-12-03, user) the visible rule beside the original: missed_visible, visible_rule
+            import visible
+            visible.annotate_new(row["R"], raw)
+        except Exception as e:  # noqa: BLE001
+            row["R"]["visible_rule"] = {"error": repr(e)[:300]}
     finally:
         b1.to_parent(tree, f)
     return row
@@ -552,8 +558,9 @@ def report():
     def tool_table(xs_all, label):
         out = [f"{label}", "",
                "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent "
-               "tests excluded (bugs / tests) | Median % tests | Median % time |",
-               "|---|---|---|---|---|---|---|"]
+               "tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | "
+               "Median % tests | Median % time |",
+               "|---|---|---|---|---|---|---|---|---|"]
         for t in sorted({t for r in xs_all for t in r["R"]["tools"]}):
             xs = [r for r in xs_all if "error" not in r["R"]["tools"].get(t, {"error": 1})
                   and not r["R"]["tools"][t].get("did_not_run")]
@@ -562,6 +569,7 @@ def report():
             out.append(f"| {t} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
                        f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
                        f"{_od_b1b(brk, t)} | "
+                       + " | ".join(b1._vis_cells(brk, "R", t, None, "b1b")) + " | "
                        f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
                        f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
         return out + [""]
