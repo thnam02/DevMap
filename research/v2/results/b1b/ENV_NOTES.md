@@ -164,3 +164,13 @@ test file per forked process, so the number changes how many files record at onc
 | sqlalchemy, from 2026-12-03 03:05Z | 1 | 4 | 4 | v2.5.1 |
 
 sqlalchemy's memory: results/b1/SQLALCHEMY_OOM.md.
+
+## B1 xarray: each worker bound to one CPU (2026-12-03, user)
+
+B1 xarray's rerun (after B1 sqlalchemy and the 3 dask pairs, on the main slice) runs with `B1_BIND_xarray=1`
+(`b1.worker`, `B1_BIND_CORE`): each of the 3 workers, and every process it starts (plain runs, recording, every tool),
+is allowed one CPU of its own (`sched_setaffinity`, a binding, not a CPU quota). It applies to every tool equally. The
+reason is xarray's crash under several CPUs (results/b1/XARRAY_SEGFAULT.md). Condition met on 2026-12-03: 3 full plain
+runs at 60bc816cd1, each bound to one core (9, 10, 11), all completed without a crash. Expected time for the 50 pairs:
+about 50-65 h. Its timings are measured on one CPU per worker; they compare with each other and with other tools on
+xarray, not with the other projects' times.
