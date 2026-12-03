@@ -898,6 +898,15 @@ def worker(i, n, limit, want):
             pairclean.wait_disk()
         except ImportError:
             pass
+        # (2026-12-03, user) overnight/b1-pause-<project>: this project's workers wait between pairs while it exists
+        # (the guard for a second main-slice project beside another: the one beside waits, the first never does)
+        pause = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight",
+                             f"b1-pause-{PL.REPO}")
+        if os.path.exists(pause):
+            log(f"worker {i} paused between pairs: {pause} exists")
+            while os.path.exists(pause):
+                time.sleep(30)
+            log(f"worker {i} resumes")
         t = time.time()
         try:
             r = run_pair(p, c, info, i)
