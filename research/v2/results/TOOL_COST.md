@@ -16,7 +16,7 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | datasette | – | – | 119 / not yet | 78 / not yet | 5.89 / 1.25 / not yet | – | 47.1 / not yet | 5.50 / not yet | 123.2 / not yet | 2.08 / not yet | 118.5 / not yet | 1.12 / not yet | 1.7 / not yet | 0.67 / not yet |
 | loguru | 1,514 | 3.3 | 78 / 237 | 32 / 435 | 0.64 / 0.21 / 74 | 22.4 | 88.8 / 239 | 1.15 / 79 | 70.3 / 326 | 0.83 / 89 | 73.7 / 304 | 0.69 / 85 | 0.2 / 98 | 0.03 / 87 |
 | pvlib | – | – | 58 / not yet | 52 / not yet | 5.60 / 1.13 / not yet | – | 92.5 / not yet | 1.89 / not yet | 63.1 / not yet | 1.11 / not yet | 58.0 / not yet | 0.85 / not yet | 0.5 / not yet | 0.12 / not yet |
-| pygments | 5,339 | – | 20 / 202 | 261 / not yet | 7.75 / 1.48 / not yet | – | 78.5 / not yet | 1.93 / not yet | 20.5 / not yet | 1.74 / not yet | 14.8 / not yet | 1.24 / not yet | 0.7 / not yet | 0.06 / not yet |
+| pygments | 5,339 | 6.3 | 20 / 202 | 261 / 209 | 7.75 / 1.48 / 334 | 53.0 | 78.5 / 260 | 1.93 / 77 | 20.5 / 392 | 1.74 / 117 | 14.8 / 361 | 1.24 / 95 | 0.7 / 274 | 0.06 / 147 |
 | pylint | – | – | 147 / not yet | 89 / not yet | 0.77 / 0.77 / not yet | – | 226.1 / not yet | 1.94 / not yet | 150.9 / not yet | 2.65 / not yet | 139.4 / not yet | 1.58 / not yet | 2.3 / not yet | 0.37 / not yet |
 | seaborn | – | – | 284 / not yet | 129 / not yet | 4.21 / 1.42 / not yet | – | 447.4 / not yet | 3.19 / not yet | 278.8 / not yet | 1.35 / not yet | 249.2 / not yet | 0.96 / not yet | 1.3 / not yet | 0.53 / not yet |
 | sphinx | – | – | 105 / not yet | 67 / not yet | 11.95 / 2.04 / not yet | – | 218.4 / not yet | 1.77 / not yet | 129.8 / not yet | 4.29 / not yet | 110.4 / not yet | 1.42 / not yet | 2.5 / not yet | 0.70 / not yet |
@@ -105,23 +105,23 @@ Rows: 50 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not m
 
 ### pygments
 
-Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: running; pair a43b45dcf081 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
+Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: measured; pair a43b45dcf081 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
 
-Tests (plain run at P): 5,339; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
+Tests (plain run at P): 5,339; ValueRTS map on disk: 6.3 MB; ValueRTS selection peak / map size: 53.0.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | plain run  | 19.50 (52) | 202 | 202 | 197 | 198 | 480 | 2 | 22 |  |
-| ValueRTS record | 260.70 (52) | not yet | – | – | – | – | – | – |  |
-| ValueRTS select | 7.75 (52) cold; 1.48 (52) warm | not yet | – | – | – | – | – | – |  |
-| testmon record | 78.55 (52) | not yet | – | – | – | – | – | – |  |
-| testmon select | 1.93 (52) | not yet | – | – | – | – | – | – |  |
-| NameRTS init | 20.50 (52) | not yet | – | – | – | – | – | – |  |
-| NameRTS select | 1.74 (52) | not yet | – | – | – | – | – | – |  |
-| EkstaP init | 14.75 (52) | not yet | – | – | – | – | – | – |  |
-| EkstaP select | 1.24 (52) | not yet | – | – | – | – | – | – |  |
-| TDAD index | 0.70 (52) | not yet | – | – | – | – | – | – |  |
-| TDAD select | 0.06 (52) | not yet | – | – | – | – | – | – |  |
+| ValueRTS record | 260.70 (52) | 209 | 209 | 133 | 201 | 470 | 6 | 22 | 4 recording processes |
+| ValueRTS select | 7.75 (52) cold; 1.48 (52) warm | 334 | 334 | 151 | 326 | 500 | 5 | 22 | after the map's load 52 MB |
+| testmon record | 78.55 (52) | 260 | 260 | 256 | 254 | 403 | 2 | 22 |  |
+| testmon select | 1.93 (52) | 77 | 77 | 73 | 71 | 218 | 2 | 22 |  |
+| NameRTS init | 20.50 (52) | 392 | 392 | 300 | 370 | 647 | 4 | 22 |  |
+| NameRTS select | 1.74 (52) | 117 | 117 | 113 | 95 | 400 | 3 | 22 |  |
+| EkstaP init | 14.75 (52) | 361 | 361 | 266 | 340 | 698 | 4 | 22 |  |
+| EkstaP select | 1.24 (52) | 95 | 95 | 86 | 72 | 436 | 3 | 22 |  |
+| TDAD index | 0.70 (52) | 274 | 274 | 152 | 250 | 663 | 5 | 22 |  |
+| TDAD select | 0.06 (52) | 147 | 105 | 147 | 82 | 531 | 1 | 22 |  |
 
 ### pylint
 
