@@ -25,7 +25,7 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | sympy | – | – | 1,144 / not yet | 1,119 / not yet | 17.03 / 4.58 / not yet | – | 3,294.7 / not yet | 33.69 / not yet | 1,433.8 / not yet | 64.38 / not yet | 1,104.3 / not yet | 5.73 / not yet | – / not yet | – / not yet |
 | xarray | – | – | 493 / not yet | 857 / not yet | 27.28 / 1.79 / not yet | – | 771.9 / not yet | 12.45 / not yet | 551.1 / not yet | 2.62 / not yet | 519.1 / not yet | 1.34 / not yet | 9.1 / not yet | 2.90 / not yet |
 
-Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, sympy, sqlglot.
+Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, sympy, datasette, sqlglot.
 
 ## Per project
 
@@ -147,7 +147,9 @@ Rows: 50 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not m
 
 ### seaborn
 
-Rows: 50 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not measured yet.
+Rows: 50 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: running; pair 238603658164 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
+
+Tests (plain run at P): –; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
