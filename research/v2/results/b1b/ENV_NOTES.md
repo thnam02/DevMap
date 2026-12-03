@@ -194,7 +194,7 @@ absolute seconds of those rows are not comparable with pairs run alone. When sql
 next pair boundary; B1 dask's 3 pairs (c68e71d204b3, bd14af0a9757, 46751674abfc) then run again alone on the main
 slice with dask's normal setup (3 workers, 12 recording processes, 4 per map, not bound), as its other 47 pairs, their
 old rows superseded when that rerun starts; then the rest of xarray runs with 3 workers, one CPU each
-(`after_sqla2.sh`). From xarray's pair boundary after its 4th row beside sqlalchemy (2026-12-03, user; `xr_cap.sh`):
+(`after_sqla2.sh`). From xarray's pair boundary after its 5th row beside sqlalchemy (2026-12-03 12:25:00Z, user; `xr_cap.sh`):
 unit b1x's limit 5.5 GB (5,632 MB, was 4,523 MB: its pair peaks reached 4,364 MB), and only one side lane (1 CPU,
 2 GB) while the two run side by side; the 19 GB guard for unit b1 + unit b1x and sqlalchemy's priority are unchanged.
 
