@@ -318,6 +318,15 @@ def _od_cell(name, bb, sc, t, kind="b1"):
     return f"{sum(bool(x) for x in w)} / {sum(len(x) for x in w)}"
 
 
+def _vis_cells(bb, sc, t, name, kind="b1"):
+    """(2026-12-03, user) The visible rule's cells beside the original (visible.py)."""
+    try:
+        import visible
+        return visible.report_cells(bb, sc, t, kind, name)
+    except Exception as e:  # noqa: BLE001
+        return (f"n/a: {repr(e)[:40]}", "")
+
+
 def _stall_line(name, rs):
     """(2026-12-01) The project's recorder stalls (recwatch) and its pairs marked "recorder stalled"."""
     try:
@@ -403,11 +412,13 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src, rename=Non
         try:
             got, secs = _timed(PL.testmon_select, tree, assets["testmon"])
             raw["testmon"] = sorted(got)
+            errs = getattr(PL, "TESTMON_LAST", {}).get("collect_errors")   # (2026-12-03, user) its run's collection errors
+            raw["testmon_collect_errors"] = errs
             if rename:
                 got = [rename(n) for n in got]
             raw["testmon_always_added"] = sorted(always)
             sets["testmon"] = (set(got) & universe) | always
-            extra["testmon"] = {"selection_s": secs}
+            extra["testmon"] = {"selection_s": secs, "collect_errors": errs}
         except Exception as e:  # noqa: BLE001
             sets["testmon"] = {"error": repr(e)[:300]}
     elif "testmon_error" in assets:
@@ -531,7 +542,8 @@ def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d, miss
     apply_to = (lambda t: apply_source(t, p, c)) if which == "S" else (lambda t: apply_full(t, p, c))
     sets, extra = selections(tree, cov, universe, assets, p, apply_to, ch.files or changed)
     add_missing(sets, missing)
-    sel_ref = save_selections(d, which, extra.pop("_raw", {}))
+    raw = extra.pop("_raw", {})
+    sel_ref = save_selections(d, which, raw)
     t = time.time()
     try:
         outc = PL.run_tests(tree, os.path.join(d, f"{which}_outcomes.json"))
@@ -544,12 +556,18 @@ def scenario(tree, cov, universe, plain, base_fail, assets, p, c, which, d, miss
     fails = [n for n in fails if n not in new]
     conf, flaky_s, flaky_p = confirm(tree, fails, p, c, which, d)
     edited_tests = [f for f in changed if I._is_test_path(f) and f.endswith(".py")] if which == "F" else []
-    return {"changed": len(changed), "changed_src_py": len(ch.files), "new_source_files": len(ch.new_files),
-            "run_s": run_s, "outcomes": len(outc), "failing": conf, "flaky": flaky_s, "flaky_at_parent": flaky_p,
-            "new_tests_failing": len(new), "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
-            "ref_files": {k: (None if v is None else len(_files(v))) for k, v in ref.items()},
-            "tree_repaired": restored[:20], "selections": sel_ref,
-            "tools": score(sets, extra, universe, plain, conf, ref, edited_tests)}
+    out = {"changed": len(changed), "changed_src_py": len(ch.files), "new_source_files": len(ch.new_files),
+           "run_s": run_s, "outcomes": len(outc), "failing": conf, "flaky": flaky_s, "flaky_at_parent": flaky_p,
+           "new_tests_failing": len(new), "ref": {k: (None if v is None else len(v)) for k, v in ref.items()},
+           "ref_files": {k: (None if v is None else len(_files(v))) for k, v in ref.items()},
+           "tree_repaired": restored[:20], "selections": sel_ref,
+           "tools": score(sets, extra, universe, plain, conf, ref, edited_tests)}
+    try:   # (2026-12-03, user) the visible rule beside the original: missed_visible, visible_rule (never fails a pair)
+        import visible
+        visible.annotate_new(out, raw)
+    except Exception as e:  # noqa: BLE001
+        out["visible_rule"] = {"error": repr(e)[:300]}
+    return out
 
 
 def prepare_assets(tree, p, i, d, avail, side_tree=None):
@@ -1012,14 +1030,15 @@ def report(names):
                       f"{len(brk)} break a test; flaky failures dropped {sum(len(r[sc]['flaky']) for r in have)}, "
                       f"flaky at parent {sum(len(r[sc]['flaky_at_parent']) for r in have)}", "",
                       "| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests "
-                      "excluded (pairs / tests) | SafeR (func, files) | "
+                      "excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | "
+                      "SafeR (func, files) | "
                       "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |",
-                      "|---|---|---|---|---|---|---|---|---|---|---|"]
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for t in tools:
                 rr = [r for r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})]
                 if not rr:
                     err = next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"])
-                    lines.append(f"| {t} | 0 | n/a: {err[:80]} | | | | | | | | |")
+                    lines.append(f"| {t} | 0 | n/a: {err[:80]} | | | | | | | | | | |")
                     continue
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
@@ -1028,6 +1047,7 @@ def report(names):
                     f"| {t} | {len(rr)} | {sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
                     f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
                     f"{_od_cell(name, bb, sc, t)} | "
+                    + " | ".join(_vis_cells(bb, sc, t, name)) + " | "
                     f"{sum(g(r).get('skipped_func_files', 0) == 0 for r in safe)}/{len(safe)} | "
                     f"{_med(g(r).get('skipped_exec') for r in rr)} | "
                     f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for r in rr)} | "
