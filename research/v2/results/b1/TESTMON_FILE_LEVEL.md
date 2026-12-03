@@ -1,6 +1,6 @@
 # testmon and file-level failures: the scoring's rule and what each tool's own run shows
 
-Written 2026-12-03 07:35Z by `research/v2/testmon_file_level.py` (read-only; no stored row is changed). File-level failures: a test file that fails to import or collect in the changed state (FILE_LEVEL_SCORING.md: 93 in B1, the B1 redo, B1b and the B1b redo).
+Written 2026-12-03 11:22Z by `research/v2/testmon_file_level.py` (read-only; no stored row is changed). File-level failures: a test file that fails to import or collect in the changed state (FILE_LEVEL_SCORING.md: 93 in B1, the B1 redo, B1b and the B1b redo).
 
 ## a. How testmon's selection is taken for scoring
 
@@ -111,6 +111,17 @@ Per pair or instance, testmon's selection run as scored, with its output kept (`
 | sphinx fdf5411c1c32 | 73 | 66 | 66 | yes |
 | sympy 4a092029634b | 440 | 438 | 438 | yes |
 | sympy d5d4d8e4ddf2 | 443 | 441 | 441 | yes |
+
+**The pylint instances that do not match: the difference, test by test.** The tests testmon selects are the same; 8 or 9 of them are parametrized by a path, so pytest puts the tree's absolute path into their ids (`tests/test_regr.py::test_crash[<tree>/tests/regrtest_data/import_assign.py]`). The row was scored in its worker tree (`trees/w0`, `w1`, `w2`), whose ids the universe holds; the re-run selects in another tree, so those ids fall outside the universe. Renamed back to the worker tree's path, every one of them is in the universe and the counts match the row exactly. No file-level failure is involved.
+
+| Instance | Row's testmon selected | Re-run, in the universe | Short | Redo's selection (same counts) / in the universe | Selected ids outside the universe with the re-run tree's path | Of them in the universe once renamed | Re-run + renamed = row | Tests (parametrized by a path) | Row's worker tree |
+|---|---|---|---|---|---|---|---|---|---|
+| pylint-dev__pylint-4421 | 1196 | 1187 | 9 | 1341 / 1187 | 9 | 9 | yes | `tests/test_regr.py::test_crash` 3, `tests/test_regr.py::test_package` 5, `tests/test_self.py::TestRunTC::test_stdin` 1 | w0 |
+| pylint-dev__pylint-4516 | 1239 | 1230 | 9 | 1397 / 1230 | 9 | 9 | yes | `tests/test_regr.py::test_crash` 3, `tests/test_regr.py::test_package` 5, `tests/test_self.py::TestRunTC::test_stdin` 1 | w0 |
+| pylint-dev__pylint-4551 | 1246 | 1237 | 9 | 1406 / 1237 | 9 | 9 | yes | `tests/test_regr.py::test_crash` 3, `tests/test_regr.py::test_package` 5, `tests/test_self.py::TestRunTC::test_stdin` 1 | w1 |
+| pylint-dev__pylint-4604 | 1264 | 1255 | 9 | 1424 / 1255 | 9 | 9 | yes | `tests/test_regr.py::test_crash` 3, `tests/test_regr.py::test_package` 5, `tests/test_self.py::TestRunTC::test_stdin` 1 | w1 |
+| pylint-dev__pylint-8929 | 1305 | 1297 | 8 | 1314 / 1297 | 8 | 8 | yes | `tests/testutils/test_lint_module_output_update.py::test_update_of_functional_output` 8 | w2 |
+
 
 | Group | File-level failures | testmon's run reports the error | testmon skips the file silently | Not run |
 |---|---|---|---|---|
