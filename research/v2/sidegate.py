@@ -37,11 +37,21 @@ def _state(unit: str, item: str, state: str) -> None:
     os.replace(tmp, os.path.join(d, f"{unit}.json"))
 
 
+# (2026-12-03, user) while B1 sqlalchemy records: at most one side lane, on one CPU, none holding more than 2 GB. The
+# lanes wait here while overnight/side.hold exists; the one lane allowed runs with SIDE_HOLD_EXEMPT=1 (its units capped
+# at 1 CPU and 2 GB).
+HOLD = os.path.join(D, "side.hold")
+
+
+def _held() -> bool:
+    return os.path.exists(PAUSE) or (os.path.exists(HOLD) and not os.environ.get("SIDE_HOLD_EXEMPT"))
+
+
 def gate(item: str = "") -> None:
-    """Wait while the guard pauses side lanes, then record ITEM as running."""
+    """Wait while the guard pauses side lanes (or side.hold holds them), then record ITEM as running."""
     unit = _unit()
-    if os.path.exists(PAUSE):
+    if _held():
         _state(unit, item, "waiting")
-        while os.path.exists(PAUSE):
+        while _held():
             time.sleep(30)
     _state(unit, item, "running")
