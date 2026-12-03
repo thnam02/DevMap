@@ -659,7 +659,75 @@ def universe_at(cov, base, base_fail, how):
     return u, sorted(u - set(I.tests_of(cov)))
 
 
+def _tree_pss_mb(pid):
+    """Proportional set size (MB) of pid and every process below it (a page shared by n processes counts 1/n each,
+    so forked recorders are not counted n times); from /proc/<pid>/smaps_rollup."""
+    kids = {}
+    for q in os.listdir("/proc"):
+        if q.isdigit():
+            try:
+                with open(f"/proc/{q}/stat") as fh:
+                    kids.setdefault(int(fh.read().rsplit(")", 1)[1].split()[1]), []).append(int(q))
+            except (OSError, ValueError, IndexError):
+                pass
+    tot, todo = 0, [pid]
+    while todo:
+        q = todo.pop()
+        try:
+            for line in open(f"/proc/{q}/smaps_rollup"):
+                if line.startswith("Pss:"):
+                    tot += int(line.split()[1])
+                    break
+        except OSError:
+            pass
+        todo += kids.get(q, [])
+    return tot // 1024
+
+
+class _MemPeak:
+    """(2026-12-03, user) Peak memory of this worker and its processes while a pair runs, sampled every 2 s; mark()
+    starts a phase (the recording) whose own peak is kept apart."""
+
+    def __init__(self):
+        import threading
+        self.peak, self.phase, self.on = 0, None, True
+        self.t = threading.Thread(target=self._run, daemon=True)
+        self.t.start()
+
+    def _run(self):
+        while self.on:
+            m = _tree_pss_mb(os.getpid())
+            self.peak = max(self.peak, m)
+            if self.phase is not None:
+                self.phase = max(self.phase, m)
+            time.sleep(2)
+
+    def mark(self):
+        self.phase = _tree_pss_mb(os.getpid())
+
+    def end_phase(self):
+        p, self.phase = self.phase, None
+        return max(p or 0, _tree_pss_mb(os.getpid()))
+
+    def stop(self):
+        self.on = False
+        return self.peak
+
+
 def run_pair(p, c, info, i):
+    mp = _MemPeak()
+    try:
+        row = _run_pair(p, c, info, i, mp)
+    finally:
+        peak = mp.stop()
+    if isinstance(row, dict) and row.get("status") == "ok":
+        import resource
+        row["mem"] = {**row.get("mem", {}), "pair_peak_mb": peak,
+                      "worker_maxrss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
+    return row
+
+
+def _run_pair(p, c, info, i, mp):
     d = os.path.join(PL.WORK, "b1", c[:12])
     os.makedirs(d, exist_ok=True)
     tree = PL.make_tree(f"b1-w{i}", p)
@@ -672,6 +740,9 @@ def run_pair(p, c, info, i):
     except subprocess.TimeoutExpired:
         return {"status": "skip", "why": "the suite timed out at the parent"}
     base_s = round(time.time() - t, 1)
+    retried = PL.LAST_RETRY[0]
+    if retried:   # (2026-12-03) the first attempt gave no outcomes and the retry did: base_s is the retry's alone
+        base_s = round(base_s - retried["first"]["secs"], 1)
     test_files = {n for n in base if "::" not in n} | _files(n for n in base if "::" in n)
     broken = {n for n in base if "::" not in n and not base[n][0]}
     if not base and PL.LAST_NO_OUTCOMES[0]:   # (2026-12-02) why: the plain run's exit status and last 50 lines
@@ -686,8 +757,12 @@ def run_pair(p, c, info, i):
     base_fail = PL.failing(base)
     t = time.time()
     workers = max(1, PL.WORKERS // max(1, int(os.environ.get("B1_PAIR_WORKERS", "1"))))
+    mp.mark()
     cov = covmap_at(tree, os.path.join(d, "covmap.json"), p, workers)
     record_s = round(time.time() - t, 1)
+    mem = {"record_peak_mb": mp.end_phase(), "record_processes": workers,   # (2026-12-03, user) the recording's cost
+           "map_mb": round(os.path.getsize(os.path.join(d, "covmap.json")) / 1048576, 1)
+           if os.path.exists(os.path.join(d, "covmap.json")) else None}
     how = universe_def(PL.REPO)
     universe, missing = universe_at(cov, base, base_fail, how)
     avail = tools_available()
@@ -696,10 +771,12 @@ def run_pair(p, c, info, i):
            "universe_def": how, "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "test_files": len(test_files), "collect_errors": len(broken), "collect_error_files": sorted(broken)[:20], "universe": len(universe), "universe_s": round(sum(plain.get(n, 0)
                                                                                            for n in universe), 2),
-           "record_s": record_s, **asset_s, "tools_available": avail}
+           "record_s": record_s, **asset_s, "tools_available": avail, "mem": mem}
     if PL.LAST_STALLS[0]:   # (2026-12-01) recwatch: the recording stalled once and was retried
         row["recorder_stalls"] = PL.LAST_STALLS[0]
         row["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
+    if retried:   # (2026-12-03) the plain run at the parent was retried once (its first attempt gave no outcomes)
+        row["plain_run_retried"] = retried
     try:
         row["S"] = scenario(tree, cov, universe, plain, base_fail, assets, p, c, "S", d, missing)
         if FULL:
@@ -742,9 +819,6 @@ def _worker_tmpdir(i):
     base = os.environ.get("TMPDIR", "")
     if not os.path.basename(base.rstrip("/")).startswith("proviso-tmp"):
         # (2026-12-01) every project gets one: a folder of the worker's own under /tmp, emptied after each pair
-    retried = PL.LAST_RETRY[0]
-    if retried:   # (2026-12-03) the first attempt gave no outcomes and the retry did: base_s is the retry's alone
-        base_s = round(base_s - retried["first"]["secs"], 1)
         base = os.path.join(base or "/tmp", f"proviso-tmp-b1-{PL.REPO}")
     d = os.path.join(base, f"w{i}")
     os.makedirs(d, exist_ok=True)
@@ -775,8 +849,6 @@ def cleanup_after_pair(i, tmp):
         try:
             if b"PROVISO_PY=" not in open(f"/proc/{pid}/environ", "rb").read():
                 continue
-    if retried:   # (2026-12-03) the plain run at the parent was retried once (its first attempt gave no outcomes)
-        row["plain_run_retried"] = retried
             cwd = os.readlink(f"/proc/{pid}/cwd")
         except OSError:
             continue
