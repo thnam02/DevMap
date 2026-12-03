@@ -433,21 +433,30 @@ def testmon(tree=None, db=None):
     return db
 
 
+TESTMON_LAST = {"collect_errors": None}   # (2026-12-03, user) the last selection run's collection errors (node ids)
+
+
 def testmon_select(tree, db):
     """pytest-testmon's own selection: the tests left after its deselection (plugin plug/collected.py writes them; no
-    parsing of console output, whose verbosity a project's addopts can change)."""
+    parsing of console output, whose verbosity a project's addopts can change). The run's collection errors (files
+    testmon collected that failed to import or collect) go to TESTMON_LAST (2026-12-03: the visible scoring rule)."""
     shutil.copy(db, os.path.join(tree, ".testmondata"))
     out = os.path.join(WORK, f"collected_{os.path.basename(tree)}.json")
-    if os.path.exists(out):
-        os.remove(out)
+    err = out[:-5] + ".errors.json"
+    TESTMON_LAST["collect_errors"] = None
+    for f in (out, err):
+        if os.path.exists(f):
+            os.remove(f)
     r = subprocess.run([PY, "-m", "pytest", "--co", "--testmon", "-q", "-p", "no:randomly", "-p", "collected",
                         "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                         *CFG["targets"]], cwd=tree,
-                       env=env(tree, [PLUG], COLLECTED_OUT=out), capture_output=True, text=True, timeout=3600)
+                       env=env(tree, [PLUG], COLLECTED_OUT=out, COLLECTED_ERRORS_OUT=err), capture_output=True,
+                       text=True, timeout=3600)
     os.remove(os.path.join(tree, ".testmondata"))
     shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
     if "deactivated" in next((l for l in r.stdout.splitlines() if l.startswith("testmon:")), ""):
         raise RuntimeError("testmon selection deactivated")
+    TESTMON_LAST["collect_errors"] = jload(err)
     sel = jload(out)
     if sel is None:
         raise RuntimeError("testmon selection: no collection output: " + (r.stdout + r.stderr)[-400:])
