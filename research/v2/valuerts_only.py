@@ -35,6 +35,7 @@ import copy
 import glob
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -176,12 +177,40 @@ def _truth(r_sc, u_old, u_new, outcomes, base):
     return [n for n in conf if inside(n)], [n for n in conf if not inside(n)], unconf
 
 
+TREE_RE = re.compile(r"/[^\s\[\]]*?/trees/[^/\s\]\[]+")
+
+
+def _retree(universe):
+    """(2026-12-03, user) Test ids that hold the absolute path of the tree they ran in (parametrized tests: pylint's
+    test_crash[...], flask's test_prepare_import[...]) are renamed to the plain run's tree before scoring: the universe
+    comes from the original worker tree (trees/w<i>), the redo records and selects in trees/vo-<tag> and its side
+    trees. Returns the renaming function (identity when the universe holds no tree path)."""
+    paths = {m.group(0) for n in universe for m in [TREE_RE.search(n)] if m}
+    if len(paths) != 1:
+        return None
+    up = paths.pop()
+    return lambda n: TREE_RE.sub(up, n) if "/trees/" in n else n
+
+
+def _retree_map(cov, rt):
+    """The map with its test ids (and the test ids inside its fixture records' keys) renamed by rt."""
+    if rt is None:
+        return cov
+    out = {(k if k.startswith("__") else rt(k)): v for k, v in cov.items()}
+    if isinstance(cov.get("__fixtures__"), dict):
+        out["__fixtures__"] = {rt(k): v for k, v in cov["__fixtures__"].items()}
+    return out
+
+
 def _scenario(tree, r_sc, cov_new, u_old, u_new, old_def, plain, base, assets, why, p, apply_to, changed, edited, vd,
               which):
     """One scenario, the tree already in its changed state. u_old: the stored row's universe; u_new: P's plain run."""
+    rt = _retree(set(u_new) | set(u_old))
+    cov_new = _retree_map(cov_new, rt)   # (2026-12-03) ids as in the plain run's tree, before any cut to the universe
     missing = sorted(set(u_new) - set(I.tests_of(cov_new)))
     ref, ch = b1.affected(tree, cov_new, u_new)
-    sets, extra = b1.selections(tree, cov_new, set(u_old) | set(u_new), assets, p, apply_to, ch.files or changed)
+    sets, extra = b1.selections(tree, cov_new, set(u_old) | set(u_new), assets, p, apply_to, ch.files or changed,
+                                rename=rt)
     sel_ref = b1.save_selections(vd, which, extra.pop("_raw", {}))
     chk = b1.score(_cut(sets, set(u_old)), extra, u_old, plain, r_sc.get("failing", []), {}, edited)
     sets = _cut(sets, set(u_new))
@@ -559,6 +588,12 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
             finally:
                 b1.to_parent(tree, f)
         new["record_s"] = record_s
+        prior = _prior_rows().get(r["id"]) if map_from == tag else None
+        if prior:   # (2026-12-03, user) re-scored from this tag's own recorded map: its recording time and date kept
+            new["record_s"] = prior.get("record_s")
+            new["map_reused"] = {"from": f"valuerts-{tag}/covmap.json",
+                                 "recorded": (prior.get("valuerts_only") or {}).get("at"),
+                                 "why": "re-scored with test ids renamed to the plain run's tree path"}
         if PL.LAST_STALLS[0] and not map_from:   # (2026-12-01) recwatch: stalled once, retried
             new["recorder_stalls"] = PL.LAST_STALLS[0]
             new["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
@@ -570,6 +605,14 @@ def redo_b1b(tag, ids=None, first=None, map_from=None):
         print(time.strftime("%H:%M:%S"), r["id"], new["R"]["tools"]["proviso"]["selected"],
               len(new["R"]["tools"]["proviso"]["missed"]),
               {t: s.split(":")[0] for t, s in new["R"]["rescore_status"].items()}, f"record {record_s} s", flush=True)
+
+
+def _prior_rows():
+    """(2026-12-03) Rows superseded for a re-score from their own map (VO_PRIOR_ROWS: a JSON-lines file), by id."""
+    p = os.environ.get("VO_PRIOR_ROWS")
+    if not p or not os.path.exists(p):
+        return {}
+    return {json.loads(line)["id"]: json.loads(line) for line in open(p) if line.strip()}
 
 
 def _diff(a, b, path=""):
