@@ -1,0 +1,43 @@
+{
+ "ended": "2026-12-03T13:52:49Z",
+ "killed_step": "plain",
+ "pair": "7f1cf60c884868a295f76dfd42745b931dd9cfbb",
+ "parent": "1b7cd178775e500427664be053daefa7609f6758",
+ "project": "sqlglot",
+ "proviso": "proviso-v2.5.1",
+ "python": "/home/thnam/proviso-work/venv/bin/python",
+ "rank": 0,
+ "record_processes": 4,
+ "row_format": "23/2.3",
+ "row_tests": {
+  "base_tests": 1324,
+  "universe": 1321
+ },
+ "scenario": "S",
+ "started": "2026-12-03T13:52:05Z",
+ "status": "killed",
+ "steps": {
+  "plain": {
+   "driver_anon_mb": 17,
+   "failing": 0,
+   "harness_rss_mb": 22,
+   "killed": "killed at the unit's memory limit (2048 MB)",
+   "largest_process_mb": 339,
+   "largest_sampled_mb": 339,
+   "maxrss_children_mb": 338,
+   "maxrss_self_mb": 27,
+   "ok": true,
+   "peak_mb": 2029,
+   "processes_max": 16,
+   "pss_sum_peak_mb": 2029,
+   "rc": 0,
+   "rss_sum_peak_mb": 2404,
+   "tests": 0,
+   "unit_anon_peak_mb": 2013,
+   "unit_peak_with_cache_mb": 2048,
+   "wall_s_not_used": 43.9
+  }
+ },
+ "unit_memory_max_mb": 2048,
+ "where": "side lane (1 CPU, 2 GB)"
+}
