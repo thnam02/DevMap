@@ -36,6 +36,24 @@ Blocking h5py alone stopped collection (`xarray/tests/__init__.py` imports h5py 
 The 11-28 B1 run never ran xarray (its xarray step exited at once: another B1 run held the project lock), so there is no
 earlier B1 xarray run to compare. B1b's xarray instances (Python 3.12, other commits) ran: 108 of 109 have rows.
 
+## Single-core binding (2026-12-03): applied to the B1 xarray rerun
+
+The 1-CPU runs above used a CPU quota (CPUQuota 100%: all CPUs visible, time limited), not a binding. Three full plain
+runs at 60bc816cd1 were then made each bound to one core (`taskset`, `cpus_allowed` recorded in each result), 10 GB cap,
+nice 19, side slice beside B1 sqlalchemy:
+
+| Run | Core | Exit | Fatal error / segfault | Time |
+|---|---|---|---|---|
+| 1 | 9 | 1 (ordinary failures) | none | 485 s |
+| 2 | 10 | 1 (ordinary failures) | none | 501 s |
+| 3 | 11 | 1 (ordinary failures) | none | 473 s |
+
+Run 3's outcomes: 20,892, 55 failed (20,166 passed, 1,751 skipped, 307 xfailed, 30 xpassed), the same counts as the
+CPU-quota run. Runs 1 and 2 wrote their outcomes and stdout to the same files, so only run 3's counts are kept; their
+results record exit 1 and no fatal error. All three are clean, so B1 xarray reruns with each worker bound to one CPU
+(`B1_BIND_xarray=1`; ENV_NOTES.md), after B1 sqlalchemy and the 3 dask pairs, its 50 skipped rows of 2026-12-01
+superseded. This is a run setting for every tool on xarray, not a fix of the crash, whose cause stays unknown.
+
 ## Skipped pairs and instances, and whether the cap could be the reason
 
 Every B1 project except datasette runs its test suites under the 10 GB address-space cap (`pipeline.mem_limit_gb`;
