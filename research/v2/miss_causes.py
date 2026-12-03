@@ -299,7 +299,9 @@ def write():
          "- **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.",
          "- **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the "
          "same state: the changed functions (file: qualified name) and the changed import-time values (module: name), "
-         "and whether it selected the missed test.",
+         "and whether it caught the missed test by the row's own score (`rts.missed`, the rule every report uses: a test "
+         "file that fails to import or collect counts as caught when any of its universe tests is selected; "
+         "results/b1/FILE_LEVEL_SCORING.md).",
          "- Several missed tests with the same message are shown once, with their names.", ""]
     L += [f"B1 pairs: {len(b1r)} ({sum(len(r['missed']) for r in b1r)} missed tests); B1b instances: {len(bbr)} "
           f"({sum(len(r['missed']) for r in bbr)} missed tests).", ""]
@@ -312,6 +314,30 @@ def write():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w").write("\n".join(L) + "\n")
     print(f"written {OUT}: {len(b1r)} B1 pairs, {len(bbr)} B1b instances")
+
+
+_ROWS = {}
+
+
+def _scored_missed(r):
+    """(2026-12-03, user) ValueRTS's missed entries as the row scored them: rts.missed on its universe-cut set, so a
+    test file that fails to import or collect counts as caught when any of its universe tests is selected. None when
+    the row is not found."""
+    pat = os.path.join(RES, "b1", r["project"], "rows.w*.jsonl") if r["kind"] == "b1" else \
+        os.path.join(RES, "b1b", "rows.w*.jsonl")
+    if pat not in _ROWS:
+        _ROWS[pat] = {}
+        for f in sorted(glob.glob(pat)):
+            for line in open(f):
+                if line.strip():
+                    x = json.loads(line)
+                    _ROWS[pat].setdefault(x["id"], []).append(x)
+    cand = _ROWS[pat].get(r["id"]) or []
+    row = next((x for x in cand if x.get("format") == r.get("row_format")), cand[-1] if cand else None)
+    if row is None:
+        return None
+    sc = "S" if r["kind"] == "b1" else "R"
+    return set((((row.get(sc) or {}).get("tools") or {}).get("proviso") or {}).get("missed") or [])
 
 
 def _pair(r):
@@ -331,11 +357,17 @@ def _pair(r):
         L.append(f"ValueRTS (row's version): error: {vr['error']}")
     else:
         sel = set(vr.get("selected") or [])
-        files = {s for s in sel if "::" not in s}
-        hit = [n for n in r["missed"] if vr.get("full") or n in sel or n.split("::", 1)[0] in files]
-        L.append(f"ValueRTS v{vr.get('version')}: " + ("the full suite (" + (vr.get("reason") or "") + ")" if vr.get("full")
-                                                        else f"{len(sel)} selected") +
-                 f"; it selected {len(hit)} of the {len(r['missed'])} missed tests.")
+        vm = _scored_missed(r)   # (2026-12-03, user) the row's own score, the rule the reports use
+        head = f"ValueRTS v{vr.get('version')}: " + ("the full suite (" + (vr.get("reason") or "") + ")" if vr.get("full")
+                                                      else f"{len(sel)} selected")
+        if vm is None:
+            L.append(head + "; the row's score was not found.")
+        else:
+            vmiss = sorted(n for n in r["missed"] if n in vm)
+            L.append(head + f"; by the row's score (`rts.missed`: a test file that fails to import or collect counts as "
+                     f"caught when any of its universe tests is selected) it caught {len(r['missed']) - len(vmiss)} of the "
+                     f"{len(r['missed'])} missed tests" + (f"; **ValueRTS missed** {', '.join(f'`{n}`' for n in vmiss)}"
+                                                         if vmiss else "") + ".")
         cf = vr.get("changed_functions") or []
         L.append("Changed functions: " + (", ".join(f"`{x}`" for x in cf[:30]) + (f" and {len(cf) - 30} more" if len(cf) > 30 else "")
                                           if cf else "none") + ".")
