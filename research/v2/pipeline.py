@@ -262,27 +262,45 @@ def _limit_memory():
 def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_TIMEOUT", "900"))):
     e = env(tree, [PLUG])
     e["OUTCOMES_OUT"] = out
-    if os.path.exists(out):
-        os.remove(out)
-    # a hang raises TimeoutExpired: the caller leaves that change out (its ground truth is unknown), as before
-    r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
-                        *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
-                       preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
-    got = jload(out, {})
     LAST_NO_OUTCOMES[0] = None
-    if not got:   # (2026-12-02, user) a run with no outcomes keeps the last 50 lines of its output, and its exit status
+    LAST_RETRY[0] = None
+    attempts = []
+    # (2026-12-03, user) a run that ends with no outcomes is retried once; both attempts are logged with their last 50
+    # lines (<out>.no-outcomes.txt and <work>/no_outcomes.jsonl). A hang raises TimeoutExpired: the caller leaves that
+    # change out (its ground truth is unknown), as before (no retry).
+    for k in (1, 2):
+        if os.path.exists(out):
+            os.remove(out)
+        t0 = time.time()
+        r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
+                            *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
+                           preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
+        got = jload(out, {})
+        if got:
+            break
         text = (r.stdout or b"").decode(errors="replace") + (r.stderr or b"").decode(errors="replace")
-        tail = text.splitlines()[-50:]
-        LAST_NO_OUTCOMES[0] = {"rc": r.returncode, "tail": tail}
+        attempts.append({"attempt": k, "rc": r.returncode, "secs": round(time.time() - t0, 1),
+                         "tail": text.splitlines()[-50:]})
+    if attempts:
         try:
             with open(out + ".no-outcomes.txt", "w") as fh:
-                fh.write(f"exit {r.returncode}\n" + "\n".join(tail) + "\n")
+                for a in attempts:
+                    fh.write(f"attempt {a['attempt']}: exit {a['rc']} after {a['secs']} s\n" + "\n".join(a["tail"]) + "\n")
+                fh.write(f"retry gave {len(got)} outcomes\n" if got else "retry gave no outcomes either\n")
+            with open(os.path.join(BASE_WORK, "no_outcomes.jsonl"), "a") as fh:
+                fh.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "out": out,
+                                     "retry_outcomes": len(got), "attempts": attempts}) + "\n")
         except OSError:
             pass
+        if got:
+            LAST_RETRY[0] = {"first": attempts[0], "retry_outcomes": len(got)}
+        else:
+            LAST_NO_OUTCOMES[0] = {"rc": attempts[-1]["rc"], "tail": attempts[-1]["tail"], "attempts": attempts}
     return got
 
 
-LAST_NO_OUTCOMES = [None]   # the last run_tests that gave no outcomes: {"rc", "tail"} (its last 50 lines)
+LAST_NO_OUTCOMES = [None]   # the last run_tests that gave no outcomes: {"rc", "tail"} (its last 50 lines), "attempts"
+LAST_RETRY = [None]   # (2026-12-03) the last run_tests whose first attempt gave no outcomes and whose retry did
 
 
 def failing(outcomes):
