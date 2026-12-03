@@ -1,8 +1,8 @@
 # B1b redo: the redo map's tests against the original map's
 
-Written 2026-12-03 03:35Z by `research/v2/redo_parity.py` (read-only). The ValueRTS-only redo on v2.5.1 records a new map at each instance's fixed commit; here its set of tests is compared with the original B1b map's. The recorder changes from the original maps' Proviso to v2.5.1 (covplugin.py: multiprocessing workers recorded, shared workers) change what a test's record holds, not which tests are recorded (record.py, forkrec.py unchanged), so no difference in the set of tests is explained by the version: every instance with one is listed.
+Written 2026-12-03 05:21Z by `research/v2/redo_parity.py` (read-only). The ValueRTS-only redo on v2.5.1 records a new map at each instance's fixed commit; here its set of tests is compared with the original B1b map's. The recorder changes from the original maps' Proviso to v2.5.1 (covplugin.py: multiprocessing workers recorded, shared workers) change what a test's record holds, not which tests are recorded (record.py, forkrec.py unchanged), so no difference in the set of tests is explained by the version: every instance with one is listed.
 
-**208 of 270 instances compared** (the rest are still to do): 167 with the same test ids; 41 with the same tests whose ids differ only by the tree's absolute path (parametrized tests that put a path under the tree in their id: pylint's `test_regr.py::test_crash[...]`, `test_main.py::test_project_root_in_sys_path[...]`, flask's `test_cli.py::test_prepare_import[...]`; the original recorded in `trees/w<i>`, the redo in `trees/vo-<tag>`); 0 that differ otherwise.
+**207 of 270 instances compared** (the rest are still to do): 166 with the same test ids; 41 with the same tests whose ids differ only by the tree's absolute path (parametrized tests that put a path under the tree in their id: pylint's `test_regr.py::test_crash[...]`, `test_main.py::test_project_root_in_sys_path[...]`, flask's `test_cli.py::test_prepare_import[...]`; the original recorded in `trees/w<i>`, the redo in `trees/vo-<tag>`); 0 that differ otherwise.
 
 The tree's path in a test id also matters to the scores: the universe is the plain run's test ids (recorded in the original worker tree), so in the redo these tests are universe tests its map lacks, which count as selected by ValueRTS (the rule for universe tests a map lacks).
 
@@ -27,7 +27,7 @@ The tree's path in a test id also matters to the scores: the universe is the pla
 | pylint-dev__pylint | 2.9 | 0 | 4 | 0 | 0 |
 | pylint-dev__pylint | 3.0 | 0 | 2 | 0 | 0 |
 | pytest-dev__pytest | 7.4 | 1 | 0 | 0 | 0 |
-| pytest-dev__pytest | 8.0 | 1 | 0 | 0 | 5 |
+| pytest-dev__pytest | 8.0 | 0 | 0 | 0 | 6 |
 | sphinx-doc__sphinx | 3.5 | 0 | 0 | 0 | 18 |
 | sphinx-doc__sphinx | 4.0 | 0 | 0 | 0 | 5 |
 | sphinx-doc__sphinx | 4.2 | 0 | 0 | 0 | 3 |
@@ -40,6 +40,88 @@ The tree's path in a test id also matters to the scores: the universe is the pla
 | sphinx-doc__sphinx | 6.2 | 0 | 0 | 0 | 3 |
 | sphinx-doc__sphinx | 7.1 | 0 | 0 | 0 | 5 |
 | sphinx-doc__sphinx | 7.2 | 1 | 0 | 0 | 5 |
+
+## Which instances are compared, and why not all (2026-12-03)
+
+The B1b sample has 437 instances (`sample_list.txt`). The comparison takes the 270 with a stored row of status ok and tool results in scenario R (`_rows`); the others have no map of R to redo:
+
+| Left out of the comparison | Repository | Instances |
+|---|---|---|
+| no stored row | sympy | 85 |
+| ok, but scenario R has no tool results (timeout) | pydata | 1 |
+| stored row error | pylint-dev | 4 |
+| stored row error | pytest-dev | 1 |
+| stored row skip | pydata | 1 |
+| stored row skip | pytest-dev | 43 |
+| stored row skip | sphinx-doc | 32 |
+
+Of the 270, an instance counts as compared once its redo map (`valuerts-v2.5.1/covmap.json`) exists: 207. The 63 without one:
+
+| Instance | Repository | Version | State |
+|---|---|---|---|
+| pytest-dev__pytest-11143 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| pytest-dev__pytest-11148 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| pytest-dev__pytest-11160 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| pytest-dev__pytest-11178 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| pytest-dev__pytest-11217 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| pytest-dev__pytest-8428 | pytest-dev__pytest | 8.0 | deferred: one of the 7 pytest instances rerun on 2026-12-03; their redo needed more than the side lane's 2 GB beside B1 sqlalchemy (oom-kill) and runs after it |
+| sphinx-doc__sphinx-11109 | sphinx-doc__sphinx | 6.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11192 | sphinx-doc__sphinx | 6.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11266 | sphinx-doc__sphinx | 6.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11311 | sphinx-doc__sphinx | 7.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11312 | sphinx-doc__sphinx | 7.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11316 | sphinx-doc__sphinx | 7.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11445 | sphinx-doc__sphinx | 7.1 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11489 | sphinx-doc__sphinx | 7.1 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11502 | sphinx-doc__sphinx | 7.1 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11503 | sphinx-doc__sphinx | 7.1 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11510 | sphinx-doc__sphinx | 7.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11544 | sphinx-doc__sphinx | 7.1 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-11550 | sphinx-doc__sphinx | 7.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-7961 | sphinx-doc__sphinx | 4.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8284 | sphinx-doc__sphinx | 4.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8509 | sphinx-doc__sphinx | 4.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8593 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8595 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8599 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8620 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8621 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8627 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8633 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8638 | sphinx-doc__sphinx | 4.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8658 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8674 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8679 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8684 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8697 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8707 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8713 | sphinx-doc__sphinx | 4.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8719 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8721 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8729 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8731 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-8801 | sphinx-doc__sphinx | 3.5 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9459 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9547 | sphinx-doc__sphinx | 4.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9591 | sphinx-doc__sphinx | 4.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9602 | sphinx-doc__sphinx | 4.2 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9654 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9658 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9665 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9673 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9698 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9711 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9797 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9798 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9799 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9828 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9829 | sphinx-doc__sphinx | 4.3 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9902 | sphinx-doc__sphinx | 4.4 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9931 | sphinx-doc__sphinx | 4.4 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9982 | sphinx-doc__sphinx | 4.4 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9987 | sphinx-doc__sphinx | 4.4 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9997 | sphinx-doc__sphinx | 4.4 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
+| sphinx-doc__sphinx-9999 | sphinx-doc__sphinx | 5.0 | not reached yet: the redo (sorted order) paused at sphinx-doc__sphinx-10819; it resumes on side lane 2 or after B1 sqlalchemy |
 
 Ids renamed by the tree's path, per instance: pallets__flask-4045 10, pylint-dev__pylint-4175 9, pylint-dev__pylint-4330 9, pylint-dev__pylint-4339 9, pylint-dev__pylint-4398 9, pylint-dev__pylint-4421 9, pylint-dev__pylint-4492 9, pylint-dev__pylint-4516 9, pylint-dev__pylint-4551 9, pylint-dev__pylint-4604 9, pylint-dev__pylint-4661 9, pylint-dev__pylint-4669 9, pylint-dev__pylint-4703 9, pylint-dev__pylint-4812 9, pylint-dev__pylint-4858 9, pylint-dev__pylint-4970 8, pylint-dev__pylint-5136 4, pylint-dev__pylint-5175 6, pylint-dev__pylint-5201 6, pylint-dev__pylint-5231 2, pylint-dev__pylint-5446 2, pylint-dev__pylint-5595 2, pylint-dev__pylint-5613 2, pylint-dev__pylint-5730 2, pylint-dev__pylint-5743 2, pylint-dev__pylint-5839 2, pylint-dev__pylint-5859 2, pylint-dev__pylint-5951 2, pylint-dev__pylint-6059 2, pylint-dev__pylint-6196 2, pylint-dev__pylint-6357 2, pylint-dev__pylint-6358 2, pylint-dev__pylint-6386 2, pylint-dev__pylint-6412 2, pylint-dev__pylint-6506 2, pylint-dev__pylint-6517 2, pylint-dev__pylint-6526 2, pylint-dev__pylint-6528 2, pylint-dev__pylint-6556 2, pylint-dev__pylint-8898 11, pylint-dev__pylint-8929 11
 
@@ -97,20 +179,20 @@ Every saved selection file (`<pair>/<scenario>_selections.json`, B1 and the redo
 
 | Group | Tool | Selection files checked | With ids from another tree |
 |---|---|---|---|
-| B1 | ekstap | 400 | 0 |
-| B1 | namerts | 398 | 0 |
-| B1 | proviso | 370 | 0 |
-| B1 | tdad | 246 | 0 |
-| B1 | testmon | 400 | 0 |
-| B1 | testmon_always_added | 400 | 0 |
-| B1 | traditional | 123 | 0 |
+| B1 | ekstap | 402 | 0 |
+| B1 | namerts | 400 | 0 |
+| B1 | proviso | 372 | 0 |
+| B1 | tdad | 248 | 0 |
+| B1 | testmon | 402 | 0 |
+| B1 | testmon_always_added | 402 | 0 |
+| B1 | traditional | 125 | 0 |
 | B1 redo | ekstap | 1380 | 0 |
 | B1 redo | namerts | 1380 | 0 |
-| B1 redo | proviso | 1238 | 54 |
+| B1 redo | proviso | 1238 | 44 |
 | B1 redo | tdad | 1376 | 0 |
 | B1 redo | testmon | 1380 | 186 |
 | B1 redo | testmon_always_added | 1380 | 0 |
-| B1 redo | traditional | 402 | 14 |
+| B1 redo | traditional | 402 | 12 |
 | B1b | ekstap | 70 | 0 |
 | B1b | namerts | 63 | 0 |
 | B1b | proviso | 62 | 0 |
