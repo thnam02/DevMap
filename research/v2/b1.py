@@ -168,10 +168,16 @@ def apply_full(tree, p, c):
     return NB.put_current(tree, p, c)
 
 
+# (2026-12-03, user) files an install generates into the tree that the package needs at import, kept by to_parent's
+# clean: pytest's src/_pytest/_version.py (setuptools_scm). Before, the clean before B1b's scenario R removed it and
+# pytest no longer imported there (all 7 B1b pytest rows had R with 0 outcomes). A path that does not exist is a no-op.
+KEEP_ON_CLEAN = ["src/_pytest/_version.py"]
+
+
 def to_parent(tree, p):
     PL.reset(tree)
     PL.git(tree, "checkout", "-q", "-f", p, check=True)
-    PL.git(tree, "clean", "-fdqx", "-e", ".dc-engine", "-e", ".tdad")
+    PL.git(tree, "clean", "-fdqx", "-e", ".dc-engine", "-e", ".tdad", *sum((["-e", k] for k in KEEP_ON_CLEAN), []))
 
 
 # --------------------------------------------------------------------------------------------- environment
