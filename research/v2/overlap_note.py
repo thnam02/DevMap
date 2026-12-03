@@ -23,7 +23,9 @@ WINDOWS = [("2026-12-01T11:53:58Z", "2026-12-01T11:59:28Z", "xarray full plain r
            ("2026-12-02T09:06:40Z", "2026-12-02T09:15:29Z", "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try"),
            ("2026-12-02T09:17:40Z", "2026-12-02T09:47:21Z", "xarray test_backends.py arms, 9 runs (4 CPUs)")]
 ONE_CPU = [("2026-12-02T08:27:06Z", "2026-12-02T08:49:45Z", "xarray full plain run, 1 CPU"),
-           ("2026-12-02T08:50:52Z", "2026-12-02T08:54:14Z", "xarray two files alone x3 caps, 1 CPU")]
+           ("2026-12-02T08:50:52Z", "2026-12-02T08:54:14Z", "xarray two files alone x3 caps, 1 CPU"),
+           # (2026-12-03, user) the held-out Step 4 pre-check (install + collect-only, side slice, 1 CPU)
+           ("2026-12-02T17:45:00Z", "2026-12-02T18:06:14Z", "held-out pre-check (install and collect-only), 1 CPU")]
 
 
 def _t(s):
@@ -74,7 +76,7 @@ def mark(project):
         for r in rows:
             x = by.get(r["id"][:12])
             if x:
-                r["timing_note"] = ("run while xarray diagnostics used the machine beside the main slice ("
+                r["timing_note"] = ("run while diagnostics used the machine beside the main slice ("
                                     + "; ".join(x["multi_cpu"] + [w + " (1 CPU)" for w in x["one_cpu"]])
                                     + f"); pair active {x['span'][0]} to {x['span'][1]}: check or exclude its timings")
         tmp = f + ".tmp"
