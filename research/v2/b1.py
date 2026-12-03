@@ -877,6 +877,10 @@ def cleanup_after_pair(i, tmp):
 
 
 def worker(i, n, limit, want):
+    if os.environ.get("B1_BIND_CORE"):   # (2026-12-03, user: xarray) this worker and every process it starts (plain
+        cores = sorted(os.sched_getaffinity(0))   # runs, recording, every tool) allowed one CPU, its own
+        os.sched_setaffinity(0, {cores[i % len(cores)]})
+        log(f"worker {i} bound to CPU {cores[i % len(cores)]} (B1_BIND_CORE)")
     done = rows()
     cands = candidates(limit)
     tmp = _worker_tmpdir(i)
