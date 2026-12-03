@@ -27,7 +27,9 @@ def _tree(commit):
     b1.use("xarray")
     if os.environ.get("XRSEG_PY"):   # (2026-12-02) a scratch copy of the environment (the real one untouched)
         PL.PY = os.environ["XRSEG_PY"]
-    tree = PL.make_tree("segv", commit)
+    # (2026-12-03) XRSEG_TREE: a tree of its own per concurrent arm (2026-12-02 the three gap arms shared "segv"; two
+    # failed at checkout on its git index.lock)
+    tree = PL.make_tree(os.environ.get("XRSEG_TREE") or "segv", commit)
     b1.use_targets(tree)
     b1.to_parent(tree, commit)
     return tree
