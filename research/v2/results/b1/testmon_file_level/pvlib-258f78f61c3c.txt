@@ -1,0 +1,108 @@
+===== 1. testmon selection run (pytest --co --testmon, as scored)
+tests/iotools/test_psm4.py::test_read_nsrdb_psm4_map_variables
+tests/iotools/test_psm4.py::test_read_nsrdb_psm4_path
+tests/iotools/test_psm4.py::test_read_nsrdb_psm4_buffer
+tests/test_irradiance.py::test_clearsky_index_clearsky_ghi_deprecation
+tests/test_irradiance.py::test_dni_dni_clearsky_deprecation
+tests/test_irradiance.py::test_dirindex_dni_clearsky_deprecation
+tests/test_irradiance.py::test_dirindex_ghi_clearsky_deprecation
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/iotools/test_psm3.py __________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iotools/test_psm3.py:5: in <module>
+    from pvlib.iotools import psm3
+E   ImportError: cannot import name 'psm3' from 'pvlib.iotools' (/home/thnam/proviso-work/v2/pvlib/trees/tmfl/pvlib/iotools/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/iotools/test_psm3.py
+7/147 tests collected (140 deselected), 1 error in 0.14s
+
+
+===== 2. control: pytest --co tests/iotools/test_psm3.py (no testmon)
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/iotools/test_psm3.py __________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iotools/test_psm3.py:5: in <module>
+    from pvlib.iotools import psm3
+E   ImportError: cannot import name 'psm3' from 'pvlib.iotools' (/home/thnam/proviso-work/v2/pvlib/trees/tmfl/pvlib/iotools/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/iotools/test_psm3.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.12s
+
+
+===== 3. testmon's own run (pytest --testmon)
+...FFFF                                                                  [100%]
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/iotools/test_psm3.py __________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iotools/test_psm3.py:5: in <module>
+    from pvlib.iotools import psm3
+E   ImportError: cannot import name 'psm3' from 'pvlib.iotools' (/home/thnam/proviso-work/v2/pvlib/trees/tmfl/pvlib/iotools/__init__.py)
+=================================== FAILURES ===================================
+_________________ test_clearsky_index_clearsky_ghi_deprecation _________________
+tests/conftest.py:32: in inner
+    pytest.fail('the tested function is scheduled to be '
+E   Failed: the tested function is scheduled to be removed in 0.14
+______________________ test_dni_dni_clearsky_deprecation _______________________
+tests/conftest.py:32: in inner
+    pytest.fail('the tested function is scheduled to be '
+E   Failed: the tested function is scheduled to be removed in 0.14
+____________________ test_dirindex_dni_clearsky_deprecation ____________________
+tests/conftest.py:32: in inner
+    pytest.fail('the tested function is scheduled to be '
+E   Failed: the tested function is scheduled to be removed in 0.14
+____________________ test_dirindex_ghi_clearsky_deprecation ____________________
+tests/conftest.py:32: in inner
+    pytest.fail('the tested function is scheduled to be '
+E   Failed: the tested function is scheduled to be removed in 0.14
+=========================== short test summary info ============================
+FAILED tests/test_irradiance.py::test_clearsky_index_clearsky_ghi_deprecation
+FAILED tests/test_irradiance.py::test_dni_dni_clearsky_deprecation - Failed: ...
+FAILED tests/test_irradiance.py::test_dirindex_dni_clearsky_deprecation - Fai...
+FAILED tests/test_irradiance.py::test_dirindex_ghi_clearsky_deprecation - Fai...
+ERROR tests/iotools/test_psm3.py
+4 failed, 3 passed, 140 deselected, 1 error in 0.42s
+
+
+===== 4. ValueRTS's selected tests of tests/iotools/test_psm3.py run by node id: ['tests/iotools/test_psm3.py::test_parse_psm3', 'tests/iotools/test_psm3.py::test_read_psm3', 'tests/iotools/test_psm3.py::test_read_psm3_buffer', 'tests/iotools/test_psm3.py::test_read_psm3_map_variables']
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/iotools/test_psm3.py __________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/iotools/test_psm3.py:5: in <module>
+    from pvlib.iotools import psm3
+E   ImportError: cannot import name 'psm3' from 'pvlib.iotools' (/home/thnam/proviso-work/v2/pvlib/trees/tmfl/pvlib/iotools/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/iotools/test_psm3.py
+1 error in 0.09s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py::test_parse_psm3
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py::test_read_psm3
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py::test_read_psm3_buffer
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/pvlib/trees/tmfl/tests/iotools/test_psm3.py::test_read_psm3_map_variables
+
