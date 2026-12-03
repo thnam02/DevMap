@@ -477,7 +477,9 @@ def write():
          "process that starts it (column \"harness\" in the project tables, its RSS before the tool starts); for "
          "ValueRTS's selection and TDAD the tool runs inside that process. Where: the side lane (1 CPU, 2 GB) for the "
          "projects that fit; a step killed at 2 GB is not retried there and the project is measured on the main slice "
-         "after B1 sqlalchemy and xarray end, as are sqlalchemy, xarray, dask and sympy.", ""]
+         "after B1 sqlalchemy and xarray end, as are sqlalchemy, xarray, dask and sympy. A side-lane run with a step "
+         "that failed without a kill (datasette: its plain run timed out, see its section) is not used either and is "
+         "measured again on the main slice.", ""]
     summ = ["## Summary", "",
             "Set-up = recording, index or initial run at P; selection in S. Time: median seconds from the rows; memory: "
             "peak MB measured. \"not yet\": the memory run has not reached it.", "",
@@ -490,22 +492,30 @@ def write():
         tm = times(proj)
         m = _load(proj)
         S = (m or {}).get("steps", {})
+        unused = _side_error(m)   # a side-lane run with a failed step: its numbers are not used (main slice instead)
+        mem = (lambda s: "main slice: not yet") if unused else _mem
         T = lambda col: (tm.get(col) or {}).get("median")
         mapmb = (S.get("vr_record") or {}).get("map_mb")
         selmb = (S.get("vr_select") or {}).get("peak_mb") if (S.get("vr_select") or {}).get("ok") else None
         tests = (S.get("plain") or {}).get("tests") if "killed" not in (S.get("plain") or {}) else None
         ratio = f"{selmb / mapmb:.1f}" if selmb and mapmb else "–"
-        cells = [proj, _f(tests), _f(mapmb, 1), f"{_f(T('plain'))} / {_mem(S.get('plain'))}",
-                 f"{_f(T('vr_record'))} / {_mem(S.get('vr_record'))}",
-                 f"{_f(T('vr_select_cold'), 2)} / {_f(T('vr_select_warm'), 2)} / {_mem(S.get('vr_select'))}", ratio]
+        cells = [proj, _f(None if unused else tests), _f(None if unused else mapmb, 1),
+                 f"{_f(T('plain'))} / {mem(S.get('plain'))}",
+                 f"{_f(T('vr_record'))} / {mem(S.get('vr_record'))}",
+                 f"{_f(T('vr_select_cold'), 2)} / {_f(T('vr_select_warm'), 2)} / {mem(S.get('vr_select'))}",
+                 "–" if unused else ratio]
         for _, a, b in PAIRS[2:]:
-            cells += [f"{_f(T(TIMECOL[a]), 1)} / {_mem(S.get(a))}", f"{_f(T(TIMECOL[b]), 2)} / {_mem(S.get(b))}"]
+            cells += [f"{_f(T(TIMECOL[a]), 1)} / {mem(S.get(a))}", f"{_f(T(TIMECOL[b]), 2)} / {mem(S.get(b))}"]
         summ.append("| " + " | ".join(cells) + " |")
         # the project's own table
         st = "not measured yet" if m is None else {"done": "measured", "running": "running", "killed":
                                                   f"killed at {m.get('unit_memory_max_mb')} MB in {m.get('killed_step')}: "
                                                   "goes to the main slice"}.get(m.get("status"), m.get("status"))
-        q = [f"### {proj}", "",
+        if unused:
+            st = "side-lane run below, not used (a step failed there without a kill); measured again on the main slice"
+        side_note = SIDE_NOTES.get(proj) if unused or os.path.exists(os.path.join(OUTD, f"{proj}.side-error.json")) \
+            else None
+        q = [f"### {proj}", ""] + ([f"**Side lane:** {side_note}", ""] if side_note else []) + [
              f"Rows: {tm['ok']} ok, {tm['excluded_timing_note']} left out of the medians (timing note); rows on "
              f"{', '.join(tm['versions'])}. Memory: {st}" + ("" if m is None else
                                                              f"; pair {m['pair'][:12]} (rank {m['rank']}), "
@@ -555,6 +565,15 @@ def write():
                  "## Per project", ""] + per
     open(DOC, "w").write("\n".join(L) + "\n")
     print("written", DOC)
+
+
+SIDE_NOTES = {   # (2026-12-03, user) why a side-lane run is not used; facts from toolcost.log and the unit's journal
+    "datasette": "the plain run (pytest, one process) hit the pipeline's 1,800 s timeout; B1's median plain run here is "
+                 "119 s. The side-lane unit used 16.6 min of CPU in 117 min of wall time (14%): the tests were waiting, "
+                 "not computing (NameRTS's and EkstaP's initial runs, also full suites, took about 33 min each against "
+                 "B1's medians of 123 s and 118 s). Its side-lane numbers are not used; datasette is measured again on "
+                 "the main slice (the side-lane record is kept as toolcost/datasette.side-error.json once that runs).",
+}
 
 
 def _side_error(m):
