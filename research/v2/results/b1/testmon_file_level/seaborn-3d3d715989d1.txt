@@ -1,0 +1,1558 @@
+===== 1. testmon selection run (pytest --co --testmon, as scored)
+tests/_marks/test_base.py::TestMappable::test_color_scaled_as_strings
+tests/_marks/test_base.py::TestMappable::test_rcparam
+tests/_marks/test_base.py::TestMappable::test_default
+tests/_marks/test_base.py::TestMappable::test_fillcolor
+tests/_marks/test_base.py::TestMappable::test_depends
+tests/_core/test_scales.py::TestContinuous::test_color_callable_values
+tests/test_palettes.py::TestColorPalettes::test_light_palette
+tests/test_palettes.py::TestColorPalettes::test_dark_palette
+tests/test_palettes.py::TestColorPalettes::test_diverging_palette
+tests/test_base.py::TestSemanticMapping::test_call_lookup
+tests/test_base.py::TestCoreFunc::test_unique_dashes
+tests/test_base.py::TestCoreFunc::test_unique_markers
+tests/test_base.py::TestCoreFunc::test_categorical_order
+tests/test_base.py::TestCoreFunc::test_variable_type
+tests/test_base.py::TestCoreFunc::test_infer_orient
+tests/test_base.py::TestSizeMapping::test_size_map_null
+tests/test_base.py::TestSizeMapping::test_init_from_map
+tests/test_base.py::TestSizeMapping::test_plotter_reinit
+tests/test_base.py::TestSizeMapping::test_plotter_default_init
+tests/test_base.py::TestSizeMapping::test_map_size_numeric
+tests/test_base.py::TestSizeMapping::test_map_size_categorical
+tests/test_base.py::TestStyleMapping::test_style_map_null
+tests/test_base.py::TestStyleMapping::test_plotter_reinit
+tests/test_base.py::TestStyleMapping::test_init_from_map
+tests/test_base.py::TestStyleMapping::test_plotter_default_init
+tests/test_base.py::TestStyleMapping::test_map_style
+tests/test_base.py::TestHueMapping::test_hue_map_null
+tests/test_base.py::TestHueMapping::test_hue_map_without_hue_dataa
+tests/test_base.py::TestHueMapping::test_plotter_reinit
+tests/test_base.py::TestHueMapping::test_plotter_default_init
+tests/test_base.py::TestHueMapping::test_saturation
+tests/test_base.py::TestHueMapping::test_init_from_map
+tests/test_base.py::TestHueMapping::test_hue_map_numeric
+tests/test_base.py::TestHueMapping::test_hue_map_categorical
+tests/test_base.py::TestVectorPlotter::test_wide_semantic_error
+tests/test_base.py::TestVectorPlotter::test_empty_data_input[arg2]
+tests/test_base.py::TestVectorPlotter::test_empty_data_input[arg1]
+tests/test_base.py::TestVectorPlotter::test_empty_data_input[arg0]
+tests/test_base.py::TestVectorPlotter::test_long_hierarchical_index
+tests/test_base.py::TestVectorPlotter::test_long_unknown_error
+tests/test_base.py::TestVectorPlotter::test_units
+tests/test_base.py::TestVectorPlotter::test_long_unmatched_size_error
+tests/test_base.py::TestVectorPlotter::test_scale_numeric
+tests/test_base.py::TestVectorPlotter::test_flat_variables[list]
+tests/test_base.py::TestVectorPlotter::test_flat_variables[array]
+tests/test_base.py::TestVectorPlotter::test_scale_datetime
+tests/test_base.py::TestVectorPlotter::test_long_undefined_variables
+tests/test_base.py::TestVectorPlotter::test_long_numeric_name[4.5]
+tests/test_base.py::TestVectorPlotter::test_long_scalar_and_data
+tests/test_base.py::TestVectorPlotter::test_scale_native
+tests/test_base.py::TestVectorPlotter::test_long_numeric_name[3]
+tests/test_base.py::TestVectorPlotter::test_flat_variables[series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables2-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables2-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables0-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables1-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables8-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables0-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables1-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables8-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables7-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables3-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables7-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables5-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables4-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables7-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables6-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables9-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables6-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables9-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables3-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables9-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables8-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables4-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables2-list]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables5-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables0-list]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables4]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables5-list]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables2]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables4-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables6-list]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables3]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables10-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables10-list]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables10]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables10-series]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables3-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables4]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables11]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables5]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables4]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables1-series]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables2]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables9]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables5]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables10]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables3]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables7]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables8]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables11-numpy]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables11]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables1]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables11-list]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables9]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables6]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables7]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables6]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables8]
+tests/test_base.py::TestVectorPlotter::test_iter_data_reverse
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables9]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables7]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables8]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables6]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables2]
+tests/test_base.py::TestVectorPlotter::test_long_vectors[long_variables11-series]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables1]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables7]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables5]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables3]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables0]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables0]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables3]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables4]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables0]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables6]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables5]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables10]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables9]
+tests/test_base.py::TestVectorPlotter::test_wide_categorical_columns
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables1]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_index[long_variables8]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables11]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables2]
+tests/test_base.py::TestVectorPlotter::test_long_df_with_multiindex[long_variables11]
+tests/test_base.py::TestVectorPlotter::test_long_dict[long_variables10]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables0]
+tests/test_base.py::TestVectorPlotter::test_long_df[long_variables1]
+tests/test_base.py::TestVectorPlotter::test_var_order
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture3]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture0]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture6]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture4]
+tests/test_base.py::TestVectorPlotter::test_comp_data_nullable_dtype
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture2]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture1]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture5]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture8]
+tests/test_base.py::TestVectorPlotter::test_comp_data_category_order
+tests/test_base.py::TestVectorPlotter::test_scale_transform_identity
+tests/test_base.py::TestVectorPlotter::test_get_axes_single
+tests/test_base.py::TestVectorPlotter::test_scale_transform_log
+tests/test_base.py::TestVectorPlotter::test_attach_basics[variables0]
+tests/test_base.py::TestVectorPlotter::test_comp_data_missing[comp_data_missing_fixture7]
+tests/test_base.py::TestVectorPlotter::test_scale_categorical
+tests/test_base.py::TestVectorPlotter::test_attach_basics[variables4]
+tests/test_base.py::TestVectorPlotter::test_attach_basics[variables2]
+tests/test_base.py::TestVectorPlotter::test_iter_data_dropna
+tests/test_base.py::TestVectorPlotter::test_attach_basics[variables1]
+tests/test_base.py::TestVectorPlotter::test_attach_basics[variables3]
+tests/test_base.py::TestVectorPlotter::test_comp_data_log
+tests/test_base.py::TestVectorPlotter::test_iter_data_values
+tests/test_base.py::TestVectorPlotter::test_attach_converters
+tests/test_base.py::TestVectorPlotter::test_iter_data_keys
+tests/test_base.py::TestVectorPlotter::test_attach_disallowed
+tests/test_base.py::TestVectorPlotter::test_comp_data
+tests/test_base.py::TestVectorPlotter::test_iter_data_quantitites
+tests/test_base.py::TestVectorPlotter::test_axis_labels
+tests/test_base.py::TestVectorPlotter::test_attach_facets
+tests/test_base.py::TestVectorPlotter::test_scale_transform_identity_facets
+tests/test_base.py::TestVectorPlotter::test_scale_transform_facets
+tests/test_base.py::TestVectorPlotter::test_scale_transform_mixed_facets
+tests/test_base.py::TestVectorPlotter::test_comp_data_duplicate_index
+tests/test_base.py::TestVectorPlotter::test_attach_log_scale
+tests/test_base.py::TestVectorPlotter::test_get_axes_facets
+tests/test_base.py::TestVectorPlotter::test_attach_shared_axes
+tests/_marks/test_area.py::TestBand::test_range
+tests/_marks/test_area.py::TestBand::test_auto_range
+tests/_marks/test_area.py::TestArea::test_unfilled
+tests/_marks/test_area.py::TestArea::test_single_defaults
+tests/_marks/test_area.py::TestArea::test_set_properties
+tests/_marks/test_area.py::TestArea::test_mapped_properties
+tests/_marks/test_text.py::TestText::test_simple
+tests/_marks/test_text.py::TestText::test_offset_valign
+tests/_marks/test_text.py::TestText::test_offset_centered
+tests/_marks/test_text.py::TestText::test_offset_halign
+tests/_marks/test_text.py::TestText::test_identity_fontsize
+tests/_marks/test_text.py::TestText::test_mapped_alignment
+tests/_marks/test_text.py::TestText::test_set_properties
+tests/_marks/test_text.py::TestText::test_mapped_properties
+tests/_marks/test_line.py::TestLines::test_single_orient_value
+tests/_marks/test_line.py::TestLines::test_xy_data
+tests/_marks/test_line.py::TestLine::test_xy_data
+tests/_marks/test_line.py::TestRange::test_xy_data
+tests/_marks/test_line.py::TestRange::test_auto_range
+tests/_marks/test_line.py::TestRange::test_direct_properties
+tests/_marks/test_line.py::TestRange::test_mapped_color
+tests/_marks/test_line.py::TestDash::test_set_properties
+tests/_marks/test_line.py::TestDash::test_xy_data
+tests/_marks/test_line.py::TestDash::test_width
+tests/_marks/test_line.py::TestDash::test_xy_data_grouped
+tests/_marks/test_line.py::TestDash::test_dodge
+tests/_marks/test_line.py::TestDash::test_mapped_properties
+tests/_marks/test_line.py::TestPath::test_shared_colors_direct
+tests/_marks/test_line.py::TestPath::test_other_props_direct
+tests/_marks/test_line.py::TestPath::test_color_with_alpha
+tests/_marks/test_line.py::TestPath::test_xy_data
+tests/_marks/test_line.py::TestPath::test_separate_colors_direct
+tests/_marks/test_line.py::TestPath::test_color_and_alpha
+tests/_marks/test_line.py::TestPath::test_shared_colors_mapped
+tests/_marks/test_line.py::TestPath::test_other_props_mapped
+tests/_marks/test_line.py::TestPath::test_separate_colors_mapped
+tests/_marks/test_line.py::TestPath::test_capstyle
+tests/_marks/test_line.py::TestPaths::test_color_with_alpha
+tests/_marks/test_line.py::TestPaths::test_color_and_alpha
+tests/_marks/test_line.py::TestPaths::test_set_properties
+tests/_marks/test_line.py::TestPaths::test_xy_data
+tests/_marks/test_line.py::TestPaths::test_mapped_properties
+tests/_marks/test_line.py::TestPaths::test_capstyle
+tests/_marks/test_dot.py::TestDots::test_set_color
+tests/_marks/test_dot.py::TestDots::test_simple
+tests/_marks/test_dot.py::TestDots::test_pointsize
+tests/_marks/test_dot.py::TestDots::test_stroke
+tests/_marks/test_dot.py::TestDots::test_map_color
+tests/_marks/test_dot.py::TestDots::test_fill
+tests/_marks/test_dot.py::TestDots::test_filled_unfilled_mix
+tests/_marks/test_dot.py::TestDot::test_missing_coordinate_data
+tests/_marks/test_dot.py::TestDot::test_filled_unfilled_mix
+tests/_marks/test_dot.py::TestDot::test_missing_semantic_data[fill]
+tests/_marks/test_dot.py::TestDot::test_missing_semantic_data[color]
+tests/_marks/test_dot.py::TestDot::test_missing_semantic_data[marker]
+tests/_marks/test_dot.py::TestDot::test_missing_semantic_data[pointsize]
+tests/_marks/test_dot.py::TestDot::test_simple
+tests/_marks/test_bar.py::TestBar::test_numeric_positions_horizontal
+tests/_marks/test_bar.py::TestBar::test_numeric_positions_vertical
+tests/_marks/test_bar.py::TestBar::test_categorical_positions_vertical
+tests/_marks/test_bar.py::TestBar::test_set_properties
+tests/_marks/test_bar.py::TestBar::test_zero_height_skipped
+tests/_marks/test_bar.py::TestBar::test_categorical_positions_horizontal
+tests/_marks/test_bar.py::TestBar::test_artist_kws_clip
+tests/_marks/test_bar.py::TestBar::test_mapped_properties
+tests/_marks/test_bar.py::TestBars::test_log_scale
+tests/_marks/test_bar.py::TestBars::test_unfilled
+tests/_marks/test_bar.py::TestBars::test_positions_horizontal
+tests/_marks/test_bar.py::TestBars::test_width
+tests/_marks/test_bar.py::TestBars::test_mapped_edgewidth
+tests/_marks/test_bar.py::TestBars::test_positions
+tests/_marks/test_bar.py::TestBars::test_mapped_color_direct_alpha
+tests/_marks/test_bar.py::TestBars::test_auto_edgewidth
+tests/_core/test_plot.py::TestExceptions::test_semantic_scaling
+tests/test_categorical.py::TestBeeswarm::test_find_first_non_overlapping_candidate
+tests/test_categorical.py::TestBeeswarm::test_position_candidates
+tests/test_categorical.py::TestBeeswarm::test_could_overlap
+tests/test_categorical.py::TestBeeswarm::test_add_gutters
+tests/test_categorical.py::TestBeeswarm::test_beeswarm
+tests/test_categorical.py::TestBoxPlotContainer::test_children
+tests/test_categorical.py::TestBoxPlotContainer::test_iteration
+tests/test_categorical.py::TestBoxPlotContainer::test_label
+tests/test_categorical.py::TestBoxPlotContainer::test_repr
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[swarmplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[violinplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[boxplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[barplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[stripplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[pointplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[boxenplot]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_redundant_hue_backcompat
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[stripplot-kwargs22]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[stripplot-kwargs23]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxenplot-kwargs14]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxenplot-kwargs15]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[stripplot-kwargs21]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[pointplot-kwargs19]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[stripplot-kwargs20]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxplot-kwargs10]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[barplot-kwargs7]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxplot-kwargs11]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[barplot-kwargs6]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxplot-kwargs9]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[pointplot-kwargs18]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxenplot-kwargs13]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxplot-kwargs8]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[violinplot-kwargs31]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[boxenplot-kwargs12]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[swarmplot-kwargs26]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[violinplot-kwargs30]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[barplot-kwargs5]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[swarmplot-kwargs27]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[pointplot-kwargs16]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[barplot-kwargs4]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[pointplot-kwargs17]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[swarmplot-kwargs25]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[catplot-kwargs2]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[swarmplot-kwargs24]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[catplot-kwargs1]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[catplot-kwargs3]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[catplot-kwargs0]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[violinplot-kwargs29]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_axis_labels[violinplot-kwargs28]
+tests/test_categorical.py::TestCategoricalPlotterNew::test_empty[catplot]
+tests/test_categorical.py::TestStripPlot::test_empty_palette
+tests/test_categorical.py::TestStripPlot::test_three_points
+tests/test_categorical.py::TestStripPlot::test_attributes
+tests/test_categorical.py::TestStripPlot::test_single[x-b-None]
+tests/test_categorical.py::TestStripPlot::test_jitter[v-0.1]
+tests/test_categorical.py::TestStripPlot::test_single[y-b-None]
+tests/test_categorical.py::TestStripPlot::test_jitter[v-True]
+tests/test_categorical.py::TestStripPlot::test_positions_unfixed[a]
+tests/test_categorical.py::TestStripPlot::test_jitter[h-True]
+tests/test_categorical.py::TestStripPlot::test_single[x-y-None]
+tests/test_categorical.py::TestStripPlot::test_single[y-y-None]
+tests/test_categorical.py::TestStripPlot::test_positions_unfixed[s]
+tests/test_categorical.py::TestStripPlot::test_flat[v]
+tests/test_categorical.py::TestStripPlot::test_order[str-order2]
+tests/test_categorical.py::TestStripPlot::test_flat[h]
+tests/test_categorical.py::TestStripPlot::test_labels_hue_order
+tests/test_categorical.py::TestStripPlot::test_order[int-order6]
+tests/test_categorical.py::TestStripPlot::test_legend_categorical
+tests/test_categorical.py::TestStripPlot::test_hue_categorical[b]
+tests/test_categorical.py::TestStripPlot::test_legend_numeric
+tests/test_categorical.py::TestStripPlot::test_positions_unfixed[d]
+tests/test_categorical.py::TestStripPlot::test_palette_with_hue_deprecation
+tests/test_categorical.py::TestStripPlot::test_two_calls
+tests/test_categorical.py::TestStripPlot::test_order[str-order1]
+tests/test_categorical.py::TestStripPlot::test_positions[variables8-None]
+tests/test_categorical.py::TestStripPlot::test_order[str-None]
+tests/test_categorical.py::TestStripPlot::test_hue_categorical[a]
+tests/test_categorical.py::TestStripPlot::test_labels_wide
+tests/test_categorical.py::TestStripPlot::test_single[y-t-None]
+tests/test_categorical.py::TestStripPlot::test_wide[x-dataframe]
+tests/test_categorical.py::TestStripPlot::test_order[int-None]
+tests/test_categorical.py::TestStripPlot::test_single[x-t-None]
+tests/test_categorical.py::TestStripPlot::test_wide[v-dict]
+tests/test_categorical.py::TestStripPlot::test_jitter[h-0.1]
+tests/test_categorical.py::TestStripPlot::test_positions_dodged[variables1]
+tests/test_categorical.py::TestStripPlot::test_positions[variables9-h]
+tests/test_categorical.py::TestStripPlot::test_wide[v-dataframe]
+tests/test_categorical.py::TestStripPlot::test_positions[variables0-None]
+tests/test_categorical.py::TestStripPlot::test_positions[variables15-None]
+tests/test_categorical.py::TestStripPlot::test_positions[variables2-None]
+tests/test_categorical.py::TestStripPlot::test_positions[variables14-None]
+tests/test_categorical.py::TestStripPlot::test_wide[y-dict]
+tests/test_categorical.py::TestStripPlot::test_positions[variables3-None]
+tests/test_categorical.py::TestStripPlot::test_order[int-order8]
+tests/test_categorical.py::TestStripPlot::test_positions_dodged[variables2]
+tests/test_categorical.py::TestStripPlot::test_positions[variables7-h]
+tests/test_categorical.py::TestStripPlot::test_wide[x-dict]
+tests/test_categorical.py::TestStripPlot::test_positions[variables6-None]
+tests/test_categorical.py::TestStripPlot::test_wide[h-dict]
+tests/test_categorical.py::TestStripPlot::test_wide[h-dataframe]
+tests/test_categorical.py::TestStripPlot::test_order[str-order3]
+tests/test_categorical.py::TestStripPlot::test_positions[variables13-None]
+tests/test_categorical.py::TestStripPlot::test_wide[y-dataframe]
+tests/test_categorical.py::TestStripPlot::test_positions[variables12-None]
+tests/test_categorical.py::TestStripPlot::test_single[x-b-a]
+tests/test_categorical.py::TestStripPlot::test_single[y-b-a]
+tests/test_categorical.py::TestStripPlot::test_single[y-y-a]
+tests/test_categorical.py::TestStripPlot::test_hue_dodged[a]
+tests/test_categorical.py::TestStripPlot::test_order[int-order5]
+tests/test_categorical.py::TestStripPlot::test_single[x-y-a]
+tests/test_categorical.py::TestStripPlot::test_positions[variables1-None]
+tests/test_categorical.py::TestStripPlot::test_legend_disabled
+tests/test_categorical.py::TestStripPlot::test_jitter_unfixed
+tests/test_categorical.py::TestStripPlot::test_order[int-order7]
+tests/test_categorical.py::TestStripPlot::test_palette_from_color_deprecation
+tests/test_categorical.py::TestStripPlot::test_hue_dodged[b]
+tests/test_categorical.py::TestStripPlot::test_positions[variables11-None]
+tests/test_categorical.py::TestStripPlot::test_positions[variables10-None]
+tests/test_categorical.py::TestStripPlot::test_single[y-t-a]
+tests/test_categorical.py::TestStripPlot::test_single[x-t-a]
+tests/test_categorical.py::TestStripPlot::test_labels_long[y]
+tests/test_categorical.py::TestStripPlot::test_labels_long[x]
+tests/test_categorical.py::TestStripPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestStripPlot::test_positions_dodged[variables0]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestStripPlot::test_positions[variables5-None]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestStripPlot::test_supplied_color_array
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestStripPlot::test_color
+tests/test_categorical.py::TestStripPlot::test_log_scale
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestStripPlot::test_positions[variables4-None]
+tests/test_categorical.py::TestStripPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestBoxenPlot::test_width_method_check
+tests/test_categorical.py::TestBoxenPlot::test_k_depth_checks
+tests/test_categorical.py::TestBoxenPlot::test_vector_data[x-y]
+tests/test_categorical.py::TestBoxenPlot::test_single_var[y-z]
+tests/test_categorical.py::TestBoxenPlot::test_single_var[x-y]
+tests/test_categorical.py::TestBoxenPlot::test_vector_data[y-z]
+tests/test_categorical.py::TestBoxenPlot::test_vector_data[None-x]
+tests/test_categorical.py::TestBoxenPlot::test_saturation
+tests/test_categorical.py::TestBoxenPlot::test_area_width_method
+tests/test_categorical.py::TestBoxenPlot::test_k_depth_full
+tests/test_categorical.py::TestBoxenPlot::test_linear_width_method
+tests/test_categorical.py::TestBoxenPlot::test_exponential_width_method
+tests/test_categorical.py::TestBoxenPlot::test_linewidth
+tests/test_categorical.py::TestBoxenPlot::test_linecolor
+tests/test_categorical.py::TestBoxenPlot::test_color
+tests/test_categorical.py::TestBoxenPlot::test_line_kws
+tests/test_categorical.py::TestBoxenPlot::test_box_kws
+tests/test_categorical.py::TestBoxenPlot::test_k_depth_int
+tests/test_categorical.py::TestBoxenPlot::test_wide_data[v]
+tests/test_categorical.py::TestBoxenPlot::test_wide_data[h]
+tests/test_categorical.py::TestBoxenPlot::test_flier_kws
+tests/test_categorical.py::TestBoxenPlot::test_scale_deprecation
+tests/test_categorical.py::TestBoxenPlot::test_grouped[x]
+tests/test_categorical.py::TestBoxenPlot::test_grouped[y]
+tests/test_categorical.py::TestBoxenPlot::test_two_calls
+tests/test_categorical.py::TestBoxenPlot::test_labels_wide
+tests/test_categorical.py::TestBoxenPlot::test_fill
+tests/test_categorical.py::TestBoxenPlot::test_outlier_prop
+tests/test_categorical.py::TestBoxenPlot::test_hue_grouped[x]
+tests/test_categorical.py::TestBoxenPlot::test_hue_grouped[y]
+tests/test_categorical.py::TestBoxenPlot::test_trust_alpha
+tests/test_categorical.py::TestBoxenPlot::test_dodge_native_scale
+tests/test_categorical.py::TestBoxenPlot::test_log_scale[y]
+tests/test_categorical.py::TestBoxenPlot::test_labels_hue_order
+tests/test_categorical.py::TestBoxenPlot::test_log_scale[x]
+tests/test_categorical.py::TestBoxenPlot::test_hue_colors
+tests/test_categorical.py::TestBoxenPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestBoxenPlot::test_labels_long[y]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestBoxenPlot::test_labels_long[x]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs18]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestBoxenPlot::test_gap
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs17]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestBoxenPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestSwarmPlot::test_empty_palette
+tests/test_categorical.py::TestSwarmPlot::test_legend_disabled
+tests/test_categorical.py::TestSwarmPlot::test_order[str-order2]
+tests/test_categorical.py::TestSwarmPlot::test_palette_with_hue_deprecation
+tests/test_categorical.py::TestSwarmPlot::test_order[int-order6]
+tests/test_categorical.py::TestSwarmPlot::test_positions_unfixed[a]
+tests/test_categorical.py::TestSwarmPlot::test_flat[v]
+tests/test_categorical.py::TestSwarmPlot::test_attributes
+tests/test_categorical.py::TestSwarmPlot::test_labels_hue_order
+tests/test_categorical.py::TestSwarmPlot::test_hue_categorical[b]
+tests/test_categorical.py::TestSwarmPlot::test_legend_numeric
+tests/test_categorical.py::TestSwarmPlot::test_palette_from_color_deprecation
+tests/test_categorical.py::TestSwarmPlot::test_order[int-order8]
+tests/test_categorical.py::TestSwarmPlot::test_flat[h]
+tests/test_categorical.py::TestSwarmPlot::test_hue_dodged[a]
+tests/test_categorical.py::TestSwarmPlot::test_three_points
+tests/test_categorical.py::TestSwarmPlot::test_order[int-None]
+tests/test_categorical.py::TestSwarmPlot::test_order[str-order1]
+tests/test_categorical.py::TestSwarmPlot::test_order[str-None]
+tests/test_categorical.py::TestSwarmPlot::test_order[int-order5]
+tests/test_categorical.py::TestSwarmPlot::test_hue_categorical[a]
+tests/test_categorical.py::TestSwarmPlot::test_positions_dodged[variables1]
+tests/test_categorical.py::TestSwarmPlot::test_positions_dodged[variables2]
+tests/test_categorical.py::TestSwarmPlot::test_positions_unfixed[d]
+tests/test_categorical.py::TestSwarmPlot::test_order[int-order7]
+tests/test_categorical.py::TestSwarmPlot::test_legend_categorical
+tests/test_categorical.py::TestSwarmPlot::test_wide[h-dict]
+tests/test_categorical.py::TestSwarmPlot::test_order[str-order3]
+tests/test_categorical.py::TestSwarmPlot::test_wide[v-dataframe]
+tests/test_categorical.py::TestSwarmPlot::test_wide[h-dataframe]
+tests/test_categorical.py::TestSwarmPlot::test_wide[y-dataframe]
+tests/test_categorical.py::TestSwarmPlot::test_wide[x-dataframe]
+tests/test_categorical.py::TestSwarmPlot::test_labels_wide
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables2-None]
+tests/test_categorical.py::TestSwarmPlot::test_wide[v-dict]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables15-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables12-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables14-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables13-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables6-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-y-None]
+tests/test_categorical.py::TestSwarmPlot::test_wide[y-dict]
+tests/test_categorical.py::TestSwarmPlot::test_hue_dodged[b]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-t-None]
+tests/test_categorical.py::TestSwarmPlot::test_two_calls
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables1-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables3-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables0-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions_dodged[variables0]
+tests/test_categorical.py::TestSwarmPlot::test_wide[x-dict]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables11-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-y-a]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables4-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables7-h]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables10-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-b-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-t-a]
+tests/test_categorical.py::TestSwarmPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables8-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables5-None]
+tests/test_categorical.py::TestSwarmPlot::test_positions[variables9-h]
+tests/test_categorical.py::TestSwarmPlot::test_labels_long[x]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestSwarmPlot::test_labels_long[y]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-b-None]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestSwarmPlot::test_single[y-b-a]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-y-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-b-a]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-t-None]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-y-a]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestSwarmPlot::test_single[x-t-a]
+tests/test_categorical.py::TestSwarmPlot::test_positions_unfixed[s]
+tests/test_categorical.py::TestSwarmPlot::test_supplied_color_array
+tests/test_categorical.py::TestSwarmPlot::test_color
+tests/test_categorical.py::TestSwarmPlot::test_log_scale
+tests/test_categorical.py::TestSwarmPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestBarPlot::test_xy_vertical
+tests/test_categorical.py::TestBarPlot::test_vector_orient[x]
+tests/test_categorical.py::TestBarPlot::test_vector_orient[v]
+tests/test_categorical.py::TestBarPlot::test_xy_horizontal
+tests/test_categorical.py::TestBarPlot::test_vector_orient[y]
+tests/test_categorical.py::TestBarPlot::test_estimate_func
+tests/test_categorical.py::TestBarPlot::test_xy_native_scale
+tests/test_categorical.py::TestBarPlot::test_estimate_default
+tests/test_categorical.py::TestBarPlot::test_xy_with_na_grouper
+tests/test_categorical.py::TestBarPlot::test_error_caps
+tests/test_categorical.py::TestBarPlot::test_width
+tests/test_categorical.py::TestBarPlot::test_single_var[x]
+tests/test_categorical.py::TestBarPlot::test_single_var[y]
+tests/test_categorical.py::TestBarPlot::test_capsize_as_none_deprecation
+tests/test_categorical.py::TestBarPlot::test_errorbars
+tests/test_categorical.py::TestBarPlot::test_hue_redundant
+tests/test_categorical.py::TestBarPlot::test_err_kws[False]
+tests/test_categorical.py::TestBarPlot::test_hue_dodged
+tests/test_categorical.py::TestBarPlot::test_estimate_string
+tests/test_categorical.py::TestBarPlot::test_hue_undodged
+tests/test_categorical.py::TestBarPlot::test_hue_matched_by_name
+tests/test_categorical.py::TestBarPlot::test_two_calls
+tests/test_categorical.py::TestBarPlot::test_hue_order
+tests/test_categorical.py::TestBarPlot::test_error_caps_native_scale
+tests/test_categorical.py::TestBarPlot::test_saturation_color
+tests/test_categorical.py::TestBarPlot::test_fill
+tests/test_categorical.py::TestBarPlot::test_hue_matched
+tests/test_categorical.py::TestBarPlot::test_xy_with_na_value
+tests/test_categorical.py::TestBarPlot::test_err_kws[True]
+tests/test_categorical.py::TestBarPlot::test_bar_kwargs
+tests/test_categorical.py::TestBarPlot::test_labels_flat
+tests/test_categorical.py::TestBarPlot::test_width_native_scale
+tests/test_categorical.py::TestBarPlot::test_gap
+tests/test_categorical.py::TestBarPlot::test_estimate_log_transform
+tests/test_categorical.py::TestBarPlot::test_width_spaced_categories
+tests/test_categorical.py::TestBarPlot::test_wide_df[y]
+tests/test_categorical.py::TestBarPlot::test_saturation_palette
+tests/test_categorical.py::TestBarPlot::test_native_scale_dodged
+tests/test_categorical.py::TestBarPlot::test_hue_implied_by_palette_deprecation
+tests/test_categorical.py::TestBarPlot::test_hue_norm
+tests/test_categorical.py::TestBarPlot::test_errcolor_deprecation
+tests/test_categorical.py::TestBarPlot::test_wide_df[x]
+tests/test_categorical.py::TestBarPlot::test_datetime_native_scale_axis
+tests/test_categorical.py::TestBarPlot::test_wide_df[v]
+tests/test_categorical.py::TestBarPlot::test_errwidth_deprecation
+tests/test_categorical.py::TestBarPlot::test_wide_df[h]
+tests/test_categorical.py::TestBarPlot::test_xy_native_scale_log_transform
+tests/test_categorical.py::TestBarPlot::test_log_scale[y]
+tests/test_categorical.py::TestBarPlot::test_log_scale[x]
+tests/test_categorical.py::TestBarPlot::test_error_caps_native_scale_log_transform
+tests/test_categorical.py::TestBarPlot::test_labels_wide
+tests/test_categorical.py::TestBarPlot::test_native_scale_log_transform_dodged
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestBarPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestBarPlot::test_labels_long[x]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestBarPlot::test_labels_long[y]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestBarPlot::test_labels_hue_order
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestBarPlot::test_color
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs17]
+tests/test_categorical.py::TestBarPlot::test_legend_numeric_full
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestBarPlot::test_legend_numeric_auto
+tests/test_categorical.py::TestBarPlot::test_legend_disabled
+tests/test_categorical.py::TestBarPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestBarPlot::test_vector_orient[h]
+tests/test_categorical.py::TestPointPlot::test_err_kws
+tests/test_categorical.py::TestPointPlot::test_join_deprecation
+tests/test_categorical.py::TestPointPlot::test_xy_horizontal
+tests/test_categorical.py::TestPointPlot::test_vector_orient[h]
+tests/test_categorical.py::TestPointPlot::test_errorbars
+tests/test_categorical.py::TestPointPlot::test_err_kws_inherited
+tests/test_categorical.py::TestPointPlot::test_estimate[<lambda>]
+tests/test_categorical.py::TestPointPlot::test_estimate_log_transform
+tests/test_categorical.py::TestPointPlot::test_marker_linestyle
+tests/test_categorical.py::TestPointPlot::test_estimate[mean]
+tests/test_categorical.py::TestPointPlot::test_xy_native_scale
+tests/test_categorical.py::TestPointPlot::test_markers_linestyles_mapped
+tests/test_categorical.py::TestPointPlot::test_markers_linestyles_single
+tests/test_categorical.py::TestPointPlot::test_layered_plot_clipping
+tests/test_categorical.py::TestPointPlot::test_vector_orient[y]
+tests/test_categorical.py::TestPointPlot::test_vector_orient[v]
+tests/test_categorical.py::TestPointPlot::test_scale_deprecation
+tests/test_categorical.py::TestPointPlot::test_legend_synced_props
+tests/test_categorical.py::TestPointPlot::test_xy_with_na_grouper
+tests/test_categorical.py::TestPointPlot::test_vector_orient[x]
+tests/test_categorical.py::TestPointPlot::test_hue
+tests/test_categorical.py::TestPointPlot::test_labels_flat
+tests/test_categorical.py::TestPointPlot::test_xy_with_na_value
+tests/test_categorical.py::TestPointPlot::test_two_calls
+tests/test_categorical.py::TestPointPlot::test_wide_df[x]
+tests/test_categorical.py::TestPointPlot::test_wide_df[v]
+tests/test_categorical.py::TestPointPlot::test_dodge_boolean
+tests/test_categorical.py::TestPointPlot::test_wide_df[y]
+tests/test_categorical.py::TestPointPlot::test_wide_df[h]
+tests/test_categorical.py::TestPointPlot::test_dodge_float
+tests/test_categorical.py::TestPointPlot::test_legend_set_props
+tests/test_categorical.py::TestPointPlot::test_labels_wide
+tests/test_categorical.py::TestPointPlot::test_legend_contents
+tests/test_categorical.py::TestPointPlot::test_single_var[x]
+tests/test_categorical.py::TestPointPlot::test_dodge_log_scale
+tests/test_categorical.py::TestPointPlot::test_log_scale[x]
+tests/test_categorical.py::TestPointPlot::test_log_scale[y]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs18]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs19]
+tests/test_categorical.py::TestPointPlot::test_single_var[y]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestPointPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestPointPlot::test_labels_hue_order
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs20]
+tests/test_categorical.py::TestPointPlot::test_labels_long[x]
+tests/test_categorical.py::TestPointPlot::test_labels_long[y]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs17]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestPointPlot::test_legend_disabled
+tests/test_categorical.py::TestPointPlot::test_color
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestPointPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestPointPlot::test_xy_vertical
+tests/test_categorical.py::TestBoxPlot::test_vector_data[x-y]
+tests/test_categorical.py::TestBoxPlot::test_single_var[x-y]
+tests/test_categorical.py::TestBoxPlot::test_vector_data[None-x]
+tests/test_categorical.py::TestBoxPlot::test_vector_data[y-z]
+tests/test_categorical.py::TestBoxPlot::test_saturation
+tests/test_categorical.py::TestBoxPlot::test_single_var[y-z]
+tests/test_categorical.py::TestBoxPlot::test_fill
+tests/test_categorical.py::TestBoxPlot::test_color
+tests/test_categorical.py::TestBoxPlot::test_wide_data[h]
+tests/test_categorical.py::TestBoxPlot::test_linewidth
+tests/test_categorical.py::TestBoxPlot::test_linecolor
+tests/test_categorical.py::TestBoxPlot::test_wide_data[v]
+tests/test_categorical.py::TestBoxPlot::test_labels_wide
+tests/test_categorical.py::TestBoxPlot::test_grouped[y]
+tests/test_categorical.py::TestBoxPlot::test_two_calls
+tests/test_categorical.py::TestBoxPlot::test_grouped[x]
+tests/test_categorical.py::TestBoxPlot::test_hue_not_dodged
+tests/test_categorical.py::TestBoxPlot::test_notch[notch]
+tests/test_categorical.py::TestBoxPlot::test_hue_grouped[y]
+tests/test_categorical.py::TestBoxPlot::test_hue_grouped[x]
+tests/test_categorical.py::TestBoxPlot::test_log_scale[y]
+tests/test_categorical.py::TestBoxPlot::test_log_scale[x]
+tests/test_categorical.py::TestBoxPlot::test_log_data_scale[x]
+tests/test_categorical.py::TestBoxPlot::test_log_data_scale[y]
+tests/test_categorical.py::TestBoxPlot::test_notch[shownotches]
+tests/test_categorical.py::TestBoxPlot::test_hue_colors
+tests/test_categorical.py::TestBoxPlot::test_labels_hue_order
+tests/test_categorical.py::TestBoxPlot::test_dodge_native_scale
+tests/test_categorical.py::TestBoxPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestBoxPlot::test_whis
+tests/test_categorical.py::TestBoxPlot::test_labels_long[y]
+tests/test_categorical.py::TestBoxPlot::test_showfliers
+tests/test_categorical.py::TestBoxPlot::test_labels_long[x]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestBoxPlot::test_dodge_native_scale_log
+tests/test_categorical.py::TestBoxPlot::test_gap
+tests/test_categorical.py::TestBoxPlot::test_prop_dicts
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestBoxPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestCountPlot::test_xy_error
+tests/test_categorical.py::TestCountPlot::test_empty
+tests/test_categorical.py::TestCountPlot::test_y_series
+tests/test_categorical.py::TestCountPlot::test_x_series
+tests/test_categorical.py::TestCountPlot::test_stat[proportion]
+tests/test_categorical.py::TestCountPlot::test_flat_series
+tests/test_categorical.py::TestCountPlot::test_stat[percent]
+tests/test_categorical.py::TestCountPlot::test_hue_redundant
+tests/test_categorical.py::TestCountPlot::test_wide_data
+tests/test_categorical.py::TestCountPlot::test_hue_dodged
+tests/test_categorical.py::TestCountPlot::test_stat[probability]
+tests/test_categorical.py::TestCountPlot::test_labels_long
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestCountPlot::test_legend_numeric_auto
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestCountPlot::test_legend_disabled
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestCountPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestViolinPlot::test_inner_quartiles[y]
+tests/test_categorical.py::TestViolinPlot::test_fill[stick]
+tests/test_categorical.py::TestViolinPlot::test_fill[quart]
+tests/test_categorical.py::TestViolinPlot::test_saturation
+tests/test_categorical.py::TestViolinPlot::test_vector_data[None-x]
+tests/test_categorical.py::TestViolinPlot::test_vector_data[y-z]
+tests/test_categorical.py::TestViolinPlot::test_two_calls
+tests/test_categorical.py::TestViolinPlot::test_inner_stick[x]
+tests/test_categorical.py::TestViolinPlot::test_inner_box[y]
+tests/test_categorical.py::TestViolinPlot::test_vector_data[x-y]
+tests/test_categorical.py::TestViolinPlot::test_linecolor[stick]
+tests/test_categorical.py::TestViolinPlot::test_fill[point]
+tests/test_categorical.py::TestViolinPlot::test_single_var[y-z]
+tests/test_categorical.py::TestViolinPlot::test_single_var[x-y]
+tests/test_categorical.py::TestViolinPlot::test_fill[box]
+tests/test_categorical.py::TestViolinPlot::test_linecolor[quart]
+tests/test_categorical.py::TestViolinPlot::test_inner_box[x]
+tests/test_categorical.py::TestViolinPlot::test_gap
+tests/test_categorical.py::TestViolinPlot::test_density_norm_area
+tests/test_categorical.py::TestViolinPlot::test_grouped[y]
+tests/test_categorical.py::TestViolinPlot::test_density_norm_count
+tests/test_categorical.py::TestViolinPlot::test_grouped[x]
+tests/test_categorical.py::TestViolinPlot::test_linecolor[box]
+tests/test_categorical.py::TestViolinPlot::test_inner_stick[y]
+tests/test_categorical.py::TestViolinPlot::test_inner_points[y]
+tests/test_categorical.py::TestViolinPlot::test_linecolor[point]
+tests/test_categorical.py::TestViolinPlot::test_density_norm_width
+tests/test_categorical.py::TestViolinPlot::test_wide_data[v]
+tests/test_categorical.py::TestViolinPlot::test_inner_quartiles[x]
+tests/test_categorical.py::TestViolinPlot::test_inner_points[x]
+tests/test_categorical.py::TestViolinPlot::test_labels_wide
+tests/test_categorical.py::TestViolinPlot::test_linewidth
+tests/test_categorical.py::TestViolinPlot::test_wide_data[h]
+tests/test_categorical.py::TestViolinPlot::test_color
+tests/test_categorical.py::TestViolinPlot::test_inner_kws
+tests/test_categorical.py::TestViolinPlot::test_hue_not_dodged
+tests/test_categorical.py::TestViolinPlot::test_box_inner_kws
+tests/test_categorical.py::TestViolinPlot::test_log_scale[x]
+tests/test_categorical.py::TestViolinPlot::test_split_single
+tests/test_categorical.py::TestViolinPlot::test_bw_adjust
+tests/test_categorical.py::TestViolinPlot::test_dodge_native_scale
+tests/test_categorical.py::TestViolinPlot::test_log_scale[y]
+tests/test_categorical.py::TestViolinPlot::test_hue_grouped[x]
+tests/test_categorical.py::TestViolinPlot::test_redundant_hue_legend
+tests/test_categorical.py::TestViolinPlot::test_split_multi
+tests/test_categorical.py::TestViolinPlot::test_labels_hue_order
+tests/test_categorical.py::TestViolinPlot::test_common_norm
+tests/test_categorical.py::TestViolinPlot::test_scale_hue_deprecation
+tests/test_categorical.py::TestViolinPlot::test_hue_grouped[y]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs2]
+tests/test_categorical.py::TestViolinPlot::test_labels_long[y]
+tests/test_categorical.py::TestViolinPlot::test_hue_colors
+tests/test_categorical.py::TestViolinPlot::test_dodge_native_scale_log
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs16]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs1]
+tests/test_categorical.py::TestViolinPlot::test_labels_long[x]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs15]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs19]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs0]
+tests/test_categorical.py::TestViolinPlot::test_scale_deprecation
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs14]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs4]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs3]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs18]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs5]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs6]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs10]
+tests/test_categorical.py::TestViolinPlot::test_bw_deprecation
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs12]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs13]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs8]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs7]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs11]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs9]
+tests/test_categorical.py::TestViolinPlot::test_vs_catplot[kwargs17]
+tests/test_categorical.py::TestCatPlot::test_count_x_and_y
+tests/test_categorical.py::TestCatPlot::test_bad_plot_kind_error
+tests/test_categorical.py::TestCatPlot::test_invalid_kind
+tests/test_categorical.py::TestCatPlot::test_ax_kwarg_removal
+tests/test_categorical.py::TestCatPlot::test_array_faceter[row]
+tests/test_categorical.py::TestCatPlot::test_array_faceter[col]
+tests/test_categorical.py::TestCatPlot::test_facet_organization
+tests/test_categorical.py::TestCatPlot::test_plot_colors
+tests/test_categorical.py::TestCatPlot::test_share_xy
+tests/test_categorical.py::TestCatPlot::test_plot_elements
+tests/test_matrix.py::TestClustermap::test_ndarray_input
+tests/test_matrix.py::TestClustermap::test_categorical_colors_input
+tests/test_matrix.py::TestClustermap::test_colors_input
+tests/test_matrix.py::TestClustermap::test_nested_colors_input
+tests/test_matrix.py::TestClustermap::test_cluster_false_row_col_colors
+tests/test_matrix.py::TestClustermap::test_row_col_colors_series_shuffled
+tests/test_matrix.py::TestClustermap::test_savefig
+tests/test_matrix.py::TestClustermap::test_row_col_colors_series_missing
+tests/test_matrix.py::TestClustermap::test_row_col_colors_df
+tests/test_matrix.py::TestClustermap::test_row_col_colors
+tests/test_matrix.py::TestClustermap::test_row_col_colors_df_shuffled
+tests/test_matrix.py::TestClustermap::test_row_col_colors_series
+tests/test_matrix.py::TestClustermap::test_row_col_colors_df_missing
+tests/test_matrix.py::TestClustermap::test_colors_input_custom_cmap
+tests/test_matrix.py::TestClustermap::test_row_col_colors_ignore_heatmap_kwargs
+tests/test_matrix.py::TestClustermap::test_row_col_colors_df_one_axis
+tests/test_matrix.py::TestClustermap::test_size_ratios
+tests/test_regression.py::TestRegressionPlots::test_lmplot_marker_linewidths
+tests/test_regression.py::TestRegressionPlots::test_lmplot_basic
+tests/test_regression.py::TestRegressionPlots::test_lmplot_scatter_kws
+tests/test_regression.py::TestRegressionPlots::test_lmplot_hue
+tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_kws
+tests/test_regression.py::TestRegressionPlots::test_lmplot_sharey
+tests/test_regression.py::TestRegressionPlots::test_lmplot_hue_col_nolegend
+tests/test_regression.py::TestRegressionPlots::test_lmplot_markers
+tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[False]
+tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[True]
+tests/test_regression.py::TestRegressionPlots::test_lmplot_facets
+tests/test_distributions.py::TestECDFPlotUnivariate::test_bivariate_error
+tests/test_distributions.py::TestECDFPlotUnivariate::test_drawstyle[y]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_limits_complementary[y-x]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_drawstyle[x]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_limits[y-x]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_weights
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_limits[x-y]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_count[y-x]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_limits_complementary[x-y]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_line_kwargs
+tests/test_distributions.py::TestECDFPlotUnivariate::test_proportion_count[x-y]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_long_vectors[y]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_long_vectors[x]
+tests/test_distributions.py::TestECDFPlotUnivariate::test_hue
+tests/test_distributions.py::TestECDFPlotUnivariate::test_color
+tests/test_distributions.py::TestECDFPlotUnivariate::test_log_scale
+tests/test_distributions.py::TestRugPlot::test_empty_data
+tests/test_distributions.py::TestRugPlot::test_axis_labels
+tests/test_distributions.py::TestRugPlot::test_rug_data
+tests/test_distributions.py::TestRugPlot::test_axis_deprecation[x]
+tests/test_distributions.py::TestRugPlot::test_matplotlib_kwargs
+tests/test_distributions.py::TestRugPlot::test_multiple_rugs
+tests/test_distributions.py::TestRugPlot::test_datetime_data
+tests/test_distributions.py::TestRugPlot::test_a_deprecation
+tests/test_distributions.py::TestRugPlot::test_rug_colors
+tests/test_distributions.py::TestRugPlot::test_flat_vector
+tests/test_distributions.py::TestRugPlot::test_vertical_deprecation
+tests/test_distributions.py::TestRugPlot::test_axis_deprecation[y]
+tests/test_distributions.py::TestRugPlot::test_expand_margins
+tests/test_distributions.py::TestRugPlot::test_wide_vs_long_data
+tests/test_distributions.py::TestRugPlot::test_long_data[x]
+tests/test_distributions.py::TestRugPlot::test_color
+tests/test_distributions.py::TestRugPlot::test_log_scale
+tests/test_distributions.py::TestRugPlot::test_bivariate_data
+tests/test_distributions.py::TestRugPlot::test_long_data[y]
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_normalization[proportion]
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_normalization[probability]
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_common_norm
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_thresh
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_normalization[percent]
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_with_hue
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_with_hue_unique_bins
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_unique_norm
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_sticky_edges
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_colors
+tests/test_distributions.py::TestHistPlotBivariate::test_colorbar
+tests/test_distributions.py::TestHistPlotBivariate::test_color_limits
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_log_scale
+tests/test_distributions.py::TestHistPlotBivariate::test_hue_color_limits
+tests/test_distributions.py::TestHistPlotBivariate::test_mesh_with_col_unique_bins
+tests/test_distributions.py::TestHistPlotUnivariate::test_empty_data
+tests/test_distributions.py::TestHistPlotUnivariate::test_multiple_input_check
+tests/test_distributions.py::TestHistPlotUnivariate::test_element_input_check
+tests/test_distributions.py::TestHistPlotUnivariate::test_discrete_categorical_default
+tests/test_distributions.py::TestHistPlotUnivariate::test_bar_kwargs
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[stack-poly]
+tests/test_distributions.py::TestHistPlotUnivariate::test_discrete
+tests/test_distributions.py::TestHistPlotUnivariate::test_label
+tests/test_distributions.py::TestHistPlotUnivariate::test_default_color_scout_cleanup
+tests/test_distributions.py::TestHistPlotUnivariate::test_categorical_yaxis_inversion
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[fill-step]
+tests/test_distributions.py::TestHistPlotUnivariate::test_bars_no_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_line_kwargs
+tests/test_distributions.py::TestHistPlotUnivariate::test_density_stat
+tests/test_distributions.py::TestHistPlotUnivariate::test_weight_norm
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_fill_kwargs
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_singular_data
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[stack-step]
+tests/test_distributions.py::TestHistPlotUnivariate::test_weighted_histogram
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[dodge-step]
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat[proportion]
+tests/test_distributions.py::TestHistPlotUnivariate::test_weights_with_missing
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_no_fill_xy
+tests/test_distributions.py::TestHistPlotUnivariate::test_percent_stat
+tests/test_distributions.py::TestHistPlotUnivariate::test_weights_with_auto_bins
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[fill-bars]
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[fill-poly]
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[stack-bars]
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_fill_xy
+tests/test_distributions.py::TestHistPlotUnivariate::test_count_stat
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[layer-poly]
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[dodge-bars]
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat_unique_norm[proportion]
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat_common_norm[proportion]
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat[probability]
+tests/test_distributions.py::TestHistPlotUnivariate::test_common_bins
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_no_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[layer-bars]
+tests/test_distributions.py::TestHistPlotUnivariate::test_unique_bins
+tests/test_distributions.py::TestHistPlotUnivariate::test_poly_no_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_as_numpy_dodged
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[dodge-poly]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde[density]
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill_colors[layer-step]
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat_unique_norm[probability]
+tests/test_distributions.py::TestHistPlotUnivariate::test_datetime_scale
+tests/test_distributions.py::TestHistPlotUnivariate::test_density_stat_common_norm
+tests/test_distributions.py::TestHistPlotUnivariate::test_probability_stat_common_norm[probability]
+tests/test_distributions.py::TestHistPlotUnivariate::test_shrink
+tests/test_distributions.py::TestHistPlotUnivariate::test_variable_assignment
+tests/test_distributions.py::TestHistPlotUnivariate::test_density_stat_unique_norm
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[count-layer]
+tests/test_distributions.py::TestHistPlotUnivariate::test_poly_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_step_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[count-dodge]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde[probability]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_default_cut
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde[count]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_line_kws
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[step-True]
+tests/test_distributions.py::TestHistPlotUnivariate::test_flat_vector
+tests/test_distributions.py::TestHistPlotUnivariate::test_log_scale_implicit
+tests/test_distributions.py::TestHistPlotUnivariate::test_log_scale_explicit
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[density-layer]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[probability-dodge]
+tests/test_distributions.py::TestHistPlotUnivariate::test_log_scale_dodge
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[probability-layer]
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_with_hue[density-dodge]
+tests/test_distributions.py::TestHistPlotUnivariate::test_long_vectors[x]
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_dodge
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[poly-False]
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[step-False]
+tests/test_distributions.py::TestHistPlotUnivariate::test_log_scale_kde
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_yaxis
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_stack
+tests/test_distributions.py::TestHistPlotUnivariate::test_wide_vs_long_data
+tests/test_distributions.py::TestHistPlotUnivariate::test_kde_hue
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[poly-True]
+tests/test_distributions.py::TestHistPlotUnivariate::test_long_vectors[y]
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[bars-False]
+tests/test_distributions.py::TestHistPlotUnivariate::test_element_default
+tests/test_distributions.py::TestHistPlotUnivariate::test_hue_fill
+tests/test_distributions.py::TestHistPlotUnivariate::test_color[bars-True]
+tests/test_distributions.py::TestHistPlotUnivariate::test_auto_linewidth[True]
+tests/test_distributions.py::TestHistPlotUnivariate::test_auto_linewidth[False]
+tests/test_distributions.py::TestDistPlot::test_elements
+tests/test_distributions.py::TestDistPlot::test_hist_bins
+tests/test_distributions.py::TestDistPlot::test_distplot_with_nans
+tests/test_distributions.py::TestKDEPlotUnivariate::test_input_checking
+tests/test_distributions.py::TestKDEPlotUnivariate::test_multiple_argument_check
+tests/test_distributions.py::TestKDEPlotUnivariate::test_empty_data
+tests/test_distributions.py::TestKDEPlotUnivariate::test_cumulative
+tests/test_distributions.py::TestKDEPlotUnivariate::test_line_kws
+tests/test_distributions.py::TestKDEPlotUnivariate::test_weights
+tests/test_distributions.py::TestKDEPlotUnivariate::test_singular_data
+tests/test_distributions.py::TestKDEPlotUnivariate::test_weight_norm
+tests/test_distributions.py::TestKDEPlotUnivariate::test_artist_color[True]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_bw_method
+tests/test_distributions.py::TestKDEPlotUnivariate::test_variable_assignment
+tests/test_distributions.py::TestKDEPlotUnivariate::test_clip
+tests/test_distributions.py::TestKDEPlotUnivariate::test_artist_color[False]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_line_is_density
+tests/test_distributions.py::TestKDEPlotUnivariate::test_long_vectors[x]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_flat_vector
+tests/test_distributions.py::TestKDEPlotUnivariate::test_bw_adjust
+tests/test_distributions.py::TestKDEPlotUnivariate::test_vertical_deprecation
+tests/test_distributions.py::TestKDEPlotUnivariate::test_datetime_scale
+tests/test_distributions.py::TestKDEPlotUnivariate::test_long_vectors[y]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_cut
+tests/test_distributions.py::TestKDEPlotUnivariate::test_fill_default[stack]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_fill_default[fill]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_bw_deprecation
+tests/test_distributions.py::TestKDEPlotUnivariate::test_hue_colors[stack]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_log_scale_normalization
+tests/test_distributions.py::TestKDEPlotUnivariate::test_log_scale_with_hue
+tests/test_distributions.py::TestKDEPlotUnivariate::test_fill_nondefault[fill]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_hue_filling
+tests/test_distributions.py::TestKDEPlotUnivariate::test_hue_colors[fill]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_sticky_edges
+tests/test_distributions.py::TestKDEPlotUnivariate::test_color[False]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_common_grid
+tests/test_distributions.py::TestKDEPlotUnivariate::test_shade_deprecation
+tests/test_distributions.py::TestKDEPlotUnivariate::test_fill_nondefault[layer]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_axis_labels
+tests/test_distributions.py::TestKDEPlotUnivariate::test_hue_colors[layer]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_wide_vs_long_data
+tests/test_distributions.py::TestKDEPlotUnivariate::test_kernel_deprecation
+tests/test_distributions.py::TestKDEPlotUnivariate::test_fill_nondefault[stack]
+tests/test_distributions.py::TestKDEPlotUnivariate::test_legend
+tests/test_distributions.py::TestKDEPlotUnivariate::test_common_norm
+tests/test_distributions.py::TestKDEPlotUnivariate::test_color_cycle_interaction
+tests/test_distributions.py::TestKDEPlotUnivariate::test_hue_stacking
+tests/test_distributions.py::TestKDEPlotUnivariate::test_log_scale_implicit
+tests/test_distributions.py::TestKDEPlotUnivariate::test_log_scale_explicit
+tests/test_distributions.py::TestKDEPlotUnivariate::test_color[True]
+tests/test_distributions.py::TestKDEPlotBivariate::test_weights
+tests/test_distributions.py::TestKDEPlotBivariate::test_quantile_to_level
+tests/test_distributions.py::TestKDEPlotBivariate::test_input_checking
+tests/test_distributions.py::TestKDEPlotBivariate::test_singular_data
+tests/test_distributions.py::TestKDEPlotBivariate::test_contour_line_cmap
+tests/test_distributions.py::TestKDEPlotBivariate::test_contour_line_colors
+tests/test_distributions.py::TestKDEPlotBivariate::test_colorbar
+tests/test_distributions.py::TestKDEPlotBivariate::test_contour_fill_colors
+tests/test_distributions.py::TestKDEPlotBivariate::test_hue_ignores_cmap
+tests/test_distributions.py::TestKDEPlotBivariate::test_bandwidth
+tests/test_distributions.py::TestKDEPlotBivariate::test_fill_artists
+tests/test_distributions.py::TestKDEPlotBivariate::test_common_norm
+tests/test_distributions.py::TestKDEPlotBivariate::test_log_scale
+tests/test_distributions.py::TestKDEPlotBivariate::test_long_vectors
+tests/test_distributions.py::TestKDEPlotBivariate::test_levels_and_thresh
+tests/test_distributions.py::TestDisPlot::test_bivariate_ecdf_error
+tests/test_distributions.py::TestDisPlot::test_empty
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs0]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs6]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs5]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs1]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs15]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs2]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs4]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs3]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs6]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs5]
+tests/test_distributions.py::TestDisPlot::test_ax_warning
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs1]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs2]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs7]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs4]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs1]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs7]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs5]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs8]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs2]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs0]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs3]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs6]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs11]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs11]
+tests/test_distributions.py::TestDisPlot::test_legend
+tests/test_distributions.py::TestDisPlot::test_with_rug[kwargs0]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs3]
+tests/test_distributions.py::TestDisPlot::test_versus_single_ecdfplot[kwargs9]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs8]
+tests/test_distributions.py::TestDisPlot::test_with_rug[kwargs1]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs4]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs10]
+tests/test_distributions.py::TestDisPlot::test_facets[col]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs14]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs12]
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs7]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs10]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs9]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs8]
+tests/test_distributions.py::TestDisPlot::test_facetgrid_data
+tests/test_distributions.py::TestDisPlot::test_versus_single_kdeplot[kwargs9]
+tests/test_distributions.py::TestDisPlot::test_array_faceting[row]
+tests/test_distributions.py::TestDisPlot::test_facet_multiple[fill]
+tests/test_distributions.py::TestDisPlot::test_facet_multiple[stack]
+tests/test_distributions.py::TestDisPlot::test_array_faceting[col]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs13]
+tests/test_distributions.py::TestDisPlot::test_bivariate_hist_norm
+tests/test_distributions.py::TestDisPlot::test_with_rug[kwargs2]
+tests/test_distributions.py::TestDisPlot::test_facet_multiple[dodge]
+tests/test_distributions.py::TestDisPlot::test_bivariate_kde_norm
+tests/test_distributions.py::TestDisPlot::test_facets[row]
+tests/test_distributions.py::TestDisPlot::test_versus_single_histplot[kwargs0]
+tests/test_utils.py::test_move_legend_grid_object
+tests/test_miscplot.py::TestPalPlot::test_palplot_size
+tests/test_miscplot.py::TestDogPlot::test_dogplot
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_from_dataframe_bad_variable
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_from_lists
+tests/test_axisgrid.py::TestJointGrid::test_axlims
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_axis_labels
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_from_arrays
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_from_series
+tests/test_axisgrid.py::TestJointGrid::test_margin_grid_from_dataframe
+tests/test_axisgrid.py::TestJointGrid::test_bivariate_plot
+tests/test_axisgrid.py::TestJointGrid::test_univariate_plot_matplotlib
+tests/test_axisgrid.py::TestJointGrid::test_space
+tests/test_axisgrid.py::TestJointGrid::test_refline
+tests/test_axisgrid.py::TestJointGrid::test_dropna
+tests/test_axisgrid.py::TestJointGrid::test_univariate_plot
+tests/test_axisgrid.py::TestJointGrid::test_plot
+tests/test_axisgrid.py::TestJointGrid::test_univariate_plot_distplot
+tests/test_axisgrid.py::TestJointGrid::test_marginal_ticks
+tests/test_axisgrid.py::TestJointGrid::test_hue[True]
+tests/test_axisgrid.py::TestJointGrid::test_hue[False]
+tests/test_axisgrid.py::TestJointPlot::test_bad_kind
+tests/test_axisgrid.py::TestJointPlot::test_unsupported_hue_kind
+tests/test_axisgrid.py::TestJointPlot::test_resid
+tests/test_axisgrid.py::TestJointPlot::test_ax_warning
+tests/test_axisgrid.py::TestJointPlot::test_hex_customise
+tests/test_axisgrid.py::TestJointPlot::test_scatter
+tests/test_axisgrid.py::TestJointPlot::test_hex
+tests/test_axisgrid.py::TestJointPlot::test_color
+tests/test_axisgrid.py::TestJointPlot::test_distplot_kwarg_warning
+tests/test_axisgrid.py::TestJointPlot::test_reg
+tests/test_axisgrid.py::TestJointPlot::test_hist
+tests/test_axisgrid.py::TestJointPlot::test_scatter_hue
+tests/test_axisgrid.py::TestJointPlot::test_palette
+tests/test_axisgrid.py::TestJointPlot::test_kde
+tests/test_axisgrid.py::TestJointPlot::test_kde_hue
+tests/test_axisgrid.py::TestJointPlot::test_leaky_dict
+tests/test_axisgrid.py::TestFacetGrid::test_self_figure
+tests/test_axisgrid.py::TestFacetGrid::test_self_data
+tests/test_axisgrid.py::TestFacetGrid::test_pipe
+tests/test_axisgrid.py::TestFacetGrid::test_apply
+tests/test_axisgrid.py::TestFacetGrid::test_hue_kws
+tests/test_axisgrid.py::TestFacetGrid::test_legend_data
+tests/test_axisgrid.py::TestFacetGrid::test_categorical_column_missing_categories
+tests/test_axisgrid.py::TestFacetGrid::test_legend_data_missing_level
+tests/test_axisgrid.py::TestFacetGrid::test_palette
+tests/test_axisgrid.py::TestFacetGrid::test_categorical_warning
+tests/test_axisgrid.py::TestFacetGrid::test_get_boolean_legend_data
+tests/test_axisgrid.py::TestFacetGrid::test_subplot_kws
+tests/test_axisgrid.py::TestFacetGrid::test_wrapped_axes
+tests/test_axisgrid.py::TestFacetGrid::test_legend_tuples
+tests/test_axisgrid.py::TestFacetGrid::test_tick_params
+tests/test_axisgrid.py::TestFacetGrid::test_legend_tight_layout
+tests/test_axisgrid.py::TestFacetGrid::test_self_axes
+tests/test_axisgrid.py::TestFacetGrid::test_set
+tests/test_axisgrid.py::TestFacetGrid::test_axis_lims
+tests/test_axisgrid.py::TestFacetGrid::test_legend_options
+tests/test_axisgrid.py::TestFacetGrid::test_set_axis_labels
+tests/test_axisgrid.py::TestFacetGrid::test_map_dataframe
+tests/test_axisgrid.py::TestFacetGrid::test_dropna
+tests/test_axisgrid.py::TestFacetGrid::test_figure_size_with_legend
+tests/test_axisgrid.py::TestFacetGrid::test_gridspec_kws
+tests/test_axisgrid.py::TestFacetGrid::test_data_generator
+tests/test_axisgrid.py::TestFacetGrid::test_axes_array_size
+tests/test_axisgrid.py::TestFacetGrid::test_set_titles_margin_titles
+tests/test_axisgrid.py::TestFacetGrid::test_gridspec_kws_col_wrap
+tests/test_axisgrid.py::TestFacetGrid::test_single_axes
+tests/test_axisgrid.py::TestFacetGrid::test_refline
+tests/test_axisgrid.py::TestFacetGrid::test_set_titles
+tests/test_axisgrid.py::TestFacetGrid::test_normal_axes
+tests/test_axisgrid.py::TestFacetGrid::test_map
+tests/test_axisgrid.py::TestFacetGrid::test_data_interchange
+tests/test_axisgrid.py::TestFacetGrid::test_figure_size
+tests/test_axisgrid.py::TestFacetGrid::test_data_orders
+tests/test_axisgrid.py::TestFacetGrid::test_axes_dict
+tests/test_axisgrid.py::TestFacetGrid::test_set_ticklabels
+tests/test_axisgrid.py::TestFacetGrid::test_legendout_with_colwrap
+tests/test_axisgrid.py::TestFacetGrid::test_col_wrap
+tests/test_axisgrid.py::TestPairGrid::test_empty_grid
+tests/test_axisgrid.py::TestPairGrid::test_specific_nonsquare_axes[x_vars1-z]
+tests/test_axisgrid.py::TestPairGrid::test_map_nonsquare
+tests/test_axisgrid.py::TestPairGrid::test_corner_set
+tests/test_axisgrid.py::TestPairGrid::test_map_lower
+tests/test_axisgrid.py::TestPairGrid::test_specific_square_axes[vars1]
+tests/test_axisgrid.py::TestPairGrid::test_specific_nonsquare_axes[x_vars2-y_vars2]
+tests/test_axisgrid.py::TestPairGrid::test_specific_nonsquare_axes[x_vars0-y_vars0]
+tests/test_axisgrid.py::TestPairGrid::test_ignore_datelike_data
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_column_multiindex
+tests/test_axisgrid.py::TestPairGrid::test_self_axes
+tests/test_axisgrid.py::TestPairGrid::test_self_figure
+tests/test_axisgrid.py::TestPairGrid::test_self_data
+tests/test_axisgrid.py::TestPairGrid::test_hue_in_map
+tests/test_axisgrid.py::TestPairGrid::test_map_mixed_funcsig
+tests/test_axisgrid.py::TestPairGrid::test_default_axes
+tests/test_axisgrid.py::TestPairGrid::test_histplot_legend
+tests/test_axisgrid.py::TestPairGrid::test_dropna[scatter]
+tests/test_axisgrid.py::TestPairGrid::test_data_interchange
+tests/test_axisgrid.py::TestPairGrid::test_corner_despine
+tests/test_axisgrid.py::TestPairGrid::test_map_upper
+tests/test_axisgrid.py::TestPairGrid::test_specific_square_axes[vars0]
+tests/test_axisgrid.py::TestPairGrid::test_tick_params
+tests/test_axisgrid.py::TestPairGrid::test_corner
+tests/test_axisgrid.py::TestPairGrid::test_size
+tests/test_axisgrid.py::TestPairGrid::test_remove_hue_from_default
+tests/test_axisgrid.py::TestPairGrid::test_map
+tests/test_axisgrid.py::TestPairGrid::test_map_diag_and_offdiag
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_diag_kde
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_reg
+tests/test_axisgrid.py::TestPairGrid::test_dropna[scatterplot]
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_hist
+tests/test_axisgrid.py::TestPairGrid::test_map_diag_matplotlib
+tests/test_axisgrid.py::TestPairGrid::test_hue_kws
+tests/test_axisgrid.py::TestPairGrid::test_nondefault_index
+tests/test_axisgrid.py::TestPairGrid::test_diag_sharey
+tests/test_axisgrid.py::TestPairGrid::test_map_diag_palette
+tests/test_axisgrid.py::TestPairGrid::test_map_diag
+tests/test_axisgrid.py::TestPairGrid::test_hue_order_missing_level
+tests/test_axisgrid.py::TestPairGrid::test_map_diag_rectangular
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_kde
+tests/test_axisgrid.py::TestPairGrid::test_map_diag_color
+tests/test_axisgrid.py::TestPairGrid::test_hue_order
+tests/test_axisgrid.py::TestPairGrid::test_legend
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_reg_hue
+tests/test_axisgrid.py::TestPairGrid::test_pairplot
+tests/test_axisgrid.py::TestPairGrid::test_pairplot_markers
+tests/test_axisgrid.py::TestPairGrid::test_palette
+tests/test_relational.py::TestScatterPlotter::test_unfilled_marker_edgecolor_warning
+tests/test_relational.py::TestScatterPlotter::test_datetime_scale
+tests/test_relational.py::TestScatterPlotter::test_literal_attribute_vectors
+tests/test_relational.py::TestScatterPlotter::test_hue_order
+tests/test_relational.py::TestScatterPlotter::test_axis_labels
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics2]
+tests/test_relational.py::TestScatterPlotter::test_size_norm_extrapolation
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_axes
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics0]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics1]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics5]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics8]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics6]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics7]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics10]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics9]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics4]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics11]
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_vs_relplot[long_semantics3]
+tests/test_relational.py::TestScatterPlotter::test_legend_data
+tests/test_relational.py::TestScatterPlotter::test_supplied_color_array
+tests/test_relational.py::TestScatterPlotter::test_linewidths
+tests/test_relational.py::TestScatterPlotter::test_plot
+tests/test_relational.py::TestScatterPlotter::test_color
+tests/test_relational.py::TestScatterPlotter::test_scatterplot_smoke
+tests/test_relational.py::TestRelationalPlotter::test_flat_series_variables
+tests/test_relational.py::TestRelationalPlotter::test_flat_list_variables
+tests/test_relational.py::TestRelationalPlotter::test_flat_array_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_list_of_arrays_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_df_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_list_of_list_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_dict_of_series_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_array_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_dict_of_arrays_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_list_of_series_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_dict_of_lists_variables
+tests/test_relational.py::TestRelationalPlotter::test_wide_df_with_nonnumeric_variables
+tests/test_relational.py::TestRelationalPlotter::test_lineplot_2d_dashes
+tests/test_relational.py::TestRelationalPlotter::test_ax_kwarg_removal
+tests/test_relational.py::TestRelationalPlotter::test_relplot_wide
+tests/test_relational.py::TestRelationalPlotter::test_facet_variable_collision
+tests/test_relational.py::TestRelationalPlotter::test_legend_has_no_offset
+tests/test_relational.py::TestRelationalPlotter::test_relplot_vectors[numpy]
+tests/test_relational.py::TestRelationalPlotter::test_relplot_vectors[list]
+tests/test_relational.py::TestRelationalPlotter::test_relplot_vectors[series]
+tests/test_relational.py::TestRelationalPlotter::test_relplot_simple
+tests/test_relational.py::TestRelationalPlotter::test_relplot_data
+tests/test_relational.py::TestRelationalPlotter::test_relplot_hues
+tests/test_relational.py::TestRelationalPlotter::test_relplot_sizes
+tests/test_relational.py::TestRelationalPlotter::test_relplot_styles
+tests/test_relational.py::TestRelationalPlotter::test_relplot_legend
+tests/test_relational.py::TestRelationalPlotter::test_relplot_stringy_numerics
+tests/test_relational.py::TestRelationalPlotter::test_relplot_unshared_axis_labels
+tests/test_relational.py::TestRelationalPlotter::test_relplot_complex
+tests/test_relational.py::TestLinePlotter::test_nonmapped_dashes
+tests/test_relational.py::TestLinePlotter::test_non_aggregated_data
+tests/test_relational.py::TestLinePlotter::test_axis_labels
+tests/test_relational.py::TestLinePlotter::test_lineplot_axes
+tests/test_relational.py::TestLinePlotter::test_matplotlib_kwargs
+tests/test_relational.py::TestLinePlotter::test_log_scale
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics2]
+tests/test_relational.py::TestLinePlotter::test_legend_data
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics1]
+tests/test_relational.py::TestLinePlotter::test_ci_deprecation
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics0]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics10]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics11]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics7]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics8]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics6]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics5]
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics9]
+tests/test_relational.py::TestLinePlotter::test_plot
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics4]
+tests/test_relational.py::TestLinePlotter::test_color
+tests/test_relational.py::TestLinePlotter::test_orient
+tests/test_relational.py::TestLinePlotter::test_lineplot_vs_relplot[long_semantics3]
+tests/test_relational.py::TestLinePlotter::test_lineplot_smoke
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_decorators.py ___________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decorators.py:2: in <module>
+    from seaborn._decorators import share_init_params_with_map
+E   ModuleNotFoundError: No module named 'seaborn._decorators'
+=============================== warnings summary ===============================
+tests/test_base.py:1357
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1357: PytestRemovedIn9Warning: Marks applied to fixtures have no effect
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#applying-a-mark-to-a-fixture-function
+    @pytest.fixture(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_decorators.py
+1330/1833 tests collected (503 deselected), 1 error in 2.15s
+
+
+===== 2. control: pytest --co tests/test_decorators.py (no testmon)
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_decorators.py ___________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decorators.py:2: in <module>
+    from seaborn._decorators import share_init_params_with_map
+E   ModuleNotFoundError: No module named 'seaborn._decorators'
+=========================== short test summary info ============================
+ERROR tests/test_decorators.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.87s
+
+
+===== 3. testmon's own run (pytest --testmon)
+................FFF...FFF...FF.F........................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+................................................F....................... [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+..................................                                       [100%]
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_decorators.py ___________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decorators.py:2: in <module>
+    from seaborn._decorators import share_init_params_with_map
+E   ModuleNotFoundError: No module named 'seaborn._decorators'
+=================================== FAILURES ===================================
+______________________ TestSizeMapping.test_init_from_map ______________________
+tests/test_base.py:343: in test_init_from_map
+    p = SizeMapping.map(p_orig, sizes=sizes)
+        ^^^^^^^^^^^^^^^
+E   AttributeError: type object 'SizeMapping' has no attribute 'map'
+_____________________ TestSizeMapping.test_plotter_reinit ______________________
+tests/test_base.py:374: in test_plotter_reinit
+    assert p is p_orig
+E   assert None is <seaborn._base.VectorPlotter object at 0x7f1ea07b8c30>
+__________________ TestSizeMapping.test_plotter_default_init ___________________
+tests/test_base.py:355: in test_plotter_default_init
+    assert isinstance(p._size_map, SizeMapping)
+                      ^^^^^^^^^^^
+E   AttributeError: 'VectorPlotter' object has no attribute '_size_map'
+_____________________ TestStyleMapping.test_plotter_reinit _____________________
+tests/test_base.py:521: in test_plotter_reinit
+    assert p is p_orig
+E   assert None is <seaborn._base.VectorPlotter object at 0x7f1ea08d4a70>
+_____________________ TestStyleMapping.test_init_from_map ______________________
+tests/test_base.py:493: in test_init_from_map
+    p = StyleMapping.map(p_orig, markers=markers)
+        ^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'StyleMapping' has no attribute 'map'
+__________________ TestStyleMapping.test_plotter_default_init __________________
+tests/test_base.py:504: in test_plotter_default_init
+    assert isinstance(p._style_map, StyleMapping)
+                      ^^^^^^^^^^^^
+E   AttributeError: 'VectorPlotter' object has no attribute '_style_map'
+______________________ TestHueMapping.test_plotter_reinit ______________________
+tests/test_base.py:97: in test_plotter_reinit
+    assert p is p_orig
+E   assert None is <seaborn._base.VectorPlotter object at 0x7f1ea0769d90>
+___________________ TestHueMapping.test_plotter_default_init ___________________
+tests/test_base.py:78: in test_plotter_default_init
+    assert isinstance(p._hue_map, HueMapping)
+                      ^^^^^^^^^^
+E   AttributeError: 'VectorPlotter' object has no attribute '_hue_map'
+______________________ TestHueMapping.test_init_from_map _______________________
+tests/test_base.py:67: in test_init_from_map
+    p = HueMapping.map(p_orig, palette=palette)
+        ^^^^^^^^^^^^^^
+E   AttributeError: type object 'HueMapping' has no attribute 'map'. Did you mean: 'cmap'?
+______________________ TestKDEPlotBivariate.test_weights _______________________
+tests/test_distributions.py:1038: in test_weights
+    warnings.simplefilter("error", np.VisibleDeprecationWarning)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../nrbench-venvs/seaborn/lib/python3.13/site-packages/numpy/__init__.py:795: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'VisibleDeprecationWarning'
+=============================== warnings summary ===============================
+tests/test_base.py:1357
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1357: PytestRemovedIn9Warning: Marks applied to fixtures have no effect
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#applying-a-mark-to-a-fixture-function
+    @pytest.fixture(
+
+tests/test_base.py: 28 warnings
+tests/test_categorical.py: 894 warnings
+tests/test_distributions.py: 533 warnings
+tests/test_axisgrid.py: 145 warnings
+tests/test_relational.py: 305 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/_base.py:937: FutureWarning: When grouping with a length-1 list-like, you will need to pass a length-1 tuple to get_group in a future version of pandas. Pass `(name,)` instead of `name` to silence this warning.
+    data_subset = grouped_data.get_group(pd_key)
+
+tests/test_base.py::TestVectorPlotter::test_attach_converters
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1153: MatplotlibDeprecationWarning: The converter attribute was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use get_converter and set_converter methods instead.
+    assert ax.xaxis.converter is None
+
+tests/test_base.py::TestVectorPlotter::test_attach_converters
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1154: MatplotlibDeprecationWarning: The converter attribute was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use get_converter and set_converter methods instead.
+    assert "Date" in ax.yaxis.converter.__class__.__name__
+
+tests/test_base.py::TestVectorPlotter::test_attach_converters
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1159: MatplotlibDeprecationWarning: The converter attribute was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use get_converter and set_converter methods instead.
+    assert "CategoryConverter" in ax.xaxis.converter.__class__.__name__
+
+tests/test_base.py::TestVectorPlotter::test_attach_converters
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_base.py:1160: MatplotlibDeprecationWarning: The converter attribute was deprecated in Matplotlib 3.10 and will be removed in 3.12. Use get_converter and set_converter methods instead.
+    assert ax.yaxis.converter is None
+
+tests/_marks/test_text.py: 15 warnings
+tests/_marks/test_line.py: 12 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/_core/plot.py:1631: FutureWarning: When grouping with a length-1 list-like, you will need to pass a length-1 tuple to get_group in a future version of pandas. Pass `(name,)` instead of `name` to silence this warning.
+    df_subset = grouped_df.get_group(pd_key)
+
+tests/test_categorical.py: 176 warnings
+tests/test_axisgrid.py: 3 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/categorical.py:1203: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+    .apply(aggregator, agg_var)
+
+tests/test_categorical.py: 143 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/categorical.py:616: FutureWarning: SeriesGroupBy.grouper is deprecated and will be removed in a future version of pandas.
+    positions = grouped.grouper.result_index.to_numpy(dtype=float)
+
+tests/test_categorical.py: 143 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/categorical.py:675: PendingDeprecationWarning: vert: bool will be deprecated in a future version. Use orientation: {'vertical', 'horizontal'} instead.
+    artists = ax.bxp(**boxplot_kws)
+
+tests/test_categorical.py: 351 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/categorical.py:1272: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+    .apply(aggregator, agg_var)
+
+tests/test_categorical.py: 35 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_categorical.py:1136: DeprecationWarning: `in1d` is deprecated. Use `np.isin` instead.
+    assert np.in1d(
+
+tests/test_categorical.py::TestBarPlot::test_datetime_native_scale_axis
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_categorical.py:2008: FutureWarning: 'm' is deprecated and will be removed in a future version, please use 'ME' instead.
+    x = pd.date_range("2010-01-01", periods=20, freq="m")
+
+tests/test_axisgrid.py::TestFacetGrid::test_col_wrap
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_axisgrid.py:107: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value 'nan' has dtype incompatible with bool, please explicitly cast to a compatible dtype first.
+    df.loc[df.d == "j"] = np.nan
+
+tests/test_relational.py: 143 warnings
+  /home/thnam/proviso-work/v2/seaborn/trees/tmfl/seaborn/relational.py:411: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+    sub_data = grouped.apply(agg, other).reset_index()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_base.py::TestSizeMapping::test_init_from_map - AttributeErr...
+FAILED tests/test_base.py::TestSizeMapping::test_plotter_reinit - assert None...
+FAILED tests/test_base.py::TestSizeMapping::test_plotter_default_init - Attri...
+FAILED tests/test_base.py::TestStyleMapping::test_plotter_reinit - assert Non...
+FAILED tests/test_base.py::TestStyleMapping::test_init_from_map - AttributeEr...
+FAILED tests/test_base.py::TestStyleMapping::test_plotter_default_init - Attr...
+FAILED tests/test_base.py::TestHueMapping::test_plotter_reinit - assert None ...
+FAILED tests/test_base.py::TestHueMapping::test_plotter_default_init - Attrib...
+FAILED tests/test_base.py::TestHueMapping::test_init_from_map - AttributeErro...
+FAILED tests/test_distributions.py::TestKDEPlotBivariate::test_weights - Attr...
+ERROR tests/test_decorators.py
+10 failed, 1320 passed, 503 deselected, 2933 warnings, 1 error in 247.79s (0:04:07)
+
+
+===== 4. ValueRTS's selected tests of tests/test_decorators.py run by node id: ['tests/test_decorators.py::test_share_init_params_with_map']
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_decorators.py ___________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_decorators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decorators.py:2: in <module>
+    from seaborn._decorators import share_init_params_with_map
+E   ModuleNotFoundError: No module named 'seaborn._decorators'
+=========================== short test summary info ============================
+ERROR tests/test_decorators.py
+1 error in 0.92s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/seaborn/trees/tmfl/tests/test_decorators.py::test_share_init_params_with_map
+
