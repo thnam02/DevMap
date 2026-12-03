@@ -549,11 +549,19 @@ def write():
                          f"{_f(s.get('processes_max'))} | "
                          f"{_f(s.get('harness_rss_mb'))} | {'; '.join(note)} |")
         per += q + [""]
-    main_list = [p for p in MAIN] + [p for p in projects if (_load(p) or {}).get("status") == "killed"]
+    main_list = [p for p in MAIN] + [p for p in projects if (_load(p) or {}).get("status") == "killed"
+                                     or _side_error(_load(p))]
     L += summ + ["", f"Main-slice list (after B1 sqlalchemy and xarray end): {', '.join(main_list)}.", "",
                  "## Per project", ""] + per
     open(DOC, "w").write("\n".join(L) + "\n")
     print("written", DOC)
+
+
+def _side_error(m):
+    """A side-lane run that ended but has a step that failed without a kill (e.g. the pipeline's 1,800 s timeout)."""
+    if not m or m.get("status") != "done" or "side lane" not in str(m.get("where")):
+        return False
+    return any(isinstance(s, dict) and s.get("ok") is False and s.get("error") for s in m.get("steps", {}).values())
 
 
 def status():
