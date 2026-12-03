@@ -47,6 +47,24 @@ instances are held out of the redo until it is decided whether both B1b and the 
 """
 
 
+FLASK_4045 = """## pallets__flask-4045: testmon 11 in the re-score, 1 in the stored row (2026-12-03)
+
+testmon's saved data for this instance (`testmondata`) was recorded in the original worker tree, `trees/w2`: of its
+467 test records, 10 carry that tree's path in their id (`tests/test_cli.py::test_prepare_import[...]`). The redo runs
+testmon's selection in its own tree, `trees/vo-v2.5.1`, where those 10 tests are collected under ids that name
+`vo-v2.5.1`. testmon has no record of those ids, so it treats them as new tests and selects them; its raw selection
+has exactly 10 ids that are not in its database, and they are those 10. With the ids renamed to the plain run's tree,
+they enter the universe: 1 + 10 = 11 within the stored row's universe.
+
+In the original run testmon ran in `trees/w2`, where the 10 ids matched its records, and selected 1 test: **the stored
+row's 1 is what testmon selected in the original run**. The 11 is an artefact of running testmon's selection in a tree
+at another path (unknown ids look new to it), not a selection testmon made. The redo's reproduction check (the redo's
+selection, cut to the stored universe, must give the stored numbers) fails on it (selected 1 against 11, files 1
+against 2), so the stored numbers are kept, as for every tool whose saved data cannot be reproduced. The reason is
+clear, so the row is not marked "testmon not reproducible".
+"""
+
+
 def _rows():
     rows = {}
     for f in glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl")):
@@ -237,7 +255,7 @@ def write(tag="v2.5.1"):
         L += ["Files with ids from another tree:", ""] + [
             f"- {x['group']} {x['tool']}: `{x['file']}`: {x['ids_other_tree']} (plain run's tree: {x['universe_tree']})"
             for x in found[:60]] + [""]
-    L += [PREP]
+    L += [FLASK_4045, PREP]
     p = os.path.join(RES, "b1b", "REDO_PARITY.md")
     open(p, "w").write("\n".join(L) + "\n")
     json.dump(out, open(os.path.join(W, "redo_parity.json"), "w"), indent=1, default=list)
