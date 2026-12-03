@@ -19,7 +19,7 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | pygments | 5,339 | 6.3 | 20 / 202 | 261 / 209 | 7.75 / 1.48 / 334 | 53.0 | 78.5 / 260 | 1.93 / 77 | 20.5 / 392 | 1.74 / 117 | 14.8 / 361 | 1.24 / 95 | 0.7 / 274 | 0.06 / 147 |
 | pylint | – | – | 147 / not yet | 89 / not yet | 0.77 / 0.77 / not yet | – | 226.1 / not yet | 1.94 / not yet | 150.9 / not yet | 2.65 / not yet | 139.4 / not yet | 1.58 / not yet | 2.3 / not yet | 0.37 / not yet |
 | seaborn | 2,268 | 4.5 | 284 / 1,650 | 129 / 1,398 | 4.21 / 1.42 / 522 | 116.0 | 447.4 / 1,628 | 3.19 / 204 | 278.8 / 1,808 | 1.35 / 99 | 249.2 / 1,796 | 0.96 / 98 | 1.3 / 244 | 0.53 / 252 |
-| sphinx | – | – | 105 / not yet | 67 / not yet | 11.95 / 2.04 / not yet | – | 218.4 / not yet | 1.77 / not yet | 129.8 / not yet | 4.29 / not yet | 110.4 / not yet | 1.42 / not yet | 2.5 / not yet | 0.70 / not yet |
+| sphinx | 2,329 | 49.2 | 105 / 184 | 67 / 526 | 11.95 / 2.04 / 665 | 13.5 | 218.4 / 594 | 1.77 / 103 | 129.8 / 444 | 4.29 / 145 | 110.4 / 393 | 1.42 / 103 | 2.5 / 305 | 0.70 / 309 |
 | sqlalchemy | – | – | 1,001 / not yet | 256 / not yet | 12.65 / 2.76 / not yet | – | 1,959.9 / not yet | 70.52 / not yet | – / not yet | – / not yet | – / not yet | – / not yet | 19.8 / not yet | 11.29 / not yet |
 | sqlglot | – | – | 75 / killed (2,029+) | 114 / not yet | 5.96 / 1.48 / not yet | – | 161.1 / not yet | 2.18 / not yet | 87.2 / not yet | 5.70 / not yet | 69.9 / not yet | 1.40 / not yet | 2.4 / not yet | 1.23 / not yet |
 | sympy | – | – | 1,144 / not yet | 1,119 / not yet | 17.03 / 4.58 / not yet | – | 3,294.7 / not yet | 33.69 / not yet | 1,433.8 / not yet | 64.38 / not yet | 1,104.3 / not yet | 5.73 / not yet | – / not yet | – / not yet |
@@ -167,21 +167,23 @@ Tests (plain run at P): 2,268; ValueRTS map on disk: 4.5 MB; ValueRTS selection 
 
 ### sphinx
 
-Rows: 50 ok, 28 left out of the medians (timing note); rows on 2.5.1. Memory: not measured yet.
+Rows: 50 ok, 28 left out of the medians (timing note); rows on 2.5.1. Memory: measured; pair 342b30e1de39 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
+
+Tests (plain run at P): 2,329; ValueRTS map on disk: 49.2 MB; ValueRTS selection peak / map size: 13.5.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| plain run  | 105.45 (22) | not yet | – | – | – | – | – | – |  |
-| ValueRTS record | 66.65 (22) | not yet | – | – | – | – | – | – |  |
-| ValueRTS select | 11.95 (22) cold; 2.04 (22) warm | not yet | – | – | – | – | – | – |  |
-| testmon record | 218.45 (22) | not yet | – | – | – | – | – | – |  |
-| testmon select | 1.77 (22) | not yet | – | – | – | – | – | – |  |
-| NameRTS init | 129.80 (22) | not yet | – | – | – | – | – | – |  |
-| NameRTS select | 4.29 (22) | not yet | – | – | – | – | – | – |  |
-| EkstaP init | 110.40 (22) | not yet | – | – | – | – | – | – |  |
-| EkstaP select | 1.42 (22) | not yet | – | – | – | – | – | – |  |
-| TDAD index | 2.50 (22) | not yet | – | – | – | – | – | – |  |
-| TDAD select | 0.70 (22) | not yet | – | – | – | – | – | – |  |
+| plain run  | 105.45 (22) | 184 | 184 | 182 | 178 | 498 | 2 | 22 |  |
+| ValueRTS record | 66.65 (22) | 526 | 517 | 526 | 516 | 1,012 | 8 | 22 | 4 recording processes |
+| ValueRTS select | 11.95 (22) cold; 2.04 (22) warm | 665 | 665 | 441 | 658 | 1,236 | 5 | 22 | after the map's load 235 MB |
+| testmon record | 218.45 (22) | 594 | 594 | 588 | 583 | 1,183 | 4 | 22 |  |
+| testmon select | 1.77 (22) | 103 | 103 | 99 | 98 | 607 | 2 | 22 |  |
+| NameRTS init | 129.80 (22) | 444 | 444 | 276 | 421 | 1,073 | 6 | 22 |  |
+| NameRTS select | 4.29 (22) | 145 | 145 | 141 | 125 | 795 | 3 | 22 |  |
+| EkstaP init | 110.40 (22) | 393 | 393 | 226 | 371 | 1,164 | 6 | 22 |  |
+| EkstaP select | 1.42 (22) | 103 | 103 | 99 | 82 | 858 | 3 | 22 |  |
+| TDAD index | 2.50 (22) | 305 | 263 | 305 | 259 | 1,129 | 5 | 22 |  |
+| TDAD select | 0.70 (22) | 309 | 237 | 309 | 232 | 1,133 | 1 | 22 |  |
 
 ### sqlalchemy
 
