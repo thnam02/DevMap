@@ -7,10 +7,13 @@ the rows where that tool's own pytest run was interrupted at collection (did_not
 
 Memory is measured once per project, on its first ok B1 pair (lowest rank), scenario S, with Proviso v2.5.1 (run from
 the worktree at proviso-v2.5.1). Each step runs in a fresh process (`step`), started by the driver (`measure`), which
-runs inside a systemd unit of its own and samples the unit's processes (cgroup.procs, every 0.25 s) while the step
-runs: the sum of their resident memory (RSS) and of their proportional set size (PSS, a page shared by n processes
-counts 1/n each; every 1 s), and the largest single process (the step's own getrusage maxima, self and children, and
-the sampled maximum). Steps, in order (trees and work folder of their own, so no map, database or cache of B1 is
+runs inside a systemd unit of its own and samples the unit's processes (cgroup.procs, every 0.5 s) while the step
+runs. Peak = the sum of their proportional set size (PSS: a page shared by n processes counts 1/n each), or the
+largest single process's own peak resident memory if higher (the step's getrusage maxima, self and children, and the
+sampled maximum). Kept beside it: the unit's memory without page cache (cgroup anon + shmem, the driver's own taken
+off), the unit's exact peak with page cache (cgroup memory.peak, reset per step), and the RSS sum (which counts a page
+shared by n forked processes n times: loguru's plain run, 103 processes, had an RSS sum of 7,547 MB and a PSS sum of
+344 MB, so the RSS sum is not reported). Steps, in order (trees and work folder of their own, so no map, database or cache of B1 is
 reused):
   plain        the plain suite run at P (the baseline)
   vr_record    ValueRTS's recording at P, B1's 4 recording processes (TOOL_COST_RECORD_PROCS)
@@ -194,14 +197,24 @@ def _limit_mb(cg):
         return None
 
 
-def _sample(cg, skip, pss):
-    """(RSS sum MB, PSS sum MB or None, largest single RSS MB, number of processes) of the unit's processes but skip."""
+def _anon_mb(cg):
+    """The unit's memory without page cache (anon + shmem of its cgroup), MB."""
+    try:
+        v = {k: int(x) for k, x in (l.split() for l in open(os.path.join(cg, "memory.stat"))) if k in ("anon", "shmem")}
+        return (v.get("anon", 0) + v.get("shmem", 0)) // 1048576
+    except (OSError, ValueError):
+        return 0
+
+
+def _sample(cg, skip):
+    """(RSS sum MB, PSS sum MB, largest single RSS MB, number of processes) of the unit's processes but skip. The RSS
+    sum counts a page shared by n processes n times (forked pytest workers share most of theirs); the PSS sum does
+    not (1/n each)."""
     try:
         pids = [int(x) for x in open(os.path.join(cg, "cgroup.procs")).read().split()]
     except OSError:
-        return 0, None, 0, 0
-    tot = big = n = 0
-    ptot = 0
+        return 0, 0, 0, 0
+    tot = big = n = ptot = 0
     for q in pids:
         if q in skip:
             continue
@@ -212,15 +225,14 @@ def _sample(cg, skip, pss):
         n += 1
         tot += r
         big = max(big, r)
-        if pss:
-            try:
-                for line in open(f"/proc/{q}/smaps_rollup"):
-                    if line.startswith("Pss:"):
-                        ptot += int(line.split()[1]) * 1024
-                        break
-            except OSError:
-                pass
-    return tot // 1048576, (ptot // 1048576 if pss else None), big // 1048576, n
+        try:
+            for line in open(f"/proc/{q}/smaps_rollup"):
+                if line.startswith("Pss:"):
+                    ptot += int(line.split()[1]) * 1024
+                    break
+        except OSError:
+            pass
+    return tot // 1048576, ptot // 1048576, big // 1048576, n
 
 
 def _save(doc, project):
@@ -299,26 +311,41 @@ def measure(project, where):
         if os.path.exists(out):
             os.remove(out)
         oom0 = _oom_kills(cg) if cg else 0
+        base_anon = _anon_mb(cg) if cg else 0   # the driver's own (and anything left), taken off the step's figure
+        pk = None
+        try:   # cgroup v2 (kernel >= 6.12): writing to memory.peak resets the peak seen through this open file
+            pk = open(os.path.join(cg, "memory.peak"), "r+")
+            pk.write("reset\n")
+            pk.flush()
+        except OSError:
+            pk = None
         t = time.time()
         pr = subprocess.Popen([PL.PY, os.path.abspath(__file__), "step", project, step, out],
                               stdout=open(os.path.join(D, f"step-{step}.log"), "w"), stderr=subprocess.STDOUT)
-        rss = pss = big = nproc = 0
-        k = 0
+        rss = pss = big = nproc = anon = 0
         while pr.poll() is None:
-            a, b, g, n = _sample(cg, {me}, k % 4 == 0) if cg else (0, None, 0, 0)
-            rss, big, nproc = max(rss, a), max(big, g), max(nproc, n)
-            if b is not None:
-                pss = max(pss, b)
-            k += 1
-            time.sleep(0.25)
+            if cg:
+                a, b, g, n = _sample(cg, {me})
+                rss, pss, big, nproc = max(rss, a), max(pss, b), max(big, g), max(nproc, n)
+                anon = max(anon, _anon_mb(cg) - base_anon)
+            time.sleep(0.5)
         rc = pr.returncode
         oom = (_oom_kills(cg) if cg else 0) - oom0
-        res = {"rc": rc, "wall_s_not_used": round(time.time() - t, 1), "rss_sum_peak_mb": rss, "pss_sum_peak_mb": pss,
-               "largest_sampled_mb": big, "processes_max": nproc}
+        cg_peak = None
+        if pk:
+            try:
+                pk.seek(0)
+                cg_peak = int(pk.read().strip()) // 1048576
+            except (OSError, ValueError):
+                pass
+            pk.close()
+        res = {"rc": rc, "wall_s_not_used": round(time.time() - t, 1), "pss_sum_peak_mb": pss, "rss_sum_peak_mb": rss,
+               "largest_sampled_mb": big, "processes_max": nproc, "unit_anon_peak_mb": anon,
+               "unit_peak_with_cache_mb": cg_peak, "driver_anon_mb": base_anon}
         if os.path.exists(out):
             res.update(json.load(open(out)))
             res["largest_process_mb"] = max(big, res.get("maxrss_self_mb") or 0, res.get("maxrss_children_mb") or 0)
-            res["peak_mb"] = max(rss, res["largest_process_mb"])
+            res["peak_mb"] = max(pss, res["largest_process_mb"])
         else:
             res["ok"] = False
             res["error"] = open(os.path.join(D, f"step-{step}.log"), errors="replace").read()[-600:]
@@ -326,9 +353,9 @@ def measure(project, where):
             res["killed"] = f"killed at the unit's memory limit ({limit} MB)" if oom > 0 else "killed (SIGKILL)"
         doc["steps"][step] = res
         _save(doc, project)
-        log(f"{project} {step}: rc {rc}, peak {res.get('peak_mb')} MB (RSS sum {rss}, largest "
-            f"{res.get('largest_process_mb')}, PSS sum {pss}, {nproc} processes)" + (f" {res['killed']}" if
-                                                                                    "killed" in res else ""))
+        log(f"{project} {step}: rc {rc}, peak {res.get('peak_mb')} MB (PSS sum {pss}, largest "
+            f"{res.get('largest_process_mb')}, unit anon {anon}, unit with cache {cg_peak}, RSS sum {rss}, {nproc} "
+            f"processes)" + (f" {res['killed']}" if "killed" in res else ""))
         if "killed" in res and oom > 0:
             doc["status"] = "killed"
             doc["killed_step"] = step
@@ -439,10 +466,14 @@ def write():
          "whose times are not used). Selection cold includes taking the new commit's import-time snapshot; warm is a "
          "second call.", "",
          "**Memory** (MB) is measured once per project, on its first ok B1 pair, scenario S, with Proviso v2.5.1: "
-         "each step in a fresh process, the peak resident memory (RSS) of the step's processes, sampled every 0.25 s, "
-         "or the largest single process's own peak if higher. ValueRTS's recording uses B1's 4 processes: the sum of "
-         "their RSS (forked processes share pages, so the sum counts shared pages more than once; the PSS sum, which "
-         "does not, is given beside it) and the largest single process. Each step's memory includes the harness "
+         "each step in a fresh process. Peak = the sum of the proportional set size (PSS) of the step's processes, "
+         "sampled every 0.5 s, or the largest single process's own peak resident memory (RSS) if higher. PSS counts a "
+         "page shared by n processes 1/n to each, so forked test processes are not counted n times (the RSS sum does: "
+         "loguru's plain run, 103 processes, RSS sum 7,547 MB against PSS sum 344 MB; it is kept in the JSON only). "
+         "Beside it: \"Unit anon\", the unit's memory without page cache (cgroup anon + shmem, the measuring driver's "
+         "own taken off), and \"Unit with cache\", the unit's exact peak including page cache (cgroup memory.peak, "
+         "reset per step). ValueRTS's recording uses B1's 4 processes: the PSS sum and the largest single process. "
+         "Each step's memory includes the harness "
          "process that starts it (column \"harness\" in the project tables, its RSS before the tool starts); for "
          "ValueRTS's selection and TDAD the tool runs inside that process. Where: the side lane (1 CPU, 2 GB) for the "
          "projects that fit; a step killed at 2 GB is not retried there and the project is measured on the main slice "
@@ -484,8 +515,8 @@ def write():
         if m:
             q += [f"Tests (plain run at P): {_f(tests)}; ValueRTS map on disk: {_f(mapmb, 1)} MB; ValueRTS selection "
                   f"peak / map size: {ratio}.", ""]
-        q += ["| Tool step | Time median s (n) | Peak MB | RSS sum MB | PSS sum MB | Largest process MB | Processes "
-              "| Harness MB | Note |", "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+        q += ["| Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB "
+              "| Unit with cache MB | Processes | Harness MB | Note |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
         for label, a, b in PAIRS:
             for step in [x for x in (a, b) if x]:
                 s = S.get(step) or {}
@@ -510,8 +541,9 @@ def write():
                 if step == "vr_record" and s.get("processes"):
                     note.append(f"{s['processes']} recording processes")
                 q.append(f"| {label} {'' if step == 'plain' else step.split('_', 1)[1]} | {tcell} | {_mem(s)} | "
-                         f"{_f(s.get('rss_sum_peak_mb'))} | {_f(s.get('pss_sum_peak_mb'))} | "
-                         f"{_f(s.get('largest_process_mb'))} | {_f(s.get('processes_max'))} | "
+                         f"{_f(s.get('pss_sum_peak_mb'))} | {_f(s.get('largest_process_mb'))} | "
+                         f"{_f(s.get('unit_anon_peak_mb'))} | {_f(s.get('unit_peak_with_cache_mb'))} | "
+                         f"{_f(s.get('processes_max'))} | "
                          f"{_f(s.get('harness_rss_mb'))} | {'; '.join(note)} |")
         per += q + [""]
     main_list = [p for p in MAIN] + [p for p in projects if (_load(p) or {}).get("status") == "killed"]
