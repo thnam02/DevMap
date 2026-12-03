@@ -44,6 +44,31 @@ def _cap(gb):
 
 
 def full(commit):
+    lab = os.environ.get("XRSEG_LABEL")
+    if lab:   # (2026-12-03) a labelled run already done (e.g. by another side lane) is not run again
+        b1.use("xarray")
+        done = os.path.join(PL.WORK, "segv", f"full-{commit[:10]}-{lab}.json")
+        run = done + ".running"
+        if os.path.exists(done):
+            print(f"{lab}: already done ({done}); not run again")
+            return
+        if os.path.exists(run):
+            try:
+                os.kill(int(open(run).read().strip() or 0), 0)
+                print(f"{lab}: running in another lane ({run}); not run again")
+                return
+            except (OSError, ValueError):
+                pass   # a marker left by a run that ended: run it
+        os.makedirs(os.path.dirname(run), exist_ok=True)
+        open(run, "w").write(str(os.getpid()))
+        try:
+            return _full(commit)
+        finally:
+            os.remove(run) if os.path.exists(run) else None
+    return _full(commit)
+
+
+def _full(commit):
     tree = _tree(commit)
     d = os.path.join(PL.WORK, "segv")
     os.makedirs(d, exist_ok=True)
