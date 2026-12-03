@@ -1,0 +1,255 @@
+{
+ "tobymao/sqlglot": {
+  "roles": [
+   "repository URL in research/",
+   "B1"
+  ],
+  "where": [
+   "research/agent/eval/tasks/03744a2a83-fix-hive-spark-parse-alter-table-replace.json",
+   "research/agent/eval/tasks/1e6c6c58e1-fix-tsql-stop-json-query-json-value-doub.json",
+   "research/agent/eval/tasks/2aae7f7605-feat-postgres-preserve-x-is-not-null-ins.json",
+   "research/agent/eval/tasks/47b94d424a-feat-parser-mysql-accepts-non-csv-table.json"
+  ]
+ },
+ "pytest-dev/pytest": {
+  "roles": [
+   "instance id in research/",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-gate-haiku/cases.jsonl",
+   "research/agent/results-gate/cases.jsonl",
+   "research/agent/results-nocode-haiku/rejected.tsv",
+   "research/agent/results-nocode/rejected.tsv"
+  ]
+ },
+ "pydata/xarray": {
+  "roles": [
+   "instance id in research/",
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-gate-haiku/cases.jsonl",
+   "research/agent/results-gate-haiku/rejected.tsv",
+   "research/agent/results-gate/cases.jsonl",
+   "research/agent/results-gate/rejected.tsv"
+  ]
+ },
+ "mwaskom/seaborn": {
+  "roles": [
+   "instance id in research/",
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-gate-haiku/cases.jsonl",
+   "research/agent/results-gate/cases.jsonl",
+   "research/agent/results-nocode-haiku/rejected.tsv",
+   "research/agent/results-nocode-haiku/report.md"
+  ]
+ },
+ "sphinx-doc/sphinx": {
+  "roles": [
+   "instance id in research/",
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-gate-haiku/cases.jsonl",
+   "research/agent/results-gate-haiku/rejected.tsv",
+   "research/agent/results-gate/cases.jsonl",
+   "research/agent/results-gate/rejected.tsv"
+  ]
+ },
+ "pylint-dev/pylint": {
+  "roles": [
+   "instance id in research/",
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-gate-haiku/cases.jsonl",
+   "research/agent/results-gate-haiku/rejected.tsv",
+   "research/agent/results-gate/cases.jsonl",
+   "research/agent/results-gate/rejected.tsv"
+  ]
+ },
+ "pallets/flask": {
+  "roles": [
+   "instance id in research/",
+   "B1b"
+  ],
+  "where": [
+   "research/agent/results-swe-pilot/results.jsonl",
+   "research/v2/results/b1b/BASE_FAILURES.md",
+   "research/v2/results/b1b/miss_pattern.jsonl",
+   "research/v2/results/b1b/rows.w0.jsonl"
+  ]
+ },
+ "zju-ctag/namerts": {
+  "roles": [
+   "repository URL in research/"
+  ],
+  "where": [
+   "research/v2/namerts_driver.py",
+   "research/v2/nrbench.py",
+   "research/v2/run_all.sh",
+   "research/v2/run_nrbench.sh"
+  ]
+ },
+ "delgan/loguru": {
+  "roles": [
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1"
+  ],
+  "where": [
+   "research/v2/namerts_repro.py",
+   "research/v2/nrbench.py",
+   "paper/main.tex",
+   "research/v2/results/b1/loguru"
+  ]
+ },
+ "sympy/sympy": {
+  "roles": [
+   "repository URL in research/",
+   "instance id in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1",
+   "B1b"
+  ],
+  "where": [
+   "research/v2/namerts_repro.py",
+   "research/v2/nrbench.py",
+   "research/v2/pipeline.py",
+   "research/v2/results/OVERNIGHT_1129.md"
+  ]
+ },
+ "pvlib/pvlib-python": {
+  "roles": [
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1"
+  ],
+  "where": [
+   "research/v2/nrbench.py",
+   "paper/main.tex",
+   "research/v2/results/b1/pvlib"
+  ]
+ },
+ "dask/dask": {
+  "roles": [
+   "repository URL in research/",
+   "NameRTS's benchmark (paper/main.tex)",
+   "NameRTS's benchmark (nrbench.py)",
+   "B1"
+  ],
+  "where": [
+   "research/v2/nrbench.py",
+   "paper/main.tex",
+   "research/v2/results/b1/dask"
+  ]
+ },
+ "pygments/pygments": {
+  "roles": [
+   "repository URL in research/",
+   "B1"
+  ],
+  "where": [
+   "research/v2/pipeline.py",
+   "research/v2/results/b1/pygments"
+  ]
+ },
+ "sqlalchemy/sqlalchemy": {
+  "roles": [
+   "repository URL in research/",
+   "B1"
+  ],
+  "where": [
+   "research/v2/pipeline.py",
+   "research/v2/results/b1/sqlalchemy"
+  ]
+ },
+ "simonw/datasette": {
+  "roles": [
+   "repository URL in research/",
+   "B1"
+  ],
+  "where": [
+   "research/v2/pipeline.py",
+   "research/v2/results/b1/datasette"
+  ]
+ },
+ "simonw/datasette-render-markdown": {
+  "roles": [
+   "repository URL in research/"
+  ],
+  "where": [
+   "research/v2/results/datasette/ablate-off-snapshot.w5.jsonl",
+   "research/v2/results/datasette/ablate-off-snapshot.w6.jsonl",
+   "research/v2/results/datasette/base_outcomes.json",
+   "research/v2/results/datasette/base_outcomes.json.run"
+  ]
+ },
+ "psf/requests": {
+  "roles": [
+   "instance id in research/"
+  ],
+  "where": [
+   "research/v2/results/importtime_agent_all.jsonl",
+   "research/v2/results/swe/container_probe/probe.jsonl",
+   "research/v2/results/swe/instance_stats.json",
+   "research/v2/results/swe/instances.jsonl"
+  ]
+ },
+ "pepealonso95/tdad": {
+  "roles": [
+   "repository URL in research/"
+  ],
+  "where": [
+   "research/v2/run_overnight.sh",
+   "research/v2/tdad_select.py",
+   "research/v2/tdad_testmap.py"
+  ]
+ },
+ "swe-bench/experiments": {
+  "roles": [
+   "repository URL in research/"
+  ],
+  "where": [
+   "research/v2/swe_regressions.py"
+  ]
+ },
+ "scikit-learn/scikit-learn": {
+  "roles": [
+   "NameRTS's benchmark (paper/main.tex)"
+  ],
+  "where": [
+   "paper/main.tex"
+  ]
+ },
+ "matplotlib/matplotlib": {
+  "roles": [
+   "NameRTS's benchmark (paper/main.tex)"
+  ],
+  "where": [
+   "paper/main.tex"
+  ]
+ }
+}
