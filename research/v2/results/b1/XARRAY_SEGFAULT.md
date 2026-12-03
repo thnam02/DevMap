@@ -50,7 +50,9 @@ nice 19, side slice beside B1 sqlalchemy:
 
 Run 3's outcomes: 20,892, 55 failed (20,166 passed, 1,751 skipped, 307 xfailed, 30 xpassed), the same counts as the
 CPU-quota run. Runs 1 and 2 wrote their outcomes and stdout to the same files, so only run 3's counts are kept; their
-results record exit 1 and no fatal error. All three are clean, so B1 xarray reruns with each worker bound to one CPU
+results record exit 1 and no fatal error. **The no-crash result therefore rests on the three runs' exit codes (1,
+ordinary test failures; a crash gives -11) and their recorded fatal-error field (none), and on run 3's counts; runs
+1 and 2's outcome counts and output were overwritten by the next run and cannot be checked.** All three are clean, so B1 xarray reruns with each worker bound to one CPU
 (`B1_BIND_xarray=1`; ENV_NOTES.md), after B1 sqlalchemy and the 3 dask pairs, its 50 skipped rows of 2026-12-01
 superseded. This is a run setting for every tool on xarray, not a fix of the crash, whose cause stays unknown.
 
