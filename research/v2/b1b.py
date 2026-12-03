@@ -455,6 +455,11 @@ def worker(i: int, n: int, want: int, repos):
     envs = envs_ok()
     insts = [x for x in subset(sample(want, repos), repos)
              if SUITE_LIMIT.get(x["instance_id"].rsplit("-", 1)[0], DEFAULT_LIMIT) == run_limit()]
+    # (2026-12-03, user) B1B_IDS: only these instances (a rerun of chosen ones, e.g. the 7 pytest instances whose R lost
+    # pytest's version file); B1B_TIMING_NOTE: why their timings are not comparable (marked on the row)
+    only = set(filter(None, os.environ.get("B1B_IDS", "").split(",")))
+    if only:
+        insts = [x for x in insts if x["instance_id"] in only]
     groups: dict = {}
     for x in insts:
         groups.setdefault((x["instance_id"].rsplit("-", 1)[0], x["version"]), []).append(x)
@@ -464,8 +469,9 @@ def worker(i: int, n: int, want: int, repos):
             continue
         repo, version = key
         for x in groups[key]:
-            if b1.skip_alarm(repo, sorted(glob.glob(os.path.join(OUT, "rows.w*.jsonl"))), "B1b",
-                             key=lambda r, repo=repo: r.get("repo") == repo):
+            # (B1B_IDS: a rerun of chosen instances is not a project's first pairs; the alarm does not apply)
+            if not only and b1.skip_alarm(repo, sorted(glob.glob(os.path.join(OUT, "rows.w*.jsonl"))), "B1b",
+                                          key=lambda r, repo=repo: r.get("repo") == repo):
                 break
             if x["instance_id"] in done:
                 continue
@@ -487,6 +493,8 @@ def worker(i: int, n: int, want: int, repos):
                  "suite_limit_s": run_limit(), "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
             r["inclusion"] = inclusion(r)
+            if os.environ.get("B1B_TIMING_NOTE"):
+                r["timing_unusable"] = os.environ["B1B_TIMING_NOTE"]
             try:
                 import glob as _g
                 r["cleanup"] = PC.clean(_tmp_b1b(i), _g.glob(os.path.join(PL.WORK, "trees", f"*-w{i}")) if PL.WORK else [])
