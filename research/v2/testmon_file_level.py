@@ -258,6 +258,51 @@ that file in testmon's selection and counts the file as missed, although testmon
 '''
 
 
+def _pylint_gap(res):
+    """(2026-12-03, user) The B1b pylint instances where the re-run's testmon count within the universe is short of the
+    row's: the selected test ids that carry the tree's absolute path (parametrized by a path), renamed from the re-run's
+    tree to the row's worker tree. The re-run here (tree `mc`) kept counts only; the redo's selection on the same stored
+    testmondata (tree `vo-v2.5.1`, R_selections.json) has the same counts and keeps the ids, so it is used."""
+    import re
+    rows = {}
+    for p in glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl")):
+        for line in open(p):
+            if line.strip():
+                r = json.loads(line)
+                rows[r["id"]] = r
+    out = []
+    for (k, i), r in sorted(res.items()):
+        if k != "b1b" or "collected_in_universe" not in r or r.get("collected_in_universe") == r.get("row_testmon_selected"):
+            continue
+        d = os.path.join(PL.BASE_WORK, f"b1b-{rows[i]['repo']}", "b1b", i)
+        base = PL.jload(os.path.join(d, "base_outcomes.json"), {}) or {}
+        up = {n for n, v in base.items() if v and v[0]}
+        sel = (PL.jload(os.path.join(d, "valuerts-v2.5.1", "R_selections.json"), {}) or {}).get("testmon") or []
+        trees = {m.group(0) for n in up for m in re.finditer(re.escape(PL.BASE_WORK) + r"/[^/\s\[\]]+/trees/w\d+", n)}
+        other = os.path.join(PL.BASE_WORK, f"b1b-{rows[i]['repo']}", "trees", "vo-v2.5.1")
+        if len(trees) != 1:
+            continue
+        u = trees.pop()
+        tp = [n for n in sel if n not in up and other in n]
+        rn = [n for n in tp if n.replace(other, u) in up]
+        fns = collections.Counter(n.split("[")[0] for n in rn)
+        short = (r.get("row_testmon_selected") or 0) - r["collected_in_universe"]
+        out.append(f"| {i} | {r.get('row_testmon_selected')} | {r['collected_in_universe']} | {short} | "
+                   f"{len(sel)} / {sum(1 for n in sel if n in up)} | {len(tp)} | {len(rn)} | "
+                   f"{'yes' if r['collected_in_universe'] + len(rn) == r.get('row_testmon_selected') else 'no'} | "
+                   + ", ".join(f"`{f}` {c}" for f, c in sorted(fns.items())) + f" | {os.path.basename(u)} |")
+    if not out:
+        return []
+    return ["", "**The pylint instances that do not match: the difference, test by test.** The tests testmon selects are "
+            "the same; 8 or 9 of them are parametrized by a path, so pytest puts the tree's absolute path into their ids "
+            "(`tests/test_regr.py::test_crash[<tree>/tests/regrtest_data/import_assign.py]`). The row was scored in its "
+            "worker tree (`trees/w0`, `w1`, `w2`), whose ids the universe holds; the re-run selects in another tree, so "
+            "those ids fall outside the universe. Renamed back to the worker tree's path, every one of them is in the "
+            "universe and the counts match the row exactly. No file-level failure is involved.", "",
+            "| Instance | Row's testmon selected | Re-run, in the universe | Short | Redo's selection (same counts) / in the universe | Selected ids outside the universe with the re-run tree's path | Of them in the universe once renamed | Re-run + renamed = row | Tests (parametrized by a path) | Row's worker tree |",
+            "|---|---|---|---|---|---|---|---|---|---|", *out, ""]
+
+
 def write():
     import file_level_scoring as F
     E = F.jl(os.path.join(PL.BASE_WORK, "flcheck", "fl.json"), [])
@@ -370,6 +415,7 @@ def write():
             ok = r.get("collected_in_universe") == r.get("row_testmon_selected")
             L.append(f"| {k} {pid} | {r.get('collected_n')} | {r.get('collected_in_universe')} | {r.get('row_testmon_selected')} | "
                      f"{'yes' if ok else '**no**'} |")
+    L += _pylint_gap(res)
     L += ["", "| Group | File-level failures | testmon's run reports the error | testmon skips the file silently | Not run |", "|---|---|---|---|---|"]
     for g in GROUPS:
         n = c[(g, "testmon", "n")]
