@@ -207,3 +207,15 @@ reason is xarray's crash under several CPUs (results/b1/XARRAY_SEGFAULT.md). Con
 runs at 60bc816cd1, each bound to one core (9, 10, 11), all completed without a crash. Expected time for the 50 pairs:
 about 50-65 h. Its timings are measured on one CPU per worker; they compare with each other and with other tools on
 xarray, not with the other projects' times.
+
+## TOOL_COST memory runs (2026-12-03, user)
+
+TOOL_COST (`research/v2/tool_cost.py`, results/TOOL_COST.md) measures each tool's memory once per B1 project (first ok
+pair, scenario S, proviso-v2.5.1, each step in a fresh process); its times come from the B1 rows, nothing is timed
+again. It is the one side lane while B1 sqlalchemy and xarray run side by side (`toolcost_side.sh`, from 13:46Z): one
+unit per project in app-side.slice, 1 CPU (CPUQuota 100%), 2 GB, no swap, nice 19, under the side lock, exempt from
+side.hold (which holds the other side lanes until sqlalchemy ends), paused by the 18 GB guard between steps. Order:
+loguru, sqlglot, pygments, datasette, pvlib, seaborn, sphinx, pylint. A step killed at 2 GB is not retried there; the
+project joins the main-slice list (sqlalchemy, xarray, dask, sympy), run after B1 sqlalchemy and xarray end with no
+limit below the guard (`toolcost_main.sh`). It uses trees and a work folder of its own (no B1 map or cache reused),
+temporary files on disk (/tmp), and its recordings are not registered with the stall watchdog.
