@@ -1,6 +1,6 @@
 # B1: real consecutive history
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 2; sqlglot map 52; sympy plain 50; xarray plain 1. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 5; sqlglot map 52; sympy plain 50; xarray plain 3. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -376,41 +376,41 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ## sqlalchemy
 
-Proviso: proviso-v2.5.1 (2 pairs).
+Proviso: proviso-v2.5.1 (5 pairs).
 
-Pairs: 2 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
+Pairs: 5 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-### Scenario S (behaviour change): 2 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario S (behaviour change): 5 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 2 | 0/0 | 0/0 | 0 / 0 | 0/2 | 13875.0 | 0.4 | 0.0 | 99.5 | 0 |
-| proviso | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 10883.5 | 11.1 | 20.1 | 72.1 | 0 |
-| run_all | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 2 | 0/0 | 0/0 | 0 / 0 | 0/2 | 13960.0 | 0.2 | 30.8 | 99.5 | 0 |
-| testmon | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 8193.5 | 20.7 | 28.6 | 70.0 | 0 |
-| traditional | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 50.1 | 51.0 | 48.3 | 1 |
+| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
+| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27713 | 0.0 | 0.0 | 99.8 | 0 |
+| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 21767 | 0.2 | 2.2 | 77.8 | 0 |
+| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27844 | 0.2 | 0.0 | 99.7 | 0 |
+| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.2 | 76.5 | 0 |
+| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
 
-### Scenario F (full commit): 2 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario F (full commit): 5 pairs, 0 break a test; flaky failures dropped 1, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 2 | 0/0 | 0/0 | 0 / 0 | 0/2 | 13802.0 | 0.9 | 0.2 | 99.0 | 0 |
-| proviso | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 10883.0 | 11.4 | 20.3 | 72.1 | 0 |
-| run_all | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 2 | 0/0 | 0/0 | 0 / 0 | 0/2 | 13887.0 | 0.7 | 31.0 | 99.0 | 0 |
-| testmon | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 8193.5 | 21.0 | 28.8 | 70.0 | 0 |
-| traditional | 2 | 0/0 | 0/0 | 0 / 0 | 2/2 | 0.0 | 50.4 | 51.1 | 48.3 | 1 |
+| ekstap | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 0 | 100.0 | 100.0 | 17.9 | 0 |
+| namerts | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27568 | 0.5 | 0.2 | 99.4 | 0 |
+| proviso | 5 | 0/0 | 0/0 | 0 / 0 | 4/5 | 21766 | 0.7 | 2.3 | 77.8 | 0 |
+| run_all | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 5 | 0/0 | 0/0 | 0 / 0 | 1/5 | 27718 | 0.7 | 0.1 | 99.3 | 0 |
+| testmon | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 16356 | 4.6 | 0.5 | 75.4 | 0 |
+| traditional | 5 | 0/0 | 0/0 | 0 / 0 | 5/5 | 0 | 100.0 | 100.0 | 29.7 | 3 |
 
 ### Overhead (seconds, median over ok pairs)
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 964.0 | 246.2 | 11.7 / 6.1 | 1916.2 | 108.5 | 19.9 |
+| 999.2 | 252.3 | 11.4 / 2.8 | 1972.4 | 118.2 | 19.7 |
 
 ## sqlglot
 
@@ -502,39 +502,39 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ## xarray
 
-Proviso: proviso-v2.5.1 (1 pairs).
+Proviso: proviso-v2.5.1 (3 pairs).
 
-Pairs: 1 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
+Pairs: 3 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['34ff57d58e4b01dc'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-### Scenario S (behaviour change): 1 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario S (behaviour change): 3 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 13 | 99.9 | 100.0 | 6.1 | 0 |
-| proviso | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 1 |
-| run_all | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 19605 | 5.9 | 2.7 | 97.0 | 0 |
-| testmon | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 5696 | 72.7 | 97.8 | 18.2 | 0 |
-| traditional | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 1 |
+| ekstap | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 13 | 99.9 | 100.0 | 36.9 | 0 |
+| proviso | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 0 | 10.8 | 30.2 | 56.1 | 1 |
+| run_all | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 3 | 0/0 | 0/0 | 0 / 0 | 1/3 | 19605 | 4.0 | 0.3 | 98.0 | 0 |
+| testmon | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 5696 | 69.4 | 92.4 | 47.0 | 0 |
+| traditional | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 32.8 | 2 |
 
-### Scenario F (full commit): 1 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+### Scenario F (full commit): 3 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ekstap | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| namerts | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 13 | 99.9 | 100.0 | 6.1 | 0 |
-| proviso | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 1 |
-| run_all | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 0 |
-| tdad | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 19605 | 5.9 | 2.7 | 97.0 | 0 |
-| testmon | 1 | 0/0 | 0/0 | 0 / 0 | 0/1 | 5696 | 72.7 | 97.8 | 18.2 | 0 |
-| traditional | 1 | 0/0 | 0/0 | 0 / 0 | 1/1 | 0 | 100.0 | 100.0 | 0.0 | 1 |
+| ekstap | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| namerts | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 13 | 99.9 | 100.0 | 36.4 | 0 |
+| proviso | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 0 | 13.5 | 31.6 | 55.6 | 1 |
+| run_all | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 0.0 | 0 |
+| tdad | 3 | 0/0 | 0/0 | 0 / 0 | 1/3 | 19456 | 6.6 | 2.7 | 97.0 | 0 |
+| testmon | 3 | 0/0 | 0/0 | 0 / 0 | 2/3 | 5696 | 70.3 | 92.5 | 46.5 | 0 |
+| traditional | 3 | 0/0 | 0/0 | 0 / 0 | 3/3 | 0 | 100.0 | 100.0 | 32.3 | 2 |
 
 ### Overhead (seconds, median over ok pairs)
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 481.5 | 845.6 | 1.8 / 1.8 | 732.6 | 549.1 | 6.2 |
+| 493.0 | 917.9 | 1.8 / 1.8 | 798.0 | 586.7 | 7.0 |
 
