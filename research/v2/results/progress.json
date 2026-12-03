@@ -98,7 +98,7 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 346,
+  "done": 351,
   "total": 377,
   "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5.1, 3600 s limit, main slice after B1 sqlalchemy), 60 held (81 skip)",
   "hours_left": 10.4
@@ -195,8 +195,8 @@
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1b)",
   "item": "b1b",
   "done": 206,
-  "total": 264,
+  "total": 269,
   "status": "queued (side slice, after the B1 projects)",
-  "hours_left": 1.5
+  "hours_left": 1.6
  }
 ]
