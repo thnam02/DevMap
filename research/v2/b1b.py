@@ -144,6 +144,7 @@ def fixed_tree(x: dict, i: int) -> tuple[str, str]:
         os.environ.pop("GIT_COMMITTER_DATE", None)
     f = git(tree, "rev-parse", "HEAD").strip()
     r = P.run(["uv", "pip", "install", "-q", "--python", PL.PY, "--no-deps", "-e", tree], timeout=1800)
+    keep_generated(tree)
     if r.returncode:
         if OLD_BUILD in r.stderr:
             # old versioneer build scripts (xarray 0.12-0.14) use configparser.SafeConfigParser, removed in Python
@@ -187,6 +188,17 @@ def importable(tree: str, pkg: str) -> str:
     return "" if r.returncode == 0 else (r.stderr.strip().splitlines() or ["exit %d" % r.returncode])[-1][:300]
 
 
+_GENERATED = {}   # tree -> {path: content}: what the install generated there (b1.KEEP_ON_CLEAN)
+
+
+def keep_generated(tree: str):
+    """(2026-12-03, user) Remember the files the install generated in the tree (b1.KEEP_ON_CLEAN, e.g. pytest's
+    src/_pytest/_version.py), so the trees made from it for the other tools get them too (side_tree); b1.to_parent
+    keeps them in the tree itself through scenario R."""
+    _GENERATED[tree] = {k: open(os.path.join(tree, k)).read() for k in b1.KEEP_ON_CLEAN
+                        if os.path.isfile(os.path.join(tree, k))}
+
+
 def side_tree(tree: str, f: str):
     def make(name):
         d = os.path.join(PL.WORK, "trees", name)
@@ -196,6 +208,9 @@ def side_tree(tree: str, f: str):
         PL.plain_checkout(d, f)
         git(d, "checkout", "-q", "-f", f)
         git(d, "clean", "-q", "-fdx", "-e", ".dc-engine", "-e", ".tdad")
+        for k, text in _GENERATED.get(tree, {}).items():   # (2026-12-03) as the install left them in the tree
+            with open(os.path.join(d, k), "w") as fh:
+                fh.write(text)
         return d
     return make
 
