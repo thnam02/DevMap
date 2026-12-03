@@ -160,6 +160,7 @@ test file per forked process, so the number changes how many files record at onc
 | sqlglot, pygments, datasette, loguru, pvlib, pylint, seaborn, sympy | 3 | 12 | 4 | v2.3.2 |
 | sphinx, xarray, dask | 3 | 12 | 4 | v2.5.1 |
 | sqlalchemy, first run (2026-12-02, ended by the OOM killer, no rows) | 3 | 12 | 4 | v2.5.1 |
-| sqlalchemy, from 2026-12-03 01:42Z | 2 (1 if unit b1 passes 20 GB on the first 3 pairs) | 8 (4) | 4 | v2.5.1 |
+| sqlalchemy, 2026-12-03 01:42Z to 03:04Z (stopped at 20,740 MB with no row: the 20 GB rule) | 2 | 8 | 4 | v2.5.1 |
+| sqlalchemy, from 2026-12-03 03:05Z | 1 | 4 | 4 | v2.5.1 |
 
 sqlalchemy's memory: results/b1/SQLALCHEMY_OOM.md.
