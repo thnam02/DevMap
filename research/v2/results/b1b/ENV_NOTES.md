@@ -165,6 +165,21 @@ test file per forked process, so the number changes how many files record at onc
 
 sqlalchemy's memory: results/b1/SQLALCHEMY_OOM.md.
 
+## B1 sqlalchemy: the worker keeps memory between pairs; restart at a pair boundary (2026-12-03, user)
+
+With one worker, b1.py (the harness) runs all of a project's pairs in one process, and that process keeps memory from
+one pair to the next: unit b1 at the start of a pair went 0.7, 7.1, 10.6 and 11.2 GB over sqlalchemy's first four pairs.
+So a pair's peak includes the earlier pairs' leftovers, and the rows' `worker_maxrss_mb` is the process's maximum since
+it started. The per-pair cost figure to report is from a pair run in a fresh process.
+
+Rule, from 2026-12-03 10:33Z (`sqla_lane.sh`): when a pair ends with the worker's resident memory above 9 GB, the worker
+stops at that pair boundary (its stop file, read by b1.py right after it writes a row) and the lane is relaunched, so
+the next pair runs in a fresh process, bound to CPUs 0-5, with the same setup (1 worker, 4 recording processes,
+v2.5.1). No pair in progress is interrupted. A fresh worker records, selects and scores a pair exactly as before (same
+b1.py, tool and environment; it resumes with the first pair without a row), and its rows have the same format. Each
+restart, with the worker's memory before and the fresh worker's after, is in overnight.log ("B1 SQLALCHEMY RESTART")
+and in SQLALCHEMY_OOM.md, which marks the pairs run in a fresh process.
+
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
 From its pair after the 2nd row of the 1-worker run, B1 sqlalchemy's worker and every process it starts are bound to
