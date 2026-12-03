@@ -79,8 +79,17 @@ def _stats(entries):
     except ImportError:
         wo = [e.get("missed") or [] for e, _, _ in ok]
     miss = [len(e.get("missed") or []) for e, _, _ in ok]
+    # (2026-12-03, user) the visible rule (visible.py): missed_visible, and the same with order-dependent tests left out
+    vis = [e.get("missed_visible", e.get("missed")) or [] for e, _, _ in ok]
+    try:
+        vwo = [OD.missed_wo(*k, v) if k else v for v, (_, _, k) in zip(vis, ok)]
+    except NameError:
+        vwo = vis
     return {"n": len(ok), "pairs_missed": sum(1 for m in miss if m), "tests_missed": sum(miss),
             "pairs_missed_wo": sum(1 for m in wo if m), "tests_missed_wo": sum(len(m) for m in wo),
+            "pairs_vis": sum(1 for m in vis if m), "tests_vis": sum(len(m) for m in vis),
+            "pairs_vis_wo": sum(1 for m in vwo if m), "tests_vis_wo": sum(len(m) for m in vwo),
+            "vis_pending": sum(1 for e, _, _ in ok if "missed_visible" not in e),
             "pct_tests": statistics.median(100 * e["selected"] / u for e, u, _ in ok),
             "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _, _ in ok),
             "full": sum(1 for e, u, _ in ok if e.get("full") or e["selected"] >= u)}
@@ -88,8 +97,10 @@ def _stats(entries):
 
 def _fmt(s):
     if not s:
-        return "| - | - | - | - | - |"
+        return "| - | - | - | - | - | - | - |"
+    pend = f" ({s['vis_pending']} not yet re-scored)" if s.get("vis_pending") else ""
     return (f"| {s['pairs_missed']} / {s['tests_missed']} | {s['pairs_missed_wo']} / {s['tests_missed_wo']} | "
+            f"{s['pairs_vis']} / {s['tests_vis']}{pend} | {s['pairs_vis_wo']} / {s['tests_vis_wo']} | "
             f"{s['pct_tests']:.1f} | {s['pct_time']:.1f} | "
             f"{s['full']} of {s['n']} |")
 
@@ -147,8 +158,8 @@ def section(title, stored, new, scs, native=False, key=None):
             L.append(f"- MISS v2.5.1 {i[:12]} {sc}: `{t}`")
         if m:
             L.append("")
-    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Median % tests | Median % time | Full suite |",
-          "|---|---|---|---|---|---|---|"]
+    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for sc in scs:
         if not native:
             e232 = []
@@ -163,8 +174,8 @@ def section(title, stored, new, scs, native=False, key=None):
     if not new:
         return L + [""]
     L += ["", "Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):", "",
-          "| Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Median % tests | Median % time | Full suite | Re-scored |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | Re-scored |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for sc in scs:
         for t in OTHERS:
             ents, rs, n = [], 0, 0
