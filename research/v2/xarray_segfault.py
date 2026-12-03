@@ -67,8 +67,10 @@ def full(commit):
            "extension_modules": (re.search(r"Extension modules: (.*)", err) or [None, ""])[1][:600],
            "dmesg": subprocess.run(["bash", "-c", "dmesg 2>/dev/null | grep -i segfault | tail -3"], capture_output=True,
                                    text=True).stdout.strip(),
-           "stdout": so, "stderr": se}
-    json.dump(res, open(os.path.join(d, f"full-{commit[:10]}.json"), "w"), indent=1)
+           "stdout": so, "stderr": se, "cpus_allowed": sorted(os.sched_getaffinity(0))}
+    # (2026-12-03) XRSEG_LABEL keeps each run's record apart (the single-core runs)
+    lab = os.environ.get("XRSEG_LABEL")
+    json.dump(res, open(os.path.join(d, f"full-{commit[:10]}{('-' + lab) if lab else ''}.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k not in ("python_stack",)}, indent=1))
     print(res["python_stack"][:3000])
 
