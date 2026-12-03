@@ -1,0 +1,37 @@
+{
+ "pair": "940b7cfea0be455a3f060aaccd216871b41becd0",
+ "parent": "849574267c76d1ece06e1cafc04825b32b850657",
+ "project": "loguru",
+ "proviso": "proviso-v2.5.1",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin/python",
+ "rank": 0,
+ "record_processes": 4,
+ "row_format": "23/2.3",
+ "row_tests": {
+  "base_tests": 1514,
+  "universe": 1446
+ },
+ "scenario": "S",
+ "started": "2026-12-03T13:43:55Z",
+ "status": "running",
+ "steps": {
+  "plain": {
+   "failing": 68,
+   "harness_rss_mb": 22,
+   "largest_process_mb": 170,
+   "largest_sampled_mb": 170,
+   "maxrss_children_mb": 170,
+   "maxrss_self_mb": 27,
+   "ok": true,
+   "peak_mb": 7547,
+   "processes_max": 103,
+   "pss_sum_peak_mb": 344,
+   "rc": 0,
+   "rss_sum_peak_mb": 7547,
+   "tests": 1514,
+   "wall_s_not_used": 69.9
+  }
+ },
+ "unit_memory_max_mb": 2048,
+ "where": "side lane (1 CPU, 2 GB)"
+}
