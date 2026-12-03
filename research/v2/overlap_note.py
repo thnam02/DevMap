@@ -28,6 +28,12 @@ ONE_CPU = [("2026-12-02T08:27:06Z", "2026-12-02T08:49:45Z", "xarray full plain r
            ("2026-12-02T17:45:00Z", "2026-12-02T18:06:14Z", "held-out pre-check (install and collect-only), 1 CPU")]
 
 
+# (2026-12-03, user) a second main-slice project run beside another (B1 dask's 3 pairs and B1 xarray beside B1
+# sqlalchemy): windows written by beside.sh to overnight/main_overlap.json as [start, end or null (still open), what]
+MAIN_FILE = os.path.join(W, "overnight", "main_overlap.json")
+MAIN = [tuple(w) for w in (json.load(open(MAIN_FILE)) if os.path.exists(MAIN_FILE) else [])]
+
+
 def _t(s):
     return time.mktime(time.strptime(s, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
 
@@ -56,13 +62,14 @@ def check(project):
         end = max(mt)
         hit = [w[2] for w in WINDOWS if _t(w[0]) < end and _t(w[1]) > start]
         hit1 = [w[2] for w in ONE_CPU if _t(w[0]) < end and _t(w[1]) > start]
-        if hit or hit1:
+        hitm = [w[2] for w in MAIN if _t(w[0]) < end and (w[1] is None or _t(w[1]) > start)]
+        if hit or hit1 or hitm:
             res.append({"pair": pair, "row": bool(r), "status": (r or {}).get("status"),
                         "span": [time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)),
                                  time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(end))],
-                        "multi_cpu": hit, "one_cpu": hit1})
+                        "multi_cpu": hit, "one_cpu": hit1, "main_beside": hitm})
     out = {"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "windows_multi_cpu": WINDOWS,
-           "windows_one_cpu": ONE_CPU, "pairs": res}
+           "windows_one_cpu": ONE_CPU, "windows_main_beside": MAIN, "pairs": res}
     p = os.path.join(RES, "b1", project, "timing_overlap.json")
     json.dump(out, open(p, "w"), indent=1)
     print(p, len(res), "pairs overlap", [x["pair"] for x in res])
@@ -75,10 +82,16 @@ def mark(project):
         rows = [json.loads(l) for l in open(f) if l.strip()]
         for r in rows:
             x = by.get(r["id"][:12])
-            if x:
+            if x and (x["multi_cpu"] or x["one_cpu"]):
                 r["timing_note"] = ("run while diagnostics used the machine beside the main slice ("
                                     + "; ".join(x["multi_cpu"] + [w + " (1 CPU)" for w in x["one_cpu"]])
                                     + f"); pair active {x['span'][0]} to {x['span'][1]}: check or exclude its timings")
+            if x and x.get("main_beside"):   # (2026-12-03) its own field, so both notes can stand
+                r["timing_note_beside"] = ("run while two main-slice projects ran at once, each on its own CPUs ("
+                                           + "; ".join(x["main_beside"]) + f"); pair active {x['span'][0]} to "
+                                           f"{x['span'][1]}: absolute seconds (base_s, record_s, testmon_record_s, "
+                                           "tool set-up and selection_s, run_s, secs) are not comparable with pairs run "
+                                           "alone; time_share is a ratio within the pair's own plain run")
         tmp = f + ".tmp"
         with open(tmp, "w") as fh:
             for r in rows:
