@@ -21,11 +21,11 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | seaborn | – | – | 284 / not yet | 129 / not yet | 4.21 / 1.42 / not yet | – | 447.4 / not yet | 3.19 / not yet | 278.8 / not yet | 1.35 / not yet | 249.2 / not yet | 0.96 / not yet | 1.3 / not yet | 0.53 / not yet |
 | sphinx | – | – | 105 / not yet | 67 / not yet | 11.95 / 2.04 / not yet | – | 218.4 / not yet | 1.77 / not yet | 129.8 / not yet | 4.29 / not yet | 110.4 / not yet | 1.42 / not yet | 2.5 / not yet | 0.70 / not yet |
 | sqlalchemy | – | – | 1,001 / not yet | 256 / not yet | 13.00 / 3.71 / not yet | – | 1,959.9 / not yet | 65.13 / not yet | – / not yet | – / not yet | – / not yet | – / not yet | 18.9 / not yet | 10.62 / not yet |
-| sqlglot | – | – | 75 / not yet | 114 / not yet | 5.96 / 1.48 / not yet | – | 161.1 / not yet | 2.18 / not yet | 87.2 / not yet | 5.70 / not yet | 69.9 / not yet | 1.40 / not yet | 2.4 / not yet | 1.23 / not yet |
+| sqlglot | 0 | – | 75 / killed (2,029+) | 114 / not yet | 5.96 / 1.48 / not yet | – | 161.1 / not yet | 2.18 / not yet | 87.2 / not yet | 5.70 / not yet | 69.9 / not yet | 1.40 / not yet | 2.4 / not yet | 1.23 / not yet |
 | sympy | – | – | 1,144 / not yet | 1,119 / not yet | 17.03 / 4.58 / not yet | – | 3,294.7 / not yet | 33.69 / not yet | 1,433.8 / not yet | 64.38 / not yet | 1,104.3 / not yet | 5.73 / not yet | – / not yet | – / not yet |
 | xarray | – | – | 491 / not yet | 853 / not yet | 14.53 / 2.45 / not yet | – | 755.8 / not yet | 12.00 / not yet | 550.1 / not yet | 2.62 / not yet | 514.6 / not yet | 1.33 / not yet | 8.1 / not yet | 2.88 / not yet |
 
-Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, sympy.
+Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, sympy, sqlglot.
 
 ## Per project
 
@@ -195,11 +195,13 @@ Rows: 6 ok, 0 left out of the medians (timing note); rows on 2.5.1. Memory: not 
 
 ### sqlglot
 
-Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: not measured yet.
+Rows: 52 ok, 0 left out of the medians (timing note); rows on 2.3. Memory: killed at 2048 MB in plain: goes to the main slice; pair 7f1cf60c8848 (rank 0), side lane (1 CPU, 2 GB), Proviso proviso-v2.5.1, unit limit 2,048 MB.
+
+Tests (plain run at P): 0; ValueRTS map on disk: – MB; ValueRTS selection peak / map size: –.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| plain run  | 74.60 (52) | not yet | – | – | – | – | – | – |  |
+| plain run  | 74.60 (52) | killed (2,029+) | 2,029 | 339 | 2,013 | 2,048 | 16 | 22 | killed at the unit's memory limit (2048 MB) |
 | ValueRTS record | 114.10 (52) | not yet | – | – | – | – | – | – |  |
 | ValueRTS select | 5.96 (52) cold; 1.48 (52) warm | not yet | – | – | – | – | – | – |  |
 | testmon record | 161.10 (52) | not yet | – | – | – | – | – | – |  |
