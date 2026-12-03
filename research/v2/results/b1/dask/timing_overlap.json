@@ -1,5 +1,5 @@
 {
- "written": "2026-12-02T18:53:19Z",
+ "written": "2026-12-03T01:44:52Z",
  "windows_multi_cpu": [
   [
    "2026-12-01T11:53:58Z",
@@ -32,6 +32,11 @@
    "2026-12-02T08:50:52Z",
    "2026-12-02T08:54:14Z",
    "xarray two files alone x3 caps, 1 CPU"
+  ],
+  [
+   "2026-12-02T17:45:00Z",
+   "2026-12-02T18:06:14Z",
+   "held-out pre-check (install and collect-only), 1 CPU"
   ]
  ],
  "pairs": [
@@ -91,6 +96,19 @@
     "xarray test_backends.py arms, 9 runs (4 CPUs)"
    ],
    "one_cpu": []
+  },
+  {
+   "pair": "5aaeb8cbed2e",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-02T17:23:16Z",
+    "2026-12-02T18:52:19Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [
+    "held-out pre-check (install and collect-only), 1 CPU"
+   ]
   },
   {
    "pair": "8639b6e7edbb",
