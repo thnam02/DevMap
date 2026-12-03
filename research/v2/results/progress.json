@@ -194,9 +194,9 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1b)",
   "item": "b1b",
-  "done": 220,
+  "done": 234,
   "total": 270,
   "status": "queued (side slice, after the B1 projects)",
-  "hours_left": 1.3
+  "hours_left": 1.0
  }
 ]
