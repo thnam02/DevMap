@@ -140,6 +140,24 @@ def register():
         return out
 
     b1.candidates = candidates
+    note = os.environ.get("HELDOUT_TIMING_NOTE")
+    if note:
+        # (2026-12-05, user) held-out pairs run beside B1 sqlalchemy and xarray: every row carries a timing note
+        # (timing_note_beside, as overlap_note.py writes for main-slice projects run at once), with the main-slice units
+        # active at the pair's start and end
+        orig_run = b1.run_pair
+
+        def _active():
+            return [u for u in ("b1", "b1x") if subprocess.run(["systemctl", "--user", "is-active", "-q", u]).returncode == 0]
+
+        def run_pair(p, c, info, i):
+            at_start = _active()
+            r = orig_run(p, c, info, i)
+            r["timing_note_beside"] = (f"{note}; main-slice units active at the pair's start: {', '.join(at_start) or 'none'}, "
+                                       f"at its end: {', '.join(_active()) or 'none'} (b1 sqlalchemy, b1x xarray)")
+            return r
+
+        b1.run_pair = run_pair
     orig_args = PL._testmon_args
 
     def _testmon_args(tree):   # testmon's recording and selection runs only (pipeline.testmon, testmon_select)
