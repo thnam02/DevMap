@@ -6,7 +6,7 @@ And does the same pattern occur anywhere else?
 ## Sqlalchemy: the tool did not run on any pair
 
 **What happened.**
-- Every one of the 14 pairs run so far is affected, for both NameRTS and EkstaP. B1 sqlalchemy is still running (14 of 50 rows on 2026-12-05). Its later pairs will stop the same way unless the two files are left out of both tools' lists before those pairs start (it now does: see below).
+- Every one of the 14 pairs run so far is affected, for both NameRTS and EkstaP. B1 sqlalchemy is still running (14 of 50 rows on 2026-12-05). From its 16th pair on, the two files are left out of both tools' lists (see below).
 - Each tool's own initial pytest run stopped at collection with `Interrupted: 2 errors during collection`, so no test
   ran.
 - The two files are `test/orm/test_tstring_py314.py` and `test/sql/test_tstrings_py314.py`. Both use t-strings, which
