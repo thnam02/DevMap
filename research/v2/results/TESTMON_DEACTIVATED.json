@@ -1,0 +1,1071 @@
+[
+ {
+  "kind": "b1",
+  "project": "dask",
+  "ok_rows": 49,
+  "rows_all_selected": {
+   "S": {
+    "rows": 49,
+    "testmon_ran": 49,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 49,
+    "testmon_ran": 49,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "913026f87bda"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "f6bd58581379",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 25, unchanged files: 269, environment: default",
+   "status": {
+    "message": "testmon: changed files: 25, unchanged files: 269, environment: default",
+    "select": true,
+    "collect": true
+   },
+   "selected": 1220,
+   "stored_db": true,
+   "harness_args": [
+    "dask"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "datasette",
+  "ok_rows": 52,
+  "rows_all_selected": {
+   "S": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "8e17729ff3cd"
+    ]
+   },
+   "F": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "8e17729ff3cd"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "ceef35162265",
+   "rank": 53,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/venv/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 69, unchanged files: 94, environment: default",
+   "status": {
+    "message": "testmon: changed files: 69, unchanged files: 94, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 2377,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "loguru",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 6,
+    "all_selected_ids": [
+     "258326b74776",
+     "7748b6cde698",
+     "ab794fe877ae",
+     "6219f2ffea51",
+     "f64b9e37ab23",
+     "8854a12c8a61"
+    ]
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 12,
+    "all_selected_ids": [
+     "dcf42d962567",
+     "a068c14ba6a5",
+     "148da56181a1",
+     "258326b74776",
+     "7748b6cde698",
+     "7608a014df0f",
+     "ab33cc010112",
+     "ab794fe877ae",
+     "6219f2ffea51",
+     "e17479bd0701",
+     "f64b9e37ab23",
+     "8854a12c8a61"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "92952b912c6e",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-l"
+   ]
+  ],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: changed files: 43, unchanged files: 26, environment: default",
+   "status": {
+    "message": "testmon: changed files: 43, unchanged files: 26, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 1216,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "pvlib",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "b70fb0f70d0a",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/pvlib/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 0, unchanged files: 109, environment: default",
+   "status": {
+    "message": "testmon: changed files: 0, unchanged files: 109, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 4,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "pygments",
+  "ok_rows": 52,
+  "rows_all_selected": {
+   "S": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "328319ca3481",
+   "rank": 53,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/venv/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default",
+   "status": {
+    "message": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 5262,
+   "stored_db": true,
+   "harness_args": [
+    "--ignore=tests/examplefiles/antlr/antlr_throws",
+    "--ignore=tests/examplefiles/asc/id_ecdsa",
+    "--ignore=tests/examplefiles/control/control",
+    "--ignore=tests/examplefiles/doscon/session",
+    "--ignore=tests/examplefiles/flatline/flatline_example",
+    "--ignore=tests/examplefiles/hexdump/hexdump_debugexe",
+    "--ignore=tests/examplefiles/hexdump/hexdump_hd",
+    "--ignore=tests/examplefiles/hexdump/hexdump_hexcat",
+    "--ignore=tests/examplefiles/hexdump/hexdump_hexdump",
+    "--ignore=tests/examplefiles/hexdump/hexdump_od",
+    "--ignore=tests/examplefiles/hexdump/hexdump_xxd",
+    "--ignore=tests/examplefiles/http/http_request_example",
+    "--ignore=tests/examplefiles/http/http_response_example",
+    "--ignore=tests/examplefiles/iex/iex_example",
+    "--ignore=tests/examplefiles/jlcon/console",
+    "--ignore=tests/examplefiles/ldaprc/ldaprc",
+    "--ignore=tests/examplefiles/make/Makefile",
+    "--ignore=tests/examplefiles/notmuch/notmuch_example",
+    "--ignore=tests/examplefiles/output/output",
+    "--ignore=tests/examplefiles/procfile/Procfile",
+    "--ignore=tests/examplefiles/pwsh-session/session",
+    "--ignore=tests/examplefiles/pycon/pycon_ctrlc_traceback",
+    "--ignore=tests/examplefiles/rbcon/console",
+    "--ignore=tests/examplefiles/rbcon/irb_heredoc",
+    "--ignore=tests/examplefiles/resource/resourcebundle_demo",
+    "--ignore=tests/examplefiles/singularity/Singularity",
+    "--ignore=tests/examplefiles/tcshcon/session",
+    "--ignore=tests/examplefiles/termcap/termcap",
+    "--ignore=tests/examplefiles/terminfo/terminfo",
+    "--ignore=tests/examplefiles/twig/twig_test",
+    "--ignore=tests/examplefiles/vctreestatus/vctreestatus_hg",
+    "--ignore=tests/examplefiles/vim/vimrc",
+    "--ignore=tests/support/tags",
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "pylint",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "945880e00d06",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/pylint/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "--strict-markers"
+   ]
+  ],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: changed files: 16, unchanged files: 227, environment: default",
+   "status": {
+    "message": "testmon: changed files: 16, unchanged files: 227, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 914,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "seaborn",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "58cf6285d729"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "eb0b5cc1c331",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/seaborn/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: tests/test_matrix.py, unchanged files: 77, environment: default",
+   "status": {
+    "message": "testmon: changed files: tests/test_matrix.py, unchanged files: 77, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 72,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "sphinx",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 2,
+    "all_selected_ids": [
+     "8dd7a23feceb",
+     "fcc9ca037d53"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "245dea0911d5",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sphinx/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-ra --import-mode=prepend --strict-config --strict-markers"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 46, unchanged files: 334, environment: default",
+   "status": {
+    "message": "testmon: changed files: 46, unchanged files: 334, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 457,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "sqlalchemy",
+  "ok_rows": 12,
+  "rows_all_selected": {
+   "S": {
+    "rows": 12,
+    "testmon_ran": 12,
+    "all_selected": 2,
+    "all_selected_ids": [
+     "c106d6c487b1",
+     "ac3deaea1e2f"
+    ]
+   },
+   "F": {
+    "rows": 12,
+    "testmon_ran": 12,
+    "all_selected": 2,
+    "all_selected_ids": [
+     "c106d6c487b1",
+     "ac3deaea1e2f"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "ac3deaea1e2f",
+   "rank": 11,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 223, unchanged files: 209, environment: default",
+   "status": {
+    "message": "testmon: changed files: 223, unchanged files: 209, environment: default",
+    "select": true,
+    "collect": true
+   },
+   "selected": 28127,
+   "stored_db": true,
+   "harness_args": [
+    "test"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "sqlglot",
+  "ok_rows": 52,
+  "rows_all_selected": {
+   "S": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 52,
+    "testmon_ran": 52,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "cb5d8da1bac8",
+   "rank": 52,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/venv/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default",
+   "status": {
+    "message": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 1296,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "sympy",
+  "ok_rows": 50,
+  "rows_all_selected": {
+   "S": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 50,
+    "testmon_ran": 50,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "d10bf4a174b2",
+   "rank": 49,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-m 'not slow and not tooslow'"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 142, unchanged files: 1124, environment: default",
+   "status": {
+    "message": "testmon: changed files: 142, unchanged files: 1124, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 497,
+   "stored_db": true,
+   "harness_args": [
+    "-o",
+    "addopts=",
+    "-p",
+    "noslow",
+    "sympy"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [
+   "-m"
+  ],
+  "deactivated": false
+ },
+ {
+  "kind": "b1",
+  "project": "xarray",
+  "ok_rows": 15,
+  "rows_all_selected": {
+   "S": {
+    "rows": 15,
+    "testmon_ran": 15,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 15,
+    "testmon_ran": 15,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "7a654ad54af9",
+   "rank": 14,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 41, unchanged files: 150, environment: default",
+   "status": {
+    "message": "testmon: changed files: 41, unchanged files: 150, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 7117,
+   "stored_db": true,
+   "harness_args": [
+    "xarray/tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1b",
+  "project": "mwaskom__seaborn",
+  "ok_rows": 21,
+  "rows_all_selected": {
+   "R": {
+    "rows": 21,
+    "testmon_ran": 20,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "mwaskom__seaborn-3217",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/mwaskom__seaborn__0.13/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 6, unchanged files: 74, environment: default",
+   "status": {
+    "message": "testmon: changed files: 6, unchanged files: 74, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 181,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1b",
+  "project": "pallets__flask",
+  "ok_rows": 10,
+  "rows_all_selected": {
+   "R": {
+    "rows": 10,
+    "testmon_ran": 10,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "pallets__flask-4935",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pallets__flask__2.3/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: changed files: 5, unchanged files: 41, environment: default",
+   "status": {
+    "message": "testmon: changed files: 5, unchanged files: 41, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 374,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1b",
+  "project": "pydata__xarray",
+  "ok_rows": 108,
+  "rows_all_selected": {
+   "R": {
+    "rows": 107,
+    "testmon_ran": 107,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "pydata__xarray-5731",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pydata__xarray__0.19/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default",
+   "status": {
+    "message": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 7756,
+   "stored_db": true,
+   "harness_args": [
+    "xarray/tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "b1b",
+  "project": "pylint-dev__pylint",
+  "ok_rows": 40,
+  "rows_all_selected": {
+   "R": {
+    "rows": 40,
+    "testmon_ran": 40,
+    "all_selected": 15,
+    "all_selected_ids": [
+     "pylint-dev__pylint-4703",
+     "pylint-dev__pylint-4669",
+     "pylint-dev__pylint-5175",
+     "pylint-dev__pylint-5136",
+     "pylint-dev__pylint-5201",
+     "pylint-dev__pylint-5231",
+     "pylint-dev__pylint-4339",
+     "pylint-dev__pylint-4330",
+     "pylint-dev__pylint-4492",
+     "pylint-dev__pylint-4398",
+     "pylint-dev__pylint-4175",
+     "pylint-dev__pylint-4970",
+     "pylint-dev__pylint-4858",
+     "pylint-dev__pylint-4661",
+     "pylint-dev__pylint-4812"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "pylint-dev__pylint-4703",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.9/bin/python"
+  },
+  "addopts": [
+   [
+    "setup.cfg",
+    "-m \"not acceptance\""
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: selection automatically deactivated because -m was used, environment: default",
+   "status": {
+    "message": "testmon: selection automatically deactivated because -m was used, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": false,
+    "collect": true
+   },
+   "selected": 1473,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [
+   "-m"
+  ],
+  "deactivated": true
+ },
+ {
+  "kind": "b1b",
+  "project": "pytest-dev__pytest",
+  "ok_rows": 7,
+  "rows_all_selected": {
+   "R": {
+    "rows": 7,
+    "testmon_ran": 6,
+    "all_selected": 5,
+    "all_selected_ids": [
+     "pytest-dev__pytest-8428",
+     "pytest-dev__pytest-11160",
+     "pytest-dev__pytest-11143",
+     "pytest-dev__pytest-11148",
+     "pytest-dev__pytest-11217"
+    ]
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "pytest-dev__pytest-11178",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pytest-dev__pytest__8.0/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-rfEX -p pytester --strict-markers"
+   ]
+  ],
+  "selection_run": {
+   "rc": 0,
+   "testmon_line": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default",
+   "status": {
+    "message": "testmon: The packages installed in your Python environment have been changed. All tests have to be re-executed. environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 3472,
+   "stored_db": true,
+   "harness_args": [
+    "testing"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false,
+  "note": "re-run 2026-12-05T14:16Z with the install-generated src/_pytest/_version.py copied into the audit tree (the first run's tree lacked it and did not collect)"
+ },
+ {
+  "kind": "b1b",
+  "project": "sphinx-doc__sphinx",
+  "ok_rows": 85,
+  "rows_all_selected": {
+   "R": {
+    "rows": 85,
+    "testmon_ran": 85,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "sphinx-doc__sphinx-8284",
+   "scenario": "R (fix reversed on F)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.0/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: changed files: 54, unchanged files: 181, environment: default",
+   "status": {
+    "message": "testmon: changed files: 54, unchanged files: 181, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 1310,
+   "stored_db": true,
+   "harness_args": [
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "networkx",
+  "ok_rows": 6,
+  "rows_all_selected": {
+   "S": {
+    "rows": 6,
+    "testmon_ran": 6,
+    "all_selected": 0,
+    "all_selected_ids": []
+   },
+   "F": {
+    "rows": 6,
+    "testmon_ran": 6,
+    "all_selected": 0,
+    "all_selected_ids": []
+   }
+  },
+  "rows_from": "result rows",
+  "pair": {
+   "id": "c32b376b5322",
+   "rank": 5,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/heldout/networkx/b1-venv/bin/python"
+  },
+  "addopts": [],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: changed files: 0, unchanged files: 477, environment: default",
+   "status": {
+    "message": "testmon: changed files: 0, unchanged files: 477, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 0,
+   "stored_db": true,
+   "harness_args": [
+    "networkx"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [],
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "boto3",
+  "ok_rows": 0,
+  "rows_all_selected": {},
+  "rows_from": "result rows",
+  "pair": null,
+  "addopts": [],
+  "flags_found": [],
+  "note": "no stored pair yet: configuration at the source checkout and the harness's arguments only",
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "packaging",
+  "ok_rows": 5,
+  "rows_all_selected": {
+   "S": {
+    "rows": 5,
+    "testmon_ran": 2,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "56402fd89388"
+    ]
+   },
+   "F": {
+    "rows": 5,
+    "testmon_ran": 2,
+    "all_selected": 1,
+    "all_selected_ids": [
+     "56402fd89388"
+    ]
+   }
+  },
+  "rows_from": "check rows",
+  "pair": {
+   "id": "641a31f7efd7",
+   "rank": 4,
+   "scenario": "S",
+   "python": "/home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python"
+  },
+  "addopts": [
+   [
+    "pyproject.toml",
+    "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+   ]
+  ],
+  "selection_run": {
+   "rc": 1,
+   "testmon_line": "testmon: changed files: 0, unchanged files: 57, environment: default",
+   "status": {
+    "message": "testmon: changed files: 0, unchanged files: 57, environment: default\nWe'd like to hear from testmon users! Please go to https://testmon.org/survey to leave feedback.",
+    "select": true,
+    "collect": true
+   },
+   "selected": 0,
+   "stored_db": true,
+   "harness_args": [
+    "-p",
+    "legacypath",
+    "-W",
+    "ignore::pytest.PytestAssertRewriteWarning",
+    "-m",
+    "",
+    "tests"
+   ],
+   "pytest_addopts_env": null,
+   "tail": null
+  },
+  "flags_found": [
+   "-m"
+  ],
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "urllib3",
+  "ok_rows": 0,
+  "rows_all_selected": {},
+  "rows_from": "result rows",
+  "pair": null,
+  "addopts": [],
+  "flags_found": [],
+  "note": "no stored pair yet: configuration at the source checkout and the harness's arguments only",
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "s3transfer",
+  "ok_rows": 0,
+  "rows_all_selected": {},
+  "rows_from": "result rows",
+  "pair": null,
+  "addopts": [],
+  "flags_found": [],
+  "note": "no stored pair yet: configuration at the source checkout and the harness's arguments only",
+  "deactivated": false
+ },
+ {
+  "kind": "heldout",
+  "project": "fsspec",
+  "ok_rows": 0,
+  "rows_all_selected": {},
+  "rows_from": "result rows",
+  "pair": null,
+  "addopts": [],
+  "flags_found": [],
+  "note": "no stored pair yet: configuration at the source checkout and the harness's arguments only",
+  "deactivated": false
+ }
+]
