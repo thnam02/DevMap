@@ -119,3 +119,18 @@ None of these results can be used.
 5. **Recorded for the side-lane log (`main_overlap.json`):**
    - the read-only verification run, 18:55-19:17Z;
    - the dask window, closed at 19:41:44Z with its cause.
+
+## Addendum, 00:00Z: held-out lane stopped (HELDOUT STOP), waiting for you
+
+- networkx finished with 50 ok rows at 23:43Z.
+- The NameRTS isolation self-test then ran on one networkx pair, in the held-out lane's limits (MemoryMax 3.5 GB):
+  - One process: reproduced the stored row; peak 521 MB.
+  - `-n 2 --dist=isolation` and `-n 4 --dist=isolation`: each unit was killed for memory at 3.5 GB within about
+    1.5 minutes, and neither left a result. The kernel log shows three python processes killed.
+- So the lane stopped before boto3, as you set. No project was skipped.
+- `results/heldout/NAMERTS_ISOLATION_SELFTEST.md` has the result. Its report step had crashed on the missing
+  isolated results; the fix is in its own commit (`nr_iso_selftest.py`).
+- **Question 6:** how should boto3 and the later held-out projects run NameRTS? Options:
+  - in one process, like networkx and every stored run (marked `namerts_mode: one process`);
+  - in isolation with more memory than the lane's 3.5 GB;
+  - wait until the isolation question (question 1) is settled.
