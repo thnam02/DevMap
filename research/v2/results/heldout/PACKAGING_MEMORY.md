@@ -30,5 +30,5 @@ Its memory is therefore not in the figures above (on networkx its database took 
 ## Other observations (reported, not acted on)
 
 - Both pairs had no failing test in S or F, so nothing could be missed.
-- Rank 1: ValueRTS v2.5.1 selected 0 of 64,206 tests, its traditional mode all 64,206 (the change is module-level
-  code; the traditional mode runs every test that imports the module).
+- Rank 1: ValueRTS v2.5.1 selected 0 of 64,206 tests, its traditional mode all 64,206 (cause not examined here;
+  neither missed a failing test, as there was none).
