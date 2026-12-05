@@ -11,7 +11,7 @@
 | func_only | 29 of 60 | 6126 | 13.6% (0.0%) |
 | func_file | 7 of 60 | 5438 | 32.9% (21.6%) |
 | proviso | 2 of 60 | 194 | 71.6% (98.3%) |
-| namerts | 11 of 60 | 6952 | 38.5% (23.5%) |
+| namerts (provisional) | 11 of 60 | 6952 | 38.5% (23.5%) |
 | tdad | 56 of 60 | 9215 | 1.9% (2.0%) |
 | tdad_nocap | 24 of 60 | 1118 | 73.3% (83.9%) |
 | proviso_v2 | 2 of 60 | 194 | 71.6% (98.3%) |
@@ -33,7 +33,7 @@ End to end (plain s): full suite median 63.2; Proviso median 64.0, mean 46.6; fa
 | func_only | 3 of 4 | 3 | 52.3% (41.7%) |
 | func_file | 3 of 4 | 3 | 59.9% (65.3%) |
 | proviso | 1 of 4 | 1 | 69.7% (98.4%) |
-| namerts | 0 of 4 | 0 | 62.2% (71.7%) |
+| namerts (provisional) | 0 of 4 | 0 | 62.2% (71.7%) |
 | tdad | 3 of 4 | 5 | 1.4% (1.1%) |
 | tdad_nocap | 0 of 4 | 0 | 62.2% (79.3%) |
 | proviso_v2 | 1 of 4 | 1 | 69.7% (98.6%) |
@@ -41,3 +41,5 @@ End to end (plain s): full suite median 63.2; Proviso median 64.0, mean 46.6; fa
 End to end (plain s): full suite median 64.3; Proviso median 54.5, mean 48.0; faster on 10 of 24; selection median 1.11 s
 
 file_coverage: not reported here: testmon's per-test coverage records link project code to only about 250 of 2,939 tests on datasette, so file-level selection from them is not meaningful
+
+*(provisional)*: NameRTS's numbers here are provisional until its set-up is verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md, 2026-12-06).
