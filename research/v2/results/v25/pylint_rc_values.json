@@ -1,0 +1,198 @@
+{
+ "tool": {
+  "version": "2.5.1",
+  "commit": "6de5486a11ba",
+  "tag": "proviso-v2.5.1",
+  "src_dirty": false
+ },
+ "instances": {
+  "pylint-dev__pylint-5136": {
+   "F": "626ef422130b4bfb1526bb36b38cb207e679a384",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.11/bin/python",
+   "snapshot_files": 104,
+   "tops": [
+    "pylint"
+   ],
+   "repo_root_files": [
+    "pylintrc",
+    "setup.cfg",
+    "tox.ini"
+   ],
+   "keys": [
+    "pylint.config:PYLINTRC",
+    "pylint.lint.pylinter:MANAGER"
+   ],
+   "diff_changed_targets": [
+    "pylint.config:PYLINTRC",
+    "pylint.lint.pylinter:MANAGER"
+   ],
+   "diff_changed_n": 2,
+   "diff_covered": [],
+   "unstable": [],
+   "patterns": {
+    "pylint.config:PYLINTRC": null,
+    "pylint.lint.pylinter:MANAGER": null
+   },
+   "fingerprints": {
+    "pylint.config:PYLINTRC": {
+     "base": "e3597eb9c4fcef5d",
+     "tree": "d7a8ed964d0e1c1d"
+    },
+    "pylint.lint.pylinter:MANAGER": {
+     "base": "<unknown>",
+     "tree": "<unknown>"
+    }
+   },
+   "export_dir": "/tmp/dc-base-4g7ki94m",
+   "trees": {
+    "pylint.config:PYLINTRC": {
+     "base_export": [
+      "s",
+      "NoneType",
+      "None"
+     ],
+     "tree": [
+      "s",
+      "str",
+      "<root>/pylintrc"
+     ],
+     "diff": {
+      "leaves_base": 1,
+      "leaves_tree": 1,
+      "differ": 1,
+      "first": [
+       {
+        "path": ".",
+        "base": "[\"NoneType\", \"None\"]",
+        "tree": "[\"str\", \"<root>/pylintrc\"]"
+       }
+      ]
+     }
+    },
+    "pylint.lint.pylinter:MANAGER": {
+     "base_export": null,
+     "tree": null,
+     "diff": null
+    }
+   },
+   "direct": {
+    "base_export": [
+     "None",
+     "astroid.manager.AstroidManager 0x7f3c8102e270",
+     "   _failed_import_hooks list 2 [<function _six_fail_hook at 0x7f3c810d4cc0>, <function _import_gi_module at 0x7f3c810d7ec0>]",
+     "   _mod_file_cache dict 0 {}",
+     "   _transform TransformVisitor  <astroid.transforms.TransformVisitor object at 0x7f3c81abdfa0>",
+     "   always_load_extensions bool  False",
+     "   astroid_cache dict 2 {'builtins': <Module.builtins l.0 at 0x7f3c81abe000>, '': <Module l.0 at 0x7f3c8106b1d0>}",
+     "   extension_package_whitelist set 0 set()",
+     "   optimize_ast bool  False"
+    ],
+    "tree": [
+     "'/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/dunder-gap/pylintrc'",
+     "astroid.manager.AstroidManager 0x7d50e6136690",
+     "   _failed_import_hooks list 2 [<function _six_fail_hook at 0x7d50e61e1120>, <function _import_gi_module at 0x7d50e61f4360>]",
+     "   _mod_file_cache dict 0 {}",
+     "   _transform TransformVisitor  <astroid.transforms.TransformVisitor object at 0x7d50e6d35100>",
+     "   always_load_extensions bool  False",
+     "   astroid_cache dict 2 {'builtins': <Module.builtins l.0 at 0x7d50e6b9e120>, '': <Module l.0 at 0x7d50e616f590>}",
+     "   extension_package_whitelist set 0 set()",
+     "   optimize_ast bool  False"
+    ]
+   }
+  },
+  "pylint-dev__pylint-4492": {
+   "F": "dbd0ff7b60098cd729a5fe13ac610b4eee5f0cef",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.8/bin/python",
+   "snapshot_files": 94,
+   "tops": [
+    "pylint"
+   ],
+   "repo_root_files": [
+    "pylintrc",
+    "setup.cfg",
+    "tox.ini"
+   ],
+   "keys": [
+    "pylint.config:PYLINTRC",
+    "pylint.lint.pylinter:MANAGER"
+   ],
+   "diff_changed_targets": [
+    "pylint.config:PYLINTRC",
+    "pylint.lint.pylinter:MANAGER"
+   ],
+   "diff_changed_n": 2,
+   "diff_covered": [],
+   "unstable": [],
+   "patterns": {
+    "pylint.config:PYLINTRC": null,
+    "pylint.lint.pylinter:MANAGER": null
+   },
+   "fingerprints": {
+    "pylint.config:PYLINTRC": {
+     "base": "e3597eb9c4fcef5d",
+     "tree": "d7a8ed964d0e1c1d"
+    },
+    "pylint.lint.pylinter:MANAGER": {
+     "base": "<unknown>",
+     "tree": "<unknown>"
+    }
+   },
+   "export_dir": "/tmp/dc-base-e90j44rb",
+   "trees": {
+    "pylint.config:PYLINTRC": {
+     "base_export": [
+      "s",
+      "NoneType",
+      "None"
+     ],
+     "tree": [
+      "s",
+      "str",
+      "<root>/pylintrc"
+     ],
+     "diff": {
+      "leaves_base": 1,
+      "leaves_tree": 1,
+      "differ": 1,
+      "first": [
+       {
+        "path": ".",
+        "base": "[\"NoneType\", \"None\"]",
+        "tree": "[\"str\", \"<root>/pylintrc\"]"
+       }
+      ]
+     }
+    },
+    "pylint.lint.pylinter:MANAGER": {
+     "base_export": null,
+     "tree": null,
+     "diff": null
+    }
+   },
+   "direct": {
+    "base_export": [
+     "None",
+     "astroid.manager.AstroidManager 0x7f194ac93da0",
+     "   _failed_import_hooks list 2 [<function _six_fail_hook at 0x7f194ab33ec0>, <function _import_gi_module at 0x7f194ab4ec00>]",
+     "   _mod_file_cache dict 0 {}",
+     "   _transform TransformVisitor  <astroid.transforms.TransformVisitor object at 0x7f194b61be60>",
+     "   always_load_extensions bool  False",
+     "   astroid_cache dict 2 {'builtins': <Module.builtins l.0 at 0x7f194bfc11c0>, '': <Module l.0 at 0x7f194b53a180>}",
+     "   extension_package_whitelist set 0 set()",
+     "   optimize_ast bool  False"
+    ],
+    "tree": [
+     "'/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/dunder-gap/pylintrc'",
+     "astroid.manager.AstroidManager 0x76a6a6cd4fb0",
+     "   _failed_import_hooks list 2 [<function _six_fail_hook at 0x76a6a5f2c360>, <function _import_gi_module at 0x76a6a5f2f060>]",
+     "   _mod_file_cache dict 0 {}",
+     "   _transform TransformVisitor  <astroid.transforms.TransformVisitor object at 0x76a6a71b0710>",
+     "   always_load_extensions bool  False",
+     "   astroid_cache dict 2 {'builtins': <Module.builtins l.0 at 0x76a6a6949490>, '': <Module l.0 at 0x76a6a5ee0fb0>}",
+     "   extension_package_whitelist set 0 set()",
+     "   optimize_ast bool  False"
+    ]
+   }
+  }
+ }
+}
