@@ -97,13 +97,19 @@ def config(name, proj):
             "mutate": None, "test_dirs": "test" if targets == ["test"] else "tests", "pythonpath": ["src"] if src else [], "pytest_args": [],
             "before_test": "", "nr_repo": name, "pip": [], "source": "fixed", "pairs": proj["pairs"],
             "targets_rule": "testpaths" if tp else ("top-level test directory" if top else "package"),
-            "testmon_extra": ["-p", "legacypath"] if _disables_legacypath(d) else []}
+            "testmon_extra": TESTMON_EXTRA.get(name, []) if _disables_legacypath(d) else []}
+
+
+# (2026-12-05, user) testmon's own runs on packaging only (recording and selection): re-enable legacypath, and ignore
+# the PytestAssertRewriteWarning that re-enabling it raises ("Module already imported so cannot be rewritten:
+# _pytest.legacypath"), which packaging's filterwarnings = ["error"] would turn into a start-up error.
+TESTMON_EXTRA = {"packaging": ["-p", "legacypath", "-W", "ignore::pytest.PytestAssertRewriteWarning"]}
 
 
 def _disables_legacypath(d):
     """(2026-12-05, user) The project's own pytest options disable pytest's legacypath plugin (packaging:
     `-p no:legacypath` in pyproject.toml's addopts). testmon 2.2.0 reads config.rootdir, which that plugin provides, and
-    stops at start-up without it; testmon's own runs (recording and selection) then re-enable it with -p legacypath.
+    stops at start-up without it; testmon's own runs (recording and selection) then get TESTMON_EXTRA.
     No other tool's run changes (per-tool adjustment, ENV_NOTES.md)."""
     for name in ("pytest.ini", "pyproject.toml", "tox.ini", "setup.cfg"):
         f = os.path.join(d, name)
