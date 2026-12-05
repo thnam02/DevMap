@@ -12,7 +12,7 @@
 | func_only | 37 of 59 | 245 | 4.7% (0.0%) |
 | func_file | 14 of 59 | 93 | 16.9% (5.2%) |
 | proviso | 0 of 59 | 0 | 19.7% (4.5%) |
-| namerts | 25 of 59 | 91 | 50.9% (20.7%) |
+| namerts (provisional) | 25 of 59 | 91 | 50.9% (20.7%) |
 | tdad | 56 of 59 | 743 | 1.1% (0.8%) |
 | tdad_nocap | 45 of 59 | 418 | 47.3% (84.4%) |
 | proviso_v2 | 0 of 59 | 0 | 19.7% (4.5%) |
@@ -31,7 +31,7 @@ End to end (plain s): full suite median 27.4; Proviso median 3.4, mean 7.0; fast
 | func_only | 9 of 32 | 10 | 13.5% (1.2%) |
 | func_file | 1 of 32 | 1 | 23.6% (6.1%) |
 | proviso | 0 of 32 | 0 | 22.6% (7.3%) |
-| namerts | 14 of 32 | 19 | 46.7% (20.3%) |
+| namerts (provisional) | 14 of 32 | 19 | 46.7% (20.3%) |
 | tdad | 29 of 32 | 39 | 0.9% (0.3%) |
 | tdad_nocap | 19 of 32 | 24 | 37.6% (2.9%) |
 | proviso_v2 | 0 of 32 | 0 | 22.6% (7.3%) |
@@ -54,7 +54,7 @@ End to end (plain s): full suite median 31.2; Proviso median 4.9, mean 9.7; fast
 | func_only | 26 of 47 | 4749 | 10.0% (0.0%) |
 | func_file | 13 of 47 | 630 | 38.3% (10.3%) |
 | proviso | 3 of 47 | 3 | 53.6% (56.3%) |
-| namerts | 7 of 47 | 837 | 66.1% (98.5%) |
+| namerts (provisional) | 7 of 47 | 837 | 66.1% (98.5%) |
 | proviso_v2 | 3 of 47 | 3 | 53.6% (56.3%) |
 
 testmon: could not run on 8 change(s) (e.g. the change breaks collection under it); those changes are left out of its row
@@ -73,7 +73,7 @@ End to end (plain s): full suite median 58.0; Proviso median 33.7, mean 39.4; fa
 | func_only | 0 of 1 | 0 | 41.1% (9.8%) |
 | func_file | 0 of 1 | 0 | 56.6% (83.1%) |
 | proviso | 0 of 1 | 0 | 41.9% (4.5%) |
-| namerts | 0 of 1 | 0 | 57.2% (94.2%) |
+| namerts (provisional) | 0 of 1 | 0 | 57.2% (94.2%) |
 | proviso_v2 | 0 of 1 | 0 | 41.9% (4.5%) |
 
 End to end (plain s): full suite median 60.5; Proviso median 6.7, mean 27.8; faster on 15 of 21; selection median 0.76 s
@@ -94,7 +94,7 @@ TDAD: did not complete: TDAD's test linking ran out of memory (over 23 GB)
 | func_only | 36 of 61 | 4091 | 28.3% (0.0%) |
 | func_file | 4 of 61 | 22 | 80.7% (78.8%) |
 | proviso | 3 of 61 | 14 | 89.2% (100.0%) |
-| namerts | 26 of 61 | 2875 | 29.5% (3.1%) |
+| namerts (provisional) | 26 of 61 | 2875 | 29.5% (3.1%) |
 | tdad | 61 of 61 | 8241 | 0.2% (0.0%) |
 | tdad_nocap | 34 of 61 | 5439 | 83.7% (87.1%) |
 | proviso_v2 | 2 of 61 | 11 | 89.2% (100.0%) |
@@ -113,7 +113,7 @@ End to end (plain s): full suite median 24.2; Proviso median 26.9, mean 23.9; fa
 | func_only | 3 of 10 | 3 | 58.1% (68.1%) |
 | func_file | 1 of 10 | 1 | 83.5% (86.1%) |
 | proviso | 0 of 10 | 0 | 83.7% (100.0%) |
-| namerts | 3 of 10 | 8 | 29.6% (0.1%) |
+| namerts (provisional) | 3 of 10 | 8 | 29.6% (0.1%) |
 | tdad | 10 of 10 | 27 | 0.1% (0.0%) |
 | tdad_nocap | 3 of 10 | 6 | 74.7% (84.6%) |
 | proviso_v2 | 0 of 10 | 0 | 83.7% (100.0%) |
@@ -134,7 +134,7 @@ End to end (plain s): full suite median 24.5; Proviso median 27.9, mean 26.2; fa
 | func_only | 31 of 56 | 411 | 2.1% (0.0%) |
 | func_file | 22 of 56 | 390 | 6.0% (1.6%) |
 | proviso | 0 of 56 | 0 | 25.1% (1.5%) |
-| namerts | 56 of 56 | 588 | 4.8% (0.0%) |
+| namerts (provisional) | 56 of 56 | 588 | 4.8% (0.0%) |
 | tdad | 56 of 56 | 629 | 2.3% (0.1%) |
 | tdad_nocap | 56 of 56 | 627 | 4.8% (0.1%) |
 | proviso_v2 | 0 of 56 | 0 | 25.1% (1.5%) |
@@ -155,7 +155,7 @@ End to end (plain s): full suite median 7.9; Proviso median 1.8, mean 3.2; faste
 | func_only | 24 of 29 | 48 | 1.4% (0.0%) |
 | func_file | 1 of 29 | 10 | 9.7% (4.2%) |
 | proviso | 1 of 29 | 1 | 14.9% (1.8%) |
-| namerts | 29 of 29 | 55 | 2.2% (0.0%) |
+| namerts (provisional) | 29 of 29 | 55 | 2.2% (0.0%) |
 | tdad | 29 of 29 | 55 | 1.5% (0.4%) |
 | tdad_nocap | 29 of 29 | 55 | 2.2% (0.4%) |
 | proviso_v2 | 1 of 29 | 1 | 14.9% (1.8%) |
@@ -177,7 +177,7 @@ testmon: run without the test files that have no extension (pytest-testmon crash
 | func_only | 29 of 60 | 6126 | 13.6% (0.0%) |
 | func_file | 7 of 60 | 5438 | 32.9% (21.6%) |
 | proviso | 2 of 60 | 194 | 71.6% (98.3%) |
-| namerts | 11 of 60 | 6952 | 38.5% (23.5%) |
+| namerts (provisional) | 11 of 60 | 6952 | 38.5% (23.5%) |
 | tdad | 56 of 60 | 9215 | 1.9% (2.0%) |
 | tdad_nocap | 24 of 60 | 1118 | 73.3% (83.9%) |
 | proviso_v2 | 2 of 60 | 194 | 71.6% (98.3%) |
@@ -199,7 +199,7 @@ End to end (plain s): full suite median 63.2; Proviso median 64.0, mean 46.6; fa
 | func_only | 3 of 4 | 3 | 52.3% (41.7%) |
 | func_file | 3 of 4 | 3 | 59.9% (65.3%) |
 | proviso | 1 of 4 | 1 | 69.7% (98.4%) |
-| namerts | 0 of 4 | 0 | 62.2% (71.7%) |
+| namerts (provisional) | 0 of 4 | 0 | 62.2% (71.7%) |
 | tdad | 3 of 4 | 5 | 1.4% (1.1%) |
 | tdad_nocap | 0 of 4 | 0 | 62.2% (79.3%) |
 | proviso_v2 | 1 of 4 | 1 | 69.7% (98.6%) |
@@ -208,3 +208,5 @@ End to end (plain s): full suite median 64.3; Proviso median 54.5, mean 48.0; fa
 
 file_coverage: not reported here: testmon's per-test coverage records link project code to only about 250 of 2,939 tests on datasette, so file-level selection from them is not meaningful
 
+
+*(provisional)*: NameRTS's numbers here are provisional until its set-up is verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md, 2026-12-06).
