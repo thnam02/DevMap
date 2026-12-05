@@ -102,8 +102,11 @@ def config(name, proj):
 
 # (2026-12-05, user) testmon's own runs on packaging only (recording and selection): re-enable legacypath, and ignore
 # the PytestAssertRewriteWarning that re-enabling it raises ("Module already imported so cannot be rewritten:
-# _pytest.legacypath"), which packaging's filterwarnings = ["error"] would turn into a start-up error.
-TESTMON_EXTRA = {"packaging": ["-p", "legacypath", "-W", "ignore::pytest.PytestAssertRewriteWarning"]}
+# _pytest.legacypath"), which packaging's filterwarnings = ["error"] would turn into a start-up error. (2026-12-05,
+# user) Also -m "": packaging's addopts has -m "not property", and testmon deactivates its selection whenever -m is
+# used; the later empty -m overrides it for testmon's runs, and testmon's selection is cut to the plain run's tests
+# (b1.py), which leave the property tests out.
+TESTMON_EXTRA = {"packaging": ["-p", "legacypath", "-W", "ignore::pytest.PytestAssertRewriteWarning", "-m", ""]}
 
 
 def _disables_legacypath(d):
