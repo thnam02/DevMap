@@ -143,7 +143,7 @@ Main table: the 7 included instances.
 | proviso | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | run_all | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 7 / 7 | 5/7 | 22/26 | 5 / 22 | 5 / 22 | 5 / 22 | 1.6 | 1.0 |
-| testmon | 6 / 7 | 0/6 | 0/10 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| testmon | 6 / 7 | 1/6 | 1/10 | 1 / 1 | 1 / 1 | 1 / 1 | 47.1 | 65.5 |
 | traditional | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
@@ -157,7 +157,7 @@ Beside it: every instance that ran (7, included or not; the inclusion rule not a
 | proviso | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | run_all | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 7 / 7 | 5/7 | 22/26 | 5 / 22 | 5 / 22 | 5 / 22 | 1.6 | 1.0 |
-| testmon | 6 / 7 | 0/6 | 0/10 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| testmon | 6 / 7 | 1/6 | 1/10 | 1 / 1 | 1 / 1 | 1 / 1 | 47.1 | 65.5 |
 | traditional | 7 / 7 | 0/7 | 0/26 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 ## sphinx-doc__sphinx: 85 bugs counted (0 excluded by the inclusion rule, 32 skipped, 0 errors); FAIL_TO_PASS reproduced in 78
@@ -261,7 +261,7 @@ adjusted (frozen). Where a row was re-scored, its as-is values stay in the row o
 | testmon | held-out packaging | `-p legacypath -W ignore::pytest.PytestAssertRewriteWarning` for testmon's runs | packaging disables pytest's legacypath plugin, which testmon needs (`config.rootdir`). The re-enabled plugin's rewrite warning is an error under packaging's `filterwarnings` | testmon stops at start-up: no result |
 | testmon | held-out packaging | `-m ""` after the project's `-m "not property"` for testmon's runs. The selection is cut to the plain run's tests. | testmon 2.2.0 deactivates its selection whenever `-m` is used | Selection deactivated: all 64,206 tests selected (check pair 56402fd89388; `HELDOUT_REPORT.md`) |
 | testmon | B1b pylint, 19 rows (pylint 2.8–2.11) | `-m ""` after setup.cfg's `-m "not acceptance"`. The selection was rerun from the stored databases and cut to the universe (`testmon_pylint_m.py`). | Same as above | Selection deactivated. Counted rows (21), median: 100% of tests and 100% of time (adjusted: 37.5% and 63.4%). Misses: 5 rows, 8 tests or files; visible rule 0 (adjusted: 6 rows, 9; visible rule 1. The new miss is pylint-5136 `test_pylint_config_attr`). The as-is values are in each row (`R.tools.testmon.as_is`). |
-| testmon | B1b pytest, 5 rows | **Proposed, not done:** re-record each database at F with F installed, then select | Each database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (`TESTMON_DEACTIVATED.md` c) | All tests selected in 5 of 6 rows (the stored values stand) |
+| testmon | B1b pytest, 5 rows | Each database re-recorded at F with F installed, then the selection rerun and cut to the universe (`testmon_pytest_rerecord.py`, user-approved, 2026-12-05). The redo rows follow once the redo writes them. | Each database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (`TESTMON_DEACTIVATED.md` c) | All tests selected in 5 of 6 rows. Counted rows (6), median: 100% of tests and 100% of time (adjusted: 47.1% and 65.5%). Misses: 0 rows (adjusted: 1 row, 1 test, also under the visible rule: pytest-11148 `test_doctest_and_normal_imports_with_importlib`). The as-is values are in each row (`R.tools.testmon.as_is`). |
 | testmon (scoring) | B1b (the v2.5.1 redo; pylint's `-m` rerun) | Test ids that contain a tree's path are renamed to the plain run's tree before the cut (`TREE_PATH_IDS.md`) | Parametrized ids carry the tree's absolute path, so a selection made in another tree never matches them | Those tests count as not selected |
 
 ### NameRTS's settings against NameRTS's own configuration (audit, user, 2026-12-05)
