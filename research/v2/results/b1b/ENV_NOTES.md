@@ -337,7 +337,7 @@ How:
 
 **B3 reinstalls per instance, as B1b does.** B3's runner (`b3_run.sh`, started by `after_sqla3.sh` on `b3.ready`)
 is not built yet. Its evaluation, `swe_eval.py`, installs each instance's tree before using an environment:
-- `prepare()` checks out the base commit with SWE-bench's reference tests, commits it, then runs
+- `prepare_tree()` checks out the base commit with SWE-bench's reference tests, commits it, then runs
   `uv pip install -q --no-deps -e <tree>` into the instance's SWE environment;
 - the map recording and the test runs also put the tree first on PYTHONPATH.
 
