@@ -316,3 +316,29 @@ directory's current checkout differs from when it was installed, the metadata ca
 
 B1b installs each instance's tree before using an environment, so no stored or future B1b result depends on these
 between-run states. No other job used the pylint environments during this work (16:09–16:17Z).
+
+## Pylint 2.10 and 2.11 environments: back to a known state (2026-12-05 16:55Z, user)
+
+After testmon's `-m` rerun, the 2.10 environment was editable from the scratch tree `trees/dunder-gap`, and the 2.11
+environment was editable from `trees/w0`, whose checkout is a 2.8 commit. Both are now reinstalled from trees of their
+own that no run uses or moves:
+
+| Environment | Editable from | Checkout | Installed version |
+|---|---|---|---|
+| `swe/envs/pylint-dev__pylint__2.10` | `b1b-pylint-dev__pylint/trees/env-2.10` | bc95cd3407 (SWE-bench's `environment_setup_commit` for 2.10, 2021-09-14) | 2.10.3.dev0 |
+| `swe/envs/pylint-dev__pylint__2.11` | `b1b-pylint-dev__pylint/trees/env-2.11` | 2c687133e4 (SWE-bench's `environment_setup_commit` for 2.11, 2021-11-23) | 2.11.2.dev0 |
+
+How:
+- `uv pip install --no-deps -e <tree>`, the same command B1b uses.
+- Nothing used these environments at the time (no process ran their Python).
+- `import pylint` resolves to the new tree in both; astroid is unchanged (2.8.6 and 2.9.3).
+- No environment depends on `trees/dunder-gap` any more. That tree stays a scratch tree of `dunder_gap.py` only.
+- The 2.8 and 2.9 environments are as B1b left them (`trees/w0`, `trees/w1`).
+
+**B3 reinstalls per instance, as B1b does.** B3's runner (`b3_run.sh`, started by `after_sqla3.sh` on `b3.ready`)
+is not built yet. Its evaluation, `swe_eval.py`, installs each instance's tree before using an environment:
+- `prepare()` checks out the base commit with SWE-bench's reference tests, commits it, then runs
+  `uv pip install -q --no-deps -e <tree>` into the instance's SWE environment;
+- the map recording and the test runs also put the tree first on PYTHONPATH.
+
+So B3, like B1b, does not depend on an environment's between-run state.
