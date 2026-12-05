@@ -130,7 +130,9 @@ def register():
             return orig(limit)
         src = PL.src_repo()
         out = []
-        for p in C["pairs"][:limit]:
+        # check mode: up to 5 pairs past the limit, so a check (N = ok check rows + 1) can run the next pair when earlier
+        # check pairs already have rows
+        for p in C["pairs"][:limit + (5 if CHECK else 0)]:
             parents = PL.git(src, "log", "-1", "--format=%P", p["commit"]).split()
             if not parents:   # not in the clone yet: fetch it by hash
                 PL.git(src, "fetch", "-q", "origin", p["commit"])
