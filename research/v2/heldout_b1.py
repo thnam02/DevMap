@@ -11,7 +11,8 @@ Per project (rules, not choices per project):
             run collects, as in the Step 4 pre-check (USABLE_PAIRS.md), which ran pytest from the repository root
   env       <PROVISO_WORK>/heldout/<p>/b1-venv: Python 3.12, built as the pre-check's environment (the project's test
             dependencies at the newest pair's commit, uv --exclude-newer 2026-12-01T00:00:00Z) plus the evaluation's
-            pinned test tools (pytest-testmon 2.2.0, coverage 7.10.7, execnet 2.1.1, as every B1 venv); the project
+            pinned test tools (pytest-testmon 2.2.0, coverage 7.10.7, execnet 2.1.1, as every B1 venv) and TDAD's
+            imports (neo4j, pydantic-settings, networkx: TDAD_DEPS); the project
             itself installed editable from b1-env-src (a checkout at the newest commit that never moves; the pair trees
             come first on PYTHONPATH). What the tools changed against the frozen pins is recorded in b1-env.json.
 
@@ -42,6 +43,9 @@ SELECTION = os.path.join(RES, "heldout", "selection.json")
 CHECK = os.environ.get("HELDOUT_CHECK") == "1"
 FIXED = "2026-12-01T00:00:00Z"
 TOOLS = ["pytest-testmon==2.2.0", "coverage==7.10.7", "execnet==2.1.1"]
+# TDAD's imports, as tdad_deps.sh and run_overnight.sh put them in every B1 venv (the shared 3.12 venv's versions);
+# networkx itself keeps its own editable install (TDAD then imports the networkx under test's newest commit)
+TDAD_DEPS = ["neo4j==6.4.1", "pydantic-settings==2.16.3", "networkx==3.5"]
 SIX = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad"]
 
 
@@ -137,7 +141,8 @@ def env(name):
     py = os.path.join(venv, "bin", "python")
     rec_path = os.path.join(base, "b1-env.json")
     rec = H.jload(rec_path) or {}
-    if rec.get("ok") and os.path.exists(py):
+    tools = TOOLS + [d for d in TDAD_DEPS if not d.startswith(f"{name}==")]
+    if rec.get("ok") and os.path.exists(py) and rec.get("tools") == tools:
         print(json.dumps({k: rec[k] for k in ("ok", "python", "pins_match", "changed_by_tools")}))
         return rec
     newest = proj["pairs"][0]["commit"]
@@ -151,12 +156,12 @@ def env(name):
     t = time.monotonic()
     rc, log = H.sh([H.UV, "pip", "install", "-q", "--python", py, "--exclude-newer", FIXED] + args, cwd=src, timeout=3600)
     _, before = H.sh([H.UV, "pip", "freeze", "--python", py])
-    rc2, log2 = H.sh([H.UV, "pip", "install", "-q", "--python", py, "--exclude-newer", FIXED] + TOOLS, cwd=src, timeout=1800)
+    rc2, log2 = H.sh([H.UV, "pip", "install", "-q", "--python", py, "--exclude-newer", FIXED] + tools, cwd=src, timeout=1800)
     _, after = H.sh([H.UV, "pip", "freeze", "--python", py])
     pins = lambda s: sorted(l for l in s.splitlines() if "==" in l and not l.startswith("-e"))   # noqa: E731
     b, a, want = pins(before), pins(after), pins("\n".join(proj.get("pins", [])))
     _, ver = H.sh([py, "-c", "import sys; print(sys.version.split()[0])"])
-    rec = {"project": name, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "python": ver.strip(),
+    rec = {"project": name, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "python": ver.strip(), "tools": tools,
            "newest": newest, "test_deps": rule, "install_rc": rc, "tools_rc": rc2, "secs": round(time.monotonic() - t, 1),
            "pins_match": b == want, "only_here": sorted(set(b) - set(want)), "only_in_selection": sorted(set(want) - set(b)),
            "changed_by_tools": sorted(set(b) - set(a)), "added_by_tools": sorted(set(a) - set(b)),
@@ -190,7 +195,7 @@ def checks_write(name):
          f"{'yes' if envrec['pins_match'] else 'no'}"
          + ("" if envrec["pins_match"] else f" (only here: {', '.join(envrec['only_here'][:8]) or 'none'}; only in "
             f"selection.json: {', '.join(envrec['only_in_selection'][:8]) or 'none'})"),
-         f"- pinned test tools added: {', '.join(envrec['added_by_tools']) or 'none new'}; frozen pins they changed: "
+         f"- pinned test tools and TDAD's imports added: {', '.join(envrec['added_by_tools']) or 'none new'}; frozen pins they changed: "
          f"{', '.join(envrec['changed_by_tools']) or 'none'}", ""]
     ok = [r for r in rows if r.get("status") == "ok"]
     L += ["## \"Every tool ran\" check (one B1 pair)", ""]
