@@ -96,7 +96,20 @@ def config(name, proj):
     return {"url": proj["repository"].rstrip("/") + ".git", "commit": None, "pkg": pkg, "targets": targets,
             "mutate": None, "test_dirs": "test" if targets == ["test"] else "tests", "pythonpath": ["src"] if src else [], "pytest_args": [],
             "before_test": "", "nr_repo": name, "pip": [], "source": "fixed", "pairs": proj["pairs"],
-            "targets_rule": "testpaths" if tp else ("top-level test directory" if top else "package")}
+            "targets_rule": "testpaths" if tp else ("top-level test directory" if top else "package"),
+            "testmon_extra": ["-p", "legacypath"] if _disables_legacypath(d) else []}
+
+
+def _disables_legacypath(d):
+    """(2026-12-05, user) The project's own pytest options disable pytest's legacypath plugin (packaging:
+    `-p no:legacypath` in pyproject.toml's addopts). testmon 2.2.0 reads config.rootdir, which that plugin provides, and
+    stops at start-up without it; testmon's own runs (recording and selection) then re-enable it with -p legacypath.
+    No other tool's run changes (per-tool adjustment, ENV_NOTES.md)."""
+    for name in ("pytest.ini", "pyproject.toml", "tox.ini", "setup.cfg"):
+        f = os.path.join(d, name)
+        if os.path.isfile(f) and "no:legacypath" in open(f, errors="replace").read():
+            return True
+    return False
 
 
 def register():
@@ -127,6 +140,12 @@ def register():
         return out
 
     b1.candidates = candidates
+    orig_args = PL._testmon_args
+
+    def _testmon_args(tree):   # testmon's recording and selection runs only (pipeline.testmon, testmon_select)
+        return orig_args(tree) + list(PL.CFG.get("testmon_extra") or [])
+
+    PL._testmon_args = _testmon_args
     b1.__file__ = os.path.abspath(__file__)   # b1.main_project starts its extra workers through this file
     return b1
 
