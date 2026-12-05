@@ -644,6 +644,7 @@ def report():
                  f"**{sum(r.get('status') != 'ok' for r in rs)}** |")
     lines.append("")
     lines += env_check(rs)
+    lines += b1.adjustments_section()   # (2026-12-05, user) the same table as the B1 report's
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
