@@ -259,3 +259,14 @@ keep-alives run side by side, so one ending does not stop the distribution: two 
 (one by Start-Process, one by WMI), and the user service `wsl-keepalive.service` (`wsl.exe -d Ubuntu-24.04 --exec
 /bin/sleep infinity` through WSL's Windows interop, `Restart=always`), which starts again whenever its `wsl.exe` exits
 while the distribution is up. None of them survives a Windows restart; the Windows boot task does.
+
+## Held-out packaging: testmon's runs re-enable pytest's legacypath plugin (2026-12-05, user)
+
+A per-tool adjustment for one tool on one project: testmon's own runs on packaging (its recording run and its
+selection runs) get `-p legacypath -W ignore::pytest.PytestAssertRewriteWarning` (`heldout_b1.py` TESTMON_EXTRA,
+e68d8ea). Reason: packaging's `pyproject.toml` disables pytest's legacypath plugin (`-p no:legacypath` in addopts),
+testmon 2.2.0 reads `config.rootdir`, which that plugin provides, and stops at start-up without it, so testmon could
+not run on packaging at all. With `-p legacypath` alone pytest warns that `_pytest.legacypath` is already imported and
+cannot be rewritten (PytestAssertRewriteWarning), and packaging's `filterwarnings = ["error"]` turns that warning into
+a start-up error; the warning is ignored for testmon's runs only. No other tool's run changes (the plain run, ValueRTS's
+recording and every other selector run with packaging's own options). Verified on one check pair (packaging 56402fd89388, rank 3 of the check rows, 2026-12-05): testmon's recording run with the adjustment gives every test the plain run's outcome (64,206 tests on both sides, 0 outcome differences, 0 tests on one side only; all pass), and testmon's selection runs in S and F complete without collection errors. Its selection, however, keeps every test: packaging's addopts also has `-m "not property"`, and testmon 2.2.0 deactivates selection whenever -m (or -k, --lf) is used (testmon/configure.py; its status line "selection automatically deactivated because -m was used" is hidden by the harness's -q, so the harness's deactivation check does not fire). That is independent of the legacypath adjustment and waits for the user's decision before packaging's result run.
