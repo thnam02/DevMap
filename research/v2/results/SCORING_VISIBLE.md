@@ -330,7 +330,7 @@ Total, B1 redo scenario F:
 | pydata__xarray | TDAD | 35 | 28 / 100 | 28 / 100 | 28 / 100 |
 | pylint-dev__pylint | ValueRTS (the row's version) | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
 | pylint-dev__pylint | traditional | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
-| pylint-dev__pylint | testmon | 19 | 5 / 8 | 0 / 0 | 0 / 0 |
+| pylint-dev__pylint | testmon | 19 | 6 / 9 | 1 / 1 | 1 / 1 |
 | pylint-dev__pylint | NameRTS | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
 | pylint-dev__pylint | EkstaP | 19 | 1 / 1 | 1 / 1 | 1 / 1 |
 | pylint-dev__pylint | TDAD | 19 | 12 / 40 | 12 / 40 | 12 / 40 |
@@ -353,7 +353,7 @@ Total, B1b scenario R:
 | ValueRTS (the row's version) | 150 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
 | traditional | 150 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 149 | 6 / 9 | 0 / 0 | 0 / 0 |
+| testmon | 149 | 7 / 10 | 1 / 1 | 1 / 1 |
 | NameRTS | 110 | 7 / 13 | 7 / 13 | 7 / 13 |
 | EkstaP | 150 | 4 / 6 | 4 / 6 | 4 / 6 |
 | TDAD | 150 | 100 / 274 | 100 / 274 | 100 / 274 |
@@ -390,7 +390,7 @@ Total, B1b scenario R:
 | sphinx-doc__sphinx | TDAD | 80 | 47 / 101 | 47 / 101 | 47 / 101 |
 | pylint-dev__pylint | ValueRTS (the row's version) | 36 | 0 / 0 | 0 / 0 | 0 / 0 |
 | pylint-dev__pylint | traditional | 36 | 0 / 0 | 0 / 0 | 0 / 0 |
-| pylint-dev__pylint | testmon | 36 | 7 / 10 | 0 / 0 | 0 / 0 |
+| pylint-dev__pylint | testmon | 36 | 8 / 11 | 1 / 1 | 1 / 1 |
 | pylint-dev__pylint | NameRTS | 22 | 2 / 2 | 2 / 2 | 2 / 2 |
 | pylint-dev__pylint | EkstaP | 36 | 1 / 1 | 1 / 1 | 1 / 1 |
 | pylint-dev__pylint | TDAD | 36 | 25 / 66 | 25 / 66 | 25 / 66 |
@@ -405,7 +405,7 @@ Total, B1b redo scenario R:
 |---|---|---|---|---|
 | ValueRTS (the row's version) | 246 | 0 / 0 | 0 / 0 | 0 / 0 |
 | traditional | 246 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 244 | 16 / 25 | 2 / 3 | 2 / 3 |
+| testmon | 244 | 17 / 26 | 3 / 4 | 3 / 4 |
 | NameRTS | 207 | 17 / 1073 | 17 / 1073 | 17 / 1073 |
 | EkstaP | 246 | 1 / 1 | 1 / 1 | 1 / 1 |
 | TDAD | 246 | 177 / 1841 | 177 / 1841 | 177 / 1841 |
@@ -429,3 +429,4 @@ Per group and tool, over the counted rows: file-level failures the original rule
 | B1b redo | NameRTS | 6 | 0 | 1 | 5 | pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py |
 | B1b redo | TDAD | 10 | 0 | 9 | 1 | pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py |
 
+(2026-12-05) The four B1b testmon lines above (pylint-dev__pylint and the B1b totals, main table and all rows) were updated after testmon's B1b pylint re-scoring with `-m ""` (TESTMON_DEACTIVATED.md); the rest is as written on 2026-12-03, because a full rewrite now would take in the B1 xarray and sqlalchemy rows still being written.
