@@ -1,0 +1,47 @@
+{
+ "project": "networkx",
+ "runs": {
+  "plain": {
+   "setting": {
+    "NAMERTS_WORKERS": "1"
+   },
+   "at": "2026-12-05T23:43:29Z",
+   "init_s": 106.9,
+   "did_not_run": null,
+   "S": {
+    "selected": 0,
+    "files": 0,
+    "time_share": 0.0,
+    "missed": [],
+    "missed_visible": [],
+    "selected_files": [],
+    "stored": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "missed": []
+    }
+   },
+   "F": {
+    "selected": 0,
+    "files": 1,
+    "time_share": 0.0,
+    "missed": [],
+    "missed_visible": [],
+    "selected_files": [
+     "networkx/drawing/tests/test_layout.py"
+    ],
+    "stored": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "missed": []
+    }
+   },
+   "anon_peak_mb": 521,
+   "oom_kills": 0
+  }
+ },
+ "pair": "892de25b36a610a2b7664653138f30849f509e6d",
+ "rank": 0
+}
