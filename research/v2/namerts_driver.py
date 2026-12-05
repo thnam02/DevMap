@@ -10,6 +10,10 @@ dependencies built from source at the versions pinned in environment_313.yml (tr
 tree-sitter-python 0.23.6, xxhash 3.5.0; execnet 2.1.1), `pytest` = system python3 -m pytest,, detect_indent replaced by a small equivalent,
 pytest 9.1 instead of 8.4, 2 isolated workers instead of 30-50. NameRTS's files are unmodified; one edge-case fix is
 applied at runtime (see setup()).
+(2026-12-06) Correction: every run script sets NAMERTS_WORKERS=1, and NameRTS isolates only when its pool is not 1
+(framework.py: `if self.use_isolation and self.pool_size != 1`), so every stored run was ONE plain pytest process
+(`xargs -a tests_to_run.txt pytest`, confirmed in every project's nr-logs). NAMERTS_WORKERS=N >= 2 runs NameRTS's own
+isolation mode (`... pytest -n N --dist=isolation`: each test file in a process of its own, N workers pre-started).
 
 Usage: python namerts_driver.py init TREE CACHE_DIR [sympy]
        python namerts_driver.py select TREE CACHE_DIR [sympy]     (prints JSON list of selected test files)"""
@@ -48,6 +52,12 @@ def setup(tree, repo):
     if "NAMERTS_REGISTRY_KEYWORDS" in os.environ:
         config.REGISTRY_DECORATOR_KEYWORDS.clear()
         config.REGISTRY_DECORATOR_KEYWORDS.update(k for k in os.environ["NAMERTS_REGISTRY_KEYWORDS"].split(",") if k)
+    # (2026-12-06, user) NAMERTS_INSTR_BLACKLIST (comma-separated file names; when set it applies to this tree): NameRTS's
+    # own INSTRUMENTATION_BLACKLIST is keyed by the basename of its repository path ("pvlib-python": {"spa.py"}), which
+    # our trees (b1-nr-w0, ...) never match. Used by instrumentation (namebdp.py:434) and by selection (namebdp.py:128).
+    if "NAMERTS_INSTR_BLACKLIST" in os.environ:
+        config.INSTRUMENTATION_BLACKLIST[os.path.basename(os.path.normpath(tree))] = {
+            x for x in os.environ["NAMERTS_INSTR_BLACKLIST"].split(",") if x}
     config.LOGGING = LOGS
     os.makedirs(config.LOGGING, exist_ok=True)
     from src.instance_logger import InstanceLogger
