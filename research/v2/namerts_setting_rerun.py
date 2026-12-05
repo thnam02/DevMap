@@ -5,9 +5,10 @@ the stored outcomes (the row's failing tests, universe and plain-run times). Eve
 
 Setting = environment variables for namerts_driver.py, e.g. NAMERTS_REGISTRY_KEYWORDS=register (dask).
 
-  python namerts_setting_rerun.py run PROJECT TAG K=V [K=V ...] [--check N]
+  python namerts_setting_rerun.py run PROJECT TAG K=V [K=V ...] [--check N] [--skip ID12,...]
         every ok B1 row of PROJECT -> results/b1/PROJECT/namerts_<TAG>.json (resumable: done pairs are kept).
         --check N: for the first N pairs, also NameRTS as it ran (the setting unset), which must reproduce the row.
+        --skip: pairs (first 12 hex digits) left for later, e.g. rows about to be superseded and run again.
   python namerts_setting_rerun.py apply PROJECT TAG
         rows rewritten (NameRTS's S and F entries only; the old entry under its `as_is`); old rows -> superseded.jsonl
 """
@@ -94,7 +95,7 @@ def _same(entry, stored):
     return all(entry.get(k) == stored.get(k) for k in ("selected", "files", "missed"))
 
 
-def run(project, tag, setting, check):
+def run(project, tag, setting, check, skip=()):
     b1.use(project)
     out_path = os.path.join(b1.OUT, project, f"namerts_{tag}.json")
     res = PL.jload(out_path) or {}
@@ -102,7 +103,7 @@ def run(project, tag, setting, check):
     rows = _rows(project)
     for k, (rf, row) in enumerate(rows):
         c, p = row["id"], row["parent"]
-        if c in res["pairs"] and "error" not in res["pairs"][c]:
+        if (c in res["pairs"] and "error" not in res["pairs"][c]) or c[:12] in skip:
             continue
         d = os.path.join(PL.WORK, "b1", c[:12])
         tree = PL.make_tree("nrset-w0", p)
@@ -182,11 +183,13 @@ def apply(project, tag):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "run":
-        chk = 0
-        if "--check" in a:
-            i = a.index("--check")
-            chk = int(a[i + 1])
-            a = a[:i] + a[i + 2:]
-        run(a[1], a[2], dict(x.split("=", 1) for x in a[3:]), chk)
+        opt = {}
+        for o in ("--check", "--skip"):
+            if o in a:
+                i = a.index(o)
+                opt[o] = a[i + 1]
+                a = a[:i] + a[i + 2:]
+        run(a[1], a[2], dict(x.split("=", 1) for x in a[3:]), int(opt.get("--check", 0)),
+            [x for x in opt.get("--skip", "").split(",") if x])
     else:
         apply(a[1], a[2])
