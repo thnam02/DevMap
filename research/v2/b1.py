@@ -418,7 +418,10 @@ def selections(tree, cov, universe, assets, p, apply_to, changed_src, rename=Non
                 got = [rename(n) for n in got]
             raw["testmon_always_added"] = sorted(always)
             sets["testmon"] = (set(got) & universe) | always
-            extra["testmon"] = {"selection_s": secs, "collect_errors": errs}
+            extra["testmon"] = {"selection_s": secs, "collect_errors": errs,
+                                # (2026-12-05, user) testmon's own status: its message says when its selection was
+                                # deactivated (by -m, -k, --lf), in which case it keeps every collected test
+                                "status": getattr(PL, "TESTMON_LAST", {}).get("status")}
         except Exception as e:  # noqa: BLE001
             sets["testmon"] = {"error": repr(e)[:300]}
     elif "testmon_error" in assets:
