@@ -248,3 +248,14 @@ same way. Lost: a few minutes of each pair, no rows. Before the 12-03 stop somet
 Since 06:04:27Z a hidden `wsl.exe -d Ubuntu-24.04 --exec /bin/sleep infinity`, started outside any terminal (WMI
 Win32_Process.Create), keeps the distribution running; it does not survive a Windows restart. The Windows boot task
 (the user's step) starts the same command at boot.
+
+At about 12:42Z the keep-alive `wsl.exe` of 06:04Z ended (cause not known) and
+the distribution stopped at 12:42:42Z, then twice more right after a restart (about 12:46:46Z and 12:47:45Z) before the
+new keep-alives were in place. Each start re-ran the boot service: sqlalchemy's pair 2f1c80e3cde1 (rank 12) was moved
+aside three times (`2f1c80e3cde1.interrupted-20261205T1244Z`, `...T1247Z`, `...T1248Z`) and xarray's pair 7a654ad54af9
+(rank 14) twice (`...T1244Z`, `...T1247Z`); both run again from scratch since the resume at 12:48:21Z (sqlalchemy from
+ok row 12, xarray from ok row 14). Lost: the part of each pair run before 12:42Z, no rows. Since 12:48Z three
+keep-alives run side by side, so one ending does not stop the distribution: two hidden `wsl.exe` started from Windows
+(one by Start-Process, one by WMI), and the user service `wsl-keepalive.service` (`wsl.exe -d Ubuntu-24.04 --exec
+/bin/sleep infinity` through WSL's Windows interop, `Restart=always`), which starts again whenever its `wsl.exe` exits
+while the distribution is up. None of them survives a Windows restart; the Windows boot task does.
