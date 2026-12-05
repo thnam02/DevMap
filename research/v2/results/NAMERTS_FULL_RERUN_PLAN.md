@@ -16,23 +16,23 @@ values under `as_is`, and the old row goes to `superseded.jsonl`, as with dask.
 | B1 | xarray | yes (40) | — | — | 3.13 / 3.13 | isolation |
 | B1 | loguru | yes (40) | — | — | 3.13 / 3.13 | isolation |
 | B1 | sphinx | yes (30) | — | — | 3.13 / 3.13 | isolation |
-| B1 | seaborn | yes (30) | — | — | **3.12 / 3.13** | isolation; Python (a seaborn venv on 3.12) |
+| B1 | seaborn | yes (30) | — | — | **3.12 / 3.13** | isolation (Python: recorded only) |
 | B1 | pvlib | yes (30) | — | `spa.py` (being rerun after dask, one process) | 3.13 / 3.13 | isolation (+ blacklist) |
 | B1 | pylint | **no (1)** | — | — | 3.13 / 3.13 | **none**: already as NameRTS runs it |
 | B1 | datasette, pygments, sqlalchemy, sqlglot | not configured: NameBDP's default n = 60 | — | — | not configured (readme: 3.13) / 3.12 | isolation |
 | B1b | seaborn | yes (30) | — | — | 3.12 / 3.12 | isolation |
-| B1b | xarray | yes (40) | — | — | **3.13 / 3.12** | isolation; Python (see below) |
-| B1b | sphinx | yes (30) | — | — | **3.13 / 3.12** | isolation; Python (see below) |
-| B1b | pylint | **no (1)** | — | — | **3.13 / 3.12** | Python only (see below) |
+| B1b | xarray | yes (40) | — | — | **3.13 / 3.12** | isolation (Python: recorded only) |
+| B1b | sphinx | yes (30) | — | — | **3.13 / 3.12** | isolation (Python: recorded only) |
+| B1b | pylint | **no (1)** | — | — | **3.13 / 3.12** | **none** (n = 1 as NameRTS; Python: recorded only) |
 | B1b | flask | not configured (60) | — | — | — / 3.12 | isolation |
 | B1b | pytest | — | — | — | — / 3.12 | none planned: in all 7 rows NameRTS's own run recorded nothing (`dynamic_deps` empty), so it has no result there |
-| held-out | networkx | not configured (60) | — | — | — / 3.12 | isolation for its rows so far (22 of 50, one process) |
-| held-out | boto3, packaging, urllib3, s3transfer, fsspec | not configured (60) | — | — | — / 3.12 (packaging built; others not yet) | none if they start in isolation mode (below) |
+| held-out | networkx | not configured (60) | — | — | — / 3.12 | isolation for all its rows: run in one process, each marked `namerts_mode: "one process"` until this rerun redoes them (user, 2026-12-05) |
+| held-out | boto3, packaging, urllib3, s3transfer, fsspec | not configured (60) | — | — | — / 3.12 (packaging built; others not yet) | none: they start in isolation mode (below) |
 
 **Pool size.** n only sets how many pytest-xdist workers are pre-started; each test file runs in a fresh process
 either way. NameRTS's 30-60 pre-started workers each hold a full collection of the suite in memory. Our lanes cannot
 hold that beside the other runs (main slice ~19 GB guard; held-out lane 3.5 GB; side lane 2 GB). The plan therefore
-uses n = 2 everywhere, as the pilot does. This is recorded as a difference in TOOL_ADJUSTMENTS.md.
+uses n = 2 everywhere in B1 and B1b, as the pilot does. This is recorded as a difference in TOOL_ADJUSTMENTS.md. The held-out lane picks its own n from its self-test (below).
 
 ## Hours at main speed
 
@@ -46,7 +46,7 @@ uses n = 2 everywhere, as the pilot does. This is recorded as a difference in TO
 | B1 | sympy | 19.5 | 19.5 *k* |
 | B1 | dask | 14.3 (49 rows: 13.7) | 14.3 *k* |
 | B1 | xarray | 8.0 (17 rows so far: 2.7) | 8.0 *k* |
-| B1 | seaborn | 4.0 | 4.0 *k* (+ building a 3.12 venv) |
+| B1 | seaborn | 4.0 | 4.0 *k* |
 | B1 | datasette | 2.2 | 2.2 *k* |
 | B1 | sqlalchemy | 1.7 (14 rows: 0.5; every stored run was interrupted at collection, so its real set-up time is not known) | ≥ 1.7 *k* |
 | B1 | sphinx | 1.6 | 1.6 *k* |
@@ -60,35 +60,58 @@ uses n = 2 everywhere, as the pilot does. This is recorded as a difference in TO
 | B1b | seaborn | 1.5 | 1.5 *k* |
 | B1b | xarray | 0.6 (many stored runs were interrupted; the rerun list's runs were short) | 0.6 *k* |
 | B1b | flask | 0.1 | 0.1 *k* |
-| B1b | pylint | 0.3 (Python only, if chosen) | 0.3 |
-| **B1b** | **total** | **4.3** | **~4 *k*** |
-| held-out | networkx, its 22 rows so far | 0.6 (1.5 at 50 pairs) | 0.6 *k* |
+| **B1b** | **total** | **4.0** | **4.0 *k*** |
+| held-out | networkx, all 50 rows (one process now) | 1.5 (0.6 for its first 22 rows) | 1.5 *k* |
 
 The B1 total is dominated by sympy and dask: 34 of 55 plain hours.
 
-## Held-out projects still to run: isolation mode from the start
+## Held-out projects still to run: isolation mode from the start (decided by the user, 2026-12-05; in place)
 
-- **Networkx so far:** its 22 rows used one process, `NAMERTS_WORKERS=1` in heldout_lane.sh, the same as every other
-  run (its nr-logs show only `xargs -a tests_to_run.txt pytest`).
-- **The change:** at the networkx → boto3 boundary, set NameRTS's pool to 2 for the held-out lane only.
-- **What must be added first:** `NAMERTS_WORKERS` also sets EkstaP's pool (ekstap_driver.py). So this needs a
-  NameRTS-only variable in namerts_driver.py, for example `NAMERTS_POOL`, falling back to `NAMERTS_WORKERS`.
-  Otherwise EkstaP would be isolated too.
+- **Networkx:** it runs to its end in one process, `NAMERTS_WORKERS=1`, the same as every other stored run (its
+  nr-logs show only `xargs -a tests_to_run.txt pytest`). Every networkx row carries
+  `namerts_mode: {"mode": "one process", ...}` (`nr_iso_selftest.py mark`). This full rerun redoes them in
+  isolation: 1.5 *k* h at 50 pairs.
+- **Boto3 and the later projects:** NameRTS runs as its scripts run it:
+  `xargs -a tests_to_run.txt pytest -n <n> --dist=isolation`. Each row states n, the command and why
+  (`namerts_mode`, heldout_b1.py). n is NameRTS's own value for projects it never configured (NameBDP's default,
+  60) if it fits the lane's memory, else the largest n that does.
+- **Self-test before boto3** (heldout_lane.sh, `nr_iso_selftest.py`):
+  - One networkx pair is run three ways: one process, `-n 2`, and `-n 4`.
+  - The one-process run must reproduce the stored row, and both isolated runs must complete with no process killed
+    for memory.
+  - n is then estimated from the memory per pre-started worker, keeping within 3 GB of the lane's 3.5 GB with a
+    2× margin.
+  - If the test fails, the lane stops before boto3 (`HELDOUT STOP`) and waits for the user.
+  - Result: `results/heldout/NAMERTS_ISOLATION_SELFTEST.md`.
+- **No driver change was needed for EkstaP:** `NAMERTS_WORKERS` sets NameRTS's pool only. EkstaP is never isolated:
+  NameRTS's artifact runs it with `use_isolation=False`, and so do we (below). An earlier version of this plan said
+  a NameRTS-only variable was needed. That was wrong.
 - **Rule:** the lane is changed only between projects, never inside a pair.
-- **Memory:** with 2 pre-started workers the lane's peak grows by about one pytest collection. The pilot's memory
-  data (`oom_kills`, per pair) shows whether 3.5 GB holds.
-- **Networkx's own rows:** either rerun NameRTS on them in isolation (0.6 *k* h), or leave them as one process and
-  mark that in the report. This is a user decision.
+
+## EkstaP: already run as NameRTS's artifact runs it (no rerun)
+
+- **The artifact:** `evaluate_ekstazip` calls `run_and_catch_dep(..., use_isolation=False)`. So EkstaP's run is one
+  process, `xargs -a tests_to_run.txt <test_command>`, with no `-n` and no `--dist=isolation`, whatever the
+  project's `ISOLATION_MULTIPROC_N`. `<test_command>` is `get_test_command`'s: the seaborn and sphinx `-k`
+  filters, else `pytest`.
+- **Ours, B1, B1b and held-out:** the same command in one process. Our EkstaP trees are `<project>/trees/b1-ek-w*`,
+  so seaborn's and sphinx's `-k` filters apply as in the artifact.
+- So EkstaP needs no rerun for its mode, and has no hours in this plan. The held-out projects keep it as it is.
+- **Python:** EkstaP runs on the same Python as every other tool on a project. The differences in the next section
+  apply to it as well. They are recorded only (user, 2026-12-05: no rerun for them).
+- **B1 sqlalchemy:** EkstaP did not run there, for a reason other than its mode. Its run, like NameRTS's, stopped at
+  collection on two `*_py314.py` test files (`results/b1/NAMERTS_DID_NOT_RUN.md`). Leaving those two files out of
+  both tools' lists and rerunning would take about 1 h for the 14 pairs so far. This is a user decision; it is not
+  part of this plan's isolation rerun.
 
 ## Python versions
 
-- **B1 seaborn** (3.13, NameRTS 3.12): a new venv on 3.12 with nr-deps-3.12, the same build as B1b's NameRTS
-  dependencies.
-- **B1b xarray, sphinx, pylint** (3.12, NameRTS 3.13): the SWE-bench environments are 3.12, with versions pinned per
-  instance; many of their old commits (sphinx 3.5, pylint 2.8, xarray 0.12) are not expected to install on 3.13.
-  - Option 1: keep 3.12 and record the difference.
-  - Option 2: build 3.13 environments and accept that some instances will not install.
-  - This is a user decision.
+Decided by the user, 2026-12-05: the differences are recorded only (`results/b1b/ENV_NOTES.md` and
+`TOOL_ADJUSTMENTS.md`, row "Python against NameRTS's own"). There is no rerun for them, so this plan's isolation
+rerun keeps each project's current Python.
+
+- **B1 seaborn:** 3.13 here; NameRTS uses 3.12.
+- **B1b xarray, sphinx, pylint:** 3.12 here (the SWE-bench environments); NameRTS uses 3.13.
 - **datasette, pygments, sqlalchemy, sqlglot, flask, pytest and the held-out projects:** NameRTS never configured
   them. Its readme's default would be 3.13; ours is 3.12. No change is planned.
 
@@ -96,7 +119,8 @@ The B1 total is dominated by sympy and dask: 34 of 55 plain hours.
 
 1. The pilot (side lane, queued after dask and pvlib). It gives *k*, memory per pool, and whether isolation changes
    misses.
-2. User decision on scope: all projects, or only where the pilot shows a change; Python options; networkx's rows.
-3. The NameRTS-only pool variable (driver), then the held-out lane's change at the next project boundary.
-4. B1 and B1b reruns on the main slice when it is free (after the current queue), or on the side lane, which is slower (the
+2. User decision on scope: all projects, or only where the pilot shows a change. (Decided already: Python is
+   recorded only; networkx's rows are redone here; the held-out lane runs isolation from boto3 on, after its
+   self-test.)
+3. B1 and B1b reruns on the main slice when it is free (after the current queue), or on the side lane, which is slower (the
    pilot's as-is checks give that lane's own times). Each project gets an as-is check pair, then apply, reports and TOOL_ADJUSTMENTS rows.
