@@ -66,17 +66,17 @@
  {
   "benchmark": "B1",
   "item": "xarray",
-  "done": 8,
+  "done": 9,
   "total": 50,
-  "status": "queued (v2.5.1, after B1 sympy)",
-  "hours_left": 17.8
+  "status": "paused (v2.5.1)",
+  "hours_left": 17.4
  },
  {
   "benchmark": "B1",
   "item": "dask",
   "done": 49,
   "total": 50,
-  "status": "queued (v2.5.1, after B1 sympy) (1 skip)",
+  "status": "paused (v2.5.1) (1 skip)",
   "hours_left": 0.6
  },
  {
@@ -84,8 +84,8 @@
   "item": "sqlalchemy",
   "done": 8,
   "total": 50,
-  "status": "running (v2.5.1)",
-  "hours_left": 23.8
+  "status": "paused (v2.5.1)",
+  "hours_left": 31.6
  },
  {
   "benchmark": "B1",
