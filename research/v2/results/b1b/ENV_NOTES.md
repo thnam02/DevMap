@@ -120,6 +120,14 @@ ships its native module only as `halibut.cpython-38-x86_64-linux-gnu.so` (with `
 loads, so `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` fails when run alone on
 3.13, and would on 3.12 too (results/b1/MISS_DIAGNOSIS_SPHINX.md).
 
+**Against NameRTS's own Pythons (recorded 2026-12-05, user; no rerun for it).** NameRTS's readme runs every one of its projects on Python 3.13 except seaborn, on 3.12. Two of our choices differ from that:
+- B1 seaborn runs on 3.13.18 (NameRTS: 3.12). It got the same 3.13 venv set-up as NameRTS's other projects.
+- B1b xarray, pylint and sphinx run on 3.12.16 (NameRTS: 3.13), as every SWE environment does.
+- B1b seaborn (3.12) and every other B1 NameRTS project (3.13) match NameRTS.
+- The projects NameRTS never configured (B1 sqlglot, pygments, datasette, sqlalchemy; B1b flask, requests, pytest, sympy; held-out) have no Python setting of its own to compare with.
+
+Every tool runs on the same Python within a project, so the comparison between tools is not affected. The row "Python against NameRTS's own" in results/TOOL_ADJUSTMENTS.md records the same.
+
 ## B1b groups that gave no outcomes in 1-5 s: why (2026-12-02)
 
 One instance of each collected once on one CPU in the tree B1b builds (`collect_once.py`, output in
