@@ -22,7 +22,7 @@ CACHED = ["dependencies.json", "py_checksums_cache.json"]
 def main():
     action, tree, cache = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3]
     repo = sys.argv[4] if len(sys.argv) > 4 else "sqlglot"
-    ND.setup(tree, repo)
+    ND.setup(tree, repo, cache)   # cache: the general rule's record and gate (namerts_driver.setup)
     from src.framework import EkstaziP
     n = int(os.environ.get("NAMERTS_WORKERS", "2"))
     if action == "init":
