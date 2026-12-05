@@ -1,0 +1,34 @@
+{
+ "dask": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "loguru": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "pvlib": {
+  "namerts": "provisional",
+  "ekstap": "provisional"
+ },
+ "pylint": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "seaborn": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "sphinx": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "sympy": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ },
+ "xarray": {
+  "namerts": "provisional",
+  "ekstap": "verified"
+ }
+}
