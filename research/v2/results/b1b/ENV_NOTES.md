@@ -272,3 +272,47 @@ a start-up error; the warning is ignored for testmon's runs only. No other tool'
 recording and every other selector run with packaging's own options). Verified on one check pair (packaging 56402fd89388, rank 3 of the check rows, 2026-12-05): testmon's recording run with the adjustment gives every test the plain run's outcome (64,206 tests on both sides, 0 outcome differences, 0 tests on one side only; all pass), and testmon's selection runs in S and F complete without collection errors. Its selection, however, keeps every test: packaging's addopts also has `-m "not property"`, and testmon 2.2.0 deactivates selection whenever -m (or -k, --lf) is used (testmon/configure.py; its status line "selection automatically deactivated because -m was used" is hidden by the harness's -q, so the harness's deactivation check does not fire). That is independent of the legacypath adjustment.
 
 (2026-12-05, user) The adjustment now also adds `-m ""` to testmon's runs on packaging (02b3efa): the empty -m overrides the project's `-m "not property"`, so testmon's selection is active; testmon then also runs the 446 property tests, and its selection is cut to the plain run's tests. Check pair 641a31f7efd7: every plain-run test has the plain run's outcome in testmon's recording run (64,206, 0 differ), selection active; on 56402fd89388 testmon keeps 8,736 tests instead of all. The as-is result (all 64,206 selected, selection deactivated by -m) is in results/heldout/HELDOUT_REPORT.md.
+
+## B1b pylint: testmon re-scored with `-m ""`; pylint environments reinstalled per pair (2026-12-05, user)
+
+`testmon_pylint_m.py` (results in `results/b1b/testmon_pylint_m.json`) reran testmon's selection for the 19 B1b pylint
+rows whose setup.cfg addopts has `-m "not acceptance"` (pylint 2.8 to 2.11).
+
+**How the selection was rerun.**
+- Each pair used its stored testmon database. testmon works on a copy in the tree, so the stored databases are
+  unchanged (their mtimes are still 2026-11-28).
+- Each selection ran twice, in a scratch tree at F with the fix reversed (R):
+  - as is;
+  - with `-m ""` after the project's options.
+- Before each selection, F was installed (editable, `--no-deps`) into the pair's environment, as B1b does per
+  instance, so testmon finds the environment its database recorded. No adjusted run reported "packages changed".
+- testmon's ids that contain the tree's path (pylint's `test_regr.py` / `test_self.py` parameters, 9 per pair; see
+  `TREE_PATH_IDS.md`) were renamed from the scratch tree to the pair's worker tree before the cut.
+- With the renaming, the as-is selection reproduces every stored row's testmon numbers (selected and missed), in the
+  result rows and the v2.5.1 redo rows alike, 19 of 19.
+
+**Rows changed.**
+- Only testmon's entry, in the 19 result rows (rows.w0/w1/w2) and the 19 redo rows. Each entry carries:
+  - `adjustment`;
+  - `as_is` (the old selected, time_share, missed, and the as-is status "selection automatically deactivated because
+    -m was used");
+  - the row's `testmon_rescored`.
+- The old rows are in `superseded.jsonl` beside each rows file.
+- No other tool's numbers change.
+
+**Environments.** Each environment's editable install was pointed back at the directory it had before. Where that
+directory's current checkout differs from when it was installed, the metadata cannot be exactly as before:
+- **2.8**: back to `trees/w0` (2.8.3.dev10+g18b912bb9), as before.
+- **2.9**: back to `trees/w1` (2.9.0.dev1), as before.
+- **2.10**:
+  - Before this work it was editable from `trees/w2` (2.10.0.dev0). `trees/w2` now holds pylint-8819 (pylint 3.0),
+    which does not build in that environment (setuptools on Python 3.12: `pkgutil.ImpImporter`), so the first restore
+    failed.
+  - It is now editable from the scratch tree `trees/dunder-gap`, at the F of the last 2.11 pair (metadata
+    2.11.2.dev0).
+  - Do not remove `trees/dunder-gap` without reinstalling this environment.
+- **2.11**: back to `trees/w0`, as before. That checkout is now a 2.8 commit, so its metadata says
+  2.8.3.dev10+g18b912bb9; before, it said 2.11.2.dev0.
+
+B1b installs each instance's tree before using an environment, so no stored or future B1b result depends on these
+between-run states. No other job used the pylint environments during this work (16:09–16:17Z).
