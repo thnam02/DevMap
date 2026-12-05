@@ -36,7 +36,7 @@ LOGS = os.environ.get("NAMERTS_LOGS", "/home/claude/cmp/nr-logs")
 CACHED = ["dependencies.json", "py_checksums_cache.json", "nbdp_cache.json", "critical_names.json"]
 
 
-def setup(tree, repo):
+def setup(tree, repo, cache=None):
     os.environ["PATH"] = f"{BIN}:" + os.environ.get("PATH", "/usr/bin:/bin")
     extra = [p for p in os.environ.get("NAMERTS_EXTRA_PATH", "").split(":") if p]  # a project's own test deps
     os.environ["PYTHONPATH"] = ":".join([tree] + TEST_PATH + extra)
@@ -97,6 +97,27 @@ def setup(tree, repo):
         def collect_without(project_path, *a, **k):
             return {t for t in orig_collect(project_path, *a, **k) if t not in exclude}
         U.collect_all_heuristic = F.collect_all_heuristic = collect_without
+    # (2026-12-06, user) The general rule: a test file that the project's own configuration excludes from collection
+    # on this Python (conftest.py collect_ignore / collect_ignore_glob, norecursedirs, --ignore in addopts,
+    # pytest_ignore_collect hooks) is not passed to any tool by name. pytest collects a file named on its command line
+    # even when the configuration ignores it, while our own runs collect the test directories, where it stays ignored
+    # (sqlalchemy's test/conftest.py: `*_py314.py` below Python 3.14, a SyntaxError on 3.12 that stopped NameRTS's
+    # and EkstaP's whole run). cfg_excluded.py asks pytest itself, with the tools' pytest command, which candidates a
+    # directory collection never reaches; those are left out, for NameRTS and EkstaP alike (both take their test files
+    # from collect_all_heuristic). Off with HARNESS_CFG_EXCLUDE=0 or for the cache directories the gate file names
+    # (cfg_excluded.applies). What was left out is recorded in <pair folder>/config_excluded.json.
+    import cfg_excluded as CX
+    if CX.applies(cache):
+        orig_cfg = U.collect_all_heuristic
+        memo = {}
+
+        def collect_cfg(project_path, *a, **k):
+            files = orig_cfg(project_path, *a, **k)
+            key = (project_path, frozenset(files))
+            if key not in memo:
+                memo[key] = CX.excluded(project_path, files, cache)
+            return {t for t in files if t not in memo[key]}
+        U.collect_all_heuristic = F.collect_all_heuristic = collect_cfg
     # Test directories: NameRTS recognises test files only under a directory named "tests" or "testing" (with
     # per-project exceptions in its code, e.g. prefect, pandas). NAMERTS_TEST_DIRS adds a project's own name for its
     # test directory (SQLAlchemy: "test"), in the same way.
@@ -121,7 +142,7 @@ def setup(tree, repo):
 def main():
     action, tree, cache = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3]
     repo = sys.argv[4] if len(sys.argv) > 4 else "sqlglot"
-    NameBDP = setup(tree, repo)
+    NameBDP = setup(tree, repo, cache)
     if action == "init":
         obj = NameBDP(project_path=tree, conda_env_name="local", n=int(os.environ.get("NAMERTS_WORKERS", "2")),
                       use_isolation=True)
