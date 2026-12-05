@@ -13,6 +13,8 @@ The environment's previous editable install is restored at the end.
 
   python testmon_pytest_rerecord.py run     # -> results/b1b/testmon_pytest_rerecord.json
   python testmon_pytest_rerecord.py apply   # rows rewritten (testmon only); each old row -> superseded.jsonl beside it
+  ... run --redo / apply --redo                # the same for the v2.5.1 redo rows only, once the redo has written them
+                                               # (-> results/b1b/testmon_pytest_rerecord_redo.json; main rows untouched)
 """
 import copy
 import glob
@@ -99,16 +101,18 @@ def tree_path_of(universe):
     return None
 
 
-def run():
+def run(redo_only=False):
     mains = rows_of(sorted(glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl"))))
     redos = rows_of([REDO])
     inst = {json.loads(l)["instance_id"]: json.loads(l) for l in open(os.path.join(W, "swe", "instances.jsonl"))}
-    res = {"tool": b1.proviso_version(), "why": WHY, "ids": IDS, "envs": {}, "pairs": {}}
+    res = {"tool": b1.proviso_version(), "why": WHY, "ids": IDS, "envs": {}, "pairs": {}, "redo_only": redo_only}
     try:
         for i in IDS:
             rec = {}
             res["pairs"][i] = rec
             try:
+                if redo_only and i not in redos:
+                    raise RuntimeError("no v2.5.1 redo row yet")
                 _, mr = mains[i]
                 x = inst[i]
                 py = os.path.join(W, "swe", "envs", f"{REPO}__{mr['version']}", "bin", "python")
@@ -146,7 +150,7 @@ def run():
                 st, ce = PL.TESTMON_LAST.get("status"), PL.TESTMON_LAST.get("collect_errors")
                 rec["selection"] = {"raw": len(got), "status": st, "selection_s": secs, "collect_errors": ce}
                 for kind, (rf, row) in (("main", mains[i]), ("redo", redos.get(i, (None, None)))):
-                    if row is None:
+                    if row is None or (redo_only and kind == "main"):
                         continue
                     cov = cov_main if kind == "main" else PL.jload(os.path.join(pdir, "valuerts-v2.5.1", "covmap.json"))
                     universe, _ = b1.universe_at(cov, base, PL.failing(base), row.get("universe_def") or "map")
@@ -193,6 +197,8 @@ def run():
 
 def apply():
     res = json.load(open(OUT))
+    if "--redo" not in sys.argv:
+        assert not res.get("redo_only"), OUT
     at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     changes, old_rows = {}, {}
     for i, rec in res["pairs"].items():
@@ -234,4 +240,9 @@ def apply():
 
 
 if __name__ == "__main__":
-    {"run": run, "apply": apply}[sys.argv[1]]()
+    if "--redo" in sys.argv:   # (2026-12-05) redo rows only, in a result file of their own
+        OUT = os.path.join(RES, "b1b", "testmon_pytest_rerecord_redo.json")
+    if sys.argv[1] == "run":
+        run(redo_only="--redo" in sys.argv)
+    else:
+        apply()
