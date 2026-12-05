@@ -1,0 +1,327 @@
+{
+ "b1:dask": {
+  "head": "51a37d908700",
+  "test_functions": 4066,
+  "test_files": 181,
+  "__version__": {
+   "test_functions": 10,
+   "test_files_naming_it": 16
+  },
+  "__all__": {
+   "test_functions": 2,
+   "test_files_naming_it": 2
+  }
+ },
+ "b1:datasette": {
+  "head": "b3f89cabe211",
+  "test_functions": 1932,
+  "test_files": 105,
+  "__version__": {
+   "test_functions": 7,
+   "test_files_naming_it": 7
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:loguru": {
+  "head": "1b5edc5b0075",
+  "test_functions": 766,
+  "test_files": 155,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:pvlib": {
+  "head": "b8a02a404ca3",
+  "test_functions": 1003,
+  "test_files": 67,
+  "__version__": {
+   "test_functions": 1,
+   "test_files_naming_it": 2
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:pygments": {
+  "head": "156d85fdd18d",
+  "test_functions": 294,
+  "test_files": 45,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 1
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:pylint": {
+  "head": "90b8ed32f726",
+  "test_functions": 1255,
+  "test_files": 1410,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 6
+  },
+  "__all__": {
+   "test_functions": 2,
+   "test_files_naming_it": 18
+  }
+ },
+ "b1:seaborn": {
+  "head": "c1cb28783585",
+  "test_functions": 1599,
+  "test_files": 39,
+  "__version__": {
+   "test_functions": 1,
+   "test_files_naming_it": 1
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:sphinx": {
+  "head": "035a07c32c32",
+  "test_functions": 1566,
+  "test_files": 522,
+  "__version__": {
+   "test_functions": 3,
+   "test_files_naming_it": 5
+  },
+  "__all__": {
+   "test_functions": 7,
+   "test_files_naming_it": 14
+  }
+ },
+ "b1:sqlalchemy": {
+  "head": "9c88919beb77",
+  "test_functions": 13357,
+  "test_files": 373,
+  "__version__": {
+   "test_functions": 15,
+   "test_files_naming_it": 8
+  },
+  "__all__": {
+   "test_functions": 1,
+   "test_files_naming_it": 12
+  }
+ },
+ "b1:sqlglot": {
+  "head": "ba0651085c69",
+  "test_functions": 1707,
+  "test_files": 66,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1:sympy": {
+  "head": "e5bace11b60a",
+  "test_functions": 13460,
+  "test_files": 713,
+  "__version__": {
+   "test_functions": 12,
+   "test_files_naming_it": 8
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 1
+  }
+ },
+ "b1:xarray": {
+  "head": "ce5e5c38f084",
+  "test_functions": 4196,
+  "test_files": 94,
+  "__version__": {
+   "test_functions": 7,
+   "test_files_naming_it": 10
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 3
+  }
+ },
+ "b1b:mwaskom__seaborn": {
+  "head": "c1cb28783585",
+  "test_functions": 1599,
+  "test_files": 39,
+  "__version__": {
+   "test_functions": 1,
+   "test_files_naming_it": 1
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1b:pallets__flask": {
+  "head": "49943b5a9441",
+  "test_functions": 405,
+  "test_files": 48,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "b1b:pydata__xarray": {
+  "head": "ce5e5c38f084",
+  "test_functions": 4196,
+  "test_files": 94,
+  "__version__": {
+   "test_functions": 7,
+   "test_files_naming_it": 10
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 3
+  }
+ },
+ "b1b:pylint-dev__pylint": {
+  "head": "c85c638f4c49",
+  "test_functions": 1255,
+  "test_files": 1410,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 6
+  },
+  "__all__": {
+   "test_functions": 2,
+   "test_files_naming_it": 18
+  }
+ },
+ "b1b:pytest-dev__pytest": {
+  "head": "71e8b57bcd1c",
+  "test_functions": 3590,
+  "test_files": 175,
+  "__version__": {
+   "test_functions": 10,
+   "test_files_naming_it": 6
+  },
+  "__all__": {
+   "test_functions": 1,
+   "test_files_naming_it": 1
+  }
+ },
+ "b1b:sphinx-doc__sphinx": {
+  "head": "035a07c32c32",
+  "test_functions": 1566,
+  "test_files": 522,
+  "__version__": {
+   "test_functions": 3,
+   "test_files_naming_it": 5
+  },
+  "__all__": {
+   "test_functions": 7,
+   "test_files_naming_it": 14
+  }
+ },
+ "b1b:sympy__sympy": {
+  "head": "da9c82f412b3",
+  "test_functions": 13460,
+  "test_files": 713,
+  "__version__": {
+   "test_functions": 12,
+   "test_files_naming_it": 8
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 1
+  }
+ },
+ "heldout:boto3": {
+  "head": "2d18ca8b7ba0",
+  "test_functions": 562,
+  "test_files": 63,
+  "__version__": {
+   "test_functions": 2,
+   "test_files_naming_it": 2
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "heldout:fsspec": {
+  "head": "b13312fc1f36",
+  "test_functions": 1286,
+  "test_files": 74,
+  "__version__": {
+   "test_functions": 2,
+   "test_files_naming_it": 4
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "heldout:networkx": {
+  "head": "0c0c31bc54c5",
+  "test_functions": 4522,
+  "test_files": 295,
+  "__version__": {
+   "test_functions": 3,
+   "test_files_naming_it": 2
+  },
+  "__all__": {
+   "test_functions": 1,
+   "test_files_naming_it": 1
+  }
+ },
+ "heldout:packaging": {
+  "head": "7f843b213ba9",
+  "test_functions": 1560,
+  "test_files": 36,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "heldout:s3transfer": {
+  "head": "da68b50bb5a6",
+  "test_functions": 637,
+  "test_files": 33,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ },
+ "heldout:urllib3": {
+  "head": "c420e267acb7",
+  "test_functions": 865,
+  "test_files": 38,
+  "__version__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  },
+  "__all__": {
+   "test_functions": 0,
+   "test_files_naming_it": 0
+  }
+ }
+}
