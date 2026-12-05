@@ -65,7 +65,25 @@ sqlalchemy ends).
 
 ## B. State of each run at the stop
 
-FILLED IN AT THE STOP (section B is completed when both rows are written).
+The planned restart did not happen as planned: at 2026-12-03 17:31Z the PC was switched off by accident (user; see
+b1b/ENV_NOTES.md). WSL came back on 2026-12-05 with 28 GB; on request .wslconfig is back to memory=25400MB (backup
+`.wslconfig.bak-20261205`), so the runs resume at the cap every earlier pair used.
+
+| Run | ok rows | At the stop | Resumes at |
+|---|---|---|---|
+| B1 sqlalchemy (unit b1) | 8/50 | in pair 93b3ac6aba15, no row; folder moved aside as `93b3ac6aba15.interrupted-20261203T1731Z` (its map is not reused) | the first pair without a row (93b3ac6aba15, redone from the start) |
+| B1 xarray beside (unit b1x) | 9/50 | stopped at its pair boundary after rank 8 (99a1ad2144cf, 17:25:20Z); beside.end written | rank 9 (5f47a0398665) |
+
+Side lanes: none running at the stop. Lost: the interrupted sqlalchemy pair (about 1 h 28 min) and the time the PC was off.
+
+From 2026-12-05 both runs and every helper are started by `~/proviso-logs/bin/resume_all.sh` (MODE now | boot |
+dry-run), in section A's order, each only if it is not running already. The user unit `proviso-resume.service`
+(enabled; WSL boot, after 30 s) runs `resume_all.sh boot`. It does nothing when unit b1 or b1x is already active, refuses
+when WSL does not see about 24,844 MB (MemTotal 24,300-25,300 MB) or when sqlalchemy has finished (`sqla.done` is a
+file; the queue in section C is then resumed by hand), moves an interrupted pair's folder aside, and writes
+"RESUMED AFTER BOOT" (or "NOT RESUMED ...") to overnight.log; details in `~/proviso-logs/resume.log`. A heartbeat
+(`heartbeat.sh`, tmux heartbeat) commits and pushes `results/HEARTBEAT.txt` every 30 minutes: time, units alive, ok
+rows per B1 project.
 
 ## C. The queue after B1 sqlalchemy and xarray (as agreed 2026-12-03)
 
@@ -84,4 +102,10 @@ FILLED IN AT THE STOP (section B is completed when both rows are written).
 
 ## D. Post-restart checklist (one verification command each, run in WSL)
 
-FILLED IN AT THE STOP.
+1. Memory WSL sees (expect about 24,844 MB): `free -m | sed -n 2p`
+2. Boot service ran: `systemctl --user status proviso-resume --no-pager | head -5; grep RESUMED ~/proviso-logs/overnight.log | tail -1`
+3. Units: `systemctl --user is-active b1 b1x` (both active)
+4. Every helper (18 tmux sessions: section A's 16, plus heartbeat and the b1b log tail): `tmux ls`
+5. Pairs started where expected: `tail -3 ~/proviso-logs/b1.log ~/proviso-logs/b1x.log`
+6. Guards: `systemctl --user show b1x -p MemoryMax -p AllowedCPUs; taskset -cp $(systemctl --user show b1 -p MainPID --value)`
+7. Heartbeat pushed: `git -C ~/proviso-dev log -1 --format='%h %s' -- research/v2/results/HEARTBEAT.txt; git -C ~/proviso-dev status -sb | head -1`
