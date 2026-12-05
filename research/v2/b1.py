@@ -1045,16 +1045,22 @@ def report(names):
                       "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |",
                       "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for t in tools:
-                rr = [r for r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})]
+                # (2026-12-05) An entry whose tool's own pytest run stopped at collection (`did_not_run`) has no
+                # selection: it is left out of every count and median here and shown as "tool did not run".
+                dnr = [r for r in have if r[sc]["tools"].get(t, {}).get("did_not_run")]
+                rr = [r for r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})
+                      and not r[sc]["tools"][t].get("did_not_run")]
                 if not rr:
-                    err = next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"])
-                    lines.append(f"| {t} | 0 | n/a: {err[:80]} | | | | | | | | | | |")
+                    err = (f"tool did not run on any pair ({len(dnr)}: its pytest run was interrupted at collection)"
+                           if dnr else next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"]))
+                    lines.append(f"| {t} | 0 | n/a: {err[:100]} | | | | | | | | | | |")
                     continue
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
                 safe = [r for r in rr if r[sc]["ref"].get("func") is not None]
                 lines.append(
-                    f"| {t} | {len(rr)} | {sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
+                    f"| {t} | {len(rr)}{f' (+{len(dnr)} tool did not run)' if dnr else ''} | "
+                    f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
                     f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
                     f"{_od_cell(name, bb, sc, t)} | "
                     + " | ".join(_vis_cells(bb, sc, t, name)) + " | "
@@ -1071,7 +1077,7 @@ def report(names):
                   f"| {_med(r['base_s'] for r in ok)} | {_med(r['record_s'] for r in ok if not r.get('recorder_stalls'))} | "
                   f"{_med(r['S']['tools']['proviso'].get('selection_cold_s') for r in ok if 'tools' in r.get('S', {}))} / "
                   f"{_med(r['S']['tools']['proviso'].get('selection_s') for r in ok if 'tools' in r.get('S', {}))} | "
-                  f"{_med(r.get('testmon_record_s') for r in ok)} | {_med(r.get('namerts_init_s') for r in ok)} | "
+                  f"{_med(r.get('testmon_record_s') for r in ok)} | {_med(r.get('namerts_init_s') for r in ok if not ((r.get('S') or {}).get('tools') or {}).get('namerts', {}).get('did_not_run'))} | "
                   f"{_med(r.get('tdad_index_s') for r in ok)} |", ""]
     lines += adjustments_section()
     os.makedirs(OUT, exist_ok=True)
