@@ -1,6 +1,7 @@
 # testmon: where its selection was deactivated (audit, 2026-12-05)
 
-Read-only audit (user, 2026-12-05). Nothing stored was changed.
+Audit (user, 2026-12-05). The audit itself is read-only. The later B1b pylint re-scoring (its own section below) changes
+testmon's entry in 19 B1b pylint rows, as the user decided.
 
 - Scripts: `testmon_audit.py` (one pair per project, testmon's message) and `testmon_rowcfg.py` (every stored row's own
   configuration).
@@ -55,8 +56,8 @@ The **all selected** column gives all-selected rows / rows where testmon ran, pe
 | B1b mwaskom__seaborn | none | changed files: 6, unchanged files: 74 | on | R 0/20 |
 | B1b pallets__flask | none | changed files: 5, unchanged files: 41 | on | R 0/10 |
 | B1b pydata__xarray | none | packages changed (a) | on | R 0/107 |
-| **B1b pylint-dev__pylint** | **setup.cfg addopts `-m "not acceptance"` in 19 of 40 rows (pylint 2.8 and 2.9); `--strict-markers` only in the other 21 (2.13, 2.14, 3.0)** | **"selection automatically deactivated because -m was used"** (pair 4703, a 2.9 row) | **off in 19 rows** | **R 15/40, all 15 among the 19** |
-| B1b pytest-dev__pytest | none | packages changed (a), (c) | on | R 5/6 (c) |
+| **B1b pylint-dev__pylint** | **setup.cfg addopts `-m "not acceptance"` in 19 of 40 rows (pylint 2.8 to 2.11); `--strict-markers` only in the other 21 (2.13, 2.14, 3.0)** | **"selection automatically deactivated because -m was used"** (pair 4703, a 2.9 row) | **off in 19 rows** | **R 15/40, all 15 among the 19** |
+| **B1b pytest-dev__pytest** | none | packages changed (c) | **off in 5 rows (c)** | **R 5/6 (c)** |
 | B1b sphinx-doc__sphinx | none | changed files: 54, unchanged files: 181 | on | R 0/85 |
 | held-out networkx | none | changed files: 0, unchanged files: 477 (the stored row selects 0 too) | on | S 0/6, F 0/6 |
 | **held-out packaging, as is** | **pyproject addopts `-m "not property"`** | **"selection automatically deactivated because -m was used"** (check pair 56402fd89388, rank 3) | **off** | S 1/2, F 1/2 (check rows) |
@@ -71,25 +72,64 @@ project's addopts or in the harness's arguments.
 
 ### Notes
 
-(a) **"Packages changed" is an artefact of the audit, not of the stored rows.**
-- The shared environment was reinstalled or updated after those pairs were recorded, so their stored databases no
-  longer match it, and testmon re-runs everything.
-- In the stored rows of B1 pygments, B1 sqlglot and B1b xarray, testmon never selected all tests (0 rows). Their
-  selection was on when the rows were made.
+(a) **"Packages changed" (testmon's "The packages installed in your Python environment have been changed. All tests
+have to be re-executed.") occurred only in the audit's scratch run for these three projects, never in their stored
+rows' selection runs.** This was checked by `tm_envcheck.py`, with the data in `TESTMON_ENVCHECK.json`.
+
+| Project | Where it occurred | Evidence |
+|---|---|---|
+| B1 pygments | only the audit's scratch run | 0 of 52 stored rows have testmon selecting everything (S or F) |
+| B1 sqlglot | only the audit's scratch run | 0 of 52 stored rows have testmon selecting everything |
+| B1b pydata__xarray | only the audit's scratch run | 0 of 107 stored rows have testmon selecting everything. For the 89 instances B1b installed, each pair's database was recorded with that pair's F installed (the `+g<commit>` of xarray's recorded version is F). The 18 old-build instances were not installed, so their environment did not change. |
+
+- The audit's message comes from the environment as it is now. For B1, the shared environment was reinstalled or
+  updated after those pairs were recorded. For B1b xarray, other instances have been installed since. The pairs'
+  databases no longer match, so the audit's scratch run re-executes everything. The stored rows were not affected.
+- B1 and its v2.5.1 redo rows were checked the same way in every project where testmon selected everything:
+  dask 1; datasette 1 + 1 redo; loguru 12 + 12 redo; seaborn 1 + 1 redo; sphinx 2; sqlalchemy 2.
+  - In each, the pair's database records the same environment as rows of the same project, run in the same row
+    environment, whose testmon selection worked.
+  - So no package change occurred in these rows: they are genuinely wide selections, not deactivations.
 
 (b) **sympy:** the harness runs sympy with `-o addopts= -p noslow` (its own `noslow` plugin replaces the `-m`). No `-m`
 reaches testmon, and its message confirms selection is on.
 
-(c) **B1b pytest-dev__pytest: 5 of 6 rows show all selected, but no option deactivates selection.**
-- The rows are 8428, 11143, 11148, 11160 and 11217.
-- The first audit run did not collect: the scratch tree lacked the install-generated `src/_pytest/_version.py`. The
-  re-run (copied from B1b's own tree) is not deactivated.
-- Its "packages changed" message is the same artefact as (a). Each pair's database records a different pytest version
-  (8.0.dev6+gea9b53366 to 8.0.dev114+gdc34e8125), because the package under test is pytest itself and the environment
-  is reinstalled per instance.
-- Why those 5 rows selected everything was not recorded when they were made (the `-q` above). It may be this same
-  package check (pytest's own version changing between testmon's recording and selection), or a genuinely wide
-  change. **Open; not settled by this audit.**
+(c) **B1b pytest-dev__pytest: "packages changed" occurred in the stored rows' own selection runs. This is a second
+kind of deactivation.**
+
+No option deactivates selection here. Instead, the package under test is pytest itself, and B1b installs each
+instance's tree into the environment. In 5 of the 6 rows where testmon ran, the pair's database was recorded while
+another pytest commit was installed than the pair's F, which is what was installed when the row's selection ran.
+testmon compares the installed packages with its database's, finds them changed, and re-executes everything. All 5 are
+exactly the rows that selected everything:
+
+| Row | pytest version in the pair's database | The pair's F | Selection |
+|---|---|---|---|
+| pytest-dev__pytest-8428 | 8.0.dev6+gea9b53366 | 4888491e8b2b | all (deactivated) |
+| pytest-dev__pytest-11143 | 8.0.dev54+g4368d7b61 | eed8a44d2bd6 | all (deactivated) |
+| pytest-dev__pytest-11148 | 8.0.dev47+g9bd491bca | b84ca34b1361 | all (deactivated) |
+| pytest-dev__pytest-11160 | 8.0.dev54+g86c63c6c9 | 2e410a7e53fa | all (deactivated) |
+| pytest-dev__pytest-11217 | 8.0.dev114+gdc34e8125 | 3e112ec0c9f4 | all (deactivated) |
+| pytest-dev__pytest-11178 | recorded with F installed | — | on, not all |
+
+- The seventh row has no stored database.
+- The commits in the databases are neither F nor the instance's base commit. Which earlier install they come from was
+  not traced.
+- The audit's first run did not collect, because the scratch tree lacked the install-generated
+  `src/_pytest/_version.py`. Its re-run used a copy of B1b's own tree.
+
+**Proposed rerun (not run; awaiting your OK).**
+- Scope: the 5 rows, in the B1b result rows and the v2.5.1 redo rows.
+- For each pair:
+  1. Install F (editable, `--no-deps`) into the pytest environment, as B1b does per instance.
+  2. Re-record testmon's database at F. This is a full pytest run of the suite with `--testmon`; recording is what
+     B1b did, but this time with F installed.
+  3. Reverse the fix (R) and run testmon's selection.
+  4. Cut the selection to the plain-run universe and re-score testmon only.
+- The old rows go to `superseded.jsonl`, and the as-is values stay in the row, as for B1b pylint.
+- Afterwards each environment's previous install is restored.
+- Cost: 5 recordings of pytest's whole suite (about 3,600 test functions at the repository's HEAD). Nothing paid.
+- Unlike B1b pylint, the stored databases cannot be reused: the code they were recorded on is not F.
 
 (d) **Held-out packaging is adjusted as the user decided (2026-12-05):**
 - testmon's runs on packaging get `-m ""` after the project's `-m "not property"`, so selection stays on.
@@ -108,7 +148,8 @@ Every stored row's own configuration agrees with the table above (`TESTMON_ROWS_
 
 | Project | Cause | Rows deactivated | Of those, all selected |
 |---|---|---|---|
-| B1b pylint-dev__pylint | setup.cfg `addopts = -m "not acceptance"` (pylint 2.8 and 2.9) | 19 of 40 R rows | 15 (e) |
+| B1b pylint-dev__pylint | setup.cfg `addopts = -m "not acceptance"` (pylint 2.8 to 2.11) | 19 of 40 R rows | 15 (e) |
+| B1b pytest-dev__pytest | not an option: the database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (c) | 5 of 6 R rows where testmon ran | 5 |
 | Held-out packaging, as is | pyproject `addopts = ... -m "not property" ...` | 1 of 2 check rows where testmon ran (rank 3, 56402fd89388); adjusted from rank 4 on | 1 (all 64,206) |
 
 No B1 project was deactivated.
@@ -120,7 +161,44 @@ deactivated too.**
 
 The 21 B1b pylint rows at 2.13 and later have selection on (0 all selected).
 
-Stored rows are not changed.
+The rerun below confirms (e): in all 19 rows, testmon's own status for the as-is selection is `select: false`.
+
+## B1b pylint: testmon re-scored with `-m ""` (user, 2026-12-05)
+
+**Method.**
+- Script: `testmon_pylint_m.py`; data: `b1b/testmon_pylint_m.json`. The environment steps are in `b1b/ENV_NOTES.md`.
+- For each of the 19 rows, testmon's selection was rerun from the pair's stored database, in a scratch tree at R:
+  - once as is;
+  - once with `-m ""` after the project's `-m "not acceptance"`, for testmon's run only, as on held-out packaging.
+- The selection was cut to the plain run's universe and re-scored for testmon only, in the B1b result rows and the
+  v2.5.1 redo rows.
+- The recording was not redone.
+- Checks:
+  - the as-is rerun reproduces every stored row's testmon numbers (19 of 19, both row sets);
+  - every adjusted run reports selection on, with no "packages changed".
+- The old values stay in each row under `R.tools.testmon.as_is`, and the whole old rows are in `superseded.jsonl` beside
+  each rows file.
+
+**Results.** The result rows and the redo rows give the same figures.
+
+| B1b pylint, testmon | Rows | Median % of tests, before → after | Median % of time, before → after | Rows with a miss, before → after | Failing tests or files missed, before → after |
+|---|---|---|---|---|---|
+| Counted rows (inclusion rule; the report's figures) | 21 | 100.0 → **37.5** | 100.0 → **63.4** | 5 → **6** | 8 → **9** |
+| All rows | 40 | 77.9 → 47.5 | 95.3 → 79.8 | 7 → 8 | 10 → 11 |
+| The 19 re-scored rows (all counted) | 19 | 100.0 → 21.0 | 100.0 → 36.5 | 4 → 5 | 6 → 7 |
+
+**Misses: one new, the rest unchanged.**
+- **pylint-5136, `tests/test_regr.py::test_pylint_config_attr`**, is now missed by testmon. ValueRTS selected it.
+  - The test parses `pylint/lint/pylinter.py` with astroid and checks `PyLinter`'s base classes.
+  - The fix changes those bases, so R changes them back.
+  - The test inspects the changed class statement through astroid's parser and does not run it. testmon's
+    coverage-based record therefore links no changed block to it.
+  - With selection deactivated, testmon had kept it by keeping everything.
+- The misses of 4421, 4516, 4551 and 4604 are unchanged: whole failing test files missing from testmon's collection.
+  They were missed as is too.
+
+Stored rows are changed only for testmon, and only in these 19 B1b pylint rows (×2 row sets). Every other row is
+unchanged.
 
 ## From now on
 
