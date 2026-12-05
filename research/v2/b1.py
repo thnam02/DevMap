@@ -983,6 +983,13 @@ def _med(xs, nd=1):
     return round(statistics.median(xs), nd) if xs else "n/a"
 
 
+def adjustments_section():
+    """(2026-12-05, user) The "adjustments made for other tools" table, kept in one file for the B1 and B1b reports
+    (results/TOOL_ADJUSTMENTS.md), so that regenerating either report keeps it."""
+    path = os.path.join(HERE, "results", "TOOL_ADJUSTMENTS.md")
+    return ["", *open(path).read().rstrip("\n").split("\n"), ""] if os.path.exists(path) else []
+
+
 def report(names):
     if not names:
         names = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d))) if os.path.isdir(OUT) else []
@@ -1066,6 +1073,7 @@ def report(names):
                   f"{_med(r['S']['tools']['proviso'].get('selection_s') for r in ok if 'tools' in r.get('S', {}))} | "
                   f"{_med(r.get('testmon_record_s') for r in ok)} | {_med(r.get('namerts_init_s') for r in ok)} | "
                   f"{_med(r.get('tdad_index_s') for r in ok)} |", ""]
+    lines += adjustments_section()
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
