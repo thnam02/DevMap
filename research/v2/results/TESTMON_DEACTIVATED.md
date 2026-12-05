@@ -118,8 +118,9 @@ exactly the rows that selected everything:
 - The audit's first run did not collect, because the scratch tree lacked the install-generated
   `src/_pytest/_version.py`. Its re-run used a copy of B1b's own tree.
 
-**Proposed rerun (not run; awaiting your OK).**
-- Scope: the 5 rows, in the B1b result rows and the v2.5.1 redo rows.
+**Rerun (approved by the user and done, 2026-12-05; `testmon_pytest_rerecord.py`, `b1b/testmon_pytest_rerecord.json`).**
+- Scope: the 5 rows, in the B1b result rows and the v2.5.1 redo rows. None of the 5 has a redo row yet (the redo
+  runs them after sqlalchemy, from the stored databases); their redo rows are re-scored the same way once written.
 - For each pair:
   1. Install F (editable, `--no-deps`) into the pytest environment, as B1b does per instance.
   2. Re-record testmon's database at F. This is a full pytest run of the suite with `--testmon`; recording is what
@@ -130,6 +131,23 @@ exactly the rows that selected everything:
 - Afterwards each environment's previous install is restored.
 - Cost: 5 recordings of pytest's whole suite (about 3,600 test functions at the repository's HEAD). Nothing paid.
 - Unlike B1b pylint, the stored databases cannot be reused: the code they were recorded on is not F.
+
+Result. In each pair the new database records the installed pytest as F (for example 8.0.dev6+g4888491e8 for 8428),
+testmon's selection ran with no package message, and the pytest environment was put back as it was (editable from
+`trees/w0`, 8.0.0.dev114+g3e112ec0c):
+
+| Row | Universe | Selected, stored → re-recorded | % of time | Missed |
+|---|---|---|---|---|
+| pytest-dev__pytest-8428 | 3,409 | 3,409 → 3,320 | 100 → 98.4 | none |
+| pytest-dev__pytest-11143 | 3,416 | 3,416 → 1,598 | 100 → 65.6 | none |
+| pytest-dev__pytest-11148 | 3,414 | 3,414 → 1,616 | 100 → 65.4 | `testing/acceptance_test.py::test_doctest_and_normal_imports_with_importlib` (also under the visible rule) |
+| pytest-dev__pytest-11160 | 3,418 | 3,418 → 8 | 100 → 0.03 | none |
+| pytest-dev__pytest-11217 | 3,419 | 3,419 → 2,730 | 100 → 97.5 | none |
+
+- The new database's raw selection is cut to the plain-run universe, as every tool's is.
+- 11148's other failing test, `testing/test_pathlib.py::TestImportPath::test_remembers_previous_imports`, is selected.
+- EkstaP misses the same acceptance test in that row. ValueRTS v2.3.2 selects every test there.
+- The rows keep the stored values under `R.tools.testmon.as_is`; the old rows are in `b1b/superseded.jsonl`.
 
 (d) **Held-out packaging is adjusted as the user decided (2026-12-05):**
 - testmon's runs on packaging get `-m ""` after the project's `-m "not property"`, so selection stays on.
@@ -149,7 +167,7 @@ Every stored row's own configuration agrees with the table above (`TESTMON_ROWS_
 | Project | Cause | Rows deactivated | Of those, all selected |
 |---|---|---|---|
 | B1b pylint-dev__pylint | setup.cfg `addopts = -m "not acceptance"` (pylint 2.8 to 2.11) | 19 of 40 R rows | 15 (e) |
-| B1b pytest-dev__pytest | not an option: the database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (c) | 5 of 6 R rows where testmon ran | 5 |
+| B1b pytest-dev__pytest | not an option: the database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (c) | 5 of 6 R rows where testmon ran | 5 (re-recorded and re-scored, c) |
 | Held-out packaging, as is | pyproject `addopts = ... -m "not property" ...` | 1 of 2 check rows where testmon ran (rank 3, 56402fd89388); adjusted from rank 4 on | 1 (all 64,206) |
 
 No B1 project was deactivated.
