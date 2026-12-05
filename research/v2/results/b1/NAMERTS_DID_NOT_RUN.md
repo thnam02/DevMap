@@ -6,7 +6,7 @@ And does the same pattern occur anywhere else?
 ## Sqlalchemy: the tool did not run on any pair
 
 **What happened.**
-- Every one of the 14 pairs run so far is affected, for both NameRTS and EkstaP. B1 sqlalchemy is still running (14 of 50 rows on 2026-12-05). Its later pairs will stop the same way unless the two files are left out of both tools' lists before those pairs start (see "What would make them run").
+- Every one of the 14 pairs run so far is affected, for both NameRTS and EkstaP. B1 sqlalchemy is still running (14 of 50 rows on 2026-12-05). Its later pairs will stop the same way unless the two files are left out of both tools' lists before those pairs start (it now does: see below).
 - Each tool's own initial pytest run stopped at collection with `Interrupted: 2 errors during collection`, so no test
   ran.
 - The two files are `test/orm/test_tstring_py314.py` and `test/sql/test_tstrings_py314.py`. Both use t-strings, which
@@ -41,13 +41,24 @@ And does the same pattern occur anywhere else?
 - With the fix, sqlalchemy's NameRTS and EkstaP rows read: 0 pairs, "tool did not run on any pair (14)", in both S
   and F.
 
-**What would make them run** (not done; this is a user decision). For the pairs still to run, the sqlalchemy lane would have to be changed at a pair boundary.
-- Leave the two files out of both tools' test lists for sqlalchemy. This is the B1b option-a kind of harness
-  adjustment; neither tool's logic changes.
-- Then rerun NameRTS's and EkstaP's set-up and selection on the 14 pairs. That takes about 1 h on the main slice
-  (stored set-up times: NameRTS ~2 min, EkstaP ~1 min per pair; their real times are not known, because the stored
-  runs stopped early).
-- For NameRTS, this fits into the full rerun (`NAMERTS_FULL_RERUN_PLAN.md`).
+**Decided and in place (user, 2026-12-06).**
+- **The general rule** (harness: `cfg_excluded.py`, applied in `namerts_driver.setup()` for both tools): a test file
+  that the project's own configuration excludes from collection on this Python is not passed to any tool by name.
+  pytest itself is asked, with the tools' own pytest command, which files a collection of the test directories
+  reaches. What was left out is recorded per pair in `config_excluded.json`. See `TOOL_ADJUSTMENTS.md`.
+- **When it took effect:** at 2026-12-05 18:44Z, from each lane's next pair. The pairs in flight then (sqlalchemy
+  91c835abb27b, xarray 0d81d7a2b450, networkx c94928ed9489) kept the old list for their whole pair; the gate file is
+  `overnight/cfg_exclude_gate.json`. So sqlalchemy's tools run from its 16th pair on.
+- **What it changes at the current commits:** sqlalchemy leaves out its two `*_py314.py` files. xarray, networkx and
+  the other B1 projects leave out nothing, apart from one file each in sphinx and sympy, whose runs are finished.
+- **The rerun:** after sqlalchemy finishes, NameRTS (in its isolation mode) and EkstaP are rerun on the 15 pairs
+  before the change (`b1_tool_rerun.py`, queued in tmux `sqlarerun`), scored against the stored outcomes, and the
+  rows are re-scored, keeping the old entries under `as_is`.
+  - It waits for dask's 3 pairs, which run alone, then runs on CPUs 0-5 beside B1 xarray's rest.
+  - It never runs beside TOOL_COST (a shared lock).
+  - NameRTS's pool is NameRTS's own 60 if it fits the job's 3 GB, else the largest n that does. It is measured on
+    the first pair at n = 2, and each entry states its n.
+  - First, NameRTS as it ran (one process, rule off) must again stop at collection on one pair.
 
 ## Every other project: checked, no other run stopped
 
