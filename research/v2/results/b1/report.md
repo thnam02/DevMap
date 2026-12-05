@@ -538,3 +538,26 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 |---|---|---|---|---|---|
 | 492.9 | 874.2 | 12.0 / 1.6 | 776.5 | 560.6 | 9.2 |
 
+
+## Adjustments made for other tools
+
+This is the same table in the B1 and B1b reports, from `results/TOOL_ADJUSTMENTS.md` (user, 2026-12-05). It lists
+every change the harness makes so that another tool can run, or run as designed, on a project. ValueRTS is never
+adjusted (frozen). Where a row was re-scored, its as-is values stay in the row or in `superseded.jsonl`.
+
+| Tool | Project | What was changed | Why | As-is result |
+|---|---|---|---|---|
+| NameRTS | B1b xarray, sphinx, pylint | Test files that fail to collect at the base are left out of its test-file list (`NAMERTS_EXCLUDE`, `namerts_rerun.py`, option a). Its own logic is unchanged. | Its run is `xargs pytest <test files>`, and pytest stops the whole run at a collection error | Tool did not run (`did_not_run`; left out of its numbers, never counted as a miss). Re-run with the list: 136 rows scored (xarray 104, sphinx 17, pylint 15); 39 still did not run (sphinx 21, pylint 15, xarray 3) |
+| EkstaP | B1b xarray, sphinx, pylint | The same filtered test-file list | The same | Tool did not run. Re-run: 175 rows scored (xarray 107, sphinx 38, pylint 30) |
+| NameRTS | B1, every NameRTS project | `compute_coverage`, patched at runtime: a test file that imports nothing from the project depends on itself only (`namerts_driver.py`) | NameBDP fails on such a file's missing graph entry. Its own comment intends the entry to "include itself" | NameBDP stops with an error: no selection |
+| NameRTS | B1 sqlalchemy | `test` added as a test directory (`NAMERTS_TEST_DIRS`) | NameRTS recognises test files only under `tests` / `testing` | No test files found: no selection |
+| NameRTS | B1 sympy | Test files limited to the scored subpackages' test directories (`NAMERTS_SCOPE`). The dependency analysis still covers the whole tree. | The comparison scores those subpackages' tests only | Not run as is |
+| NameRTS | B1 sympy; every other project | Registry-decorator keywords: `{"register"}` for sympy (NameRTS's own per-repository value), empty for every other project | Setting taken from NameRTS's `REGISTRY_DECORATOR_KEYWORDS_REPO` | Not run as is. **dask:** NameRTS's own table also gives `{"register"}`, but the driver leaves it empty, so dask ran without NameRTS's own value. Found while writing this table; its effect was not measured. |
+| every tool (NameRTS's projects) | B1 loguru, pvlib, pylint, seaborn, sympy, sphinx, xarray, dask | Python 3.13 venvs, with NameRTS's pinned dependencies for 3.13 (`nr-deps-3.13`) | As in NameRTS's own evaluation: older commits break on newer Pythons | — (the same for every tool) |
+| testmon | B1 pygments | Its 33 test files without an extension are `--ignore`d in testmon's runs, and their tests count as always selected by testmon (`testmon_ignore_noext`) | testmon 2.2.0 crashes on such a collected file (INTERNALERROR, IndexError in `source_tree.get_file`). These are 33 of 5,339 tests. | testmon crashes: no result |
+| testmon | held-out packaging | `-p legacypath -W ignore::pytest.PytestAssertRewriteWarning` for testmon's runs | packaging disables pytest's legacypath plugin, which testmon needs (`config.rootdir`). The re-enabled plugin's rewrite warning is an error under packaging's `filterwarnings` | testmon stops at start-up: no result |
+| testmon | held-out packaging | `-m ""` after the project's `-m "not property"` for testmon's runs. The selection is cut to the plain run's tests. | testmon 2.2.0 deactivates its selection whenever `-m` is used | Selection deactivated: all 64,206 tests selected (check pair 56402fd89388; `HELDOUT_REPORT.md`) |
+| testmon | B1b pylint, 19 rows (pylint 2.8–2.11) | `-m ""` after setup.cfg's `-m "not acceptance"`. The selection was rerun from the stored databases and cut to the universe (`testmon_pylint_m.py`). | Same as above | Selection deactivated. Counted rows (21), median: 100% of tests and 100% of time (adjusted: 37.5% and 63.4%). Misses: 5 rows, 8 tests or files; visible rule 0 (adjusted: 6 rows, 9; visible rule 1. The new miss is pylint-5136 `test_pylint_config_attr`). The as-is values are in each row (`R.tools.testmon.as_is`). |
+| testmon | B1b pytest, 5 rows | **Proposed, not done:** re-record each database at F with F installed, then select | Each database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (`TESTMON_DEACTIVATED.md` c) | All tests selected in 5 of 6 rows (the stored values stand) |
+| testmon (scoring) | B1b (the v2.5.1 redo; pylint's `-m` rerun) | Test ids that contain a tree's path are renamed to the plain run's tree before the cut (`TREE_PATH_IDS.md`) | Parametrized ids carry the tree's absolute path, so a selection made in another tree never matches them | Those tests count as not selected |
+
