@@ -233,3 +233,18 @@ WSL came back at 04:48Z with the 28 GB setting of `.wslconfig`; it is set back t
 earlier run, before anything resumes. No row, map of a finished pair, commit or push was lost (all 1,085 JSONL files end
 with a complete line; git matched origin/eval-pc at 4e4f50d). Lost: the interrupted pair's 1 h 28 min and the time the
 PC was off (17:31Z 12-03 to the resume on 12-05).
+
+## WSL stops its distribution when no Windows wsl.exe process is attached (2026-12-05)
+
+After the user's `wsl --shutdown` (memory back to 25,400 MB: MemTotal 24,844 MB), WSL was started at 05:56Z by a
+command from Windows; `proviso-resume.service` resumed both runs and every helper at 05:57Z ("RESUMED AFTER BOOT").
+The distribution then stopped by itself about a minute after the last Windows-side `wsl.exe` command ended (06:00Z and
+06:03Z; `/sbin/init` restarted, the VM's own uptime unchanged): systemd units, linger and tmux do not keep it running.
+Each start re-ran the boot service, which moved the unfinished sqlalchemy pair's folder aside
+(`93b3ac6aba15.interrupted-20261205T0600Z`, `...T0603Z`) and restarted the pair; xarray's rank-9 pair restarted the
+same way. Lost: a few minutes of each pair, no rows. Before the 12-03 stop something on the Windows side held a
+`wsl.exe` open, so this did not show.
+
+Since 06:04:27Z a hidden `wsl.exe -d Ubuntu-24.04 --exec /bin/sleep infinity`, started outside any terminal (WMI
+Win32_Process.Create), keeps the distribution running; it does not survive a Windows restart. The Windows boot task
+(the user's step) starts the same command at boot.
