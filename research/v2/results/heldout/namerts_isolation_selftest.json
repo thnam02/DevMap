@@ -43,5 +43,13 @@
   }
  },
  "pair": "892de25b36a610a2b7664653138f30849f509e6d",
- "rank": 0
+ "rank": 0,
+ "decision": {
+  "fails": [
+   "2 of the 2 isolated runs left no result (unit killed for memory before it could save one; see the unit's journal)"
+  ],
+  "pool": null,
+  "per_worker_mb": null,
+  "base_mb": null
+ }
 }
