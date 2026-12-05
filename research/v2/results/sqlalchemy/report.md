@@ -12,7 +12,7 @@
 | func_only | 36 of 61 | 4091 | 28.3% (0.0%) |
 | func_file | 4 of 61 | 22 | 80.7% (78.8%) |
 | proviso | 3 of 61 | 14 | 89.2% (100.0%) |
-| namerts | 26 of 61 | 2875 | 29.5% (3.1%) |
+| namerts (provisional) | 26 of 61 | 2875 | 29.5% (3.1%) |
 | tdad | 61 of 61 | 8241 | 0.2% (0.0%) |
 | tdad_nocap | 34 of 61 | 5439 | 83.7% (87.1%) |
 | proviso_v2 | 2 of 61 | 11 | 89.2% (100.0%) |
@@ -31,9 +31,11 @@ End to end (plain s): full suite median 24.2; Proviso median 26.9, mean 23.9; fa
 | func_only | 3 of 10 | 3 | 58.1% (68.1%) |
 | func_file | 1 of 10 | 1 | 83.5% (86.1%) |
 | proviso | 0 of 10 | 0 | 83.7% (100.0%) |
-| namerts | 3 of 10 | 8 | 29.6% (0.1%) |
+| namerts (provisional) | 3 of 10 | 8 | 29.6% (0.1%) |
 | tdad | 10 of 10 | 27 | 0.1% (0.0%) |
 | tdad_nocap | 3 of 10 | 6 | 74.7% (84.6%) |
 | proviso_v2 | 0 of 10 | 0 | 83.7% (100.0%) |
 
 End to end (plain s): full suite median 24.5; Proviso median 27.9, mean 26.2; faster on 7 of 30; selection median 3.90 s
+
+*(provisional)*: NameRTS's numbers here are provisional until its set-up is verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md, 2026-12-06).
