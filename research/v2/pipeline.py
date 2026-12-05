@@ -433,7 +433,8 @@ def testmon(tree=None, db=None):
     return db
 
 
-TESTMON_LAST = {"collect_errors": None}   # (2026-12-03, user) the last selection run's collection errors (node ids)
+TESTMON_LAST = {"collect_errors": None, "status": None}   # (2026-12-03, user) the last selection run's collection errors
+# (node ids); (2026-12-05, user) and testmon's own status for that run (message, select, collect)
 
 
 def testmon_select(tree, db):
@@ -443,20 +444,24 @@ def testmon_select(tree, db):
     shutil.copy(db, os.path.join(tree, ".testmondata"))
     out = os.path.join(WORK, f"collected_{os.path.basename(tree)}.json")
     err = out[:-5] + ".errors.json"
+    stf = out[:-5] + ".testmon.json"
     TESTMON_LAST["collect_errors"] = None
-    for f in (out, err):
+    TESTMON_LAST["status"] = None
+    for f in (out, err, stf):
         if os.path.exists(f):
             os.remove(f)
     r = subprocess.run([PY, "-m", "pytest", "--co", "--testmon", "-q", "-p", "no:randomly", "-p", "collected",
                         "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                         *CFG["targets"]], cwd=tree,
-                       env=env(tree, [PLUG], COLLECTED_OUT=out, COLLECTED_ERRORS_OUT=err), capture_output=True,
+                       env=env(tree, [PLUG], COLLECTED_OUT=out, COLLECTED_ERRORS_OUT=err, COLLECTED_TESTMON_OUT=stf),
+                       capture_output=True,
                        text=True, timeout=3600)
     os.remove(os.path.join(tree, ".testmondata"))
     shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
     if "deactivated" in next((l for l in r.stdout.splitlines() if l.startswith("testmon:")), ""):
         raise RuntimeError("testmon selection deactivated")
     TESTMON_LAST["collect_errors"] = jload(err)
+    TESTMON_LAST["status"] = jload(stf)
     sel = jload(out)
     if sel is None:
         raise RuntimeError("testmon selection: no collection output: " + (r.stdout + r.stderr)[-400:])
