@@ -219,3 +219,17 @@ loguru, sqlglot, pygments, datasette, pvlib, seaborn, sphinx, pylint. A step kil
 project joins the main-slice list (sqlalchemy, xarray, dask, sympy), run after B1 sqlalchemy and xarray end with no
 limit below the guard (`toolcost_main.sh`). It uses trees and a work folder of its own (no B1 map or cache reused),
 temporary files on disk (/tmp), and its recordings are not registered with the stall watchdog.
+
+## The stop of 2026-12-03 17:31Z: PC switched off by accident (user)
+
+At about 17:31Z on 2026-12-03 the PC was switched off by accident (user, 2026-12-05). It was not a crash: Windows'
+Kernel-Power event 41 has no bugcheck, and no dump or resource-exhaustion event was written. At that moment B1 xarray
+had already stopped at a pair boundary (row 9, rank 8, 99a1ad2144cf, 17:25:20Z; stop file set for a planned WSL
+restart), and B1 sqlalchemy's pair 93b3ac6aba15 (rank 8) was in progress (it had reached its F selection): no row. Its
+pair folder, with a 761 MB map possibly not fully written, is kept aside as `93b3ac6aba15.interrupted-20261203T1731Z`,
+so the pair is run again from scratch (b1.py would otherwise reuse a map recorded at the same commit). Windows booted at
+17:37Z, restarted for an update, and stayed off until 2026-12-05 00:18Z; another unclean restart followed at 04:45Z.
+WSL came back at 04:48Z with the 28 GB setting of `.wslconfig`; it is set back to 25,400 MB, the setting of every
+earlier run, before anything resumes. No row, map of a finished pair, commit or push was lost (all 1,085 JSONL files end
+with a complete line; git matched origin/eval-pc at 4e4f50d). Lost: the interrupted pair's 1 h 28 min and the time the
+PC was off (17:31Z 12-03 to the resume on 12-05).
