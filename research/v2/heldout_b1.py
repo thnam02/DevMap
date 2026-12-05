@@ -252,12 +252,13 @@ def main():
             c = config(name, proj)
             print(name, json.dumps({k: c[k] for k in ("pkg", "targets", "targets_rule", "pythonpath")}))
         return
-    b1 = register()
     if a[0] == "nochange":
         if not CHECK:
             sys.exit("nochange runs in check mode (HELDOUT_CHECK=1)")
-        import v251_eval as V
+        import v251_eval as V   # first: its import of rescore_v232 sets b1.OUT to results/b1, which register() resets
+        register()
         return V.nochange(V.NEW, a[1])
+    b1 = register()
     if "--worker" in a:
         k = a.index("--worker")
         b1.use(a[0])
