@@ -14,7 +14,7 @@
 | func_only | 26 of 47 | 4749 | 10.0% (0.0%) |
 | func_file | 13 of 47 | 630 | 38.3% (10.3%) |
 | proviso | 3 of 47 | 3 | 53.6% (56.3%) |
-| namerts | 7 of 47 | 837 | 66.1% (98.5%) |
+| namerts (provisional) | 7 of 47 | 837 | 66.1% (98.5%) |
 | proviso_v2 | 3 of 47 | 3 | 53.6% (56.3%) |
 
 testmon: could not run on 8 change(s) (e.g. the change breaks collection under it); those changes are left out of its row
@@ -33,9 +33,11 @@ End to end (plain s): full suite median 58.0; Proviso median 33.7, mean 39.4; fa
 | func_only | 0 of 1 | 0 | 41.1% (9.8%) |
 | func_file | 0 of 1 | 0 | 56.6% (83.1%) |
 | proviso | 0 of 1 | 0 | 41.9% (4.5%) |
-| namerts | 0 of 1 | 0 | 57.2% (94.2%) |
+| namerts (provisional) | 0 of 1 | 0 | 57.2% (94.2%) |
 | proviso_v2 | 0 of 1 | 0 | 41.9% (4.5%) |
 
 End to end (plain s): full suite median 60.5; Proviso median 6.7, mean 27.8; faster on 15 of 21; selection median 0.76 s
 
 TDAD: did not complete: TDAD's test linking ran out of memory (over 23 GB)
+
+*(provisional)*: NameRTS's numbers here are provisional until its set-up is verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md, 2026-12-06).
