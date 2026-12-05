@@ -190,3 +190,96 @@ Changed import-time values per instance (first 6; new against v2.3.2's keys mark
 - pylint-dev__pylint-5951: 8 keys (0 not in v2.3.2's): `pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`, `pylint.pyreverse.main:DIRECTLY_SUPPORTED_FORMATS`, `pylint.pyreverse.main:OPTIONS`, `pylint.pyreverse.main:Run.options`, `pylint.pyreverse.main:check_if_graphviz_supports_format`; changed functions 4
 - pylint-dev__pylint-6196: 8 keys (0 not in v2.3.2's): `pylint.checkers.utils:AstCallback`, `pylint.checkers.utils:BaseChecker`, `pylint.checkers.utils:Callable`, `pylint.checkers.utils:CheckerT`, `pylint.checkers.utils:only_required_for_messages`, `pylint.config.environment_variable:PYLINTRC`; changed functions 2
 
+
+### 6a. `pylint.config:PYLINTRC` and `pylint.lint.pylinter:MANAGER`: why they differ on every change (user, 2026-12-05)
+
+Read-only. Nothing stored was changed and no test was run. The work was selection on the stored maps, in scratch trees,
+as a side job.
+
+- Script: `research/v2/pylint_rc_probe.py`, with modes `values` and `count`.
+- Data: `pylint_rc_values.json` and `pylint_rc_count.json` (this folder).
+- Tool: v2.5.1 (6de5486), from the frozen worktree's src.
+
+**Both values in each snapshot.** The pairs are B1b pylint-5136 (pylint 2.11) and -4492 (2.8). The tree is F with only
+the `__all__` edit of `DUNDER_GAP.md` c. Both pairs agree:
+
+| Value | Base snapshot (export of the package dirs) | Tree snapshot (the tree's root) |
+|---|---|---|
+| `pylint.config:PYLINTRC`: as fingerprinted | `None` (fingerprint e3597eb9c4fcef5d) | `'<root>/pylintrc'` (fingerprint d7a8ed964d0e1c1d) |
+| `pylint.config:PYLINTRC`: as pylint computes it | `None` | `'/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/dunder-gap/pylintrc'` |
+| `pylint.lint.pylinter:MANAGER`: as fingerprinted | `<unknown>` | `<unknown>` |
+| `pylint.lint.pylinter:MANAGER`: contents | `astroid.manager.AstroidManager`: `astroid_cache` 2 modules (`builtins`, `''`), 2 import hooks, `_mod_file_cache` empty, `always_load_extensions` False, `optimize_ast` False | identical, except the objects' addresses |
+
+**What each value is.**
+
+1. **PYLINTRC.** It is not the tree's location, not an environment variable and not object identity. It is a file that
+   one snapshot can see and the other cannot.
+   - At import, pylint (`config/find_default_config_files`) looks for `pylintrc` or `.pylintrc` in the current
+     directory, then for the `PYLINTRC` environment variable, then for `~/.pylintrc`.
+   - The tree snapshot runs with the current directory at the tree's root. The repository's own `pylintrc` is there,
+     so PYLINTRC is that path. The snapshot already replaces the location by `<root>`, so the tree's location is not
+     what differs.
+   - The base snapshot runs in an export of the package directories only (`pylint/`). The repo-root `pylintrc`,
+     `setup.cfg` and `tox.ini` are not exported, so PYLINTRC is `None`.
+   - The snapshot's environment has only PATH, PYTHONPATH and HOME, so the `PYLINTRC` variable plays no part. There is
+     no `~/.pylintrc`.
+   - The value therefore differs on every pylint change, whatever the change touches.
+   - From pylint 2.14 on, `pylint.config.environment_variable:PYLINTRC` holds the same value and differs the same way.
+2. **MANAGER.** It is astroid's module manager. Its value is over the value budget (200,000), because `astroid_cache`
+   holds the parsed `builtins` module. So both snapshots record it as `<unknown>`. The rule is that an unknown value
+   always counts as changed. Apart from the stripped addresses, its contents are the same in both snapshots, so it is
+   object identity at most, and the snapshot already ignores identity.
+
+**Why the run-varying mechanism does not cover them.**
+
+- That mechanism leaves out values that differ between repeated base snapshots, together with their patterns.
+- PYLINTRC is `None` in every base snapshot, because every base run uses the same kind of export, so it never varies
+  there. Its difference is systematic: base export against tree root. Repeating the base cannot show it.
+- MANAGER is `<unknown>`. Unknown values are left out of the varying set and of the patterns by design, and always
+  count as changed.
+
+**How many instances these two alone push to the full suite or over half.**
+
+Method:
+- Candidates are every B1b pylint v2.5.1 row (25 of 40) and every B1 pylint v2.5.1 row scenario (5 pairs, S and F)
+  where the import state changed and ValueRTS selected the full suite or over half the universe.
+- ValueRTS v2.5.1 selects twice on the row's own map and tree: once as is, and once with the changed-value list
+  stripped of these keys (`PYLINTRC`, `MANAGER`, and from 2.14 the `environment_variable` PYLINTRC). Nothing else
+  changes.
+- Both selections are cut to the row's universe.
+- "Alone" means: over half with the keys, and half or under without them.
+
+| | Rows | Over half or full only because of these keys | Over half without them too | Other |
+|---|---|---|---|---|
+| B1b pylint (v2.5.1 rows) | 25 candidates of 40 | **12**: 4339, 4421, 4516, 4551, 4604, 4661, 4858, 5175, 5231, 5613, 5730, 6357 | 9: 4330, 5201, 5595, 5839, 5951, 6059, 6196, 6358, 6528 | 4492: the whole-suite time rule (90% of test time), with or without the keys; 5136: same selection without them; 8898, 8929: the keys are not among their changed values |
+| B1 pylint (v2.5.1 rows) | 5 pairs (10 scenarios) | **0** | — | none of the 5 has these keys among its changed values |
+
+Each of the 12 B1b rows selected the whole universe. Without the keys they select these numbers of universe tests:
+
+| Instance | Universe | With the keys | Without them |
+|---|---|---|---|
+| 4339 | 1,191 | 1,182 | 67 |
+| 4421 | 1,207 | 1,198 | 16 |
+| 4516 | 1,243 | 1,234 | 582 |
+| 4551 | 1,281 | 1,272 | 42 |
+| 4604 | 1,285 | 1,276 | 229 |
+| 4661 | 1,308 | 1,299 | 131 |
+| 4858 | 1,376 | 1,367 | 487 |
+| 5175 | 1,226 | 1,220 | 237 |
+| 5231 | 1,248 | 1,246 | 54 |
+| 5613 | 1,012 | 1,010 | 9 |
+| 5730 | 1,295 | 1,293 | 6 |
+| 6357 | 1,383 | 1,381 | 652 |
+
+Notes on the counts:
+- 4516 and 6357 are close to half without the keys: 47% each.
+- Of the 9 rows that stay over half without the keys, 6196, 6528, 6358, 6059 and 5839 are only just over: 52–56%.
+- The probe's "with" selection is 2–9 tests short of the stored rows' full selection. That gap was not examined.
+
+**What links these keys to so many tests.** `tests/conftest.py` imports PYLINTRC (the "via `tests/conftest.py`:
+PYLINTRC" links in the table above). Every test under that conftest uses a changed import-time value, so ValueRTS
+selects it. This is the "testimports" cause of all 15 instances in section 6.
+
+Read the 12 rows as follows: in them, v2.5.1's selection is an artefact of how the base snapshot is taken. The export
+lacks the repository's root files. It is not a property of the change. ValueRTS stays safe there, but its B1b pylint
+selection sizes overstate what the change requires. The tool is not changed (frozen).
