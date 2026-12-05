@@ -6,7 +6,7 @@ And does the same pattern occur anywhere else?
 ## Sqlalchemy: the tool did not run on any pair
 
 **What happened.**
-- Every one of the 14 pairs is affected, for both NameRTS and EkstaP.
+- Every one of the 14 pairs run so far is affected, for both NameRTS and EkstaP. B1 sqlalchemy is still running (14 of 50 rows on 2026-12-05). Its later pairs will stop the same way unless the two files are left out of both tools' lists before those pairs start (see "What would make them run").
 - Each tool's own initial pytest run stopped at collection with `Interrupted: 2 errors during collection`, so no test
   ran.
 - The two files are `test/orm/test_tstring_py314.py` and `test/sql/test_tstrings_py314.py`. Both use t-strings, which
@@ -41,7 +41,7 @@ And does the same pattern occur anywhere else?
 - With the fix, sqlalchemy's NameRTS and EkstaP rows read: 0 pairs, "tool did not run on any pair (14)", in both S
   and F.
 
-**What would make them run** (not done; this is a user decision):
+**What would make them run** (not done; this is a user decision). For the pairs still to run, the sqlalchemy lane would have to be changed at a pair boundary.
 - Leave the two files out of both tools' test lists for sqlalchemy. This is the B1b option-a kind of harness
   adjustment; neither tool's logic changes.
 - Then rerun NameRTS's and EkstaP's set-up and selection on the 14 pairs. That takes about 1 h on the main slice
@@ -73,7 +73,7 @@ And does the same pattern occur anywhere else?
   real selections by completed runs:
   - B1: dask 5, datasette 9, loguru 24, pvlib 27, pygments 92, pylint 11, seaborn 8, sphinx 7, sqlglot 11, sympy 4,
     xarray 1;
-  - held-out: networkx 33.
+  - held-out: networkx 35 (in its rows so far).
 - These are pair-scenarios where the change touches nothing NameRTS links to a test.
 - In B1b, `b1b_mark_rows.py` matched each log to its instance by worker tree and time window, and marked every entry
   whose run stopped. B1b's remaining unmarked 0-selected NameRTS entries (flask 1, xarray 6, pylint 2, sphinx 3) come
