@@ -12,7 +12,7 @@
 | func_only | 31 of 56 | 411 | 2.1% (0.0%) |
 | func_file | 22 of 56 | 390 | 6.0% (1.6%) |
 | proviso | 0 of 56 | 0 | 25.1% (1.5%) |
-| namerts | 56 of 56 | 588 | 4.8% (0.0%) |
+| namerts (provisional) | 56 of 56 | 588 | 4.8% (0.0%) |
 | tdad | 56 of 56 | 629 | 2.3% (0.1%) |
 | tdad_nocap | 56 of 56 | 627 | 4.8% (0.1%) |
 | proviso_v2 | 0 of 56 | 0 | 25.1% (1.5%) |
@@ -33,7 +33,7 @@ End to end (plain s): full suite median 7.9; Proviso median 1.8, mean 3.2; faste
 | func_only | 24 of 29 | 48 | 1.4% (0.0%) |
 | func_file | 1 of 29 | 10 | 9.7% (4.2%) |
 | proviso | 1 of 29 | 1 | 14.9% (1.8%) |
-| namerts | 29 of 29 | 55 | 2.2% (0.0%) |
+| namerts (provisional) | 29 of 29 | 55 | 2.2% (0.0%) |
 | tdad | 29 of 29 | 55 | 1.5% (0.4%) |
 | tdad_nocap | 29 of 29 | 55 | 2.2% (0.4%) |
 | proviso_v2 | 1 of 29 | 1 | 14.9% (1.8%) |
@@ -41,3 +41,5 @@ End to end (plain s): full suite median 7.9; Proviso median 1.8, mean 3.2; faste
 End to end (plain s): full suite median 9.5; Proviso median 3.3, mean 4.0; faster on 48 of 54; selection median 2.90 s
 
 testmon: run without the test files that have no extension (pytest-testmon crashes on them); their tests count as always selected by testmon and file_coverage
+
+*(provisional)*: NameRTS's numbers here are provisional until its set-up is verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md, 2026-12-06).
