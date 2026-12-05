@@ -181,11 +181,14 @@ The rerun below confirms (e): in all 19 rows, testmon's own status for the as-is
 
 **Results.** The result rows and the redo rows give the same figures.
 
-| B1b pylint, testmon | Rows | Median % of tests, before → after | Median % of time, before → after | Rows with a miss, before → after | Failing tests or files missed, before → after |
+| B1b pylint, testmon | Rows | Median % of tests, before → after | Median % of time, before → after | Misses, original rule: rows / tests or files, before → after | Misses, visible rule (`SCORING_VISIBLE.md`), before → after |
 |---|---|---|---|---|---|
-| Counted rows (inclusion rule; the report's figures) | 21 | 100.0 → **37.5** | 100.0 → **63.4** | 5 → **6** | 8 → **9** |
-| All rows | 40 | 77.9 → 47.5 | 95.3 → 79.8 | 7 → 8 | 10 → 11 |
-| The 19 re-scored rows (all counted) | 19 | 100.0 → 21.0 | 100.0 → 36.5 | 4 → 5 | 6 → 7 |
+| Counted rows (inclusion rule; the report's figures) | 21 | 100.0 → **37.5** | 100.0 → **63.4** | 5 / 8 → **6 / 9** | 0 / 0 → **1 / 1** |
+| All rows | 40 | 77.9 → 47.5 | 95.3 → 79.8 | 7 / 10 → 8 / 11 | 0 / 0 → 1 / 1 |
+| The 19 re-scored rows (all counted) | 19 | 100.0 → 21.0 | 100.0 → 36.5 | 4 / 6 → 5 / 7 | 0 / 0 → 1 / 1 |
+
+The visible-rule fields (`missed_visible`) of the 19 new entries were added by `visible.py annotate`, from the
+adjusted run's own collection errors. That pass changed nothing else in any row.
 
 **Misses: one new, the rest unchanged.**
 - **pylint-5136, `tests/test_regr.py::test_pylint_config_attr`**, is now missed by testmon. ValueRTS selected it.
@@ -194,8 +197,8 @@ The rerun below confirms (e): in all 19 rows, testmon's own status for the as-is
   - The test inspects the changed class statement through astroid's parser and does not run it. testmon's
     coverage-based record therefore links no changed block to it.
   - With selection deactivated, testmon had kept it by keeping everything.
-- The misses of 4421, 4516, 4551 and 4604 are unchanged: whole failing test files missing from testmon's collection.
-  They were missed as is too.
+- The misses of 4421, 4516, 4551 and 4604 are unchanged. Each is a failing test file whose collection error shows in
+  testmon's own run, both as is and adjusted, so the visible rule does not count it.
 
 Stored rows are changed only for testmon, and only in these 19 B1b pylint rows (×2 row sets). Every other row is
 unchanged.
