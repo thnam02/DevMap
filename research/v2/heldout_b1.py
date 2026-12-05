@@ -1,0 +1,275 @@
+"""heldout_b1.py (2026-12-05): B1 on the six held-out projects (results/heldout/selection.json, frozen 2026-12-02), with
+b1.py unchanged: this file registers the projects in b1.PROJECTS and gives them their fixed pairs, then runs b1.py's own
+code (same rows, same tools, same protocol: 50 pairs, scenarios S and F, plain-run universe).
+
+Per project (rules, not choices per project):
+  pairs     selection.json's 50 (parent, commit) pairs, newest first, as fixed on 2026-12-02 (source "fixed"; b1.py's
+            history walk is not used, so the pairs cannot differ from the frozen list)
+  package   src/<package> when the repository has a src layout (then pythonpath ["src"]), else <package>
+  targets   the project's own pytest testpaths (pyproject.toml, pytest.ini, setup.cfg, tox.ini, in pytest's order of
+            precedence), else a top-level "tests" or "test" directory, else the package directory: the tests the project's own pytest
+            run collects, as in the Step 4 pre-check (USABLE_PAIRS.md), which ran pytest from the repository root
+  env       <PROVISO_WORK>/heldout/<p>/b1-venv: Python 3.12, built as the pre-check's environment (the project's test
+            dependencies at the newest pair's commit, uv --exclude-newer 2026-12-01T00:00:00Z) plus the evaluation's
+            pinned test tools (pytest-testmon 2.2.0, coverage 7.10.7, execnet 2.1.1, as every B1 venv); the project
+            itself installed editable from b1-env-src (a checkout at the newest commit that never moves; the pair trees
+            come first on PYTHONPATH). What the tools changed against the frozen pins is recorded in b1-env.json.
+
+Check mode (HELDOUT_CHECK=1): the networkx checks before the held-out runs (SELECTION.md: the no-change check and the
+"every tool ran" check). Work under <PROVISO_WORK>/heldout/check, rows under results/heldout/check/b1, so the timed
+run on the main slice later reuses nothing (no map, no tree) from the checks.
+
+  python research/v2/heldout_b1.py env PROJECT                 build (or check) the project's b1-venv
+  <b1-venv>/bin/python research/v2/heldout_b1.py PROJECT [N] [--workers W]    b1.py's run, rows in results/heldout/b1
+  <b1-venv>/bin/python research/v2/heldout_b1.py nochange PROJECT             gaps_eval's no-change check (check mode)
+  python research/v2/heldout_b1.py checks-write PROJECT        results/heldout/CHECKS_<PROJECT>.md
+Run from the v2.5.1 worktree (~/devmap-v251-6de5486), as every B1 run on v2.5.1."""
+from __future__ import annotations
+
+import configparser
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
+HW = os.path.join(W, "heldout")
+RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
+SELECTION = os.path.join(RES, "heldout", "selection.json")
+CHECK = os.environ.get("HELDOUT_CHECK") == "1"
+FIXED = "2026-12-01T00:00:00Z"
+TOOLS = ["pytest-testmon==2.2.0", "coverage==7.10.7", "execnet==2.1.1"]
+SIX = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad"]
+
+
+def _sel():
+    return {p["package"]: p for p in json.load(open(SELECTION))["projects"]}
+
+
+def _testpaths(d):
+    """pytest's own testpaths for the repository at d (first config file pytest would use), or None."""
+    pp = os.path.join(d, "pyproject.toml")
+    for name in ("pytest.ini", "pyproject.toml", "tox.ini", "setup.cfg"):
+        f = os.path.join(d, name)
+        if not os.path.isfile(f):
+            continue
+        if name == "pyproject.toml":
+            try:
+                import tomllib
+                opts = ((tomllib.load(open(pp, "rb")).get("tool") or {}).get("pytest") or {}).get("ini_options")
+            except Exception:  # noqa: BLE001
+                opts = None
+            if opts is None:
+                continue
+            tp = opts.get("testpaths")
+            return [tp] if isinstance(tp, str) else (list(tp) if tp else None)
+        cp = configparser.ConfigParser(interpolation=None)
+        try:
+            cp.read(f)
+        except configparser.Error:
+            continue
+        sec = "pytest" if name == "pytest.ini" else "tool:pytest" if name == "setup.cfg" else "pytest"
+        if not cp.has_section(sec):
+            continue
+        tp = cp.get(sec, "testpaths", fallback="").split()
+        return tp or None
+    return None
+
+
+def config(name, proj):
+    """The project's b1.py entry (see the module docstring for the rules)."""
+    d = os.path.join(HW, name, "b1-env-src")
+    if not os.path.isdir(d):
+        d = os.path.join(HW, name, "repo")
+    src = os.path.isdir(os.path.join(d, "src", name))
+    pkg = f"src/{name}" if src else name
+    tp = _testpaths(d)
+    top = [t for t in ("tests", "test") if os.path.isdir(os.path.join(d, t))]
+    targets = tp or top[:1] or [pkg]
+    return {"url": proj["repository"].rstrip("/") + ".git", "commit": None, "pkg": pkg, "targets": targets,
+            "mutate": None, "test_dirs": "test" if targets == ["test"] else "tests", "pythonpath": ["src"] if src else [], "pytest_args": [],
+            "before_test": "", "nr_repo": name, "pip": [], "source": "fixed", "pairs": proj["pairs"],
+            "targets_rule": "testpaths" if tp else ("top-level test directory" if top else "package")}
+
+
+def register():
+    import b1
+    import pipeline as PL
+    if CHECK:
+        PL.BASE_WORK = os.path.join(HW, "check")
+        b1.OUT = os.environ.get("B1_OUT") or os.path.join(RES, "heldout", "check", "b1")
+    else:
+        b1.OUT = os.environ.get("B1_OUT") or os.path.join(RES, "heldout", "b1")
+    for name, proj in _sel().items():
+        b1.PROJECTS[name] = config(name, proj)
+    orig = b1.candidates
+
+    def candidates(limit):
+        C = PL.CFG
+        if C.get("source") != "fixed":
+            return orig(limit)
+        src = PL.src_repo()
+        out = []
+        for p in C["pairs"][:limit]:
+            parents = PL.git(src, "log", "-1", "--format=%P", p["commit"]).split()
+            if not parents:   # not in the clone yet: fetch it by hash
+                PL.git(src, "fetch", "-q", "origin", p["commit"])
+                parents = PL.git(src, "log", "-1", "--format=%P", p["commit"]).split()
+            names = PL.git(src, "diff", "--name-only", "--no-renames", p["parent"], p["commit"]).split()
+            out.append((p["parent"], p["commit"], {"merge": len(parents) > 1, "files": len(names)}))
+        return out
+
+    b1.candidates = candidates
+    b1.__file__ = os.path.abspath(__file__)   # b1.main_project starts its extra workers through this file
+    return b1
+
+
+# --------------------------------------------------------------------------------------------- env
+
+def env(name):
+    import heldout_select as H
+    proj = _sel()[name]
+    base = os.path.join(HW, name)
+    venv, src = os.path.join(base, "b1-venv"), os.path.join(base, "b1-env-src")
+    py = os.path.join(venv, "bin", "python")
+    rec_path = os.path.join(base, "b1-env.json")
+    rec = H.jload(rec_path) or {}
+    if rec.get("ok") and os.path.exists(py):
+        print(json.dumps({k: rec[k] for k in ("ok", "python", "pins_match", "changed_by_tools")}))
+        return rec
+    newest = proj["pairs"][0]["commit"]
+    if not os.path.isdir(os.path.join(src, ".git")):
+        H.sh(["git", "clone", "-q", "--shared", os.path.join(base, "repo"), src], check=True)
+    H.sh(["git", "-C", src, "checkout", "-q", "-f", newest], check=True)
+    import shutil
+    shutil.rmtree(venv, ignore_errors=True)
+    H.sh([H.UV, "venv", "-q", "-p", proj.get("python", "3.12"), venv], check=True)
+    args, rule = H._test_deps(src)
+    t = time.monotonic()
+    rc, log = H.sh([H.UV, "pip", "install", "-q", "--python", py, "--exclude-newer", FIXED] + args, cwd=src, timeout=3600)
+    _, before = H.sh([H.UV, "pip", "freeze", "--python", py])
+    rc2, log2 = H.sh([H.UV, "pip", "install", "-q", "--python", py, "--exclude-newer", FIXED] + TOOLS, cwd=src, timeout=1800)
+    _, after = H.sh([H.UV, "pip", "freeze", "--python", py])
+    pins = lambda s: sorted(l for l in s.splitlines() if "==" in l and not l.startswith("-e"))   # noqa: E731
+    b, a, want = pins(before), pins(after), pins("\n".join(proj.get("pins", [])))
+    _, ver = H.sh([py, "-c", "import sys; print(sys.version.split()[0])"])
+    rec = {"project": name, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "python": ver.strip(),
+           "newest": newest, "test_deps": rule, "install_rc": rc, "tools_rc": rc2, "secs": round(time.monotonic() - t, 1),
+           "pins_match": b == want, "only_here": sorted(set(b) - set(want)), "only_in_selection": sorted(set(want) - set(b)),
+           "changed_by_tools": sorted(set(b) - set(a)), "added_by_tools": sorted(set(a) - set(b)),
+           "tail": (log + log2).strip().splitlines()[-3:], "ok": rc == 0 and rc2 == 0}
+    H.jdump(rec, rec_path)
+    print(json.dumps(rec, indent=1))
+    if not rec["ok"]:
+        sys.exit(f"{name}: b1-venv did not build")
+    return rec
+
+
+# --------------------------------------------------------------------------------------------- checks
+
+def checks_write(name):
+    """results/heldout/CHECKS_<NAME>.md from the check-mode row(s) and the no-change record."""
+    rows = []
+    for f in sorted(__import__("glob").glob(os.path.join(RES, "heldout", "check", "b1", name, "rows.w*.jsonl"))):
+        rows += [json.loads(l) for l in open(f) if l.strip()]
+    nc_path = os.path.join(HW, "check", name, "gaps", "nochange-g6de5486.json")
+    nc = json.load(open(nc_path)) if os.path.exists(nc_path) else None
+    envrec = json.load(open(os.path.join(HW, name, "b1-env.json")))
+    L = [f"# Held-out checks before the runs: {name}", "",
+         f"Written {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} by `research/v2/heldout_b1.py checks-write {name}`. "
+         "SELECTION.md (2026-12-02): before the first held-out project runs, the no-change check and the \"every tool "
+         "ran\" check are run on it and reported. Both ran on the side lane (1 CPU, 2 GB, lowest priority, untimed), "
+         "beside B1 sqlalchemy and xarray, with Proviso v2.5.1 (6de5486) from its worktree; work under "
+         "`heldout/check`, so the timed run later reuses nothing from them. The tool is reported on, not changed.", "",
+         "## Environment", "",
+         f"- b1-venv: Python {envrec['python']}, test dependencies by the pre-check's rule ({envrec['test_deps']['rule']}) "
+         f"at the newest pair's commit {envrec['newest'][:12]}, uv --exclude-newer {FIXED}; pins equal selection.json's: "
+         f"{'yes' if envrec['pins_match'] else 'no'}"
+         + ("" if envrec["pins_match"] else f" (only here: {', '.join(envrec['only_here'][:8]) or 'none'}; only in "
+            f"selection.json: {', '.join(envrec['only_in_selection'][:8]) or 'none'})"),
+         f"- pinned test tools added: {', '.join(envrec['added_by_tools']) or 'none new'}; frozen pins they changed: "
+         f"{', '.join(envrec['changed_by_tools']) or 'none'}", ""]
+    ok = [r for r in rows if r.get("status") == "ok"]
+    L += ["## \"Every tool ran\" check (one B1 pair)", ""]
+    if not rows:
+        L += ["No row yet.", ""]
+    for r in rows:
+        L += [f"Pair rank {r.get('rank')}, {r['id'][:12]} (parent {r['parent'][:12]}): status **{r['status']}**"
+              + (f": {r.get('why') or r.get('error')}" if r["status"] != "ok" else "")
+              + f", {r.get('secs')} s on 1 CPU; universe {r.get('universe')} tests.", ""]
+        if r["status"] != "ok":
+            continue
+        L += ["| Scenario | " + " | ".join(SIX) + " | other tools |", "|---|" + "---|" * (len(SIX) + 1)]
+        for sc in ("S", "F"):
+            tools = (r.get(sc) or {}).get("tools") or {}
+            cell = lambda t: ("missing" if t not in tools else f"error: {str(tools[t]['error'])[:60]}"   # noqa: E731
+                              if "error" in tools[t] else f"ran: {tools[t].get('selected')} selected, "
+                              f"{len(tools[t].get('missed') or [])} missed")
+            other = ", ".join(f"{t}: {'error' if 'error' in v else 'ran'}" for t, v in tools.items() if t not in SIX)
+            L.append(f"| {sc} ({len((r.get(sc) or {}).get('failing') or [])} failing) | "
+                     + " | ".join(cell(t) for t in SIX) + f" | {other or 'none'} |")
+        ran = all(t in (r.get(sc) or {}).get("tools", {}) and "error" not in r[sc]["tools"][t]
+                  for sc in ("S", "F") for t in SIX)
+        L += ["", f"Every tool ran on both scenarios: **{'yes' if ran else 'no'}**.", ""]
+    L += ["## No-change check (gaps_eval, at the pair's parent)", ""]
+    if nc is None:
+        L += ["Not run yet." if ok else "Not run: it needs an ok pair with a saved map.", ""]
+    elif nc.get("error"):
+        L += [f"Error: {nc['error']}", ""]
+    else:
+        a, b = nc.get("a") or {}, nc.get("b") or {}
+        L += [f"(a) a comment appended to `{a.get('edited')}` (outside any function): ValueRTS v2.5.1 reports "
+              f"**{a.get('values')}** import-time value(s) changed (expected 0), reason {a.get('reason')!r}, "
+              f"{a.get('selected')} test(s) selected, {a.get('secs')} s"
+              + (f"; values: {', '.join(a.get('keys') or [])[:400]}" if a.get("values") else "") + ".",
+              f"(b) two import-time snapshots of the same code: {b.get('values')} values, **{b.get('differ')}** differ"
+              + (f" ({', '.join(b.get('differ_keys') or [])[:300]})" if b.get("differ") else "")
+              + f"; computed docstrings that differ: {len(b.get('docstrings_differ') or [])}." if "error" not in b
+              else f"(b) {b['error']}", ""]
+    out = os.path.join(RES, "heldout", f"CHECKS_{name.upper()}.md")
+    open(out, "w").write("\n".join(L) + "\n")
+    print("written", out)
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    if a[0] == "env":
+        return env(a[1])
+    if a[0] == "checks-write":
+        return checks_write(a[1])
+    if a[0] == "config":
+        for name, proj in _sel().items():
+            c = config(name, proj)
+            print(name, json.dumps({k: c[k] for k in ("pkg", "targets", "targets_rule", "pythonpath")}))
+        return
+    b1 = register()
+    if a[0] == "nochange":
+        if not CHECK:
+            sys.exit("nochange runs in check mode (HELDOUT_CHECK=1)")
+        import v251_eval as V
+        return V.nochange(V.NEW, a[1])
+    if "--worker" in a:
+        k = a.index("--worker")
+        b1.use(a[0])
+        return b1.worker(int(a[k + 1]), int(a[k + 2]), int(a[k + 3]), int(a[k + 4]))
+    if "--list" in a:
+        b1.use(a[0])
+        for p, c, info in b1.candidates(int(a[a.index("--list") + 1]) if len(a) > a.index("--list") + 1 else 50):
+            print(p[:10], c[:10], json.dumps(info))
+        return
+    w, rest, it = 1, [], iter(a)
+    for x in it:
+        if x == "--workers":
+            w = int(next(it))
+        else:
+            rest.append(x)
+    b1.main_project(rest[0], int(rest[1]) if len(rest) > 1 else 50, w)
+
+
+if __name__ == "__main__":
+    main()
