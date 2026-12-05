@@ -990,6 +990,19 @@ def adjustments_section():
     return ["", *open(path).read().rstrip("\n").split("\n"), ""] if os.path.exists(path) else []
 
 
+def tool_label(project, tool):
+    """(2026-12-06, user) NameRTS's and EkstaP's numbers are provisional until the project's set-up is verified against
+    NameRTS's published results (results/NAMERTS_VERIFICATION.md; results/namerts_verify_status.json). Projects that
+    are not NameRTS benchmark projects cannot be verified that way and stay provisional."""
+    if tool not in ("namerts", "ekstap"):
+        return tool
+    try:
+        st = json.load(open(os.path.join(HERE, "results", "namerts_verify_status.json")))
+    except (OSError, ValueError):
+        st = {}
+    return tool if (st.get(project) or {}).get(tool) == "verified" else f"{tool} (provisional)"
+
+
 def report(names):
     if not names:
         names = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d))) if os.path.isdir(OUT) else []
@@ -1053,13 +1066,13 @@ def report(names):
                 if not rr:
                     err = (f"tool did not run on any pair ({len(dnr)}: its pytest run was interrupted at collection)"
                            if dnr else next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"]))
-                    lines.append(f"| {t} | 0 | n/a: {err[:100]} | | | | | | | | | | |")
+                    lines.append(f"| {tool_label(name, t)} | 0 | n/a: {err[:100]} | | | | | | | | | | |")
                     continue
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
                 safe = [r for r in rr if r[sc]["ref"].get("func") is not None]
                 lines.append(
-                    f"| {t} | {len(rr)}{f' (+{len(dnr)} tool did not run)' if dnr else ''} | "
+                    f"| {tool_label(name, t)} | {len(rr)}{f' (+{len(dnr)} tool did not run)' if dnr else ''} | "
                     f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
                     f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
                     f"{_od_cell(name, bb, sc, t)} | "
@@ -1070,6 +1083,10 @@ def report(names):
                     f"{_med(100 * g(r)['time_share'] for r in rr)} | "
                     f"{round(100 * statistics.mean(g(r)['testr'] for r in rr), 1)} | "
                     f"{sum(bool(g(r).get('full')) for r in rr)} |")
+            if any(tool_label(name, t) != t for t in tools):
+                lines.append("")
+                lines.append("*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against "
+                             "NameRTS's published results (results/NAMERTS_VERIFICATION.md).")
             lines.append("")
         lines += ["### Overhead (seconds, median over ok pairs)", "",
                   "| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | "
