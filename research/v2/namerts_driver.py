@@ -43,6 +43,11 @@ def setup(tree, repo):
     import src.config as config
     config.REGISTRY_DECORATOR_KEYWORDS.clear()
     config.REGISTRY_DECORATOR_KEYWORDS.update({"register"} if repo == "sympy" else set())
+    # (2026-12-05, user) NAMERTS_REGISTRY_KEYWORDS (comma-separated; when set, even empty, it replaces the above): a
+    # rerun with NameRTS's own per-repository value (src/config.py REGISTRY_DECORATOR_KEYWORDS_REPO; dask {"register"})
+    if "NAMERTS_REGISTRY_KEYWORDS" in os.environ:
+        config.REGISTRY_DECORATOR_KEYWORDS.clear()
+        config.REGISTRY_DECORATOR_KEYWORDS.update(k for k in os.environ["NAMERTS_REGISTRY_KEYWORDS"].split(",") if k)
     config.LOGGING = LOGS
     os.makedirs(config.LOGGING, exist_ok=True)
     from src.instance_logger import InstanceLogger
