@@ -169,6 +169,25 @@ def register():
             return r
 
         b1.run_pair = run_pair
+    # (2026-12-05, user) every held-out row states how NameRTS's set-up ran: one process (NAMERTS_WORKERS=1, networkx
+    # until its full rerun) or NameRTS's own isolation mode (boto3 on: `pytest -n <n> --dist=isolation`; n chosen by
+    # the lane, results/heldout/NAMERTS_ISOLATION_SELFTEST.md). EkstaP is never isolated (NameRTS's evaluate_ekstazip:
+    # use_isolation=False), whatever n is.
+    nr_n = int(os.environ.get("NAMERTS_WORKERS", "2"))
+    nr_mode = {"mode": "one process" if nr_n == 1 else "isolation", "pool": nr_n,
+               "command": "xargs -a tests_to_run.txt pytest" + ("" if nr_n == 1 else f" -n {nr_n} --dist=isolation"),
+               "why": os.environ.get("HELDOUT_NAMERTS_WHY") or
+               ("as every stored NameRTS run (NAMERTS_WORKERS=1); to be redone in isolation with the full rerun"
+                if nr_n == 1 else "NameRTS's own isolation mode (pool: min(n, test files))")}
+    orig_run_nr = b1.run_pair
+
+    def run_pair_nr(p, c, info, i):
+        r = orig_run_nr(p, c, info, i)
+        if isinstance(r, dict):
+            r["namerts_mode"] = nr_mode
+        return r
+
+    b1.run_pair = run_pair_nr
     orig_args = PL._testmon_args
 
     def _testmon_args(tree):   # testmon's recording and selection runs only (pipeline.testmon, testmon_select)
