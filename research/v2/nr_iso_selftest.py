@@ -139,6 +139,9 @@ def decide():
             fails.append(f"iso:{n}: {v['oom_kills']} process(es) killed for memory")
         if not (v.get("S") or v.get("F")):
             fails.append(f"iso:{n}: no selection")
+    if len(isos) < 2:   # (2026-12-06) a run whose unit was killed for memory saves no result: that is a failure
+        fails.append(f"{2 - len(isos)} of the 2 isolated runs left no result (unit killed for memory before "
+                     "it could save one; see the unit's journal)")
     n_pick, per, base = None, None, None
     if len(isos) >= 2 and not fails:
         (n1, v1), (n2, v2) = isos[0], isos[-1]
