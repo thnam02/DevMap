@@ -146,6 +146,28 @@ def register():
         return orig_args(tree) + list(PL.CFG.get("testmon_extra") or [])
 
     PL._testmon_args = _testmon_args
+    if CHECK and os.environ.get("HELDOUT_TESTMON_OUTCOMES") == "1":
+        # (2026-12-05, user) verification of the testmon adjustment: testmon's recording run also writes every test's
+        # outcome with b1's own outcomes plugin (as the plain run does) to <pair>/testmon_record_outcomes.json
+        orig_tm, orig_env, rec = PL.testmon, PL.env, [None]
+
+        def testmon(tree=None, db=None):
+            rec[0] = os.path.join(os.path.dirname(db), "testmon_record_outcomes.json") if db else None
+            try:
+                return orig_tm(tree, db)
+            finally:
+                rec[0] = None
+
+        def env(tree, extra=(), **kw):
+            e = orig_env(tree, extra, **kw)
+            if rec[0]:
+                e["OUTCOMES_OUT"] = rec[0]
+            return e
+
+        def _testmon_args_rec(tree):
+            return _testmon_args(tree) + (["-p", "outcomes"] if rec[0] else [])
+
+        PL.testmon, PL.env, PL._testmon_args = testmon, env, _testmon_args_rec
     b1.__file__ = os.path.abspath(__file__)   # b1.main_project starts its extra workers through this file
     return b1
 
@@ -193,6 +215,28 @@ def env(name):
 
 
 # --------------------------------------------------------------------------------------------- checks
+
+def testmon_verify(name):
+    """Each check pair with testmon_record_outcomes.json: does testmon's recording run give every test the plain run's
+    outcome (base_outcomes.json)? -> <PROVISO_WORK>/heldout/check/<name>/testmon_verify.json"""
+    out = []
+    for d in sorted(__import__("glob").glob(os.path.join(HW, "check", name, "b1", "*", "testmon_record_outcomes.json"))):
+        d = os.path.dirname(d)
+        tm = json.load(open(os.path.join(d, "testmon_record_outcomes.json")))
+        base = json.load(open(os.path.join(d, "base_outcomes.json")))
+        ok = lambda v: bool(v[0] if isinstance(v, list) else v)   # noqa: E731
+        diff = sorted(t for t in set(tm) & set(base) if ok(tm[t]) != ok(base[t]))
+        out.append({"pair": os.path.basename(d), "plain_tests": len(base), "testmon_tests": len(tm),
+                    "only_plain": sorted(set(base) - set(tm))[:20], "n_only_plain": len(set(base) - set(tm)),
+                    "only_testmon": sorted(set(tm) - set(base))[:20], "n_only_testmon": len(set(tm) - set(base)),
+                    "outcome_differs": diff[:50], "n_outcome_differs": len(diff),
+                    "plain_failed": sum(not ok(v) for v in base.values()), "testmon_failed": sum(not ok(v) for v in tm.values()),
+                    "same": not diff and set(tm) == set(base)})
+    f = os.path.join(HW, "check", name, "testmon_verify.json")
+    json.dump(out, open(f, "w"), indent=1)
+    print(json.dumps(out, indent=1))
+    return out
+
 
 def checks_write(name):
     """results/heldout/CHECKS_<NAME>.md from the check-mode row(s) and the no-change record."""
@@ -266,6 +310,8 @@ def main():
         return env(a[1])
     if a[0] == "checks-write":
         return checks_write(a[1])
+    if a[0] == "testmon-verify":
+        return testmon_verify(a[1])
     if a[0] == "config":
         for name, proj in _sel().items():
             c = config(name, proj)
