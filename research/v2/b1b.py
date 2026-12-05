@@ -566,13 +566,15 @@ def report():
                   and not r["R"]["tools"][t].get("did_not_run")]
             brk = [r for r in xs if r["R"]["failing"]]
             g = lambda r: r["R"]["tools"][t]
-            out.append(f"| {t} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
+            lab = f"{t} (provisional)" if t in ("namerts", "ekstap") else t   # (2026-12-06) not verifiable: no published B1b results
+            out.append(f"| {lab} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
                        f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
                        f"{_od_b1b(brk, t)} | "
                        + " | ".join(b1._vis_cells(brk, "R", t, None, "b1b")) + " | "
                        f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
                        f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
-        return out + [""]
+        return out + ["", "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits "
+                      "(results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.", ""]
 
     for repo, rr in sorted(by.items()):
         ok = [r for r in rr if r.get("status") == "ok" and "tools" in r.get("R", {})]
