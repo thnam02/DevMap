@@ -274,7 +274,10 @@ Each of the 12 B1b rows selected the whole universe. Without the keys they selec
 Notes on the counts:
 - 4516 and 6357 are close to half without the keys: 47% each.
 - Of the 9 rows that stay over half without the keys, 6196, 6528, 6358, 6059 and 5839 are only just over: 52–56%.
-- The probe's "with" selection is 2–9 tests short of the stored rows' full selection. That gap was not examined.
+- The probe's "with" selection is 2–9 tests short of the stored rows' full selection. These are the tests whose ids
+  contain the tree's path (`TREE_PATH_IDS.md`): the probe ran in a scratch tree and did not rename them to the pair's
+  tree. testmon's B1b pylint rerun (`TESTMON_DEACTIVATED.md`) fell short by the same count in each row (5136: 4,
+  5175: 6, 5231: 2, 4339: 9) until those ids were renamed. The gap does not affect the with/without comparison.
 
 **What links these keys to so many tests.** `tests/conftest.py` imports PYLINTRC (the "via `tests/conftest.py`:
 PYLINTRC" links in the table above). Every test under that conftest uses a changed import-time value, so ValueRTS
