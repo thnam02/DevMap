@@ -134,3 +134,60 @@ None of these results can be used.
   - in one process, like networkx and every stored run (marked `namerts_mode: one process`);
   - in isolation with more memory than the lane's 3.5 GB;
   - wait until the isolation question (question 1) is settled.
+
+## Addendum, 03:10Z: your answers, what was done
+
+- **Held-out (answers 6 and 4).** The lane resumed at 02:17Z from boto3, beside sqlalchemy and xarray as before.
+  NameRTS runs in one process, as on networkx; each such row's `namerts_mode` says "one process, provisional", with the
+  reason. Set by `overnight/heldout-nr-oneprocess`; the self-test gate is off while that file exists. Other tools are
+  unchanged. NameRTS on the held-out projects is redone in isolation with the full rerun.
+- **Isolation measurement, pilot and dask keyword rerun (answer 1): queued, not started.** `nriso_main.sh` runs at
+  the start of after_sqla3.sh's held-out step: after sqlalchemy, dask's 3 pairs, xarray's rest and the main-slice
+  TOOL_COST, and before the held-out lane resumes alone.
+  - It holds `main_rerun.lock` throughout, so sqlalchemy's tool rerun waits. Its window goes into `main_overlap.json`.
+  - Each run is its own unit: MemoryMax 16 GB, no swap, 12 CPUs, nice 10.
+  - Only the B1b redo may run at that time, on the side slice (1 CPU, nice 19). The driver logs whatever is active.
+  - Step 1, measure: on one pair per project (its first ok pair), NameRTS's set-up at n = 1 (the time base on the
+    same lane), 2, 4 and 8. It records peak memory, time and kills for memory. A larger n is skipped once a smaller
+    one fails. Output: `NAMERTS_ISOMEASURE.md`, with the multiplier and the largest n that fits in 16 GB.
+  - Step 2, pilot: the pilot pairs at the largest n that completed, then B1b sphinx. Output:
+    `NAMERTS_ISOLATION_MAIN.md`.
+  - Step 3, dask keyword rerun: one process. The invalid side-lane file is moved aside first.
+  - Then the held-out lane goes on. The full rerun waits for you; "NRISO MAIN" lines in overnight.log mark each step.
+  - Time: the stored one-process set-ups of these 11 pairs sum to about 65 minutes. The isolated runs will take a
+    multiple of that, so the measurement probably needs several hours. The pilot and the dask rerun come after it;
+    dask's 46 pairs in one process take about 15 h.
+- **pvlib (answer 2).** Not applied; recorded in TOOL_ADJUSTMENTS.md. The standard is the published selection.
+- **Kills for memory (answer 3).**
+  - Harness: `b1.tool_run_interrupted` now returns "did not run (killed for memory) …" for a NameRTS or EkstaP set-up
+    with no pytest summary when the kernel log shows a kill in the unit. testmon's recording does the same. The
+    reruns compare this status.
+  - Audit: `TOOL_SETUP_AUDIT.md`, over all 866 stored rows of B1, B1b and held-out. **No set-up was cut short by
+    memory.**
+  - Invalid until rerun, for other reasons:
+    - B1b pytest EkstaP, 7 rows: pytest never started (`No module named '_pytest._version'`).
+    - B1b sphinx testmon, 38 rows: the recording stops partway.
+- **Sympy scope (new item): your premise did not hold, so nothing was changed.** On B1 NAMERTS_SCOPE is the whole
+  `sympy` package. On 8fcd3ac17435 NameRTS's own log lists all 612 test files, sympy/testing included. The narrower
+  scopes belong to the old pipeline runs. The verification report and TOOL_ADJUSTMENTS.md were corrected, not the
+  scope. Our 429 tests against the published 612 remain unexplained.
+- **The 27 scenario-S lines (new item).** Section 3b of NAMERTS_VERIFICATION.md has one line per miss.
+  - 22 selected only on the full commit:
+    - 21 are test files changed in the commit (loguru 17, pvlib 2, seaborn 2);
+    - the sympy one is not S-only, since S = F there.
+  - 5 not selected on the full commit either:
+    - 2 are test files deleted with their module (pvlib test_psm3.py, seaborn test_decorators.py);
+    - 3 are sphinx's order-dependent test_import_native_module_stubs.
+  - EkstaP selects the file in S in all 27.
+
+### Questions
+
+7. **B1b pytest EkstaP (7 rows).** In the repo tree, `src/_pytest` shadows the installed pytest, so the set-up never
+   ran. How should the harness fix this? Options: install the tree in its venv first, or run with the tree's `src` on
+   the path. Or leave the 7 rows invalid?
+8. **B1b sphinx testmon (38 rows).** The recording stops after 1,250 or 1,500 tests. Should they be rerun on the side
+   lane, one instance at a time, after the B1b redo?
+9. **Order.** The measurement, the pilot and the dask rerun come before the held-out lane resumes alone, so they delay
+   it. The dask rerun alone takes about 15 h. Keep this order, or run the dask rerun after the held-out lane?
+10. **sqlalchemy's queued tool rerun** sizes its isolation pool from a 3 GB budget, and that may be killed for memory.
+    It now records such a run as "did not run". Should it wait for the measurement's numbers instead?
