@@ -66,10 +66,10 @@
  {
   "benchmark": "B1",
   "item": "xarray",
-  "done": 28,
+  "done": 29,
   "total": 50,
   "status": "queued (v2.5.1, after B1 sympy)",
-  "hours_left": 9.3
+  "hours_left": 8.9
  },
  {
   "benchmark": "B1",
