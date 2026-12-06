@@ -9,7 +9,9 @@ detection, collection errors for testmon, stored full selections).
 Sample: results/swe/sample.json (181 instances, 449 cases), in its stored order: the non-sympy instances first, sympy
 last (its suite limit 3600 s; every other repository 1800 s, as B1b). Each case's patch is read from
 $PROVISO_WORK/swe/patches/<split>/<submission>/<instance>.diff (b3_patches.py; sample.json's own paths name the machine
-that made the sample), and its sha256 checked against results/swe/b3_patches.json before use.
+that made the sample), and its sha256 checked against results/swe/b3_patches.json before use. No replacement cases
+are drawn (user, 2026-12-06): the 449 stay as sampled; SWE-bench log artifacts are run and recorded as not reproduced
+with that sub-reason (the one patch made only of install-step hunks is recorded without a run).
 
 Per instance (the cases of one instance share all of this):
   - its SWE environment (shared with B1b), held under that environment's lock (swe_envlock.py) and only when no other
@@ -936,6 +938,57 @@ def compare(iid, row, out):
 
 # --------------------------------------------------------------------------------------------- report
 
+def per_repo_table(rs):
+    """Per repository (user, 2026-12-06): sampled, SWE-bench log artifacts, not reproduced for other reasons, not
+    runnable, reproduced; with each repository's share of the sample and of the reproduced cases."""
+    sampled = collections.Counter()
+    for x, cs in cases():
+        sampled[x["repo"]] += len(cs)
+    by = collections.defaultdict(collections.Counter)
+    for r in rs:
+        c = by[r.get("repo") or r["id"].split("::")[0].rsplit("-", 1)[0]]
+        st = r.get("status")
+        if st == "not_runnable":
+            c["not runnable"] += 1
+        elif st == "ok" and r.get("reproduced"):
+            c["reproduced"] += 1
+            c["included"] += bool((r.get("inclusion") or {}).get("included"))
+        elif st == "ok" and r.get("not_reproduced_sub") == "SWE-bench log artifact":
+            c["artifact"] += 1
+        elif st == "ok":
+            c["other"] += 1
+        else:
+            c["skip or error"] += 1
+    done_ids = set(r["id"] for r in rs)
+    ks = killed()
+    for x, cs in cases():
+        for c_ in cs:
+            if c_["id"] not in done_ids and ks[c_["id"]] >= 2:
+                by[x["repo"]]["killed for memory"] += 1
+    n, nrep = sum(sampled.values()), sum(c["reproduced"] for c in by.values())
+    pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "n/a"
+    L = ["", "## Per repository", "",
+         "No replacement cases are drawn: the 449 stay as sampled. *Artifact*: breaks no test here, and the sample's "
+         "broken tests are explained by SWE-bench reversing its own install-step hunk (results/swe/INSTALL_EDITS.md).",
+         "", "| repository | sampled | artifacts | not reproduced, other | not runnable | reproduced (included) | "
+         "skip/error/killed | not yet run | reproduced / sampled | share of sample | share of reproduced |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for repo in sorted(sampled, key=lambda k: -sampled[k]):
+        c = by[repo]
+        other = c["skip or error"] + c["killed for memory"]
+        pend = sampled[repo] - sum(c[k] for k in ("not runnable", "reproduced", "artifact", "other")) - other
+        tot.update(c)
+        tot["pending"] += pend
+        L.append(f"| {repo} | {sampled[repo]} | {c['artifact']} | {c['other']} | {c['not runnable']} | "
+                 f"{c['reproduced']} ({c['included']}) | {other} | {pend} | {pct(c['reproduced'], sampled[repo])} | "
+                 f"{pct(sampled[repo], n)} | {pct(c['reproduced'], nrep)} |")
+    L.append(f"| **all** | {n} | {tot['artifact']} | {tot['other']} | {tot['not runnable']} | {tot['reproduced']} "
+             f"({tot['included']}) | {tot['skip or error'] + tot['killed for memory']} | {tot['pending']} | "
+             f"{pct(tot['reproduced'], n)} | 100% | {'100%' if nrep else 'n/a'} |")
+    return L
+
+
 def report():
     rs = list(rows().values())
     ok = [r for r in rs if r.get("status") == "ok"]
@@ -964,6 +1017,7 @@ def report():
         sub = collections.Counter(r["not_reproduced_sub"] for r in ok if r.get("not_reproduced_sub"))
         if sub:
             lines += ["", "Of those that break no test here: " + ", ".join(f"{k} {v}" for k, v in sub.most_common()) + "."]
+    lines += per_repo_table(rs)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
