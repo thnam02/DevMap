@@ -42,7 +42,8 @@ LANES = {
     "b1-xarray": ("b1x", "b1/xarray/rows.w*.jsonl"),
     "heldout": ("b1h", "heldout/b1/*/rows.w*.jsonl"),
     "heldout-check": ("b1h-chk", "heldout/check/b1/*/rows.w*.jsonl"),
-    "b3": ("b3", "b3/rows.w*.jsonl"),
+    "b3": ("b3", "b3/rows.w0.jsonl"),
+    "b3-w1": ("b3-w1", "b3/rows.w1.jsonl"),   # B3's second worker (user, 2026-12-06)
     "b3-measure": ("b3-measure", "b3/measure*/rows.w*.jsonl"),
 }
 ABS = ("secs", "base_s", "record_s", "testmon_record_s", "namerts_init_s", "ekstap_init_s", "tdad_index_s")
