@@ -1,0 +1,58 @@
+#!/bin/bash
+# b3_run.sh [WORKER] (user, 2026-12-06): the B3 lane, worker WORKER (0 default; 1 = the second worker, started after B1
+# xarray finished if it fits). research/v2/b3.py run WORKER through b3_unit.sh (unit b3 or b3-w<WORKER>: 1 worker,
+# MemoryMax 4 GB, OOMScoreAdjust 800, nice 10, the least busy CPUs). b3.py takes an instance only when no other worker
+# claims it and its SWE environment lock is free at once, so two workers always use different SWE environments.
+# Phase 1: every non-sympy case (suite limit 1800 s), in the sample's stored order, grouped by instance.
+# Phase 2 (sympy, 3600 s) runs only after the user's go after the sympy measurement (overnight/b3.sympy-go), with
+# B3_DEADLINE=2026-12-18T00:00:00Z: sympy's instances in SYMPY_ORDER.json's order until the deadline, then stopped at
+# an instance boundary (cutoff.w<WORKER>.json). Without the go, the lane ends after phase 1 (overnight/b3.phase1.w<N>).
+# b3.py applies the lane rules between cases (memory guard on MemAvailable: pause below 5 GB, resume above 7 GB, stop
+# after a pause of over 30 min; stop when another lane loses a process to memory; a case killed for memory retried once later, never
+# recorded as a result; overnight/b3.pause, overnight/b3.stop). Patch rule: install-step hunks removed, forward only.
+# One lane per worker (overnight/b3.lane.lock, b3.lane.w<N>.lock). Rows: results/b3/rows.w<N>.jsonl, committed after
+# each worker exit. Done: overnight/b3.done (worker 0, after phase 2).
+set -u
+I=${1:-0}
+W=$HOME/proviso-work/v2; OV=$W/overnight; DEV=$HOME/proviso-dev; B=$HOME/proviso-logs; R=research/v2/results/b3
+G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
+UNIT=b3; LOCK=$OV/b3.lane.lock
+[ "$I" != 0 ] && { UNIT=b3-w$I; LOCK=$OV/b3.lane.w$I.lock; }
+say() { echo "$(date -u +%FT%TZ) $*" | tee -a $B/resume.log >> $B/overnight.log; }
+commit() { cd $DEV && for f in $R/rows.w$I.jsonl $R/killed.jsonl $R/cutoff.w$I.json; do
+             [ -f $f ] && git add -- $f && { git diff --cached --quiet -- $f || $G commit -q -m "B3 $(basename $f): $1" -- $f; }; done
+           GIT_TERMINAL_PROMPT=0 git push -q origin eval-pc 2>&1 | grep -vE 'moved|new location|DevMap'; }
+nrows() { python3 -c "import json;print(sum(1 for l in open('$DEV/$R/rows.w$I.jsonl') if l.strip()))" 2>/dev/null || echo 0; }
+[ -f $OV/b3.done ] && { say "B3: already done"; exit 0; }
+exec 7>$LOCK
+flock -n 7 || { say "B3: worker $I's lane already runs ($(basename $LOCK)); not started twice"; exit 0; }
+rm -f $OV/b3.stopped
+say "B3 LANE worker $I starts: non-sympy cases first (1800 s limit), in the sample's stored order; sympy only after the user's go (deadline 2026-12-18T00:00Z); unit $UNIT, MemoryMax 4 GB; patch rule: install-step hunks removed, forward only"
+for limit in 1800 3600; do
+  if [ $limit = 3600 ]; then
+    touch $OV/b3.phase1.w$I
+    if [ ! -f $OV/b3.sympy-go ]; then
+      say "B3 LANE worker $I: every non-sympy case it could take is done ($(nrows) rows in rows.w$I); sympy waits for its measurement and the user's go"
+      exit 0
+    fi
+    export B3_DEADLINE=2026-12-18T00:00:00Z
+  fi
+  last=""
+  for k in 1 2 3 4 5; do   # a worker that ended mid-case (its unit killed) starts again; that case is logged, not a row
+    B3_LAST_RESULT=$last PROVISO_TEST_TIMEOUT=$limit bash $B/bin/b3_unit.sh $UNIT "B3 lane worker $I (suite limit $limit s)" run $I
+    rc=$?
+    n=$(nrows)
+    commit "$n rows (worker $I, suite limit $limit s phase, worker exit $rc)"
+    [ $rc = 0 ] && break
+    if [ $rc = 3 ] || [ -f $OV/b3.stopped ] || [ -f $OV/b3.stop ]; then
+      say "B3 LANE worker $I stopped ($(cat $OV/b3.stopped 2>/dev/null || echo 'overnight/b3.stop')); $n rows; waiting for the user"; exit 3
+    fi
+    last="worker exit $rc"; say "B3: worker $I ended with exit $rc during the $limit s phase; starting it again ($k of 5)"
+  done
+  [ $rc = 0 ] || { say "B3 LANE worker $I: failed 5 times in the $limit s phase; stopped, waiting for the user"; exit 1; }
+done
+[ "$I" = 0 ] || { say "B3 LANE worker $I: done ($(nrows) rows)"; exit 0; }
+(cd $HOME/devmap-v251-b3 && RESCORE_RESULTS=$DEV/research/v2/results B3_OUT=$DEV/$R $W/../venv/bin/python research/v2/b3.py report > /dev/null 2>&1)
+cd $DEV && git add -- $R/report.md && $G commit -q -m "B3 report.md: every case run (sympy to the deadline)" -- $R/report.md
+touch $OV/b3.done
+say "B3 LANE: done ($(nrows) rows in rows.w0; results/b3/report.md)"
