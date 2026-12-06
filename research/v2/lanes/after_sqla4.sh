@@ -59,26 +59,58 @@ active() { systemctl --user list-units --type=service --state=active --no-legend
 side_units() { local d; for d in $A/app-side.slice/*.service; do [ -d "$d" ] && basename $d .service; done; }
 is_frozen() { grep -q '^frozen 1' $(ucg $1)/cgroup.events 2>/dev/null; }
 
-# window_open WHAT: every other lane pauses at its boundary; returns once they all have (side units frozen once idle,
-# or after 30 min at the latest; frozen units listed in overnight/main.window.frozen and thawed by window_close)
+idle_of() {   # idle_of UNIT...: prints the units that used under 2 s of CPU over 60 s (or are not running)
+  local u c a=() b k=0
+  for u in "$@"; do c=$(ucg $u); a+=("$([ -n "$c" ] && cpu_s $c || echo 0)"); done
+  sleep 60
+  for u in "$@"; do c=$(ucg $u); b=$([ -n "$c" ] && cpu_s $c || echo 0); [ $((b - ${a[$k]})) -lt 2 ] && echo $u; k=$((k + 1)); done
+}
+lane_name() { case $1 in b1h) echo "the held-out lane ($(cat $OV/heldout.current 2>/dev/null))" ;; b3) echo "B3 worker 0" ;;
+                         b3-w*) echo "B3 worker ${1#b3-w}" ;; *) echo "$1" ;; esac; }
+
+# window_open WHAT (user, 2026-12-07): every other lane pauses at its boundary, never forced. Each lane is reported
+# (overnight.log, MAIN WINDOW lines) when it reaches its boundary: the held-out lane when no check step runs and its
+# workers use no CPU (waiting between pairs), each B3 worker when it uses no CPU (waiting between cases), NameRTS's
+# isolation runs when none is in flight, a side unit when it is idle at its gate (then frozen; thawed by window_close).
+# A lane not at its boundary after 90 min is reported once and waited for. Returns once every lane is at its boundary.
 window_open() {
-  local what=$1 t0=$(date +%s) k=0 busy u
+  local what=$1 t0=$(date +%s) k=0 busy u units idle min late=0
+  local -A AT=()
   echo "$what" > $OV/main.window.tmp && mv $OV/main.window.tmp $OV/main.window
   touch $OV/b3.pause $OV/side.hold
-  say "MAIN WINDOW opens: $what; the held-out lane, B3 and the side lanes pause at their boundaries"
+  say "MAIN WINDOW opens: $what; the held-out lane, B3, NameRTS's isolation runs and the side lanes pause at their boundaries (never forced; a lane not there after 90 min is reported and waited for)"
   while true; do
     busy=""
-    systemctl --user is-active -q b1h-chk && busy="$busy held-out check step;"
-    for u in $(active 'nrisom-*' 'nrisop-*' 'nrisok-*'); do busy="$busy NameRTS run $u;"; done
-    for u in $(side_units); do
-      systemctl --user is-active -q $u && ! is_frozen $u || continue
-      if idle60 $u || [ $(( $(date +%s) - t0 )) -gt 1800 ]; then
-        systemctl --user freeze $u && echo $u >> $OV/main.window.frozen && log "window: side unit $u frozen"
-      else busy="$busy side unit $u;"; fi
+    units="$(active 'b1h.service' 'b3.service' 'b3-w*.service' | tr '\n' ' ')"
+    for u in $(side_units); do systemctl --user is-active -q $u && ! is_frozen $u && units="$units $u"; done
+    idle=" $(idle_of $units | tr '\n' ' ') "
+    min=$(( ($(date +%s) - t0) / 60 ))
+    if systemctl --user is-active -q b1h-chk; then busy="$busy held-out check step (b1h-chk);"; unset 'AT[b1h]'
+    elif [[ " $units " != *" b1h "* ]] && [ -z "${AT[b1h]:-}" ]; then
+      AT[b1h]=1
+      if tmux has-session -t =heldout 2>/dev/null; then say "MAIN WINDOW: the held-out lane is at its boundary after $min min (no pair or check step in flight)"
+      else say "MAIN WINDOW: the held-out lane is not running"; fi
+    fi
+    if [ -n "$(active 'nrisom-*' 'nrisop-*' 'nrisok-*')" ]; then busy="$busy NameRTS isolation run $(active 'nrisom-*' 'nrisop-*' 'nrisok-*' | tr '\n' ' ');"; unset 'AT[nriso]'
+    elif tmux has-session -t =nrisomain 2>/dev/null && [ -z "${AT[nriso]:-}" ]; then
+      AT[nriso]=1; say "MAIN WINDOW: NameRTS's isolation runs are at their boundary after $min min (no run in flight)"
+    fi
+    for u in $units; do
+      if [[ "$idle" == *" $u "* ]]; then
+        case $u in
+          b1h|b3|b3-w*) if [ -z "${AT[$u]:-}" ]; then AT[$u]=1
+                          say "MAIN WINDOW: $(lane_name $u) is at its boundary after $min min ($([ $u = b1h ] && echo 'its workers wait between pairs' || echo 'waiting between cases'))"; fi ;;
+          *) systemctl --user freeze $u && echo $u >> $OV/main.window.frozen && \
+               say "MAIN WINDOW: side unit $u is idle at its gate after $min min: frozen for the window" ;;
+        esac
+      else
+        busy="$busy $(lane_name $u);"; unset "AT[$u]"
+      fi
     done
-    u=$(active 'b1h.service' 'b3.service' 'b3-w*.service' | tr '\n' ' ')
-    [ -n "$u" ] && ! idle60 $u && busy="$busy at work: $u;"
     [ -z "$busy" ] && break
+    if [ $min -ge 90 ] && [ $late = 0 ]; then
+      late=1; say "MAIN WINDOW: not at their boundary after 90 min:$busy not forced; waiting (user, 2026-12-07)"
+    fi
     k=$((k + 1)); [ $((k % 15)) = 1 ] && log "window ($what): waiting for:$busy"
   done
   ( while [ -f $OV/main.window ]; do   # keeper: side units the held-out lane thaws are frozen again while it lasts
@@ -93,10 +125,51 @@ window_open() {
 window_close() {   # window_close WHAT RELEASE(0|1): the lanes go on; RELEASE=1 also removes side.hold
   kill ${KEEP:-0} 2>/dev/null
   rm -f $OV/main.window $OV/b3.pause
-  for u in $(sort -u $OV/main.window.frozen 2>/dev/null); do is_frozen $u && systemctl --user thaw $u; done
+  local thawed=""
+  for u in $(sort -u $OV/main.window.frozen 2>/dev/null); do is_frozen $u && systemctl --user thaw $u && thawed="$thawed $u"; done
   rm -f $OV/main.window.frozen
   [ "$2" = 1 ] && rm -f $OV/side.hold
-  say "MAIN WINDOW closes: $1 done; the held-out lane, B3 and the side lanes go on"
+  say "MAIN WINDOW closes: $1 done; the held-out lane, B3 and the side lanes go on (thawed:${thawed:- none})"
+  resume_report "$1" &
+}
+resume_report() {   # (user, 2026-12-07) whether each lane resumed: at 5 min after the window closed, again at 15 if not
+  local t u idle p left
+  for t in 5 15; do
+    sleep $([ $t = 5 ] && echo 240 || echo 540)   # (idle_of adds 60 s)
+    left=""
+    u="$(active 'b1h.service' 'b1h-chk.service' 'b3.service' 'b3-w*.service' 'nrisom-*' 'nrisop-*' 'nrisok-*' | tr '\n' ' ')"
+    idle=" $(idle_of $u | tr '\n' ' ') "
+    p=$(cat $OV/heldout.current 2>/dev/null)
+    msg=""
+    if ! tmux has-session -t =heldout 2>/dev/null; then msg="$msg held-out lane: not running;"
+    elif [[ " $u " == *" b1h-chk "* ]] || { [[ " $u " == *" b1h "* ]] && [[ "$idle" != *" b1h "* ]]; }; then msg="$msg held-out ($p): resumed;"
+    elif [ -n "$p" ] && [ -f $OV/b1-pause-$p ]; then msg="$msg held-out ($p): still paused by the memory guard (MemAvailable $(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo) MB);"
+    else msg="$msg held-out ($p): not resumed yet;"; left=1; fi
+    for v in $(echo $u | tr ' ' '\n' | grep -E '^b3(-w[0-9]+)?$'); do
+      if [[ "$idle" != *" $v "* ]]; then msg="$msg $(lane_name $v): resumed;"; else msg="$msg $(lane_name $v): not resumed yet;"; left=1; fi
+    done
+    for v in $(side_units); do systemctl --user is-active -q $v && { is_frozen $v && { msg="$msg side unit $v: still frozen;"; left=1; } || msg="$msg side unit $v: running;"; }; done
+    say "MAIN WINDOW after $1, $t min after it closed:$msg"
+    [ -z "$left" ] && break
+  done
+}
+# (user, 2026-12-07) dask's pairs in overnight.log as they start (a new pair folder) and end (its row line in b1.log)
+dask_relay() {
+  local seen=" $(ls $W/dask/b1/ 2>/dev/null | tr '\n' ' ') " n0 n d
+  n0=$(wc -l < $HOME/proviso-logs/b1.log)
+  while true; do
+    for d in $(ls $W/dask/b1/ 2>/dev/null); do
+      [[ $d =~ ^[0-9a-f]{12}$ ]] || continue
+      [[ "$seen" == *" $d "* ]] && continue
+      seen="$seen$d "; say "B1 DASK: pair $d started"
+    done
+    n=$(wc -l < $HOME/proviso-logs/b1.log)
+    if [ $n -gt $n0 ]; then
+      sed -n "$((n0 + 1)),${n}p" $HOME/proviso-logs/b1.log | grep -E '^[0-9:]+ dask \[[0-9]+\]|^== B1 dask' | while read -r l; do say "B1 DASK: $l"; done
+      n0=$n
+    fi
+    sleep 30
+  done
 }
 
 log "start: waiting for sqla.done"
@@ -113,7 +186,12 @@ fi
 # 2. the dask window
 if [ ! -f $OV/dask3.done ] || { [ -f $OV/main.window ] && [ ! -f $OV/dask_window.done ]; }; then
   window_open "dask's 3 pairs alone on the main slice (user, 2026-12-07)"
-  until [ -f $OV/beside.end ]; do sleep 60; done   # B1 xarray stopped at its pair boundary (beside3.sh)
+  t1=$(date +%s); xl=0
+  until [ -f $OV/beside.end ]; do   # B1 xarray stopped at its pair boundary (beside3.sh)
+    sleep 60
+    [ $xl = 0 ] && [ $(( $(date +%s) - t1 )) -ge 5400 ] && { xl=1; say "MAIN WINDOW: B1 xarray has not stopped at its pair boundary after 90 min (no beside.end); not forced; waiting"; }
+  done
+  say "MAIN WINDOW: B1 xarray is stopped (beside.end; xarray ok rows $(okrows xarray) of 50)"
   sleep 20; rm -f $OV/b1-pause-xarray $OV/b1-pause-dask   # the beside guard's pause, if left
   if [ ! -f $OV/dask3.done ]; then
     log "2. dask: its 3 pairs run after sqlalchemy, alone on the main slice, 3 workers and 12 recording processes as its other 47"
@@ -124,8 +202,10 @@ if [ ! -f $OV/dask3.done ] || { [ -f $OV/main.window ] && [ ! -f $OV/dask_window
       for id in c68e71d204b3 bd14af0a9757 46751674abfc; do [ -d $W/dask/b1/$id ] && mv $W/dask/b1/$id $W/dask/b1/$id.superseded-20261203; done
       touch $OV/dask3.superseded
     fi
+    dask_relay & DR=$!
     bash $B/capped.sh b1 $HOME/proviso-logs/b1.log /usr/bin/env B1_WORKERS_dask=3 B1_VER=2.5.1 /bin/bash $B/b1run_v25.sh 50 dask
-    log "dask exit $?"; touch $OV/dask3.done
+    rc=$?; sleep 35; kill $DR 2>/dev/null
+    say "B1 DASK: the run ended (exit $rc); ok rows $(okrows dask) of 50"; touch $OV/dask3.done
   fi
   if [ -f $OV/xarray_beside.stopped ]; then
     log "2. B1 xarray not restarted: stopped after its first pair beside sqlalchemy ($(cat $OV/xarray_beside.stopped)); waits for the user"
