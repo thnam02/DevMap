@@ -1,0 +1,327 @@
+{
+ "id": "pytest-dev__pytest-11178::selftest/reversed-fix",
+ "instance": "pytest-dev__pytest-11178",
+ "repo": "pytest-dev__pytest",
+ "base_s": 113.8,
+ "base_tests": 3421,
+ "base_failing": 2,
+ "universe_def": "plain",
+ "universe_map_missing": 0,
+ "universe_map_missing_ids": [],
+ "universe": 3419,
+ "universe_s": 119.06,
+ "record_s": 69.9,
+ "testmon_record_s": 205.5,
+ "ekstap_init_s": 9.7,
+ "tdad_index_s": 3.5,
+ "tools_available": {
+  "testmon": true,
+  "namerts": true,
+  "tdad": true,
+  "ekstap": true
+ },
+ "base_commit_tree": "9fccea1b74a24c3c6fd3ad869d5415bff1145167",
+ "testmon_extra": [],
+ "dropped_reference_test_edits": [],
+ "A": {
+  "changed": [
+   "src/_pytest/python_api.py"
+  ],
+  "changed_src_py": 1,
+  "new_source_files": 0,
+  "edited_test_files": [],
+  "run_s": 112.5,
+  "outcomes": 3421,
+  "failing": [
+   "testing/python/approx.py::TestApprox::test_error_messages_native_dtypes"
+  ],
+  "flaky": [],
+  "flaky_at_base": [],
+  "new_tests_failing": 0,
+  "selections": {
+   "file": "b3-pytest-dev__pytest/b3/pytest-dev__pytest-11178/selftest-reversed-fix/A_selections.json",
+   "sha256": "525f82a9f7a58d16",
+   "tools": [
+    "ekstap",
+    "proviso",
+    "tdad",
+    "testmon",
+    "testmon_always_added",
+    "testmon_collect_errors",
+    "traditional"
+   ]
+  },
+  "sample_broken": {},
+  "ref": {
+   "exec": 190,
+   "func": 2
+  },
+  "ref_files": {
+   "exec": 24,
+   "func": 1
+  },
+  "tools": {
+   "run_all": {
+    "selected": 3419,
+    "files": 71,
+    "testr": 0.0,
+    "time_share": 1.0,
+    "test_s": 119.06,
+    "missed": [],
+    "skipped_exec": 0,
+    "skipped_exec_files": 0,
+    "skipped_func": 0,
+    "skipped_func_files": 0,
+    "missed_visible": []
+   },
+   "proviso": {
+    "selected": 192,
+    "files": 25,
+    "testr": 0.6479,
+    "time_share": 0.276,
+    "test_s": 32.86,
+    "missed": [],
+    "skipped_exec": 0,
+    "skipped_exec_files": 0,
+    "skipped_func": 0,
+    "skipped_func_files": 0,
+    "full": false,
+    "reason": null,
+    "selection_cold_s": 0.43,
+    "selection_s": 0.44,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "missed_visible": []
+   },
+   "traditional": {
+    "selected": 190,
+    "files": 24,
+    "testr": 0.662,
+    "time_share": 0.2758,
+    "test_s": 32.83,
+    "missed": [],
+    "skipped_exec": 0,
+    "skipped_exec_files": 0,
+    "skipped_func": 0,
+    "skipped_func_files": 0,
+    "full": false,
+    "reason": null,
+    "missed_visible": []
+   },
+   "testmon": {
+    "selected": 2,
+    "files": 1,
+    "testr": 0.9859,
+    "time_share": 0.0,
+    "test_s": 0.0,
+    "missed": [],
+    "skipped_exec": 188,
+    "skipped_exec_files": 23,
+    "skipped_func": 0,
+    "skipped_func_files": 0,
+    "selection_s": 0.58,
+    "collect_errors": [],
+    "status": {
+     "message": "testmon: ",
+     "select": true,
+     "collect": true
+    },
+    "missed_visible": []
+   },
+   "namerts": {
+    "error": "RuntimeError('NameRTS\\'s own test run recorded nothing (dynamic_deps empty): ed files] taken: 00:00:00\\n[EkstaziP] Tests to run: 62/62\\n[Loading caches] taken: 00:00:00\\n[Parsing .pyc files] taken: 00:00:02\\n[Dumping caches and preparing] taken: 00:00:00\\n[Find changed elements] taken: 00:00:00\\n[Na"
+   },
+   "tdad": {
+    "selected": 59,
+    "files": 1,
+    "testr": 0.9859,
+    "time_share": 0.0003,
+    "test_s": 0.03,
+    "missed": [],
+    "skipped_exec": 188,
+    "skipped_exec_files": 23,
+    "skipped_func": 0,
+    "skipped_func_files": 0,
+    "selection_s": 1.09,
+    "missed_visible": []
+   },
+   "ekstap": {
+    "selected": 2816,
+    "files": 62,
+    "testr": 0.1408,
+    "time_share": 0.8069,
+    "test_s": 96.08,
+    "missed": [
+     "testing/python/approx.py::TestApprox::test_error_messages_native_dtypes"
+    ],
+    "skipped_exec": 19,
+    "skipped_exec_files": 4,
+    "skipped_func": 2,
+    "skipped_func_files": 1,
+    "selection_s": 1.22,
+    "missed_visible": [
+     "testing/python/approx.py::TestApprox::test_error_messages_native_dtypes"
+    ]
+   }
+  },
+  "visible_rule": {
+   "rule": "visible/2026-12-03"
+  }
+ },
+ "reproduced": true,
+ "b3": {
+  "run_all": {
+   "pct_tests": 100.0,
+   "pct_time": 100.0,
+   "all_broken_selected": true,
+   "any_broken_selected": true,
+   "none_broken_selected": false,
+   "e2e_pct": 100.0
+  },
+  "proviso": {
+   "pct_tests": 5.62,
+   "pct_time": 27.6,
+   "all_broken_selected": true,
+   "any_broken_selected": true,
+   "none_broken_selected": false,
+   "e2e_pct": 27.97,
+   "e2e_cold_pct": 27.96
+  },
+  "traditional": {
+   "pct_tests": 5.56,
+   "pct_time": 27.58,
+   "all_broken_selected": true,
+   "any_broken_selected": true,
+   "none_broken_selected": false,
+   "e2e_pct": 27.57
+  },
+  "testmon": {
+   "pct_tests": 0.06,
+   "pct_time": 0.0,
+   "all_broken_selected": true,
+   "any_broken_selected": true,
+   "none_broken_selected": false,
+   "e2e_pct": 0.49
+  },
+  "tdad": {
+   "pct_tests": 1.73,
+   "pct_time": 0.03,
+   "all_broken_selected": true,
+   "any_broken_selected": true,
+   "none_broken_selected": false,
+   "e2e_pct": 0.94
+  },
+  "ekstap": {
+   "pct_tests": 82.36,
+   "pct_time": 80.69,
+   "all_broken_selected": false,
+   "any_broken_selected": false,
+   "none_broken_selected": true,
+   "e2e_pct": 81.72
+  }
+ },
+ "secs": 535.2,
+ "steps": {
+  "plain run (base)": {
+   "s": 113.8,
+   "calls": 1,
+   "pss_peak_mb": 277,
+   "cgroup_peak_mb": 358
+  },
+  "recording (ValueRTS map)": {
+   "s": 69.9,
+   "calls": 1,
+   "pss_peak_mb": 373,
+   "cgroup_peak_mb": 679
+  },
+  "testmon set-up (recording)": {
+   "s": 205.5,
+   "calls": 1,
+   "pss_peak_mb": 1026,
+   "cgroup_peak_mb": 1398
+  },
+  "NameRTS set-up": {
+   "s": 8.4,
+   "calls": 1,
+   "pss_peak_mb": 529,
+   "cgroup_peak_mb": 918
+  },
+  "NameRTS init": {
+   "s": 8.4,
+   "calls": 1,
+   "pss_peak_mb": 529,
+   "cgroup_peak_mb": 918
+  },
+  "EkstaP set-up": {
+   "s": 9.7,
+   "calls": 1,
+   "pss_peak_mb": 549,
+   "cgroup_peak_mb": 956
+  },
+  "TDAD index": {
+   "s": 3.5,
+   "calls": 1,
+   "pss_peak_mb": 541,
+   "cgroup_peak_mb": 1043
+  },
+  "apply patch": {
+   "s": 0.0,
+   "calls": 1,
+   "pss_peak_mb": 693,
+   "cgroup_peak_mb": 1282
+  },
+  "traditional select": {
+   "s": 2.2,
+   "calls": 2,
+   "pss_peak_mb": 831,
+   "cgroup_peak_mb": 1420
+  },
+  "ValueRTS select": {
+   "s": 0.9,
+   "calls": 1,
+   "pss_peak_mb": 832,
+   "cgroup_peak_mb": 1423
+  },
+  "testmon select": {
+   "s": 0.6,
+   "calls": 1,
+   "pss_peak_mb": 557,
+   "cgroup_peak_mb": 1145
+  },
+  "TDAD select": {
+   "s": 1.1,
+   "calls": 1,
+   "pss_peak_mb": 723,
+   "cgroup_peak_mb": 1232
+  },
+  "EkstaP select": {
+   "s": 1.2,
+   "calls": 1,
+   "pss_peak_mb": 814,
+   "cgroup_peak_mb": 1393
+  },
+  "full run (ground truth)": {
+   "s": 112.5,
+   "calls": 1,
+   "pss_peak_mb": 900,
+   "cgroup_peak_mb": 1544
+  },
+  "reruns (confirm, 3 after the patch and 3 at the base)": {
+   "s": 3.8,
+   "calls": 1,
+   "pss_peak_mb": 758,
+   "cgroup_peak_mb": 1425
+  }
+ },
+ "proviso": {
+  "version": "2.5.1",
+  "commit": "6de5486a11ba",
+  "tag": "proviso-v2.5.1",
+  "src_dirty": false
+ },
+ "env_lock": {
+  "env": "pytest-dev__pytest__8.0",
+  "lock_wait_s": 0.0,
+  "busy_wait_s": 0.0
+ }
+}
