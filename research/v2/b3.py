@@ -441,12 +441,24 @@ def setup_instance(x, i, with_fix=False):
     record_s = round(time.time() - t, 1)
     universe, missing = b1.universe_at(cov, base, base_fail, "plain")
     avail = b1.tools_available()
+    # (2026-12-06) B1b's file-list adjustment for NameRTS and EkstaP (namerts_rerun.py, option a; TOOL_ADJUSTMENTS.md):
+    # the test files that fail to collect at the base are left out of their test list (NAMERTS_EXCLUDE, read by
+    # namerts_driver.py), because both run `xargs -a tests_to_run.txt pytest`, which stops the whole run at the first
+    # file that fails to collect (e.g. sphinx's tests/test_util_inspect.py: `import _testcapi`, absent from this Python).
+    # B1b applied it by rerunning the entries interrupted at collection; B3 applies it from the start, for the
+    # instance's set-up and every case's selection. A file that collects at the base is never left out.
+    excl = sorted(n for n, (ok_, _) in base.items() if "::" not in n and not ok_)
+    if excl:
+        os.environ["NAMERTS_EXCLUDE"] = ",".join(excl)
+    else:
+        os.environ.pop("NAMERTS_EXCLUDE", None)
     assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, b1b.side_tree(tree, f))
     row = {**inst, "base_s": base_s, "base_tests": len(base), "base_failing": len(base_fail),
            "universe_def": "plain", "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "universe": len(universe), "universe_s": round(sum(plain.get(n, 0) for n in universe), 2),
            "record_s": record_s, **asset_s, "tools_available": avail, "base_commit_tree": f,
-           "testmon_extra": PL.CFG.get("testmon_extra") or []}
+           "testmon_extra": PL.CFG.get("testmon_extra") or [],
+           "tools_excluded_files": excl[:20], "tools_excluded_files_n": len(excl)}
     if retried:
         row["plain_run_retried"] = retried
     if PL.LAST_STALLS[0]:
