@@ -76,7 +76,7 @@ window_open() {
         systemctl --user freeze $u && echo $u >> $OV/main.window.frozen && log "window: side unit $u frozen"
       else busy="$busy side unit $u;"; fi
     done
-    u=$(active 'b1h' 'b3' 'b3-w*' | tr '\n' ' ')
+    u=$(active 'b1h.service' 'b3.service' 'b3-w*.service' | tr '\n' ' ')
     [ -n "$u" ] && ! idle60 $u && busy="$busy at work: $u;"
     [ -z "$busy" ] && break
     k=$((k + 1)); [ $((k % 15)) = 1 ] && log "window ($what): waiting for:$busy"
