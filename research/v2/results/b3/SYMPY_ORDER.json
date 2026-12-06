@@ -1,0 +1,519 @@
+{
+ "rule": "sympy instances in the sample's stored (seeded) order; run until B3_DEADLINE 2026-12-18T00:00:00Z, then stopped at an instance boundary; no instance skipped or reordered by result (user, 2026-12-06)",
+ "deadline": "2026-12-18T00:00:00Z",
+ "instances": 53,
+ "cases": 140,
+ "order": [
+  {
+   "rank": 0,
+   "instance": "sympy__sympy-22005",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-22005::test/20240620_sweagent_claude3.5sonnet"
+   ]
+  },
+  {
+   "rank": 1,
+   "instance": "sympy__sympy-21313",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21313::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 2,
+   "instance": "sympy__sympy-24152",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet",
+    "sympy__sympy-24152::lite/20250515_codartai",
+    "sympy__sympy-24152::lite/20250214_agentless_lite_o3_mini"
+   ]
+  },
+  {
+   "rank": 3,
+   "instance": "sympy__sympy-20916",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507"
+   ]
+  },
+  {
+   "rank": 4,
+   "instance": "sympy__sympy-21055",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-21055::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+    "sympy__sympy-21055::lite/20241016_IBM-SWE-1.0"
+   ]
+  },
+  {
+   "rank": 5,
+   "instance": "sympy__sympy-21627",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21627::lite/20250104_patched_codes_claude-3.5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 6,
+   "instance": "sympy__sympy-20801",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-20801::verified/20250520_openhands_devstral_small",
+    "sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B",
+    "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
+    "sympy__sympy-20801::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+    "sympy__sympy-20801::verified/20241120_artemis_agent"
+   ]
+  },
+  {
+   "rank": 7,
+   "instance": "sympy__sympy-21271",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21271::test/20240820_honeycomb",
+    "sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219"
+   ]
+  },
+  {
+   "rank": 8,
+   "instance": "sympy__sympy-23117",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+    "sympy__sympy-23117::test/20240620_sweagent_claude3.5sonnet"
+   ]
+  },
+  {
+   "rank": 9,
+   "instance": "sympy__sympy-20741",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-20741::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet"
+   ]
+  },
+  {
+   "rank": 10,
+   "instance": "sympy__sympy-21567",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21567::test/20240728_sweagent_gpt4o",
+    "sympy__sympy-21567::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 11,
+   "instance": "sympy__sympy-22773",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-22773::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 12,
+   "instance": "sympy__sympy-21370",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sympy__sympy-21370::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 13,
+   "instance": "sympy__sympy-21596",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21596::verified/20241023_emergent",
+    "sympy__sympy-21596::verified/20240924_solver",
+    "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5",
+    "sympy__sympy-21596::verified/20241125_marscode-agent-dev",
+    "sympy__sympy-21596::verified/20241030_nfactorial"
+   ]
+  },
+  {
+   "rank": 14,
+   "instance": "sympy__sympy-22236",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22236::test/20240820_honeycomb",
+    "sympy__sympy-22236::test/20250605_atlassian-rovo-dev"
+   ]
+  },
+  {
+   "rank": 15,
+   "instance": "sympy__sympy-24539",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24539::verified/20240728_sweagent_gpt4o",
+    "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct"
+   ]
+  },
+  {
+   "rank": 16,
+   "instance": "sympy__sympy-24909",
+   "version": "1.13",
+   "cases": [
+    "sympy__sympy-24909::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 17,
+   "instance": "sympy__sympy-22840",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22840::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+    "sympy__sympy-22840::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+    "sympy__sympy-22840::lite/20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+    "sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 18,
+   "instance": "sympy__sympy-24213",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o",
+    "sympy__sympy-24213::lite/20240728_sweagent_gpt4o",
+    "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0",
+    "sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o"
+   ]
+  },
+  {
+   "rank": 19,
+   "instance": "sympy__sympy-24562",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24562::verified/20250807_mini-v1.7.0_gpt-5-nano",
+    "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+    "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24",
+    "sympy__sympy-24562::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "sympy__sympy-24562::verified/20250806_SWE-Exp_DeepSeek-V3"
+   ]
+  },
+  {
+   "rank": 20,
+   "instance": "sympy__sympy-22456",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o",
+    "sympy__sympy-22456::verified/20240612_MASAI_gpt4o",
+    "sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet",
+    "sympy__sympy-22456::verified/20250522_tools_claude-4-opus",
+    "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini"
+   ]
+  },
+  {
+   "rank": 21,
+   "instance": "sympy__sympy-23296",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23296::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-23296::test/20240620_sweagent_claude3.5sonnet"
+   ]
+  },
+  {
+   "rank": 22,
+   "instance": "sympy__sympy-21432",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21432::test/20250227_sweagent-claude-3-7-20250219",
+    "sympy__sympy-21432::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 23,
+   "instance": "sympy__sympy-21101",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-21101::test/20240728_sweagent_gpt4o",
+    "sympy__sympy-21101::test/20250227_sweagent-claude-3-7-20250219",
+    "sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-21101::test/20240820_honeycomb",
+    "sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev"
+   ]
+  },
+  {
+   "rank": 24,
+   "instance": "sympy__sympy-23808",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219",
+    "sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev"
+   ]
+  },
+  {
+   "rank": 25,
+   "instance": "sympy__sympy-24066",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24066::verified/20250527_amazon.nova-premier-v1.0",
+    "sympy__sympy-24066::verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+    "sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022",
+    "sympy__sympy-24066::lite/20240811_gru",
+    "sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct"
+   ]
+  },
+  {
+   "rank": 26,
+   "instance": "sympy__sympy-22714",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+    "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet",
+    "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0",
+    "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 27,
+   "instance": "sympy__sympy-21171",
+   "version": "1.8",
+   "cases": [
+    "sympy__sympy-21171::lite/20240829_Isoform",
+    "sympy__sympy-21171::lite/20241111_codeshelltester_gpt4o"
+   ]
+  },
+  {
+   "rank": 28,
+   "instance": "sympy__sympy-22914",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "sympy__sympy-22914::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "sympy__sympy-22914::verified/20241001_nfactorial"
+   ]
+  },
+  {
+   "rank": 29,
+   "instance": "sympy__sympy-21436",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 30,
+   "instance": "sympy__sympy-21930",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21930::verified/20241212_epam-ai-run-claude-3-5-sonnet",
+    "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+    "sympy__sympy-21930::verified/20250520_openhands_devstral_small",
+    "sympy__sympy-21930::verified/20241120_artemis_agent"
+   ]
+  },
+  {
+   "rank": 31,
+   "instance": "sympy__sympy-21614",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o"
+   ]
+  },
+  {
+   "rank": 32,
+   "instance": "sympy__sympy-21586",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21586::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-21586::test/20240728_sweagent_gpt4o",
+    "sympy__sympy-21586::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 33,
+   "instance": "sympy__sympy-23262",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23262::verified/20250616_Skywork-SWE-32B",
+    "sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b",
+    "sympy__sympy-23262::verified/20250120_Bracket",
+    "sympy__sympy-23262::verified/20241105_nfactorial",
+    "sympy__sympy-23262::verified/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 34,
+   "instance": "sympy__sympy-24661",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1",
+    "sympy__sympy-24661::verified/20250806_SWE-Exp_DeepSeek-V3",
+    "sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental",
+    "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet"
+   ]
+  },
+  {
+   "rank": 35,
+   "instance": "sympy__sympy-23950",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-23950::verified/20240820_epam-ai-run-gpt-4o",
+    "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b"
+   ]
+  },
+  {
+   "rank": 36,
+   "instance": "sympy__sympy-23534",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+    "sympy__sympy-23534::test/20240728_sweagent_gpt4o",
+    "sympy__sympy-23534::verified/20241023_emergent",
+    "sympy__sympy-23534::verified/20240920_solver"
+   ]
+  },
+  {
+   "rank": 37,
+   "instance": "sympy__sympy-22706",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22706::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 38,
+   "instance": "sympy__sympy-22080",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev",
+    "sympy__sympy-22080::verified/20251110_frogboss-32b",
+    "sympy__sympy-22080::verified/20250930_zai_glm4-6",
+    "sympy__sympy-22080::verified/20240728_sweagent_gpt4o",
+    "sympy__sympy-22080::verified/20250807_mini-v1.7.0_gpt-5-nano"
+   ]
+  },
+  {
+   "rank": 39,
+   "instance": "sympy__sympy-22402",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 40,
+   "instance": "sympy__sympy-21847",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21847::verified/20250807_mini-v1.7.0_gpt-oss-120b"
+   ]
+  },
+  {
+   "rank": 41,
+   "instance": "sympy__sympy-24723",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24723::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 42,
+   "instance": "sympy__sympy-22740",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22740::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 43,
+   "instance": "sympy__sympy-23413",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23413::test/20240820_honeycomb",
+    "sympy__sympy-23413::verified/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 44,
+   "instance": "sympy__sympy-21286",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21286::test/20240620_sweagent_claude3.5sonnet",
+    "sympy__sympy-21286::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sympy__sympy-21286::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 45,
+   "instance": "sympy__sympy-21379",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+    "sympy__sympy-21379::verified/20251209_mini-v1.17.2_devstral-small-2512",
+    "sympy__sympy-21379::lite/20240806_SuperCoder2.0",
+    "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o"
+   ]
+  },
+  {
+   "rank": 46,
+   "instance": "sympy__sympy-22098",
+   "version": "1.10",
+   "cases": [
+    "sympy__sympy-22098::test/20240820_honeycomb"
+   ]
+  },
+  {
+   "rank": 47,
+   "instance": "sympy__sympy-23191",
+   "version": "1.11",
+   "cases": [
+    "sympy__sympy-23191::lite/20240908_infant_gpt4o",
+    "sympy__sympy-23191::test/20240820_honeycomb",
+    "sympy__sympy-23191::lite/20241207_kodu_sonnet_v1"
+   ]
+  },
+  {
+   "rank": 48,
+   "instance": "sympy__sympy-24443",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24443::verified/20250726_mini-v1.0.0_gemini-2.5-pro"
+   ]
+  },
+  {
+   "rank": 49,
+   "instance": "sympy__sympy-24370",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-24370::test/20240728_sweagent_gpt4o"
+   ]
+  },
+  {
+   "rank": 50,
+   "instance": "sympy__sympy-21952",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21952::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 51,
+   "instance": "sympy__sympy-21932",
+   "version": "1.9",
+   "cases": [
+    "sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet",
+    "sympy__sympy-21932::test/20240728_sweagent_gpt4o",
+    "sympy__sympy-21932::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sympy__sympy-21932::test/20240820_honeycomb",
+    "sympy__sympy-21932::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022"
+   ]
+  },
+  {
+   "rank": 52,
+   "instance": "sympy__sympy-23824",
+   "version": "1.12",
+   "cases": [
+    "sympy__sympy-23824::verified/20241001_nfactorial"
+   ]
+  }
+ ]
+}
