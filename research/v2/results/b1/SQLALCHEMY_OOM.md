@@ -1,6 +1,6 @@
 # B1 sqlalchemy: out of memory, and the recording's memory per pair
 
-Written 2026-12-06 06:02Z by `research/v2/sqla_oom.py`.
+Written 2026-12-06 06:07Z by `research/v2/sqla_oom.py`.
 
 ## The event (2026-12-02)
 
@@ -163,5 +163,5 @@ Rows written before the per-pair counters existed: 19. Per pair: not recoverable
 
 What can be recovered (read 2026-12-06T06:02:35Z): unit b1's current run, started Sat 2026-12-05 19:48:48 UTC, had swapped in 883,946 pages (3.37 GB), 326,558 major faults, and a memory stall of 1.3 s (some) / 1.3 s (full) in all; swap in use then 42 MB. Rows logged in that run (4): rank 15 7b95e267c8 (2026-12-05T22:15:58Z), rank 16 ebce1a5165 (2026-12-06T00:41:24Z), rank 17 f26a7c27ed (2026-12-06T03:00:14Z), rank 18 fe060eb8c4 (2026-12-06T05:25:54Z). Rows from earlier runs of unit b1 have no counters at all. The machine since boot (2026-12-05T17:13:46Z): 1,582,074 pages swapped in.
 
-So the absolute times of these rows may include swap waits, but by how much per pair is not known; the stall total of the whole run is small against its length. Shares from one plain run are kept.
+By the flag rule (full stall above 1% of the pair time; swap-ins are information only) none of these rows can have been under memory pressure: the whole run's full stall, 1.3 s, is far below 1% of a single pair. Shares from one plain run are kept.
 
