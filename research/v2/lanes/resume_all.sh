@@ -114,6 +114,7 @@ tsess recwatch "cd /home/thnam/proviso-dev && RESCORE_RESULTS=/home/thnam/provis
 tsess progress "bash ~/proviso-logs/bin/progress_loop.sh >> ~/proviso-logs/progress.log 2>&1"
 tsess heartbeat "bash ~/proviso-logs/bin/heartbeat.sh >> ~/proviso-logs/heartbeat.log 2>&1"
 tsess mempressure "cd ~/proviso-dev/research/v2 && PROVISO_WORK=$HOME/proviso-work/v2 python3 -u mempressure.py watch >> ~/proviso-logs/mempressure.log 2>&1"   # (user, 2026-12-06) memory-pressure marking
+tsess lanes-sync "bash ~/proviso-logs/bin/lanes_sync.sh >> ~/proviso-logs/lanes_sync.log 2>&1"   # (user, 2026-12-06) research/v2/lanes/ in step
 [ -f $HOME/proviso-work/v2/overnight/b3.done ] || tsess b3-start "python3 -u ~/proviso-logs/bin/b3_start.py >> ~/proviso-logs/b3_start.log 2>&1"   # (user, 2026-12-06) B3 lane: workers by the fit rule
 [ -f $HOME/proviso-work/v2/overnight/b3.done ] || tsess b3-daily "bash ~/proviso-logs/bin/b3_daily.sh >> ~/proviso-logs/b3_daily.log 2>&1"   # (user, 2026-12-06) B3 line for the morning report
 tsess b1 "tail -f ~/proviso-logs/b1.log"
