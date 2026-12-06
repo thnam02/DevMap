@@ -350,3 +350,57 @@ is not built yet. Its evaluation, `swe_eval.py`, installs each instance's tree b
 - the map recording and the test runs also put the tree first on PYTHONPATH.
 
 So B3, like B1b, does not depend on an environment's between-run state.
+
+
+## Network: held-out projects offline, B1 online (2026-12-06, user)
+
+**Held-out projects.** From 2026-12-06 every held-out project except networkx runs its suite and every tool offline:
+in a network namespace with loopback only, exactly as the selection probe's offline runs
+(`unshare -rn sh -c 'ip link set lo up && exec "$@"'`, as `heldout_select.py` and `heldout_precheck.py` run it).
+`research/v2/heldout_b1.py` (960ebbe) first clones the project and fetches the pairs' commits online, then starts the
+run again inside the namespace. Every row run this way carries `"network": {"mode": "offline", ...}`. The environment
+build (`heldout_b1.py env`) and the report step stay online.
+
+- **Reason:** boto3's suite at its newest qualifying commit takes 2,708 s online and 556 s offline, with identical
+  outcomes, test by test (1,627 tests: 1,515 passed, 37 failed, 52 errors, 23 skipped, in both runs; the selection
+  probe's C4 runs, 2026-12-02). Online, every boto3 check pair timed out at the parent (about 1,700 s each,
+  2026-12-06 03:42Z). Each held-out project was accepted on its offline suite (C3, C6 and C7 were measured offline).
+- **Decided before any tool's result on boto3 existed:** the three online check pairs stopped at the plain run, so no
+  tool ran on boto3. Those rows are kept as `results/heldout/check/b1/boto3/online-20261206-rows.w0.jsonl`.
+- **networkx** ran online, before this rule, and its rows stay.
+- **Before each project's timed run:** `research/v2/heldout_offline_confirm.py` checks the project's offline check pair
+  (`results/heldout/OFFLINE_CONFIRM_<PROJECT>.md`): every tool ran to the end offline. It also compares the plain
+  run's failing tests with the probe's offline run, a pass condition when the check pair is the probe's commit
+  (boto3's is).
+- **C4, test by test** (the probe's online and offline runs at the newest qualifying commit):
+
+| Project | Outcomes online and offline |
+|---|---|
+| networkx, boto3, packaging, s3transfer | identical for every test |
+| urllib3 | 32 of 3,047 tests pass online and skip themselves offline (27: "Can't run the test because the network is unreachable"; 5: "Can't resolve localhost.") |
+| fsspec | 1 of 3,753 tests passes online and fails offline: `test_reference::test_async_cat_file_ranges` (`ReferenceNotReachable`, fetching an https target on S3). C4 did not count it as a network error, so fsspec passed C4 |
+
+**B1 development projects** (loguru, pvlib, seaborn, sphinx, sympy, dask, xarray, datasette, pygments, sqlglot,
+sqlalchemy, pylint) ran online. Two of them have tests that wait on the network during the plain run:
+
+| Project | Tests that use the network and ran online | Their call-phase time per plain run | Suite (universe_s, median) |
+|---|---|---|---|
+| seaborn | 4 tests in `tests/test_utils.py` download from github.com/mwaskom/seaborn-data: `test_load_cached_datasets`, `test_load_datasets`, `test_get_dataset_names`, `test_load_dataset_string_error`. They pass in all 50 stored plain runs. Their `_network` decorator skips them when offline | about 19 s (medians 11.2, 7.0, 0.4 and 0.4 s) | 262 s |
+| dask | 9 tests marked `network`: the ORC tests in `dataframe/io/tests/test_orc.py` and `bytes/tests/test_http.py::test_parquet[pyarrow]`, `test_read_csv` and `test_bag`. Their data comes from GitHub; the ORC file is downloaded by a module-scoped fixture. `test_http.py::test_bag` fails at every parent, so it is outside the universe | about 10 s in the call phase. The fixture's download is set-up time, which the outcomes plugin does not record | 810 s |
+
+The others:
+- **pvlib:** 88 tests are marked `remote_data`; pytest-remotedata, one of pvlib's test dependencies, skips them
+  without `--remote-data`. None ran.
+- **xarray:** 6 tests or classes are marked `network`; xarray's conftest skips them without `--run-network-tests`.
+  None ran.
+- **sphinx and datasette:** they start local servers and connect on loopback only.
+- **loguru, sympy, pygments, sqlglot, sqlalchemy, pylint:** no network use found. pylint's matches are functional-test
+  input files that pylint lints and never runs.
+
+Method:
+- A scan of each project's test files and conftests at its clone's HEAD for network markers and network calls
+  (`urlopen`, `requests`, `socket.create_connection`, `http.client`, `aiohttp`, `httpx`, `pooch`, `s3fs` and similar).
+- Then the marked tests' outcomes and call times in every stored B1 plain run (`base_outcomes.json`).
+- A test that reaches the network with no marker and none of these calls would not be found.
+
+No B1 row changes. Their times include these tests' waits on the network, as the suite ran then.
