@@ -16,6 +16,14 @@ Per project (rules, not choices per project):
             itself installed editable from b1-env-src (a checkout at the newest commit that never moves; the pair trees
             come first on PYTHONPATH). What the tools changed against the frozen pins is recorded in b1-env.json.
 
+Network (2026-12-06, user): every held-out project but networkx runs its suite and every tool offline, in a network
+namespace with loopback only, exactly as the selection probe's offline runs (heldout_select.py _run_suite:
+`unshare -rn sh -c 'ip link set lo up && exec "$@"'`). Each was accepted on its offline suite (criterion C4 showed the
+same outcomes online and offline); boto3's online suite takes 2,708 s against 556 s offline. Decided before any tool's
+result on boto3 existed. The run and nochange modes first clone the project and fetch the pairs' commits online, then
+start again inside the namespace (HELDOUT_NETNS=1); env and checks-write stay online. networkx's rows ran online
+(before the rule) and stay. Every row run under the rule carries "network".
+
 Check mode (HELDOUT_CHECK=1): the networkx checks before the held-out runs (SELECTION.md: the no-change check and the
 "every tool ran" check). Work under <PROVISO_WORK>/heldout/check, rows under results/heldout/check/b1, so the timed
 run on the main slice later reuses nothing (no map, no tree) from the checks.
@@ -47,6 +55,9 @@ TOOLS = ["pytest-testmon==2.2.0", "coverage==7.10.7", "execnet==2.1.1"]
 # networkx itself keeps its own editable install (TDAD then imports the networkx under test's newest commit)
 TDAD_DEPS = ["neo4j==6.4.1", "pydantic-settings==2.16.3", "networkx==3.5"]
 SIX = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad"]
+# (2026-12-06, user) projects whose suite and tools run online; every other held-out project runs offline
+ONLINE = {"networkx"}
+NETNS = ["unshare", "-rn", "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]   # = heldout_select.py _run_suite
 
 
 def _sel():
@@ -181,10 +192,16 @@ def register():
                 if nr_n == 1 else "NameRTS's own isolation mode (pool: min(n, test files))")}
     orig_run_nr = b1.run_pair
 
+    net = ({"mode": "offline", "command": " ".join(NETNS[:4]) + " '" + NETNS[4] + "'",
+            "why": "the project was accepted on its offline suite (criterion C4: same outcomes online and offline); "
+                   "user, 2026-12-06"} if os.environ.get("HELDOUT_NETNS") == "1" else None)
+
     def run_pair_nr(p, c, info, i):
         r = orig_run_nr(p, c, info, i)
         if isinstance(r, dict):
             r["namerts_mode"] = nr_mode
+            if net:
+                r["network"] = net
         return r
 
     b1.run_pair = run_pair_nr
@@ -350,6 +367,20 @@ def checks_write(name):
     print("written", out)
 
 
+def _offline(name, limit, b1=None):
+    """(2026-12-06, user) for every project but networkx: clone the project and fetch the pairs' commits online
+    (b1.candidates), then start this same command again inside a network namespace with loopback only."""
+    if name in ONLINE or os.environ.get("HELDOUT_NETNS") == "1":
+        return
+    b1 = b1 or register()
+    b1.use(name)
+    b1.candidates(limit)
+    print(f"heldout_b1: {name} runs offline (network namespace, loopback only)", flush=True)
+    sys.stderr.flush()
+    os.environ["HELDOUT_NETNS"] = "1"
+    os.execvp(NETNS[0], NETNS + [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -368,6 +399,7 @@ def main():
     if a[0] == "nochange":
         if not CHECK:
             sys.exit("nochange runs in check mode (HELDOUT_CHECK=1)")
+        _offline(a[1], 50)
         import v251_eval as V   # first: its import of rescore_v232 sets b1.OUT to results/b1, which register() resets
         register()
         return V.nochange(V.NEW, a[1])
@@ -387,6 +419,7 @@ def main():
             w = int(next(it))
         else:
             rest.append(x)
+    _offline(rest[0], int(rest[1]) if len(rest) > 1 else 50, b1)
     b1.main_project(rest[0], int(rest[1]) if len(rest) > 1 else 50, w)
 
 
