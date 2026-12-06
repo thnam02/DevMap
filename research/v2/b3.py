@@ -45,8 +45,9 @@ Adjustments for other tools as B1b (results/TOOL_ADJUSTMENTS.md):
 The inclusion rule is B1b's (b1b.inclusion, per instance).
 
 Lane rules (user, 2026-12-06), applied between cases:
-  - pause while the lanes together (app.slice + app-side.slice, page cache included) are above 19 GB; resume below
-    17 GB; a pause of more than 30 minutes stops B3 (overnight/b3.stopped, with the reason);
+  - pause between cases while MemAvailable is below 5 GB; resume when it is above 7 GB (user, 2026-12-06: MemAvailable,
+    as the side lanes' guard, so reclaimable page cache does not count as used); a pause of more than 30 minutes stops
+    B3 (overnight/b3.stopped, with the reason);
   - a kill for memory in another lane (memory.events oom_kill of b1, b1x, b1h, b1h-chk or a side unit) stops B3;
   - a case during which the kernel killed a process of B3's own unit for memory is never recorded as a result: it is
     logged in killed.jsonl and retried once, after the other cases; killed twice, it stays in killed.jsonl only;
@@ -104,7 +105,7 @@ SUITE_LIMIT = {"sympy__sympy": 3600}
 DEFAULT_LIMIT = 1800
 NOT_RUNNABLE = {("pylint-dev__pylint", "3.0"): b1b._PYLINT30}
 TESTMON_M = {("pylint-dev__pylint", v) for v in ("2.8", "2.9", "2.10", "2.11")}
-PAUSE_ABOVE_MB, RESUME_BELOW_MB, PAUSE_LIMIT_S = 19 * 1024, 17 * 1024, 1800
+PAUSE_BELOW_AVAIL_MB, RESUME_ABOVE_AVAIL_MB, PAUSE_LIMIT_S = 5 * 1024, 7 * 1024, 1800   # MemAvailable (user, 2026-12-06)
 OTHER_UNITS = ["b1", "b1x", "b1h", "b1h-chk"]
 TOOLS = ["run_all", "proviso", "traditional", "testmon", "namerts", "ekstap", "tdad"]
 
@@ -301,6 +302,13 @@ def instrument():
 
 # --------------------------------------------------------------------------------------------- guard
 
+def mem_available_mb():
+    for line in open("/proc/meminfo"):
+        if line.startswith("MemAvailable:"):
+            return int(line.split()[1]) // 1024
+    return 0
+
+
 def lanes_mb():
     base = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service"
     return sum(_read_int(os.path.join(base, s, "memory.current")) for s in ("app.slice", "app-side.slice")) // 1048576
@@ -330,6 +338,7 @@ def other_ooms():
 
 class Guard:
     def __init__(self):
+        self.pauses = 0
         self.base = other_ooms()
         self.paused_s = 0.0
 
@@ -359,19 +368,21 @@ class Guard:
             return False
         while os.path.exists(os.path.join(OV, "b3.pause")):
             time.sleep(30)
-        mb = lanes_mb()
-        if mb > PAUSE_ABOVE_MB:
+        av = mem_available_mb()
+        if av < PAUSE_BELOW_AVAIL_MB:
             t = time.time()
-            say(f"B3 GUARD: paused between cases, the lanes use {mb} MB (> {PAUSE_ABOVE_MB} MB, page cache included)")
-            while mb >= RESUME_BELOW_MB:
+            self.pauses += 1
+            say(f"B3 GUARD: paused between cases, MemAvailable {av} MB (< {PAUSE_BELOW_AVAIL_MB} MB; the lanes' "
+                f"memory.current {lanes_mb()} MB with page cache)")
+            while av <= RESUME_ABOVE_AVAIL_MB:
                 if time.time() - t > PAUSE_LIMIT_S:
                     self.stop(f"the memory guard paused B3 for over {PAUSE_LIMIT_S // 60} minutes "
-                              f"(the lanes use {mb} MB)")
+                              f"(MemAvailable {av} MB)")
                     return False
                 time.sleep(20)
-                mb = lanes_mb()
+                av = mem_available_mb()
             self.paused_s += time.time() - t
-            say(f"B3 GUARD: resumed after {round(time.time() - t)} s (the lanes use {mb} MB)")
+            say(f"B3 GUARD: resumed after {round(time.time() - t)} s (MemAvailable {av} MB > {RESUME_ABOVE_AVAIL_MB} MB)")
             kills = self.new_kills()
             if kills:
                 self.stop("another lane lost processes to memory (" + "; ".join(kills) + ")")
@@ -812,7 +823,7 @@ def run(i=0):
     plan = [(x, cs) for x, cs in cases(limit) if not only or any(c["id"] in only for c in cs)]
     retry = []
     for attempt in (1, 2):
-      todo = plan if attempt == 1 else retry
+      todo = plan   # attempt 2: every case killed once (in this run or by a worker that died) and not yet done
       while todo:
         deferred = []
         for x, cs in todo:
@@ -961,7 +972,7 @@ def run(i=0):
         if deferred and len(deferred) == len(todo):
             time.sleep(60)   # every instance left waits for a busy environment
         todo = deferred
-    log(f"B3 run done (guard pauses {round(guard.paused_s)} s)")
+    log(f"B3 run done (guard pauses {guard.pauses}, {round(guard.paused_s)} s)")
     return 0
 
 
