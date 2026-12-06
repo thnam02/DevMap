@@ -1,0 +1,2849 @@
+{
+ "project": "pvlib",
+ "setting": {
+  "NAMERTS_INSTR_BLACKLIST": "spa.py"
+ },
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/pvlib/bin/python",
+ "pairs": {
+  "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 0,
+   "as_is_check": {
+    "S": {
+     "reproduced": true,
+     "selected": 159,
+     "files": 1,
+     "missed": []
+    },
+    "F": {
+     "reproduced": true,
+     "selected": 159,
+     "files": 1,
+     "missed": []
+    },
+    "init_s": 45.4
+   },
+   "init_s": 48.9,
+   "did_not_run": null,
+   "universe": 1375,
+   "universe_row": 1375,
+   "S": {
+    "entry": {
+     "selected": 159,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "skipped_exec": 1216,
+     "skipped_exec_files": 48,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 159,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "skipped_exec": 1216,
+     "skipped_exec_files": 48,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": -0.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py"
+    ]
+   }
+  },
+  "ae7de9738e9714c5a87faece94f5f202486499ce": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 3,
+   "init_s": 47.9,
+   "did_not_run": null,
+   "universe": 1374,
+   "universe_row": 1374,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "skipped_exec": 1374,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ]
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 24,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "skipped_exec": 1350,
+     "skipped_exec_files": 48,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_atmosphere.py"
+    ]
+   }
+  },
+  "c18c79670528172194608ca60f84e517350fb94e": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 6,
+   "init_s": 47.4,
+   "did_not_run": null,
+   "universe": 1370,
+   "universe_row": 1370,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "skipped_exec": 1370,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ]
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 280,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0108,
+     "test_s": 0.62,
+     "missed": [],
+     "skipped_exec": 1090,
+     "skipped_exec_files": 48,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_pvsystem.py"
+    ]
+   }
+  },
+  "7e34a320c4504e69b47499cc72a022559ada0b3a": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 9,
+   "init_s": 49.3,
+   "did_not_run": null,
+   "universe": 1371,
+   "universe_row": 1371,
+   "S": {
+    "entry": {
+     "selected": 477,
+     "files": 5,
+     "testr": 0.9038,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "skipped_exec": 894,
+     "skipped_exec_files": 47,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": -0.5,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 477,
+     "files": 5,
+     "testr": 0.9038,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "skipped_exec": 894,
+     "skipped_exec_files": 47,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   }
+  },
+  "496b5681997792f736a75a62713021e7db62f444": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 12,
+   "init_s": 48.7,
+   "did_not_run": null,
+   "universe": 1374,
+   "universe_row": 1374,
+   "S": {
+    "entry": {
+     "selected": 435,
+     "files": 2,
+     "testr": 0.9615,
+     "time_share": 0.0454,
+     "test_s": 2.86,
+     "missed": [],
+     "skipped_exec": 939,
+     "skipped_exec_files": 50,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 438,
+     "files": 3,
+     "testr": 0.9423,
+     "time_share": 0.0456,
+     "test_s": 2.87,
+     "missed": [],
+     "skipped_exec": 936,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_solaranywhere.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   }
+  },
+  "cb8be876664c40bdb7365da767a4c92ec0535621": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 15,
+   "init_s": 50.8,
+   "did_not_run": null,
+   "universe": 1378,
+   "universe_row": 1378,
+   "S": {
+    "entry": {
+     "selected": 9,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "skipped_exec": 60,
+     "skipped_exec_files": 2,
+     "skipped_func": 60,
+     "skipped_func_files": 2,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/bifacial/test_infinite_sheds.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 9,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/bifacial/test_infinite_sheds.py"
+    ]
+   }
+  },
+  "bedd9e13e3964b54abea350897804519ab84ce3a": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 18,
+   "init_s": 61.4,
+   "did_not_run": null,
+   "universe": 1379,
+   "universe_row": 1379,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1379,
+     "skipped_exec_files": 53,
+     "skipped_func": 5,
+     "skipped_func_files": 3,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1379,
+     "skipped_exec_files": 53,
+     "skipped_func": 5,
+     "skipped_func_files": 3,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "904faee333fd26049fcd35b1ced18e9ffe900c76": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 21,
+   "init_s": 46.3,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "5be6b7f7a02f6cff8125b6b49bc5f8eef654f939": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 24,
+   "init_s": 49.4,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "skipped_exec": 1362,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": -0.5,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "skipped_exec": 1362,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   }
+  },
+  "49528aa33d2b63d0ed366ee76a23358ac6d51852": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 27,
+   "init_s": 49.6,
+   "did_not_run": null,
+   "universe": 1383,
+   "universe_row": 1383,
+   "S": {
+    "entry": {
+     "selected": 72,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "skipped_exec": 1311,
+     "skipped_exec_files": 50,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/test_location.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 72,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "skipped_exec": 1311,
+     "skipped_exec_files": 50,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/test_location.py"
+    ]
+   }
+  },
+  "e4d3aa4f3065fbeb87915cf38a71c53147546582": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 30,
+   "init_s": 48.6,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "b8c56c5e725ed12f15342c5336f71d52ec8008ce": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 33,
+   "init_s": 48.4,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 301,
+     "files": 4,
+     "testr": 0.9245,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "skipped_exec": 1084,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/test_irradiance.py",
+     "tests/test_modelchain.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 301,
+     "files": 4,
+     "testr": 0.9245,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "skipped_exec": 1084,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/test_irradiance.py",
+     "tests/test_modelchain.py"
+    ]
+   }
+  },
+  "59d2e8ed7d7a079427f96e11f4d258b627cab8bc": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 36,
+   "init_s": 50.0,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1385,
+     "skipped_exec_files": 53,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 1,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1385,
+     "skipped_exec_files": 53,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_nasa_power.py"
+    ]
+   }
+  },
+  "2aa17b4f0bfdd454e7edd1166f6825d14758219f": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 39,
+   "init_s": 48.6,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 146,
+     "files": 10,
+     "testr": 0.8113,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "skipped_exec": 1239,
+     "skipped_exec_files": 43,
+     "skipped_func": 101,
+     "skipped_func_files": 6,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_psm4.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/iotools/test_tmy.py",
+     "tests/test_location.py",
+     "tests/test_soiling.py",
+     "tests/test_tools.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 146,
+     "files": 10,
+     "testr": 0.8113,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "skipped_exec": 1239,
+     "skipped_exec_files": 43,
+     "skipped_func": 101,
+     "skipped_func_files": 6,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_psm4.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/iotools/test_tmy.py",
+     "tests/test_location.py",
+     "tests/test_soiling.py",
+     "tests/test_tools.py"
+    ]
+   }
+  },
+  "a994fb7e633ee225be7a844bdae7e5b2649dd554": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 42,
+   "init_s": 48.3,
+   "did_not_run": null,
+   "universe": 1388,
+   "universe_row": 1388,
+   "S": {
+    "entry": {
+     "selected": 4,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_pvarray.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 4,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_pvarray.py"
+    ]
+   }
+  },
+  "bc67019578db0795f8487d7947a8ca3708e9d9e4": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 45,
+   "init_s": 49.2,
+   "did_not_run": null,
+   "universe": 1425,
+   "universe_row": 1425,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "90af1f286f6ece75e391e01a1673923c39cb6d54": {
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "rank": 48,
+   "init_s": 50.5,
+   "did_not_run": null,
+   "universe": 1421,
+   "universe_row": 1421,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1421,
+     "skipped_exec_files": 52,
+     "skipped_func": 4,
+     "skipped_func_files": 2,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 60,
+     "files": 3,
+     "testr": 0.9423,
+     "time_share": 0.081,
+     "test_s": 7.22,
+     "missed": [],
+     "skipped_exec": 1361,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/test_pvarray.py",
+     "tests/test_singlediode.py"
+    ]
+   }
+  },
+  "4b25801587251e75f6d759adeba90e62df3ef732": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 1,
+   "init_s": 46.8,
+   "did_not_run": null,
+   "universe": 1372,
+   "universe_row": 1372,
+   "S": {
+    "entry": {
+     "selected": 13,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_snow.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 13,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/test_snow.py"
+    ]
+   }
+  },
+  "432c3b32bb7ff542af7fe77cb9ddb25476fdff10": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 4,
+   "init_s": 46.3,
+   "did_not_run": null,
+   "universe": 1373,
+   "universe_row": 1373,
+   "S": {
+    "entry": {
+     "selected": 70,
+     "files": 3,
+     "testr": 0.9388,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "skipped_exec": 1303,
+     "skipped_exec_files": 46,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_tmy.py",
+     "tests/test_location.py",
+     "tests/test_soiling.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 70,
+     "files": 3,
+     "testr": 0.9388,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "skipped_exec": 1303,
+     "skipped_exec_files": 46,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_tmy.py",
+     "tests/test_location.py",
+     "tests/test_soiling.py"
+    ]
+   }
+  },
+  "0b6e1690a6007313a56f2963c03a615d97a9627e": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 7,
+   "init_s": 52.7,
+   "did_not_run": null,
+   "universe": 1369,
+   "universe_row": 1369,
+   "S": {
+    "entry": {
+     "selected": 51,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_location.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 51,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_location.py"
+    ]
+   }
+  },
+  "7fb818b43f975a8ab072a76da71a011116643df2": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 10,
+   "init_s": 62.7,
+   "did_not_run": null,
+   "universe": 1371,
+   "universe_row": 1371,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "1428b6b33b6554a00d131237879235da0dab44da": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 13,
+   "init_s": 48.7,
+   "did_not_run": null,
+   "universe": 1374,
+   "universe_row": 1374,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1374,
+     "skipped_exec_files": 52,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 3,
+     "files": 2,
+     "testr": 0.9808,
+     "time_share": 0.0035,
+     "test_s": 0.15,
+     "missed": [],
+     "skipped_exec": 1371,
+     "skipped_exec_files": 51,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_psm4.py"
+    ]
+   }
+  },
+  "2093264f6f5e0460a4231eb0e917d0894d76df8e": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 16,
+   "init_s": 47.1,
+   "did_not_run": null,
+   "universe": 1378,
+   "universe_row": 1378,
+   "S": {
+    "entry": {
+     "selected": 3,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0027,
+     "test_s": 0.14,
+     "missed": [],
+     "skipped_exec": 1375,
+     "skipped_exec_files": 52,
+     "skipped_func": 9,
+     "skipped_func_files": 2,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm4.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 34,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0031,
+     "test_s": 0.16,
+     "missed": [],
+     "skipped_exec": 1344,
+     "skipped_exec_files": 51,
+     "skipped_func": 2,
+     "skipped_func_files": 1,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm4.py",
+     "tests/test_tools.py"
+    ]
+   }
+  },
+  "f33be832ec4620c1802d35bf553a8a5029e52d90": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 19,
+   "init_s": 46.3,
+   "did_not_run": null,
+   "universe": 1379,
+   "universe_row": 1379,
+   "S": {
+    "entry": {
+     "selected": 12,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "skipped_exec": 1367,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_sodapro.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 12,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "skipped_exec": 1367,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_sodapro.py"
+    ]
+   }
+  },
+  "e711e9e78da0fffebac54e94dbe049d63674d9ca": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 22,
+   "init_s": 48.4,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 1381,
+     "files": 55,
+     "testr": 0.0,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/bifacial/test_infinite_sheds.py",
+     "tests/bifacial/test_losses_models.py",
+     "tests/bifacial/test_pvfactors.py",
+     "tests/bifacial/test_utils.py",
+     "tests/iotools/test_acis.py",
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_crn.py",
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_midc.py",
+     "tests/iotools/test_panond.py",
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_psm4.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/iotools/test_solaranywhere.py",
+     "tests/iotools/test_solargis.py",
+     "tests/iotools/test_solcast.py",
+     "tests/iotools/test_solrad.py",
+     "tests/iotools/test_srml.py",
+     "tests/iotools/test_surfrad.py",
+     "tests/iotools/test_tmy.py",
+     "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+     "tests/ivtools/sdm/test_cec.py",
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/ivtools/test_utils.py",
+     "tests/spectrum/test_irradiance.py",
+     "tests/spectrum/test_mismatch.py",
+     "tests/spectrum/test_response.py",
+     "tests/spectrum/test_spectrl2.py",
+     "tests/test__deprecation.py",
+     "tests/test_albedo.py",
+     "tests/test_atmosphere.py",
+     "tests/test_clearsky.py",
+     "tests/test_conftest.py",
+     "tests/test_iam.py",
+     "tests/test_inverter.py",
+     "tests/test_irradiance.py",
+     "tests/test_location.py",
+     "tests/test_modelchain.py",
+     "tests/test_numerical_precision.py",
+     "tests/test_pvarray.py",
+     "tests/test_pvsystem.py",
+     "tests/test_scaling.py",
+     "tests/test_shading.py",
+     "tests/test_singlediode.py",
+     "tests/test_snow.py",
+     "tests/test_soiling.py",
+     "tests/test_solarposition.py",
+     "tests/test_spa.py",
+     "tests/test_temperature.py",
+     "tests/test_tools.py",
+     "tests/test_tracking.py",
+     "tests/test_transformer.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 1381,
+     "files": 55,
+     "testr": 0.0,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/bifacial/test_infinite_sheds.py",
+     "tests/bifacial/test_losses_models.py",
+     "tests/bifacial/test_pvfactors.py",
+     "tests/bifacial/test_utils.py",
+     "tests/iotools/test_acis.py",
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_crn.py",
+     "tests/iotools/test_epw.py",
+     "tests/iotools/test_midc.py",
+     "tests/iotools/test_panond.py",
+     "tests/iotools/test_psm3.py",
+     "tests/iotools/test_psm4.py",
+     "tests/iotools/test_pvgis.py",
+     "tests/iotools/test_sodapro.py",
+     "tests/iotools/test_solaranywhere.py",
+     "tests/iotools/test_solargis.py",
+     "tests/iotools/test_solcast.py",
+     "tests/iotools/test_solrad.py",
+     "tests/iotools/test_srml.py",
+     "tests/iotools/test_surfrad.py",
+     "tests/iotools/test_tmy.py",
+     "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+     "tests/ivtools/sdm/test_cec.py",
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/ivtools/test_utils.py",
+     "tests/spectrum/test_irradiance.py",
+     "tests/spectrum/test_mismatch.py",
+     "tests/spectrum/test_response.py",
+     "tests/spectrum/test_spectrl2.py",
+     "tests/test__deprecation.py",
+     "tests/test_albedo.py",
+     "tests/test_atmosphere.py",
+     "tests/test_clearsky.py",
+     "tests/test_conftest.py",
+     "tests/test_iam.py",
+     "tests/test_inverter.py",
+     "tests/test_irradiance.py",
+     "tests/test_location.py",
+     "tests/test_modelchain.py",
+     "tests/test_numerical_precision.py",
+     "tests/test_pvarray.py",
+     "tests/test_pvsystem.py",
+     "tests/test_scaling.py",
+     "tests/test_shading.py",
+     "tests/test_singlediode.py",
+     "tests/test_snow.py",
+     "tests/test_soiling.py",
+     "tests/test_solarposition.py",
+     "tests/test_spa.py",
+     "tests/test_temperature.py",
+     "tests/test_tools.py",
+     "tests/test_tracking.py",
+     "tests/test_transformer.py"
+    ]
+   }
+  },
+  "15d09111e2191c94216341674d44aaa0a4413f64": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 25,
+   "init_s": 47.5,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 5,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "skipped_exec": 1376,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 5,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "skipped_exec": 1376,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py"
+    ]
+   }
+  },
+  "6e6a71bd32d59c48ed440874c67921c294e4f821": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 28,
+   "init_s": 48.1,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 0.9,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   }
+  },
+  "4ef281386778e45ac358d84ac0050880a2521740": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 31,
+   "init_s": 49.6,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": -0.6,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0085,
+     "test_s": 0.42,
+     "missed": [],
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   }
+  },
+  "c1633dfcc4b42f7f82e72b46dfb53cc6466f2e83": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 34,
+   "init_s": 58.2,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 510,
+     "files": 7,
+     "testr": 0.8679,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "skipped_exec": 875,
+     "skipped_exec_files": 46,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": -0.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 510,
+     "files": 7,
+     "testr": 0.8679,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "skipped_exec": 875,
+     "skipped_exec_files": 46,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.4,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   }
+  },
+  "ded286719f3e3b5be6b473a2b8536af8e8329387": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 37,
+   "init_s": 63.1,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 483,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/spectrum/test_mismatch.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 483,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/spectrum/test_mismatch.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   }
+  },
+  "73b828da980fc5f154d1d2d92c6dfdccc7ca31d4": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 40,
+   "init_s": 62.6,
+   "did_not_run": null,
+   "universe": 1386,
+   "universe_row": 1386,
+   "S": {
+    "entry": {
+     "selected": 32,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_temperature.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 32,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/test_temperature.py"
+    ]
+   }
+  },
+  "72404a872a288a8e9e742b3afbd9569f7e9b0fa5": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 43,
+   "init_s": 48.5,
+   "did_not_run": null,
+   "universe": 1390,
+   "universe_row": 1390,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 1,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_meteonorm.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 1,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_meteonorm.py"
+    ]
+   }
+  },
+  "258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 46,
+   "init_s": 50.6,
+   "did_not_run": null,
+   "universe": 1425,
+   "universe_row": 1425,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "skipped_exec": 1425,
+     "skipped_exec_files": 53,
+     "skipped_func": 7,
+     "skipped_func_files": 2,
+     "selection_s": 1.1,
+     "missed_visible": [
+      "tests/iotools/test_psm3.py"
+     ]
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03",
+     "file_level": {
+      "namerts": {
+       "file_level_missed": 1,
+       "seen": [],
+       "not_seen": [
+        "tests/iotools/test_psm3.py"
+       ],
+       "as_scored": []
+      }
+     }
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 161,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0516,
+     "test_s": 2.86,
+     "missed": [],
+     "skipped_exec": 1264,
+     "skipped_exec_files": 51,
+     "skipped_func": 3,
+     "skipped_func_files": 1,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_meteonorm.py",
+     "tests/test_modelchain.py"
+    ]
+   }
+  },
+  "b70fb0f70d0a1a7cb03c38dc32c97b8cb05823ab": {
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "rank": 49,
+   "init_s": 60.7,
+   "did_not_run": null,
+   "universe": 1426,
+   "universe_row": 1426,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1426,
+     "skipped_exec_files": 52,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 0,
+     "files": 1,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1426,
+     "skipped_exec_files": 52,
+     "selection_s": -0.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_era5.py"
+    ]
+   }
+  },
+  "40a213b7417400e6c974c17115636d1a0312dbfd": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 2,
+   "init_s": 54.5,
+   "did_not_run": null,
+   "universe": 1374,
+   "universe_row": 1374,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1,
+     "skipped_exec_files": 1,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0088,
+     "test_s": 0.4,
+     "missed": [],
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   }
+  },
+  "9f5ac3f19d81bf6553b168601c195998baadb50f": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 5,
+   "init_s": 45.5,
+   "did_not_run": null,
+   "universe": 1370,
+   "universe_row": 1370,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1370,
+     "skipped_exec_files": 49,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 9,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.0004,
+     "test_s": 0.02,
+     "missed": [],
+     "skipped_exec": 1361,
+     "skipped_exec_files": 48,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/spectrum/test_irradiance.py"
+    ]
+   }
+  },
+  "56911eea990535a2fdfa9055c0cb63f1db7e59bc": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 8,
+   "init_s": 45.6,
+   "did_not_run": null,
+   "universe": 1369,
+   "universe_row": 1369,
+   "S": {
+    "entry": {
+     "selected": 33,
+     "files": 1,
+     "testr": 0.9796,
+     "time_share": 0.4382,
+     "test_s": 19.04,
+     "missed": [],
+     "skipped_exec": 1336,
+     "skipped_exec_files": 48,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/test_sdm.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 42,
+     "files": 5,
+     "testr": 0.9592,
+     "time_share": 0.4385,
+     "test_s": 19.05,
+     "missed": [],
+     "skipped_exec": 1327,
+     "skipped_exec_files": 47,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+     "tests/ivtools/sdm/test_cec.py",
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/spectrum/test_irradiance.py"
+    ]
+   }
+  },
+  "665a076ca7a9e854aa519d5edf8e7d915dae44da": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 11,
+   "init_s": 47.0,
+   "did_not_run": null,
+   "universe": 1371,
+   "universe_row": 1371,
+   "S": {
+    "entry": {
+     "selected": 0,
+     "files": 0,
+     "testr": 1.0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "skipped_exec": 1371,
+     "skipped_exec_files": 52,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": []
+   },
+   "F": {
+    "entry": {
+     "selected": 2,
+     "files": 1,
+     "testr": 0.9808,
+     "time_share": 0.4329,
+     "test_s": 17.4,
+     "missed": [],
+     "skipped_exec": 1369,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_pvsyst.py"
+    ]
+   }
+  },
+  "47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 14,
+   "init_s": 46.8,
+   "did_not_run": null,
+   "universe": 1377,
+   "universe_row": 1377,
+   "S": {
+    "entry": {
+     "selected": 435,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "skipped_exec": 942,
+     "skipped_exec_files": 51,
+     "skipped_func": 93,
+     "skipped_func_files": 5,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 435,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "skipped_exec": 942,
+     "skipped_exec_files": 51,
+     "skipped_func": 93,
+     "skipped_func_files": 5,
+     "selection_s": 1.6,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   }
+  },
+  "a89e3c46ca273afdb59ef1bc87395a1d883a9526": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 17,
+   "init_s": 47.0,
+   "did_not_run": null,
+   "universe": 1379,
+   "universe_row": 1379,
+   "S": {
+    "entry": {
+     "selected": 468,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "skipped_exec": 911,
+     "skipped_exec_files": 50,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_temperature.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 468,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "skipped_exec": 911,
+     "skipped_exec_files": 50,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_temperature.py"
+    ]
+   }
+  },
+  "3b352617b673568dbb745ba8bd5e24f94e7b6e54": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 20,
+   "init_s": 48.9,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 10,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "skipped_exec": 1371,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_sodapro.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 10,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "skipped_exec": 1371,
+     "skipped_exec_files": 52,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_sodapro.py"
+    ]
+   }
+  },
+  "7b7e3c7b25c96121bdca74bf2e61fc2e11ed9b4e": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 23,
+   "init_s": 47.3,
+   "did_not_run": null,
+   "universe": 1381,
+   "universe_row": 1381,
+   "S": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   }
+  },
+  "3bc67a23898fbf93d5a72adb5ac344ac2168935c": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 26,
+   "init_s": 48.5,
+   "did_not_run": null,
+   "universe": 1383,
+   "universe_row": 1383,
+   "S": {
+    "entry": {
+     "selected": 436,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "skipped_exec": 947,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 436,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "skipped_exec": 947,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py"
+    ]
+   }
+  },
+  "d7023536c4143563c6c32e898b4562c8c7337e9f": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 29,
+   "init_s": 49.2,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 19,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/iotools/test_pvgis.py"
+    ]
+   }
+  },
+  "62535f8cf5cc4ab02ce142beff13ade6242cf8fe": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 32,
+   "init_s": 50.9,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 15,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0665,
+     "test_s": 3.43,
+     "missed": [],
+     "skipped_exec": 0,
+     "skipped_exec_files": 0,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_srml.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 65,
+     "files": 3,
+     "testr": 0.9434,
+     "time_share": 0.0704,
+     "test_s": 3.63,
+     "missed": [],
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/iotools/test_bsrn.py",
+     "tests/iotools/test_srml.py",
+     "tests/test_clearsky.py"
+    ]
+   }
+  },
+  "908d3da1f898c8caf50954a356ed4310e4a57062": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 35,
+   "init_s": 50.0,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 299,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "skipped_exec": 1086,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_pvsystem.py",
+     "tests/test_tracking.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 299,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "skipped_exec": 1086,
+     "skipped_exec_files": 51,
+     "skipped_func": 0,
+     "skipped_func_files": 0,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_pvsystem.py",
+     "tests/test_tracking.py"
+    ]
+   }
+  },
+  "39867da0c6d3738cf2d83f230961d59458c68e33": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 38,
+   "init_s": 50.7,
+   "did_not_run": null,
+   "universe": 1385,
+   "universe_row": 1385,
+   "S": {
+    "entry": {
+     "selected": 157,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "skipped_exec": 1228,
+     "skipped_exec_files": 52,
+     "selection_s": 1.2,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_modelchain.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 157,
+     "files": 2,
+     "testr": 0.9811,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "skipped_exec": 1228,
+     "skipped_exec_files": 52,
+     "selection_s": 1.4,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/iotools/test_meteonorm.py",
+     "tests/test_modelchain.py"
+    ]
+   }
+  },
+  "41d6022c27792ea68a4e725c063f161506d79458": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 41,
+   "init_s": 62.3,
+   "did_not_run": null,
+   "universe": 1387,
+   "universe_row": 1387,
+   "S": {
+    "entry": {
+     "selected": 50,
+     "files": 1,
+     "testr": 0.9811,
+     "time_share": 0.0038,
+     "test_s": 0.16,
+     "missed": [],
+     "skipped_exec": 1337,
+     "skipped_exec_files": 52,
+     "skipped_func": 263,
+     "skipped_func_files": 8,
+     "selection_s": 1.4,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_clearsky.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 70,
+     "files": 2,
+     "testr": 0.9623,
+     "time_share": 0.007,
+     "test_s": 0.3,
+     "missed": [],
+     "skipped_exec": 1317,
+     "skipped_exec_files": 51,
+     "skipped_func": 247,
+     "skipped_func_files": 7,
+     "selection_s": 1.4,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/test_clearsky.py",
+     "tests/test_tracking.py"
+    ]
+   }
+  },
+  "74ded020440f0dca38648d95132a7389e1f6a2ab": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 44,
+   "init_s": 49.8,
+   "did_not_run": null,
+   "universe": 1390,
+   "universe_row": 1390,
+   "S": {
+    "entry": {
+     "selected": 320,
+     "files": 4,
+     "testr": 0.9245,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "skipped_exec": 126,
+     "skipped_exec_files": 8,
+     "skipped_func": 126,
+     "skipped_func_files": 8,
+     "selection_s": 1.0,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/test_numerical_precision.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 320,
+     "files": 4,
+     "testr": 0.9245,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "selection_s": 1.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": false,
+    "selected_files": [
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/test_numerical_precision.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   }
+  },
+  "5953f82f30df3d33d536fff2b16ca3674fe53a54": {
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "rank": 47,
+   "init_s": 48.2,
+   "did_not_run": null,
+   "universe": 1421,
+   "universe_row": 1421,
+   "S": {
+    "entry": {
+     "selected": 521,
+     "files": 6,
+     "testr": 0.8846,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "skipped_exec": 900,
+     "skipped_exec_files": 46,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": 1.1,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   },
+   "F": {
+    "entry": {
+     "selected": 521,
+     "files": 6,
+     "testr": 0.8846,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "skipped_exec": 900,
+     "skipped_exec_files": 46,
+     "skipped_func": 1,
+     "skipped_func_files": 1,
+     "selection_s": 1.3,
+     "missed_visible": []
+    },
+    "visible_rule": {
+     "rule": "visible/2026-12-03"
+    },
+    "ref_reproduced": true,
+    "selected_files": [
+     "tests/ivtools/sdm/test_desoto.py",
+     "tests/ivtools/sdm/test_pvsyst.py",
+     "tests/ivtools/test_sde.py",
+     "tests/test_modelchain.py",
+     "tests/test_pvsystem.py",
+     "tests/test_singlediode.py"
+    ]
+   }
+  }
+ }
+}
