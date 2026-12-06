@@ -38,7 +38,10 @@ Harness (2026-12-06, user): from packaging on, the run and nochange modes run fr
 HARNESS2 (~/devmap-v251-heldout: proviso-v2.5.1's src, identical; research/v2 as in ~/devmap-v251-6de5486 with the newer
 b1.py and pipeline.py, which detect a tool run killed for memory). networkx and boto3 keep ~/devmap-v251-6de5486, whose
 files B1 sqlalchemy and B1 xarray use and which are not changed while they run. This file copies itself there and
-starts again from there; every row run that way carries "harness".
+starts again from there; every row run that way carries "harness". Its outcomes plugin also writes the plain run's
+skips apart (<outcomes>.skips; the outcomes are unchanged), and each row then carries "parent_skips": the tests the
+plain run at the parent skipped, by phase. A skip at set-up leaves the test outside the universe; a pytest.skip() in the
+test's body and an expected failure (xfail) are passed calls in the outcomes, so those tests are inside it.
 
 Check mode (HELDOUT_CHECK=1): the networkx checks before the held-out runs (SELECTION.md: the no-change check and the
 "every tool ran" check). Work under <PROVISO_WORK>/heldout/check, rows under results/heldout/check/b1, so the timed
@@ -264,6 +267,13 @@ def register():
         if isinstance(r, dict):
             r["namerts_mode"] = nr_mode
             r["harness"] = harness
+            sk = os.path.join(PL.WORK, "b1", c[:12], "base_outcomes.json.skips")
+            if os.path.exists(sk):
+                try:
+                    got = json.load(open(sk))
+                    r["parent_skips"] = {k: sum(v == k for v in got.values()) for k in ("setup", "call", "teardown", "xfail")}
+                except ValueError:
+                    pass
             if net:
                 r["network"] = net
         return r
