@@ -26,7 +26,10 @@ existed.
 `localhost.` resolves as on the host (there through systemd-resolved, here through a hosts file bind-mounted in a mount
 namespace: the host's /etc/hosts plus `localhost.` for 127.0.0.1 and ::1), and a default route to a dummy device drops
 packets to any non-local address, so a connection to an unroutable address times out as on the host instead of failing
-at once (urllib3's tarpit tests). Outside names still do not resolve and nothing leaves the machine. boto3 (its check
+at once (urllib3's tarpit tests). The dummy device carries 192.0.2.1/32 (TEST-NET-1, documentation only), so that, as
+on the host (whose eth0 has an IPv4 address), getaddrinfo with AI_ADDRCONFIG still returns IPv4 addresses such as
+localhost's (aiohttp's resolver uses it; without the address fsspec's local-server tests could not resolve localhost:
+NETNS2_VERIFY.md). Outside names still do not resolve and nothing leaves the machine. boto3 (its check
 pair and its result run) keeps the first namespace (NETNS). The run and nochange modes first clone the project and fetch the pairs' commits online, then
 start again inside the namespace (HELDOUT_NETNS=1); env and checks-write stay online. networkx's rows ran online
 (before the rule) and stay. Every row run under the rule carries "network".
@@ -73,8 +76,9 @@ ONLINE = {"networkx"}
 NETNS = ["unshare", "-rn", "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]   # = heldout_select.py _run_suite
 # (2026-12-06, user) from packaging on: the loopback as on the host (`localhost.` resolves; unroutable addresses time out)
 NETNS_HOSTS = os.path.join(HW, "netns-hosts")
-NETNS2 = ["unshare", "-rnm", "sh", "-c", 'ip link set lo up && ip link add nsdrop type dummy && ip link set nsdrop up && '
-          'ip route add default dev nsdrop && mount --bind "$1" /etc/hosts && shift && exec "$@"', "sh", NETNS_HOSTS]
+NETNS2 = ["unshare", "-rnm", "sh", "-c", 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && '
+          'ip link set nsdrop up && ip route add default dev nsdrop && mount --bind "$1" /etc/hosts && shift && '
+          'exec "$@"', "sh", NETNS_HOSTS]
 NETNS1_PROJECTS = {"boto3"}   # checked and run with NETNS before NETNS2 existed
 # (2026-12-06, user) the held-out lane's own worktree from packaging on (the newer b1.py and pipeline.py)
 HARNESS2 = os.environ.get("HELDOUT_HARNESS2") or os.path.expanduser("~/devmap-v251-heldout")
