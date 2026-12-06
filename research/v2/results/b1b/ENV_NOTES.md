@@ -445,3 +445,36 @@ the B1 worktree except `research/v2/b1.py` and `pipeline.py` (memory-kill detect
 files they started with. Rows run there carry `"harness": {"memory_kill_detection": true}` and `"parent_skips"`
 (setup, call, teardown, xfail counts). A skip at set-up leaves a test outside the universe; a `pytest.skip()` in the
 test's body and an expected failure are recorded by the outcomes plugin as passed calls, so those tests are inside it.
+
+## Held-out lane: workers by memory per project (2026-12-06, user)
+
+To use the cores that B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9) leave idle, each held-out project's result run picks its number of pairs in parallel from the memory of its first pair (its check pair, which runs at 1 worker). It uses the latest ok check row's `mem.pair_peak_mb`:
+
+| First pair's peak | Workers |
+|---|---|
+| under 1.5 GB | 3 |
+| 1.5 to 2.5 GB | 2 |
+| above 2.5 GB | 1 |
+
+- **Recording processes:** each map is recorded by 4 processes, as in B1's normal set-up (`PROVISO_WORKERS` = 4 × workers, `B1_PAIR_WORKERS` = workers).
+- **CPUs and memory:** the lane stays on CPUs 6, 7, 8, 10 and 11 (CPUQuota 500%). Its MemoryMax is 5 GB above 1 worker and 3.5 GB at 1 worker. There is no swap, and OOMScoreAdjust stays 700, so the kill order is side 900, B3 800, held-out 700, xarray 500, sqlalchemy 200.
+- **Where the count is recorded:**
+  - in `overnight/heldout-workers-<project>` (with `.why`);
+  - in the lane's log ("HELDOUT WORKERS");
+  - in every row's `lane_workers`: workers, recording processes per map, memory cap and why (heldout_b1.py, b2bd31f).
+- **Timing notes:** a row's timing note says how many pairs ran at once in the lane. Times of pairs run at once share the lane's CPUs and memory, so they are not one pair's times alone.
+- **boto3:** its offline check pair 8367ea93808b peaked at 2,324 MB (recording 2,141 MB with 4 processes), so it runs with 2 workers. The pair took 3,288.9 s. Its steps:
+
+  | Step | Time |
+  |---|---|
+  | plain run | 512.9 s |
+  | recording | 504.3 s |
+  | testmon recording | 651.1 s |
+  | NameRTS set-up | 545.2 s |
+  | TDAD index | 1.3 s |
+
+  No time series of that pair's memory was kept, so only the recording peak and the pair peak exist for its steps. From the switch on, the lane logs its units' memory every 5 s to `~/proviso-logs/heldout_mem_<project>.log`, so `phase_peaks.py` can give per-step peaks for later pairs.
+- **When it takes effect:** at boto3's next pair boundary. The lane script's old run (1 worker) finishes boto3's checks and offline confirmation. Its result run is then stopped before its first pair (`b1-stop-boto3`), and the lane restarts on the new script (`heldout_switch.sh`).
+- **Side lane:** while a run has more than 1 worker, the side lane's failure-message runner (unit `mc-b1b-23`, miss_causes.py) is frozen between items. It is thawed when B1 xarray finishes (50 ok rows), when the lane is back at 1 worker, or when the lane stops. Other side jobs are not touched.
+- **Guard:** it is unchanged. The lanes together (b1 + b1x + held-out, page cache included) above 22 GB make held-out wait between pairs, until they fall below 21 GB. If the guard pauses held-out more than twice within an hour, the project drops one worker: its workers stop at their next pair boundary and the run restarts with one fewer. The lower count is kept for that project.
+- **When xarray finishes:** the lane logs the memory it freed ("XARRAY FINISHED", `overnight/xarray_freed.json`). The user then decides between more held-out workers, the B3 lane, or both.
