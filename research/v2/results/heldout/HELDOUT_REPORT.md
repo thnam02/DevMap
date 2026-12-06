@@ -27,15 +27,29 @@ d626182). Of the six held-out projects only packaging has -m in its addopts.
 ## Network: networkx online, the others offline (2026-12-06, user)
 
 networkx ran online. boto3, packaging, urllib3, s3transfer and fsspec run offline, in a network namespace with
-loopback only, as the selection probe's offline runs (`heldout_b1.py`). Their rows carry `"network"`.
+loopback only (`heldout_b1.py`). Their rows carry `"network"`. boto3 runs in the selection probe's namespace; from
+packaging on the namespace also resolves `localhost.` on loopback and drops packets to outside addresses instead of
+having no route (corrected 2026-12-06, below).
 
 Reason: boto3's suite takes 2,708 s online against 556 s offline, with identical outcomes. Each project was accepted on
 its offline suite. This was decided before any tool's result on boto3 existed.
 
 Criterion C4 ran each suite online and offline at the newest qualifying commit:
 - networkx, boto3, packaging and s3transfer gave the same outcome for every test;
-- urllib3: 32 tests that pass online skip themselves offline;
-- fsspec: 1 test passes online and fails offline (an https fetch that C4 did not count as a network error).
+- urllib3: 32 tests that pass online skip themselves offline. Corrected 2026-12-06: the probe's namespace caused
+  this (no name resolution for `localhost.`, no route for urllib3's timeout target), not a need for the outside
+  network. In the namespace used from packaging on, urllib3's outcomes equal the online run's for every test
+  (`NETNS2_VERIFY.md`).
+- fsspec: 1 test passes online and fails offline (`test_async_cat_file_ranges`, an https fetch from S3). Corrected
+  2026-12-06: its error is a DNS failure, which the probe missed (it read the last 2,000 characters of the error text
+  only), so **fsspec fails C4 as written**. It stays: the list was locked on 2 Dec, before this was found, and no tool
+  had run on fsspec (`SELECTION.md`, correction of 2026-12-06; `C4_RECHECK.md`). Every pooled number below is given
+  with and without fsspec.
+
+Tests that fail at a pair's parent offline, or are in files that fail to collect, or are skipped at set-up, are
+outside the universe for every tool; their counts per project are in "Tests outside the universe at the parent"
+below. A test that skips itself in its body (`pytest.skip()`) or is an expected failure is recorded as a passed call
+by the outcomes plugin, as in B1, so it is inside the universe; those counts are given there too.
 
 Before each offline project's timed run, `OFFLINE_CONFIRM_<PROJECT>.md` checks one pair: every tool ran to the end
 offline. It also compares the plain run's failing tests with the probe's offline run (a pass condition when the
