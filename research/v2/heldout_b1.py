@@ -24,9 +24,12 @@ online suite takes 2,708 s against 556 s offline, with identical outcomes. Decid
 existed.
 (2026-12-06, user) From packaging on, the namespace also gives the loopback what the host gives it (NETNS2): the name
 `localhost.` resolves as on the host (there through systemd-resolved, here through a hosts file bind-mounted in a mount
-namespace: the host's /etc/hosts plus `localhost.` for 127.0.0.1 and ::1), and a default route to a dummy device drops
-packets to any non-local address, so a connection to an unroutable address times out as on the host instead of failing
-at once (urllib3's tarpit tests). The dummy device carries 192.0.2.1/32 (TEST-NET-1, documentation only), so that, as
+namespace: the host's /etc/hosts plus `localhost.` for 127.0.0.1 and ::1), and a route for 240.0.0.0/4 (reserved,
+unroutable) to a dummy device drops packets there, so a connection to it times out as on the host instead of failing at
+once (urllib3's tarpit tests connect to 240.0.0.0). Every other outside address has no route, as in NETNS, and fails at
+once: a default route to the dummy device (first version, not used for any row) made every outside connection time out
+as online, so botocore's credential lookup waited about 2 s per client (s3transfer's suite 29 s to 58 s, boto3's past
+the 1,800 s limit: NETNS2_VERIFY.md). The dummy device carries 192.0.2.1/32 (TEST-NET-1, documentation only), so that, as
 on the host (whose eth0 has an IPv4 address), getaddrinfo with AI_ADDRCONFIG still returns IPv4 addresses such as
 localhost's (aiohttp's resolver uses it; without the address fsspec's local-server tests could not resolve localhost:
 NETNS2_VERIFY.md). Outside names still do not resolve and nothing leaves the machine. boto3 (its check
@@ -80,7 +83,7 @@ NETNS = ["unshare", "-rn", "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]  
 # (2026-12-06, user) from packaging on: the loopback as on the host (`localhost.` resolves; unroutable addresses time out)
 NETNS_HOSTS = os.path.join(HW, "netns-hosts")
 NETNS2 = ["unshare", "-rnm", "sh", "-c", 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && '
-          'ip link set nsdrop up && ip route add default dev nsdrop && mount --bind "$1" /etc/hosts && shift && '
+          'ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind "$1" /etc/hosts && shift && '
           'exec "$@"', "sh", NETNS_HOSTS]
 NETNS1_PROJECTS = {"boto3"}   # checked and run with NETNS before NETNS2 existed
 # (2026-12-06, user) the held-out lane's own worktree from packaging on (the newer b1.py and pipeline.py)
