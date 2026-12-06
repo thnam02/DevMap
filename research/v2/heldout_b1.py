@@ -265,10 +265,20 @@ def register():
     harness = {"worktree": os.path.dirname(os.path.dirname(HERE)),
                "memory_kill_detection": hasattr(PL, "oom_kills")}
 
+    # (user, 2026-12-06) the lane's worker count per project, chosen from the project's first (check) pair's memory:
+    # pair peak under 1.5 GB -> 3 workers, 1.5 to 2.5 GB -> 2, else 1; 4 recording processes per map (PROVISO_WORKERS =
+    # 4 x workers, B1_PAIR_WORKERS = workers, as B1's normal set-up); MemoryMax 5 GB for the lane above 1 worker. Every
+    # row states it, since pairs run at once share the lane's CPUs and memory (their times are not one pair's alone).
+    pw = max(1, int(os.environ.get("B1_PAIR_WORKERS", "1")))
+    lane_workers = {"workers": pw, "recording_processes_per_map": max(1, PL.WORKERS // pw),
+                    "memory_max_mb": int(os.environ["HELDOUT_CAP_MB"]) if os.environ.get("HELDOUT_CAP_MB") else None,
+                    "why": os.environ.get("HELDOUT_WORKERS_WHY") or None}
+
     def run_pair_nr(p, c, info, i):
         r = orig_run_nr(p, c, info, i)
         if isinstance(r, dict):
             r["namerts_mode"] = nr_mode
+            r["lane_workers"] = lane_workers
             r["harness"] = harness
             sk = os.path.join(PL.WORK, "b1", c[:12], "base_outcomes.json.skips")
             if os.path.exists(sk):
