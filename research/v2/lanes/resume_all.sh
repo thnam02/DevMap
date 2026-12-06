@@ -4,8 +4,10 @@
 # only if it is not running already. MODE: boot (from proviso-resume.service at WSL boot), now (by hand), dry-run (print
 # what would be done, change nothing).
 # Refuses to resume when: WSL does not see the expected memory (memory=25400MB -> MemTotal about 24,844 MB); unit b1 or
-# b1x is active (a run is going: nothing to do); sqlalchemy has really finished (overnight/sqla.done is a file: the
-# queue after it is resumed by hand, not here). Runs resume at the first pair without a row (b1.py's own rule). A pair
+# b1x is active (a run is going: nothing to do). (user, 2026-12-07) After sqlalchemy has really finished
+# (overnight/sqla.done is a file): the loggers and guards, the held-out lane, the B3 starter and the queue after
+# sqlalchemy (after_sqla4.sh, resumable by its done markers) and its waiters are resumed; sqlalchemy and xarray-beside
+# are not. Runs resume at the first pair without a row (b1.py's own rule). A pair
 # folder left by an interrupted pair (newest folder, no row, newer than the rows files) is moved aside first, so its
 # possibly half-written map is not reused. Writes "RESUMED AFTER BOOT" (boot) or "RESUMED" (now) to overnight.log.
 set -u
@@ -84,19 +86,12 @@ fi
 if systemctl --user is-active -q b1 || systemctl --user is-active -q b1x; then
   log "unit b1 or b1x is active: a run is going, nothing to do"; exit 0
 fi
-if [ -f $W/overnight/sqla.done ]; then
-  log "NOT RESUMED: sqlalchemy has finished (sqla.done is a file); the queue after it is resumed by hand"
-  say "NOT RESUMED ($MODE): B1 sqlalchemy has finished; the queue after it (after_sqla3.sh) is resumed by hand"
-  side_reruns
-  [ -n "$started" ] && say "RESUMED ($MODE): side reruns only: ${started#; }"
-  exit 1
-fi
 sq=$(okrows sqlalchemy); xr=$(okrows xarray)
 log "MemTotal $mem MB; ok rows: sqlalchemy $sq, xarray $xr"
 
 # interrupted pair folders: the newest folder without a row, newer than the project's rows files
-for p in sqlalchemy xarray networkx boto3 packaging urllib3 s3transfer fsspec; do
-  case $p in sqlalchemy|xarray) R=$RES/b1/$p ;; *) R=$RES/heldout/b1/$p ;; esac   # held-out lane (heldout_lane.sh)
+for p in sqlalchemy xarray dask networkx boto3 packaging urllib3 s3transfer fsspec; do   # dask: its 3 pairs after sqlalchemy
+  case $p in sqlalchemy|xarray|dask) R=$RES/b1/$p ;; *) R=$RES/heldout/b1/$p ;; esac   # held-out lane (heldout_lane.sh)
   d=$(ls -td $W/$p/b1/*/ 2>/dev/null | grep -vE '/[0-9a-f]{12}\.[^/]*/$' | head -1); d=${d%/}; [ -n "$d" ] || continue
   id=$(basename $d)
   grep -qh "\"id\": \"$id" $R/rows.w*.jsonl 2>/dev/null && continue
@@ -119,6 +114,26 @@ tsess lanes-sync "bash ~/proviso-logs/bin/lanes_sync.sh >> ~/proviso-logs/lanes_
 [ -f $HOME/proviso-work/v2/overnight/b3.done ] || tsess b3-daily "bash ~/proviso-logs/bin/b3_daily.sh >> ~/proviso-logs/b3_daily.log 2>&1"   # (user, 2026-12-06) B3 line for the morning report
 tsess b1 "tail -f ~/proviso-logs/b1.log"
 tsess b1b "tail -f ~/proviso-logs/b1b.log"
+
+# (user, 2026-12-07) after B1 sqlalchemy: the lanes go on and the queue after it resumes (after_sqla4.sh: the dask
+# window, NameRTS's isolation runs beside the lanes, the quiet-machine window, b1v251_queue.sh; RESTART_PLAN.md)
+if [ -f $W/overnight/sqla.done ]; then
+  started="B1 sqlalchemy has finished: the queue after it"
+  if [ -f $W/overnight/heldout.lane ] && [ ! -f $W/overnight/heldout.done ] && [ ! -f $W/overnight/heldout.paused ]; then
+    tsess heldout "bash ~/proviso-logs/bin/heldout_lane.sh beside"; started="$started; held-out lane"
+  fi
+  tsess aftersqla4 "bash ~/proviso-logs/bin/after_sqla4.sh"
+  tsess misswatch "bash ~/proviso-logs/bin/misswatch.sh"
+  [ -f $HOME/proviso-work/v2/overnight/nrchain_f.stop ] || tsess guardpause "bash ~/proviso-logs/bin/guardpause.sh >> ~/proviso-logs/guardpause.log 2>&1"
+  tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"
+  [ -f $W/overnight/sqla_rerun.done ] || tsess sqlarerun "bash ~/proviso-logs/bin/sqla_rerun.sh"
+  [ -f $W/overnight/audit_after_b1.done ] || tsess auditwait "bash ~/proviso-logs/bin/audit_after_b1.sh"
+  side_reruns
+  word=$([ "$MODE" = boot ] && echo "RESUMED AFTER BOOT" || echo "RESUMED")
+  say "$word: ${started}; ok rows sqlalchemy $sq/50, xarray $xr/50; helpers per RESTART_PLAN.md (MemTotal $mem MB)"
+  log "$word: done (after sqlalchemy)"
+  exit 0
+fi
 
 # A2 sqlalchemy
 started=""
@@ -146,14 +161,15 @@ if [ "$xr" -lt 50 ] && [ "$sq" -lt 50 ]; then
   started="$started; xarray beside it (1 worker, CPU 9, 5,632 MB, 19 GB guard) from ok row $xr"
 fi
 
-# (2026-12-05, user) the held-out lane beside sqlalchemy and xarray, unless it has finished or paused for the main slice
-if [ "$sq" -lt 50 ] && [ -f $W/overnight/heldout.lane ] && [ ! -f $W/overnight/heldout.done ] && [ ! -f $W/overnight/heldout.paused ]; then
+# (2026-12-05, user) the held-out lane beside sqlalchemy and xarray, unless it has finished or stopped
+# (user, 2026-12-07: no longer tied to sqlalchemy running)
+if [ -f $W/overnight/heldout.lane ] && [ ! -f $W/overnight/heldout.done ] && [ ! -f $W/overnight/heldout.paused ]; then
   tsess heldout "bash ~/proviso-logs/bin/heldout_lane.sh beside"
   started="$started; held-out lane (CPUs 6,7,8,10,11, 3.5 GB)"
 fi
 
 # A4 waiters
-tsess aftersqla3 "bash ~/proviso-logs/bin/after_sqla3.sh"
+tsess aftersqla4 "bash ~/proviso-logs/bin/after_sqla4.sh"   # (user, 2026-12-07) replaces after_sqla3.sh
 tsess visend "bash ~/proviso-logs/bin/vis_end.sh"
 tsess misswatch "bash ~/proviso-logs/bin/misswatch.sh"
 # (user, overnight 2026-12-05/06) more than 2 memory-guard pauses in an hour: drop the side lane (guardpause.sh)
