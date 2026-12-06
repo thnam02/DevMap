@@ -1475,6 +1475,47 @@ def notes(rs):
     return L
 
 
+def collect_by(rs):
+    """Collection failures per repository and per agent submission (user, 2026-12-07), over every reproduced case, so
+    it shows whether a few submissions produce most of them. Session-level cases carry their stage."""
+    ran = [r for r in rs if r.get("status") == "ok" and r.get("reproduced")]
+    repo = lambda r: r.get("repo") or r["id"].split("::")[0].rsplit("-", 1)[0]
+    sub = lambda r: r["id"].split("::", 1)[1] if "::" in r["id"] else "?"
+    counted = lambda r: bool((r.get("inclusion") or {}).get("included"))
+    stage = lambda r: next((a_.get("collection_failure") for a_ in ((r.get("A") or {}).get("collect_check") or {})
+                            .get("attempts") or []), None) or "?"
+    cf = [r for r in ran if r.get("collect_failure") in ("session", "files")]
+    L = ["", "## Collection failures by repository and by agent submission", "",
+         f"Over every reproduced case ({len(ran)}); *counted* = of an instance included by the inclusion rule. "
+         f"Collection failures: {len(cf)} (session {sum(1 for r in cf if r['collect_failure'] == 'session')}, files "
+         f"{sum(1 for r in cf if r['collect_failure'] == 'files')}).", "",
+         "| Repository | Reproduced | Session | Files | Collection failures, counted |", "|---|---|---|---|---|"]
+    for p in sorted({repo(r) for r in ran}):
+        rr = [r for r in ran if repo(r) == p]
+        s = sum(1 for r in rr if r.get("collect_failure") == "session")
+        f = sum(1 for r in rr if r.get("collect_failure") == "files")
+        L.append(f"| {p} | {len(rr)} | {s} | {f} | {sum(1 for r in rr if r.get('collect_failure') and counted(r))} |")
+    subs = collections.defaultdict(list)
+    for r in ran:
+        subs[sub(r)].append(r)
+    hit = sorted((k for k, v in subs.items() if any(r.get("collect_failure") for r in v)),
+                 key=lambda k: (-sum(1 for r in subs[k] if r.get("collect_failure")), k))
+    L += ["", "| Agent submission | Reproduced | Session | Files | Cases (stage; counted) |", "|---|---|---|---|---|"]
+    for k in hit:
+        v = subs[k]
+        cases_ = "; ".join(f"{r['instance']} ({stage(r) if r['collect_failure'] == 'session' else 'files'}"
+                           f"{', counted' if counted(r) else ''})" for r in v if r.get("collect_failure"))
+        L.append(f"| {k} | {len(v)} | {sum(1 for r in v if r.get('collect_failure') == 'session')} | "
+                 f"{sum(1 for r in v if r.get('collect_failure') == 'files')} | {cases_} |")
+    n_sub = len(subs)
+    per = {k: sum(1 for r in subs[k] if r.get("collect_failure")) for k in hit}
+    most = max(per.values(), default=0)
+    L += ["", f"{len(hit)} of {n_sub} submissions with a reproduced case have a collection failure; the other "
+              f"{n_sub - len(hit)} have none."
+          + (f" The most from one submission is {most} ({', '.join(k for k in hit if per[k] == most)})." if hit else "")]
+    return L
+
+
 def report():
     rs = list(rows().values())
     ok = [r for r in rs if r.get("status") == "ok"]
@@ -1500,6 +1541,7 @@ def report():
                         "As above, without the cases whose whole session fails to collect.")
     lines += tool_table(ran, "Every reproduced case that ran", "Every reproduced case, included or not.")
     lines += notes(rs)
+    lines += collect_by(rs)
     why =collections.Counter((r.get("not_reproduced_why") or "")[:80] for r in ok if not r.get("reproduced"))
     if why:
         lines += ["", "## Not reproduced", ""] + [f"- {k or '?'}: {v}" for k, v in why.most_common()]
