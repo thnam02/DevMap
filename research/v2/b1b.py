@@ -107,6 +107,10 @@ def configure(repo: str, py: str):
     PL.use(name)
     PL.PY = py
     b1._FP = None   # the environment fingerprint is per interpreter
+    # (2026-12-06, user) one lock per SWE environment, shared with B3 and the side lane (swe_envlock.py): this process
+    # uses the environment only while it holds its lock (waits while B3 or another job holds it)
+    import swe_envlock
+    swe_envlock.hold(py)
 
 
 def git(tree, *a, check=True, inp=None):
