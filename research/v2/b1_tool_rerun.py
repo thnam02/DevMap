@@ -182,7 +182,8 @@ def check(tree, p, c, d):
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    return {"pair": c[:12], "did_not_run": dnr, "error": err, "reproduced": bool(dnr),
+    # (2026-12-06, user) only a stop at collection reproduces the stored row; a run killed for memory does not
+    return {"pair": c[:12], "did_not_run": dnr, "error": err, "reproduced": bool(dnr and "interrupted at collection" in dnr),
             "init_s": round(time.time() - t, 1)}
 
 
