@@ -92,7 +92,9 @@ def one(tree, p, c, d, row, cache, setting):
 
 
 def _same(entry, stored):
-    return all(entry.get(k) == stored.get(k) for k in ("selected", "files", "missed"))
+    # (2026-12-06, user) a run that did not run (killed for memory) never reproduces a row that ran
+    return (all(entry.get(k) == stored.get(k) for k in ("selected", "files", "missed"))
+            and bool(entry.get("did_not_run")) == bool(stored.get("did_not_run")))
 
 
 def run(project, tag, setting, check, skip=()):
