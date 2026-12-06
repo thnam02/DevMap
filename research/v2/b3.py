@@ -51,6 +51,16 @@ Lane rules (user, 2026-12-06), applied between cases:
   - a case during which the kernel killed a process of B3's own unit for memory is never recorded as a result: it is
     logged in killed.jsonl and retried once, after the other cases; killed twice, it stays in killed.jsonl only;
   - overnight/b3.pause pauses between cases while it exists; overnight/b3.stop ends the run between cases.
+Lane rules (user, 2026-12-06, the lane's go):
+  - order: every non-sympy case first, in the sample's stored order, grouped by instance (one set-up per instance);
+    sympy last, as a fixed-order subset: its instances in the sample's stored (seeded) order (SYMPY_ORDER.json, written
+    by `b3.py sympy-order` before any sympy case ran), run until B3_DEADLINE (2026-12-18T00:00:00Z), then stopped at an
+    instance boundary (no new instance starts after the deadline; the one in progress finishes); no instance skipped
+    or reordered by result; $B3_OUT/cutoff.json records the cut-off; the report gives how many sympy cases ran;
+  - workers: `b3.py run I` is worker I (rows.wI.jsonl). A worker takes an instance only when no other live worker
+    claims it ($B3_OUT/claims/) and it can take that instance's SWE environment lock at once: a second worker always
+    works on a different SWE environment from the first; an instance whose environment is busy is taken later in the
+    same pass (non-sympy) or waited for (sympy, so the order holds).
 
 Usage (from the v2.5.1 worktree, with the lane's environment; see ~/proviso-logs/bin/b3_run.sh):
   python research/v2/b3.py run                  # rows in $B3_OUT/rows.w0.jsonl (default results/b3)
@@ -62,6 +72,7 @@ the repositories whose limit is the run's), PROVISO_WORKERS (recording processes
 from __future__ import annotations
 
 import collections
+import fcntl
 import glob
 import hashlib
 import json
@@ -687,6 +698,97 @@ def _write(path, row):
         fh.write(json.dumps(row) + "\n")
 
 
+def _try_env(py):
+    """swe_envlock.hold without waiting: the lock record, or None while another process holds the environment's lock or
+    runs from it."""
+    d = swe_envlock.env_of(py)
+    if not d:
+        return {}
+    name = os.path.basename(d)
+    if name in swe_envlock._held:
+        return {"env": name, "lock_wait_s": 0.0, "busy_wait_s": 0.0}
+    swe_envlock.release()
+    os.makedirs(swe_envlock.LOCKS, exist_ok=True)
+    fh = open(os.path.join(swe_envlock.LOCKS, name + ".lock"), "a")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    if swe_envlock.busy(py):
+        fcntl.flock(fh, fcntl.LOCK_UN)
+        fh.close()
+        return None
+    swe_envlock._held[name] = fh
+    return {"env": name, "lock_wait_s": 0.0, "busy_wait_s": 0.0}
+
+
+def _alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _claimed_by_other(inst, i):
+    p = os.path.join(OUT, "claims", inst + ".json")
+    try:
+        c = json.load(open(p))
+    except (OSError, ValueError):
+        return False
+    return c.get("worker") != i and _alive(c.get("pid", -1))
+
+
+def _claim(inst, i):
+    os.makedirs(os.path.join(OUT, "claims"), exist_ok=True)
+    p = os.path.join(OUT, "claims", inst + ".json")
+    json.dump({"worker": i, "pid": os.getpid(), "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+              open(p + ".new", "w"))
+    os.replace(p + ".new", p)
+
+
+def _unclaim(inst):
+    try:
+        os.remove(os.path.join(OUT, "claims", inst + ".json"))
+    except OSError:
+        pass
+
+
+def _deadline():
+    v = os.environ.get("B3_DEADLINE") or ""
+    if not v:
+        return None
+    import calendar
+    return calendar.timegm(time.strptime(v, "%Y-%m-%dT%H:%M:%SZ"))
+
+
+def _cutoff(x, i):
+    n_done = sum(1 for r_ in rows().values() if r_.get("repo") == x["repo"])
+    json.dump({"deadline": os.environ.get("B3_DEADLINE"), "stopped_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "worker": i, "next_instance": x["instance"], "repo_rows_so_far": n_done,
+               "why": "cut-off by time at an instance boundary (user, 2026-12-06)"},
+              open(os.path.join(OUT, f"cutoff.w{i}.json"), "w"), indent=1)
+    say(f"B3: the deadline {os.environ.get('B3_DEADLINE')} has passed; worker {i} stops at an instance boundary "
+        f"before {x['instance']} ({n_done} {x['repo']} rows)")
+    return 0
+
+
+def sympy_order():
+    """SYMPY_ORDER.json: sympy's instances and cases in the order the lane runs them (the sample's stored, seeded
+    order), fixed before any sympy case runs (user, 2026-12-06)."""
+    xs = [(x, cs) for x, cs in cases(SUITE_LIMIT["sympy__sympy"])]
+    out = {"rule": "sympy instances in the sample's stored (seeded) order; run until B3_DEADLINE 2026-12-18T00:00:00Z, "
+                   "then stopped at an instance boundary; no instance skipped or reordered by result (user, 2026-12-06)",
+           "deadline": "2026-12-18T00:00:00Z", "instances": len(xs), "cases": sum(len(cs) for _, cs in xs),
+           "order": [{"rank": k, "instance": x["instance"], "version": x["version"], "cases": [c["id"] for c in cs]}
+                     for k, (x, cs) in enumerate(xs)]}
+    p = os.path.join(RES, "b3", "SYMPY_ORDER.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(out, open(p, "w"), indent=1)
+    print(p, out["instances"], "instances", out["cases"], "cases")
+
+
 def run(i=0):
     instrument()
     os.makedirs(OUT, exist_ok=True)
@@ -695,7 +797,9 @@ def run(i=0):
     envs = b1b.envs_ok()
     guard = Guard()
     note = os.environ.get("B3_TIMING_NOTE")
-    inprog = os.path.join(OUT, "inprogress.json")
+    inprog = os.path.join(OUT, "inprogress.json" if i == 0 else f"inprogress.w{i}.json")
+    deadline = _deadline()
+    strict = deadline is not None   # sympy: the order holds (wait for a busy environment, never take a later instance)
     if os.path.exists(inprog):   # the worker ended during a case (its unit was killed or stopped): not a result
         ip = json.load(open(inprog))
         _write(os.path.join(OUT, "killed.jsonl"), {**ip, "why": "the worker ended during the case (lane: "
@@ -708,13 +812,17 @@ def run(i=0):
     plan = [(x, cs) for x, cs in cases(limit) if not only or any(c["id"] in only for c in cs)]
     retry = []
     for attempt in (1, 2):
-        todo = plan if attempt == 1 else retry
+      todo = plan if attempt == 1 else retry
+      while todo:
+        deferred = []
         for x, cs in todo:
             done, ks = rows(), killed()
             cs = [c for c in cs if (not only or c["id"] in only) and c["id"] not in done
                   and ks[c["id"]] < attempt and ks[c["id"]] < 2]
-            if not cs:
+            if not cs or _claimed_by_other(x["instance"], i):
                 continue
+            if deadline is not None and time.time() >= deadline:
+                return _cutoff(x, i)
             if not guard.between_cases():
                 return 3
             repo, ver = x["repo"], x["version"]
@@ -735,7 +843,21 @@ def run(i=0):
                             "status": "skip", "why": "no working SWE environment for this version", "reproduced": False})
                 continue
             py = envs[(repo, ver)]
-            lk = swe_envlock.hold(py, wait_busy=True, log=log)
+            if strict:
+                lk = swe_envlock.hold(py, wait_busy=True, log=log)
+                if time.time() >= deadline:
+                    swe_envlock.release()
+                    return _cutoff(x, i)
+            else:
+                lk = _try_env(py)
+                if lk is None:   # another worker or process uses this environment: take the instance later
+                    log(x["instance"], "its SWE environment is busy; taken later in this pass")
+                    deferred.append((x, cs))
+                    continue
+            if _claimed_by_other(x["instance"], i):
+                swe_envlock.release()
+                continue
+            _claim(x["instance"], i)
             configure(repo, ver, py)
             STEPS.take()
             t_inst, at_start = time.time(), _active_units()
@@ -760,6 +882,7 @@ def run(i=0):
                 retry.append((x, cs))
                 os.remove(inprog)
                 swe_envlock.release()
+                _unclaim(x["instance"])
                 continue
             if ctx.get("status") != "ok":
                 for c in cs:
@@ -769,6 +892,7 @@ def run(i=0):
                 log(x["instance"], ctx.get("status"), ctx.get("why") or ctx.get("error"))
                 os.remove(inprog)
                 swe_envlock.release()
+                _unclaim(x["instance"])
                 continue
             irow = ctx["row"]
             for k, c in enumerate(cs):
@@ -829,10 +953,14 @@ def run(i=0):
                     f"{row.get('universe')} missed {len(pv.get('missed') or [])}", f"({row['secs']} s)")
             os.remove(inprog) if os.path.exists(inprog) else None
             swe_envlock.release()
+            _unclaim(x["instance"])
             try:
                 PC.clean(tmp, glob.glob(os.path.join(PL.WORK, "trees", f"*-w{i}")) if PL.WORK else [])
             except Exception:  # noqa: BLE001
                 pass
+        if deferred and len(deferred) == len(todo):
+            time.sleep(60)   # every instance left waits for a busy environment
+        todo = deferred
     log(f"B3 run done (guard pauses {round(guard.paused_s)} s)")
     return 0
 
@@ -1018,15 +1146,65 @@ def report():
         if sub:
             lines += ["", "Of those that break no test here: " + ", ".join(f"{k} {v}" for k, v in sub.most_common()) + "."]
     lines += per_repo_table(rs)
+    sym = [r for r in rs if r.get("repo") == "sympy__sympy"]
+    cut = [json.load(open(p_)) for p_ in sorted(glob.glob(os.path.join(OUT, "cutoff.w*.json")))]
+    lines += ["", "## sympy (fixed-order subset)", "",
+              f"sympy cases run: {len(sym)} of 140 ({len(set(r['instance'] for r in sym))} of 53 instances), in the "
+              "fixed order of SYMPY_ORDER.json (the sample's stored, seeded order). "
+              + (f"The run was cut off by time: deadline {cut[0]['deadline']}, stopped at an instance boundary at "
+                 f"{max(c_['stopped_at'] for c_ in cut)}; no instance was skipped or reordered by result."
+                 if cut else "No time cut-off so far.")]
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
+def daily():
+    """One line for the morning report (user, 2026-12-06): appended to $B3_OUT/DAILY.md."""
+    rs = list(rows().values())
+    ok = [r for r in rs if r.get("status") == "ok"]
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    p = os.path.join(OUT, "DAILY.md")
+    prev = 0
+    if os.path.exists(p):
+        for line in open(p):
+            m = re.search(r"rows (\d+) of 449", line)
+            if m:
+                prev = int(m.group(1))
+    pauses = 0
+    try:
+        pauses = sum(1 for line in open(os.path.expanduser("~/proviso-logs/overnight.log"))
+                     if line.startswith(day) and "B3 GUARD: paused" in line)
+    except OSError:
+        pass
+    c = collections.Counter()
+    for r in rs:
+        if r.get("status") == "not_runnable":
+            c["not runnable"] += 1
+        elif r.get("status") == "ok" and r.get("reproduced"):
+            c["reproduced"] += 1
+        elif r.get("status") == "ok":
+            c["not reproduced: " + (r.get("not_reproduced_sub") or "other")] += 1
+        else:
+            c[r.get("status") or "?"] += 1
+    sym = sum(1 for r in rs if r.get("repo") == "sympy__sympy")
+    line = (f"- {day} ({time.strftime('%H:%MZ', time.gmtime())}): rows {len(rs)} of 449 (+{len(rs) - prev} since the "
+            f"last line); " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) + f"; killed for memory (not results) "
+            f"{sum(killed().values())}; guard pauses today {pauses}; sympy cases {sym} of 140; ok {len(ok)}")
+    if not os.path.exists(p):
+        open(p, "w").write("# B3 daily lines (for the morning report)\n\n")
+    open(p, "a").write(line + "\n")
+    print(line)
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] == "run":
-        sys.exit(run())
+        sys.exit(run(int(a[1]) if len(a) > 1 else 0))
+    if a[0] == "sympy-order":
+        return sympy_order()
+    if a[0] == "daily":
+        return daily()
     if a[0] == "list":
         for x, cs in cases():
             for c in cs:
