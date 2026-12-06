@@ -483,4 +483,15 @@ To use the cores that B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9) leave idle,
 - **When it takes effect:** at boto3's next pair boundary. The lane script's old run (1 worker) finishes boto3's checks and offline confirmation. Its result run is then stopped before its first pair (`b1-stop-boto3`), and the lane restarts on the new script (`heldout_switch.sh`).
 - **Side lane:** while a run has more than 1 worker, the side lane's failure-message runner (unit `mc-b1b-23`, miss_causes.py) is frozen between items. It is thawed when B1 xarray finishes (50 ok rows), when the lane is back at 1 worker, or when the lane stops. Other side jobs are not touched.
 - **Guard:** it is unchanged. The lanes together (b1 + b1x + held-out, page cache included) above 22 GB make held-out wait between pairs, until they fall below 21 GB. If the guard pauses held-out more than twice within an hour, the project drops one worker: its workers stop at their next pair boundary and the run restarts with one fewer. The lower count is kept for that project.
-- **When xarray finishes:** the lane logs the memory it freed ("XARRAY FINISHED", `overnight/xarray_freed.json`). The user then decides between more held-out workers, the B3 lane, or both.
+- **When xarray finishes:** the user said to report the freed memory first, then start the B3 lane and a third held-out worker if they fit, by the rules already given. The steps:
+  1. The lane writes `overnight/xarray_freed.json`: b1x's last memory, its anon memory and its peak, and MemAvailable.
+  2. It logs "XARRAY FINISHED".
+  3. It decides on a third held-out worker. A third worker is added only if all of these hold:
+     - the project's first pair peaked under 1.5 GB;
+     - the guard total plus one more pair stays under 22 GB;
+     - MemAvailable minus the B3 lane's 4 GB cap is above one more pair.
+
+     The decision goes into the JSON's `heldout_third_worker` and into a "HELDOUT WORKERS: ... third worker after B1 xarray finished" line.
+  4. A raise restarts the run at its next pair boundary.
+
+  For boto3 (2,324 MB) the rule gives no third worker. The B3 lane is started separately, once the JSON's `heldout_third_worker` exists.
