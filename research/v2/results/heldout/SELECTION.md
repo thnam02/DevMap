@@ -204,8 +204,53 @@ had run on it. networkx's rows ran online, before this note, and stay.
 
 C4's two runs, compared test by test:
 - identical for networkx, boto3, packaging and s3transfer;
-- urllib3: 32 tests pass online and skip themselves offline;
-- fsspec: 1 test (`test_async_cat_file_ranges`) passes online and fails offline. Its error (`ReferenceNotReachable`,
-  an https fetch) is not among C4's network errors, so fsspec passed C4 as the rule is written.
+- urllib3: 32 tests pass online and skip themselves offline. (Corrected 2026-12-06, below: the namespace caused the
+  skips, not a need for the outside network.)
+- fsspec: 1 test (`test_async_cat_file_ranges`) passes online and fails offline. ~~Its error (`ReferenceNotReachable`,
+  an https fetch) is not among C4's network errors, so fsspec passed C4 as the rule is written.~~ Wrong; corrected
+  2026-12-06 below: the error is a DNS failure, and fsspec fails C4 as written.
 
 Details: `results/b1b/ENV_NOTES.md`, section "Network".
+
+
+## Correction (2026-12-06, user): fsspec fails criterion C4 as written; it stays on the list
+
+**What was found.** The probe did not classify `fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges`'s
+offline failure as a network error. The test passes online and fails offline in the probe's C4 runs at fsspec's
+newest qualifying commit. Its offline error text (`c4_recheck.json`):
+
+```
+fsspec.implementations.reference.ReferenceNotReachable: Reference "reference_time/0" failed to fetch target https://noaa-nwm-retro-v2-0-pds.s3.amazonaws.com/full_physics/2017/201704010000.CHRTOUT_DOMAIN1.comp
+...
+E       socket.gaierror: [Errno -3] Temporary failure in name resolution
+...
+E           aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host noaa-nwm-retro-v2-0-pds.s3.amazonaws.com:443 ssl:default [Temporary failure in name resolution]
+```
+
+That is a DNS error, one of C4's network errors. The probe (`heldout_select.py`) matched its network pattern against
+the last 2,000 characters of the stored error text only. The failure text is 10,418 characters long, and the DNS error
+lies 8,259 characters before its end, so the probe missed it and recorded fsspec as passing C4. **Under C4 as written,
+fsspec fails.**
+
+**Why it stays.** The list was locked on 2 Dec (Step 4, clarification 3), before this was found, and no tool had run
+on fsspec when it was found (fsspec is last in the order; on 2026-12-06 the held-out runs had reached boto3). The list
+stays as locked and nothing is replaced.
+
+**What changes.** Only the reporting: the held-out report (`HELDOUT_REPORT.md`, section "Pooled over the held-out
+projects, with and without fsspec") gives every pooled number with and without fsspec. fsspec's own runs go ahead
+offline like the other held-out projects; its test that fails offline at a pair's parent is outside the universe for
+every tool, like any test failing at the parent.
+
+**Every other candidate checked again** (`C4_RECHECK.md`, `research/v2/c4_recheck.py`, read-only): every candidate
+that reached C4, accepted or rejected, with each test that passes online and does not pass offline, its error text and
+how the probe classified it. fsspec is the only candidate whose C4 result changes when the pattern is matched on the
+whole error text. anyio, botocore and mypy (rejected at C4) and httpx (rejected at C3) stay rejected.
+
+**urllib3** (also corrected): its 32 tests that pass online and skip offline did not need the outside network. The
+probe's namespace had no name resolution for `localhost.` (the host resolves it through systemd-resolved, not
+reachable inside the namespace: 5 tests, "Can't resolve localhost.") and no route at all (urllib3's `requires_network`
+connects to the non-routable 240.0.0.0 and expects a timeout; with no route the connect fails at once with "network
+is unreachable": 27 tests). C4 counts failures, not skips, so urllib3 passes C4 either way. From packaging on, the
+held-out namespace resolves `localhost.` on loopback and has a route that drops packets; there urllib3's suite gives
+the same outcome for every test as online (`NETNS2_VERIFY.md`). Details: `results/b1b/ENV_NOTES.md`, section
+"Network".
