@@ -1009,6 +1009,24 @@ def adjustments_section():
     return ["", *open(path).read().rstrip("\n").split("\n"), ""] if os.path.exists(path) else []
 
 
+def _e2e(rr, sc, t, name):
+    """(2026-12-06, user) The end-to-end column: (selection_s + test_s) / universe_s per pair, median / mean and
+    pairs over 100% (research/v2/end_to_end.py; results/END_TO_END.md)."""
+    try:
+        import end_to_end as E2E
+    except ImportError:
+        return "-"
+    return E2E.cell([E2E.ratio(r, sc, t, None, name, redo=bool(r.get("valuerts_only"))) for r in rr])
+
+
+def _e2e_note():
+    try:
+        import end_to_end as E2E
+        return E2E.CELL_NOTE
+    except ImportError:
+        return "End-to-end %: research/v2/end_to_end.py not found."
+
+
 def tool_label(project, tool):
     """(2026-12-06, user) NameRTS's and EkstaP's numbers are provisional until the project's set-up is verified against
     NameRTS's published results (results/NAMERTS_VERIFICATION.md; results/namerts_verify_status.json). Projects that
@@ -1074,8 +1092,9 @@ def report(names):
                       "| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests "
                       "excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | "
                       "SafeR (func, files) | "
-                      "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite |",
-                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                      "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | "
+                      "End-to-end % (median / mean, pairs > 100%) |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for t in tools:
                 # (2026-12-05) An entry whose tool's own pytest run stopped at collection (`did_not_run`) has no
                 # selection: it is left out of every count and median here and shown as "tool did not run".
@@ -1085,7 +1104,7 @@ def report(names):
                 if not rr:
                     err = (f"tool did not run on any pair ({len(dnr)}: its pytest run was interrupted at collection)"
                            if dnr else next(r[sc]["tools"][t]["error"] for r in have if t in r[sc]["tools"]))
-                    lines.append(f"| {tool_label(name, t)} | 0 | n/a: {err[:100]} | | | | | | | | | | |")
+                    lines.append(f"| {tool_label(name, t)} | 0 | n/a: {err[:100]} | | | | | | | | | | | |")
                     continue
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
@@ -1101,7 +1120,7 @@ def report(names):
                     f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for r in rr)} | "
                     f"{_med(100 * g(r)['time_share'] for r in rr)} | "
                     f"{round(100 * statistics.mean(g(r)['testr'] for r in rr), 1)} | "
-                    f"{sum(bool(g(r).get('full')) for r in rr)} |")
+                    f"{sum(bool(g(r).get('full')) for r in rr)} | {_e2e(rr, sc, t, name)} |")
             if any(tool_label(name, t) != t for t in tools):
                 lines.append("")
                 lines.append("*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against "
@@ -1115,6 +1134,7 @@ def report(names):
                   f"{_med(r['S']['tools']['proviso'].get('selection_s') for r in ok if 'tools' in r.get('S', {}))} | "
                   f"{_med(r.get('testmon_record_s') for r in ok)} | {_med(r.get('namerts_init_s') for r in ok if not ((r.get('S') or {}).get('tools') or {}).get('namerts', {}).get('did_not_run'))} | "
                   f"{_med(r.get('tdad_index_s') for r in ok)} |", ""]
+    lines += ["## End-to-end column", "", _e2e_note(), ""]
     lines += adjustments_section()
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
