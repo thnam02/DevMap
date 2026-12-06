@@ -1,6 +1,6 @@
 # B1 sqlalchemy: out of memory, and the recording's memory per pair
 
-Written 2026-12-06 06:01Z by `research/v2/sqla_oom.py`.
+Written 2026-12-06 06:02Z by `research/v2/sqla_oom.py`.
 
 ## The event (2026-12-02)
 
@@ -161,7 +161,7 @@ Restarts at a pair boundary: 7.
 
 Rows written before the per-pair counters existed: 19. Per pair: not recoverable: no per-pair swap or stall counters were logged before 2026-12-06 (b1memfine.log has memory.current and worker RSS only).
 
-What can be recovered (read 2026-12-06T06:01:47Z): unit b1's current run, started Sat 2026-12-05 19:48:48 UTC, had swapped in 883,946 pages (3.37 GB), 326,558 major faults, and a memory stall of 1.3 s (some) / 1.3 s (full) in all; swap in use then 42 MB. Rows logged in that run (19): rank 0 10f4d1e2d7 (2026-12-06T04:32:13Z), rank 1 69e49c9c07 (2026-12-06T06:06:07Z), rank 2 a4ceb755ab (2026-12-06T07:39:24Z), rank 3 cab7d900f6 (2026-12-06T09:20:07Z), rank 4 6721d16d5f (2026-12-06T10:57:11Z), rank 5 ca87553c6a (2026-12-06T12:39:16Z), rank 6 8301becbe6 (2026-12-06T14:13:25Z), rank 7 cf951a246e (2026-12-06T16:02:50Z), rank 8 93b3ac6aba (2026-12-06T07:35:17Z), rank 9 c106d6c487 (2026-12-06T09:15:05Z), rank 10 092caa5d1b (2026-12-06T10:46:00Z), rank 11 ac3deaea1e (2026-12-06T12:27:20Z), rank 12 2f1c80e3cd (2026-12-06T14:35:42Z), rank 13 a38c6af9ca (2026-12-06T16:32:39Z), rank 14 91c835abb2 (2026-12-06T19:48:21Z), rank 15 7b95e267c8 (2026-12-06T22:15:58Z), rank 16 ebce1a5165 (2026-12-07T00:41:24Z), rank 17 f26a7c27ed (2026-12-07T03:00:14Z), rank 18 fe060eb8c4 (2026-12-07T05:25:54Z). Rows from earlier runs of unit b1 have no counters at all. The machine since boot (2026-12-05T17:13:46Z): 1,582,066 pages swapped in.
+What can be recovered (read 2026-12-06T06:02:35Z): unit b1's current run, started Sat 2026-12-05 19:48:48 UTC, had swapped in 883,946 pages (3.37 GB), 326,558 major faults, and a memory stall of 1.3 s (some) / 1.3 s (full) in all; swap in use then 42 MB. Rows logged in that run (4): rank 15 7b95e267c8 (2026-12-05T22:15:58Z), rank 16 ebce1a5165 (2026-12-06T00:41:24Z), rank 17 f26a7c27ed (2026-12-06T03:00:14Z), rank 18 fe060eb8c4 (2026-12-06T05:25:54Z). Rows from earlier runs of unit b1 have no counters at all. The machine since boot (2026-12-05T17:13:46Z): 1,582,074 pages swapped in.
 
 So the absolute times of these rows may include swap waits, but by how much per pair is not known; the stall total of the whole run is small against its length. Shares from one plain run are kept.
 
