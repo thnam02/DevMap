@@ -189,3 +189,23 @@ A pair that fails the inclusion rule (over 10% failing at the parent) is skipped
 3. Once the pre-check is committed, the list is locked. From the first tool run on, no project is replaced for any reason: a project that ends below 40 usable pairs stays, and its count and the reasons are reported.
 4. The pre-check runs when the side slice is free and never beside a timed main-slice job with more than one CPU of its own (it is held to one CPU).
 
+
+## Note (2026-12-06, user): the held-out runs are offline
+
+The held-out runs (B1 protocol, `heldout_b1.py`) run each project's suite and every tool offline, in the probe's own
+network namespace (loopback only, as C4's and C3's offline runs), for every project except networkx.
+
+Reason: boto3's suite takes 2,708 s online against 556 s offline at its newest qualifying commit, with identical
+outcomes test by test. Online, its three check pairs timed out at the parent. Each project was accepted on its offline
+suite.
+
+This was decided before any tool's result on boto3 existed: the online check pairs stopped at the plain run, so no tool
+had run on it. networkx's rows ran online, before this note, and stay.
+
+C4's two runs, compared test by test:
+- identical for networkx, boto3, packaging and s3transfer;
+- urllib3: 32 tests pass online and skip themselves offline;
+- fsspec: 1 test (`test_async_cat_file_ranges`) passes online and fails offline. Its error (`ReferenceNotReachable`,
+  an https fetch) is not among C4's network errors, so fsspec passed C4 as the rule is written.
+
+Details: `results/b1b/ENV_NOTES.md`, section "Network".
