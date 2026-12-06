@@ -228,6 +228,11 @@ def write():
                          f"{d.get('before_unit_mb')} / {d.get('before_unit_anon_mb')} | {d.get('next_pair')} | "
                          f"{d.get('after_rss_mb')} | {d.get('after_unit_mb')} / {d.get('after_unit_anon_mb')} |")
             L.append("")
+    try:   # (user, 2026-12-06) memory pressure per pair: what is recovered for earlier rows, the watcher's entries after
+        import mempressure
+        L += mempressure.sqlalchemy_section()
+    except Exception as e:  # noqa: BLE001
+        L += [f"(memory-pressure section unavailable: {e!r})", ""]
     p = os.path.join(RES, "b1", "SQLALCHEMY_OOM.md")
     open(p, "w").write("\n".join(L) + "\n")
     print(p, len(rows), "rows", len(with_mem), "with memory")
