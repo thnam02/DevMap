@@ -77,9 +77,11 @@ def table(projects, out):
             rows.append(f"| {p} | not run | | | | |")
             continue
         r = json.load(open(jf))
-        if "error" in r or (r.get("rc") or 0) < 0:   # killed at the suite limit: no outcomes to compare
-            data[p] = {"run": r, "finished": False}
-            rows.append(f"| {p} | did not finish: killed at the {HS.SUITE_LIMIT} s limit | {r.get('secs')} s | | | |")
+        if "error" in r or (r.get("rc") or 0) < 0:   # killed (time limit or memory): no outcomes to compare
+            why = (f"timed out at the {HS.SUITE_LIMIT} s limit" if "error" in r or r.get("secs", 0) >= HS.SUITE_LIMIT
+                   else "killed (rc %s) by the side unit's 2 GB memory limit (OOM killer, journal)" % r.get("rc"))
+            data[p] = {"run": r, "finished": False, "why": why}
+            rows.append(f"| {p} | did not finish: {why} | {r.get('secs')} s | | | |")
             continue
         probe = json.load(open(os.path.join(HS.HW, p, "result.json")))["runs"]
         on, off = outcomes(os.path.join(HS.HW, p, "newest_online.xml")), outcomes(os.path.join(HS.HW, p, "newest_offline.xml"))
@@ -112,7 +114,6 @@ def write(projects):
              "device, so that a connection there times out as on the host (urllib3's tarpit); every other outside "
              "address has no route, as in NETNS. One CPU, nice 19 (side lane), "
              "beside the main-slice lanes, so the seconds are not comparable with the probe's.", "",
-             "| Project | Tests (NETNS2) | Suite s (NETNS2) | Probe online / offline s | Tests whose outcome differs from the probe's online run | ... from its first offline run (NETNS) |",
              *HEAD, *rows, ""]
     for p, v in data.items():
         if v.get("differ_from_online"):
@@ -124,7 +125,8 @@ def write(projects):
                   "Same check, 2026-12-06 04:51-05:26Z. Outcomes matched as below, but every outside connection timed out "
                   "as online instead of failing at once: botocore's credential lookup (instance metadata) waited about "
                   "2 s per client, so s3transfer's suite took 58 s (29 s of test time more than in NETNS, in 14 tests) "
-                  "and boto3's was killed at the limit. The route was narrowed to 240.0.0.0/4 before any project ran "
+                  "and boto3's reached 17% in 1,877 s (566 s for its whole suite in NETNS) before the side unit's memory limit "
+                  "killed it. The route was narrowed to 240.0.0.0/4 before any project ran "
                   "in NETNS2.", "", *HEAD, *rows0, ""]
     open(os.path.join(RES, "NETNS2_VERIFY.md"), "w").write("\n".join(lines))
     data = {"current": data, "default_route": data0}
