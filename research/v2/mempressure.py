@@ -5,7 +5,7 @@ faults), and memory.pressure's stall totals ("some" and "full", microseconds). W
 file, its window is [seen - secs, seen] (secs: the row's own duration; B3 adds the instance's set-up on the instance's
 first case), and the change of each counter over that window is written as one sidecar entry, keyed by the row's id:
 results/mempressure/<lane>.jsonl. A row is flagged "under memory pressure" when its full stall is above 1% of the
-window or it swapped in more than 25,600 pages (100 MB). Absolute times (secs, base_s, record_s, tool set-up and
+window (user, 2026-12-06: stall time only; swap-ins and major faults are recorded as information, not a flag). Absolute times (secs, base_s, record_s, tool set-up and
 selection seconds) of flagged rows are reported apart (results/MEMORY_PRESSURE.md); shares computed from one plain run
 are kept. Counters are per unit: a unit running several workers (the held-out lane with 2) gives each pair the whole
 unit's change over its window, which the entry notes (unit_workers).
@@ -100,12 +100,12 @@ def window_delta(samples, start, end):
 
 
 def flag(d, secs):
-    why = []
-    if d["full_us"] > FULL_STALL_SHARE * secs * 1e6:
-        why.append(f"full memory stall {d['full_us'] / 1e6:.1f} s, above 1% of the window")
-    if d["pswpin"] > SWAPIN_PAGES:
-        why.append(f"{d['pswpin']} pages swapped in ({d['pswpin'] * 4 / 1024:.0f} MB), above 100 MB")
-    return bool(why), "; ".join(why)
+    """(user, 2026-12-06) flagged on stall time only: full stall above 1% of the window. Swap-ins and major faults are
+    information (recorded beside, never a flag by themselves)."""
+    if secs and d["full_us"] > FULL_STALL_SHARE * secs * 1e6:
+        return True, (f"full memory stall {d['full_us'] / 1e6:.1f} s, above 1% of the {secs:.0f} s window "
+                      f"(information: {d['pswpin']} pages swapped in, {d['pgmajfault']} major faults)")
+    return False, ""
 
 
 def row_window(r):
@@ -228,8 +228,8 @@ def report():
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/mempressure.py` (user, 2026-12-06).", "",
          "Each new row's window gets its unit's change in swap-ins (`pswpin`), major faults and memory stall time "
          "(`memory.pressure`), sampled every 10 s (sidecar `results/mempressure/<lane>.jsonl`, keyed by row id). "
-         f"A row is **under memory pressure** when its full stall is above {FULL_STALL_SHARE:.0%} of its window or it swapped "
-         f"in more than {SWAPIN_PAGES} pages (100 MB). Absolute times of flagged rows are reported apart below; shares "
+         f"A row is **under memory pressure** when its full stall is above {FULL_STALL_SHARE:.0%} of its window (stall time "
+         "only; swap-ins and major faults are information, not a flag). Absolute times of flagged rows are reported apart below; shares "
          "computed from one plain run (% of tests, % of time) are kept for all rows. A unit running several workers "
          "gives each pair the whole unit's change over its window (unit_workers). Rows written before the watcher "
          "started have no entry.", ""]
@@ -239,7 +239,7 @@ def report():
     L += ["| Lane | Rows with an entry | Flagged | Partial windows | Median " + " / ".join(ABS[:3]) +
           " (not flagged) | Median " + " / ".join(ABS[:3]) + " (flagged) |", "|---|---|---|---|---|---|"]
     for lane, (unit, g) in LANES.items():
-        es = [e for e in entries(lane) if "error" not in e]
+        es = [{**e, "under_memory_pressure": flag(e, e["window_s"])[0]} for e in entries(lane) if "error" not in e]
         if not es and not entries(lane):
             continue
         rows = _rows(g)
@@ -258,7 +258,8 @@ def report():
         L.append(f"| {lane} | {len(entries(lane))} | {len(fl)} | {part} | {med([e for e in es if not e.get('under_memory_pressure')])} | {med(fl)} |")
     L += [""]
     for lane in LANES:
-        fl = [e for e in entries(lane) if e.get("under_memory_pressure")]
+        fl = [{**e, "why": flag(e, e["window_s"])[1]} for e in entries(lane)
+              if "error" not in e and flag(e, e["window_s"])[0]]
         if fl:
             L += [f"## {lane}: flagged rows", "", "| Row | Window s | Swap-ins (pages) | Major faults | Full stall s | Why |",
                   "|---|---|---|---|---|---|"]
@@ -342,15 +343,17 @@ def sqlalchemy_section():
               (", ".join(f"rank {i['rank']} {i['id'][:12]} ({i['logged']})" for i in ids) or "none") + ". "
               "Rows from earlier runs of unit b1 have no counters at all. The machine since boot "
               f"({x['machine_since_boot']['boot']}): {x['machine_since_boot']['pswpin']:,} pages swapped in.", "",
-              "So the absolute times of these rows may include swap waits, but by how much per pair is not known; the "
-              "stall total of the whole run is small against its length. Shares from one plain run are kept.", ""]
+              "By the flag rule (full stall above 1% of the pair time; swap-ins are information only) none of these "
+              f"rows can have been under memory pressure: the whole run's full stall, {c.get('full_us', 0) / 1e6:.1f} s, "
+              "is far below 1% of a single pair. Shares from one plain run are kept.", ""]
     es = entries("b1-sqlalchemy")
     if es:
         L += ["Rows with per-pair counters (`results/mempressure/b1-sqlalchemy.jsonl`):", "",
               "| Row | Window s | Swap-ins (pages) | Major faults | Full stall s | Under memory pressure |", "|---|---|---|---|---|---|"]
         for e in es:
             L.append(f"| {str(e.get('id'))[:12]} | {e.get('window_s')} | {e.get('pswpin', '-')} | {e.get('pgmajfault', '-')} | "
-                     f"{(e.get('full_us') or 0) / 1e6:.1f} | {'yes: ' + e['why'] if e.get('under_memory_pressure') else 'no'} |")
+                     f"{(e.get('full_us') or 0) / 1e6:.1f} | "
+                     f"{'yes: ' + flag(e, e['window_s'])[1] if 'error' not in e and flag(e, e['window_s'])[0] else 'no'} |")
         L.append("")
     return L
 
