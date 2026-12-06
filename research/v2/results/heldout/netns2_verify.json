@@ -296,7 +296,8 @@
     "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
     "at": "2026-12-06T05:38:17Z"
    },
-   "finished": false
+   "finished": false,
+   "why": "killed (rc -9) by the side unit's 2 GB memory limit (OOM killer, journal)"
   }
  },
  "default_route": {
@@ -596,7 +597,8 @@
     "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
     "at": "2026-12-06T05:26:02Z"
    },
-   "finished": false
+   "finished": false,
+   "why": "killed (rc -9) by the side unit's 2 GB memory limit (OOM killer, journal)"
   }
  }
 }
