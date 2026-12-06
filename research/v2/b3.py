@@ -31,9 +31,13 @@ Per case:
   - tests in test files the patch edits count as selected by every tool (as B1's scenario F);
   - collection failures (user, 2026-12-06), as B1 and B1b: a test file that fails to import or collect after the patch
     counts as failing (file-level); when the whole session fails to collect, every universe test counts as failing;
-    the case is reproduced with collect_failure "files" or "session" -- only when the collection error's traceback
-    names a file the patch changed or a patched .py file fails to compile; otherwise status "harness", not a result
-    (`b3.py collect-reclassify` applied this to the rows written before the rule);
+    the case is reproduced with collect_failure "files" or "session" -- only when the causal test holds (CAUSAL_RULE:
+    the same collection succeeds at the base in the same environment, and the patched tree's collection fails again on
+    a second attempt; if it passes on the second attempt the case is run again); a patched run with no outcomes that
+    is not a collection failure is status "harness", with its last 50 lines, not a result (this replaced the earlier
+    traceback/compile safeguard; `b3.py collect-reclassify` applies it to the rows written before);
+  - session-level cases are scored by whether a tool's own run shows the error: it selected a test, or its own
+    selection run crashed on the error (testmon); a tool that selects nothing misses every test;
   - a case whose patch does not apply, or that breaks no test here, stays a row with "reproduced": false and the
     reason, never dropped; one that breaks no test here gets a sub-reason: "SWE-bench log artifact" when the sample's
     broken tests are explained by a reversed install-step hunk (results/swe/install_edits.json: SWE-bench's apply
@@ -582,7 +586,55 @@ def not_reproduced_sub(x, c):
 # status "harness" ("harness: patched run produced no outcomes", or the file-level equivalent) with the last 50 lines,
 # and is not a result.
 SESSION_VISIBLE = ("the whole session fails to collect: a tool's own run of any selected test shows the error "
-                   "(missed_visible is empty when the tool selected at least one test)")
+                   "(missed_visible is empty when the tool selected at least one test); a tool whose own selection run "
+                   "crashed on the same error (testmon: 'no collection output') shows it too; a tool that selects "
+                   "nothing misses every test")
+CAUSAL_RULE = ("causal (user, 2026-12-06): a collection failure counts as caused by the patch when (a) the same "
+               "collection succeeds at the base in the same environment (the instance's base run) and (b) the patched "
+               "tree's collection fails again on a second attempt; if it passes on the second attempt the case is run "
+               "again; a patched run with no outcomes that is not a collection failure is status harness")
+
+
+def collect_stage(rc, tail):
+    """For a pytest run that gave no outcomes: the stage of its collection failure ('conftest', 'collection', or
+    'start-up': pytest stopped on an exception raised before collecting, a traceback whose last line is the
+    exception), or None when it is not a collection failure (killed by a signal, out of memory, no tests, other)."""
+    lines = [l_ for l_ in (tail or []) if l_.strip()]
+    text = "\n".join(lines)
+    if rc is None or rc < 0 or rc == 5 or "MemoryError" in text or not lines:
+        return None
+    if "while loading conftest" in text:
+        return "conftest"
+    if re.search(r"ERROR collecting|errors? during collection|Interrupted: \d+ errors?", text):
+        return "collection"
+    if "Traceback (most recent call last)" in text and \
+            re.match(r"[A-Za-z_][\w.]*(Error|Exception|Warning)\b", lines[-1].strip()):
+        return "start-up"
+    return None
+
+
+def session_cause(base_n, attempts):
+    """(caused, record) for a patched run with no outcomes, under CAUSAL_RULE: attempts are run_tests' two attempts."""
+    st = [collect_stage(a_.get("rc"), a_.get("tail")) for a_ in attempts]
+    rec = {"rule": CAUSAL_RULE, "base_outcomes": base_n,
+           "attempts": [{"attempt": a_.get("attempt"), "exit": a_.get("rc"), "collection_failure": s_}
+                        for a_, s_ in zip(attempts, st)]}
+    if not base_n:
+        rec["why"] = "the instance's base run gave no outcomes either"
+    elif not st or not st[0]:
+        rec["why"] = "the patched run gave no outcomes and is not a collection failure"
+    elif len(st) < 2 or not st[1]:
+        rec["why"] = "the second attempt gave no outcomes but is not a collection failure"
+    else:
+        return True, rec
+    return False, rec
+
+
+def collect_errored(lines, files):
+    """The given test files that pytest --collect-only reports as failing to collect."""
+    text = "\n".join(lines or [])
+    return [f_ for f_ in files if re.search(r"ERROR collecting " + re.escape(f_) + r"(\s|$)", text) or
+            re.search(r"(?m)^ERROR " + re.escape(f_) + r"(\s|$)", text)]
 _COMPILE = ("import sys\nfor f in sys.argv[1:]:\n    try:\n        compile(open(f, 'rb').read(), f, 'exec')\n"
             "    except (SyntaxError, ValueError) as e:\n        print(f + ': ' + type(e).__name__ + ': ' + str(e)[:200])\n")
 
@@ -621,13 +673,37 @@ def collect_text(tree, files):
 
 def session_visible(A):
     for e in (A.get("tools") or {}).values():
-        if isinstance(e, dict) and "missed" in e:
+        if not isinstance(e, dict):
+            continue
+        if "missed" in e and "error" not in e:
             e["missed_visible"] = [] if e.get("selected") else list(e["missed"])
+        elif "error" in e and "no collection output" in str(e["error"]):
+            e["run_shows_error"] = True   # its own run crashed on the session's collection error: it shows it
+            e["missed_visible"] = []
     vr = A.get("visible_rule") if isinstance(A.get("visible_rule"), dict) else {}
     A["visible_rule"] = {**vr, "session": SESSION_VISIBLE}
 
 
 def run_case(ctx, x, c, patch):
+    """run_case_once; a case whose first collection failure did not hold on its second attempt is run once more
+    (CAUSAL_RULE); twice so, it is status harness."""
+    r = run_case_once(ctx, x, c, patch)
+    t1 = r.pop("_transient", None)
+    if not t1:
+        return r
+    log(c["id"], "collection failure did not hold on its second attempt: the case is run again")
+    r = run_case_once(ctx, x, c, patch)
+    t2 = r.pop("_transient", None)
+    if t2:
+        return {**r,   # r holds only what preceded the full run (the transient return carries nothing else)
+            "status": "harness", "reproduced": False, "harness": "collection failure transient twice",
+            "harness_why": "on both runs of the case a collection failure did not hold on its second attempt: not "
+                           "counted as a result (user, 2026-12-06)", "transient": [t1, t2]}
+    r["transient_collect_rerun"] = t1
+    return r
+
+
+def run_case_once(ctx, x, c, patch):
     """The case's scenario A, scored as B1b's scenario R. The tree is back at the base afterwards."""
     tree, f, cov, universe = ctx["tree"], ctx["f"], ctx["cov"], ctx["universe"]
     d = os.path.join(ctx["d"], re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{c['split']}-{c['submission']}"))
@@ -675,17 +751,20 @@ def run_case(ctx, x, c, patch):
                     "not_reproduced_why": "the suite timed out after the patch"}
         run_s = round(time.time() - t, 1)
         collect = {}
-        if not outc:   # (user, 2026-12-06) the whole session fails to collect, if the safeguard traces it to the patch
+        first = (PL.LAST_RETRY[0] or {}).get("first")
+        if outc and first and collect_stage(first.get("rc"), first.get("tail")):   # (b) failed: transient
+            return {**out, "_transient": {"level": "session", "first_attempt": {
+                "exit": first.get("rc"), "collection_failure": collect_stage(first.get("rc"), first.get("tail")),
+                "tail": (first.get("tail") or [])[-50:]}, "second_attempt_outcomes": len(outc)}}
+        if not outc:   # (user, 2026-12-06) the whole session fails to collect: counted when the causal test holds
             no_out = PL.LAST_NO_OUTCOMES[0] or {}
-            lines = [l_ for a_ in (no_out.get("attempts") or []) for l_ in (a_.get("tail") or [])] or \
-                (no_out.get("tail") or [])
-            traced, check = collect_check(tree, changed, lines)
-            if not traced:
+            atts = no_out.get("attempts") or []
+            caused, check = session_cause(ctx["row"].get("base_tests") or 0, atts)
+            check.update(collect_check(tree, changed, [l_ for a_ in atts for l_ in (a_.get("tail") or [])])[1])
+            if not caused:
                 return {**out, "status": "harness", "reproduced": False,
                         "harness": "patched run produced no outcomes",
-                        "harness_why": "the run and its retry gave no outcomes; the output names no file the patch "
-                                       "changed and every patched .py file compiles: not counted as a result "
-                                       "(user, 2026-12-06)",
+                        "harness_why": check["why"] + ": not counted as a result (user, 2026-12-06)",
                         "A": {"changed": changed, "run_s": run_s, "outcomes": 0, "exit": no_out.get("rc"),
                               "collect_check": check},
                         "no_outcomes_tail": (no_out.get("tail") or [])[-50:]}
@@ -698,18 +777,18 @@ def run_case(ctx, x, c, patch):
             new = [n for n in fails if n not in universe and not ("::" not in n and n in b1._files(universe))]
             fails = [n for n in fails if n not in new]
             file_fails = [n for n in fails if "::" not in n]
-            if file_fails:   # (user, 2026-12-06) test files that fail to collect: the same safeguard
+            if file_fails:   # (user, 2026-12-06) test files that fail to collect: the causal test
+                # (a) holds by construction: each file kept has universe tests, collected and passing at the base
                 with STEPS.step("collection check (file-level failures)"):
-                    lines = collect_text(tree, file_fails)
-                    traced, check = collect_check(tree, changed, lines)
-                if not traced:
-                    return {**out, "status": "harness", "reproduced": False,
-                            "harness": "patched run: test files fail to collect, and the error is not traced to the patch",
-                            "harness_why": "the collection output names no file the patch changed and every patched "
-                                           ".py file compiles: not counted as a result (user, 2026-12-06)",
-                            "A": {"changed": changed, "run_s": run_s, "outcomes": len(outc),
-                                  "file_level_failing": file_fails[:50], "collect_check": check},
-                            "collect_tail": lines[-50:]}
+                    lines = collect_text(tree, file_fails)   # (b) the second attempt
+                    still = collect_errored(lines, file_fails)
+                    gone = [f_ for f_ in file_fails if f_ not in still]
+                    if gone:
+                        return {**out, "_transient": {"level": "files", "collected_on_second_attempt": gone[:50],
+                                                      "tail": lines[-50:]}}
+                    check = {"rule": CAUSAL_RULE, "base": "each file's tests collect and pass at the base (universe)",
+                             "second_attempt": f"{len(still)} file(s) fail to collect again (pytest --collect-only)",
+                             **collect_check(tree, changed, lines)[1]}
                 collect = {"collect_failure": "files", "collect_check": check, "collect_tail": lines[-50:]}
             with STEPS.step("reruns (confirm, 3 after the patch and 3 at the base)"):
                 conf, flaky_a, flaky_b = b1.confirm(tree, fails, f, None, "A", d)
@@ -754,14 +833,23 @@ def summary(A, universe_s, universe_n):
     """Per tool: every broken test selected; at least one (the agent would see a failure); none; % of tests and of
     test time; end-to-end (selection + selected tests' time) / universe time, warm and cold (ValueRTS)."""
     truth = set(A.get("failing") or [])
+    sess = "session" in (A.get("visible_rule") if isinstance(A.get("visible_rule"), dict) else {})
     out = {}
     for t, v in (A.get("tools") or {}).items():
+        if sess and isinstance(v, dict) and v.get("run_shows_error"):   # (user, 2026-12-06) its run shows the error
+            out[t] = {"pct_tests": None, "pct_time": None, "e2e_pct": None, "all_broken_selected": True,
+                      "any_broken_selected": True, "none_broken_selected": False,
+                      "shows_error": "its own selection run crashed on the session's collection error"}
+            continue
         if not isinstance(v, dict) or "selected" not in v or "error" in v or v.get("did_not_run"):
             continue
         missed = set(v.get("missed") or [])
         r = {"pct_tests": round(100 * v["selected"] / max(1, universe_n), 2),
              "pct_time": round(100 * v.get("time_share", 0), 2)}
-        if truth:
+        if truth and sess:   # (user, 2026-12-06) the tool's own run shows the error, or it selected nothing: misses
+            shows = bool(v["selected"])
+            r.update(all_broken_selected=shows, any_broken_selected=shows, none_broken_selected=not shows)
+        elif truth:
             r.update(all_broken_selected=not missed, any_broken_selected=len(missed) < len(truth),
                      none_broken_selected=len(missed) >= len(truth))
         sel_s = v.get("selection_s") or 0
@@ -1336,13 +1424,55 @@ def tool_table(rep, title, note):
         if not ss:
             continue
         n = len(ss)
-        tests = [100 * r["A"]["tools"][t]["selected"] / max(1, r["universe"]) for r in rep if t in (r.get("b3") or {})]
+        tests = [s.get("pct_tests") for s in ss]   # None where the tool's run crashed on a session error
         pct = lambda k: f"{sum(1 for s in ss if s.get(k))} ({100 * sum(1 for s in ss if s.get(k)) / n:.0f}%)"
         med = lambda xs: f"{statistics.median([x for x in xs if x is not None]):.1f}" if any(x is not None for x in xs) else "n/a"
         lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {pct('any_broken_selected')} | "
                      f"{pct('none_broken_selected')} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
                      f"{med([s.get('e2e_pct') for s in ss])} |")
     return lines
+
+
+def notes(rs):
+    """The report's notes (user, 2026-12-06): how collection failures are counted and scored, and the rows that are
+    not results with their causes."""
+    sess = [r for r in rs if r.get("collect_failure") == "session"]
+    stages = collections.Counter(next((a_.get("collection_failure") for a_ in ((r.get("A") or {}).get("collect_check")
+                                       or {}).get("attempts") or []), None) or "?" for r in sess)
+    tm = [r["id"] for r in sess if ((r.get("A") or {}).get("tools") or {}).get("testmon", {}).get("run_shows_error")]
+    L = ["", "## Notes", "",
+         "- **Collection failures, when counted.** A test file that fails to import or collect after the patch counts "
+         "as failing (file level); when the whole session fails to collect, every universe test counts as failing. "
+         "Either counts as caused by the patch only when (a) the same collection succeeds at the base in the same "
+         "environment (the instance's base run) and (b) the patched tree's collection fails again on a second attempt "
+         "(for the session, the full run's own retry; for files, `pytest --collect-only` of those files). If it passes "
+         "on the second attempt the case is run again. A patched run with no outcomes that is not a collection "
+         "failure is status harness, with its last 50 lines, and not a result.",
+         f"- **Session-level stage.** Of {len(sess)} session-level cases: " + ", ".join(
+             f"{k} {v}" for k, v in sorted(stages.items())) + ". *start-up*: pytest stopped on an exception raised by "
+         "the patched code before collecting any test (the project under test is pytest itself, or a plugin it "
+         "loads); counted as a session-level collection failure.",
+         "- **Scoring in session-level cases.** Every universe test counts as failing. A tool shows the error when its "
+         "own run does: it selected at least one test (that run fails to collect), or its own selection run crashed "
+         "on the same error. testmon's selection run collects the patched tree, so it crashes there ('no collection "
+         f"output'): scored as its run showing the error ({len(tm)} case(s)); its share of tests and time is not "
+         "known there and is left out of the medians. A tool that selects nothing misses every test (NameRTS in "
+         "these cases)."]
+    for r in rs:
+        if r.get("status") == "error" and "TimeoutExpired" in str(r.get("error")):
+            st = r.get("steps") or {}
+            slow = max(st, key=lambda k: (st[k] or {}).get("s", 0)) if st else "?"
+            full = (st.get("full run (ground truth)") or {}).get("s")
+            others = [r2 for r2 in rs if r2.get("instance") == r.get("instance") and r2 is not r]
+            excl = others and not any((r2.get("inclusion") or {}).get("included") for r2 in others)
+            L.append(f"- **{r['id']}: a hang.** A pytest run did not end within the {r.get('suite_limit_s')} s "
+                     f"limit in step '{slow}' ({(st.get(slow) or {}).get('s')} s; the full run took {full} s). "
+                     "Recorded as status error and not retried (user, 2026-12-06)"
+                     + ("; its instance is excluded by the inclusion rule anyway." if excl else "."))
+    hs = [r for r in rs if r.get("status") == "harness"]
+    for r in hs:
+        L.append(f"- **{r['id']}: harness** ({r.get('harness')}): {r.get('harness_why')}")
+    return L
 
 
 def report():
@@ -1362,13 +1492,14 @@ def report():
              "Inclusion rule (B1b's, per instance): an instance with more than 10% of its tests failing at the base, or a "
              "universe under 5 s, is excluded from the counted results and kept in the data, marked (`inclusion`). "
              "*Session*: the whole session fails to collect after the patch, so every universe test counts as failing; "
-             "any tool that runs one test shows those, so each table is also given without them."]
+             "any tool that runs one test shows those, so the counted cases are also given without them. Every tool "
+             "table is given three ways: counted cases; counted cases without session-level collection failures; every "
+             "reproduced case that ran."]
     lines += tool_table(rep, "Counted cases (inclusion rule)", "Reproduced cases of included instances.")
     lines += tool_table([r for r in rep if not sess(r)], "Counted cases, without session-level collection failures",
                         "As above, without the cases whose whole session fails to collect.")
     lines += tool_table(ran, "Every reproduced case that ran", "Every reproduced case, included or not.")
-    lines += tool_table([r for r in ran if not sess(r)], "Every reproduced case that ran, without session-level "
-                        "collection failures", "As above, without the cases whose whole session fails to collect.")
+    lines += notes(rs)
     why =collections.Counter((r.get("not_reproduced_why") or "")[:80] for r in ok if not r.get("reproduced"))
     if why:
         lines += ["", "## Not reproduced", ""] + [f"- {k or '?'}: {v}" for k, v in why.most_common()]
@@ -1489,15 +1620,30 @@ def collect_reclassify(write=False):
                 continue
             r = json.loads(line)
             A = r.get("A") or {}
-            if r.get("b3_format") != B3_FORMAT or r.get("status") != "ok" or r.get("reproduced") or \
-                    A.get("outcomes") != 0 or "reclassified" in r:
+            cand = (r.get("status") == "harness" and r.get("harness") == "patched run produced no outcomes") or \
+                r.get("collect_failure") == "session" or \
+                (r.get("status") == "ok" and not r.get("reproduced") and A.get("outcomes") == 0)
+            if r.get("b3_format") != B3_FORMAT or not cand or \
+                    (r.get("reclassified") or {}).get("rule_id") == "causal":
+                if r.get("collect_failure") == "files" or str(r.get("harness")).startswith("patched run: test files"):
+                    print(r["id"], "file-level collection failure: needs a second collect-only run, left as it is")
                 continue
             repo, inst = r["repo"], r["instance"]
             d = os.path.join(work, f"b3-{repo}", "b3", inst,
                              re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{r['split']}-{r['submission']}"))
             lines = open(os.path.join(d, "A_outcomes.json.no-outcomes.txt")).read().splitlines()
-            tail = [l_ for l_ in lines if l_ != "retry gave no outcomes either"]
-            last = tail[max((k for k, l_ in enumerate(tail) if l_.startswith("attempt ")), default=0):][1:]
+            atts = []
+            for l_ in lines:
+                m_ = re.match(r"attempt (\d+): exit (-?\d+) after", l_)
+                if m_:
+                    atts.append({"attempt": int(m_.group(1)), "rc": int(m_.group(2)), "tail": []})
+                elif atts and not l_.startswith("retry gave"):
+                    atts[-1]["tail"].append(l_)
+            tail = [l_ for a_ in atts for l_ in a_["tail"]]
+            last = atts[-1]["tail"] if atts else []
+            idir = os.path.dirname(d)
+            base = PL.jload(os.path.join(idir, "base_outcomes.json"), {})
+            caused, cause = session_cause(len(base), atts)
             x, c = byid[r["id"]]
             x = {**meta[inst], **x}
             py = os.path.join(work, "swe", "envs", f"{repo}__{r['version']}", "bin", "python")
@@ -1509,26 +1655,26 @@ def collect_reclassify(write=False):
                 except RuntimeError as e:
                     bad, comp = [], f"not checked: {e}"
             named = traceback_names(A.get("changed") or [], tail, [os.path.join(work, f"b3-{repo}", "trees", wi)])
-            check = {"traceback_names": named, "py_compile_failures": [b_.replace(tmp, "") for b_ in bad],
-                     "py_compile": comp, "from": "stored data (A_outcomes.json.no-outcomes.txt)"}
+            check = {**cause, "traceback_names": named, "py_compile_failures": [b_.replace(tmp, "") for b_ in bad],
+                     "py_compile": comp, "from": "stored data (A_outcomes.json.no-outcomes.txt, base_outcomes.json)"}
             at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            rec = {"at": at, "by": "b3.py collect-reclassify", "rule": "collection failures scored as B1 and B1b, with "
-                   "the safeguard (user, 2026-12-06)", "old": {k: r.get(k) for k in ("reproduced", "not_reproduced_why",
-                   "not_reproduced_sub", "not_reproduced_sub_why")}}
-            new = {k: v for k, v in r.items() if k not in ("not_reproduced_why", "not_reproduced_sub",
-                                                           "not_reproduced_sub_why", "b3")}
-            if not (named or bad):
+            rec = {"at": at, "by": "b3.py collect-reclassify", "rule": CAUSAL_RULE, "rule_id": "causal",
+                   "old": {k: r.get(k) for k in ("status", "reproduced", "collect_failure", "harness", "harness_why",
+                                                 "not_reproduced_why", "not_reproduced_sub", "not_reproduced_sub_why",
+                                                 "b3")}}
+            new = {k: v for k, v in r.items() if k not in ("not_reproduced_why", "not_reproduced_sub", "harness",
+                                                           "harness_why", "no_outcomes_tail", "not_reproduced_sub_why",
+                                                           "b3", "collect_failure", "reclassified")}
+            if r.get("reclassified"):
+                rec["earlier"] = r["reclassified"]
+            if not caused:
                 new.update(status="harness", reproduced=False, harness="patched run produced no outcomes",
-                           harness_why="the run and its retry gave no outcomes; the output names no file the patch "
-                                       "changed and every patched .py file compiles: not counted as a result "
-                                       "(user, 2026-12-06)",
+                           harness_why=cause["why"] + ": not counted as a result (user, 2026-12-06)",
                            no_outcomes_tail=last[-50:], reclassified=rec)
                 new["A"] = {**A, "collect_check": check}
                 new["inclusion"] = b1b.inclusion(new)
                 out.append((rf, r, new, "harness"))
                 continue
-            idir = os.path.dirname(d)
-            base = PL.jload(os.path.join(idir, "base_outcomes.json"), {})
             U, missing = b1.universe_at(PL.jload(os.path.join(idir, "covmap.json"), {}), base, PL.failing(base), "plain")
             if len(U) != r["universe"]:
                 print(r["id"], f"universe rebuilt {len(U)} != stored {r['universe']}: left as it is")
@@ -1561,16 +1707,26 @@ def collect_reclassify(write=False):
             A2 = {**A, "tools": tools, "failing": truth, "collect_check": check, "collect_tail": last[-50:],
                   "sample_broken": {t_: bool(E.resolve(t_, truth, sorted(set(re.findall(
                       r"(?m)^diff --git a/\S+ b/(\S+)", x.get("test_patch") or ""))))) for t_ in (c.get("broken") or [])}}
+            for e in tools.values():   # scored afresh by session_visible
+                if isinstance(e, dict):
+                    e.pop("missed_visible", None)
+                    e.pop("run_shows_error", None)
             session_visible(A2)
-            new.update(A=A2, reproduced=True, collect_failure="session", reclassified=rec)
+            new.update(A=A2, status="ok", reproduced=True, collect_failure="session", reclassified=rec)
             new["b3"] = summary(A2, r["universe_s"], len(U))
             new["inclusion"] = b1b.inclusion(new)
             out.append((rf, r, new, "session"))
     for rf, r, new, kind in out:
         A2 = new["A"]
-        print(r["id"], "->", kind, "| traceback names", A2["collect_check"]["traceback_names"], "| compile failures",
-              A2["collect_check"]["py_compile_failures"], "|", A2["collect_check"]["py_compile"][:80], "| inclusion",
-              new["inclusion"])
+        cc = A2["collect_check"]
+        print(r["id"], ":", (r.get("status"), r.get("collect_failure") or r.get("harness")), "->", kind,
+              "| base outcomes", cc.get("base_outcomes"), "| attempts",
+              [(a_["exit"], a_["collection_failure"]) for a_ in cc.get("attempts") or []], "|", cc.get("why") or "",
+              "| traceback names", cc["traceback_names"], "| compile failures", len(cc["py_compile_failures"]),
+              "| inclusion", new["inclusion"])
+        if kind == "session":
+            print("    b3:", {t: ("shows" if s.get("any_broken_selected") else "misses") for t, s in new["b3"].items()},
+                  "| old b3 tools:", sorted((r.get("b3") or {})))
         if kind == "session":
             print("   ", {t: (e.get("selected"), len(e.get("missed") or []), len(e.get("missed_visible") or []))
                           for t, e in A2["tools"].items() if isinstance(e, dict) and "missed" in e},
@@ -1583,8 +1739,8 @@ def collect_reclassify(write=False):
     at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     with open(os.path.join(OUT, "superseded.jsonl"), "a") as fh:
         for _, r, _, _ in out:
-            fh.write(json.dumps({"superseded": f"superseded {at}: reclassified by the collection-failure rule "
-                                               "(user, 2026-12-06)", **r}) + "\n")
+            fh.write(json.dumps({"superseded": f"superseded {at}: reclassified by the causal collection-failure "
+                                               "rule (user, 2026-12-06)", **r}) + "\n")
     for rf in sorted({rf for rf, _, _, _ in out}):
         keep = [l_ for l_ in open(rf) if l_.strip() and json.loads(l_).get("id") not in ids]
         keep += [json.dumps(new) + "\n" for rf2, _, new, _ in out if rf2 == rf]
