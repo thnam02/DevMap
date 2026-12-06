@@ -1,0 +1,64 @@
+#!/bin/bash
+# b3_unit.sh UNIT WHAT ARGS... (user, 2026-12-06): one B3 unit from the B3 worktree (~/devmap-v251-b3: src at
+# proviso-v2.5.1, research/v2 from ~/proviso-dev), 1 worker, MemoryMax 4 GB (no swap), OOMScoreAdjust 800 (kill order:
+# side lane 900, B3 800, held-out 700, xarray 500, sqlalchemy 200), nice 10, on the CPUs the other lanes use least
+# (B3_CPUS, else the 2 least busy over 10 s), OOMPolicy=continue. Its window goes to overnight/main_overlap.json.
+# WHAT is the text of that window. ARGS: b3.py's arguments. Exit: the unit's exit status.
+set -u
+U=$1; WHAT=$2; shift 2
+W=$HOME/proviso-work/v2; DEV=$HOME/proviso-dev; WT=$HOME/devmap-v251-b3; B=$HOME/proviso-logs; LOG=$B/b3.log
+export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
+log() { echo "$(date -u +%FT%TZ) b3_unit $U: $*" | tee -a $B/resume.log >> $LOG; }
+least_cpus() {   # the n CPUs with the least busy time over 10 s
+  python3 - "$1" <<'EOF'
+import sys, time
+def snap():
+    out = {}
+    for l in open("/proc/stat"):
+        if l.startswith("cpu") and l[3].isdigit():
+            f = l.split(); v = list(map(int, f[1:]))
+            out[int(f[0][3:])] = (sum(v) - v[3] - v[4], sum(v))
+    return out
+a = snap(); time.sleep(10); b = snap()
+busy = sorted((round(100 * (b[c][0] - a[c][0]) / max(1, b[c][1] - a[c][1])), c) for c in a)
+print(",".join(str(c) for _, c in sorted(busy)[:int(sys.argv[1])]), " ".join(f"{c}:{p}%" for p, c in sorted(busy, key=lambda x: x[1])))
+EOF
+}
+window() {   # window open|close TEXT
+  python3 - "$1" "$2" <<'EOF'
+import json, os, sys, time
+p = os.path.expanduser("~/proviso-work/v2/overnight/main_overlap.json")
+d = json.load(open(p))
+now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+if sys.argv[1] == "open":
+    d.append([now, None, sys.argv[2]])
+else:
+    for w in reversed(d):
+        if w[1] is None and w[2] == sys.argv[2]:
+            w[1] = now
+            break
+json.dump(d, open(p + ".new", "w"), indent=1)
+os.replace(p + ".new", p)
+EOF
+}
+# research/v2 from ~/proviso-dev into the worktree (its src stays at 6de5486)
+rsync -a --exclude results/ --exclude __pycache__/ $DEV/research/v2/ $WT/research/v2/
+[ -n "$(git -C $WT status --porcelain -- src)" ] && { log "STOP: the worktree's src has local changes"; exit 1; }
+if [ -n "${B3_CPUS:-}" ]; then CPUS=$B3_CPUS; else read -r CPUS LOAD <<< "$(least_cpus 2)"; log "CPU busy over 10 s: $LOAD"; fi
+NOTE="B3 lane: 1 worker on CPUs $CPUS, MemoryMax 4 GB, beside B1 sqlalchemy, B1 xarray, the held-out lane and the side lane: its times are not comparable with a run alone"
+TEXT="$WHAT (b3_unit.sh $U, user 2026-12-06): 1 worker on CPUs $CPUS, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+window open "$TEXT"
+trap 'window close "$TEXT"' EXIT
+log "start on CPUs $CPUS: b3.py $*"
+systemctl --user reset-failed $U 2>/dev/null
+systemd-run --user --wait --collect --quiet --unit=$U --slice=app.slice -p MemoryMax=4G -p MemorySwapMax=0 \
+  -p CPUQuota=200% -p Nice=10 -p OOMScoreAdjust=800 -p OOMPolicy=continue -p LimitNOFILE=65536 \
+  -p StandardOutput=append:$LOG -p StandardError=append:$LOG -p WorkingDirectory=$WT \
+  -E PROVISO_WORK=$W -E RESCORE_RESULTS=$DEV/research/v2/results -E B3_OUT=${B3_OUT:-$DEV/research/v2/results/b3} \
+  -E B3_ONLY=${B3_ONLY:-} -E "B3_TIMING_NOTE=$NOTE" -E B3_LAST_RESULT=${B3_LAST_RESULT:-} -E B3_DEADLINE=${B3_DEADLINE:-} \
+  -E PROVISO_TEST_TIMEOUT=${PROVISO_TEST_TIMEOUT:-1800} -E PROVISO_WORKERS=${PROVISO_WORKERS:-4} -E NAMERTS_WORKERS=1 \
+  -E NAMERTS_HOME=$W/NameRTS -E NAMERTS_DEPS=$W/nr-deps-3.12 -E TDAD_SRC=$W/TDAD/tdad/src -E PROVISO_TAG=proviso-v2.5.1 \
+  -E HOME=$HOME -E PATH=$PATH /usr/bin/taskset -c $CPUS $W/../venv/bin/python -u research/v2/b3.py "$@"
+rc=$?
+log "exit $rc ($(systemctl --user show $U -p Result --value 2>/dev/null))"
+exit $rc
