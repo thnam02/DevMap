@@ -20,6 +20,11 @@ import os
 import statistics
 import time
 
+try:
+    import end_to_end as E2E   # (2026-12-06, user) the end-to-end column
+except ImportError:
+    E2E = None
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 B1_ORDER = ["pvlib", "pygments", "loguru", "datasette", "sqlglot", "pylint", "seaborn", "sympy", "sphinx", "xarray",
@@ -138,6 +143,14 @@ def _stalls(key):
 KIND, PROJ = "b1", None
 
 
+def _e2e(pairs):
+    """pairs: [(row, scenario, tool, stored row or None)] -> the end-to-end cell (end_to_end.py)."""
+    if E2E is None:
+        return " - |"
+    return " " + E2E.cell([E2E.ratio(r, sc, t, st, PROJ, redo=bool(r.get("valuerts_only")))
+                          for r, sc, t, st in pairs]) + " |"
+
+
 def section(title, stored, new, scs, native=False, key=None):
     global KIND, PROJ
     KIND, PROJ = ("b1b", None) if key == "b1b" else ("b1", key)
@@ -158,24 +171,26 @@ def section(title, stored, new, scs, native=False, key=None):
             L.append(f"- MISS v2.5.1 {i[:12]} {sc}: `{t}`")
         if m:
             L.append("")
-    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite |",
-          "|---|---|---|---|---|---|---|---|---|"]
+    L += ["| Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for sc in scs:
         if not native:
-            e232 = []
+            e232, p232 = [], []
             for r in stored.values():
                 t = (r.get(sc) or {}).get("tools") or {}
                 k = _v232_key(r, t)
                 if k:
                     e232.append((t.get(k), r.get("universe"), (KIND, PROJ, r["id"])))
-            L.append(f"| {sc} | v2.3.2 (stored universe) " + _fmt(_stats(e232)))
+                    p232.append((r, sc, k, None))
+            L.append(f"| {sc} | v2.3.2 (stored universe) " + _fmt(_stats(e232)) + _e2e(p232))
         e251 = [(((r.get(sc) or {}).get("tools") or {}).get("proviso"), r.get("universe"), (KIND, PROJ, r["id"])) for r in new.values()]
-        L.append(f"| {sc} | v2.5.1 ({'its own run' if native else 'plain-run universe'}) " + _fmt(_stats(e251)))
+        L.append(f"| {sc} | v2.5.1 ({'its own run' if native else 'plain-run universe'}) " + _fmt(_stats(e251))
+                 + _e2e([(r, sc, "proviso", stored.get(r["id"])) for r in new.values()]))
     if not new:
         return L + [""]
     L += ["", "Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):", "",
-          "| Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | Re-scored |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | Re-scored | End-to-end % |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for sc in scs:
         for t in OTHERS:
             ents, rs, n = [], 0, 0
@@ -191,7 +206,8 @@ def section(title, stored, new, scs, native=False, key=None):
                              else (r.get("universe_stored") or {}).get("size", r.get("universe")), (KIND, PROJ, r["id"])))
             if not n:
                 continue
-            L.append(f"| {sc} | {LABEL[t]} " + _fmt(_stats(ents)) + f" {rs} of {n} |")
+            L.append(f"| {sc} | {LABEL[t]} " + _fmt(_stats(ents)) + f" {rs} of {n} |"
+                     + _e2e([(r, sc, t, stored.get(r["id"])) for r in new.values()]))
     timing = {r.get("timing_unusable") for r in new.values() if r.get("timing_unusable")}
     if timing:
         L += ["", f"Timing: {'; '.join(sorted(timing))}."]
@@ -208,7 +224,8 @@ def main():
          "whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before "
          "2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are "
          "read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite "
-         "counts scenario-pairs that select every test.", "", SUPERSEDED, ""]
+         "counts scenario-pairs that select every test.", "",
+         E2E.CELL_NOTE if E2E else "End-to-end %: research/v2/end_to_end.py not found.", "", SUPERSEDED, ""]
     allm = []
     for p in B1_ORDER:
         d = os.path.join(RES, "b1", p)
