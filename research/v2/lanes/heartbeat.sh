@@ -1,6 +1,9 @@
 #!/bin/bash
 # heartbeat.sh (user, 2026-12-05): every 30 minutes, research/v2/results/HEARTBEAT.txt = one line (time, runs alive,
 # ok rows per B1 project; the held-out lane and its ok rows per project), committed on its own and pushed, so a stop is visible from outside the PC.
+# (user, 2026-12-07) and "waiting:": a lane step (a service under app.slice) with no CPU for 30 minutes and no guard
+# pausing it, reported as waiting on what holds it (research/v2/stallcheck.py, which also writes LANE WAITING lines to
+# overnight.log when a wait starts, changes or ends).
 DEV=$HOME/proviso-dev; F=research/v2/results/HEARTBEAT.txt
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 
@@ -82,7 +85,8 @@ rs = [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
 print(f"{len(rs)} of 449 (ok {sum(r.get('status') == 'ok' for r in rs)}, reproduced {sum(bool(r.get('reproduced')) for r in rs)})")
 EOF
 )
-  line="$(date -u +%FT%TZ) alive: ${alive:-none}; side: ${side:-none}; B1 ok rows: $rows; held-out lane: $hlane; held-out ok rows: $hrows; B3 lane: $b3lane; B3 rows: $b3rows"
+  waiting=$(cd $DEV/research/v2 && timeout 120 python3 stallcheck.py 2>/dev/null) || waiting="waiting: check failed"
+  line="$(date -u +%FT%TZ) alive: ${alive:-none}; side: ${side:-none}; B1 ok rows: $rows; held-out lane: $hlane; held-out ok rows: $hrows; B3 lane: $b3lane; B3 rows: $b3rows; $waiting"
   cd $DEV && echo "$line" > $F
   git add -- $F
   for k in 1 2 3 4 5; do
