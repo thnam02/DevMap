@@ -36,6 +36,7 @@ APP = f"/sys/fs/cgroup/user.slice/user-{UID}.slice/user@{UID}.service/app.slice"
 IDLE_S = 1800
 CPU_MIN_USEC = 1_000_000
 WINDOW_UNITS = re.compile(r"^(b1h|b1h-chk|b3|b3-w\d+|side-.*|mc-.*|nriso.*)$")
+NOT_LANE = re.compile(r"keep-?alive")   # the keep-alives idle by design; they are not lane steps
 
 
 def units():
@@ -43,7 +44,7 @@ def units():
     out = {}
     for root, dirs, _ in os.walk(APP):
         for d in list(dirs):
-            if d.endswith(".service"):
+            if d.endswith(".service") and not NOT_LANE.search(d):
                 out[d[:-len(".service")]] = os.path.join(root, d)
                 dirs.remove(d)
     return out
