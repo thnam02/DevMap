@@ -3033,7 +3033,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3044,7 +3052,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3055,7 +3071,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3066,7 +3090,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3077,7 +3109,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3088,7 +3128,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3099,7 +3147,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3110,7 +3166,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3121,7 +3185,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3132,7 +3204,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3143,7 +3223,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3154,7 +3242,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3165,7 +3261,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3176,7 +3280,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3187,7 +3299,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3198,7 +3318,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "9311c763bb35",
@@ -3209,7 +3337,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "a068c14ba6a5",
@@ -4676,7 +4812,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "c18c79670528",
@@ -4687,7 +4831,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "258f78f61c3c",
@@ -4698,7 +4850,15 @@
      "visible": true,
      "in_published": false,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "D",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file deleted in the commit",
+      "line": "The commit deletes this test file, with the module it tests (`pvlib/iotools/psm3.py`): on the full commit there is no file to select. In S the parent's test file stays and fails. NameBDP adds no changed names for a deleted file (`namebdp.py`, STEP4: `# TODO: what if some file is deleted?`). EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     }
    ]
   },
@@ -6863,7 +7023,15 @@
      "visible": true,
      "in_published": false,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "D",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file deleted in the commit",
+      "line": "The commit deletes this test file, with the module it tests (`seaborn/_decorators.py`): on the full commit there is no file to select. In S the parent's test file stays and fails. NameBDP adds no changed names for a deleted file (`namebdp.py`, STEP4: `# TODO: what if some file is deleted?`). EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "785708f4a4b5",
@@ -6874,7 +7042,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "03d703b80f0f",
@@ -6885,7 +7061,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": true,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "M",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": false,
+      "kind": "test file changed in the commit",
+      "line": "The test file itself changed in the commit: on the full commit NameBDP selects a changed test file outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the source change is one it uses. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     }
    ]
   },
@@ -8124,7 +8308,15 @@
      "visible": true,
      "in_published": false,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "unchanged",
+      "ekstap_selects_in_S": true,
+      "order_dependent": true,
+      "also_missed_in_F": false,
+      "kind": "order-dependent failure (test file unchanged)",
+      "line": "Order-dependent: it also fails with its file run alone at the parent (`ORDER_DEPENDENT.md`), so its failure comes from the run order, not from the change. The test file is unchanged. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "dcfaa98e8072",
@@ -8135,7 +8327,15 @@
      "visible": true,
      "in_published": false,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "unchanged",
+      "ekstap_selects_in_S": true,
+      "order_dependent": true,
+      "also_missed_in_F": false,
+      "kind": "order-dependent failure (test file unchanged)",
+      "line": "Order-dependent: it also fails with its file run alone at the parent (`ORDER_DEPENDENT.md`), so its failure comes from the run order, not from the change. The test file is unchanged. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "1156555fcc63",
@@ -8146,7 +8346,15 @@
      "visible": true,
      "in_published": false,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "unchanged",
+      "ekstap_selects_in_S": true,
+      "order_dependent": true,
+      "also_missed_in_F": false,
+      "kind": "order-dependent failure (test file unchanged)",
+      "line": "Order-dependent: it also fails with its file run alone at the parent (`ORDER_DEPENDENT.md`), so its failure comes from the run order, not from the change. The test file is unchanged. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     }
    ]
   },
@@ -9646,7 +9854,15 @@
      "visible": true,
      "in_published": true,
      "in_ground_truth": false,
-     "in_ours": false
+     "in_ours": false,
+     "why": {
+      "test_file_in_commit": "unchanged",
+      "ekstap_selects_in_S": true,
+      "order_dependent": false,
+      "also_missed_in_F": true,
+      "kind": "not S-only: S equals F (no test file changed)",
+      "line": "Not an S-only miss: the commit changes no test file, so S and F apply the same change, and our F misses it too (section 3, F). `test_files` reads every SymPy source file as text (whitespace, tabs, line endings: a code-quality check), so no import or name links it to the changed module. The published run selects all 612 test files on this commit; ours selects 429 of the same 612 (our NameRTS log lists 612 test files, so `NAMERTS_SCOPE` did not shorten the list). Why the published run selects every file here is not yet known. EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it."
+     }
     },
     {
      "commit": "8fcd3ac17435",
