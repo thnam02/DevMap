@@ -69,14 +69,18 @@ def run(p):
     print(p, res, flush=True)
 
 
-def write(projects):
+def table(projects, out):
     rows, data = [], {}
     for p in projects:
-        jf, xml = os.path.join(OUT, f"{p}.json"), os.path.join(OUT, f"{p}.xml")
+        jf, xml = os.path.join(out, f"{p}.json"), os.path.join(out, f"{p}.xml")
         if not os.path.exists(jf):
-            rows.append(f"| {p} | not run | | | | | |")
+            rows.append(f"| {p} | not run | | | | |")
             continue
         r = json.load(open(jf))
+        if "error" in r or (r.get("rc") or 0) < 0:   # killed at the suite limit: no outcomes to compare
+            data[p] = {"run": r, "finished": False}
+            rows.append(f"| {p} | did not finish: killed at the {HS.SUITE_LIMIT} s limit | {r.get('secs')} s | | | |")
+            continue
         probe = json.load(open(os.path.join(HS.HW, p, "result.json")))["runs"]
         on, off = outcomes(os.path.join(HS.HW, p, "newest_online.xml")), outcomes(os.path.join(HS.HW, p, "newest_offline.xml"))
         new = outcomes(xml) if os.path.exists(xml) else {}
@@ -90,20 +94,40 @@ def write(projects):
         rows.append(f"| {p} | {len(new)} ({cnt['passed']} passed, {cnt['failure']} failed, {cnt['error']} errors, "
                     f"{cnt['skipped']} skipped) | {r.get('secs')} s | {probe['newest_online']['secs']} s / "
                     f"{probe['newest_offline']['secs']} s | **{len(d_on)}** | {len(d_off)} |")
+    return rows, data
+
+
+HEAD = ("| Project | Tests (NETNS2) | Suite s (NETNS2) | Probe online / offline s | Tests whose outcome differs from the "
+        "probe's online run | ... from its first offline run (NETNS) |", "|---|---|---|---|---|---|")
+
+
+def write(projects):
+    rows, data = table(projects, OUT)
+    old = os.path.join(OUT, "default-route")
+    rows0, data0 = table(projects, old) if os.path.isdir(old) else ([], {})
     lines = ["# The held-out namespace from packaging on (NETNS2), checked on the probe's suites", "",
              "Written by `research/v2/netns_verify.py` (user, 2026-12-06). Each project's plain suite at its newest "
              "qualifying commit, run as the selection probe ran it, in `heldout_b1.py`'s NETNS2: loopback only, "
-             "`localhost.` resolving as on the host (a bind-mounted hosts file), and a default route to a dummy device "
-             "so that connections to unroutable addresses time out as on the host. One CPU, nice 19 (side lane), "
+             "`localhost.` resolving as on the host (a bind-mounted hosts file), and a route for 240.0.0.0/4 to a dummy "
+             "device, so that a connection there times out as on the host (urllib3's tarpit); every other outside "
+             "address has no route, as in NETNS. One CPU, nice 19 (side lane), "
              "beside the main-slice lanes, so the seconds are not comparable with the probe's.", "",
              "| Project | Tests (NETNS2) | Suite s (NETNS2) | Probe online / offline s | Tests whose outcome differs from the probe's online run | ... from its first offline run (NETNS) |",
-             "|---|---|---|---|---|---|", *rows, ""]
+             *HEAD, *rows, ""]
     for p, v in data.items():
-        if v["differ_from_online"]:
+        if v.get("differ_from_online"):
             lines += [f"{p}, differing from the online run:", ""]
             lines += [f"- `{k}`: online {a}, NETNS2 {b}{(': ' + m) if m else ''}" for k, a, b, m in v["differ_from_online"][:40]]
             lines.append("")
+    if rows0:
+        lines += ["## First version, with a default route to the dummy device (not used for any row)", "",
+                  "Same check, 2026-12-06 04:51-05:26Z. Outcomes matched as below, but every outside connection timed out "
+                  "as online instead of failing at once: botocore's credential lookup (instance metadata) waited about "
+                  "2 s per client, so s3transfer's suite took 58 s (29 s of test time more than in NETNS, in 14 tests) "
+                  "and boto3's was killed at the limit. The route was narrowed to 240.0.0.0/4 before any project ran "
+                  "in NETNS2.", "", *HEAD, *rows0, ""]
     open(os.path.join(RES, "NETNS2_VERIFY.md"), "w").write("\n".join(lines))
+    data = {"current": data, "default_route": data0}
     json.dump(data, open(os.path.join(RES, "netns2_verify.json"), "w"), indent=1)
     print("written NETNS2_VERIFY.md")
 
