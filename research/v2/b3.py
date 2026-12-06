@@ -1230,6 +1230,102 @@ def per_repo_table(rs):
     return L
 
 
+def _wilson(k, n, z=1.96):
+    if not n:
+        return 0.0, 0.0, 1.0
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return p, max(0.0, c - h), min(1.0, c + h)
+
+
+def inclusion_breakdown(rs):
+    """(user, 2026-12-06) Per repository: cases that ran (rows), reproduced, reproduced but excluded by the inclusion
+    rule (split: more than 10% failing at base; universe under 5 s; a case failing both is in both columns), counted;
+    and a forecast of counted cases for the whole sample. Returns (report lines, one compact text for the daily line).
+    Forecast: counted so far, plus each sample case not yet run whose instance is predicted included, times the
+    reproduction rate so far (reproduced / rows that ran; Wilson 95% interval). Predicted inclusion: B3's own base data
+    for an instance already set up, else B1b's verdict on the same instance (its base is the fixed version; it agrees
+    with B3 on 12 of the first 13 instances, pylint-4398 being 9.3% in B1b against 10.04% here). sympy has no B1b row,
+    so its 140 cases are given apart, with no inclusion forecast."""
+    mb, mu = b1b.MAX_BASE_FAILING, b1b.MIN_UNIVERSE_S
+    sampled, by, inst = collections.Counter(), collections.defaultdict(collections.Counter), {}
+    for r in rs:
+        repo = r.get("repo") or r["id"].split("::")[0].rsplit("-", 1)[0]
+        c = by[repo]
+        c["ran"] += 1
+        if r.get("base_tests"):
+            inst[r["instance"]] = r
+        if r.get("status") == "ok" and r.get("reproduced"):
+            c["reproduced"] += 1
+            sh = (r.get("base_failing") or 0) / max(1, r.get("base_tests") or 1)
+            c["base"] += sh > mb
+            c["fast"] += (r.get("universe_s") or 0) < mu
+            c["counted"] += bool((r.get("inclusion") or {}).get("included"))
+    b1rows = {}
+    for f_ in sorted(glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl"))):
+        for line in open(f_):
+            if line.strip():
+                r_ = json.loads(line)
+                b1rows[r_["id"]] = r_
+    done = set(r["id"] for r in rs)
+    pend_inc, pend_unknown = collections.Counter(), collections.Counter()
+    for x, cs in cases():
+        sampled[x["repo"]] += len(cs)
+        left = [c_ for c_ in cs if c_["id"] not in done]
+        if not left or (x["repo"], x["version"]) in NOT_RUNNABLE:
+            continue
+        r_ = inst.get(x["instance"])
+        r_ = {**r_, "status": "ok"} if r_ else b1rows.get(x["instance"])
+        if not r_ or r_.get("status") != "ok":
+            pend_unknown[x["repo"]] += len(left)
+        elif b1b.inclusion(r_)["included"]:
+            pend_inc[x["repo"]] += len(left)
+    ran = sum(c["ran"] for c in by.values())
+    nrep = sum(c["reproduced"] for c in by.values())
+    cnt = sum(c["counted"] for c in by.values())
+    p, lo, hi = _wilson(nrep, ran)
+    L = ["", "## Inclusion per repository", "",
+         "Cases that ran (rows, any status), reproduced, reproduced but excluded by the inclusion rule (more than 10% "
+         "of tests failing at base; universe under 5 s; a case failing both is in both columns), and counted.", "",
+         "| repository | sampled | ran | reproduced | excluded: >10% failing at base | excluded: universe < 5 s | "
+         "counted | not yet run, instance predicted included | forecast counted (95% interval) |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    tot_f = [0.0, 0.0, 0.0]
+    for repo in sorted(sampled, key=lambda k: -sampled[k]):
+        c, k = by[repo], pend_inc[repo]
+        f = (c["counted"] + k * p, c["counted"] + k * lo, c["counted"] + k * hi)
+        if pend_unknown[repo]:
+            fs = f"not forecast ({pend_unknown[repo]} cases with no base data yet)"
+        else:
+            fs = f"{f[0]:.0f} ({f[1]:.0f}-{f[2]:.0f})"
+            tot_f = [a + b for a, b in zip(tot_f, f)]
+        L.append(f"| {repo} | {sampled[repo]} | {c['ran']} | {c['reproduced']} | {c['base']} | {c['fast']} | "
+                 f"{c['counted']} | {k} | {fs} |")
+    tot = collections.Counter()
+    for c in by.values():
+        tot.update(c)
+    unk = sum(pend_unknown.values())
+    L.append(f"| **all** | {sum(sampled.values())} | {tot['ran']} | {tot['reproduced']} | {tot['base']} | "
+             f"{tot['fast']} | {tot['counted']} | {sum(pend_inc.values())} | {tot_f[0]:.0f} ({tot_f[1]:.0f}-"
+             f"{tot_f[2]:.0f}) without the {unk} unforecast |")
+    naive = cnt / ran if ran else 0.0
+    L += ["", f"Reproduction rate so far: {nrep} of {ran} cases that ran ({100 * p:.0f}%, 95% interval "
+              f"{100 * lo:.0f}-{100 * hi:.0f}%). **Caveat:** {ran} cases from "
+              f"{len(inst)} instances of {sum(1 for c in by.values() if c['ran'])} repositories; cases of one instance "
+              "share its environment and inclusion, so the effective sample is nearer the number of instances, and the "
+              "interval above is too narrow. sympy (140 cases) has no base data yet: if every sympy case were included "
+              f"it would add about {140 * p:.0f} ({140 * lo:.0f}-{140 * hi:.0f}); if none, 0. A plain check, counted per "
+              f"case so far times the whole sample: {naive:.2f} x 449 = {449 * naive:.0f}."]
+    short = (f"inclusion: " + "; ".join(
+        f"{repo.split('__')[1]} ran {by[repo]['ran']}, rep {by[repo]['reproduced']}, excl >10% {by[repo]['base']} "
+        f"/ <5 s {by[repo]['fast']}, counted {by[repo]['counted']}" for repo in sorted(by, key=lambda k: -sampled[k]))
+        + f"; forecast counted {tot_f[0]:.0f} ({tot_f[1]:.0f}-{tot_f[2]:.0f}) outside the {unk} unforecast cases "
+          f"(rate {nrep}/{ran}; small sample, cases cluster by instance)")
+    return L, short
+
+
 def tool_table(rep, title, note):
     """One table of the tools over the reproduced cases rep."""
     lines = ["", f"## {title}", "", f"{note} Cases: {len(rep)}.", "",
@@ -1280,7 +1376,8 @@ def report():
         if sub:
             lines += ["", "Of those that break no test here: " + ", ".join(f"{k} {v}" for k, v in sub.most_common()) + "."]
     lines += per_repo_table(rs)
-    sym = [r for r in rs if r.get("repo") == "sympy__sympy"]
+    lines += inclusion_breakdown(rs)[0]
+    sym =[r for r in rs if r.get("repo") == "sympy__sympy"]
     cut = [json.load(open(p_)) for p_ in sorted(glob.glob(os.path.join(OUT, "cutoff.w*.json")))]
     lines += ["", "## sympy (fixed-order subset)", "",
               f"sympy cases run: {len(sym)} of 140 ({len(set(r['instance'] for r in sym))} of 53 instances), in the "
@@ -1324,7 +1421,9 @@ def daily():
     sym = sum(1 for r in rs if r.get("repo") == "sympy__sympy")
     line = (f"- {day} ({time.strftime('%H:%MZ', time.gmtime())}): rows {len(rs)} of 449 (+{len(rs) - prev} since the "
             f"last line); " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) + f"; killed for memory (not results) "
-            f"{sum(killed().values())}; guard pauses today {pauses}; sympy cases {sym} of 140; ok {len(ok)}")
+            f"{sum(killed().values())}; guard pauses today {pauses}; sympy cases {sym} of 140; ok {len(ok)}; "
+            f"collect_failure session {sum(1 for r in ok if r.get('collect_failure') == 'session')}, files "
+            f"{sum(1 for r in ok if r.get('collect_failure') == 'files')}; " + inclusion_breakdown(rs)[1])
     if not os.path.exists(p):
         open(p, "w").write("# B3 daily lines (for the morning report)\n\n")
     open(p, "a").write(line + "\n")
