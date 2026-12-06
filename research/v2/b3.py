@@ -150,6 +150,26 @@ def _read_int(path, default=0):
         return default
 
 
+def _mem_counters(cg):
+    """(user, 2026-12-06) this unit's swap-ins, major faults and memory stall totals (memory.stat, memory.pressure)."""
+    out = {"pswpin": 0, "pgmajfault": 0, "some_us": 0, "full_us": 0}
+    try:
+        for line in open(os.path.join(cg, "memory.stat")):
+            k, v = line.split()
+            if k in ("pswpin", "pgmajfault"):
+                out[k] = int(v)
+        for line in open(os.path.join(cg, "memory.pressure")):
+            k, *kv = line.split()
+            out[k + "_us"] = int(dict(x.split("=") for x in kv)["total"])
+    except (OSError, TypeError, ValueError, KeyError):
+        return None
+    return out
+
+
+def _mem_delta(a, b):
+    return {k: b[k] - a[k] for k in a} if a and b else None
+
+
 def _oom_count(cg):
     try:
         for line in open(os.path.join(cg, "memory.events")):
@@ -658,6 +678,7 @@ def run(i=0):
             t_inst, at_start = time.time(), _active_units()
             cg = _own_cgroup()
             ooms0, since0 = _oom_count(cg), time.time()
+            mc_inst0 = _mem_counters(cg)
             json.dump({"id": cs[0]["id"], "instance": x["instance"], "step": "instance set-up", "attempt": attempt,
                        "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(inprog, "w"))
             try:
@@ -666,6 +687,7 @@ def run(i=0):
                 ctx = {"status": "error", "error": repr(e)[:500]}
             inst_steps = STEPS.take()
             inst_s = round(time.time() - t_inst, 1)
+            mc_inst = _mem_delta(mc_inst0, _mem_counters(cg))
             if _oom_count(cg) > ooms0:
                 for c in cs:
                     _write(os.path.join(OUT, "killed.jsonl"), {"id": c["id"], "instance": x["instance"],
@@ -693,6 +715,7 @@ def run(i=0):
                 json.dump({"id": c["id"], "instance": x["instance"], "step": "case", "attempt": attempt,
                            "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(inprog, "w"))
                 t, ooms, since = time.time(), _oom_count(cg), time.time()
+                mc_case0 = _mem_counters(cg)
                 start_units = _active_units()
                 try:
                     r = run_case(ctx, meta, c, patch_text(c))
@@ -720,6 +743,18 @@ def run(i=0):
                        "env_deps": b1b.deps_fingerprint(PL.PY, repo), "env_lock": lk,
                        "unit_peak_mb": _read_int(os.path.join(cg, "memory.peak")) // 1048576 if cg else None,
                        "attempt": attempt}
+                # (user, 2026-12-06) memory-pressure marking: this unit's change in swap-ins, major faults and stall time
+                # over the case (and the instance's set-up on its first case); flagged by mempressure.flag's rule
+                mc = {"case": _mem_delta(mc_case0, _mem_counters(cg))}
+                if k == 0:
+                    mc["instance_setup"] = mc_inst
+                parts = [v for v in mc.values() if v]
+                if parts:
+                    import mempressure
+                    tot = {kk: sum(v[kk] for v in parts) for kk in parts[0]}
+                    mc["under_memory_pressure"], mc["why"] = mempressure.flag(
+                        tot, row["secs"] + (inst_s if k == 0 else 0))
+                row["mem_pressure"] = mc
                 row["inclusion"] = b1b.inclusion(row)
                 if note:
                     row["timing_note_beside"] = (f"{note}; units active at the case's start: {', '.join(start_units) or 'none'}, "
