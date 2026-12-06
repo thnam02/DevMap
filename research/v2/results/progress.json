@@ -66,10 +66,10 @@
  {
   "benchmark": "B1",
   "item": "xarray",
-  "done": 30,
+  "done": 31,
   "total": 50,
   "status": "queued (v2.5.1, after B1 sympy)",
-  "hours_left": 8.5
+  "hours_left": 8.1
  },
  {
   "benchmark": "B1",
@@ -82,7 +82,7 @@
  {
   "benchmark": "B1",
   "item": "sqlalchemy",
-  "done": 21,
+  "done": 22,
   "total": 50,
   "status": "running (v2.5.1)",
   "hours_left": 18.2
