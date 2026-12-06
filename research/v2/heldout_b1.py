@@ -18,9 +18,16 @@ Per project (rules, not choices per project):
 
 Network (2026-12-06, user): every held-out project but networkx runs its suite and every tool offline, in a network
 namespace with loopback only, exactly as the selection probe's offline runs (heldout_select.py _run_suite:
-`unshare -rn sh -c 'ip link set lo up && exec "$@"'`). Each was accepted on its offline suite (criterion C4 showed the
-same outcomes online and offline); boto3's online suite takes 2,708 s against 556 s offline. Decided before any tool's
-result on boto3 existed. The run and nochange modes first clone the project and fetch the pairs' commits online, then
+`unshare -rn sh -c 'ip link set lo up && exec "$@"'`). Each was accepted on its offline suite (criterion C4;
+its online and offline runs differ test by test only for urllib3 and fsspec: results/heldout/C4_RECHECK.md); boto3's
+online suite takes 2,708 s against 556 s offline, with identical outcomes. Decided before any tool's result on boto3
+existed.
+(2026-12-06, user) From packaging on, the namespace also gives the loopback what the host gives it (NETNS2): the name
+`localhost.` resolves as on the host (there through systemd-resolved, here through a hosts file bind-mounted in a mount
+namespace: the host's /etc/hosts plus `localhost.` for 127.0.0.1 and ::1), and a default route to a dummy device drops
+packets to any non-local address, so a connection to an unroutable address times out as on the host instead of failing
+at once (urllib3's tarpit tests). Outside names still do not resolve and nothing leaves the machine. boto3 (its check
+pair and its result run) keeps the first namespace (NETNS). The run and nochange modes first clone the project and fetch the pairs' commits online, then
 start again inside the namespace (HELDOUT_NETNS=1); env and checks-write stay online. networkx's rows ran online
 (before the rule) and stay. Every row run under the rule carries "network".
 
@@ -58,6 +65,24 @@ SIX = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad"]
 # (2026-12-06, user) projects whose suite and tools run online; every other held-out project runs offline
 ONLINE = {"networkx"}
 NETNS = ["unshare", "-rn", "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]   # = heldout_select.py _run_suite
+# (2026-12-06, user) from packaging on: the loopback as on the host (`localhost.` resolves; unroutable addresses time out)
+NETNS_HOSTS = os.path.join(HW, "netns-hosts")
+NETNS2 = ["unshare", "-rnm", "sh", "-c", 'ip link set lo up && ip link add nsdrop type dummy && ip link set nsdrop up && '
+          'ip route add default dev nsdrop && mount --bind "$1" /etc/hosts && shift && exec "$@"', "sh", NETNS_HOSTS]
+NETNS1_PROJECTS = {"boto3"}   # checked and run with NETNS before NETNS2 existed
+
+
+def netns(name):
+    return NETNS if name in NETNS1_PROJECTS else NETNS2
+
+
+def netns_hosts():
+    """The hosts file NETNS2 mounts: the host's /etc/hosts plus `localhost.` (written when it differs)."""
+    text = (open("/etc/hosts").read().rstrip("\n") + "\n\n# (2026-12-06) heldout_b1.py NETNS2: names the host resolves "
+            "through systemd-resolved\n127.0.0.1\tlocalhost.\n::1\tlocalhost.\n")
+    if not os.path.exists(NETNS_HOSTS) or open(NETNS_HOSTS).read() != text:
+        open(NETNS_HOSTS + ".new", "w").write(text)
+        os.replace(NETNS_HOSTS + ".new", NETNS_HOSTS)
 
 
 def _sel():
@@ -192,9 +217,12 @@ def register():
                 if nr_n == 1 else "NameRTS's own isolation mode (pool: min(n, test files))")}
     orig_run_nr = b1.run_pair
 
-    net = ({"mode": "offline", "command": " ".join(NETNS[:4]) + " '" + NETNS[4] + "'",
-            "why": "the project was accepted on its offline suite (criterion C4: same outcomes online and offline); "
-                   "user, 2026-12-06"} if os.environ.get("HELDOUT_NETNS") == "1" else None)
+    ns = {"1": NETNS, "2": NETNS2}.get(os.environ.get("HELDOUT_NETNS", ""))
+    net = ({"mode": "offline", "namespace": "NETNS2" if ns is NETNS2 else "NETNS",
+            "command": " ".join(ns[:4]) + " '" + ns[4] + "'" + (f" sh {NETNS_HOSTS}" if ns is NETNS2 else ""),
+            "why": "the project was accepted on its offline suite (criterion C4); user, 2026-12-06"
+                   + ("; from packaging on the loopback as on the host (localhost. resolves, unroutable addresses time "
+                      "out)" if ns is NETNS2 else "")} if ns else None)
 
     def run_pair_nr(p, c, info, i):
         r = orig_run_nr(p, c, info, i)
@@ -370,15 +398,18 @@ def checks_write(name):
 def _offline(name, limit, b1=None):
     """(2026-12-06, user) for every project but networkx: clone the project and fetch the pairs' commits online
     (b1.candidates), then start this same command again inside a network namespace with loopback only."""
-    if name in ONLINE or os.environ.get("HELDOUT_NETNS") == "1":
+    if name in ONLINE or os.environ.get("HELDOUT_NETNS") in ("1", "2"):
         return
     b1 = b1 or register()
     b1.use(name)
     b1.candidates(limit)
     print(f"heldout_b1: {name} runs offline (network namespace, loopback only)", flush=True)
     sys.stderr.flush()
-    os.environ["HELDOUT_NETNS"] = "1"
-    os.execvp(NETNS[0], NETNS + [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+    ns = netns(name)
+    if ns is NETNS2:
+        netns_hosts()
+    os.environ["HELDOUT_NETNS"] = "2" if ns is NETNS2 else "1"
+    os.execvp(ns[0], ns + [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
 
 
 def main():
