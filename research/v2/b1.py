@@ -658,7 +658,7 @@ def tool_run_interrupted(tree, since):
                     + (f" ({err.group(1)}: {err.group(2)})" if err else ""))
         i = txt.find("bash -c 'xargs -a tests_to_run.txt pytest")
         if i >= 0:
-            rest = txt[i:]
+            rest = re.sub(r"\[[0-9;]*m", "", txt[i:])   # a project's --color=yes (dask) colours the summary line
             summary = re.search(r"\n=+ [^=\n]*? in [\d.]+s(?: \([^)]*\))? =+", rest)
             crash = re.search(r"node down[^\n]{0,80}|worker '?\w+'? crashed[^\n]{0,40}|replacing crashed worker \w+|"
                               r"terminated by signal \d+", rest)
