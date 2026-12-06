@@ -377,8 +377,8 @@ build (`heldout_b1.py env`) and the report step stay online.
 | Project | Outcomes online and offline |
 |---|---|
 | networkx, boto3, packaging, s3transfer | identical for every test |
-| urllib3 | 32 of 3,047 tests pass online and skip themselves offline (27: "Can't run the test because the network is unreachable"; 5: "Can't resolve localhost.") |
-| fsspec | 1 of 3,753 tests passes online and fails offline: `test_reference::test_async_cat_file_ranges` (`ReferenceNotReachable`, fetching an https target on S3). C4 did not count it as a network error, so fsspec passed C4 |
+| urllib3 | 32 of 3,047 tests pass online and skip themselves offline (27: "Can't run the test because the network is unreachable"; 5: "Can't resolve localhost."). Corrected 2026-12-06 (below): the namespace caused them, not a need for the outside network; in the namespace used from packaging on, urllib3's outcomes equal the online run's |
+| fsspec | 1 of 3,753 tests passes online and fails offline: `test_reference::test_async_cat_file_ranges` (`ReferenceNotReachable`, fetching an https target on S3). ~~C4 did not count it as a network error, so fsspec passed C4~~ Corrected 2026-12-06: the underlying error is a DNS failure (`socket.gaierror: [Errno -3] Temporary failure in name resolution`), which the probe missed because it read only the last 2,000 characters of the error text; fsspec fails C4 as written and stays on the locked list (`results/heldout/SELECTION.md`, correction of 2026-12-06; `results/heldout/C4_RECHECK.md`) |
 
 **B1 development projects** (loguru, pvlib, seaborn, sphinx, sympy, dask, xarray, datasette, pygments, sqlglot,
 sqlalchemy, pylint) ran online. Two of them have tests that wait on the network during the plain run:
@@ -404,3 +404,44 @@ Method:
 - A test that reaches the network with no marker and none of these calls would not be found.
 
 No B1 row changes. Their times include these tests' waits on the network, as the suite ran then.
+
+### Namespace with loopback name resolution, from packaging on (2026-12-06, user)
+
+**Cause of urllib3's 32 offline skips: the namespace, not the outside network.**
+- 5 tests ("Can't resolve localhost."): a skip marker resolves `localhost.` (with the trailing dot). On the host,
+  `/etc/hosts` does not list it and systemd-resolved (127.0.0.53) answers. Inside `unshare -rn` the resolver is not
+  reachable, so the name does not resolve.
+- 27 tests ("Can't run the test because the network is unreachable"): urllib3's `requires_network` connects to
+  240.0.0.0 (non-routable) and expects a timeout. With only `lo` up there is no route, so the connect fails at once
+  with ENETUNREACH and the test skips itself in its body.
+- A SOCKS test check (23 tests, `test_socks.py`) on the host, in the first namespace and in the new one: all passed.
+
+**New namespace (`NETNS2` in `research/v2/heldout_b1.py`, 5b24984 and eece720):**
+`unshare -rnm`; `lo` up; a dummy device `nsdrop` with the address 192.0.2.1/32 (TEST-NET-1) and the default route
+through it, so packets to any outside address are dropped and a connect times out as on a host whose link is down
+upstream; `/etc/hosts` bind-mounted from `~/proviso-work/v2/heldout/netns-hosts`, a copy of the host's `/etc/hosts`
+with `127.0.0.1 localhost.` and `::1 localhost.` added. Names outside still do not resolve.
+- The IPv4 address is needed: with only the dummy device's IPv6 link-local address, glibc's `AI_ADDRCONFIG` drops
+  IPv4 answers, and `localhost` lookups with it (aiohttp in fsspec, urllib3's SOCKS `test_local_dns`) failed. The first
+  run of the check below (without the address) showed this and was stopped and discarded.
+- Checked against the host: `localhost` and `localhost.` give the host's answers, with and without `AI_ADDRCONFIG`;
+  the tarpit times out; outside names fail.
+
+**Check** (`research/v2/netns_verify.py`, `results/heldout/NETNS2_VERIFY.md`): each project's suite at its newest commit
+inside the new namespace, compared test by test with the probe's online run.
+- urllib3: identical to online (2,433 passed, 612 skipped, 2 xfailed); the 32 tests run.
+- packaging, s3transfer: identical to online.
+- fsspec: identical to online except `test_async_cat_file_ranges`, which still fails (a real fetch from S3).
+- boto3: see `NETNS2_VERIFY.md`.
+
+**Where each is used.** packaging, urllib3, s3transfer and fsspec run in the new namespace (rows carry
+`"network": {"mode": "offline", "namespace": "NETNS2", ...}`; boto3's carry `"NETNS"`). boto3 had started in the first namespace; it stays there. The first namespace
+fails `AF_INET` + `AI_ADDRCONFIG` lookups of `localhost`, but boto3's suite in it gives the same outcome for every test
+as online (the probe's C4 runs), so boto3's rows are not affected. networkx ran online.
+
+**Harness for packaging on** (`~/devmap-v251-heldout`, a second worktree of the frozen commit 6de5486): the same files as
+the B1 worktree except `research/v2/b1.py` and `pipeline.py` (memory-kill detection, committed on eval-pc) and
+`plug/outcomes.py` (also writes the plain run's skips by phase; outcomes unchanged). B1 sqlalchemy and xarray keep the
+files they started with. Rows run there carry `"harness": {"memory_kill_detection": true}` and `"parent_skips"`
+(setup, call, teardown, xfail counts). A skip at set-up leaves a test outside the universe; a `pytest.skip()` in the
+test's body and an expected failure are recorded by the outcomes plugin as passed calls, so those tests are inside it.
