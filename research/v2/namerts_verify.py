@@ -16,6 +16,7 @@ For the 8 B1 projects on NameRTS's benchmark commits (our pairs are its (current
  3. every pair-scenario where our NameRTS run misses a failing test: is that test's file in NameRTS's published
     selection for that commit (and in the ground truth's affected files)?
   python namerts_verify.py            -> results/namerts_verify.json
+  python namerts_verify.py why        -> adds `why` to each scenario-S miss in results/namerts_verify.json (section 3b)
   python namerts_verify.py report     -> results/NAMERTS_VERIFICATION.md.gen (tables; the hand-written findings are added in
                                          NAMERTS_VERIFICATION.md), results/namerts_verify_status.json (verified / provisional)
 """
@@ -188,6 +189,84 @@ def _pct(a, b):
     return f"{100 * a / b:.0f}%" if b else "—"
 
 
+# (2026-12-06, user) One line per scenario-S miss on why NameRTS misses it: the evidence for the paper's statement on
+# NameRTS in S. Facts per miss: the test file's status in the commit (git diff <row parent> <commit> in the project's
+# clone), whether EkstaP (file-level links) selects it in S, whether the failure is order-dependent
+# (results/order_dependent.json), and whether our F misses it too. Read-only.
+WHY_NOTE = {  # a fact the data above does not show, keyed by "<commit> <test id>"
+    "8fcd3ac17435 sympy/testing/tests/test_code_quality.py::test_files":
+        "`test_files` reads every SymPy source file as text (whitespace, tabs, line endings: a code-quality check), "
+        "so no import or name links it to the changed module. The published run selects all 612 test files on this "
+        "commit; ours selects 429 of the same 612 (our NameRTS log lists 612 test files, so `NAMERTS_SCOPE` did not "
+        "shorten the list). Why the published run selects every file here is not yet known",
+}
+
+
+def _is_test(path):
+    b = os.path.basename(path)
+    return b.startswith("test_") or b.endswith("_test.py") or b == "conftest.py"
+
+
+def why():
+    import subprocess
+    d = json.load(open(os.path.join(RES, "namerts_verify.json")))
+    odf = os.path.join(RES, "order_dependent.json")
+    od = json.load(open(odf)).get("b1", {}) if os.path.exists(odf) else {}
+    for proj, P in d["projects"].items():
+        rows = {r["id"][:12]: r for rs in rows_by_worker(proj).values() for r in rs if r.get("status") == "ok"}
+        src = os.path.join(W, proj, "src")
+        f_miss = {(m["commit"], m["test"]) for m in P["misses"] if m["scenario"] == "F"}
+        for m in P["misses"]:
+            if m["scenario"] != "S":
+                continue
+            r = rows[m["commit"]]
+            out = subprocess.run(["git", "-C", src, "diff", "--name-status", "--no-renames", r["parent"], r["id"]],
+                                 capture_output=True, text=True, check=True).stdout
+            ch = {}
+            for line in out.splitlines():
+                st, path = line.split("\t", 1)
+                ch[path] = st[0]
+            ek = ((r.get("S") or {}).get("tools") or {}).get("ekstap") or {}
+            ek_sel = (None if ek.get("did_not_run") or "error" in ek else m["test"] not in (ek.get("missed") or []))
+            st = ch.get(m["file"], "unchanged")
+            key = f"{m['commit']} {m['test']}"
+            odep = m["test"] in od.get(proj, {}).get(r["id"], [])
+            tests_changed = sorted(p for p in ch if _is_test(p))
+            del_src = sorted(p for p, s in ch.items() if s == "D" and p.endswith(".py") and not _is_test(p))
+            ekn = ("EkstaP selects it in S (its file-level links reach it), so NameRTS's name-based step is what drops it"
+                   if ek_sel else "EkstaP misses it in S too" if ek_sel is False else "EkstaP did not run")
+            if st == "D":
+                y = (f"The commit deletes this test file, with the module it tests ({', '.join(f'`{p}`' for p in del_src)}): "
+                     "on the full commit there is no file to select. In S the parent's test file stays and fails. NameBDP "
+                     "adds no changed names for a deleted file (`namebdp.py`, STEP4: `# TODO: what if some file is "
+                     f"deleted?`). {ekn}.")
+                kind = "test file deleted in the commit"
+            elif st in ("M", "A"):
+                y = ("The test file itself changed in the commit: on the full commit NameBDP selects a changed test file "
+                     "outright (`namebdp.py`, STEP5). In S it is the parent's version, and no changed name of the "
+                     f"source change is one it uses. {ekn}.")
+                kind = "test file changed in the commit"
+            elif odep:
+                y = ("Order-dependent: it also fails with its file run alone at the parent (`ORDER_DEPENDENT.md`), so "
+                     "its failure comes from the run order, not from the change. The test file is unchanged. "
+                     f"{ekn}.")
+                kind = "order-dependent failure (test file unchanged)"
+            elif not tests_changed and (m["commit"], m["test"]) in f_miss:
+                y = ("Not an S-only miss: the commit changes no test file, so S and F apply the same change, and our F "
+                     "misses it too (section 3, F). " + (WHY_NOTE[key] + ". " if key in WHY_NOTE else "") +
+                     f"{ekn}.")
+                kind = "not S-only: S equals F (no test file changed)"
+            else:
+                y = ("The test file is unchanged. " + (WHY_NOTE[key] + ". " if key in WHY_NOTE else "") +
+                     f"{ekn}.")
+                kind = "other (test file unchanged)"
+            m["why"] = {"test_file_in_commit": st, "ekstap_selects_in_S": ek_sel, "order_dependent": odep,
+                        "also_missed_in_F": (m["commit"], m["test"]) in f_miss, "kind": kind, "line": y}
+    json.dump(d, open(os.path.join(RES, "namerts_verify.json.tmp"), "w"), indent=1)
+    os.replace(os.path.join(RES, "namerts_verify.json.tmp"), os.path.join(RES, "namerts_verify.json"))
+    print("why: added to", sum(1 for P in d["projects"].values() for m in P["misses"] if "why" in m), "S misses")
+
+
 def report():
     d = json.load(open(os.path.join(RES, "namerts_verify.json")))
     Pj = d["projects"]
@@ -287,6 +366,25 @@ def report():
         L.append(f"- {p}: {n} × {v}")
     L += ["", "No NameRTS miss on dask, pylint or xarray (the 17 rows so far). Sqlalchemy is not a NameRTS benchmark "
           "project, and its stored runs did not run (`b1/NAMERTS_DID_NOT_RUN.md`)."]
+    # 3b. why, for each scenario-S miss (user, 2026-12-06)
+    sm = [(p, x) for p, P in Pj.items() for x in P["misses"] if x["scenario"] == "S" and "why" in x]
+    if sm:
+        L += ["", "## 3b. Why NameRTS misses these in scenario S: one line each", "",
+              "Evidence for the statement on NameRTS in scenario S. For each S miss: the test file's status in the "
+              "commit (`git diff` from the row's parent), whether EkstaP selects it in S, whether the failure is "
+              "order-dependent, and whether our F misses it too. Generated by `namerts_verify.py why`. All from our "
+              "one-process runs: NameRTS's isolated runs may record links these lack.", "",
+              "| Project | Commit | Failing test | Full commit: published selects it | Test file in the commit | Why |",
+              "|---|---|---|---|---|---|"]
+        kinds = {}
+        for p, x in sorted(sm, key=lambda t: (not t[1]["in_published"], t[0], t[1]["rank"] or 0, t[1]["test"])):
+            w = x["why"]
+            kinds[(bool(x["in_published"]), w["kind"])] = kinds.get((bool(x["in_published"]), w["kind"]), 0) + 1
+            L.append(f"| {p} | {x['commit']} | `{x['test'][:110]}` | {yn(x['in_published'])} | "
+                     f"{ {'M': 'changed', 'A': 'added', 'D': 'deleted'}.get(w['test_file_in_commit'], 'unchanged') } | {w['line']} |")
+        L += ["", "Summary:", ""]
+        for (pub, k), n in sorted(kinds.items(), key=lambda t: (not t[0][0], -t[1])):
+            L.append(f"- {'Selected' if pub else 'Not selected'} on the full commit: {n} × {k}")
     L += ["", "## 4. Acceptance rule and where each project stands", "",
           "**Rule.** A project's set-up counts as verified for a tool when both hold:",
           "- our selection in NameRTS's own mode equals the published one on at least 95% of its commits (NameRTS: "
@@ -312,4 +410,4 @@ def report():
 
 
 if __name__ == "__main__":
-    report() if sys.argv[1:2] == ["report"] else main()
+    {"report": report, "why": why}.get(sys.argv[1] if sys.argv[1:] else "", main)()
