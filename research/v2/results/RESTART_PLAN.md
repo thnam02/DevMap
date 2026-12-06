@@ -93,9 +93,12 @@ named with what holds it (`research/v2/stallcheck.py`; LANE WAITING lines in ove
 1. When sqlalchemy really ends (`sqla.done` a file, no sqlalchemy lane): SQLALCHEMY_OOM.md and sqlalchemy's timing notes.
 2. **The dask window.** dask's 3 pairs alone on the main slice with dask's normal setup (3 workers, 12 recording
    processes). Every other lane pauses at its boundary for that time: `overnight/main.window` (the held-out lane waits at
-   its pair boundary and starts no check or run), `overnight/b3.pause` (B3 between cases), `side.hold` kept and the side
-   units frozen once idle (after 30 min at the latest). B1 xarray stops at its own boundary (beside3.sh). dask starts
-   once every lane is at its boundary. If B1 xarray has not finished, its rest (3 workers, CPUs 9-11) runs in this
+   its pair boundary and starts no check or run), `overnight/b3.pause` (B3 between cases), `side.hold` kept and each side
+   unit frozen only once it is idle at its gate. No lane is ever forced: a lane not at its boundary after 90 minutes is
+   reported ("not at their boundary after 90 min ... not forced; waiting") and waited for (user, 2026-12-07). B1 xarray
+   stops at its own boundary (beside3.sh). dask starts once every lane is at its boundary. Each step is logged to
+   overnight.log as it happens: "MAIN WINDOW: ... at its boundary after N min", "B1 DASK: pair ... started" and the
+   pair lines, "MAIN WINDOW closes", and at about 5 and 15 minutes after the close which lanes have resumed. If B1 xarray has not finished, its rest (3 workers, CPUs 9-11) runs in this
    window too. **Estimate: up to about 1 h to reach the boundaries (a held-out pair or a B3 case in flight), then about
    2 h for the 3 pairs (dask's pairs: 7,061 s median, 7,981 s max, 3 at once); about 2-3 h in all.**
 3. The window closes: the held-out lane and B3 go on, with workers by the existing rules (held-out: each project's
