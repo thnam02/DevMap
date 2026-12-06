@@ -1,6 +1,6 @@
 # B1 sqlalchemy: out of memory, and the recording's memory per pair
 
-Written 2026-12-03 10:58Z by `research/v2/sqla_oom.py`.
+Written 2026-12-06 06:01Z by `research/v2/sqla_oom.py`.
 
 ## The event (2026-12-02)
 
@@ -72,9 +72,9 @@ selection in itself) reached **11.6 GB** resident (`worker_maxrss_mb` 11,645) fo
 about 15 times the map's size on disk. Its peak is in the selection phases (map load and selection), not in the
 recording (4 processes, 3.9 GB in all). Two such workers at once passed 20 GB. The tool is not changed.
 
-Rows so far: 5 (5 ok); with memory measured: 5.
+Rows so far: 19 (19 ok); with memory measured: 19.
 
-Median / largest: map 768.4 / 769.3 MB; recording peak 7776 / 9534 MB; pair peak 12200 / 12337 MB.
+Median / largest: map 764.5 / 769.3 MB; recording peak 4655 / 9534 MB; pair peak 11639 / 12337 MB.
 
 | Pair | Recording processes | Map (MB) | Recording peak (MB) | Pair peak (MB) | Worker max RSS (MB) | Record s |
 |---|---|---|---|---|---|---|
@@ -83,6 +83,20 @@ Median / largest: map 768.4 / 769.3 MB; recording peak 7776 / 9534 MB; pair peak
 | a4ceb755ab60 | 4 | 768.4 | 7776 | 12200 | 12294 | 251.8 |
 | cab7d900f624 | 4 | 767.3 | 9389 | 12337 | 12431 | 279.2 |
 | 6721d16d5ff2 | 4 | 767.0 | 9534 | 12305 | 12431 | 274.8 |
+| ca87553c6aa3 | 4 | 764.8 | 3353 | 8681 | 7253 | 259.7 |
+| 8301becbe64b | 4 | 765.0 | 5370 | 12291 | 12392 | 250.9 |
+| cf951a246eab | 4 | 725.4 | 3185 | 11851 | 11946 | 275.7 |
+| 93b3ac6aba15 | 4 | 726.5 | 3191 | 12128 | 12222 | 251.4 |
+| c106d6c487b1 | 4 | 727.0 | 3195 | 12037 | 12131 | 251.0 |
+| 092caa5d1b80 | 4 | 764.9 | 3353 | 12248 | 12342 | 254.0 |
+| ac3deaea1e2f | 4 | 764.6 | 3351 | 11388 | 11397 | 256.6 |
+| 2f1c80e3cde1 | 4 | 764.4 | 3348 | 9534 | 9631 | 309.3 |
+| a38c6af9ca88 | 4 | 764.5 | 7703 | 10894 | 9631 | 270.0 |
+| 91c835abb27b | 4 | 764.2 | 3348 | 11481 | 11747 | 330.4 |
+| 7b95e267c867 | 4 | 764.0 | 6488 | 11914 | 12027 | 286.8 |
+| ebce1a5165cd | 4 | 764.3 | 9187 | 9683 | 12027 | 272.5 |
+| f26a7c27ed04 | 4 | 763.4 | 4655 | 10642 | 12027 | 260.4 |
+| fe060eb8c4d4 | 4 | 725.5 | 7593 | 11297 | 12027 | 355.7 |
 
 ## The worker keeps memory between pairs; the restart rule (2026-12-03, user)
 
@@ -116,10 +130,38 @@ Per pair, the floor (lowest in the pair's first 2 minutes) and the peak; unit b1
 | 2 | a4ceb755ab60 | no | 10,096 / 7,308 | - | 14,933 / 12,160 | - | 12,200 | 12,294 |
 | 3 | cab7d900f624 | no | 11,204 / 8,918 | - | 14,582 / 12,407 | - | 12,337 | 12,431 |
 | 4 | 6721d16d5ff2 | no | 10,734 / 9,103 | - | 15,022 / 12,287 | - | 12,305 | 12,431 |
+| 5 | ca87553c6aa3 | yes | 154 / 131 | 29 | 9,556 / 8,671 | 7,033 | 8,681 | 7,253 |
+| 6 | 8301becbe64b | no | 6,550 / 4,938 | 4,847 | 14,051 / 12,277 | 11,624 | 12,291 | 12,392 |
+| 7 | cf951a246eab | yes | 148 / 131 | 29 | 13,239 / 11,821 | 11,946 | 11,851 | 11,946 |
+| 8 | 93b3ac6aba15 | yes | 151 / 141 | 28 | 13,625 / 12,252 | 11,454 | 12,128 | 12,222 |
+| 9 | c106d6c487b1 | yes | 103 / 97 | 29 | 14,104 / 12,008 | 11,492 | 12,037 | 12,131 |
+| 10 | 092caa5d1b80 | yes | 97 / 6 | 29 | 14,249 / 12,219 | 12,086 | 12,248 | 12,342 |
+| 11 | ac3deaea1e2f | yes | 83 / 149 | 29 | 13,590 / 11,365 | 10,718 | 11,388 | 11,397 |
+| 12 | 2f1c80e3cde1 | no | 6,368 / 4,127 | 4,066 | 6,855 / 4,602 | 8,864 | 9,534 | 9,631 |
+| 13 | a38c6af9ca88 | no | 9,092 / 7,297 | 7,207 | 13,154 / 10,870 | 7,207 | 10,894 | 9,631 |
+| 14 | 91c835abb27b | no | 5,662 / 4,157 | 4,060 | 9,377 / 7,740 | 11,491 | 11,481 | 11,747 |
+| 15 | 7b95e267c867 | yes | 107 / 141 | 29 | 13,366 / 11,899 | 11,515 | 11,914 | 12,027 |
+| 16 | ebce1a5165cd | no | 9,742 / 8,777 | 8,670 | 11,958 / 9,666 | 9,201 | 9,683 | 12,027 |
+| 17 | f26a7c27ed04 | no | 6,352 / 3,798 | 3,704 | 13,053 / 10,895 | 10,650 | 10,642 | 12,027 |
+| 18 | fe060eb8c4d4 | no | 7,539 / 7,102 | 6,985 | 13,197 / 11,344 | 10,850 | 11,297 | 12,027 |
 
-Restarts at a pair boundary: 1.
+Restarts at a pair boundary: 7.
 
 | When (UTC) | After row | Stopped after pair | Worker RSS before | Unit b1 before (current / anon) | Next pair | Fresh worker RSS | Unit b1 after (current / anon) |
 |---|---|---|---|---|---|---|---|
 | 2026-12-03T10:57:20Z | 5 | 6721d16d5ff2 | 11295 | 13955 / 11261 | ca87553c6aa3 | 29 | 87 / 65 |
+| 2026-12-03T14:13:37Z | 7 | 8301becbe64b | 9410 | 10025 / 9376 | cf951a246eab | 29 | 80 / 52 |
+| 2026-12-03T16:03:01Z | 8 | cf951a246eab | 11178 | 13101 / 11802 | 93b3ac6aba15 | 28 | 85 / 62 |
+| 2026-12-05T07:35:26Z | 9 | 93b3ac6aba15 | 11454 | 14507 / 12079 | c106d6c487b1 | 29 | 69 / 63 |
+| 2026-12-05T09:15:15Z | 10 | c106d6c487b1 | 10298 | 12349 / 10250 | 092caa5d1b80 | 29 | 73 / 67 |
+| 2026-12-05T10:46:10Z | 11 | 092caa5d1b80 | 11574 | 14120 / 12199 | ac3deaea1e2f | 29 | 82 / 75 |
+| 2026-12-05T19:48:50Z | 15 | 91c835abb27b | 10777 | 12081 / 11415 | 7b95e267c867 | 29 | 83 / 45 |
+
+## Memory pressure per pair (user, 2026-12-06)
+
+Rows written before the per-pair counters existed: 19. Per pair: not recoverable: no per-pair swap or stall counters were logged before 2026-12-06 (b1memfine.log has memory.current and worker RSS only).
+
+What can be recovered (read 2026-12-06T06:01:47Z): unit b1's current run, started Sat 2026-12-05 19:48:48 UTC, had swapped in 883,946 pages (3.37 GB), 326,558 major faults, and a memory stall of 1.3 s (some) / 1.3 s (full) in all; swap in use then 42 MB. Rows logged in that run (19): rank 0 10f4d1e2d7 (2026-12-06T04:32:13Z), rank 1 69e49c9c07 (2026-12-06T06:06:07Z), rank 2 a4ceb755ab (2026-12-06T07:39:24Z), rank 3 cab7d900f6 (2026-12-06T09:20:07Z), rank 4 6721d16d5f (2026-12-06T10:57:11Z), rank 5 ca87553c6a (2026-12-06T12:39:16Z), rank 6 8301becbe6 (2026-12-06T14:13:25Z), rank 7 cf951a246e (2026-12-06T16:02:50Z), rank 8 93b3ac6aba (2026-12-06T07:35:17Z), rank 9 c106d6c487 (2026-12-06T09:15:05Z), rank 10 092caa5d1b (2026-12-06T10:46:00Z), rank 11 ac3deaea1e (2026-12-06T12:27:20Z), rank 12 2f1c80e3cd (2026-12-06T14:35:42Z), rank 13 a38c6af9ca (2026-12-06T16:32:39Z), rank 14 91c835abb2 (2026-12-06T19:48:21Z), rank 15 7b95e267c8 (2026-12-06T22:15:58Z), rank 16 ebce1a5165 (2026-12-07T00:41:24Z), rank 17 f26a7c27ed (2026-12-07T03:00:14Z), rank 18 fe060eb8c4 (2026-12-07T05:25:54Z). Rows from earlier runs of unit b1 have no counters at all. The machine since boot (2026-12-05T17:13:46Z): 1,582,066 pages swapped in.
+
+So the absolute times of these rows may include swap waits, but by how much per pair is not known; the stall total of the whole run is small against its length. Shares from one plain run are kept.
 
