@@ -18,14 +18,20 @@ Per instance (the cases of one instance share all of this):
   - one plain run there, which defines the universe (b1.universe_at, "plain"); one map recording; one set-up per tool
     (testmon's recording, NameRTS's and EkstaP's set-up, TDAD's index; b1.prepare_assets).
 Per case:
-  - the agent's patch applied as SWE-bench's evaluation applies a submission (swe_eval.apply_patch: git apply, then a
-    3-way merge, then patch --fuzz=5): its edits to the reference test files are dropped, as SWE-bench resets those
-    files before applying it; the row lists them;
+  - the agent's patch applied forward only (user, 2026-12-06): its edits to the reference test files are dropped, as
+    SWE-bench resets those files before applying it; its hunks that are SWE-bench's own install-step edits of
+    setup.py, tox.ini, setup.cfg or pyproject.toml for the repository and version (swe_install_edits.py, from
+    SWE-bench's published specs) are removed; the row lists both; the rest is applied with `git apply`, then
+    `git apply --3way` (a clean forward merge), never with `patch` and never in reverse; if it does not apply, the case
+    is "patch does not apply" with the reason;
   - every tool selects; the whole suite runs once; a broken test is one in the universe that fails after the patch,
     confirmed by b1.confirm (3 reruns after the patch, 3 at the base; flaky ones removed and counted);
   - tests in test files the patch edits count as selected by every tool (as B1's scenario F);
   - a case whose patch does not apply, or that breaks no test here, stays a row with "reproduced": false and the
-    reason, never dropped.
+    reason, never dropped; one that breaks no test here gets a sub-reason: "SWE-bench log artifact" when the sample's
+    broken tests are explained by a reversed install-step hunk (results/swe/install_edits.json: SWE-bench's apply
+    chain reverses a hunk that takes -rA out of tox.ini, and every pass-to-pass test of each sample-broken test's file
+    failed), otherwise "other".
 Adjustments for other tools as B1b (results/TOOL_ADJUSTMENTS.md):
   - testmon on pylint 2.8 to 2.11: `-m ""` after setup.cfg's `-m "not acceptance"` (testmon deactivates its selection
     whenever -m is used); the selection is cut to the universe, as every tool's;
@@ -73,13 +79,14 @@ import pipeline as PL  # noqa: E402
 import swe_eval as E  # noqa: E402
 import swe_probe as P  # noqa: E402
 import swe_envlock  # noqa: E402
+import swe_install_edits as IE  # noqa: E402
 
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUT = os.environ.get("B3_OUT") or os.path.join(RES, "b3")
 SAMPLE = os.path.join(RES, "swe", "sample.json")
 MANIFEST = os.path.join(RES, "swe", "b3_patches.json")
 OV = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight")
-B3_FORMAT = 1
+B3_FORMAT = 2   # 2: forward-only patch rule, install-step hunks removed, not_reproduced_sub
 SUITE_LIMIT = {"sympy__sympy": 3600}
 DEFAULT_LIMIT = 1800
 NOT_RUNNABLE = {("pylint-dev__pylint", "3.0"): b1b._PYLINT30}
@@ -494,6 +501,48 @@ def _paths(patch):
     return sorted(set(re.findall(r"(?m)^diff --git a/\S+ b/(\S+)", patch)))
 
 
+def apply_forward(tree, patch):
+    """B3's patch rule (user, 2026-12-06): forward only. `git apply`, then `git apply --3way` (exit 0 only on a clean
+    merge); no `patch --fuzz` fallback, so no hunk is ever taken as "previously applied" and reversed. Binary files are
+    left out, as swe_eval.apply_patch does. A failure leaves the tree at HEAD and raises RuntimeError."""
+    patch, binary = IE.drop_binary(patch)
+    info = {"binary_files_dropped": binary} if binary else {}
+    if not patch.strip():
+        raise RuntimeError("the agent patch only adds binary files")
+    if not patch.endswith("\n"):
+        patch += "\n"
+    errs = []
+    for how, cmd in (("git apply", ["git", "-C", tree, "apply", "-"]),
+                     ("git apply --3way", ["git", "-C", tree, "apply", "--3way", "-"])):
+        r = subprocess.run(cmd, input=patch, capture_output=True, text=True)
+        if not r.returncode:
+            return {**info, "applied_with": how}
+        errs.append(r.stderr.strip()[-150:])
+        E.git(tree, "reset", "-q", "--hard")
+        E.git(tree, "clean", "-q", "-fd", "-e", ".dc-engine", "-e", "*.egg-info")
+    raise RuntimeError("agent patch does not apply: " + " | ".join(errs))
+
+
+_IE_ROWS = None
+
+
+def not_reproduced_sub(x, c):
+    """("SWE-bench log artifact" | "other", why) for a case that breaks no test here."""
+    global _IE_ROWS
+    if _IE_ROWS is None:
+        _IE_ROWS = {r["case"]: r for r in json.load(open(os.path.join(RES, "swe", "install_edits.json")))["cases"]}
+    r = _IE_ROWS.get(f"{c['split']}/{c['submission']}/{x['instance_id']}")
+    if r and r.get("artifact_candidate"):
+        chains = [k for k, v in r["swebench_apply"].items() if isinstance(v, dict) and v.get("rA_removed")]
+        return "SWE-bench log artifact", (
+            f"SWE-bench's apply chain ({', '.join(chains)}) reverses the patch's install-step hunk of tox.ini, which "
+            f"takes -rA out, and the sample's {r['sample_broken']} broken test(s) are every pass-to-pass test of their "
+            f"files ({r['p2p_failed']} of {r['p2p']} failed): results/swe/install_edits.json")
+    if r:
+        return "other", "the patch edits a config file, but the sample's broken tests do not fit missing results"
+    return "other", "the patch has no SWE-bench install-step edit"
+
+
 def run_case(ctx, x, c, patch):
     """The case's scenario A, scored as B1b's scenario R. The tree is back at the base afterwards."""
     tree, f, cov, universe = ctx["tree"], ctx["f"], ctx["cov"], ctx["universe"]
@@ -505,9 +554,20 @@ def run_case(ctx, x, c, patch):
     if not agent.strip():
         return {**out, "reproduced": False,
                 "not_reproduced_why": "the patch changes only the reference test files (SWE-bench resets those)"}
+
+    def base_text(p_):
+        p_ = os.path.join(tree, p_)
+        return open(p_, errors="surrogateescape").read() if os.path.isfile(p_) else None
+    agent, hunks = IE.strip(agent, x["instance_id"].rsplit("-", 1)[0], x.get("version") or "", base_text)
+    out["swebench_install_edits_removed"] = [h for h in hunks if h["class"] != "own"]
+    if not IE.has_change(agent):
+        sub, sub_why = not_reproduced_sub(x, c)
+        return {**out, "reproduced": False, "not_reproduced_why": "the patch has no change of its own once SWE-bench's "
+                "install-step edits are removed (the tree would be the base)",
+                "not_reproduced_sub": sub, "not_reproduced_sub_why": sub_why}
     try:
         with STEPS.step("apply patch"):
-            how = E.apply_patch(tree, agent)
+            how = apply_forward(tree, agent)
     except RuntimeError as e:
         b1.to_parent(tree, f)
         return {**out, "reproduced": False, "not_reproduced_why": f"the patch does not apply here: {str(e)[:300]}"}
@@ -517,7 +577,7 @@ def run_case(ctx, x, c, patch):
         ref, ch = b1.affected(tree, cov, universe)
 
         def apply_to(t_):
-            E.apply_patch(t_, agent)
+            apply_forward(t_, agent)
         sets, extra = b1.selections(tree, cov, universe, ctx["assets"], f, apply_to, ch.files or changed)
         b1.add_missing(sets, ctx["missing"])
         raw = extra.pop("_raw", {})
@@ -557,6 +617,7 @@ def run_case(ctx, x, c, patch):
             out["not_reproduced_why"] = ("the patch breaks no test here" +
                                          (f" ({len(flaky_a)} failing test(s) were flaky)" if flaky_a else "") +
                                          (f" ({len(new)} failing test(s) are new, outside the universe)" if new else ""))
+            out["not_reproduced_sub"], out["not_reproduced_sub_why"] = not_reproduced_sub(x, c)
         out["b3"] = summary(A, ctx["row"]["universe_s"], len(universe))
     finally:
         b1.to_parent(tree, f)
@@ -900,6 +961,9 @@ def report():
     why = collections.Counter((r.get("not_reproduced_why") or "")[:80] for r in ok if not r.get("reproduced"))
     if why:
         lines += ["", "## Not reproduced", ""] + [f"- {k or '?'}: {v}" for k, v in why.most_common()]
+        sub = collections.Counter(r["not_reproduced_sub"] for r in ok if r.get("not_reproduced_sub"))
+        if sub:
+            lines += ["", "Of those that break no test here: " + ", ".join(f"{k} {v}" for k, v in sub.most_common()) + "."]
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
