@@ -10,9 +10,15 @@
 #   sqlalchemy 200). First, once: networkx's pair peak with 4 recording processes measured on one check pair; the lane
 #   starts only if it is at most 3 GB. Guard (user, 2026-12-06: on MemAvailable, so page cache does not count): MemAvailable
 #   below 5 GB: held-out waits between pairs (overnight/b1-pause-<p>), lifted above 7 GB. Side lanes stay off (no side
-#   job is started; side.hold holds the others). When sqlalchemy really ends (overnight/sqla.done is a file), the lane
-#   stops at its next pair boundary (b1-stop-<p>) and writes overnight/heldout.paused, so dask's pairs and TOOL_COST run
-#   with nothing beside them; after_sqla3.sh's held-out step (heldout_b1.sh -> MODE alone) goes on from there.
+#   job is started; side.hold holds the others).
+# (user, 2026-12-07) The lane goes on when B1 sqlalchemy ends (no stop at its end, no refusal to start after it): it
+#   runs beside whatever runs then (B3, NameRTS's isolation runs, the side lanes). While overnight/main.window exists
+#   (a planned main-slice window: dask's 3 pairs, then the quiet-machine measurements; after_sqla4.sh writes it), the
+#   lane waits at its pair boundary (b1-pause-<p>, held while the window lasts, marked b1-pause-<p>.window) and starts
+#   no check, offline confirmation or result run. The lane's own check steps (unit b1h-chk) run with
+#   SIDE_HOLD_EXEMPT=1: overnight/side.hold holds the side lanes, not this lane (boto3's no-change check waited on it).
+# MODE checkrest P (user, 2026-12-07): only the check steps after the check pair (the no-change check, CHECKS_<P>.md,
+#   the verdict), then exit; overnight/heldout.checked-<p> on a pass.
 # MODE alone: the same lane settings with nothing beside it (rows keep a timing note naming what ran at each pair).
 # NameRTS: one process on networkx, its own isolation mode from boto3 on (nriso_selftest, nr_mode; user 2026-12-05).
 # (user, 2026-12-06) overnight/heldout-nr-oneprocess: the self-test failed for memory, so NameRTS runs in one process on
@@ -39,22 +45,43 @@ PROJECTS="networkx boto3 packaging urllib3 s3transfer fsspec"
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
 if [ "$MODE" = beside ]; then
-  NOTE="held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  NOTE="held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
 else
   NOTE="held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) after B1 sqlalchemy ended, on the main slice"
 fi
 pnote() {   # pnote WORKERS: the timing note of one unit's pairs
   local w=$1 cap=$CAP; [ $w -gt 1 ] && cap=$CAP_MULTI
-  local what="run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9)"; [ "$MODE" = beside ] || what="after B1 sqlalchemy ended, on the main slice"
+  local what="run beside other lanes (at this unit's start: $(beside_now); what ran beside each pair: overnight/main_overlap.json)"; [ "$MODE" = alone ] && what="after B1 sqlalchemy ended, on the main slice"
   local also=""; [ $w -gt 1 ] && also=", $w pairs at once in the lane"
   echo "held-out lane: $w worker(s) on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax $(awk "BEGIN{print $cap/1024}") GB$also) $what: its times are not comparable with a project run alone"
 }
 log() { echo "$(date -u +%FT%TZ) heldout_lane($MODE): $*" | tee -a $L >> $LOG; }
+beside_now() {   # (user, 2026-12-07) the other lanes' units active now, named
+  local out="" u d
+  for u in $(systemctl --user list-units --type=service --state=active --no-legend 2>/dev/null | awk '{print $1}' | sed 's/\.service$//'); do
+    case $u in
+      b1) d=$(systemctl --user show b1 -p Description --value | grep -oE 'b1run_v25\.sh [0-9]+ [a-z0-9_]+' | awk '{print $3}'); out="$out, B1 ${d:-?} (unit b1)" ;;
+      b1x) out="$out, B1 xarray (unit b1x)" ;;
+      b3|b3-w*) out="$out, B3 ($u)" ;;
+      side-*|mc-*) out="$out, side lane ($u)" ;;
+      nriso*|e2e*|tc-*|toolcost*|b1b*|sqlarr*) out="$out, $u" ;;
+    esac
+  done
+  out=${out#, }; echo "${out:-nothing else}"
+}
+window_wait() {   # (user, 2026-12-07) while overnight/main.window exists, nothing new starts in the lane
+  if [ -f $OV/main.window ]; then
+    say "HELDOUT: $1 waits for the main-slice window ($(cat $OV/main.window))"
+    while [ -f $OV/main.window ]; do sleep 60; done
+    log "main-slice window over: $1 goes on"
+  fi
+}
 say() { echo "$(date -u +%FT%TZ) $*" >> $O; log "$*"; }
 okrows() { python3 -c "import json,glob;print(sum(1 for f in glob.glob('$1/rows.w*.jsonl') for l in open(f) if l.strip() and json.loads(l).get('status')=='ok'))"; }
 lane() {   # lane UNIT CHECK(0|1) WORKERS ARGS... : one held-out unit on the lane's CPUs and memory limit
   local u=$1 chk=$2 w=$3; shift 3
   local cap=$CAP; [ $w -gt 1 ] && cap=$CAP_MULTI
+  local ex=""; [ "$u" = b1h-chk ] && ex="-E SIDE_HOLD_EXEMPT=1"   # (user, 2026-12-07) the lane's own check steps pass side.hold
   systemctl --user reset-failed $u 2>/dev/null
   systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p CPUQuota=500% -p MemoryMax=${cap}M \
     -p MemorySwapMax=0 -p OOMScoreAdjust=700 -p Nice=10 -p LimitNOFILE=65536 \
@@ -62,7 +89,7 @@ lane() {   # lane UNIT CHECK(0|1) WORKERS ARGS... : one held-out unit on the lan
     -E PROVISO_WORK=$W -E RESCORE_RESULTS=$RES -E HOME=$HOME -E PATH=$PATH -E HELDOUT_CHECK=$chk \
     -E PROVISO_WORKERS=$((4 * w)) -E NAMERTS_WORKERS=${NRW:-1} -E "HELDOUT_NAMERTS_WHY=${NRWHY:-}" -E B1_PAIR_WORKERS=$w -E NAMERTS_HOME=$W/NameRTS \
     -E TDAD_SRC=$W/TDAD/tdad/src -E PROVISO_TAG=proviso-v2.5.1 -E NAMERTS_DEPS=$W/nr-deps-3.12 \
-    -E HELDOUT_CAP_MB=$cap -E "HELDOUT_WORKERS_WHY=${WKWHY:-}" \
+    -E HELDOUT_CAP_MB=$cap -E "HELDOUT_WORKERS_WHY=${WKWHY:-}" $ex \
     -E "HELDOUT_TIMING_NOTE=$(pnote $w)" /usr/bin/taskset -c $CORES "$@" > /dev/null
   local rc=$?; log "$u $* exit $rc"; return $rc
 }
@@ -213,7 +240,17 @@ background() {
     p=$(cat $OV/heldout.current 2>/dev/null); [ -n "$p" ] || { sleep 10; continue; }
     tot=$(( ( $(cg b1 current) + $(cg b1x current) + $(cg b1h current) + $(cg b1h-chk current) ) / 1048576 ))
     av=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo)
-    if [ $av -lt $AVAIL_PAUSE ] && [ ! -f $OV/b1-pause-$p ]; then
+    # (user, 2026-12-07) a planned main-slice window: wait at the pair boundary while it lasts
+    if [ -f $OV/main.window ] && [ ! -f $OV/b1-pause-$p.window ]; then
+      touch $OV/b1-pause-$p.window $OV/b1-pause-$p
+      say "HELDOUT: $p waits at its pair boundary for the main-slice window ($(cat $OV/main.window))"
+    elif [ ! -f $OV/main.window ] && [ -f $OV/b1-pause-$p.window ]; then
+      rm -f $OV/b1-pause-$p.window
+      if [ $av -gt $AVAIL_RESUME ]; then rm -f $OV/b1-pause-$p; say "HELDOUT: main-slice window over: $p resumes"
+      else say "HELDOUT: main-slice window over; $p stays paused by the memory guard (MemAvailable $av MB)"; fi
+    fi
+    if [ -f $OV/main.window ]; then :
+    elif [ $av -lt $AVAIL_PAUSE ] && [ ! -f $OV/b1-pause-$p ]; then
       touch $OV/b1-pause-$p; say "GUARD EVENT: MemAvailable $av MB below 5 GB (b1 + b1x + held-out $tot MB with page cache): held-out ($p) waits between pairs"
       # (user, 2026-12-06) more than twice within an hour: the project drops one worker at its next pair boundary
       now=$(date +%s); echo $now >> $OV/heldout-pauses-$p
@@ -227,9 +264,6 @@ background() {
       fi
     elif [ $av -gt $AVAIL_RESUME ] && [ -f $OV/b1-pause-$p ]; then
       rm -f $OV/b1-pause-$p; say "GUARD: MemAvailable $av MB above 7 GB (b1 + b1x + held-out $tot MB with page cache): held-out ($p) pause lifted"
-    fi
-    if [ "$MODE" = beside ] && [ -f $OV/sqla.done ] && [ ! -f $W/$p/b1-stop-$p ]; then
-      mkdir -p $W/$p; touch $W/$p/b1-stop-$p; say "HELDOUT: B1 sqlalchemy has ended: the held-out lane stops after its pair in flight ($p)"
     fi
     side_and_xarray
     python3 - <<'EOF' >> $O
@@ -261,8 +295,15 @@ checks() {   # checks P: b1-venv, one "every tool ran" pair, the no-change check
   local p=$1 py=$W/heldout/$1/b1-venv/bin/python
   (cd $DEV/research/v2 && python3 heldout_b1.py env $p) >> $LOG 2>&1 || { say "HELDOUT STOP: $p b1-venv did not build"; return 1; }
   local n=$(( $(okrows $RES/heldout/check/b1/$p) + 1 ))
+  window_wait "$p's check pair"
   echo "$p" > $OV/heldout.current
   lane b1h-chk 1 1 $py research/v2/heldout_b1.py $p $n
+  checks_rest $p
+}
+checks_rest() {   # checks_rest P: after the check pair: the no-change check, CHECKS_<P>.md, the verdict (0 on a pass)
+  local p=$1 py=$W/heldout/$1/b1-venv/bin/python
+  window_wait "$p's no-change check"
+  echo "$p" > $OV/heldout.current
   lane b1h-chk 1 1 $py research/v2/heldout_b1.py nochange $p
   (cd $DEV/research/v2 && python3 heldout_b1.py checks-write $p) >> $LOG 2>&1
   commit research/v2/results/heldout/check/b1/$p/rows.w0.jsonl "held-out check: $p rows.w0.jsonl, its every-tool-ran pair before its result run (v2.5.1)"
@@ -325,19 +366,24 @@ run_project() {   # run_project P: the 50-pair result run; rows committed; 2 whe
       [ -e $f ] && commit ${f#$DEV/} "held-out $p $(basename $f): $ok ok (Proviso v2.5.1, $MODE)"
     done
     # (user, 2026-12-06) a worker drop (guard paused held-out more than twice in an hour): restart with one fewer
-    if [ -f $OV/heldout-drop-$p ] && [ "$ok" -lt 50 ] && ! { [ "$MODE" = beside ] && [ -f $OV/sqla.done ]; }; then
+    if [ -f $OV/heldout-drop-$p ] && [ "$ok" -lt 50 ]; then
       say "HELDOUT WORKERS: $p stopped at its pair boundary at $ok ok rows; it restarts with $(head -1 $OV/heldout-workers-$p) worker(s)"
       continue
     fi
     break
   done
   rm -f $OV/heldout-drop-$p
-  if [ -f $W/$p/b1-stop-$p ] && [ "$ok" -lt 50 ]; then say "HELDOUT: $p stopped at a pair boundary at $ok ok rows ($W/$p/b1-stop-$p: sqlalchemy ended, the skip alarm, or a lane restart)"; return 2; fi
+  if [ -f $W/$p/b1-stop-$p ] && [ "$ok" -lt 50 ]; then say "HELDOUT: $p stopped at a pair boundary at $ok ok rows ($W/$p/b1-stop-$p: the skip alarm or a lane restart)"; return 2; fi
   say "HELDOUT: $p result run ended with $ok ok rows"
 }
 
+if [ "$MODE" = checkrest ]; then   # (user, 2026-12-07) the check steps after the check pair, then exit
+  p=${2:?checkrest needs a project}
+  nr_mode $p
+  if checks_rest $p; then touch $OV/heldout.checked-$p; say "HELDOUT CHECKS PASSED: $p (results/heldout/CHECKS_${p^^}.md)"; exit 0
+  else say "HELDOUT STOP: a check failed on $p (results/heldout/CHECKS_${p^^}.md); waiting for the user"; exit 1; fi
+fi
 cp $DEV/research/v2/heldout_b1.py $WT/research/v2/heldout_b1.py
-[ "$MODE" = beside ] && [ -f $OV/sqla.done ] && { log "sqlalchemy has ended: beside mode does not start"; exit 0; }
 rm -f $OV/heldout.paused
 background & BG=$!
 memlog & ML=$!
@@ -378,6 +424,7 @@ for p in $PROJECTS; do
     nriso_selftest || { say "HELDOUT STOP: NameRTS isolation self-test failed (results/heldout/NAMERTS_ISOLATION_SELFTEST.md); waiting for the user"; exit 1; }
   fi
   nr_mode $p
+  window_wait "$p"
   if [ $p != networkx ] && [ ! -f $OV/heldout.checked-$p ]; then
     if checks $p; then touch $OV/heldout.checked-$p; say "HELDOUT CHECKS PASSED: $p (results/heldout/CHECKS_${p^^}.md)"
     else say "HELDOUT STOP: a check failed on $p (results/heldout/CHECKS_${p^^}.md); waiting for the user"; exit 1; fi
@@ -390,8 +437,9 @@ for p in $PROJECTS; do
     [ $rc = 0 ] || { say "HELDOUT STOP: the offline confirmation failed on $p (results/heldout/OFFLINE_CONFIRM_${p^^}.md); waiting for the user"; exit 1; }
     touch $OV/heldout.offline-ok-$p; say "HELDOUT OFFLINE CONFIRMED: $p (results/heldout/OFFLINE_CONFIRM_${p^^}.md); its timed run starts"
   fi
+  window_wait "$p's result run"
   run_project $p; rc=$?
-  if [ $rc = 2 ]; then touch $OV/heldout.paused; say "HELDOUT: lane paused for the main slice after sqlalchemy (heldout.paused); after_sqla3.sh's held-out step resumes it"; exit 0; fi
+  if [ $rc = 2 ]; then touch $OV/heldout.paused; say "HELDOUT: lane stopped at a pair boundary ($p, b1-stop-$p; heldout.paused); it is restarted by hand"; exit 0; fi
 done
 touch $OV/heldout.done
 say "HELDOUT LANE: all six projects done ($MODE)"
