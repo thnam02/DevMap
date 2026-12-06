@@ -151,6 +151,8 @@ def run_b1(project):
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
         rec["wall_s"] = round(time.time() - t0, 1)
         rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if os.environ.get("NRISO_TIMING_NOTE"):   # (user, 2026-12-07) run beside other lanes: its times are marked
+            rec["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
         res["pairs"][key] = rec
         save(res)
         iso = rec.get("isolated") or {}
@@ -249,6 +251,8 @@ def run_b1b():
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
         rec["wall_s"] = round(time.time() - t0, 1)
         rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if os.environ.get("NRISO_TIMING_NOTE"):   # (user, 2026-12-07) run beside other lanes: its times are marked
+            rec["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
         res["pairs"][key] = rec
         save(res)
         iso = rec.get("isolated") or {}
@@ -318,6 +322,10 @@ def report():
                      f"{_miss(b)} | {_miss(a)} | {_share(b, bef.get('universe'))} → {_share(a, iso.get('universe'))} | "
                      f"{_pct(b.get('time_share'))} → {_pct(a.get('time_share')) if a else '—'} | "
                      f"{bef.get('init_s')} → {iso.get('init_s', '—')} ({chk.get('init_s', '—')}) | {'; '.join(notes)} |")
+    rb = sorted(k for k, r in res["pairs"].items() if r.get("timing_note"))
+    if rb:
+        L += ["", f"**Ran beside other lanes** (set-up times not comparable with a run alone): {len(rb)} pair(s). "
+              + res["pairs"][rb[0]]["timing_note"]]
     L += ["", f"{done} scenario results so far. Missed tests changed in {len(changed)}: "
           + (", ".join(changed) or "none") + "."]
     for p, why in (res.get("skipped") or {}).items():
@@ -408,6 +416,8 @@ def measure(project, n):
     rec["complete"] = not rec.get("error") and not rec.get("did_not_run") and not rec["oom_kills"]
     rec["wall_s"] = round(time.time() - t0, 1)
     rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if os.environ.get("NRISO_TIMING_NOTE"):   # (user, 2026-12-07) run beside other lanes: its times are marked
+        rec["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
     res = PL.jload(MEAS) or {"runs": {}}
     res["runs"][key] = rec
     tmp = MEAS + ".tmp"
@@ -453,6 +463,10 @@ def measure_report(cap_mb=16384):
             own = OWN_N.get(p, 60)
             fit = int((cap_mb - base) // (2 * per))
             est.append(f"| {p} | {per:.0f} | {base:.0f} | {own} | {min(own, fit)} |")
+    rb = sorted(k for k, r in runs.items() if r.get("timing_note"))
+    if rb:
+        L += ["", f"**Ran beside other lanes** (set-up times not comparable with a run alone): {len(rb)} run(s): "
+              + ", ".join(rb) + ". " + runs[rb[0]]["timing_note"]]
     L += ["", "## What fits: estimated from the complete isolated runs", "",
           "Per worker: the anon peak's rise per extra pre-started worker (between the smallest and largest complete n). "
           f"Fits: the largest pool, up to NameRTS's own n for the project (60 where it has none), with a 2× margin per "
