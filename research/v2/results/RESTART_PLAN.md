@@ -54,14 +54,14 @@ would take it as "xarray beside sqlalchemy has ended"). beside3.sh removes xarra
 
 | # | tmux | What | Start command |
 |---|---|---|---|
-| 1 | aftersqla3 | the queue after sqlalchemy and xarray (section C) | `tmux new-session -d -s aftersqla3 "bash ~/proviso-logs/bin/after_sqla3.sh"` |
+| 1 | aftersqla4 | the queue after sqlalchemy (section C; replaced after_sqla3.sh on 2026-12-07) | `tmux new-session -d -s aftersqla4 "bash ~/proviso-logs/bin/after_sqla4.sh"` |
 | 2 | visend | visible scoring rule for sqlalchemy and xarray at their ends | `tmux new-session -d -s visend "bash ~/proviso-logs/bin/vis_end.sh"` |
 | 3 | misswatch | every new ValueRTS v2.5.1 miss reported and diagnosed (every 10 min) | `tmux new-session -d -s misswatch "bash ~/proviso-logs/bin/misswatch.sh"` |
 | 4 | misscause | MISS_CAUSES every 2 h (side slice; waits at its gate for the v2.5.1 ablation) | `tmux new-session -d -s misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"` |
 
 Side lanes: none to restart. TOOL_COST's side list finished (16:48Z); B3's patch download (`b3_fetch.sh`) finished before
-the stop (section B). `overnight/side.hold` stays (set when sqlalchemy started; after_sqla3.sh removes it when
-sqlalchemy ends).
+the stop (section B). `overnight/side.hold` stays (set when sqlalchemy started; after_sqla4.sh removes it when
+dask's window after sqlalchemy closes). The held-out lane's own check steps pass it (SIDE_HOLD_EXEMPT=1, 2026-12-07).
 
 ## B. State of each run at the stop
 
@@ -79,15 +79,45 @@ Side lanes: none running at the stop. Lost: the interrupted sqlalchemy pair (abo
 From 2026-12-05 both runs and every helper are started by `~/proviso-logs/bin/resume_all.sh` (MODE now | boot |
 dry-run), in section A's order, each only if it is not running already. The user unit `proviso-resume.service`
 (enabled; WSL boot, after 30 s) runs `resume_all.sh boot`. It does nothing when unit b1 or b1x is already active, refuses
-when WSL does not see about 24,844 MB (MemTotal 24,300-25,300 MB) or when sqlalchemy has finished (`sqla.done` is a
-file; the queue in section C is then resumed by hand), moves an interrupted pair's folder aside, and writes
+when WSL does not see about 24,844 MB (MemTotal 24,300-25,300 MB), moves an interrupted pair's folder aside (dask's
+too), and once sqlalchemy has finished (`sqla.done` is a file; 2026-12-07) resumes the loggers and guards, the held-out
+lane, the B3 starter and section C's queue (`after_sqla4.sh`, resumable by its done markers) instead of refusing. It writes
 "RESUMED AFTER BOOT" (or "NOT RESUMED ...") to overnight.log; details in `~/proviso-logs/resume.log`. A heartbeat
 (`heartbeat.sh`, tmux heartbeat) commits and pushes `results/HEARTBEAT.txt` every 30 minutes: time, units alive, ok
-rows per B1 project.
+rows per B1 project; since 2026-12-07 also "waiting:", a lane step with no CPU for 30 minutes and no guard pausing it,
+named with what holds it (`research/v2/stallcheck.py`; LANE WAITING lines in overnight.log).
 
-## C. The queue after B1 sqlalchemy and xarray (as agreed 2026-12-03)
+## C. The queue after B1 sqlalchemy (user, 2026-12-07: the held-out and B3 lanes are never parked)
 
-`after_sqla3.sh`, in order:
+`after_sqla4.sh` (tmux aftersqla4), replacing `after_sqla3.sh`, in order:
+1. When sqlalchemy really ends (`sqla.done` a file, no sqlalchemy lane): SQLALCHEMY_OOM.md and sqlalchemy's timing notes.
+2. **The dask window.** dask's 3 pairs alone on the main slice with dask's normal setup (3 workers, 12 recording
+   processes). Every other lane pauses at its boundary for that time: `overnight/main.window` (the held-out lane waits at
+   its pair boundary and starts no check or run), `overnight/b3.pause` (B3 between cases), `side.hold` kept and the side
+   units frozen once idle (after 30 min at the latest). B1 xarray stops at its own boundary (beside3.sh). dask starts
+   once every lane is at its boundary. If B1 xarray has not finished, its rest (3 workers, CPUs 9-11) runs in this
+   window too. **Estimate: up to about 1 h to reach the boundaries (a held-out pair or a B3 case in flight), then about
+   2 h for the 3 pairs (dask's pairs: 7,061 s median, 7,981 s max, 3 at once); about 2-3 h in all.**
+3. The window closes: the held-out lane and B3 go on, with workers by the existing rules (held-out: each project's
+   check-pair peak, a third worker after xarray by third_worker(); B3: a second worker once xarray has finished).
+   Side lanes released (side.hold removed); the B1b redo resumes (6 deferred pytest instances first). B1 sqlalchemy's
+   NameRTS/EkstaP rerun (`sqla_rerun.sh`, waiting for dask3.done) starts by itself.
+4. NameRTS's isolation measurement, pilot and dask registry-keyword rerun (`nriso_main.sh`, tmux nrisomain) beside the
+   lanes, under its 16 GB cap: each run starts only when MemAvailable is at least 18 GB and no window is open, holds
+   main_rerun.lock for that run only, and is the first the kernel kills (OOMScoreAdjust 950). Every record carries
+   "ran beside" (NRISO_TIMING_NOTE) and the reports say so. It stops before the full NameRTS rerun (the user's go).
+5. **The quiet-machine window**: the main-slice TOOL_COST runs (`toolcost_main.sh`), then the end-to-end timing
+   (`e2e_main.sh`), with the other lanes paused as in 2; sqla_rerun is frozen between its tool runs (main_rerun.lock),
+   NameRTS's runs wait before their next unit. **When:** `overnight/quiet_window.at` - when the held-out lane is done and
+   B3's non-sympy phase is done, or at its `latest` time (proposed 2026-12-13T00:00Z), whichever comes first; a line
+   `now` starts it at once. **Estimate: about 15-18 h** (TOOL_COST about 8.6 h, one pair's time per project for
+   sqlalchemy, xarray, dask, sympy and sqlglot; end-to-end about 6-7 h from the plain-run times, 3 pairs per project;
+   up to 1 h to reach the boundaries).
+6. `b1v251_queue.sh` last (limit reruns, B1b sympy, the sympy redo), once the held-out lane and B3 have ended.
+
+The held-out lane no longer stops or refuses to start when sqlalchemy ends (`heldout_lane.sh`, 2026-12-07).
+
+### Before 2026-12-07: `after_sqla3.sh`, in order:
 1. SQLALCHEMY_OOM.md and sqlalchemy's timing notes; side lanes released (side.hold removed); the B1b redo resumes on
    the side lane (6 deferred pytest instances first).
 2. After xarray beside sqlalchemy has stopped (beside.end): dask's 3 pairs alone on the main slice (dask's normal setup:
