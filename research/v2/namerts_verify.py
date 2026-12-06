@@ -354,7 +354,8 @@ def report():
             if x["in_published"] is None:
                 v = "no published selection"
             elif x["scenario"] == "F":
-                v = "**from our setup**" if x["in_published"] else "published tool misses it too"
+                v = ("**ours differs: the published selects it**" if x["in_published"]
+                     else "published tool misses it too")
             else:
                 v = ("S only: NameRTS misses it from the source change alone (full commit: selected)" if x["in_published"]
                      else "published tool misses it too (not selected on the full commit either)")
