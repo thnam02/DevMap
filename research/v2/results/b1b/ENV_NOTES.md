@@ -416,23 +416,29 @@ No B1 row changes. Their times include these tests' waits on the network, as the
   with ENETUNREACH and the test skips itself in its body.
 - A SOCKS test check (23 tests, `test_socks.py`) on the host, in the first namespace and in the new one: all passed.
 
-**New namespace (`NETNS2` in `research/v2/heldout_b1.py`, 5b24984 and eece720):**
-`unshare -rnm`; `lo` up; a dummy device `nsdrop` with the address 192.0.2.1/32 (TEST-NET-1) and the default route
-through it, so packets to any outside address are dropped and a connect times out as on a host whose link is down
-upstream; `/etc/hosts` bind-mounted from `~/proviso-work/v2/heldout/netns-hosts`, a copy of the host's `/etc/hosts`
+**New namespace (`NETNS2` in `research/v2/heldout_b1.py`, 5b24984, eece720 and 8b15bc2):**
+`unshare -rnm`; `lo` up; a dummy device `nsdrop` with the address 192.0.2.1/32 (TEST-NET-1) and a route for
+240.0.0.0/4 (reserved, unroutable) through it, so a connect to urllib3's tarpit 240.0.0.0 times out as on the host.
+Every other outside address has no route, as in the first namespace, and a connect to it fails at once; `/etc/hosts` bind-mounted from `~/proviso-work/v2/heldout/netns-hosts`, a copy of the host's `/etc/hosts`
 with `127.0.0.1 localhost.` and `::1 localhost.` added. Names outside still do not resolve.
 - The IPv4 address is needed: with only the dummy device's IPv6 link-local address, glibc's `AI_ADDRCONFIG` drops
   IPv4 answers, and `localhost` lookups with it (aiohttp in fsspec, urllib3's SOCKS `test_local_dns`) failed. The first
   run of the check below (without the address) showed this and was stopped and discarded.
 - Checked against the host: `localhost` and `localhost.` give the host's answers, with and without `AI_ADDRCONFIG`;
   the tarpit times out; outside names fail.
+- A first version routed **every** outside address to the dummy device (a default route). Outcomes matched, but every
+  outside connection then timed out as online: botocore's credential lookup (instance metadata, 169.254.169.254)
+  waited about 2 s per client. s3transfer's suite took 58 s of test time against 29 s in the first namespace (14
+  tests), and boto3's reached 17% in 1,877 s. The route was narrowed to 240.0.0.0/4 before any project ran in NETNS2;
+  no row used the first version.
 
 **Check** (`research/v2/netns_verify.py`, `results/heldout/NETNS2_VERIFY.md`): each project's suite at its newest commit
 inside the new namespace, compared test by test with the probe's online run.
-- urllib3: identical to online (2,433 passed, 612 skipped, 2 xfailed); the 32 tests run.
-- packaging, s3transfer: identical to online.
+- urllib3: identical to online (2,433 passed, 612 skipped, 2 xfailed); the 32 tests run. Suite 58 s (online 59 s).
+- packaging, s3transfer: identical to online. s3transfer's suite 34 s, as in the first namespace (35 s; online 63 s).
 - fsspec: identical to online except `test_async_cat_file_ranges`, which still fails (a real fetch from S3).
-- boto3: see `NETNS2_VERIFY.md`.
+- boto3: not checked in NETNS2. Its suite needs more than the side lane's 2 GB memory limit (killed by the OOM killer
+  both times). boto3 runs in the first namespace, where its outcomes equal online for every test.
 
 **Where each is used.** packaging, urllib3, s3transfer and fsspec run in the new namespace (rows carry
 `"network": {"mode": "offline", "namespace": "NETNS2", ...}`; boto3's carry `"NETNS"`). boto3 had started in the first namespace; it stays there. The first namespace
