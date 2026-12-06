@@ -403,6 +403,36 @@ def _testmon_ok(db):
         return False
 
 
+def oom_kills(since):
+    """(2026-12-06, user) The kernel's kills for memory of processes in this process's own cgroup (its systemd unit)
+    since `since` (epoch s): [{"t", "task", "pid", "memcg"}]. Read from the kernel log (journalctl -k); [] when there is
+    none or the log cannot be read. A tool run in which one of these falls is recorded as "did not run (killed for
+    memory)", never scored."""
+    try:
+        cg = open("/proc/self/cgroup").read().strip().splitlines()[-1].split("::", 1)[-1].strip()
+        out = subprocess.run(["journalctl", "-k", "-o", "short-unix", "--no-pager", "--since", f"@{int(since) - 1}"],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:  # noqa: BLE001
+        return []
+    kills = []
+    for line in out.splitlines():
+        if "oom-kill:" not in line:
+            continue
+        m = re.search(r"task_memcg=([^,\s]+)", line)
+        # the kernel names the cgroup from the host's root (WSL: /wsl-user/distro-N/...); a process sees it from the
+        # distro's root, so the kernel's path ends with ours (or a sub-cgroup of ours)
+        if not m or cg in ("", "/") or not (m.group(1).endswith(cg) or (cg.rstrip("/") + "/") in m.group(1)):
+            continue
+        task, pid = re.search(r"task=([^,]+)", line), re.search(r"\bpid=(\d+)", line)
+        try:
+            t = float(line.split()[0])
+        except ValueError:
+            t = None
+        kills.append({"t": t, "task": task.group(1) if task else "?", "pid": int(pid.group(1)) if pid else None,
+                      "memcg": m.group(1)})
+    return kills
+
+
 def testmon(tree=None, db=None):
     """The testmon database of a tree (recorded once); None if testmon records nothing there (its two selectors,
     testmon and file_coverage, are then left out for this tree and the reason is in WORK/testmon.log)."""
@@ -420,6 +450,18 @@ def testmon(tree=None, db=None):
                            env=env(tree, [PLUG]), capture_output=True, text=True, timeout=7200)
         shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
         made = os.path.join(tree, ".testmondata")
+        if r.returncode < 0:   # (2026-12-06, user) recording killed by a signal: its database is cut short, never used
+            kills = oom_kills(t)
+            why = (f"did not run (killed for memory): its recording pytest got signal {-r.returncode}; the kernel "
+                   f"killed {len(kills)} process(es) in this unit's memory limit during it" if kills else
+                   f"did not run: its recording pytest was killed by signal {-r.returncode} (no kill for memory in "
+                   "the kernel log)")
+            for x in (made, made + "-wal", made + "-shm"):
+                if os.path.exists(x):
+                    os.remove(x)
+            with open(os.path.join(WORK, "testmon.log"), "a") as fh:
+                fh.write(f"== {tree} {time.strftime('%F %T')}: testmon {why}\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}\n")
+            raise RuntimeError("testmon " + why)
         if not (os.path.exists(made) and _testmon_ok(made)):
             if os.path.exists(made):
                 os.remove(made)
