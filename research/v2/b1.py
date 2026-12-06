@@ -637,7 +637,11 @@ def prepare_assets(tree, p, i, d, avail, side_tree=None):
 def tool_run_interrupted(tree, since):
     """(2026-11-28) NameRTS's and EkstaP's own initial pytest run stops at the first test file that fails to collect
     (they do not pass --continue-on-collection-errors): then they ran no test. Their per-run logs (nr-logs) say so;
-    returns the reason, or None if their run executed tests (or no log is found)."""
+    returns the reason, or None if their run executed tests (or no log is found).
+    (2026-12-06, user) Also a run killed for memory: its pytest run ends without a pytest summary, or pytest-xdist
+    reports a crashed worker (isolation mode, `-n N --dist=isolation`). The reason then says "did not run (killed for
+    memory)" when the kernel log shows a kill for memory in this unit during the run (`PL.oom_kills`), else names
+    what the log shows. Such an entry is kept for the record and never counted, like a collection stop."""
     found = None
     for f in glob.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
         try:
@@ -652,6 +656,21 @@ def tool_run_interrupted(tree, since):
             err = re.search(r"\nERROR (\S+) - ([^\n]{0,80})", txt)
             return ("tool did not run: its pytest run was interrupted at collection"
                     + (f" ({err.group(1)}: {err.group(2)})" if err else ""))
+        i = txt.find("bash -c 'xargs -a tests_to_run.txt pytest")
+        if i >= 0:
+            rest = txt[i:]
+            summary = re.search(r"\n=+ [^=\n]*? in [\d.]+s(?: \([^)]*\))? =+", rest)
+            crash = re.search(r"node down[^\n]{0,80}|worker '?\w+'? crashed[^\n]{0,40}|replacing crashed worker \w+|"
+                              r"terminated by signal \d+", rest)
+            if not summary or crash:
+                what = (f"pytest-xdist: {crash.group(0).strip()}" if crash else
+                        "its pytest run ended without a pytest summary")
+                kills = PL.oom_kills(since)
+                if kills:
+                    k = kills[0]
+                    return (f"did not run (killed for memory): {what}; the kernel killed {len(kills)} process(es) in "
+                            f"this unit's memory limit during the run (first: {k['task']}, pid {k['pid']})")
+                return f"did not run: {what} (no kill for memory in the kernel log)"
         found = found or bool(re.search(r"\n=+ [^=\n]*\d+ (passed|failed)", txt))
     return None
 
