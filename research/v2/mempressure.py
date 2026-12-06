@@ -281,21 +281,29 @@ def recover_sqlalchemy():
     rows = []
     for f in glob.glob(os.path.join(RES, "b1", "sqlalchemy", "rows.w*.jsonl")):
         rows += [json.loads(l) for l in open(f) if l.strip()]
-    # b1.log: "HH:MM:SS sqlalchemy [rank] id ok ..." lines of this run (after the unit's start)
+    # b1.log: rows of this run are the "HH:MM:SS sqlalchemy [rank] id status" lines after the run's own dated start
+    # line ("== B1 sqlalchemy ... start <ISO time>", the one at the unit's start); their dates roll forward from it
     in_run = []
     log = os.path.expanduser("~/proviso-logs/b1.log")
     if os.path.exists(log) and st:
-        day0 = time.strftime("%Y-%m-%d", time.gmtime(st))
-        t_prev = st
-        for l in open(log, errors="replace"):
-            m = re.match(r"(\d\d:\d\d:\d\d) sqlalchemy \[(\d+)\] (\w+) (\w+)", l)
-            if not m:
-                continue
-            hh = m.group(1)
-            t = time.mktime(time.strptime(f"{day0} {hh}", "%Y-%m-%d %H:%M:%S")) - time.timezone
-            while t < t_prev - 43200:
-                t += 86400
-            if t >= st:
+        lines = open(log, errors="replace").read().splitlines()
+        starts = [(k, m.group(1)) for k, l in enumerate(lines)
+                  for m in [re.match(r"== B1 sqlalchemy .* start (\S+Z)", l)] if m]
+        mine = [(k, iso) for k, iso in starts
+                if abs(time.mktime(time.strptime(iso, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone - st) < 120]
+        if mine:
+            k0, iso = mine[-1]
+            t_prev = time.mktime(time.strptime(iso, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+            for l in lines[k0 + 1:]:
+                if l.startswith("== B1 sqlalchemy") and " start " in l:
+                    break
+                m = re.match(r"(\d\d:\d\d:\d\d) sqlalchemy \[(\d+)\] (\w+) (\w+)", l)
+                if not m:
+                    continue
+                day = time.strftime("%Y-%m-%d", time.gmtime(t_prev))
+                t = time.mktime(time.strptime(f"{day} {m.group(1)}", "%Y-%m-%d %H:%M:%S")) - time.timezone
+                if t < t_prev:
+                    t += 86400
                 in_run.append({"rank": int(m.group(2)), "id": m.group(3), "status": m.group(4),
                                "logged": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))})
                 t_prev = t
