@@ -31,6 +31,12 @@ pair and its result run) keeps the first namespace (NETNS). The run and nochange
 start again inside the namespace (HELDOUT_NETNS=1); env and checks-write stay online. networkx's rows ran online
 (before the rule) and stay. Every row run under the rule carries "network".
 
+Harness (2026-12-06, user): from packaging on, the run and nochange modes run from the held-out lane's own worktree
+HARNESS2 (~/devmap-v251-heldout: proviso-v2.5.1's src, identical; research/v2 as in ~/devmap-v251-6de5486 with the newer
+b1.py and pipeline.py, which detect a tool run killed for memory). networkx and boto3 keep ~/devmap-v251-6de5486, whose
+files B1 sqlalchemy and B1 xarray use and which are not changed while they run. This file copies itself there and
+starts again from there; every row run that way carries "harness".
+
 Check mode (HELDOUT_CHECK=1): the networkx checks before the held-out runs (SELECTION.md: the no-change check and the
 "every tool ran" check). Work under <PROVISO_WORK>/heldout/check, rows under results/heldout/check/b1, so the timed
 run on the main slice later reuses nothing (no map, no tree) from the checks.
@@ -70,6 +76,28 @@ NETNS_HOSTS = os.path.join(HW, "netns-hosts")
 NETNS2 = ["unshare", "-rnm", "sh", "-c", 'ip link set lo up && ip link add nsdrop type dummy && ip link set nsdrop up && '
           'ip route add default dev nsdrop && mount --bind "$1" /etc/hosts && shift && exec "$@"', "sh", NETNS_HOSTS]
 NETNS1_PROJECTS = {"boto3"}   # checked and run with NETNS before NETNS2 existed
+# (2026-12-06, user) the held-out lane's own worktree from packaging on (the newer b1.py and pipeline.py)
+HARNESS2 = os.environ.get("HELDOUT_HARNESS2") or os.path.expanduser("~/devmap-v251-heldout")
+HARNESS1_PROJECTS = {"networkx", "boto3"}
+
+
+def _harness(name):
+    """Run from HARNESS2 for every project but networkx and boto3: copy this file there (when it differs) and start
+    this same command again from there, with HARNESS2 as the working directory."""
+    here2 = os.path.join(HARNESS2, "research", "v2")
+    if name in HARNESS1_PROJECTS or os.path.realpath(HERE) == os.path.realpath(here2):
+        return
+    if not os.path.isfile(os.path.join(here2, "b1.py")):
+        sys.exit(f"heldout_b1: the held-out harness {here2} is missing")
+    me, tgt = os.path.abspath(__file__), os.path.join(here2, "heldout_b1.py")
+    text = open(me).read()
+    if not os.path.exists(tgt) or open(tgt).read() != text:
+        open(tgt + ".new", "w").write(text)
+        os.replace(tgt + ".new", tgt)
+    print(f"heldout_b1: {name} runs from the held-out harness {HARNESS2}", flush=True)
+    sys.stderr.flush()
+    os.chdir(HARNESS2)
+    os.execv(sys.executable, [sys.executable, tgt] + sys.argv[1:])
 
 
 def netns(name):
@@ -224,10 +252,14 @@ def register():
                    + ("; from packaging on the loopback as on the host (localhost. resolves, unroutable addresses time "
                       "out)" if ns is NETNS2 else "")} if ns else None)
 
+    harness = {"worktree": os.path.dirname(os.path.dirname(HERE)),
+               "memory_kill_detection": hasattr(PL, "oom_kills")}
+
     def run_pair_nr(p, c, info, i):
         r = orig_run_nr(p, c, info, i)
         if isinstance(r, dict):
             r["namerts_mode"] = nr_mode
+            r["harness"] = harness
             if net:
                 r["network"] = net
         return r
@@ -430,10 +462,12 @@ def main():
     if a[0] == "nochange":
         if not CHECK:
             sys.exit("nochange runs in check mode (HELDOUT_CHECK=1)")
+        _harness(a[1])
         _offline(a[1], 50)
         import v251_eval as V   # first: its import of rescore_v232 sets b1.OUT to results/b1, which register() resets
         register()
         return V.nochange(V.NEW, a[1])
+    _harness(a[0])
     b1 = register()
     if "--worker" in a:
         k = a.index("--worker")
