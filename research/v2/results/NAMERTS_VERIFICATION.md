@@ -37,9 +37,11 @@ No project is verified yet: the rule needs isolated runs. Causes, as hypotheses 
 - **dask: NameRTS's own registry keywords `{"register"}`.** We ran with none. The rerun with them (`nrdask46`) is
   run on the side lane was killed for memory in every pair and is not valid; it reruns on the main slice. dask has
   the most differences, both ways: ours more on 21 commits, fewer on 9.
-- **sympy: our adjustment `NAMERTS_SCOPE`.** It limits the test files to the scored subpackages' test directories.
-  On 8fcd3ac17435 and 4e6ac53cf8e2, the published run selects all 612 files, while ours selects 429 and 427. The
-  other sympy differences are 1 to 3 files each.
+- **sympy: on 8fcd3ac17435 and 4e6ac53cf8e2 the published run selects all 612 files, while ours selects 429 and 427.**
+  Corrected 2026-12-06: this is *not* our `NAMERTS_SCOPE`. On B1 sympy the scope is the whole `sympy` package. Our
+  NameRTS log for 8fcd3ac17435 lists 612 test files (`Tests to run (429/612)`), the same 612 as the published
+  selection, `sympy/testing` included. Why the published run selects every file on these two commits is not yet
+  known; the isolated runs will show whether isolation is the cause. The other sympy differences are 1 to 3 files each.
 - **sphinx: four files are missing from ours on 23 to 25 commits.** They are `test_build_texinfo.py`,
   `test_build_html_download.py`, `test_environment.py` and `test_build_manpage.py`. This alone takes sphinx's SafeR
   from the paper's 98% to 50%. Not yet explained; the sphinx pilot pairs will show whether isolation is the cause.
@@ -49,8 +51,9 @@ No project is verified yet: the rule needs isolated runs. Causes, as hypotheses 
 - **Scenario F (the full commit, the published setting): 34 misses.**
   - 33 are misses of the published tool too: the file is not in its selection. 31 of them are loguru's
     `tests/typesafety/test_logger.yml`, a YAML test that NameRTS does not handle.
-  - 1 comes from our setup: sympy 8fcd3ac17435, `sympy/testing/tests/test_code_quality.py::test_files`. The
-    published run selects every file there; our scoped list does not include `sympy/testing`.
+  - 1 where ours differs from the published: sympy 8fcd3ac17435, `sympy/testing/tests/test_code_quality.py::test_files`.
+    The published run selects every file on that commit; ours selects 429 of the same 612. Corrected 2026-12-06: it
+    is not our setup (`NAMERTS_SCOPE` did not shorten the list; see sympy above). The cause is not yet known.
 - **Scenario S (the source change alone, which NameRTS never published): 27 misses.**
   - 22: on the full commit, the published run selects the file, but NameRTS does not select it from the source change
     alone. In 21 of them the test file itself changed in the commit, and NameBDP selects a changed test file outright
@@ -201,7 +204,7 @@ The published selection is for the full commit (our F). Scenario S applies only 
 | sphinx | 1156555fcc63 | S | `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` | no | no | ours fewer | published tool misses it too (not selected on the full commit either) |
 | sphinx | fdf5411c1c32 | S | `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` | no | no | ours fewer | published tool misses it too (not selected on the full commit either) |
 | sympy | 155ebb1e5580 | F | `sympy/testing/tests/test_code_quality.py::test_files` | no | no | ours fewer | published tool misses it too |
-| sympy | 8fcd3ac17435 | F | `sympy/testing/tests/test_code_quality.py::test_files` | yes | no | ours fewer | **from our setup** |
+| sympy | 8fcd3ac17435 | F | `sympy/testing/tests/test_code_quality.py::test_files` | yes | no | ours fewer | **ours differs: the published selects it** |
 | sympy | 8fcd3ac17435 | S | `sympy/testing/tests/test_code_quality.py::test_files` | yes | no | ours fewer | S only: NameRTS misses it from the source change alone (full commit: selected) |
 | sympy | f340d66ac765 | F | `sympy/testing/tests/test_code_quality.py::test_files` | no | no | equal | published tool misses it too |
 
@@ -214,7 +217,7 @@ Summary per project:
 - seaborn: 2 × S only: NameRTS misses it from the source change alone (full commit: selected)
 - seaborn: 1 × published tool misses it too (not selected on the full commit either)
 - sphinx: 3 × published tool misses it too (not selected on the full commit either)
-- sympy: 1 × **from our setup**
+- sympy: 1 × **ours differs: the published selects it**
 - sympy: 1 × S only: NameRTS misses it from the source change alone (full commit: selected)
 - sympy: 2 × published tool misses it too
 
