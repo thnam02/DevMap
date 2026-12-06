@@ -273,7 +273,7 @@ def drop_binary(patch):
     """(patch without its binary-file sections, [their paths]), as swe_eval.apply_patch leaves them out (git cannot
     apply them without their contents; they take no part in the tests)."""
     parts = re.split(r"(?m)^(?=diff --git )", patch)
-    binary = [re.match(r"diff --git a/\S+ b/(\S+)", p_).group(1) for p_ in parts
+    binary = [p_.split("\n", 1)[0][len("diff --git "):].split(" b/")[-1].strip('"') for p_ in parts
               if p_.startswith("diff --git ") and _BIN.search(p_)]
     return "".join(p_ for p_ in parts if not (p_.startswith("diff --git ") and _BIN.search(p_))), binary
 
@@ -564,6 +564,8 @@ def population():
     out["sample_sphinx_tox_x_fit"] = {f"tox={k[0]},fit={k[1]}": v for k, v in smr.items()}
     print(json.dumps(out, indent=1))
     sp, N, R = by["sphinx-doc__sphinx"], 42116, len(gen)
+    m_ = re.search(r"(?m)^\| sphinx-doc__sphinx \| (\d+) \|", open(os.path.join(RES, "summary.md")).read())
+    scanned_sphinx = int(m_.group(1)) if m_ else 0
     fit_s = smr[(True, True)] + smr[(False, True)]
     share = smr[(True, True)] / fit_s if fit_s else 0
     pct = lambda k: f"{100 * k / N:.1f}%"
@@ -603,6 +605,50 @@ def population():
           f"sample's mean, ~{out['patch_bytes_mean'] * R / 2**20:.0f} MB; sphinx's {sp['regressing']:,} alone "
           f"~{out['patch_bytes_mean'] * sp['regressing'] / 2**20:.0f} MB). Not downloaded: waiting for the user's "
           "permission."]
+    if os.path.exists(SPHINX_EXACT):
+        X = json.load(open(SPHINX_EXACT))["rows"]
+        man = json.load(open(SPHINX_MANIFEST))
+        ok = [x for x in X if x["status"] == "ok"]
+        tox = [x for x in ok if x["tox_install_hunk"]]
+        lost = [x for x in tox if any(x["rA_removed"].values())]
+        art = [x for x in lost if x["fit"]]
+        per_chain = {c_: sum(x["rA_removed"].get(c_, False) for x in tox) for c_ in CHAINS}
+        only_install = sum(1 for x in tox if not x.get("own_change_left"))
+        fit_no_tox = sum(1 for x in ok if x["fit"] and not x["tox_install_hunk"])
+        exact = [
+            "## Exact count for sphinx (all 1,649 regressing patches)", "",
+            f"Patches: {len(man['rows']):,} ({', '.join(f'{k} {v}' for k, v in man['status'].items())}; "
+            f"{man['bytes'] / 2**20:.0f} MB; sha256 per file in results/swe/sphinx_patches.json). Source: "
+            f"{man['source']}. Parsed and applied to throwaway clones only. Per patch: results/swe/install_edits_sphinx.json.",
+            "", "| step | sphinx patches |", "|---|---|",
+            f"| regressing (genuine broken tests) | {len(X):,} |",
+            f"| patch read and checked (sha256) | {len(ok):,} |",
+            f"| carries SWE-bench's tox.ini install-step hunk | {len(tox):,} |",
+            f"| loses -rA in SWE-bench's apply chain | {len(lost):,} (v2.0.13: {per_chain['v2.0.13']:,}; "
+            f"v3.0.17/v4.0.4: {per_chain['v3.0.17/v4.0.4']:,}) |",
+            f"| and its broken tests fit missing results (**artifacts**) | **{len(art):,}** |", "",
+            f"Of the artifacts, {sum(1 for x in art if not x.get('own_change_left')):,} have no change of their own "
+            f"once the install hunks are out ({only_install:,} of the {len(tox):,} tox.ini carriers). Sphinx "
+            f"regressions that fit missing results without carrying the tox.ini hunk: {fit_no_tox:,} (kept: not this "
+            "artifact).", "",
+            "## Corrected population figure", "",
+            f"- Regressing patches: {R:,} − {len(art):,} artifacts = **{R - len(art):,} of {N:,} scanned = "
+            f"{pct(R - len(art))}** (paper: {pct(R)}).",
+            f"- sphinx alone: {sp['regressing']:,} − {len(art):,} = {sp['regressing'] - len(art):,} of "
+            f"{scanned_sphinx:,} scanned sphinx patches ({100 * (sp['regressing'] - len(art)) / scanned_sphinx:.1f}%, "
+            f"from {100 * sp['regressing'] / scanned_sphinx:.1f}%).",
+            "- No other repository is affected by this artifact: no other published install step changes the test "
+            "log (see above). The denominator is unchanged: an artifact patch was still scanned.", ""]
+        k = L.index("## Counts")
+        L = L[:k] + exact + L[k:]
+        L = L[:L.index("## Making the count exact")]
+        L = [l_.replace("## The figure with the possible artifacts removed (lower bounds)",
+                        "## Before the exact count (kept for reference)") for l_ in L]
+        L = [(f"Patches carrying SWE-bench's install-step edits are counted for sphinx only (above: {len(tox):,} "
+              "carry the tox.ini hunk). Other repositories' patches were not downloaded (user, 2026-12-06): their "
+              "published install steps (astropy's pyproject.toml, pytest 6.3's setup.cfg) change install pins, not "
+              "the test log, and astropy is not among the scanned repositories.")
+             if l_.startswith("Patches editing setup.py, tox.ini") else l_ for l_ in L]
     p = os.path.join(RES, "INSTALL_EDITS_POPULATION.md")
     open(p + ".new", "w").write("\n".join(L) + "\n")
     os.replace(p + ".new", p)
@@ -610,5 +656,160 @@ def population():
     return out
 
 
+# --------------------------------------------------------------------------------------------- sphinx's population
+
+BUCKET_URL = "https://swe-bench-submissions.s3.amazonaws.com/"      # swe_regressions.py's BUCKET, anonymous HTTPS
+EXP_RAW = "https://raw.githubusercontent.com/swe-bench/experiments/main/evaluation/{split}/{name}/metadata.yaml"
+SPHINX_MANIFEST = os.path.join(RES, "sphinx_patches.json")
+SPHINX_EXACT = os.path.join(RES, "install_edits_sphinx.json")
+
+
+def _get(url, tries=3):
+    import time
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    url = urllib.parse.quote(url, safe=":/")
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "research-script"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404) or k == tries - 1:
+                return e.code, b""
+        except Exception as e:  # noqa: BLE001
+            if k == tries - 1:
+                return repr(e)[:120], b""
+        time.sleep(2 * (k + 1))
+    return "failed", b""
+
+
+def _location(split, name):
+    """swe_regressions.log_location from the submission's metadata.yaml, fetched from the experiments repository."""
+    import yaml
+    st, body = _get(EXP_RAW.format(split=split, name=name))
+    meta = (yaml.safe_load(body) or {}) if st == 200 else {}
+    assets = meta.get("assets") or {}
+    logs = assets.get("logs") or ""
+    if logs.startswith("s3://"):
+        return "s3", logs[len("s3://swe-bench-submissions/"):].rstrip("/"), st
+    if assets.get("repo"):
+        return "git", assets["repo"], st
+    return "s3", f"{split}/{name}/logs", st
+
+
+def fetch_sphinx():
+    """sphinx's regressing patches (regressions.jsonl rows with genuine broken tests) into $PROVISO_WORK/swe/patches,
+    as swe_regressions.py placed them; a file already there is kept. sha256 per file in results/swe/sphinx_patches.json.
+    Text only: the files are read and parsed, never run."""
+    import concurrent.futures as cf
+    import hashlib
+    rows = [r for r in _regressions().values() if r["repo"] == "sphinx-doc__sphinx" and r.get("p2p_failed_genuine")]
+    subs = sorted({(r["split"], r["submission"]) for r in rows})
+    with cf.ThreadPoolExecutor(8) as ex:
+        loc = dict(zip(subs, ex.map(lambda s_: _location(*s_), subs)))
+
+    def one(r):
+        dest = os.path.join(WORK, "swe", "patches", r["split"], r["submission"], r["instance"] + ".diff")
+        kind, where, mst = loc[(r["split"], r["submission"])]
+        if kind == "s3":
+            url = BUCKET_URL + f"{where}/{r['instance']}/patch.diff"
+        else:
+            m = re.match(r"https?://github\.com/([^/]+)/([^/.]+)", where)
+            url = f"https://raw.githubusercontent.com/{m[1]}/{m[2]}/HEAD/logs/{r['instance']}/patch.diff" if m else where
+        rec = {"split": r["split"], "submission": r["submission"], "instance": r["instance"], "url": url,
+               "metadata_http": mst}
+        if os.path.exists(dest):
+            rec["status"] = "already here (swe_regressions.py's run)"
+        else:
+            st, body = _get(url)
+            if st != 200 or not body:
+                return {**rec, "status": f"not fetched: {st}"}
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            open(dest + ".part", "wb").write(body)
+            os.replace(dest + ".part", dest)
+            rec["status"] = "fetched"
+        data = open(dest, "rb").read()
+        return {**rec, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    with cf.ThreadPoolExecutor(8) as ex:
+        out = list(ex.map(one, rows))
+    st = collections.Counter(o["status"].split(":")[0] for o in out)
+    man = {"source": "s3://swe-bench-submissions (anonymous HTTPS) at each submission's logs prefix from "
+                     "github.com/swe-bench/experiments evaluation/<split>/<submission>/metadata.yaml, as "
+                     "swe_regressions.py; submissions hosting their logs in a GitHub repository: that repository's "
+                     "logs/<instance>/patch.diff", "status": dict(st),
+           "bytes": sum(o.get("bytes", 0) for o in out), "rows": out}
+    json.dump(man, open(SPHINX_MANIFEST + ".new", "w"), indent=1)
+    os.replace(SPHINX_MANIFEST + ".new", SPHINX_MANIFEST)
+    print(dict(st), man["bytes"], "bytes")
+    for o in out:
+        if o["status"].startswith("not fetched"):
+            print("  ", o["split"], o["submission"], o["instance"], o["status"], o["url"])
+
+
+def exact_sphinx():
+    """Per sphinx regressing patch: SWE-bench's tox.ini install hunk carried? -rA lost under SWE-bench's apply chains?
+    broken tests fit missing results? -> results/swe/install_edits_sphinx.json."""
+    import hashlib
+    man = json.load(open(SPHINX_MANIFEST))
+    inst, regs = _instances(), _regressions()
+    tmp = tempfile.mkdtemp(prefix="install-edits-sphinx-")
+    d = os.path.join(tmp, "s")
+    subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout",
+                    os.path.join(WORK, "swe", "repos", "sphinx-doc__sphinx"), d], check=True)
+    out = []
+    try:
+        for k, m in enumerate(man["rows"]):
+            r = regs[(m["split"], m["submission"], m["instance"])]
+            I = inst[m["instance"]]
+            rec = {"case": f"{m['split']}/{m['submission']}/{m['instance']}", "version": I["version"]}
+            mr = missing_results(r["p2p_failed_genuine"], r.get("p2p_failed") or [], I.get("PASS_TO_PASS") or [])
+            rec["fit"] = mr["per_file"]
+            if not m.get("sha256"):
+                out.append({**rec, "status": "no patch"})
+                continue
+            p = os.path.join(WORK, "swe", "patches", m["split"], m["submission"], m["instance"] + ".diff")
+            data = open(p, "rb").read()
+            if hashlib.sha256(data).hexdigest() != m["sha256"]:
+                out.append({**rec, "status": "sha256 differs from sphinx_patches.json"})
+                continue
+            patch = data.decode("utf-8", errors="surrogateescape")
+            base = I["base_commit"]
+
+            def base_text(p_, base=base):
+                q = subprocess.run(["git", "-C", d, "show", f"{base}:{p_}"], capture_output=True, text=True)
+                return q.stdout if not q.returncode else None
+            try:
+                stripped, recs = strip(patch, "sphinx-doc__sphinx", I["version"], base_text)
+                rec["tox_install_hunk"] = any(h["file"] == "tox.ini" and h["class"] != "own" for h in recs)
+                rec["install_hunks"] = sum(h["class"] != "own" for h in recs)
+                rec["mixed_hunks"] = sum(h["class"] == "mixed" for h in recs)
+                rec["status"] = "ok"
+                if rec["tox_install_hunk"]:
+                    texts = {f: base_text(f) for f in ("tox.ini", "setup.py")}
+                    eff, _ = effective("sphinx-doc__sphinx", I["version"],
+                                       {a: b for a, b in texts.items() if b is not None})
+                    sim = simulate(d, base, patch, stripped, eff, os.path.join(tmp, "p.diff"),
+                                   os.path.join(tmp, "s.diff"))
+                    rec["rA_removed"] = {c_: v["rA_removed"] for c_, v in sim.items() if isinstance(v, dict)}
+                    rec["own_change_left"] = has_change(drop_binary(stripped)[0])
+            except Exception as e:  # noqa: BLE001  recorded, counted in the report
+                out.append({**rec, "status": f"error: {repr(e)[:200]}"})
+                continue
+            rec["artifact"] = bool(rec["tox_install_hunk"] and any((rec.get("rA_removed") or {}).values()) and rec["fit"])
+            out.append(rec)
+            if k % 100 == 0:
+                print(k, len(man["rows"]), flush=True)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    json.dump({"rows": out}, open(SPHINX_EXACT + ".new", "w"), indent=1)
+    os.replace(SPHINX_EXACT + ".new", SPHINX_EXACT)
+    c = collections.Counter((o["status"], o.get("tox_install_hunk"), any((o.get("rA_removed") or {}).values()), o["fit"])
+                            for o in out)
+    print(c)
+
+
 if __name__ == "__main__":
-    {"classify": classify, "report": report, "population": population}[sys.argv[1]]()
+    {"classify": classify, "report": report, "population": population, "fetch-sphinx": fetch_sphinx,
+     "exact-sphinx": exact_sphinx}[sys.argv[1]]()
