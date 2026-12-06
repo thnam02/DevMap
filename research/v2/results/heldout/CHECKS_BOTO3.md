@@ -1,6 +1,6 @@
 # Held-out checks before the runs: boto3
 
-Written 2026-12-06T03:42:17Z by `research/v2/heldout_b1.py checks-write boto3`. SELECTION.md (2026-12-02): before the first held-out project runs, the no-change check and the "every tool ran" check are run on it and reported. Both ran on the side lane (1 CPU, 2 GB, lowest priority, untimed), beside B1 sqlalchemy and xarray, with Proviso v2.5.1 (6de5486) from its worktree; work under `heldout/check`, so the timed run later reuses nothing from them. The tool is reported on, not changed.
+Written 2026-12-06T17:24:17Z by `research/v2/heldout_b1.py checks-write boto3`. SELECTION.md (2026-12-02): before the first held-out project runs, the no-change check and the "every tool ran" check are run on it and reported. Both ran on the side lane (1 CPU, 2 GB, lowest priority, untimed), beside B1 sqlalchemy and xarray, with Proviso v2.5.1 (6de5486) from its worktree; work under `heldout/check`, so the timed run later reuses nothing from them. The tool is reported on, not changed.
 
 ## Environment
 
@@ -9,13 +9,17 @@ Written 2026-12-06T03:42:17Z by `research/v2/heldout_b1.py checks-write boto3`. 
 
 ## "Every tool ran" check (one B1 pair)
 
-Pair rank 0, 8367ea93808b (parent 1ed03968e753): status **skip**: the suite timed out at the parent, 1700.2 s on 1 CPU; universe None tests.
+Pair rank 0, 8367ea93808b (parent 1ed03968e753): status **ok**, 3288.9 s on 1 CPU; universe 1537 tests.
 
-Pair rank 1, 1ed03968e753 (parent c810942ef93d): status **skip**: the suite timed out at the parent, 1702.7 s on 1 CPU; universe None tests.
+| Scenario | run_all | proviso | traditional | testmon | namerts | tdad | other tools |
+|---|---|---|---|---|---|---|---|
+| S (0 failing) | ran: 1537 selected, 0 missed | ran: 0 selected, 0 missed | ran: 1537 selected, 0 missed | ran: 500 selected, 0 missed | ran: 0 selected, 0 missed | ran: 0 selected, 0 missed | none |
+| F (0 failing) | ran: 1537 selected, 0 missed | ran: 0 selected, 0 missed | ran: 1537 selected, 0 missed | ran: 500 selected, 0 missed | ran: 0 selected, 0 missed | ran: 0 selected, 0 missed | none |
 
-Pair rank 2, c810942ef93d (parent 52040c72bf13): status **skip**: the suite timed out at the parent, 1698.4 s on 1 CPU; universe None tests.
+Every tool ran on both scenarios: **yes**.
 
 ## No-change check (gaps_eval, at the pair's parent)
 
-Error: no pair with a usable saved map
+(a) a comment appended to `boto3/__init__.py` (outside any function): ValueRTS v2.5.1 reports **0** import-time value(s) changed (expected 0), reason None, 52 test(s) selected, 1.7 s.
+(b) two import-time snapshots of the same code: 4 values, **0** differ; computed docstrings that differ: 0.
 
