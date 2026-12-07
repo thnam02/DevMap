@@ -1433,6 +1433,24 @@ def tool_table(rep, title, note):
     return lines
 
 
+def by_tool(views):
+    """(user, 2026-12-07) Per tool, the three ways side by side: cases with every broken test selected, at least one
+    selected, none selected. views: [(label, reproduced cases)]."""
+    L = ["", "## Broken tests selected, per tool, three ways", "",
+         "Each cell: every broken test selected / at least one selected / none selected, of the cases where the tool "
+         "ran. " + "; ".join(f"*{lab}*: {len(rr)} cases" for lab, rr in views) + ".", "",
+         "| Tool | " + " | ".join(lab for lab, _ in views) + " |", "|---|" + "---|" * len(views)]
+    for t in TOOLS:
+        cells = []
+        for _, rr in views:
+            ss = [r["b3"][t] for r in rr if t in (r.get("b3") or {})]
+            c = lambda k: sum(1 for x in ss if x.get(k))
+            cells.append(f"{c('all_broken_selected')} / {c('any_broken_selected')} / {c('none_broken_selected')} of {len(ss)}"
+                         if ss else "n/a")
+        L.append(f"| {t} | " + " | ".join(cells) + " |")
+    return L
+
+
 def notes(rs):
     """The report's notes (user, 2026-12-06): how collection failures are counted and scored, and the rows that are
     not results with their causes."""
@@ -1540,6 +1558,8 @@ def report():
     lines += tool_table([r for r in rep if not sess(r)], "Counted cases, without session-level collection failures",
                         "As above, without the cases whose whole session fails to collect.")
     lines += tool_table(ran, "Every reproduced case that ran", "Every reproduced case, included or not.")
+    lines += by_tool([("Counted", rep), ("Counted, without session failures", [r for r in rep if not sess(r)]),
+                      ("All that ran", ran)])
     lines += notes(rs)
     lines += collect_by(rs)
     why =collections.Counter((r.get("not_reproduced_why") or "")[:80] for r in ok if not r.get("reproduced"))
