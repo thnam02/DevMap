@@ -590,3 +590,12 @@ lane stopped, against 1,640 to 1,740 s with them running; about 1,100 s in the f
 There was no CPU pressure (unit b1's CPU pressure 0.00 in both runs), and about 96% of WSL's guest time ran on
 performance cores. The test script (tmux b1test) and the host sampler were stopped at 17:13Z, before the test pair's
 row, so b4e04dc28f8e's total is not reported as part of the test. No hold, pause or stop file is left.
+
+Suite limit, sqlalchemy only (user, 2026-12-07, about 17:10Z): from the pair after b4e04dc28f8e on, every suite run of
+every tool runs at 3600 s from the start (PROVISO_TEST_TIMEOUT=3600 in sqla_lane.sh's relaunch and in resume_all.sh).
+The outcome is the same as the standing rule (1800 s, then one whole rerun at 3600 s), without the wasted first attempt.
+Each such row says so (`suite_limit_s`: 3600; b1.py writes it when the lane sets B1_MARK_SUITE_LIMIT) and is not rerun
+(b1_limit_rerun.py and sqla_lane.sh's queue skip it). The four pairs that hit 1800 s before the change stay in the rerun
+queue: 8b3f58444cfc, 3c5e31f76855, baff8f671c24, 6dfabf42c6de. b4e04dc28f8e itself runs at 1800 s. The watcher
+(tmux sqlarestart) was restarted mid-pair at 17:12Z to load the new launch line, and nothing running was touched. The
+every-pair worker restart stays. No other project changes. The B1 report's suite-limit paragraph says the same.
