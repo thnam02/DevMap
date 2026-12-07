@@ -190,6 +190,18 @@ and in SQLALCHEMY_OOM.md, which marks the pairs run in a fresh process. First fi
 2026-12-03 10:57Z: worker 11,295 MB before (unit b1 13,955 MB, 11,261 MB without page cache); the fresh worker, on
 CPUs 0-5, started pair ca87553c6aa3 at 29 MB (unit b1 87 MB).
 
+Rule changed 2026-12-07 08:53Z (user; this lane only, the 9 GB threshold no longer applies to it): from the end of pair
+529fa3520bcc on, the worker restarts after every pair, whatever its memory. The stop file is set as soon as the worker
+has started its pair and stays set (b1.py reads it before each pair), so each worker runs exactly one pair and the lane
+is relaunched at every pair boundary, same setup (CPUs 0-5, 1 worker, 4 recording processes, v2.5.1); no pair in
+progress is interrupted. Each restart is in overnight.log ("B1 SQLALCHEMY RESTART n (every pair)") and
+sqla_restarts.log (`rule every_pair`); each row's time and the worker's RSS at its start: "B1 SQLALCHEMY PAIR". The
+same `sqla_lane.sh`, after the 50 pairs and before `overnight/sqla.done`, reruns once, whole, at 3600 s each pair in
+which a suite run hit 1800 s (the existing suite-limit rule, `b1_limit_rerun.py` with `B1_LIMIT_RERUN_ONLY`), one pair
+per fresh process, one at a time, in unit b1 on CPUs 0-5 with 4 recording processes; so they run before every step that
+waits for sqlalchemy, the quiet-machine window included. Hit so far: 8b3f58444cfc (F), 3c5e31f76855 and baff8f671c24
+(the plain run at P), 6dfabf42c6de (S).
+
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
 From its pair after the 2nd row of the 1-worker run, B1 sqlalchemy's worker and every process it starts are bound to
