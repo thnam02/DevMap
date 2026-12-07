@@ -17,5 +17,12 @@
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ]
   }
+ },
+ "b3": {
+  "sphinx-doc__sphinx": {
+   "sphinx-doc__sphinx-9829::test/20240820_honeycomb": [
+    "tests/test_build_linkcheck.py::test_too_many_requests_retry_after_int_delay"
+   ]
+  }
  }
 }
