@@ -393,11 +393,12 @@ def write():
                  f"running at import: {', '.join(v.get('import_time_funcs') or []) or 'none'}; the row's "
                  f"import_state_changed {v.get('import_state_changed')}.")
     L += [""] + hot_section()   # (user, 2026-12-07) section 5
+    L += rc_section() + ["<!-- section 6 -->", ""] if os.path.exists(RCJ) else []   # (user, 2026-12-07) section 6
     out = os.path.join(RES, "b3", "COST_BREAKDOWN.md")
     keep = {}
     if os.path.exists(out):   # hand-written parts kept across rewrites
         old = open(out).read()
-        for mark in ("<!-- paragraph -->", "<!-- section 4 -->", "<!-- section 5 -->"):
+        for mark in ("<!-- paragraph -->", "<!-- section 4 -->", "<!-- section 5 -->", "<!-- section 6 -->"):
             m = re.search(re.escape(mark) + r"\n(.*?)\n<!-- end -->", old, re.S)
             if m:
                 keep[mark] = m.group(1)
@@ -482,6 +483,37 @@ def hot():
     os.makedirs(os.path.dirname(HOTJ), exist_ok=True)
     json.dump(out, open(HOTJ + ".tmp", "w"), indent=1)
     os.replace(HOTJ + ".tmp", HOTJ)
+
+
+RCJ = os.path.join(RES, "b3", "pylint_rc_b3.json")
+
+
+def rc_section():
+    """(user, 2026-12-07) section 6: the five pylint cases at 100% through import-time values, from pylint_rc_b3.py."""
+    if not os.path.exists(RCJ):
+        return []
+    d = json.load(open(RCJ))["cases"]
+    two = ("pylint.config:PYLINTRC", "pylint.lint.pylinter:MANAGER")
+    L = ["## 6. The five pylint cases at 100% through import-time values: which values changed", "",
+         "From `research/v2/pylint_rc_b3.py` (results/b3/pylint_rc_b3.json): each case's B3 base and agent patch rebuilt "
+         "in a scratch tree, ValueRTS v2.5.1 run on the instance's stored map, as B1b's probe (pylint_rc_probe.py) did: "
+         "once as is, once with the two values that differ between the base copy and the working tree "
+         "(`pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`) filtered out of the import-time comparison. The "
+         "tool is unchanged; nothing is installed.", "",
+         "| Case | Changed values (row / probe) | The two keys among them | Values the patch changes | ValueRTS % | "
+         "Without the two: tests, % of time |", "|---|---|---|---|---|---|"]
+    for k in sorted(d):
+        v = d[k]
+        if "error" in v:
+            L.append(f"| {short(k)} | error: {v['error'][:80]} | | | | |")
+            continue
+        ch = v["with"]["changed_values"]
+        real = [c.split(":", 1)[1] for c in ch if c not in two]
+        L.append(f"| {short(k)} | {v['row']['import_state_changed']} / {len(ch)} | "
+                 f"{'both' if all(t in ch for t in two) else ', '.join(t for t in two if t in ch) or 'none'} | "
+                 f"{', '.join(f'`{r}`' for r in real) or 'none'} | {fmt(v['row']['pct_time'])} | "
+                 f"{v['without_the_two']['n']}, {fmt(v['without_the_two']['pct_time'])} |")
+    return L + [""]
 
 
 def hot_section():
