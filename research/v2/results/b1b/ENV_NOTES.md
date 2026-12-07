@@ -215,6 +215,21 @@ over 30 s before the move; it ran on B3's CPU 4 and on 3, the sibling of B3's 2.
 61-63 from 26) with the test count unchanged. The step at 14:46Z has no CPU event in the logs (B3 was already on CPU 3
 for ranks 20-22), so the move is not known to undo it.
 
+One-pair test with the other lanes paused, 2026-12-07 (user). Read first, at 12:51Z during pair ad395ad4998d: unit
+b1's cpu, io and memory pressure all 0.00 (avg60 and avg300; totals 7.4 s, 12.1 s and 0.2 s since the lane's 09:25Z
+start); the machine's cpu "some" 0.97 / 3.43 %, io 0.65 / 0.26 % (full 0.63 / 0.25 %), memory 0.03 / 0.04 % (avg60 /
+avg300); load 4.15, 4.53, 5.30 on 12 CPUs; no CPU steal; disk 23 % used; the lane's temp folder
+(/tmp/proviso-tmp-b1-sqlalchemy) holds an empty w0 and no pytest leftovers; tree b1-w0 35 MB, 1,077 files. WSL shows
+no CPU frequency (cpuinfo 2,496 MHz is nominal); the host (i5-14400F: 6 performance cores with 2 threads each and 4
+efficiency cores, 16 threads; WSL has 12) reports ~163 % processor performance on the High performance plan, and
+Windows decides which host threads WSL's CPUs run on, which pressure inside WSL does not show. Pair ad395ad4998d's
+plain run at P: ~1,640 s (its base outcomes 1,632 s after the pair folder; ~59 ms per test), the same band as ranks
+26-29. Test (`b1_lanepause_test.sh`, "B1 TEST" in overnight.log; pressure every 30 s in
+~/proviso-logs/b1test_pressure.log): when ad395ad4998d's row is written, B3 pauses between cases (`overnight/b3.pause`)
+and the held-out lane stops at its pair boundary (`boto3/b1-stop-boto3`); sqlalchemy's next pair is not held for them.
+That pair is marked "test: other lanes paused"; when its row is written both are resumed, whatever the result. xarray
+is not paused; nothing is killed.
+
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
 From its pair after the 2nd row of the 1-worker run, B1 sqlalchemy's worker and every process it starts are bound to
