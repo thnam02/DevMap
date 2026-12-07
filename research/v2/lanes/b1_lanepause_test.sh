@@ -5,8 +5,9 @@
 # b4e04dc28f8e had already started then, so it ran with them only partly paused. The test pair is the next one: it is
 # held (overnight/b1-pause-sqlalchemy, which b1.py reads before each pair) until both have stopped, at most 75 minutes
 # after b4e04dc28f8e's row; a lane not stopped by then is noted and the pair starts anyway. xarray keeps running.
-# When the test pair's row is written both lanes are resumed, whatever the result (b3.pause removed; the held-out lane
-# restarted with resume_all's tsess command, or its stop file removed if it never stopped). Nothing is killed.
+# (user, later the same day) Both lanes are resumed as soon as the test pair's plain run at P has ended, whatever the
+# result (b3.pause removed; the held-out lane restarted with resume_all's tsess command, or its stop file removed if it
+# never stopped); sampling goes on until the test pair's row. Nothing is killed.
 # Every 30 s (~/proviso-logs/b1test_pressure.log): PSI of unit b1 and the machine, runnable and blocked tasks
 # (/proc/stat procs_running, procs_blocked), load average. Lines: overnight.log "B1 TEST".
 set -u
@@ -44,7 +45,7 @@ check() {
 }
 
 touch $HOLD
-say "changed (user): pair $P1 ran with B3 and held-out only partly paused; the next pair is the test pair, held ($HOLD) until both have stopped, at most 75 min after $P1's row; xarray keeps running; 30 s samples now include runnable tasks"
+say "armed (user, plain-run version): pair $P1 ran with B3 and held-out only partly paused; the next pair is the test pair, held ($HOLD) until both have stopped, at most 75 min after $P1's row; both resume when its plain run at P ends; xarray keeps running"
 n0=$(rows)
 while [ "$(rows)" -le "$n0" ]; do sample partial; check "during pair $P1"; sleep 25; done
 TR=$(date +%s); say "pair $P1's row written: the next pair waits for B3 and the held-out lane"
@@ -54,11 +55,14 @@ w=$(( $(date +%s) - TR ))
 say "hold released after $w s: B3 $( [ -n "$b3t" ] && echo "paused since $b3t" || echo "NOT at a case boundary (75 min reached)"); held-out $( [ -n "$hot" ] && echo "stopped since $hot" || echo "NOT stopped (75 min reached): the pair starts anyway")"
 while true; do d=$(newest); [ -n "$d" ] && [ "$d" != "$P1" ] && [ "$d" != "$P0" ] && break; sample hold; sleep 5; done
 T=$d; echo "$T $(date -u +%FT%TZ)" > $OV/b1test.pair
-say "test pair $T started: test: other lanes paused (B3 ${b3t:-not paused}; held-out ${hot:-not stopped}); xarray running"
+say "test pair $T started: test: other lanes paused (B3 ${b3t:-not paused}; held-out ${hot:-not stopped}); xarray running; both resume when its plain run at P ends (user)"
 n1=$(rows)
-while [ "$(rows)" -le "$n1" ]; do sample test; check "during test pair $T"; sleep 30; done
-sample after
-say "test pair $T's row written: resuming B3 and the held-out lane"
+# (user, 2026-12-07) the clean measurement is this pair's plain run at P: both lanes resume as soon as it has ended
+TD=$W/sqlalchemy/b1/$T
+while [ ! -f $TD/base_outcomes.json ] && [ "$(rows)" -le "$n1" ]; do sample test-plain; check "during test pair $T"; sleep 30; done
+sample test-plain
+pr=$(( $(stat -c %Y $TD/base_outcomes.json 2>/dev/null || date +%s) - $(stat -c %W $TD) ))
+say "test pair $T's plain run at P ended (~$pr s from its pair folder; base_s comes with the row): resuming B3 and the held-out lane"
 rm -f $OV/b3.pause
 say "B3 resumed (overnight/b3.pause removed)"
 if [ -f $OV/heldout.paused ] || ! tmux has-session -t =heldout 2>/dev/null; then
@@ -75,4 +79,7 @@ else
     sleep 2; say "held-out had stopped as the stop file was removed: lane restarted"
   fi
 fi
-say "done (test pair $T; B3 paused ${b3t:-never}; held-out stopped ${hot:-never}; hold $w s)"
+say "lanes resumed after test pair $T's plain run (B3 paused since ${b3t:-never}; held-out stopped since ${hot:-never}; hold $w s); sampling until its row"
+while [ "$(rows)" -le "$n1" ]; do sample test-rest; sleep 30; done
+sample after
+say "done: test pair $T's row written"
