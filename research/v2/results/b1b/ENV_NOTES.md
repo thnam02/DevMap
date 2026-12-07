@@ -572,3 +572,14 @@ same rule: hold until both lanes have stopped (at most 75 minutes from the re-ar
 run at P ends, xarray keeps running. The host sampler restarted against the WSL VM's new id
 (82D0EA12-9EB0-44CE-B2E0-D65AF2720677; it changes at each WSL start). b4e04dc28f8e's cut run counts only for its plain
 run (about 1,609 s, lanes partly running); it has no total.
+
+Test pair b4e04dc28f8e (rerun), "test: other lanes paused". The hold was released at 16:36:09Z after 3,220 s. B3 had been
+paused since 15:42:49Z and the held-out lane stopped since 16:35:59Z; only xarray ran beside it. Its pair folder was
+created at 16:36:21Z and base_outcomes.json written at 16:59:31Z: plain run at P about 1,400 s (1,390 s plus about 10;
+base_s comes with the row). That is about 300 s above 1,100 s and the first 19 pairs (930 to 1,222 s), and about 200 to
+340 s below the last 6 (1,643 to 1,738 s) and the cut partly-paused run (about 1,609 s). During it: load1 mean 2.41
+(2.06 to 3.16) against 3.77 in the partly-paused run; runnable tasks 3.5 against 3.3; unit b1's CPU pressure (some,
+avg60) 0.00 in both, the machine's 8.9 against 6.4; IO some 0.5, memory 0. Host: guest code ran about 96% on
+performance cores (260 against 11, summed % over logical processors), wait per dispatch about 2.3 us, as before.
+Both lanes resumed at 16:59:35-37Z (b3.pause removed; held-out restarted with resume_all's tsess command). The rest of
+the pair runs beside them, so its total is not a clean measurement.
