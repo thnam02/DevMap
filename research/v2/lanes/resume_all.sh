@@ -125,7 +125,7 @@ if [ -f $W/overnight/sqla.done ]; then
   tsess aftersqla4 "bash ~/proviso-logs/bin/after_sqla4.sh"
   tsess misswatch "bash ~/proviso-logs/bin/misswatch.sh"
   [ -f $HOME/proviso-work/v2/overnight/nrchain_f.stop ] || tsess guardpause "bash ~/proviso-logs/bin/guardpause.sh >> ~/proviso-logs/guardpause.log 2>&1"
-  tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"
+  [ -f $HOME/proviso-work/v2/overnight/misscause.after-sqla ] || tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"   # (user, 2026-12-07) off after the side-lane drop until after_sqla4 step 3
   [ -f $W/overnight/sqla_rerun.done ] || tsess sqlarerun "bash ~/proviso-logs/bin/sqla_rerun.sh"
   [ -f $W/overnight/audit_after_b1.done ] || tsess auditwait "bash ~/proviso-logs/bin/audit_after_b1.sh"
   side_reruns
@@ -174,7 +174,7 @@ tsess visend "bash ~/proviso-logs/bin/vis_end.sh"
 tsess misswatch "bash ~/proviso-logs/bin/misswatch.sh"
 # (user, overnight 2026-12-05/06) more than 2 memory-guard pauses in an hour: drop the side lane (guardpause.sh)
 [ -f $HOME/proviso-work/v2/overnight/nrchain_f.stop ] || tsess guardpause "bash ~/proviso-logs/bin/guardpause.sh >> ~/proviso-logs/guardpause.log 2>&1"
-tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"
+[ -f $HOME/proviso-work/v2/overnight/misscause.after-sqla ] || tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"   # (user, 2026-12-07) off after the side-lane drop until after_sqla4 step 3
 [ -f $W/overnight/sqla_rerun.done ] || tsess sqlarerun "bash ~/proviso-logs/bin/sqla_rerun.sh"   # (2026-12-06, user)
 [ -f $W/overnight/audit_after_b1.done ] || tsess auditwait "bash ~/proviso-logs/bin/audit_after_b1.sh"   # (2026-12-06, user) set-up audit after B1 sqlalchemy and xarray end
 
