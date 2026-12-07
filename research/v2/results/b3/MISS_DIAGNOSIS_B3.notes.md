@@ -158,6 +158,100 @@ None has sphinx's mechanism of a skip-if-built wrapper or build output reused on
   uses them. Pytest turns `setup_module`/`setup_class` into hidden autouse fixtures, so those are recorded the same
   way. sphinx's saved map has them, e.g. `tests/test_api_translator.py::setup_module`.
 
+**A. sphinx-10673 (blackboxai): why traditional and testmon select the 4 shared-build tests and ValueRTS does not.**
+The 4 tests are `test_html5_output[index.html-expect142]`, `[index.html-expect143]`, `[objects.html-expect106]` and
+`[objects.html-expect107]`. All are in `shared_result=test_build_html_output`.
+
+- **Where the change ran.** That directory's build ran in `test_html5_output[images.html-expect0]`. ValueRTS selected
+  it, and it passes after the patch.
+- **The 4 tests' records.** Each has 4 functions, all assertion helpers. Their `app` fixture record (284 functions)
+  holds the `BuildEnvironment` code that loads the pickled environment (`sphinx/environment/__init__.py` lines
+  194-501), but none of the changed functions.
+- **The patch also changes code that runs at import.**
+  - `environment/adapters/toctree.py` gains `SPECIAL_PAGES` and three new functions.
+  - `environment/collectors/toctree.py` gains `from sphinx.builders.html import StandaloneHTMLBuilder` and
+    `SPECIAL_PAGES`.
+  - `BuildEnvironment` gains a method.
+- **traditional selected them through its import-time rule, not through a link.** Code that runs at import changed,
+  and its rule for that is "code that runs at import changed (traditional mode)" (`impact.py` lines 1080-1082). So it
+  ran the full suite, 1,803 of 1,803 tests.
+- **testmon selected 1,554 tests, including the 4.** It keeps fingerprints per file and block for the code each test
+  ran, setup included. Its database lists `sphinx/environment/__init__.py` and
+  `sphinx/environment/collectors/toctree.py` for the 4 tests: they ran code of both while the `app` fixture loaded the
+  environment. Both files' module-level or class-body blocks changed. testmon keeps no per-test reason, so this is
+  read from its stored fingerprints.
+- **ValueRTS selected 814 tests, in two steps (`impact._selection`).**
+  1. Function edits: the tests whose own or fixture records reach a changed function, 433 of them. The 4 do not.
+  2. Module-level edits. Instead of traditional's full suite, ValueRTS compares the import-time state with the base.
+     - New top-level definitions are left out, because no existing code reads them (line 737).
+     - `BuildEnvironment`'s new method counts as a class change only when code looks attributes up by a computed name
+       (lines 773-781).
+     - 3 import-time values changed. The row keeps their number, not their names.
+     - The tests whose records reach code that names a changed value are added (lines 1119-1198). The 4 reach none.
+
+  So the step that left them out is the import-time comparison, which takes the place of traditional's full-suite
+  rule.
+- **Same cause.** It is the same shared-build cause: no test of that directory except the first ran the changed code.
+  Traditional and testmon picked the 4 up through coarser rules (the whole suite, and file-level fingerprints taken
+  during fixture setup), not through a link to the build. In cortexa and glm-4.6 the changes are in function bodies
+  only, and traditional and testmon missed the same tests as ValueRTS.
+
+**B. Why B1 sphinx (50 commits) and B1b sphinx (85 instances) show no shared-build miss.**
+Source: `research/v2/sphinx_shared.py`, which reads the existing rows and saved maps only (ValueRTS v2.5.1 for both)
+and writes `results/b3/sphinx_shared.json`. A test that builds read the documents itself when its own record has
+`Builder.read_doc`. It built in a reused directory when its record has `Builder.build` but no `read_doc`.
+
+| | Breaking scenarios | Failing tests in the map | Marked shared_result | Through app/make_app | Read documents itself | Built in a reused directory, read none | Never built in the test |
+|---|---|---|---|---|---|---|---|
+| B1 sphinx (S, F) | 16 | 784 | 0 | 778 | 1 | 0 | 777 |
+| B1b sphinx (R) | 80 | 165 | 0 | 113 | 34 | 19 | 60 |
+
+- **B1.** The failing tests are autodoc and autosummary tests: 772 of the 778 are in `tests/test_ext_autodoc/`, and 5
+  more are autosummary tests. They use the `app` fixture but never build. All 778 were selected through their own
+  record.
+- **B1b.** Of the 19 tests that built in a reused directory, 18 were selected through their own record and 1 through
+  the fallback to the full suite (sphinx-8509: "your edited functions run in 92% of the test time").
+  - The 18 are in sphinx-10191, -10207 and -9999 (LaTeX footnotes and show_urls), -10048 and -8599 (HTML permalinks),
+    and -8707 and -8721 (viewcode, epub).
+  - In each, the fix's code runs while sphinx writes the output, which every build does. It does not run while sphinx
+    reads the documents, which only the first build does.
+  - Over all 113 failing app tests: own record 103, a fixture's record 7, full-suite fallback 2, import-time readers
+    or name rules 1.
+- **Mechanism or luck?** Luck in where the changes fall, not a mechanism. No B1 or B1b failing test was a
+  shared_result test, and the 19 tests that reused a directory were linked only because the changed code runs in the
+  writing phase. A change in the reading phase (directives, as in sphinx-9698 and -10673) would have left them
+  unlinked, as in B3.
+
+**C. The missed tests not marked shared_result, by cause.**
+- **cortexa: all 52 are pickled-environment reuse.** Their builds read no document, and another test of the same
+  directory did.
+  - 51 are reuse through their own test root: numfig 36, toctree-maxdepth 6, root 5, footnotes 3, ext-math 1.
+  - 1, `test_latex_table_custom_template_caseA`, is reuse through the shared_result key `latex-table`. That key names
+    the same directory as the test root `latex-table`. `test_latex_table_tabulars`, which is shared, built first and
+    read the documents.
+- **lingma: 16 of 18 are environment reuse.**
+  - 11 through their test root: root 7, domain-py 4.
+  - 5 are partial reuse: `test_build_all[linkcheck|pseudoxml|singlehtml|text|xml]`.
+    - Their `nonascii_srcdir` fixture (`tests/test_build.py` lines 29-43) copies the test root once per session into
+      `sphinx_test_tempdir/test_build_all/...`, which all parametrisations share.
+    - `[dirhtml]` built first. Its record has 79 functions of `sphinx/domains/python.py`, `PyProperty.get_index_text`
+      among them.
+    - The later ones re-read only the documents that were outdated. `[text]`'s record has 10 python.py functions and
+      none of `PyProperty`.
+  - 2 are something else and not resolved from the saved data: `test_ext_apidoc.py::test_simple` and
+    `::test_multibyte_parameters`.
+    - They build documents that apidoc generates into a fresh per-test directory (the `apidoc` fixture, lines 23-31),
+      so there is no reuse.
+    - Their records at the base hold no `PyProperty` function, yet after the patch they fail with the patch's
+      `TypeError`.
+    - Explaining this would need a run, which was not done (read-only).
+
+**D. sympy, before the measurement.** In B1 sympy (50 commits, 24 breaking scenarios, 39 failing tests), no failing
+test was selected only through a fallback.
+- No scenario ran the full suite, and none of the 37 failing tests in the map is marked always selected.
+- The other 2 are a file-level collection failure (`sympy/ntheory/tests/test_qs.py`).
+- These rows are ValueRTS v2.3.2: B1 sympy has no v2.5.1 rows, and B1b has no sympy rows.
+
 **Why the miss watcher and the morning report said that no tool missed a test.**
 - misswatch.sh read only B1 and B1b rows; B3 rows were never read. The morning report took its line from
   misswatch and the held-out lane's `HELDOUT MISS`, so B3 was not checked.
