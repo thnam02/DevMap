@@ -230,6 +230,24 @@ and the held-out lane stops at its pair boundary (`boto3/b1-stop-boto3`); sqlalc
 That pair is marked "test: other lanes paused"; when its row is written both are resumed, whatever the result. xarray
 is not paused; nothing is killed.
 
+Test changed twice the same day (user). (1) Pair ad395ad4998d (the first fresh-worker pair) took 12,789.4 s. Its row
+came at 12:58:56Z and the pauses were requested at 12:59:04Z. Pair b4e04dc28f8e started at 12:59:09Z with neither lane
+at a boundary: B3 paused between cases at 13:06:20Z, and the held-out lane was still in its pair (end about 13:55Z).
+b4e04dc28f8e is therefore marked "partly paused", not a test. (2) The test pair is the next one. It is held
+(`overnight/b1-pause-sqlalchemy`, which b1.py reads before each pair) until both lanes have stopped, at most 75 minutes
+after b4e04dc28f8e's row; a lane not stopped by then is noted and the pair starts anyway. Both lanes stay paused
+through b4e04dc28f8e and resume as soon as the test pair's plain run at P ends. That plain run, with both lanes stopped
+from its first second, is the clean measurement; xarray keeps running. Every 30 s, b1test_pressure.log adds runnable
+and blocked tasks to the pressure and load readings. Host side, read-only: Windows' Hyper-V counters give guest run
+time per host logical processor (LP 0-11 are 6 performance cores with 2 threads each, LP 12-15 efficiency cores, from
+GetSystemCpuSetInformation), the WSL virtual processors' wait per dispatch, and processor performance. They are logged
+every 30 s by `hvsample.ps1` to `hv_b1test.log` on the Windows side; no power or affinity setting was changed. From
+13:09Z, with B3 paused and the held-out lane, xarray and sqlalchemy running, WSL's guest code ran about 99% on
+performance cores (efficiency cores 1-4% guest time), mostly one thread per core, with about 2.2 us of wait per
+dispatch. Load average during b4e04dc28f8e's plain run: 5.4 at its start, about 3.0-3.5 after B3 paused. Its plain run
+was still running at 13:25Z (over 1,500 s). Still to report: b4e04dc28f8e's plain run and total, and the test pair's
+plain run, each against 1,100 s and 8,209 / 8,231 s, with the load during each plain run.
+
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
 From its pair after the 2nd row of the 1-worker run, B1 sqlalchemy's worker and every process it starts are bound to
