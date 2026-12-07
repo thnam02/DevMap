@@ -10,6 +10,8 @@ nor dropped: whatever the rerun gives (also a second timeout) is its row. A row 
 rerun again. Run it from the checkout whose Proviso wrote the project's rows (it reruns only rows of that checkout's
 row format, i.e. its tool version, and lists hits in rows of another version, to be rerun from that version's
 checkout), after the project's b1.py run (it takes the same lock).
+B1_LIMIT_RERUN_ONLY (ids or id prefixes, comma-separated; user, 2026-12-07, B1 sqlalchemy): rerun only those pairs, so
+that a caller can run each pair in a fresh process, one at a time.
 
 Usage: python research/v2/b1_limit_rerun.py PROJECT [--check]"""
 from __future__ import annotations
@@ -23,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 FIRST = int(os.environ.get("PROVISO_TEST_TIMEOUT", "1800"))
 LIMIT = int(os.environ.get("B1_LIMIT_RERUN_S", "3600"))
+ONLY = [x for x in os.environ.get("B1_LIMIT_RERUN_ONLY", "").split(",") if x]
 os.environ["PROVISO_TEST_TIMEOUT"] = str(LIMIT)   # before pipeline is imported: run_tests' default limit
 import b1  # noqa: E402
 import pipeline as PL  # noqa: E402
@@ -56,7 +59,7 @@ def main():
                 r = json.loads(line)
             except ValueError:
                 continue
-            if hit(r):
+            if hit(r) and (not ONLY or any(r.get("id", "").startswith(x) for x in ONLY)):
                 (found if r.get("format") == PL.ROW_FORMAT else other).append((path, k, r, hit(r)))
     print(f"{name}: {len(found)} pair(s) of row format {PL.ROW_FORMAT} hit the {FIRST} s limit"
           + "".join(f"\n  {r['id'][:12]}: {w}" for _, _, r, w in found))
