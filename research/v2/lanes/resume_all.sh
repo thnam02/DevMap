@@ -140,7 +140,7 @@ started=""
 if [ "$sq" -lt 50 ]; then
   [ -f $W/sqlalchemy/b1-stop-sqlalchemy ] && { do_ rm -f $W/sqlalchemy/b1-stop-sqlalchemy; log "sqlalchemy stop file removed"; }
   tsess b1memfine "bash ~/proviso-logs/bin/b1memfine.sh"
-  tsess sqlalane "bash ~/proviso-logs/bin/capped.sh b1 ~/proviso-logs/b1.log /usr/bin/taskset -c 0-5 /usr/bin/env B1_WORKERS_sqlalchemy=1 PW_sqlalchemy=4 B1_VER=2.5.1 /bin/bash ~/proviso-logs/bin/b1run_v25.sh 50 sqlalchemy"
+  tsess sqlalane "bash ~/proviso-logs/bin/capped.sh b1 ~/proviso-logs/b1.log /usr/bin/taskset -c 0-5 /usr/bin/env B1_WORKERS_sqlalchemy=1 PW_sqlalchemy=4 B1_VER=2.5.1 PROVISO_TEST_TIMEOUT=3600 B1_MARK_SUITE_LIMIT=1 /bin/bash ~/proviso-logs/bin/b1run_v25.sh 50 sqlalchemy"   # (user, 2026-12-07) 3600 s from the start, sqlalchemy only
   started="sqlalchemy (1 worker, 4 recording processes, CPUs 0-5) from ok row $sq"
   if [ "$MODE" != dry-run ]; then
     for k in $(seq 1 90); do systemctl --user is-active -q b1 && break; sleep 2; done
