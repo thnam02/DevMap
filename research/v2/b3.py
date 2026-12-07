@@ -1414,11 +1414,35 @@ def inclusion_breakdown(rs):
     return L, short
 
 
+def _all_wo_od(r, t):
+    """(user, 2026-12-07) Every broken test selected with the case's order-dependent tests left out (orderdep.py run b3:
+    a broken test whose file fails alone at the base); None when every broken test of the case is order-dependent."""
+    s = r["b3"][t]
+    v = ((r.get("A") or {}).get("tools") or {}).get(t) or {}
+    if r.get("collect_failure") == "session" or "missed" not in v:
+        return bool(s.get("all_broken_selected"))
+    import orderdep as OD
+    ex = OD.excluded("b3", r["repo"], r["id"])
+    if set(r["A"].get("failing") or []) <= ex:
+        return None
+    return not [m for m in v.get("missed") or [] if m not in ex]
+
+
+def _od_checked():
+    import orderdep as OD
+    return {x["pair"] for x in OD._records() if x.get("kind") == "b3"}
+
+
 def tool_table(rep, title, note):
     """One table of the tools over the reproduced cases rep."""
-    lines = ["", f"## {title}", "", f"{note} Cases: {len(rep)}.", "",
-             "| Tool | Cases | Every broken test selected | At least one selected | None selected | % tests (median) | "
-             "% test time (median) | End-to-end % (median) |", "|---|---|---|---|---|---|---|---|"]
+    checked = _od_checked()
+    need = [r for r in rep if r.get("collect_failure") != "session"]
+    lines = ["", f"## {title}", "", f"{note} Cases: {len(rep)}. Order-dependence (each broken test's file alone at the "
+             f"base, `orderdep.py run b3`) checked for {sum(1 for r in need if r['id'] in checked)} of the {len(need)} "
+             "cases it applies to (session-level collection failures are left out).", "",
+             "| Tool | Cases | Every broken test selected | Every broken test selected, order-dependent tests excluded | "
+             "At least one selected | None selected | % tests (median) | "
+             "% test time (median) | End-to-end % (median) |", "|---|---|---|---|---|---|---|---|---|"]
     for t in TOOLS:
         ss = [r["b3"][t] for r in rep if t in (r.get("b3") or {})]
         if not ss:
@@ -1427,7 +1451,10 @@ def tool_table(rep, title, note):
         tests = [s.get("pct_tests") for s in ss]   # None where the tool's run crashed on a session error
         pct = lambda k: f"{sum(1 for s in ss if s.get(k))} ({100 * sum(1 for s in ss if s.get(k)) / n:.0f}%)"
         med = lambda xs: f"{statistics.median([x for x in xs if x is not None]):.1f}" if any(x is not None for x in xs) else "n/a"
-        lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {pct('any_broken_selected')} | "
+        wo = [_all_wo_od(r, t) for r in rep if t in (r.get("b3") or {})]
+        wo_n = sum(1 for x in wo if x is not None)
+        wo_s = f"{sum(1 for x in wo if x)} ({100 * sum(1 for x in wo if x) / max(1, wo_n):.0f}%)" +             (f" of {wo_n}" if wo_n != n else "")
+        lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {wo_s} | {pct('any_broken_selected')} | "
                      f"{pct('none_broken_selected')} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
                      f"{med([s.get('e2e_pct') for s in ss])} |")
     return lines
