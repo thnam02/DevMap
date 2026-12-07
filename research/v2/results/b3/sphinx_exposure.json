@@ -1,11 +1,43 @@
 [
  {
   "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10021",
+  "version": "4.4",
+  "tests": 1743,
+  "app": 1309,
+  "shared": 484
+ },
+ {
+  "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10048",
+  "version": "5.0",
+  "tests": 1747,
+  "app": 1313,
+  "shared": 484
+ },
+ {
+  "kind": "B3",
   "instance": "sphinx-doc__sphinx-10097",
   "version": "4.4",
   "tests": 1747,
   "app": 1313,
   "shared": 484
+ },
+ {
+  "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10323",
+  "version": "5.0",
+  "tests": 1753,
+  "app": 1317,
+  "shared": 485
+ },
+ {
+  "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10360",
+  "version": "5.0",
+  "tests": 1756,
+  "app": 1320,
+  "shared": 485
  },
  {
   "kind": "B3",
@@ -25,10 +57,34 @@
  },
  {
   "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10551",
+  "version": "5.1",
+  "tests": 1769,
+  "app": 1328,
+  "shared": 485
+ },
+ {
+  "kind": "B3",
+  "instance": "sphinx-doc__sphinx-10614",
+  "version": "7.2",
+  "tests": 1951,
+  "app": 1484,
+  "shared": 485
+ },
+ {
+  "kind": "B3",
   "instance": "sphinx-doc__sphinx-10673",
   "version": "5.2",
   "tests": 1816,
   "app": 1342,
+  "shared": 485
+ },
+ {
+  "kind": "B3",
+  "instance": "sphinx-doc__sphinx-11266",
+  "version": "6.2",
+  "tests": 1822,
+  "app": 1357,
   "shared": 485
  },
  {
