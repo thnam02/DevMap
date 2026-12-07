@@ -1,6 +1,7 @@
 """b3_cost.py (user, 2026-12-07): read-only cost breakdown of B3's counted cases -> results/b3/COST_BREAKDOWN.md.
 
   python b3_cost.py data [--only INSTANCE]   # -> <B3 work>/cost_breakdown.json (the per-case split; resumable by instance)
+  python b3_cost.py hot                      # -> <B3 work>/hot_functions.json (pylint, pytest: section 5)
   python b3_cost.py write                    # -> results/b3/COST_BREAKDOWN.md from the rows and that json
 
 From the B3 rows (counted = reproduced cases of included instances). For every counted case where ValueRTS selects more
@@ -136,8 +137,12 @@ def diff_u0(clone, base, patch):
         git(d, "add", "-A")
         git(d, "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-q", "--allow-empty", "-m", "base")
         r = git(d, "apply", "--whitespace=nowarn", "--recount", "-", inp=patch if patch.endswith("\n") else patch + "\n")
-        if r.returncode:
-            raise RuntimeError("git apply: " + r.stderr[-200:])
+        if r.returncode:   # (2026-12-07) as patch(1) would apply it (an offset git apply refuses)
+            q = subprocess.run(["patch", "-p1", "-s", "--no-backup-if-mismatch", "-d", d],
+                               input=patch if patch.endswith("\n") else patch + "\n", capture_output=True, text=True,
+                               errors="surrogateescape")
+            if q.returncode:
+                raise RuntimeError("git apply: " + r.stderr[-200:] + " / patch: " + (q.stdout + q.stderr)[-200:])
         git(d, "add", "-A")
         u0 = git(d, "diff", "--cached", "-U0", "HEAD").stdout
         new = {}
@@ -387,11 +392,12 @@ def write():
                  f"{', '.join(v.get('module_level_files') or []) or 'none'}; changed functions the map records as "
                  f"running at import: {', '.join(v.get('import_time_funcs') or []) or 'none'}; the row's "
                  f"import_state_changed {v.get('import_state_changed')}.")
+    L += [""] + hot_section()   # (user, 2026-12-07) section 5
     out = os.path.join(RES, "b3", "COST_BREAKDOWN.md")
     keep = {}
     if os.path.exists(out):   # hand-written parts kept across rewrites
         old = open(out).read()
-        for mark in ("<!-- paragraph -->", "<!-- section 4 -->"):
+        for mark in ("<!-- paragraph -->", "<!-- section 4 -->", "<!-- section 5 -->"):
             m = re.search(re.escape(mark) + r"\n(.*?)\n<!-- end -->", old, re.S)
             if m:
                 keep[mark] = m.group(1)
@@ -403,8 +409,124 @@ def write():
     print(out)
 
 
+# ------------------------------------------------------------------------------------------------ hot functions
+HOTJ = os.path.join(W, "b3-cost", "hot_functions.json")
+HOT_REPOS = ("pylint-dev__pylint", "pytest-dev__pytest")
+
+
+def code_edits(funcs, files):
+    """funcs less those whose code is unchanged apart from docstrings, comments and formatting, as the tool's
+    _docstring_only_edits decides (its _func_code; a name defined a different number of times always counts)."""
+    drop = set()
+    for f in {f for f, _ in funcs}:
+        old_src, new_src = files.get(f, (None, None))
+        if old_src is None or new_src is None:
+            continue
+        old, new = I._func_code(old_src), I._func_code(new_src)
+        by_start = {v[0]: (key, v) for key, v in old.items()}
+        n_old = collections.Counter(q for q, _ in old)
+        n_new = collections.Counter(q for q, _ in new)
+        for g, ln in funcs:
+            if g == f and ln in by_start:
+                key, (_, code, _full) = by_start[ln]
+                if n_old[key[0]] == n_new[key[0]] and key in new and new[key][1] == code:
+                    drop.add((g, ln))
+    return funcs - drop, drop
+
+
+def hot():
+    """(user, 2026-12-07) pylint and pytest, every counted case: does the patch change a function that more than half
+    of the instance's tests run (their saved records hold it, as the function-edit rule reads them)? The changed
+    functions are found as in split_case. Per function: % of the map's tests, and % of their plain-run time."""
+    xs = sample()
+    by = collections.defaultdict(list)
+    for r in rows().values():
+        if counted(r) and r["repo"] in HOT_REPOS:
+            by[r["instance"]].append(r)
+    out = {}
+    for inst, cs in sorted(by.items()):
+        d = os.path.join(W, f"b3-{cs[0]['repo']}", "b3", inst)
+        cov = json.load(open(os.path.join(d, "covmap.json")))
+        base = json.load(open(os.path.join(d, "base_outcomes.json")))
+        times = {k: (v[1] if isinstance(v, list) else 0.0) or 0.0 for k, v in base.items()}
+        dep = I._DepView(cov)
+        tests = list(dep.tests)
+        ttot = sum(times.get(t, 0.0) for t in tests) or 1.0
+        cache = {}
+        for r in cs:
+            p = r["A"]["tools"]["proviso"]
+            o = {"repo": r["repo"], "instance": inst, "pct": pct(r, "proviso"), "full": bool(p.get("full")),
+                 "reason": full_rule(p.get("reason")) if p.get("full") else None, "tests": len(tests)}
+            try:
+                u0, files = diff_u0(clone_for(r["repo"]), r["base_commit_tree"], py_only(patch_of(xs[inst], r["id"])))
+                funcs, module_level = changed_units(u0, files)
+                funcs, cosmetic = code_edits(funcs, files)
+                per = []
+                for fn in sorted(funcs):
+                    if fn not in cache:
+                        hit = [t for t in tests if dep.reaches(t, {fn}, ("hot",) + fn)]
+                        units, _ = I._units(fn[0], files.get(fn[0], ("", None))[0] or "")
+                        name = next((u[0] for u in units if u[1] == fn[1] and u[3]), "?")
+                        cache[fn] = (f"{fn[0]}:{name}", round(100 * len(hit) / max(len(tests), 1), 1),
+                                     round(100 * sum(times.get(t, 0.0) for t in hit) / ttot, 1))
+                    per.append(list(cache[fn]))
+                per.sort(key=lambda v: (-v[1], v[0]))
+                o.update({"funcs": per, "hot": any(v[1] > 50 for v in per),
+                          "hot_time": any(v[2] > 50 for v in per), "cosmetic_only": len(cosmetic),
+                          "row_changed_functions": p.get("changed_functions"), "module_level_files": sorted(module_level)})
+            except Exception as e:  # noqa: BLE001
+                o["error"] = repr(e)[:300]
+            out[r["id"]] = o
+            print(r["id"], json.dumps(o)[:240], flush=True)
+        del cov, dep
+    os.makedirs(os.path.dirname(HOTJ), exist_ok=True)
+    json.dump(out, open(HOTJ + ".tmp", "w"), indent=1)
+    os.replace(HOTJ + ".tmp", HOTJ)
+
+
+def hot_section():
+    if not os.path.exists(HOTJ):
+        return []
+    hj = json.load(open(HOTJ))
+    L = ["## 5. pylint and pytest: patches that change a function more than half the tests run", "",
+         "Every counted case of the two repositories. *Hot*: the patch changes a function whose saved records show it "
+         "run by more than half of the instance's tests (the map's tests, counted, not timed). Changed functions as in "
+         "section 2 (line-based on a -U0 diff, plus by-name matching), less those whose code is unchanged apart from "
+         "docstrings, comments and formatting, as the tool drops them. *Hot by time*: the same, with more than half of "
+         "the plain-run time instead of the tests. In brackets below: the function's share of the plain-run time.", "",
+         "| Repository | Counted cases | Hot (tests) | Share | Hot by time | Share | ValueRTS median, hot | "
+         "ValueRTS median, not hot |", "|---|---|---|---|---|---|---|---|"]
+    med = lambda v: fmt(statistics.median(v)) if v else "–"
+    for repo in HOT_REPOS:
+        cs = [v for v in hj.values() if v["repo"] == repo]
+        ok = [v for v in cs if "error" not in v]
+        h = [v for v in ok if v["hot"]]
+        L.append(f"| {repo.split('__', 1)[1]} | {len(cs)}" + (f" ({len(cs) - len(ok)} not computed)" if len(ok) < len(cs) else "") +
+                 f" | {len(h)} | {fmt(100 * len(h) / len(ok)) if ok else '–'}% | "
+                 f"{len([v for v in ok if v['hot_time']])} | "
+                 f"{fmt(100 * len([v for v in ok if v['hot_time']]) / len(ok)) if ok else '–'}% | "
+                 f"{med([v['pct'] for v in h if v['pct'] is not None])} | "
+                 f"{med([v['pct'] for v in ok if not v['hot'] and v['pct'] is not None])} |")
+    L += ["", "<!-- section 5 -->", "",
+          "| Case | ValueRTS % | Changed functions (tool's count) | Most-run changed function: % of tests (% of time) | "
+          "Hot (tests / time) |", "|---|---|---|---|---|"]
+    for k in sorted(hj, key=lambda k: (hj[k]["repo"], k)):
+        v = hj[k]
+        if "error" in v:
+            L.append(f"| {short(k)} | {fmt(v['pct'])} | not computed: {v['error'][:60]} | – | – |")
+            continue
+        top = v["funcs"][0] if v["funcs"] else None
+        tops = f"`{top[0].split(':', 1)[1]}` {fmt(top[1])} ({fmt(top[2])})" if top else "– (statement-level edits only)"
+        L.append(f"| {short(k)} | {fmt(v['pct'])}" + (f" ({v['reason']})" if v["full"] else "") +
+                 f" | {len(v['funcs'])} ({v.get('row_changed_functions')}) | {tops} | "
+                 f"{'yes' if v['hot'] else 'no'} / {'yes' if v['hot_time'] else 'no'} |")
+    return L + [""]
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "data":
         data(sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None)
+    elif sys.argv[1] == "hot":
+        hot()
     elif sys.argv[1] == "write":
         write()
