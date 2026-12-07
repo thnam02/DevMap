@@ -37,6 +37,8 @@ REASON = (f"superseded {time.strftime('%Y-%m-%d')}: a suite run hit the {FIRST} 
 def hit(r: dict) -> str | None:
     if "limit_rerun" in r:
         return None
+    if r.get("suite_limit_s", 0) >= LIMIT:   # (user, 2026-12-07, sqlalchemy) ran at the rerun limit from the start
+        return None
     if r.get("status") == "skip" and "timed out" in (r.get("why") or ""):
         return "the plain run at P"
     if r.get("status") == "error" and str(r.get("error", "")).startswith("TimeoutExpired"):
