@@ -111,39 +111,93 @@ def pooled_section(b1, names):
     except ImportError:
         E2E = None
     sets = [("all held-out projects", names), ("without fsspec", [n for n in names if n != "fsspec"])]
+    nocode, doconly = _change_groups()
     lines = ["## Pooled over the held-out projects, with and without fsspec", "",
              "Every pair of every held-out project together, per scenario and tool. fsspec fails criterion C4 as written "
              "(SELECTION.md, correction of 2026-12-06) and stays on the locked list, so every pooled number is given "
              "with and without it."
              + ("" if "fsspec" in names else " fsspec has no rows yet: both sets are the same so far."), ""]
     rows = {n: [r for r in b1.rows(n, any_version=True).values() if r.get("status") == "ok"] for n in names}
+    # (2026-12-07, user) every pooled table also without the pairs whose code does not change, and a variant with only
+    # networkx's docstring/comment-only pairs; both from commit_changes.json ("What the held-out commits change")
+    if nocode:
+        C = json.load(open(CHANGES))
+        desc = []
+        for p in [n for n in CHANGE_PROJECTS if nocode.get(n)]:
+            groups = {}
+            for x in C[p]["pairs"]:
+                if x["commit"] in nocode[p]:
+                    groups.setdefault(", ".join(x["kinds"]), []).append(x["commit"][:12])
+            parts = [f"{len(v)} with {k}" + (f" ({', '.join(v)})" if len(v) <= 5 else "") for k, v in groups.items()]
+            nrow = sum(r["id"] in nocode[p] for r in rows.get(p, []))
+            desc.append(f"{p} {len(nocode[p])} of {len(C[p]['pairs'])} ({'; '.join(parts)}; {nrow} of them have a row "
+                        "now)")
+        lines += ["Each table is given three ways (2026-12-07, user):",
+                  "- **all pairs**, as above;",
+                  "- **without the pairs whose code does not change**: a pair is dropped when, by the rule of \"What "
+                  "the held-out commits change\" (`commit_changes.json`), none of its files is real source. "
+                  f"Dropped: {'; '.join(desc)}. Projects not classified there "
+                  f"({', '.join(n for n in ORDER if n not in CHANGE_PROJECTS)}) keep every pair;",
+                  "- **docstring/comment-only pairs**: only the pairs whose real-source files all change docstrings or "
+                  "comments only (the module's AST without docstrings is the same), "
+                  + "; ".join(f"{p} {len(v)}" for p, v in doconly.items() if v) + ". These pairs are in the first "
+                  "two variants too.", ""]
+    variants = [("All pairs", lambda n, r: True, sets)]
+    if nocode:
+        variants += [("Without the pairs whose code does not change", lambda n, r: r["id"] not in nocode.get(n, ()),
+                      sets),
+                     ("Docstring/comment-only pairs only", lambda n, r: r["id"] in doconly.get(n, ()),
+                      [("docstring/comment-only pairs", [n for n in names if doconly.get(n)])])]
     for sc in ("S", "F"):
-        lines += [f"### Scenario {sc} ({'behaviour change' if sc == 'S' else 'full commit'})", "",
-                  "| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | "
-                  "Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for label, ns in sets:
-            have = [(n, r) for n in ns for r in rows[n] if sc in r and not r[sc].get("timeout")]
-            tools = [t for t in TOOLS if any(t in r[sc].get("tools", {}) for _, r in have)]
-            for t in tools:
-                rr = [(n, r) for n, r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})
-                      and not r[sc]["tools"][t].get("did_not_run")]
-                if not rr:
-                    continue
-                g = lambda r: r[sc]["tools"][t]
-                bb = [r for _, r in rr if r[sc]["failing"]]
-                e2e = (E2E.cell([E2E.ratio(r, sc, t, None, n, redo=bool(r.get("valuerts_only"))) for n, r in rr])
-                       if E2E else "-")
-                lines.append(
-                    f"| {label} | {t} | {len({n for n, _ in rr})} | {len(rr)} | "
-                    f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
-                    f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
-                    f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for _, r in rr)} | "
-                    f"{_med(100 * g(r)['time_share'] for _, r in rr)} | "
-                    f"{round(100 * statistics.mean(g(r)['testr'] for _, r in rr), 1)} | "
-                    f"{sum(bool(g(r).get('full')) for _, r in rr)} | {e2e} |")
-        lines.append("")
+        lines += [f"### Scenario {sc} ({'behaviour change' if sc == 'S' else 'full commit'})", ""]
+        for vlabel, keep, vsets in variants:
+            if len(variants) > 1:
+                lines += [f"{vlabel}:", ""]
+            lines += _pooled_table(E2E, rows, sc, vsets, keep)
     return lines
+
+
+def _change_groups():
+    """From commit_changes.json: per project, the pairs with no real-source file, and the pairs whose real-source files
+    all change docstrings or comments only. Empty when the file is not there."""
+    if not os.path.exists(CHANGES):
+        return {}, {}
+    C = json.load(open(CHANGES))
+    nocode, doconly = {}, {}
+    for p in CHANGE_PROJECTS:
+        for x in C.get(p, {}).get("pairs", []):
+            if not x["real_source"]:
+                nocode.setdefault(p, set()).add(x["commit"])
+            elif all(k == "real source (docstrings/comments only)" for k in x["kinds"] if k.startswith("real source")):
+                doconly.setdefault(p, set()).add(x["commit"])
+    return nocode, doconly
+
+
+def _pooled_table(E2E, rows, sc, sets, keep):
+    lines = ["| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | "
+             "Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for label, ns in sets:
+        have = [(n, r) for n in ns for r in rows[n] if sc in r and not r[sc].get("timeout") and keep(n, r)]
+        tools = [t for t in TOOLS if any(t in r[sc].get("tools", {}) for _, r in have)]
+        for t in tools:
+            rr = [(n, r) for n, r in have if "error" not in r[sc]["tools"].get(t, {"error": 1})
+                  and not r[sc]["tools"][t].get("did_not_run")]
+            if not rr:
+                continue
+            g = lambda r: r[sc]["tools"][t]
+            bb = [r for _, r in rr if r[sc]["failing"]]
+            e2e = (E2E.cell([E2E.ratio(r, sc, t, None, n, redo=bool(r.get("valuerts_only"))) for n, r in rr])
+                   if E2E else "-")
+            lines.append(
+                f"| {label} | {t} | {len({n for n, _ in rr})} | {len(rr)} | "
+                f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
+                f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for _, r in rr)} | "
+                f"{_med(100 * g(r)['time_share'] for _, r in rr)} | "
+                f"{round(100 * statistics.mean(g(r)['testr'] for _, r in rr), 1)} | "
+                f"{sum(bool(g(r).get('full')) for _, r in rr)} | {e2e} |")
+    return (lines if len(lines) > 2 else ["No pairs with a row in this set yet."]) + [""]
 
 
 # ---- what the held-out commits change (2026-12-07, user) ----------------------------------------------------------
@@ -360,6 +414,25 @@ def changes_section(b1, names):
                              f"{'yes' if x['real_source'] else 'no'} | "
                              + " | ".join(_tool_cell(r, t) for t in TOOLS) + " |")
             lines.append("")
+            # (2026-12-07, user) why ValueRTS selects nothing on the version bumps, and that nothing fails there
+            vb = [(x, r) for x, r in have if not x["real_source"]
+                  and any(f["kind"] == "version bump" and f["path"].startswith(p + "/") for f in x["files"])]
+            if vb:
+                vfiles = sorted({f["path"] for x, _ in vb for f in x["files"]
+                                 if f["kind"] == "version bump" and f["path"].startswith(p + "/")})
+                prov = [r[sc]["tools"].get("proviso", {}).get("selected") for _, r in vb for sc in ("S", "F") if sc in r]
+                fails = lambda r: any((r.get(sc) or {}).get("failing") for sc in ("S", "F"))
+                nfail = sum(fails(r) for _, r in vb)
+                lines += [
+                    f"ValueRTS (proviso) selects {'nothing' if all(v == 0 for v in prov) else 'tests'} in S and F on "
+                    f"the {len(vb)} version-bump pair{'s' if len(vb) != 1 else ''} with a row: the only package code "
+                    f"they change is `__version__` in {', '.join(vfiles)}, and ValueRTS skips every module-level name "
+                    "that starts and ends with two underscores when it snapshots a module (`importstate.py` line 601), "
+                    "so a change to `__version__` is never a changed import-time value "
+                    "([DUNDER_GAP.md](../DUNDER_GAP.md)). "
+                    + (f"No test fails in S or F in any of these {len(vb)} pairs, so there is no failure to miss"
+                       if not nfail else f"{nfail} of these {len(vb)} pairs have a failing test in S or F")
+                    + (f" (they are all of {p}'s {len(have)} ok rows so far)." if len(vb) == len(have) else "."), ""]
         nreal = sum(x["real_source"] for x in pairs)
         ndoc = sum(x["real_source"] and all(k == "real source (docstrings/comments only)" for k in x["kinds"]
                                             if k.startswith("real source")) for x in pairs)
@@ -438,7 +511,8 @@ def main():
     lead = ("Generated by `research/v2/heldout_report.py` from `results/heldout/b1/<project>/rows.w*.jsonl` with B1's "
             "report tables (`research/v2/b1.py report`). Every held-out row so far ran beside B1 sqlalchemy and B1 "
             "xarray (timing_note_beside), so its times, the end-to-end column included, are provisional.")
-    open(os.path.join(OUT, "report.md"), "w").write(f"{title}\n\n{lead}\n{body.rstrip()}\n")
+    open(os.path.join(OUT, "report.md"), "w").write(   # one folder deeper than HELDOUT_REPORT.md
+        f"{title}\n\n{lead}\n{body.rstrip().replace('](../DUNDER_GAP.md)', '](../../DUNDER_GAP.md)')}\n")
     rep = open(REPORT).read()
     head = rep.split(RESULTS_MARK)[0].rstrip()
     shifted = body.replace("\n### ", "\n#### ").replace("\n## ", "\n### ")
