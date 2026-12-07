@@ -325,7 +325,8 @@ def run(which):
         tg = tg[:int(os.environ["TDADCAP_LIMIT"])]
     print(f"{len(tg)} targets to do ({len(done)} done)", flush=True)
     skip = set(filter(None, os.environ.get("TDADCAP_SKIP", "").split(",")))   # projects left for later (memory)
-    tg = [t for t in tg if t["project"] not in skip]
+    only = set(filter(None, os.environ.get("TDADCAP_ONLY", "").split(",")))   # (2026-12-07) sqlalchemy's own run
+    tg = [t for t in tg if t["project"] not in skip and (not only or t["project"] in only)]
     for k, t in enumerate(tg):
         wait_windows()
         t0 = time.time()
@@ -346,6 +347,9 @@ def run(which):
         if os.WIFSIGNALED(st) or not os.path.exists(tmp):
             res = {"error": f"child ended by signal {os.WTERMSIG(st) if os.WIFSIGNALED(st) else '-'} "
                             f"(the unit's memory cap if 9)"}
+            if os.WIFSIGNALED(st) and os.WTERMSIG(st) == 9 and os.environ.get("TDADCAP_CAP"):
+                res["did_not_complete"] = (f"did not complete: TDAD's index went over the {os.environ['TDADCAP_CAP']} "
+                                           "memory cap")
         else:
             res = json.load(open(tmp))
             os.remove(tmp)
@@ -433,13 +437,27 @@ def write():
                  + f"; the uncapped selection contains the capped one in {a['scenarios'] - len(a['not_superset'])}"
                  + f"; index time median {a['index_s_median']} s, max {a['index_s_max']} s.")
     for b, er in errs.items():
-        L.append(f"- {b}: {len(er)} target(s) not computed: " + "; ".join(f"{r['key']} ({r['error'][:120]})" for r in er))
+        dnc = [r for r in er if r.get("did_not_complete")]
+        if dnc:
+            L.append(f"- {b}: TDAD {dnc[0]['did_not_complete']} on {', '.join(r['key'] for r in dnc)} "
+                     "(user, 2026-12-07: an 8 GB cap, not raised further), as on sympy; reported as \"did not complete\".")
+        rest = [r for r in er if not r.get("did_not_complete")]
+        if rest:
+            L.append(f"- {b}: {len(rest)} target(s) not computed: "
+                     + "; ".join(f"{r['key']} ({r['error'][:120]})" for r in rest))
     skipped = [t for t in targets() if t["project"] in set(filter(None, os.environ.get("TDADCAP_SKIP", "sqlalchemy").split(",")))
                and t["key"] not in {r["key"] for r in rows}]
-    if skipped:
+    dnc_proj = {r["project"] for r in rows if r.get("did_not_complete")}
+    if any(t["project"] in dnc_proj for t in skipped):
+        L.append(f"- Not attempted: {', '.join(t['key'] for t in skipped if t['project'] in dnc_proj)}: TDAD did not "
+                 "complete on the first of them, and the run stopped there (user, 2026-12-07); reported as \"did not "
+                 "complete\".")
+        skipped = [t for t in skipped if t["project"] not in dnc_proj]
+    if skipped and not any(r["key"].startswith("B1:sqlalchemy:") for r in rows):
         L.append(f"- Not yet computed: {', '.join(t['key'] for t in skipped)} ({sum(len(t['scenarios']) for t in skipped)} "
                  "scenarios). TDAD's index of SQLAlchemy went over this run's 4 GB memory cap (twice, 2026-12-07 03:58Z "
-                 "and 03:59Z, only this run's unit was affected); they wait for memory beside the lanes.")
+                 "and 03:59Z, only this run's unit was affected); they run after B1 sqlalchemy has finished, under an 8 GB cap, only while at least 12 GB is available and never "
+                 "in the quiet-machine window (user, 2026-12-07).")
     L += ["", "TDAD's ranking has ties at its cap, so a capped rerun may pick a different 50 tests than the run did; the "
           "misses as run are the stored ones. The uncapped selection has no such ties: it is every test TDAD links to "
           "the changed files."]
