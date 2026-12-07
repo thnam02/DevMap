@@ -1,0 +1,462 @@
+# B3: cases where ValueRTS did not select every broken test
+
+Written 2026-12-07 02:38Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+
+
+## Summary (2026-12-07)
+
+Five B3 cases, four of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
+broken tests were confirmed: they failed in all 3 reruns after the patch and passed in all 3 at the base. None is
+order-dependent at the base: every missed test passes with its file run alone at the base.
+
+- **Every test whose saved record contains a changed function was selected, in all five cases**: pylint-6358 755 of
+  755, sphinx-10673 (blackboxai) 433 of 433, (cortexa) 132 of 132, (glm-4.6) 185 of 185, sphinx-9698 13 of 13. The
+  missed tests are exactly those whose own records, and their fixtures' records, have none of the changed functions.
+  So the misses come from the recording: the map has no link from these tests to the change, and the selection rule
+  followed the map.
+- **sphinx (4 cases, 465 missed tests): work that sphinx does once and caches across tests.**
+  - 395 of the 465 missed tests are marked as shared builds (`@pytest.mark.test_params(shared_result=...)`), and 394
+    are `tests/test_build_html.py` parametrisations. The build runs once, in the first test that uses it, so only
+    that test's record holds the build's functions. ValueRTS selected that test, often another parametrisation of
+    the same function, and not the ones that reuse the cached result. Their records hold 4-6 functions, all assertion
+    helpers.
+  - The tests that are not marked shared look the same. Example: `tests/test_build.py::test_build_all[text]` (sphinx-9698)
+    has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
+    Likely mechanism, not yet confirmed by a fresh recording: the test root's source tree and its pickled environment
+    are shared between the tests of a session, so the documents are read, and the changed directive code runs, only
+    in the first build. After the patch that first build fails, nothing is cached, and every later test reads the
+    documents again and fails.
+  - Failure messages:
+    - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
+      `_('%s property') % (attrname, clsname)`.
+    - sphinx-10673: missing xpath nodes in the built HTML (toctree and caption numbers), plus `RecursionError` in
+      glm-4.6's toctree resolution.
+- **pylint-6358 (not counted: inclusion rule; 2 missed tests): a failure caused by other tests of the same file.**
+  - The patch deletes `self.name = name` in `LineSet.__init__`. So `checker.close()` of the similarity checker crashes
+    (`AttributeError: 'LineSet' object has no attribute 'name'`) in the tests that lint more than one module, and
+    ValueRTS selected those.
+  - The two missed tests, `test_functionality[func_i0013.py]` and `[func_i0014.py]`, pass when run alone after the
+    patch. They fail only after those crashes, because the shared linter keeps the crashed run's messages (two extra
+    `W:  8: Using a conditional statement with a constant value`, or a fatal-error line), and they then appear in the
+    next test's output.
+  - So this is a failure that depends on test order after the patch. The base-alone rule does not catch it, because
+    at the base nothing crashes.
+- **Other tools.** Traditional and testmon miss the same tests in every case where ValueRTS misses many (sphinx-9698
+  196 and 194, cortexa 244 and 244, glm-4.6 21 and 21). They also record per test, so they see the same missing link.
+  In the blackboxai case they miss none. NameRTS misses 0-3 of them, EkstaP none (it selects the whole suite in these
+  cases), and TDAD most.
+
+**Why the miss watcher and the morning report said that no tool missed a test.**
+- misswatch.sh read only B1 and B1b rows; B3 rows were never read. The morning report took its line from
+  misswatch and the held-out lane's `HELDOUT MISS`, so B3 was not checked.
+- My overnight relay also looked for "ValueRTS miss", while misswatch logs `V25 MISS`. No B1 or B1b miss was lost
+  by that: the only V25 MISS lines are the three known sphinx ones of 2026-12-01.
+- Fixed 2026-12-07 02:10Z: misswatch.sh now reports every B3 case where ValueRTS's "every broken test selected" is
+  false, one line per case, at once. The relay looks for `V25 MISS`.
+- Of the five cases, sphinx-9698 (lingma) was written before the night of 2026-12-06/07, pylint-6358 during it, and
+  the three sphinx-10673 cases after the morning report.
+
+The base tree that the order-dependence check builds differs from the rows' base commit only in the tool's own
+`.dc-engine/` state files (`import_funcs.json`, `record_times.json`). The source and test files are identical.
+
+## Cases
+
+| Case | Counted | Broken | ValueRTS missed | Same tests missed by: traditional / testmon / NameRTS / EkstaP / TDAD |
+|---|---|---|---|---|
+| pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | no | 51 | 2 | 2 / 2 / 0 / 0 / 2 |
+| sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | yes | 17 | 4 | 0 / 0 / 0 / 0 / 4 |
+| sphinx-doc__sphinx-10673::verified/20250410_cortexa | yes | 279 | 244 | 244 / 244 / 2 / 0 / 190 |
+| sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | yes | 35 | 21 | 21 / 21 / 0 / 0 / 18 |
+| sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b | yes | 209 | 196 | 196 / 194 / 3 / 0 / 192 |
+
+## pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o
+
+- **Case.** pylint-dev__pylint-6358, submission `20240728_sweagent_gpt4o`; not counted (inclusion rule). 51 broken tests; ValueRTS selected 655 of 1382 and missed 2.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `pylint/checkers/similar.py:549 stripped_lines`, `pylint/checkers/similar.py:652 LineSet.__init__`, `pylint/checkers/similar.py:902 Run`; module level: `sim/b.py` new file, `sim/c.py` new file.
+
+```diff
+
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index 43bbf9bba..ef3cb012b 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -564,6 +564,8 @@ def stripped_lines(
+     """
+     if ignore_imports or ignore_signatures:
+         tree = astroid.parse("".join(lines))
++        print(f"ignore_imports: {ignore_imports}")
++        tree = astroid.parse("".join(lines))
+     if ignore_imports:
+         node_is_import_by_lineno = (
+             (node.lineno, isinstance(node, (nodes.Import, nodes.ImportFrom)))
+@@ -658,7 +660,7 @@ class LineSet:
+         ignore_imports: bool = False,
+         ignore_signatures: bool = False,
+     ) -> None:
+-        self.name = name
++        print(f"LineSet initialized with ignore_imports: {ignore_imports}")
+         self._real_lines = lines
+         self._stripped_lines = stripped_lines(
+             lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+@@ -900,7 +902,6 @@ def usage(status=0):
+ 
+ 
+ def Run(argv=None):
+-    """Standalone command line access point."""
+     if argv is None:
+         argv = sys.argv[1:]
+ 
+@@ -933,7 +934,7 @@ def Run(argv=None):
+         elif opt in {"--ignore-signatures"}:
+             ignore_signatures = True
+     if not args:
+-        usage(1)
++        print(f"ignore_imports in Similar: {ignore_imports}")
+     sim = Similar(
+         min_lines, ignore_comments, ignore_docstrings, ignore_imports, ignore_signatures
+     )
+diff --git a/sim/b.py b/sim/b.py
+new file mode 100644
+index 000000000..c0f50e183
+--- /dev/null
++++ b/sim/b.py
+@@ -0,0 +1,5 @@
++import os
++import sys
++import argparse
++import random
++import math
+diff --git a/sim/c.py b/sim/c.py
+new file mode 100644
+index 000000000..c0f50e183
+--- /dev/null
++++ b/sim/c.py
+@@ -0,0 +1,5 @@
++import os
++import sys
++import argparse
++import random
++import math
+```
+
+- **Missed tests by file:** `tests/test_func.py` 2.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-07T02:37:14Z):
+  - 1 x `AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0013.txt':`
+  - 1 x `AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0014.txt':`
+- **The missed tests' records in the saved map:**
+  - 1 x its record (99 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (100 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 0 of 2 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 2 of 2, ValueRTS selected another parametrisation of the same test function.
+- **Other tools** (same missed tests / their own misses): traditional 2 / 2; testmon 2 / 3; NameRTS 0 / 1; EkstaP 0 / 0; TDAD 2 / 38.
+- **The missed tests alone after the patch** (only the missed tests run): passes alone; fails with the rest of its file 2.
+- **File alone at the base:** passes alone 2 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 2 tests; at the base, failed 0 of 3: 2 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_func.py::test_functionality[func_i0013.py]` | AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0013. | its record (99 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_func.py::test_functionality[func_i0014.py]` | AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0014. | its record (100 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1
+
+- **Case.** sphinx-doc__sphinx-10673, submission `20250110_blackboxai_agent_v1.1`; counted. 17 broken tests; ValueRTS selected 814 of 1803 and missed 4.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/environment/__init__.py:94 BuildEnvironment.__init__`, `sphinx/environment/__init__.py:513 BuildEnvironment.get_doctree`, `sphinx/environment/__init__.py:522 BuildEnvironment.get_and_resolve_doctree`, `sphinx/environment/__init__.py:626 BuildEnvironment.check_consistency`, `sphinx/environment/adapters/toctree.py:26 TocTree.note`, `sphinx/environment/adapters/toctree.py:41 TocTree.resolve`, `sphinx/environment/adapters/toctree.py:110 TocTree.resolve._entries_from_toctree`, `sphinx/environment/collectors/toctree.py:23 TocTreeCollector.clear_doc`; module level: `sphinx/environment/adapters/toctree.py` lines 11-16, `sphinx/environment/collectors/toctree.py` lines 6-11.
+
+```diff
+diff --git a/.gitignore b/.gitignore
+index 8d33409d5..2f86c1c51 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -33,3 +33,4 @@ tests/build/
+ utils/regression_test.js
+ 
+ node_modules/
++.aider/
+diff --git a/sphinx/environment/__init__.py b/sphinx/environment/__init__.py
+index 1a1dd755f..ce75bae08 100644
+--- a/sphinx/environment/__init__.py
++++ b/sphinx/environment/__init__.py
+@@ -119,6 +119,9 @@ class BuildEnvironment:
+         # docname -> mtime at the time of reading
+         # contains all read docnames
+         self.all_docs: Dict[str, float] = {}
++        # Add special pages to all_docs
++        for special_page in ('genindex', 'modindex', 'search'):
++            self.all_docs[special_page] = 0
+         # docname -> set of dependent file
+         # names, relative to documentation root
+         self.dependencies: Dict[str, Set[str]] = defaultdict(set)
+@@ -510,8 +513,38 @@ class BuildEnvironment:
+ 
+     # --------- RESOLVING REFERENCES AND TOCTREES ------------------------------
+ 
++    def _get_special_page_doctree(self, docname: str, with_title: bool = False) -> Optional[nodes.document]:
++        """Create a doctree for special pages (genindex, modindex, search)."""
++        if docname not in ('genindex', 'modindex', 'search'):
++            return None
++
++        # Create dummy doctree for special pages
++        doctree = nodes.document(docname)
++        doctree.settings = self.settings
++        doctree.reporter = LoggingReporter(docname)
++
++        if with_title:
++            title_text = {'genindex': 'Index',
++                         'modindex': 'Module Index',
++                         'search': 'Search'}[docname]
++            title = nodes.title('', '')
++            title += nodes.Text(title_text)
++            doctree += title
++            self.titles[docname] = title
++            self.longtitles[docname] = title
++
++        # Add to environment
++        self.all_docs[docname] = 0
++        self.included.setdefault(docname, set())
++        return doctree
++
+     def get_doctree(self, docname: str) -> nodes.document:
+         """Read the doctree for a file from the pickle and return it."""
++        # Handle special pages
++        special_doctree = self._get_special_page_doctree(docname)
++        if special_doctree:
++            return special_doctree
++
+         filename = path.join(self.doctreedir, docname + '.doctree')
+         with open(filename, 'rb') as f:
+             doctree = pickle.load(f)
+@@ -530,6 +563,12 @@ class BuildEnvironment:
+         """Read the doctree from the pickle, resolve cross-references and
+         toctrees and return it.
+         """
++        # Handle special pages early
++        if builder.name == 'html':
++            special_doctree = self._get_special_page_doctree(docname, with_title=True)
++            if special_doctree:
++                return special_doctree
++
+         if doctree is None:
+             doctree = self.get_doctree(docname)
+ 
+@@ -625,6 +664,24 @@ class BuildEnvironment:
+ 
+     def check_consistency(se
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 4.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-07T02:32:55Z):
+  - 1 x `AssertionError: did not find any node matching xpath ".//a[@href='http://python.org/'][@class='reference external']" in file index.html`
+  - 1 x `AssertionError: did not find any node matching xpath ".//li/p/a[@href='genindex.html']/span" in file index.html`
+  - 1 x `AssertionError: did not find any node matching xpath ".//ul[@class='current']/li[@class='toctree-l1 current']/a[@href='#']" in file objects.html`
+  - 1 x `AssertionError: did not find any node matching xpath ".//li[@class='toctree-l1']/a[@href='markup.html']" in file objects.html`
+- **The missed tests' records in the saved map:**
+  - 4 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 4 of 4 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 4 of 4, ValueRTS selected another parametrisation of the same test function.
+- **Other tools** (same missed tests / their own misses): traditional 0 / 0; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 4 / 15.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 4.
+- **File alone at the base:** passes alone 4 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 4 tests; at the base, failed 0 of 3: 4 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[index.html-expect142]` | AssertionError: did not find any node matching xpath ".//a[@href='http://python.org/'][@class='reference external']" in  | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[index.html-expect143]` | AssertionError: did not find any node matching xpath ".//li/p/a[@href='genindex.html']/span" in file index.html | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[objects.html-expect106]` | AssertionError: did not find any node matching xpath ".//ul[@class='current']/li[@class='toctree-l1 current']/a[@href='# | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[objects.html-expect107]` | AssertionError: did not find any node matching xpath ".//li[@class='toctree-l1']/a[@href='markup.html']" in file objects | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | TDAD | passes alone | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-10673::verified/20250410_cortexa
+
+- **Case.** sphinx-doc__sphinx-10673, submission `20250410_cortexa`; counted. 279 broken tests; ValueRTS selected 146 of 1803 and missed 244.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/directives/other.py:79 TocTree.parse_content`.
+
+```diff
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -116,8 +116,17 @@
+                         break
+                 # absolutize filenames
+                 docname = docname_join(self.env.docname, docname)
++                docname = docname_join(self.env.docname, docname)
+                 if url_re.match(ref) or ref == 'self':
+                     toctree['entries'].append((title, ref))
++                elif ref in ('genindex', 'modindex', 'search'):
++                    # Special pages that are generated by Sphinx
++                    if (ref == 'genindex' and not self.config.html_use_index) or \
++                       (ref == 'search' and not self.config.html_search_enabled):
++                        logger.warning(__('toctree contains reference to %s page, but %s is disabled'),
++                                     ref, ref, location=toctree)
++                    else:
++                        toctree['entries'].append((title, ref))
+                 elif docname not in self.env.found_docs:
+                     if excluded(self.env.doc2path(docname, False)):
+                         message = __('toctree contains reference to excluded document %r')
+@@ -127,17 +136,8 @@
+                         subtype = 'not_readable'
+ 
+                     logger.warning(message, docname, type='toc', subtype=subtype,
+-                                   location=toctree)
++                                 location=toctree)
+                     self.env.note_reread()
+-                else:
+-                    if docname in all_docnames:
+-                        all_docnames.remove(docname)
+-                    else:
+-                        logger.warning(__('duplicated entry found in toctree: %s'), docname,
+-                                       location=toctree)
+-
+-                    toctree['entries'].append((title, docname))
+-                    toctree['includefiles'].append(docname)
+ 
+         # entries contains all entries (self references, external links etc.)
+         if 'reversed' in self.options:
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 208, `tests/test_intl.py` 14, `tests/test_build_latex.py` 13, `tests/test_environment_toctree.py` 4, `tests/test_build_texinfo.py` 2, `tests/test_build_text.py` 2, `tests/test_ext_math.py` 1.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-07T02:33:13Z):
+  - 16 x `AssertionError: did not find any node matching xpath ".//figure/figcaption/p/span[@class='caption-number']" in file foo.html`
+  - 16 x `AssertionError: did not find any node matching xpath ".//table/caption/span[@class='caption-number']" in file foo.html`
+  - 16 x `AssertionError: did not find any node matching xpath ".//div[@class='code-block-caption']/span[@class='caption-number']" in file foo.html`
+  - 12 x `AssertionError: did not find any node matching xpath ".//figure/figcaption/p/span[@class='caption-number']" in file bar.html`
+  - 12 x `AssertionError: did not find any node matching xpath ".//table/caption/span[@class='caption-number']" in file bar.html`
+  - 12 x `AssertionError: did not find any node matching xpath ".//div[@class='code-block-caption']/span[@class='caption-number']" in file bar.html`
+  - 7 x `AssertionError: did not find any node matching xpath ".//li[@class='toctree-l3']/a" in file index.html`
+  - 4 x `AssertionError: did not find any node matching xpath ".//figure/figcaption/p/span[@class='caption-number']" in file baz.html`
+- **The missed tests' records in the saved map:**
+  - 194 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 20 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 4 x its record (26 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (202 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (199 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (6 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 192 of 244 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 61 of 244, ValueRTS selected another parametrisation of the same test function.
+- **Other tools** (same missed tests / their own misses): traditional 244 / 244; testmon 244 / 248; NameRTS 2 / 3; EkstaP 0 / 0; TDAD 190 / 221.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 244.
+- **File alone at the base:** passes alone 244 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 244 tests; at the base, failed 0 of 3: 244 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6
+
+- **Case.** sphinx-doc__sphinx-10673, submission `20251201_mini-v1.17.1_glm-4.6`; counted. 35 broken tests; ValueRTS selected 199 of 1803 and missed 21.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/directives/other.py:79 TocTree.parse_content`, `sphinx/environment/adapters/toctree.py:110 TocTree.resolve._entries_from_toctree`.
+
+```diff
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+index 35e16e623..52acfde1a 100644
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -118,6 +118,9 @@ class TocTree(SphinxDirective):
+                 docname = docname_join(self.env.docname, docname)
+                 if url_re.match(ref) or ref == 'self':
+                     toctree['entries'].append((title, ref))
++                # Special documents that are generated by Sphinx but not in found_docs
++                elif docname in ("genindex", "modindex", "search"):
++                    toctree["entries"].append((title, ref))
+                 elif docname not in self.env.found_docs:
+                     if excluded(self.env.doc2path(docname, False)):
+                         message = __('toctree contains reference to excluded document %r')
+diff --git a/sphinx/environment/adapters/toctree.py b/sphinx/environment/adapters/toctree.py
+index 9678e3c7c..3b9e3b174 100644
+--- a/sphinx/environment/adapters/toctree.py
++++ b/sphinx/environment/adapters/toctree.py
+@@ -146,6 +146,14 @@ class TocTree:
+                                            ref, ' <- '.join(parents),
+                                            location=ref, type='toc', subtype='circular')
+                             continue
++                    # Special documents that are generated by Sphinx but not in env.tocs
++                    if ref in ("genindex", "modindex", "search"):
++                        reference = nodes.reference("", "", internal=True,
++                                                   refuri=ref, anchorname="",
++                                                   *[nodes.Text(ref)])
++                        para = addnodes.compact_paragraph("", "", reference)
++                        toc = nodes.bullet_list("", nodes.list_item("", para))
++                    else:
+                         refdoc = ref
+                         toc = self.env.tocs[ref].deepcopy()
+                         maxdepth = self.env.metadata[ref].get('tocdepth', 0)
+```
+
+- **Missed tests by file:** `tests/test_intl.py` 15, `tests/test_build_html.py` 3, `tests/test_environment_toctree.py` 3.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-07T02:33:55Z):
+  - 12 x `RecursionError: maximum recursion depth exceeded`
+  - 2 x `AssertionError: The node is not subclass of <class 'docutils.nodes.bullet_list'>: <paragraph: >`
+  - 1 x `AssertionError: did not find any node matching xpath ".//a[@href='http://python.org/'][@class='reference external']" in file index.html`
+  - 1 x `AssertionError: did not find any node matching xpath ".//a[@class='reference external'][@href='http://sphinx-doc.org/']" in file index.html`
+  - 1 x `AssertionError: did not find any node matching xpath ".//a[@class='reference external'][@href='http://sphinx-doc.org/latest/']" in file index.html`
+  - 1 x `FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/html/contents.html')`
+  - 1 x `FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/html/versionchange.html')`
+  - 1 x `FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/text/topic.txt')`
+- **The missed tests' records in the saved map:**
+  - 11 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (6 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (12 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (18 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (9 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 21 of 21 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 3 of 21, ValueRTS selected another parametrisation of the same test function.
+- **Other tools** (same missed tests / their own misses): traditional 21 / 21; testmon 21 / 21; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 18 / 24.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 21.
+- **File alone at the base:** passes alone 21 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 21 tests; at the base, failed 0 of 3: 21 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[index.html-expect142]` | AssertionError: did not find any node matching xpath ".//a[@href='http://python.org/'][@class='reference external']" in  | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[index.html-expect147]` | AssertionError: did not find any node matching xpath ".//a[@class='reference external'][@href='http://sphinx-doc.org/']" | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[index.html-expect148]` | AssertionError: did not find any node matching xpath ".//a[@class='reference external'][@href='http://sphinx-doc.org/lat | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_environment_toctree.py::test_get_toc_for` | RecursionError: maximum recursion depth exceeded | its record (12 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_environment_toctree.py::test_get_toc_for_only` | AssertionError: The node is not subclass of <class 'docutils.nodes.bullet_list'>: <paragraph: > | its record (18 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_environment_toctree.py::test_get_toc_for_tocdepth` | AssertionError: The node is not subclass of <class 'docutils.nodes.bullet_list'>: <paragraph: > | its record (9 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_buildr_ignores_only_directive` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_definition_terms` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_glossary_term_inconsistencies` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_glossary_terms` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_literalblock` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_table` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_toctree` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_gettext_topic` | RecursionError: maximum recursion depth exceeded | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_html_index_entries` | RecursionError: maximum recursion depth exceeded | its record (6 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_html_rebuild_mo` | RecursionError: maximum recursion depth exceeded | its record (74 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_html_template` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/htm | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_html_versionchanges` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/htm | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_text_toctree` | RecursionError: maximum recursion depth exceeded | its record (6 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_text_topic` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/tex | its record (6 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+| `tests/test_intl.py::test_text_warning_node` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/tex | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b
+
+- **Case.** sphinx-doc__sphinx-9698, submission `20240918_lingma-agent_lingma-swe-gpt-7b`; counted. 209 broken tests; ValueRTS selected 20 of 1661 and missed 196.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/domains/python.py:927 PyProperty.get_index_text`.
+
+```diff
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index cd02eaa..b9cace7 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -936,7 +936,7 @@ class PyProperty(PyObject):
+             else:
+                 return name
+ 
+-        return _('%s (%s property)') % (attrname, clsname)
++        return _('%s property') % (attrname, clsname)
+ 
+ 
+ class PyDecoratorMixin:
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 179, `tests/test_build.py` 5, `tests/test_domain_py.py` 4, `tests/test_build_gettext.py` 2, `tests/test_ext_apidoc.py` 2, `tests/test_ext_coverage.py` 2, `tests/test_build_latex.py` 1, `tests/test_environment.py` 1.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-07T02:36:27Z):
+  - 195 x `TypeError: not all arguments converted during string formatting`
+  - 1 x `sphinx.errors.SphinxParallelError: TypeError: not all arguments converted during string formatting`
+- **The missed tests' records in the saved map:**
+  - 164 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 13 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (199 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (91 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (736 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (726 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 178 of 196 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 182 of 196, ValueRTS selected another parametrisation of the same test function.
+- **Other tools** (same missed tests / their own misses): traditional 196 / 196; testmon 194 / 198; NameRTS 3 / 7; EkstaP 0 / 0; TDAD 192 / 202.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 196.
+- **File alone at the base:** passes alone 196 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 196 tests; at the base, failed 0 of 3: 196 tests. Flaky after the patch (case-wide): 1; at the base: 4.
