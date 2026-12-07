@@ -1,6 +1,6 @@
 # Order-dependent failing tests
 
-Written 2026-12-07 03:07Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit; B3: the instance's base with the reference tests), where the full plain run passed it. B3: scenario A's broken tests; session-level collection failures are left out. The reports keep their counts and add a second column with these tests excluded.
+Written 2026-12-07 03:15Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit; B3: the instance's base with the reference tests), where the full plain run passed it. B3: scenario A's broken tests; session-level collection failures are left out. The reports keep their counts and add a second column with these tests excluded.
 
 | Set | Project | Breaking pairs checked | Files run alone | Failing entries | Order-dependent |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Written 2026-12-07 03:07Z by `research/v2/orderdep.py` (read-only; the tool and 
 | b1b | pydata__xarray | 104 | 140 | 1704 | 0 |
 | b1b | pylint-dev__pylint | 36 | 45 | 106 | 0 |
 | b1b | sphinx-doc__sphinx | 80 | 92 | 165 | 0 |
-| b3 | mwaskom__seaborn | 27 | 114 | 869 | 0 |
+| b3 | mwaskom__seaborn | 28 | 121 | 1115 | 0 |
 | b3 | pallets__flask | 3 | 7 | 16 | 0 |
 | b3 | pydata__xarray | 27 | 302 | 27821 | 0 |
 | b3 | pylint-dev__pylint | 20 | 86 | 1160 | 0 |
