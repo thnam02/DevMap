@@ -4,6 +4,8 @@ run alone (plain pytest, as the plain run: the outcomes plugin, no recorder, no 
 commit), where the full plain run passed it.
 
   orderdep.py run b1 PROJECT | run b1b REPO   -> <PROVISO_WORK>/orderdep/<kind>-<project>.jsonl (one record per pair and file)
+  orderdep.py run b3 REPO                     -> (user, 2026-12-07) B3: each broken test's file alone at the instance's base
+                                                 (base + reference tests, as the case ran), under the environment's lock
   orderdep.py bisect PROJECT COMMIT TEST      -> <PROVISO_WORK>/orderdep/bisect-<commit12>.json: which earlier test of the
                                                  full plain run (collection order, one process) makes TEST pass
   orderdep.py write                           -> results/ORDER_DEPENDENT.md, results/order_dependent.json
@@ -156,6 +158,71 @@ def run_b1b(repo):
         pairclean.clean(tmp, [tree])
 
 
+def run_b3(repo):
+    """(user, 2026-12-07) B3 as B1b: every reproduced case's broken tests (scenario A; session-level collection failures
+    are not individual tests and are left out), each test file run alone at the instance's base. One instance at a time
+    under its SWE environment's lock (swe_envlock: B3 holds it for a whole instance, so this runs between B3's
+    instances); a file is run once per instance and its verdict applies to every case of the instance."""
+    import b1
+    import b1b
+    import b3 as B3
+    import pairclean
+    import pipeline as PL
+    import swe_envlock
+    meta, envs = B3.P.load_instances(), b1b.envs_ok()
+    B3.STEPS = B3.STEPS or B3.Steps()   # base_tree times its install step, as in a B3 run
+    os.makedirs(OD, exist_ok=True)
+    path = os.path.join(OD, f"b3-{repo}.jsonl")
+    done = _done(path)
+    tmp = pairclean.lane_tmpdir(f"orderdep-b3-{repo}")
+    by_inst = {}
+    for r in B3.rows().values():
+        A = r.get("A") or {}
+        if (r.get("repo") == repo and r.get("status") == "ok" and r.get("reproduced") and A.get("failing")
+                and r.get("collect_failure") != "session"):
+            by_inst.setdefault(r["instance"], []).append(r)
+    for inst, rs in sorted(by_inst.items()):
+        todo = {}
+        for r in rs:
+            for t in r["A"]["failing"]:
+                f = t.split("::", 1)[0]
+                if (r["id"], f) not in done and r not in todo.get(f, []):
+                    todo.setdefault(f, []).append(r)
+        if not todo:
+            continue
+        ver = rs[0].get("version") or meta[inst].get("version")
+        py = envs.get((repo, ver))
+        if not py:
+            print(time.strftime("%H:%M:%S"), inst, "no working SWE environment", flush=True)
+            continue
+        _gate(f"orderdep b3 {inst}")
+        swe_envlock.hold(py, wait_busy=True, log=lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True))
+        try:
+            B3.configure(repo, ver, py)
+            tree, fc, _ = B3.base_tree(meta[inst], "od")
+            if any(r.get("base_commit_tree") not in (None, fc) for r in rs):
+                print(time.strftime("%H:%M:%S"), inst, f"base tree {fc[:12]} differs from the rows'", flush=True)
+            for f, rr in sorted(todo.items()):
+                b1.to_parent(tree, fc)
+                t0 = time.time()
+                outc = _alone(tree, [f], os.path.join(tmp, "alone.json"))
+                secs = round(time.time() - t0, 1)
+                for r in rr:
+                    fl = sorted(t for t in r["A"]["failing"] if t.split("::", 1)[0] == f)
+                    v = _verdict(fl, outc)
+                    rec = {"kind": "b3", "project": repo, "pair": r["id"], "instance": inst, "parent": fc, "file": f,
+                           "failing": fl, "alone": v, "order_dependent": sorted(t for t, x in v.items() if x == "fails alone"),
+                           "secs": secs, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                    with open(path, "a") as fh:
+                        fh.write(json.dumps(rec) + "\n")
+                    print(time.strftime("%H:%M:%S"), r["id"], f, f"{len(rec['order_dependent'])} of {len(fl)} order-dependent",
+                          f"{secs} s", flush=True)
+            b1.to_parent(tree, fc)
+        finally:
+            swe_envlock.release()
+        pairclean.clean(tmp, [])
+
+
 def bisect(name, commit, test):
     """The earliest prefix of the full plain run (collection order, one process) after which TEST passes, narrowed to one
     file and then to one test of that file."""
@@ -228,7 +295,7 @@ def _missers():
     m = {}
 
     def add(kind, project, r, label_of):
-        for sc in ("S", "F", "R"):
+        for sc in ("S", "F", "R", "A"):
             for tool, e in (((r.get(sc) or {}).get("tools")) or {}).items():
                 for t in (e or {}).get("missed") or []:
                     m.setdefault((kind, project, r["id"]), {}).setdefault(t, set()).add(label_of(tool))
@@ -246,6 +313,10 @@ def _missers():
         for line in open(f):
             r = json.loads(line)
             add("b1b", r.get("repo"), r, lambda t: t)
+    for f in glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")):   # (2026-12-07) B3, scenario A
+        for line in open(f):
+            r = json.loads(line)
+            add("b3", r.get("repo"), r, lambda t: t)
     return m
 
 
@@ -261,8 +332,9 @@ def write():
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/orderdep.py` (read-only; the tool "
          "and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is "
          "**order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no "
-         "recorder, no xdist) at the parent (B1b: the fixed commit), where the full plain run passed it. The reports keep "
-         "their counts and add a second column with these tests excluded.", ""]
+         "recorder, no xdist) at the parent (B1b: the fixed commit; B3: the instance's base with the reference tests), "
+         "where the full plain run passed it. B3: scenario A's broken tests; session-level collection failures are left "
+         "out. The reports keep their counts and add a second column with these tests excluded.", ""]
     by = {}
     for x in recs:
         k = (x["kind"], x["project"])
@@ -278,7 +350,8 @@ def write():
     for x in recs:
         for t in x["order_dependent"]:
             tools = sorted(miss.get((x["kind"], x["project"], x["pair"]), {}).get(t, []))
-            L.append(f"| {x['kind']} | {x['project']} | {x['pair'][:12]} | `{t}` | {', '.join(tools) or 'none'} |")
+            pair = x["pair"] if x["kind"] == "b3" else x["pair"][:12]
+            L.append(f"| {x['kind']} | {x['project']} | {pair} | `{t}` | {', '.join(tools) or 'none'} |")
     other = [(x, t, v) for x in recs for t, v in x["alone"].items() if v in ("timeout alone", "not run alone")]
     if other:
         L += ["", "Not decided (the file alone timed out, or the test was not run alone): " +
@@ -315,6 +388,8 @@ if __name__ == "__main__":
         run_b1(a[2])
     elif a[0] == "run" and a[1] == "b1b":
         run_b1b(a[2])
+    elif a[0] == "run" and a[1] == "b3":
+        run_b3(a[2])
     elif a[0] == "bisect":
         bisect(a[1], a[2], a[3])
     elif a[0] == "write":
