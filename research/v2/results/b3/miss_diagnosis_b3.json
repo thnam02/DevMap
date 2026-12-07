@@ -55,6 +55,47 @@
    "at": "2026-12-07T02:37:14Z",
    "base_tree": "45f8652a24c06ebb25cc12ed6fcb03097608d2c8"
   },
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 2,
+    "shared_build": 0
+   },
+   "traditional": {
+    "missed": 2,
+    "shared_build": 0
+   },
+   "testmon": {
+    "missed": 3,
+    "shared_build": 0
+   },
+   "NameRTS": {
+    "missed": 1,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 38,
+    "shared_build": 0
+   }
+  },
+  "holders": {
+   "n": 755,
+   "selected": 755,
+   "examples": [
+    "tests/checkers/unittest_similar.py::test_get_map_data",
+    "tests/checkers/unittest_similar.py::test_help",
+    "tests/checkers/unittest_similar.py::test_ignore_comments",
+    "tests/checkers/unittest_similar.py::test_ignore_docstrings",
+    "tests/checkers/unittest_similar.py::test_ignore_imports",
+    "tests/checkers/unittest_similar.py::test_ignore_multiline_imports",
+    "tests/checkers/unittest_similar.py::test_ignore_nothing",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_fail"
+   ]
+  },
+  "groups": [],
   "tests": [
    {
     "test": "tests/test_func.py::test_functionality[func_i0013.py]",
@@ -173,6 +214,57 @@
    "at": "2026-12-07T02:32:55Z",
    "base_tree": "dbbbda13d3d253c0aba6ae2d70b0463b9f91e29b"
   },
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 4,
+    "shared_build": 4
+   },
+   "traditional": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "testmon": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "NameRTS": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 15,
+    "shared_build": 4
+   }
+  },
+  "holders": {
+   "n": 433,
+   "selected": 433,
+   "examples": [
+    "tests/test_application.py::test_instantiation",
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build.py::test_build_all[linkcheck]",
+    "tests/test_build.py::test_build_all[pseudoxml]",
+    "tests/test_build.py::test_build_all[singlehtml]",
+    "tests/test_build.py::test_build_all[text]",
+    "tests/test_build.py::test_build_all[xml]",
+    "tests/test_build.py::test_circular_toctree"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 4,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   }
+  ],
   "tests": [
    {
     "test": "tests/test_build_html.py::test_html5_output[index.html-expect142]",
@@ -285,6 +377,216 @@
    "at": "2026-12-07T02:33:13Z",
    "base_tree": "dbbbda13d3d253c0aba6ae2d70b0463b9f91e29b"
   },
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 244,
+    "shared_build": 192
+   },
+   "traditional": {
+    "missed": 244,
+    "shared_build": 192
+   },
+   "testmon": {
+    "missed": 248,
+    "shared_build": 192
+   },
+   "NameRTS": {
+    "missed": 3,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 221,
+    "shared_build": 142
+   }
+  },
+  "holders": {
+   "n": 132,
+   "selected": 132,
+   "examples": [
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build.py::test_build_all[linkcheck]",
+    "tests/test_build.py::test_build_all[pseudoxml]",
+    "tests/test_build.py::test_build_all[singlehtml]",
+    "tests/test_build.py::test_build_all[text]",
+    "tests/test_build.py::test_build_all[xml]",
+    "tests/test_build.py::test_circular_toctree",
+    "tests/test_build.py::test_numbered_circular_toctree"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_build_html_numfig_on",
+    "missed": 60,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_numfig_with_numbered_toctree_warn"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_tocdepth",
+    "missed": 44,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_tocdepth[index.html-expect0]"
+    ]
+   },
+   {
+    "group": "testroot=numfig",
+    "missed": 36,
+    "holders_n": 6,
+    "holders_selected": 6,
+    "holders": [
+     "tests/test_build_html.py::test_numfig_without_numbered_toctree[index.html-expect0]",
+     "tests/test_build_html.py::test_numfig_without_numbered_toctree_warn",
+     "tests/test_build_latex.py::test_numref",
+     "tests/test_build_latex.py::test_numref_with_language_ja",
+     "tests/test_build_latex.py::test_numref_with_prefix1",
+     "tests/test_build_latex.py::test_numref_with_prefix2"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_numfig_format_warn",
+    "missed": 30,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_numfig_with_prefix_warn"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_numfig_depth_2",
+    "missed": 30,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_numfig_with_secnum_depth_warn"
+    ]
+   },
+   {
+    "group": "shared_result=test_intl_basic",
+    "missed": 13,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_intl.py::test_text_emit_warnings"
+    ]
+   },
+   {
+    "group": "testroot=toctree-maxdepth",
+    "missed": 6,
+    "holders_n": 5,
+    "holders_selected": 5,
+    "holders": [
+     "tests/test_build_latex.py::test_latex_toplevel_sectioning_is_None",
+     "tests/test_build_latex.py::test_toctree_maxdepth_manual",
+     "tests/test_build_latex.py::test_toctree_not_found",
+     "tests/test_build_latex.py::test_toctree_with_deeper_maxdepth",
+     "tests/test_build_latex.py::test_toctree_without_maxdepth"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 5,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   },
+   {
+    "group": "testroot=root",
+    "missed": 5,
+    "holders_n": 26,
+    "holders_selected": 26,
+    "holders": [
+     "tests/test_build.py::test_build_all[dirhtml]",
+     "tests/test_build.py::test_build_all[linkcheck]",
+     "tests/test_build.py::test_build_all[pseudoxml]",
+     "tests/test_build.py::test_build_all[singlehtml]",
+     "tests/test_build.py::test_build_all[text]",
+     "tests/test_build.py::test_build_all[xml]",
+     "tests/test_build_gettext.py::test_build_gettext",
+     "tests/test_build_html.py::test_html4_output"
+    ]
+   },
+   {
+    "group": "shared_result=test_environment_toctree_basic",
+    "missed": 4,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_environment_toctree.py::test_process_doc"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_numfig",
+    "missed": 3,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_numfig_disabled_warn"
+    ]
+   },
+   {
+    "group": "testroot=footnotes",
+    "missed": 3,
+    "holders_n": 5,
+    "holders_selected": 5,
+    "holders": [
+     "tests/test_build_epub.py::test_epub_cover",
+     "tests/test_build_latex.py::test_latex_show_urls_footnote_and_substitutions",
+     "tests/test_build_latex.py::test_latex_thebibliography",
+     "tests/test_build_latex.py::test_reference_in_caption_and_codeblock_in_footnote",
+     "tests/test_build_texinfo.py::test_texinfo_footnote"
+    ]
+   },
+   {
+    "group": "shared_result=latex-table",
+    "missed": 2,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_latex.py::test_latex_table_tabulars"
+    ]
+   },
+   {
+    "group": "testroot=latex-table",
+    "missed": 1,
+    "holders_n": 0,
+    "holders_selected": 0,
+    "holders": []
+   },
+   {
+    "group": "testroot=ext-math",
+    "missed": 1,
+    "holders_n": 7,
+    "holders_selected": 7,
+    "holders": [
+     "tests/test_ext_math.py::test_imgmath_numfig_html",
+     "tests/test_ext_math.py::test_math_eqref_format_html",
+     "tests/test_ext_math.py::test_math_number_all_latex",
+     "tests/test_ext_math.py::test_math_number_all_mathjax",
+     "tests/test_ext_math.py::test_mathjax3_config",
+     "tests/test_ext_math.py::test_mathjax_numfig_html",
+     "tests/test_ext_math.py::test_mathjax_options"
+    ]
+   },
+   {
+    "group": "shared_result=test_intl_gettext",
+    "missed": 1,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_intl.py::test_gettext_section"
+    ]
+   }
+  ],
   "tests": [
    {
     "test": "tests/test_build_html.py::test_html5_output[bom.html-expect150]",
@@ -4308,6 +4610,91 @@
    "at": "2026-12-07T02:33:55Z",
    "base_tree": "dbbbda13d3d253c0aba6ae2d70b0463b9f91e29b"
   },
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 21,
+    "shared_build": 21
+   },
+   "traditional": {
+    "missed": 21,
+    "shared_build": 21
+   },
+   "testmon": {
+    "missed": 21,
+    "shared_build": 21
+   },
+   "NameRTS": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 24,
+    "shared_build": 22
+   }
+  },
+  "holders": {
+   "n": 185,
+   "selected": 185,
+   "examples": [
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build.py::test_build_all[linkcheck]",
+    "tests/test_build.py::test_build_all[pseudoxml]",
+    "tests/test_build.py::test_build_all[singlehtml]",
+    "tests/test_build.py::test_build_all[text]",
+    "tests/test_build.py::test_build_all[xml]",
+    "tests/test_build.py::test_circular_toctree",
+    "tests/test_build.py::test_numbered_circular_toctree"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_intl_gettext",
+    "missed": 8,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_intl.py::test_gettext_section"
+    ]
+   },
+   {
+    "group": "shared_result=test_intl_basic",
+    "missed": 7,
+    "holders_n": 4,
+    "holders_selected": 4,
+    "holders": [
+     "tests/test_intl.py::test_html_meta",
+     "tests/test_intl.py::test_text_emit_warnings",
+     "tests/test_intl.py::test_text_references",
+     "tests/test_intl.py::test_xml_footnotes"
+    ]
+   },
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 3,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   },
+   {
+    "group": "shared_result=test_environment_toctree_basic",
+    "missed": 3,
+    "holders_n": 5,
+    "holders_selected": 5,
+    "holders": [
+     "tests/test_environment_toctree.py::test_get_toctree_for",
+     "tests/test_environment_toctree.py::test_get_toctree_for_collapse",
+     "tests/test_environment_toctree.py::test_get_toctree_for_includehidden",
+     "tests/test_environment_toctree.py::test_get_toctree_for_maxdepth",
+     "tests/test_environment_toctree.py::test_process_doc"
+    ]
+   }
+  ],
   "tests": [
    {
     "test": "tests/test_build_html.py::test_html5_output[index.html-expect142]",
@@ -4702,6 +5089,83 @@
    "at": "2026-12-07T02:36:27Z",
    "base_tree": "44d155e8f1697123ade07bfb5cd4213b32b7849e"
   },
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 196,
+    "shared_build": 178
+   },
+   "traditional": {
+    "missed": 196,
+    "shared_build": 178
+   },
+   "testmon": {
+    "missed": 198,
+    "shared_build": 178
+   },
+   "NameRTS": {
+    "missed": 7,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 202,
+    "shared_build": 179
+   }
+  },
+  "holders": {
+   "n": 13,
+   "selected": 13,
+   "examples": [
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build_gettext.py::test_build_gettext",
+    "tests/test_build_html.py::test_html4_output",
+    "tests/test_build_html.py::test_html5_output[images.html-expect0]",
+    "tests/test_build_latex.py::test_writer",
+    "tests/test_build_manpage.py::test_all",
+    "tests/test_build_texinfo.py::test_texinfo",
+    "tests/test_builder.py::test_incremental_reading"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 178,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   },
+   {
+    "group": "testroot=root",
+    "missed": 14,
+    "holders_n": 10,
+    "holders_selected": 10,
+    "holders": [
+     "tests/test_build.py::test_build_all[dirhtml]",
+     "tests/test_build_gettext.py::test_build_gettext",
+     "tests/test_build_html.py::test_html4_output",
+     "tests/test_build_latex.py::test_writer",
+     "tests/test_build_manpage.py::test_all",
+     "tests/test_build_texinfo.py::test_texinfo",
+     "tests/test_builder.py::test_incremental_reading",
+     "tests/test_domain_py.py::test_pyproperty"
+    ]
+   },
+   {
+    "group": "testroot=domain-py",
+    "missed": 4,
+    "holders_n": 2,
+    "holders_selected": 2,
+    "holders": [
+     "tests/test_domain_py.py::test_domain_py_canonical",
+     "tests/test_domain_py.py::test_domain_py_xrefs"
+    ]
+   }
+  ],
   "tests": [
    {
     "test": "tests/test_build.py::test_build_all[linkcheck]",
