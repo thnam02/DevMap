@@ -7,7 +7,8 @@ NameRTS and EkstaP miss the same tests, and whether each missed test fails with 
   b3_missdiag.py cases            the case ids (ValueRTS's "every broken test selected" false)
   b3_missdiag.py run CASE_ID      the missed tests run once on the patched tree (plain pytest, -rfE), under the SWE
                                   environment's lock in tree trees/wmd -> <PROVISO_WORK>/b3missdiag/<case>.json
-  b3_missdiag.py write            results/b3/MISS_DIAGNOSIS_B3.md and results/b3/miss_diagnosis_b3.json"""
+  b3_missdiag.py write            results/b3/MISS_DIAGNOSIS_B3.md and results/b3/miss_diagnosis_b3.json
+  b3_missdiag.py trace CASE PAT STACK TEST...   (section F) the tests traced at the base and after the patch"""
 from __future__ import annotations
 
 import ast
@@ -129,6 +130,128 @@ def run(cid):
         b1.to_parent(tree, fc)
     finally:
         swe_envlock.release()
+
+
+TRACER = '''"""md_trace (b3_missdiag.py trace): a pytest plugin that records, per test and phase, every call into the
+functions of one file (MD_TRACE_PAT), with the process id and, for the functions named in MD_TRACE_STACK, the call
+stack. Read-only: it only writes MD_TRACE_OUT.<pid>.jsonl."""
+import json
+import os
+import sys
+import threading
+
+import pytest
+
+_OUT = os.environ["MD_TRACE_OUT"]
+_PAT = os.environ.get("MD_TRACE_PAT", "")
+_STACK = set(filter(None, os.environ.get("MD_TRACE_STACK", "").split(",")))
+_cur = {"node": None, "phase": "collect/import"}
+_seen = set()
+
+
+def _prof(frame, event, arg):
+    if event != "call":
+        return
+    co = frame.f_code
+    if _PAT not in co.co_filename:
+        return
+    key = (_cur["node"], _cur["phase"], os.getpid(), co.co_name, co.co_firstlineno)
+    if key in _seen:
+        return
+    _seen.add(key)
+    rec = {"node": key[0], "phase": key[1], "pid": key[2], "func": key[3], "line": key[4], "main_pid": _MAIN}
+    if co.co_name in _STACK:
+        st, f = [], frame
+        while f is not None and len(st) < 40:
+            st.append(f"{f.f_code.co_filename.split('site-packages/')[-1]}:{f.f_lineno} {f.f_code.co_name}")
+            f = f.f_back
+        rec["stack"] = st
+    with open(f"{_OUT}.{os.getpid()}.jsonl", "a") as fh:
+        fh.write(json.dumps(rec) + "\\n")
+
+
+_MAIN = os.getpid()
+sys.setprofile(_prof)
+threading.setprofile(_prof)
+
+
+def _phase(item, name):
+    _cur["node"], _cur["phase"] = item.nodeid, name
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_setup(item):
+    _phase(item, "setup")
+    yield
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_call(item):
+    _phase(item, "call")
+    yield
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_teardown(item):
+    _phase(item, "teardown")
+    yield
+'''
+
+
+def trace(cid, tests, pat, stack_funcs):
+    """(user, 2026-12-07, section F) The tests run with md_trace at the base (alone, then with their whole files, as
+    the recording ran them in one session) and after the patch (alone, --tb=long), under the SWE environment's lock in
+    trees/wmd -> <PROVISO_WORK>/b3missdiag/<case>.trace.json. Run by b3_fdiag.sh while the B3 lane is stopped between
+    two cases, on its cores and under its memory cap."""
+    import b1
+    import b1b
+    import pipeline as PL
+    import swe_envlock
+    r = B3.rows()[cid]
+    x, c = case_of(cid)
+    py = b1b.envs_ok()[(r["repo"], r.get("version") or x.get("version"))]
+    B3.STEPS = B3.STEPS or B3.Steps()
+    tdir = os.path.join(OUTD, "tracer")
+    os.makedirs(tdir, exist_ok=True)
+    open(os.path.join(tdir, "md_trace.py"), "w").write(TRACER)
+    out = {"case": cid, "tests": tests, "pattern": pat, "stack_for": stack_funcs, "runs": {},
+           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    swe_envlock.hold(py, wait_busy=True, log=lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True))
+    try:
+        B3.configure(r["repo"], r.get("version") or x.get("version"), py)
+        tree, fc, _ = B3.base_tree(B3.P.load_instances()[r["instance"]], "md")
+        out["base_tree"] = fc
+        e = PL.env(tree, [])
+
+        def go(label, args):
+            base = os.path.join(OUTD, safe(cid) + f".trace-{label}")
+            for f in glob.glob(base + ".*.jsonl"):
+                os.remove(f)
+            env = {**e, "COLUMNS": "300", "MD_TRACE_OUT": base, "MD_TRACE_PAT": pat, "MD_TRACE_STACK": ",".join(stack_funcs),
+                   "PYTHONPATH": tdir + os.pathsep + e.get("PYTHONPATH", "")}
+            t0 = time.time()
+            p = subprocess.run([PL.PY, "-m", "pytest", "-p", "md_trace", "-p", "no:cacheprovider", "-p", "no:randomly",
+                                "-q", "-rfE", "--tb=long", *args], cwd=tree, env=env, capture_output=True, text=True,
+                               timeout=3600)
+            hits = [json.loads(l) for f in sorted(glob.glob(base + ".*.jsonl")) for l in open(f)]
+            out["runs"][label] = {"args": args, "rc": p.returncode, "secs": round(time.time() - t0, 1),
+                                  "hits": [h for h in hits if h["node"] in tests or h.get("stack")],
+                                  "pids": sorted({h["pid"] for h in hits}), "tail": (p.stdout + p.stderr)[-30000:]}
+            print(time.strftime("%H:%M:%S"), cid, label, "rc", p.returncode, len(hits), "calls", flush=True)
+        b1.to_parent(tree, fc)
+        go("base_alone", tests)
+        go("base_files", sorted({t.split("::", 1)[0] for t in tests}))
+
+        def base_text(p_):
+            p_ = os.path.join(tree, p_)
+            return open(p_, errors="surrogateescape").read() if os.path.isfile(p_) else None
+        _, agent = agent_patch(r, x, c, base_text)
+        B3.apply_forward(tree, agent)
+        go("patched_alone", tests)
+        b1.to_parent(tree, fc)
+    finally:
+        swe_envlock.release()
+    json.dump(out, open(os.path.join(OUTD, safe(cid) + ".trace.json"), "w"), indent=1)
 
 
 def junit_messages(path, ids):
@@ -567,6 +690,8 @@ if __name__ == "__main__":
         print("\n".join(r["id"] for r in miss_cases()))
     elif a[0] == "run":
         run(a[1])
+    elif a[0] == "trace":   # trace CASE PATTERN STACK_FUNCS(comma) TEST...
+        trace(a[1], a[4:], a[2], [s for s in a[3].split(",") if s])
     elif a[0] == "write":
         write()
     else:
