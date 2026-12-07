@@ -553,3 +553,12 @@ To use the cores that B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9) leave idle,
   4. A raise restarts the run at its next pair boundary.
 
   For boto3 (2,324 MB) the rule gives no third worker. The B3 lane is started separately, once the JSON's `heldout_third_worker` exists.
+
+WSL stopped by the user at about 13:52Z, 2026-12-07 (`wsl --shutdown`), so the lane-pause test is incomplete. Cut in
+progress: sqlalchemy pair b4e04dc28f8e (marked "partly paused"; its plain run at P ended at 13:25:48Z, about 1,609 s from
+its pair folder, with load1 averaging 3.77 over its plain run, 2.90 to 5.88; no row, so no total), xarray pair
+d6fae2e860f1, and the held-out lane's boto3 pair (not yet at its boundary; `heldout.paused` absent). B3 was paused
+between cases (since 13:06:20Z), so no B3 case was cut. The test pair never started. Left on disk on purpose, to be
+handled before the lanes restart: `overnight/b1-pause-sqlalchemy` (holds sqlalchemy before its next pair),
+`overnight/b3.pause` (B3 waits) and `boto3/b1-stop-boto3` (the held-out lane stops at its next boundary). The test script
+`b1_lanepause_test.sh` (tmux b1test) does not survive the shutdown. Host sampler `hvsample.ps1` stopped at the same time.
