@@ -240,6 +240,102 @@ def shared_build_tests(r, test_files):
     return tests
 
 
+def git_show_at(repo, commit, path):
+    """A file at any commit, from any of the repository's B3 or B1b trees."""
+    for t in sorted(glob.glob(os.path.join(W, f"b3-{repo}", "trees", "w*")) +
+                    glob.glob(os.path.join(W, f"b1b-{repo}", "trees", "*"))):
+        p = subprocess.run(["git", "-C", t, "show", f"{commit}:{path}"], capture_output=True)
+        if p.returncode == 0:
+            return p.stdout.decode("utf-8", errors="surrogateescape")
+    return None
+
+
+def sphinx_marks(text, f):
+    """{test function id (file::[Class::]name): (shared_result key or None, testroot, builder)} from the
+    @pytest.mark.sphinx(...) and @pytest.mark.test_params(shared_result=...) markers (function, class or module
+    pytestmark). sphinx/testing/fixtures.py app_params: srcdir = sphinx_test_tempdir / (shared_result or testroot)."""
+    try:
+        mod = ast.parse(text)
+    except SyntaxError:
+        return {}
+
+    def read(decos, cur):
+        shared, root, builder = cur
+        for d in decos:
+            if not isinstance(d, ast.Call):
+                continue
+            name = ast.unparse(d.func)
+            kw = {k.arg: k.value for k in d.keywords if k.arg}
+            if name.endswith("mark.test_params") and "shared_result" in kw:
+                v = kw["shared_result"]
+                shared = v.value if isinstance(v, ast.Constant) else ast.unparse(v)
+            elif name.endswith("mark.sphinx"):
+                if d.args and isinstance(d.args[0], ast.Constant):
+                    builder = d.args[0].value
+                if isinstance(kw.get("buildername"), ast.Constant):
+                    builder = kw["buildername"].value
+                if isinstance(kw.get("testroot"), ast.Constant):
+                    root = kw["testroot"].value
+        return shared, root, builder
+    mod_decos = []
+    for n in mod.body:
+        if isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "pytestmark" for t in n.targets):
+            mod_decos = n.value.elts if isinstance(n.value, (ast.List, ast.Tuple)) else [n.value]
+    base = read(mod_decos, (None, "root", "html"))
+    out = {}
+    for n in mod.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test"):
+            out[f"{f}::{n.name}"] = read(n.decorator_list, base)
+        elif isinstance(n, ast.ClassDef):
+            cb = read(n.decorator_list, base)
+            for m in n.body:
+                if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith("test"):
+                    out[f"{f}::{n.name}::{m.name}"] = read(m.decorator_list, cb)
+    return out
+
+
+def marks_for(repo, commit, tests):
+    out = {}
+    for f in sorted({t.split("::", 1)[0] for t in tests}):
+        text = git_show_at(repo, commit, f)
+        if text:
+            out.update(sphinx_marks(text, f))
+    return out
+
+
+def group_of(marks, test):
+    """The session tmp directory the test's app builds in: one per shared_result key, else one per testroot."""
+    m = marks.get(test.split("[", 1)[0])
+    if m is None:
+        return None
+    return f"shared_result={m[0]}" if m[0] else f"testroot={m[1]}"
+
+
+def app_tests(cov):
+    """Tests whose record links sphinx's app or make_app fixture (they build in a reused session tmp directory)."""
+    return {t for t, v in cov.items() if not t.startswith("__") and
+            any(k.startswith(("::app@", "::make_app@")) for k in (v.get("fx") or []))}
+
+
+def exposure():
+    """(user, 2026-12-07) Per sphinx version, B3 and B1b: tests in the instance's saved map, tests that build through
+    the app/make_app fixtures, and tests marked shared_result (by function, from the markers at the base commit)."""
+    meta = B3.P.load_instances()
+    rows = []
+    for kind, pat in (("B3", f"b3-sphinx-doc__sphinx/b3/*/covmap.json"), ("B1b", f"b1b-sphinx-doc__sphinx/b1b/*/covmap.json")):
+        for p in sorted(glob.glob(os.path.join(W, pat))):
+            inst = os.path.basename(os.path.dirname(p))
+            if inst not in meta:
+                continue
+            cov = json.load(open(p))
+            tests = [t for t in cov if not t.startswith("__")]
+            marks = marks_for("sphinx-doc__sphinx", meta[inst]["base_commit"], tests)
+            shared = [t for t in tests if (marks.get(t.split("[", 1)[0]) or (None,))[0]]
+            rows.append({"kind": kind, "instance": inst, "version": meta[inst].get("version"), "tests": len(tests),
+                         "app": len(app_tests(cov)), "shared": len(shared)})
+    return rows
+
+
 def link(cov, test, funcs, fixtures):
     """How the test's saved record relates to the changed functions."""
     e = cov.get(test)
@@ -308,6 +404,22 @@ def diagnose(r):
         dyn = json.load(open(pth))
     others = {t: set(A["tools"].get(t, {}).get("missed") or []) for t in TOOLS if t != "proviso"}
     sel = json.load(open(os.path.join(d, "A_selections.json"))).get("proviso") or []
+    # (user, 2026-12-07) every tool's misses, and how many of them are shared-build tests
+    tm = {t: A["tools"].get(t, {}).get("missed") for t in TOOLS}
+    sb_all = shared_build_tests(r, sorted({m.split("::", 1)[0] for v in tm.values() for m in (v or [])}))
+    per_tool = {LABEL[t]: (None if v is None else {"missed": len(v), "shared_build": sum(1 for m in v if m.split("[", 1)[0] in sb_all)})
+                for t, v in tm.items()}
+    # which tests' own records hold a changed function, and for sphinx the build directory they share with the misses
+    fl = {(p, l) for p, l, q in funcs}
+    hold = sorted(t for t, v in cov.items() if not t.startswith("__") and fl & {tuple(x) for x in (v.get("funcs") or [])})
+    sel_set = set(sel)
+    groups = []
+    if r["repo"] == "sphinx-doc__sphinx":
+        marks = marks_for(r["repo"], r["base_commit_tree"], list(missed) + hold)
+        for g, n in collections.Counter(group_of(marks, t) for t in missed).most_common():
+            hs = [t for t in hold if group_of(marks, t) == g]
+            groups.append({"group": g, "missed": n, "holders_n": len(hs), "holders_selected": sum(1 for h in hs if h in sel_set),
+                           "holders": hs[:8]})
     per = []
     for t in missed:
         (af, an), (bf, bn) = reruns(d, t)
@@ -327,7 +439,9 @@ def diagnose(r):
             "patch": agent, "changed_functions": [f"{p}:{l} {q}" for p, l, q in funcs], "module_level": module_level,
             "flaky_after_patch": A.get("flaky") or [], "flaky_at_base": A.get("flaky_at_base") or [],
             "other_tools": {LABEL[k]: {"missed_same": len(v & set(missed)), "missed_total": len(v)} for k, v in others.items()},
-            "run": {k: dyn.get(k) for k in ("rc", "secs", "at", "base_tree")} if dyn else None, "tests": per}
+            "run": {k: dyn.get(k) for k in ("rc", "secs", "at", "base_tree")} if dyn else None,
+            "per_tool": per_tool, "holders": {"n": len(hold), "selected": sum(1 for h in hold if h in sel_set),
+                                              "examples": hold[:8]}, "groups": groups, "tests": per}
 
 
 def write():
@@ -351,6 +465,45 @@ def write():
         o = x["other_tools"]
         L.append(f"| {x['case']} | {'yes' if x['counted'] else 'no'} | {x['broken']} | {x['missed']} | " +
                  " / ".join(f"{o[k]['missed_same']}" for k in ("traditional", "testmon", "NameRTS", "EkstaP", "TDAD")) + " |")
+    TL = ("ValueRTS", "traditional", "testmon", "NameRTS", "EkstaP")
+    L += ["", "### Broken tests each tool missed, and how many of them are shared-build tests", "",
+          "Each cell: missed / of which shared-build (sphinx `@pytest.mark.test_params(shared_result=...)`), of the case's "
+          "broken tests. \"-\": the tool did not run (its error is in the row).", "",
+          "| Case | Broken | " + " | ".join(TL) + " |", "|---|---|" + "---|" * len(TL)]
+    for x in res:
+        pt = x["per_tool"]
+        L.append(f"| {x['case']} | {x['broken']} | " + " | ".join(
+            "-" if pt.get(k) is None else f"{pt[k]['missed']} / {pt[k]['shared_build']}" for k in TL) + " |")
+    ex = exposure()
+    if ex:
+        L += ["", "### How exposed sphinx is: tests that build in a reused directory, per version", "",
+              "Per sphinx version of B3 and B1b (one line per version; the instances' saved maps): *tests*, tests in the "
+              "map; *app*, tests whose record links sphinx's `app` or `make_app` fixture (they build in "
+              "`sphinx_test_tempdir/<testroot>`, which later tests of the session reuse with its `_build`); *shared*, "
+              "tests marked `shared_result` (they also skip the build when the output directory has files). Ranges "
+              "over the version's instances.", "",
+              "| Kind | Version | Instances | Tests | App (share) | Shared build (share) |", "|---|---|---|---|---|---|"]
+        for kind in ("B3", "B1b"):
+            byv = collections.defaultdict(list)
+            for e in ex:
+                if e["kind"] == kind:
+                    byv[e["version"]].append(e)
+            for v in sorted(byv, key=lambda s: tuple(int(p) for p in s.split("."))):
+                es = byv[v]
+
+                def rng(vals, fmt="{}"):
+                    lo, hi = min(vals), max(vals)
+                    return fmt.format(lo) if lo == hi else fmt.format(lo) + "-" + fmt.format(hi)
+                L.append(f"| {kind} | {v} | {len(es)} | {rng([e['tests'] for e in es])} | "
+                         f"{rng([e['app'] for e in es])} ({rng([round(100 * e['app'] / e['tests']) for e in es], '{}%')}) | "
+                         f"{rng([e['shared'] for e in es])} ({rng([round(100 * e['shared'] / e['tests']) for e in es], '{}%')}) |")
+            al = [e for e in ex if e["kind"] == kind]
+            if al:
+                T = sum(e["tests"] for e in al)
+                L.append(f"| {kind} | all | {len(al)} | {T} | {sum(e['app'] for e in al)} "
+                         f"({round(100 * sum(e['app'] for e in al) / T)}%) | {sum(e['shared'] for e in al)} "
+                         f"({round(100 * sum(e['shared'] for e in al) / T)}%) |")
+        json.dump(ex, open(os.path.join(B3.OUT, "sphinx_exposure.json"), "w"), indent=1)
     for x in res:
         L += ["", f"## {x['case']}", "",
               f"- **Case.** {x['instance']}, submission `{x['submission']}`; {'counted' if x['counted'] else 'not counted (inclusion rule)'}. "
@@ -374,6 +527,13 @@ def write():
         L.append(f"- **Shared builds:** {sb} of {x['missed']} missed tests are sphinx shared-result tests "
                  f"(`shared_result`: the build runs once, in the first test that uses it). For {sib} of {x['missed']}, ValueRTS "
                  "selected another parametrisation of the same test function.")
+        h = x["holders"]
+        L.append(f"- **Tests whose own record holds a changed function:** {h['n']}, of which ValueRTS selected {h['selected']}"
+                 + (" (e.g. " + ", ".join(f"`{t}`" for t in h["examples"][:4]) + ")" if h["examples"] else "") + ".")
+        for g in x["groups"]:
+            L.append(f"  - {g['missed']} missed tests build in `{g['group']}`; tests of that directory whose record holds the "
+                     f"change: {g['holders_n']} (selected {g['holders_selected']})"
+                     + (": " + ", ".join(f"`{t}`" for t in g["holders"][:3]) if g["holders"] else "") + ".")
         L.append("- **Other tools** (same missed tests / their own misses): " + "; ".join(
             f"{k} {v['missed_same']} / {v['missed_total']}" for k, v in x["other_tools"].items()) + ".")
         pa = collections.Counter(t["after_patch_alone"] for t in tests)
