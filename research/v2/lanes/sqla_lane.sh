@@ -12,6 +12,9 @@
 #   Each row: a "B1 SQLALCHEMY PAIR" line in overnight.log (its time, the worker's RSS at its start). The first pair on
 #   a fresh worker under this rule is set against 8,209 and 8,231 s ("B1 SQLALCHEMY FRESH WORKER"); if it runs past
 #   11,000 s, MemAvailable, swap and each lane's memory are written at that moment, and again at its row.
+# Suite limit (user, 2026-12-07, later): from the pair after b4e04dc28f8e on, each relaunch runs at 3600 s from the start
+#   (PROVISO_TEST_TIMEOUT=3600, rows marked suite_limit_s); such rows are not rerun. The earlier pairs that hit 1800 s
+#   stay in the rerun queue below.
 # Limit reruns (user, 2026-12-07): after the 50 pairs, each pair in which a suite run hit 1800 s is rerun once, whole, at
 #   3600 s (the existing rule: research/v2/b1_limit_rerun.py via b1_limit_rerun.sh), one pair per process (a fresh
 #   worker), one at a time, in unit b1 on CPUs 0-5 with 4 recording processes, before sqla.done, so everything that
@@ -64,7 +67,7 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], "rows.w*.jsonl"))):
         if not l.strip():
             continue
         r = json.loads(l)
-        if "limit_rerun" in r or not str(r.get("format", "")).endswith("/2.5.1"):
+        if "limit_rerun" in r or r.get("suite_limit_s", 0) >= 3600 or not str(r.get("format", "")).endswith("/2.5.1"):
             continue
         if (r.get("status") == "skip" and "timed out" in (r.get("why") or "")) or \
            (r.get("status") == "error" and str(r.get("error", "")).startswith("TimeoutExpired")) or \
@@ -197,7 +200,8 @@ while true; do
   touch $MARK; rows_at_launch=$(rows)
   rm -f $STOP
   systemctl --user reset-failed b1 2>/dev/null
-  tmux new-session -d -s sqlalane$nrs "bash $B/capped.sh b1 $BL /usr/bin/taskset -c 0-5 /usr/bin/env B1_WORKERS_sqlalchemy=1 PW_sqlalchemy=4 B1_VER=2.5.1 /bin/bash $B/b1run_v25.sh 50 sqlalchemy"
+  # (user, 2026-12-07) 3600 s from the start for every suite run of every tool, rows marked suite_limit_s (sqlalchemy only)
+  tmux new-session -d -s sqlalane$nrs "bash $B/capped.sh b1 $BL /usr/bin/taskset -c 0-5 /usr/bin/env B1_WORKERS_sqlalchemy=1 PW_sqlalchemy=4 B1_VER=2.5.1 PROVISO_TEST_TIMEOUT=3600 B1_MARK_SUITE_LIMIT=1 /bin/bash $B/b1run_v25.sh 50 sqlalchemy"
   log "restart $nrs (every-pair rule): worker stopped after row $rows_at_launch ($lpair; last reading $lr MB, unit b1 $lu MB, $la MB without page cache); lane relaunched (tmux sqlalane$nrs)"
   np=""; r2=0; u2=0; w2=""
   for k in $(seq 1 600); do   # up to 20 min for the fresh worker to start its first pair
