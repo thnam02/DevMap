@@ -1,6 +1,6 @@
 # B3: cases where ValueRTS did not select every broken test
 
-Written 2026-12-07 02:38Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+Written 2026-12-07 03:16Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
 
 
 ## Summary (2026-12-07)
@@ -22,10 +22,8 @@ order-dependent at the base: every missed test passes with its file run alone at
     helpers.
   - The tests that are not marked shared look the same. Example: `tests/test_build.py::test_build_all[text]` (sphinx-9698)
     has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
-    Likely mechanism, not yet confirmed by a fresh recording: the test root's source tree and its pickled environment
-    are shared between the tests of a session, so the documents are read, and the changed directive code runs, only
-    in the first build. After the patch that first build fails, nothing is cached, and every later test reads the
-    documents again and fails.
+    The test root's source tree and its pickled environment are shared between the tests of a session, so the
+    documents are read, and the changed directive code runs, only in the first build (lines below).
   - Failure messages:
     - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
       `_('%s property') % (attrname, clsname)`.
@@ -44,7 +42,126 @@ order-dependent at the base: every missed test passes with its file run alone at
 - **Other tools.** Traditional and testmon miss the same tests in every case where ValueRTS misses many (sphinx-9698
   196 and 194, cortexa 244 and 244, glm-4.6 21 and 21). They also record per test, so they see the same missing link.
   In the blackboxai case they miss none. NameRTS misses 0-3 of them, EkstaP none (it selects the whole suite in these
-  cases), and TDAD most.
+  cases), and TDAD most. Per case and tool, with the shared-build tests among the misses: the table "Broken tests each
+  tool missed" below.
+
+**The mechanism in sphinx's test code (2026-12-07).**
+Line numbers are for sphinx 4.3 (sphinx-9698's base c44c295); sphinx 5.2 (sphinx-10673's base 6366162) has the same
+code, with its line numbers in brackets.
+
+1. One build directory per session.
+   - `sphinx/testing/fixtures.py` `app_params`, line 103 [90]:
+     `kwargs['srcdir'] = srcdir = sphinx_test_tempdir / kwargs.get('srcdir', testroot)`.
+   - `sphinx_test_tempdir` (lines 232-238 [217]) is session-scoped: pytest's base temporary directory.
+   - The test root is copied there only if that directory does not exist yet (lines 106-108 [93-95]).
+   - So every test with the same test root uses the same directory for the whole session. Its build directory is
+     `_build` (`sphinx/testing/util.py` lines 113-120 [115-120]: `builddir = srcdir / '_build'`,
+     `doctreedir = builddir.joinpath('doctrees')`).
+2. shared_result tests share one directory per key and skip the build.
+   - Tests marked `@pytest.mark.test_params(shared_result=KEY)` get `srcdir = KEY` instead of the test root
+     (fixtures.py lines 92-98 [79-83]).
+   - `make_app` wraps their app in `SphinxTestAppWrapperForSkipBuilding` (lines 195-196 [179-180]). Its `build()` runs
+     only `if not self.app.outdir.listdir()` (util.py lines 170-173 [171-172]).
+   - So the first test of a key builds, and the others read the HTML it wrote.
+   - `SharedResult` (fixtures.py lines 43-62 [35]) also replays the first test's status and warning text. Its cache is
+     cleared once per module (lines 210-212 [195-196]).
+3. Tests without shared_result still reuse the first build's environment.
+   - Sphinx loads the pickled environment from `_build/doctrees/environment.pickle` (`sphinx/application.py`
+     `_init_env`, lines 300-309).
+   - A later build reads only the documents that are outdated (`sphinx/builders/__init__.py` `read`, line 375:
+     `added, changed, removed = self.env.get_outdated_files(updated)`).
+   - So the reading phase runs only in the first build of a test root in the session. That phase includes the
+     directives: the changed `PyProperty.get_index_text` and `TocTree.parse_content`. Example:
+     `test_build_all[dirhtml]` has the changed function in its record, while `test_build_all[text]` does not.
+4. Which test's record holds the change.
+   - Each case's section below lists, per build directory of the missed tests, the tests of that directory whose own
+     record holds a changed function.
+   - For 14 of the 16 shared_result keys with missed tests, one test holds it: the first one that built. The other
+     two (glm-4.6's `test_intl_basic` and `test_environment_toctree_basic`) have 4 and 5. Examples:
+     - `test_build_html.py::test_html5_output[images.html-expect0]` for `test_build_html_output`;
+     - `test_numfig_with_numbered_toctree_warn` for `test_build_html_numfig_on`;
+     - `test_intl.py::test_text_emit_warnings` for `test_intl_basic`.
+   - ValueRTS selected every one of them. The later tests of the same key or test root have records of 4-6 assertion
+     helpers.
+   - The first test's own assertions do not always fail: in 9 of the 16 groups every test that holds the change
+     passes after the patch.
+     - Example: cortexa's `test_html5_output[images.html-expect0]` checks `images.html`, which the patch does not
+       change. The later tests check other pages of the same build (caption numbers in `foo.html` and `bar.html`), and
+       those fail.
+     - So in sphinx-10673 the broken output is written in one test and found in others.
+     - In sphinx-9698 the build itself raises (`TypeError`), so the first test fails too. Nothing is cached, and the
+       later tests fail in their own builds.
+   - Run alone after the patch, a later test builds for itself and fails: every missed test failed with only the
+     missed tests run (table "The missed tests alone after the patch" in each case), except pylint-6358's two.
+
+**Could the "always select" marking or another existing ValueRTS rule have applied? No** (answer only; the tool is
+not changed).
+- **Always select.** The recorder marks a test always selected only when its own recording cannot see what ran:
+  - a subprocess that can run the project's code;
+  - a multiprocessing or forked worker whose record cannot be merged, or that outlives its test;
+  - a recording that timed out or crashed (`covplugin.py` lines 58, 355, 369, 442, 453, 649; `record.py` line 118).
+
+  The shared-build tests run in-process and are recorded normally. Their records are complete for what ran in them,
+  and the build did not run in them.
+- **The fixture rule.** A test is linked to its fixtures' records. The build is not done in a fixture: `app` only
+  creates the application, and the test calls `app.build()`. `app`'s record is per test, so it holds no build either.
+- **The data-file rule** (v2.3, `impact._data_readers`). It links tests to the files they open, but only files in the
+  project tree. The reused output and the pickled environment live in pytest's temporary directory. Besides, the
+  changed files are `.py` files, which go through the coverage rules and not the data rule.
+- **The import-state rule.** It covers import-time values. The changed code here is function bodies.
+- So no existing rule links the later tests to the change. NameRTS (by name) and EkstaP (by file, here the whole
+  suite) select them.
+
+**How exposed sphinx is** (table "How exposed sphinx is" below, from every sphinx instance's saved map, B3 13
+instances and B1b 85):
+- In every version, 74-76% of the tests build through the `app` or `make_app` fixture, and so reuse the session's
+  directory per test root.
+- 24-33% are marked shared_result: 481-485 tests, which skip the build whenever the output exists.
+- Pooled: B3 has 17,169 app tests (75%) and 6,297 shared-build tests (28%) of 22,744 tests over its instances. B1b
+  has 110,396 (75%) and 41,093 (28%) of 146,538.
+- A change to code that runs only while sphinx reads or builds documents is linked only to the first test of each
+  test root or key. Every other test that checks that output depends on the first one's build.
+
+**The other repositories: a cache shared between tests in the same way?**
+This is a scan of the test helpers (conftest files, testing utilities, `tests/__init__.py`) at one commit per
+repository, read-only, 2026-12-07. Other versions may differ. The commits: flask f736514, xarray 83b8ff0, pylint
+ece593c, pytest 535a415, seaborn d47a3aa, sympy 6673d94.
+
+None has sphinx's mechanism of a skip-if-built wrapper or build output reused on disk.
+
+- **sympy: yes, the closest.** The cache is in memory, per test file.
+  - `sympy/series/tests/test_fourier.py:16` puts `@lru_cache()` on `_get_examples()`, which calls `fourier_series`
+    three times. Several tests of the file use it (`test_FourierSeries` and the operations tests), so a change in
+    `sympy/series/fourier.py` runs only in the first of them.
+  - More broadly, sympy's `@cacheit` (`sympy/core/cache.py`, an `lru_cache` wrapper) is on functions in 45 package
+    files. The module-scoped autouse fixture `file_clear_cache` (`sympy/conftest.py:62-64`) clears it once per test
+    file. So within a file, a cached function body runs only in the first test that calls it with the same
+    arguments, and only that test's record holds it.
+  - Sympy has no B3 rows yet (its measurement waits for your go), and B1b's sympy results are in B1b's report.
+- **pylint: partly.**
+  - `pylint/testutils/global_test_linter.py:20` creates `linter = create_test_linter()` at import time, shared by
+    `tests/test_func.py` and `tests/checkers/unittest_variables.py`.
+    - The linter's and checkers' constructors run once, while the first of those test modules is imported.
+    - ValueRTS links that module import's record (`<import>@file`) to that module's tests only, not to the other
+      module's.
+  - `lru_cache` on node-keyed helpers (`pylint/checkers/utils.py`: `safe_infer`, `infer_all`) is never cleared, so
+    results for nodes shared across tests (astroid's module cache, the standard library) are computed only the first
+    time.
+  - pylint-6358's miss is a different mechanism (a crashed run's messages kept in the shared linter, above). It is
+    of the same family: state that one test leaves for the next.
+- **xarray: partly, minor.** `xarray/backends/plugins.py:96` puts `functools.lru_cache(maxsize=1)` on
+  `list_engines()` for the whole session. A change in the backend-plugin discovery (`build_engines`, `sort_backends`)
+  runs only in the first test that opens a file. `core/formatting_html.py:16` caches the static files.
+- **pytest: no.** `testing/code/test_source.py:78,110` build `Source(...)` once per class in `setup_class`. That is
+  covered by the fixture rule (next point). The outer pytest is itself project code, so its collection and hook code
+  runs outside every test. That is a known property of pytest as a subject, not a cache.
+- **seaborn: no.** The only shared values are a class attribute palette in `tests/test_matrix.py:741`, computed at
+  import.
+- **flask: no.** The `test_apps` fixture even removes the modules a test imported.
+- **Covered by the fixture rule, so not this problem.** Module-, session- and class-scoped pytest fixtures (pylint 13,
+  pytest 9, seaborn 2, sympy 2, flask 1, xarray 1) are recorded in their own records and linked to every test that
+  uses them. Pytest turns `setup_module`/`setup_class` into hidden autouse fixtures, so those are recorded the same
+  way. sphinx's saved map has them, e.g. `tests/test_api_translator.py::setup_module`.
 
 **Why the miss watcher and the morning report said that no tool missed a test.**
 - misswatch.sh read only B1 and B1b rows; B3 rows were never read. The morning report took its line from
@@ -68,6 +185,47 @@ The base tree that the order-dependence check builds differs from the rows' base
 | sphinx-doc__sphinx-10673::verified/20250410_cortexa | yes | 279 | 244 | 244 / 244 / 2 / 0 / 190 |
 | sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | yes | 35 | 21 | 21 / 21 / 0 / 0 / 18 |
 | sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b | yes | 209 | 196 | 196 / 194 / 3 / 0 / 192 |
+
+### Broken tests each tool missed, and how many of them are shared-build tests
+
+Each cell: missed / of which shared-build (sphinx `@pytest.mark.test_params(shared_result=...)`), of the case's broken tests. "-": the tool did not run (its error is in the row).
+
+| Case | Broken | ValueRTS | traditional | testmon | NameRTS | EkstaP |
+|---|---|---|---|---|---|---|
+| pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | 51 | 2 / 0 | 2 / 0 | 3 / 0 | 1 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | 17 | 4 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10673::verified/20250410_cortexa | 279 | 244 / 192 | 244 / 192 | 248 / 192 | 3 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | 35 | 21 / 21 | 21 / 21 | 21 / 21 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b | 209 | 196 / 178 | 196 / 178 | 198 / 178 | 7 / 0 | 0 / 0 |
+
+### How exposed sphinx is: tests that build in a reused directory, per version
+
+Per sphinx version of B3 and B1b (one line per version; the instances' saved maps): *tests*, tests in the map; *app*, tests whose record links sphinx's `app` or `make_app` fixture (they build in `sphinx_test_tempdir/<testroot>`, which later tests of the session reuse with its `_build`); *shared*, tests marked `shared_result` (they also skip the build when the output directory has files). Ranges over the version's instances.
+
+| Kind | Version | Instances | Tests | App (share) | Shared build (share) |
+|---|---|---|---|---|---|
+| B3 | 4.2 | 1 | 1675 | 1274 (76%) | 484 (29%) |
+| B3 | 4.3 | 6 | 1681-1686 | 1280-1283 (76%) | 484 (29%) |
+| B3 | 4.4 | 1 | 1747 | 1313 (75%) | 484 (28%) |
+| B3 | 5.0 | 1 | 1761 | 1323 (75%) | 485 (28%) |
+| B3 | 5.1 | 1 | 1758 | 1321 (75%) | 485 (28%) |
+| B3 | 5.2 | 1 | 1816 | 1342 (74%) | 485 (27%) |
+| B3 | 7.1 | 1 | 1858 | 1407 (76%) | 485 (26%) |
+| B3 | 7.2 | 1 | 2028 | 1502 (74%) | 485 (24%) |
+| B3 | all | 13 | 22744 | 17169 (75%) | 6297 (28%) |
+| B1b | 3.5 | 18 | 1580-1610 | 1192-1220 (75%-76%) | 481-484 (30%) |
+| B1b | 4.0 | 5 | 1478-1598 | 1119-1210 (75%-76%) | 481 (30%-33%) |
+| B1b | 4.2 | 3 | 1675-1677 | 1274-1276 (76%) | 484 (29%) |
+| B1b | 4.3 | 12 | 1681-1688 | 1280-1285 (76%) | 484 (29%) |
+| B1b | 4.4 | 7 | 1735-1747 | 1302-1313 (75%) | 484 (28%) |
+| B1b | 5.0 | 16 | 1743-1767 | 1309-1326 (75%) | 467-485 (27%-28%) |
+| B1b | 5.1 | 5 | 1758-1769 | 1321-1328 (75%) | 485 (27%-28%) |
+| B1b | 5.2 | 4 | 1813-1817 | 1339-1343 (74%) | 485 (27%) |
+| B1b | 5.3 | 1 | 1820 | 1346 (74%) | 485 (27%) |
+| B1b | 6.2 | 3 | 1822-1827 | 1353-1359 (74%-75%) | 485 (27%) |
+| B1b | 7.1 | 5 | 1856-1890 | 1405-1439 (76%) | 485 (26%) |
+| B1b | 7.2 | 6 | 1892-2029 | 1436-1503 (74%-76%) | 485 (24%-26%) |
+| B1b | all | 85 | 146538 | 110396 (75%) | 41093 (28%) |
 
 ## pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o
 
@@ -147,6 +305,7 @@ index 000000000..c0f50e183
   - 1 x its record (99 functions, ok True) and its fixtures' records have none of the changed functions
   - 1 x its record (100 functions, ok True) and its fixtures' records have none of the changed functions
 - **Shared builds:** 0 of 2 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 2 of 2, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 755, of which ValueRTS selected 755 (e.g. `tests/checkers/unittest_similar.py::test_get_map_data`, `tests/checkers/unittest_similar.py::test_help`, `tests/checkers/unittest_similar.py::test_ignore_comments`, `tests/checkers/unittest_similar.py::test_ignore_docstrings`).
 - **Other tools** (same missed tests / their own misses): traditional 2 / 2; testmon 2 / 3; NameRTS 0 / 1; EkstaP 0 / 0; TDAD 2 / 38.
 - **The missed tests alone after the patch** (only the missed tests run): passes alone; fails with the rest of its file 2.
 - **File alone at the base:** passes alone 2 ("fails alone" = order-dependent).
@@ -252,6 +411,8 @@ index 1a1dd755f..ce75bae08 100644
 - **The missed tests' records in the saved map:**
   - 4 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
 - **Shared builds:** 4 of 4 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 4 of 4, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 433, of which ValueRTS selected 433 (e.g. `tests/test_application.py::test_instantiation`, `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`).
+  - 4 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
 - **Other tools** (same missed tests / their own misses): traditional 0 / 0; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 4 / 15.
 - **The missed tests alone after the patch** (only the missed tests run): fails alone 4.
 - **File alone at the base:** passes alone 4 ("fails alone" = order-dependent).
@@ -330,6 +491,23 @@ diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
   - 3 x its record (199 functions, ok True) and its fixtures' records have none of the changed functions
   - 3 x its record (6 functions, ok True) and its fixtures' records have none of the changed functions
 - **Shared builds:** 192 of 244 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 61 of 244, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 132, of which ValueRTS selected 132 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 60 missed tests build in `shared_result=test_build_html_numfig_on`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_numfig_with_numbered_toctree_warn`.
+  - 44 missed tests build in `shared_result=test_build_html_tocdepth`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_tocdepth[index.html-expect0]`.
+  - 36 missed tests build in `testroot=numfig`; tests of that directory whose record holds the change: 6 (selected 6): `tests/test_build_html.py::test_numfig_without_numbered_toctree[index.html-expect0]`, `tests/test_build_html.py::test_numfig_without_numbered_toctree_warn`, `tests/test_build_latex.py::test_numref`.
+  - 30 missed tests build in `shared_result=test_build_html_numfig_format_warn`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_numfig_with_prefix_warn`.
+  - 30 missed tests build in `shared_result=test_build_html_numfig_depth_2`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_numfig_with_secnum_depth_warn`.
+  - 13 missed tests build in `shared_result=test_intl_basic`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_text_emit_warnings`.
+  - 6 missed tests build in `testroot=toctree-maxdepth`; tests of that directory whose record holds the change: 5 (selected 5): `tests/test_build_latex.py::test_latex_toplevel_sectioning_is_None`, `tests/test_build_latex.py::test_toctree_maxdepth_manual`, `tests/test_build_latex.py::test_toctree_not_found`.
+  - 5 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 5 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 26 (selected 26): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`.
+  - 4 missed tests build in `shared_result=test_environment_toctree_basic`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_environment_toctree.py::test_process_doc`.
+  - 3 missed tests build in `shared_result=test_build_html_numfig`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_numfig_disabled_warn`.
+  - 3 missed tests build in `testroot=footnotes`; tests of that directory whose record holds the change: 5 (selected 5): `tests/test_build_epub.py::test_epub_cover`, `tests/test_build_latex.py::test_latex_show_urls_footnote_and_substitutions`, `tests/test_build_latex.py::test_latex_thebibliography`.
+  - 2 missed tests build in `shared_result=latex-table`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_latex.py::test_latex_table_tabulars`.
+  - 1 missed tests build in `testroot=latex-table`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `testroot=ext-math`; tests of that directory whose record holds the change: 7 (selected 7): `tests/test_ext_math.py::test_imgmath_numfig_html`, `tests/test_ext_math.py::test_math_eqref_format_html`, `tests/test_ext_math.py::test_math_number_all_latex`.
+  - 1 missed tests build in `shared_result=test_intl_gettext`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_gettext_section`.
 - **Other tools** (same missed tests / their own misses): traditional 244 / 244; testmon 244 / 248; NameRTS 2 / 3; EkstaP 0 / 0; TDAD 190 / 221.
 - **The missed tests alone after the patch** (only the missed tests run): fails alone 244.
 - **File alone at the base:** passes alone 244 ("fails alone" = order-dependent).
@@ -394,6 +572,11 @@ index 9678e3c7c..3b9e3b174 100644
   - 1 x its record (18 functions, ok True) and its fixtures' records have none of the changed functions
   - 1 x its record (9 functions, ok True) and its fixtures' records have none of the changed functions
 - **Shared builds:** 21 of 21 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 3 of 21, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 185, of which ValueRTS selected 185 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 8 missed tests build in `shared_result=test_intl_gettext`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_gettext_section`.
+  - 7 missed tests build in `shared_result=test_intl_basic`; tests of that directory whose record holds the change: 4 (selected 4): `tests/test_intl.py::test_html_meta`, `tests/test_intl.py::test_text_emit_warnings`, `tests/test_intl.py::test_text_references`.
+  - 3 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 3 missed tests build in `shared_result=test_environment_toctree_basic`; tests of that directory whose record holds the change: 5 (selected 5): `tests/test_environment_toctree.py::test_get_toctree_for`, `tests/test_environment_toctree.py::test_get_toctree_for_collapse`, `tests/test_environment_toctree.py::test_get_toctree_for_includehidden`.
 - **Other tools** (same missed tests / their own misses): traditional 21 / 21; testmon 21 / 21; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 18 / 24.
 - **The missed tests alone after the patch** (only the missed tests run): fails alone 21.
 - **File alone at the base:** passes alone 21 ("fails alone" = order-dependent).
@@ -456,6 +639,10 @@ index cd02eaa..b9cace7 100644
   - 1 x its record (736 functions, ok True) and its fixtures' records have none of the changed functions
   - 1 x its record (726 functions, ok True) and its fixtures' records have none of the changed functions
 - **Shared builds:** 178 of 196 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 182 of 196, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 13, of which ValueRTS selected 13 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_html4_output`, `tests/test_build_html.py::test_html5_output[images.html-expect0]`).
+  - 178 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 14 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 10 (selected 10): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_html4_output`.
+  - 4 missed tests build in `testroot=domain-py`; tests of that directory whose record holds the change: 2 (selected 2): `tests/test_domain_py.py::test_domain_py_canonical`, `tests/test_domain_py.py::test_domain_py_xrefs`.
 - **Other tools** (same missed tests / their own misses): traditional 196 / 196; testmon 194 / 198; NameRTS 3 / 7; EkstaP 0 / 0; TDAD 192 / 202.
 - **The missed tests alone after the patch** (only the missed tests run): fails alone 196.
 - **File alone at the base:** passes alone 196 ("fails alone" = order-dependent).
