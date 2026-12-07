@@ -957,7 +957,9 @@ def worker(i, n, limit, want):
         r["cleanup"] = cleanup_after_pair(i, tmp)
         r = {"id": c, "parent": p, "rank": k, **{kk: v for kk, v in info.items() if not kk.startswith("namerts_")},
              **r, "secs": secs, "format": PL.ROW_FORMAT, "env": fingerprint(),
-             "proviso": proviso_version()}
+             "proviso": proviso_version(),
+             # (user, 2026-12-07, sqlalchemy only) the suite limit the row ran under, where the lane sets it
+             **({"suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"])} if os.environ.get("B1_MARK_SUITE_LIMIT") else {})}
         with open(os.path.join(res(), f"rows.w{i}.jsonl"), "a") as fh:
             fh.write(json.dumps(r) + "\n")
         s = r.get("S", {}).get("tools", {}).get("proviso", {})
