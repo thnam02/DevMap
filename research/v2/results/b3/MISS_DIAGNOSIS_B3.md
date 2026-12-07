@@ -1,6 +1,6 @@
 # B3: cases where ValueRTS did not select every broken test
 
-Written 2026-12-07 04:09Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+Written 2026-12-07 05:26Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
 
 
 ## Summary (2026-12-07)
@@ -24,6 +24,10 @@ order-dependent at the base: every missed test passes with its file run alone at
     has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
     The test root's source tree and its pickled environment are shared between the tests of a session, so the
     documents are read, and the changed directive code runs, only in the first build (lines below).
+  - **By cause, all 465:** 463 are shared-build reuse: 395 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
+    21, lingma 178) and 68 that reuse a test root's built environment without the mark (cortexa 52, lingma 16). The
+    other 2 are state left by another test file: lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`
+    (section F).
   - Failure messages:
     - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
       `_('%s property') % (attrname, clsname)`.
