@@ -76,7 +76,14 @@ Per pair, the plain run at the parent (offline for every project but networkx). 
 
 Every pair of every held-out project together, per scenario and tool. fsspec fails criterion C4 as written (SELECTION.md, correction of 2026-12-06) and stays on the locked list, so every pooled number is given with and without it. fsspec has no rows yet: both sets are the same so far.
 
+Each table is given three ways (2026-12-07, user):
+- **all pairs**, as above;
+- **without the pairs whose code does not change**: a pair is dropped when, by the rule of "What the held-out commits change" (`commit_changes.json`), none of its files is real source. Dropped: boto3 49 of 50 (48 with version bump, changelog; 1 with CI/build config (238d6ecf8284); 14 of them have a row now); networkx 5 of 50 (1 with docs, CI/build config (141985b49f66); 2 with version bump (b69beb2c4f6e, fee1ebc14f48); 1 with version bump, changelog, docs (49ca2290b80c); 1 with version bump, changelog (4106c33b2ad8); 5 of them have a row now). Projects not classified there (packaging, urllib3, s3transfer, fsspec) keep every pair;
+- **docstring/comment-only pairs**: only the pairs whose real-source files all change docstrings or comments only (the module's AST without docstrings is the same), networkx 15. These pairs are in the first two variants too.
+
 #### Scenario S (behaviour change)
+
+All pairs:
 
 | Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -95,7 +102,40 @@ Every pair of every held-out project together, per scenario and tool. fsspec fai
 | without fsspec | tdad | 2 | 64 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.8*, 0 > 100% |
 | without fsspec | ekstap | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 60.9 | 0 | 4.4 / 41.8*, 25 > 100% |
 
+Without the pairs whose code does not change:
+
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all held-out projects | run_all | 1 | 45 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 97.1 | 0 | 0.6 / 4.6*, 0 > 100% |
+| all held-out projects | traditional | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 83.7 | 7 | 0.0 / 16.1*†, 0 > 100% |
+| all held-out projects | testmon | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 94.6 | 0 | 2.9 / 9.1*, 2 > 100% |
+| all held-out projects | namerts | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 98.6 | 0 | 5.3 / 7.4*, 1 > 100% |
+| all held-out projects | tdad | 1 | 45 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.0*, 0 > 100% |
+| all held-out projects | ekstap | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 84.4 | 0 | 4.1 / 19.1*, 7 > 100% |
+| without fsspec | run_all | 1 | 45 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 97.1 | 0 | 0.6 / 4.6*, 0 > 100% |
+| without fsspec | traditional | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 83.7 | 7 | 0.0 / 16.1*†, 0 > 100% |
+| without fsspec | testmon | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 94.6 | 0 | 2.9 / 9.1*, 2 > 100% |
+| without fsspec | namerts | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 98.6 | 0 | 5.3 / 7.4*, 1 > 100% |
+| without fsspec | tdad | 1 | 45 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.0*, 0 > 100% |
+| without fsspec | ekstap | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 84.4 | 0 | 4.1 / 19.1*, 7 > 100% |
+
+Docstring/comment-only pairs only:
+
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.8 | 0 | 0.5 / 1.8*, 0 > 100% |
+| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 86.4 | 2 | 0.0 / 13.3*†, 0 > 100% |
+| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 93.2 | 0 | 2.6 / 10.2*, 1 > 100% |
+| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 100.0 | 0 | 5.3 / 5.1*, 0 > 100% |
+| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
+| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 93.3 | 0 | 4.2 / 10.7*, 1 > 100% |
+
 #### Scenario F (full commit)
+
+All pairs:
 
 | Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -113,6 +153,37 @@ Every pair of every held-out project together, per scenario and tool. fsspec fai
 | without fsspec | namerts | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 98.8 | 0 | 5.4 / 6.4*, 1 > 100% |
 | without fsspec | tdad | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.2*, 0 > 100% |
 | without fsspec | ekstap | 2 | 64 | 0/0 | 0/0 | 0.3 | 0.0 | 59.3 | 0 | 4.8 / 43.8*, 26 > 100% |
+
+Without the pairs whose code does not change:
+
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all held-out projects | run_all | 1 | 45 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 94.9 | 0 | 0.8 / 7.1*, 1 > 100% |
+| all held-out projects | traditional | 1 | 45 | 0/0 | 0/0 | 0.2 | 0.0 | 81.5 | 7 | 0.0 / 18.6*†, 0 > 100% |
+| all held-out projects | testmon | 1 | 45 | 0/0 | 0/0 | 0.1 | 0.0 | 92.3 | 0 | 2.9 / 11.7*, 3 > 100% |
+| all held-out projects | namerts | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 98.3 | 0 | 5.5 / 8.3*, 1 > 100% |
+| all held-out projects | tdad | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 99.6 | 0 | 0.3 / 1.6*, 0 > 100% |
+| all held-out projects | ekstap | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 82.1 | 0 | 4.6 / 21.9*, 8 > 100% |
+| without fsspec | run_all | 1 | 45 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 94.9 | 0 | 0.8 / 7.1*, 1 > 100% |
+| without fsspec | traditional | 1 | 45 | 0/0 | 0/0 | 0.2 | 0.0 | 81.5 | 7 | 0.0 / 18.6*†, 0 > 100% |
+| without fsspec | testmon | 1 | 45 | 0/0 | 0/0 | 0.1 | 0.0 | 92.3 | 0 | 2.9 / 11.7*, 3 > 100% |
+| without fsspec | namerts | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 98.3 | 0 | 5.5 / 8.3*, 1 > 100% |
+| without fsspec | tdad | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 99.6 | 0 | 0.3 / 1.6*, 0 > 100% |
+| without fsspec | ekstap | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 82.1 | 0 | 4.6 / 21.9*, 8 > 100% |
+
+Docstring/comment-only pairs only:
+
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 93.1 | 0 | 0.6 / 8.5*, 1 > 100% |
+| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 79.7 | 2 | 0.0 / 20.0*†, 0 > 100% |
+| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 86.6 | 0 | 2.6 / 17.4*, 2 > 100% |
+| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.9 | 0 | 5.5 / 5.8*, 0 > 100% |
+| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
+| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 86.7 | 0 | 4.6 / 17.6*, 2 > 100% |
 
 ### What the held-out commits change
 
@@ -140,6 +211,8 @@ Rule: Each file changed between the pair's parent and its commit (git diff paren
 | af133c55518b | Merge branch 'release-1.44.4' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.4.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
 | 3755d3acd73d | Merge branch 'release-1.44.3' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.3.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
 | f87bd415809e | Merge branch 'release-1.44.2' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.2.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
+
+ValueRTS (proviso) selects nothing in S and F on the 14 version-bump pairs with a row: the only package code they change is `__version__` in boto3/__init__.py, and ValueRTS skips every module-level name that starts and ends with two underscores when it snapshots a module (`importstate.py` line 601), so a change to `__version__` is never a changed import-time value ([DUNDER_GAP.md](../DUNDER_GAP.md)). No test fails in S or F in any of these 14 pairs, so there is no failure to miss (they are all of boto3's 14 ok rows so far).
 
 Of boto3's 50 pairs, 1 changes real source code (from the diffs alone).
 
@@ -220,6 +293,8 @@ The rows' own count of changed source .py files (F changed_src_py) is above zero
 | 853bb2c8caa3 | DOC: Fix edgelist docstring examples (#8876) | real source (docstrings/comments only) 1 (networkx/readwrite/edgelist.py) | yes | 9,290 (234) 100.0% | 0 (0) 0% | 21 (1) <0.1% | 21 (1) <0.1% | 0 (0) 0% | 2 (1) 0% | 0 (0) 0% |
 | e8981d030808 | DOC: Fix write graphml docstring examples (#8873) | real source (docstrings/comments only) 1 (networkx/readwrite/graphml.py); tests 1 (networkx/conftest.py) | yes | 9,290 (234) 100.0% | S 0 (0) 0%; F 9,290 (234) 100.0% | S 1 (1) 0%; F 9,290 (234) 100.0% | S 1 (1) 0%; F 9,290 (234) 100.0% | S 0 (0) 0%; F 27 (1) <0.1% | 31 (2) 4.2% | S 0 (0) 0%; F 9,290 (267) 100.0% |
 | d66d81f54f9d | Add and correct ISMAGS method docs (#8856) | real source 1 (networkx/algorithms/isomorphism/ismags.py) | yes | 9,290 (234) 100.0% | 728 (2) 5.2% | 737 (2) 5.2% | 737 (2) 5.2% | 0 (0) 0% | 50 (3) 4.5% | 0 (0) 0% |
+
+ValueRTS (proviso) selects nothing in S and F on the 4 version-bump pairs with a row: the only package code they change is `__version__` in networkx/__init__.py, and ValueRTS skips every module-level name that starts and ends with two underscores when it snapshots a module (`importstate.py` line 601), so a change to `__version__` is never a changed import-time value ([DUNDER_GAP.md](../DUNDER_GAP.md)). No test fails in S or F in any of these 4 pairs, so there is no failure to miss.
 
 Of networkx's 50 pairs, 45 change real source code (from the diffs alone); in 15 of them every real-source file changes only docstrings or comments.
 
