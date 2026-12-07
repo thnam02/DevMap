@@ -1,0 +1,158 @@
+{
+ "tool": {
+  "version": "2.5.1",
+  "commit": "6de5486a11ba",
+  "tag": null,
+  "src_dirty": false
+ },
+ "cases": {
+  "pylint-dev__pylint-5231::test/20240620_sweagent_claude3.5sonnet": {
+   "row": {
+    "import_state_changed": 4,
+    "selected": 1247,
+    "pct_time": 100.0
+   },
+   "map_base_matches": true,
+   "applied_with": "git apply",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.11/bin/python",
+   "with": {
+    "n": 1377,
+    "pct_time": 100.0,
+    "reason": null,
+    "changed_values": [
+     "pylint.config:PYLINTRC",
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line",
+     "pylint.lint.pylinter:MANAGER",
+     "pylint.extensions._check_docs_utils:NumpyDocstring._parse_section"
+    ]
+   },
+   "without_the_two": {
+    "n": 141,
+    "pct_time": 8.8,
+    "reason": null,
+    "changed_values": [
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line",
+     "pylint.extensions._check_docs_utils:NumpyDocstring._parse_section"
+    ]
+   },
+   "tests_in_map": 1380
+  },
+  "pylint-dev__pylint-5231::test/20240820_honeycomb": {
+   "row": {
+    "import_state_changed": 5,
+    "selected": 1247,
+    "pct_time": 100.0
+   },
+   "map_base_matches": true,
+   "applied_with": "git apply",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.11/bin/python",
+   "with": {
+    "n": 1377,
+    "pct_time": 100.0,
+    "reason": null,
+    "changed_values": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER",
+     "pylint.extensions._check_docs_utils:GoogleDocstring._parse_numpy_params",
+     "pylint.extensions._check_docs_utils:NumpyDocstring._parse_numpy_params",
+     "pylint.extensions._check_docs_utils:NumpyDocstring.match_param_docs"
+    ]
+   },
+   "without_the_two": {
+    "n": 200,
+    "pct_time": 8.9,
+    "reason": null,
+    "changed_values": [
+     "pylint.extensions._check_docs_utils:GoogleDocstring._parse_numpy_params",
+     "pylint.extensions._check_docs_utils:NumpyDocstring._parse_numpy_params",
+     "pylint.extensions._check_docs_utils:NumpyDocstring.match_param_docs"
+    ]
+   },
+   "tests_in_map": 1380
+  },
+  "pylint-dev__pylint-5231::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": {
+   "row": {
+    "import_state_changed": 3,
+    "selected": 1247,
+    "pct_time": 100.0
+   },
+   "map_base_matches": true,
+   "applied_with": "git apply",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.11/bin/python",
+   "with": {
+    "n": 1377,
+    "pct_time": 100.0,
+    "reason": null,
+    "changed_values": [
+     "pylint.config:PYLINTRC",
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line",
+     "pylint.lint.pylinter:MANAGER"
+    ]
+   },
+   "without_the_two": {
+    "n": 109,
+    "pct_time": 8.8,
+    "reason": null,
+    "changed_values": [
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line"
+    ]
+   },
+   "tests_in_map": 1380
+  },
+  "pylint-dev__pylint-5231::test/20250131_amazon-q-developer-agent-20241202-dev": {
+   "row": {
+    "import_state_changed": 3,
+    "selected": 1247,
+    "pct_time": 100.0
+   },
+   "map_base_matches": true,
+   "applied_with": "git apply",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.11/bin/python",
+   "with": {
+    "n": 1377,
+    "pct_time": 100.0,
+    "reason": null,
+    "changed_values": [
+     "pylint.config:PYLINTRC",
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line",
+     "pylint.lint.pylinter:MANAGER"
+    ]
+   },
+   "without_the_two": {
+    "n": 65,
+    "pct_time": 8.6,
+    "reason": null,
+    "changed_values": [
+     "pylint.extensions._check_docs_utils:NumpyDocstring.re_param_line"
+    ]
+   },
+   "tests_in_map": 1380
+  },
+  "pylint-dev__pylint-4970::verified/20250627_agentless_MCTS-Refine-7B": {
+   "row": {
+    "import_state_changed": 2,
+    "selected": 1205,
+    "pct_time": 100.0
+   },
+   "map_base_matches": true,
+   "applied_with": "git apply",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.10/bin/python",
+   "with": {
+    "n": 1322,
+    "pct_time": 100.0,
+    "reason": null,
+    "changed_values": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ]
+   },
+   "without_the_two": {
+    "n": 28,
+    "pct_time": 3.1,
+    "reason": null,
+    "changed_values": []
+   },
+   "tests_in_map": 1325
+  }
+ }
+}
