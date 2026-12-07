@@ -6,6 +6,7 @@ commit), where the full plain run passed it.
   orderdep.py run b1 PROJECT | run b1b REPO   -> <PROVISO_WORK>/orderdep/<kind>-<project>.jsonl (one record per pair and file)
   orderdep.py run b3 REPO                     -> (user, 2026-12-07) B3: each broken test's file alone at the instance's base
                                                  (base + reference tests, as the case ran), under the environment's lock
+  orderdep.py redo b3 REPO                    -> runs again the files with tests "not run alone" (ids holding the tree path)
   orderdep.py bisect PROJECT COMMIT TEST      -> <PROVISO_WORK>/orderdep/bisect-<commit12>.json: which earlier test of the
                                                  full plain run (collection order, one process) makes TEST pass
   orderdep.py write                           -> results/ORDER_DEPENDENT.md, results/order_dependent.json
@@ -158,6 +159,27 @@ def run_b1b(repo):
         pairclean.clean(tmp, [tree])
 
 
+def _tree_norm(s):
+    """B3 test ids that hold the tree's own path (pylint's and flask's parametrised ids) name the lane's tree, trees/wN;
+    the check runs in trees/od. The tree's name is replaced so that the same test matches in both."""
+    import re
+    return re.sub(r"(/b3-[^/]+/trees/)(?:w\d+|od|md)(?=[/\]-])", r"\1@", s)
+
+
+def redo_b3(repo):
+    """(user, 2026-12-07) Runs again the files whose verdicts include "not run alone" (ids with the tree's path, before
+    _tree_norm); the old records are kept in a .bak file next to the records."""
+    path = os.path.join(OD, f"b3-{repo}.jsonl")
+    recs = [json.loads(l) for l in open(path) if l.strip()]
+    keep = [x for x in recs if "not run alone" not in x["alone"].values()]
+    bak = path + time.strftime(".bak-%Y%m%dT%H%M%SZ", time.gmtime())
+    os.rename(path, bak)
+    with open(path, "w") as fh:
+        fh.writelines(json.dumps(x) + "\n" for x in keep)
+    print(time.strftime("%H:%M:%S"), f"redo: {len(recs) - len(keep)} records with tests not run alone; old file {bak}", flush=True)
+    run_b3(repo)
+
+
 def run_b3(repo):
     """(user, 2026-12-07) B3 as B1b: every reproduced case's broken tests (scenario A; session-level collection failures
     are not individual tests and are left out), each test file run alone at the instance's base. One instance at a time
@@ -207,9 +229,12 @@ def run_b3(repo):
                 t0 = time.time()
                 outc = _alone(tree, [f], os.path.join(tmp, "alone.json"))
                 secs = round(time.time() - t0, 1)
+                if outc is not None:   # parametrised ids can hold the tree's path (trees/w0 in the lane, trees/od here)
+                    outc = {_tree_norm(k): x for k, x in outc.items()}
                 for r in rr:
                     fl = sorted(t for t in r["A"]["failing"] if t.split("::", 1)[0] == f)
-                    v = _verdict(fl, outc)
+                    vn = _verdict([_tree_norm(t) for t in fl], outc)
+                    v = {t: vn[_tree_norm(t)] for t in fl}
                     rec = {"kind": "b3", "project": repo, "pair": r["id"], "instance": inst, "parent": fc, "file": f,
                            "failing": fl, "alone": v, "order_dependent": sorted(t for t, x in v.items() if x == "fails alone"),
                            "secs": secs, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -390,6 +415,8 @@ if __name__ == "__main__":
         run_b1b(a[2])
     elif a[0] == "run" and a[1] == "b3":
         run_b3(a[2])
+    elif a[0] == "redo" and a[1] == "b3":
+        redo_b3(a[2])
     elif a[0] == "bisect":
         bisect(a[1], a[2], a[3])
     elif a[0] == "write":
