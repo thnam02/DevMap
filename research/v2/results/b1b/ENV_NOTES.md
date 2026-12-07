@@ -200,7 +200,20 @@ same `sqla_lane.sh`, after the 50 pairs and before `overnight/sqla.done`, reruns
 which a suite run hit 1800 s (the existing suite-limit rule, `b1_limit_rerun.py` with `B1_LIMIT_RERUN_ONLY`), one pair
 per fresh process, one at a time, in unit b1 on CPUs 0-5 with 4 recording processes; so they run before every step that
 waits for sqlalchemy, the quiet-machine window included. Hit so far: 8b3f58444cfc (F), 3c5e31f76855 and baff8f671c24
-(the plain run at P), 6dfabf42c6de (S).
+(the plain run at P), 6dfabf42c6de (S). Kept before `sqla.done` (user, 2026-12-07 ~10:40Z); if the two plain-run-at-P
+pairs come back ok, all of them are kept (up to 52 ok rows), none dropped.
+
+B3 moved off sqlalchemy's cores, 2026-12-07 10:51Z (user). The machine has 6 physical cores, 2 CPUs each (0,1 / 2,3 /
+4,5 / 6,7 / 8,9 / 10,11). B3 worker 0 ran on CPUs 3,7 then 3,6 from 2026-12-06 08:09Z and on 2,4 from 2026-12-07
+02:44Z, so always on a CPU inside sqlalchemy's set 0-5 and on its physical cores. It moves to CPUs 10,11 (core 5),
+between two B3 cases (`b3_move.sh`, `overnight/b3.cpus.b3`; "B3 MOVE" in overnight.log). Those are two idle CPUs of
+the held-out lane's set 6-8,10,11; the held-out worker's own binding, TDAD's core 8 (CPUs 8,9 with xarray on 9),
+sqlalchemy's binding and its pair in progress are unchanged. Run-queue wait of sqlalchemy's test process was 0.00 s
+over 30 s before the move; it ran on B3's CPU 4 and on 3, the sibling of B3's 2. sqlalchemy's pairs from rank 23
+(8b3f58444cfc, started 2026-12-06 14:46Z) on are marked contended for absolute times
+(`results/contention/b1-sqlalchemy.json`): the same tests ran 33-57% slower per test (40 ms at ranks 20-22, 53 at 23,
+61-63 from 26) with the test count unchanged. The step at 14:46Z has no CPU event in the logs (B3 was already on CPU 3
+for ranks 20-22), so the move is not known to undo it.
 
 ## B1 xarray beside B1 sqlalchemy; dask's 3 pairs after it (2026-12-03, user)
 
