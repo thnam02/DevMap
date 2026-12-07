@@ -101,8 +101,7 @@ it is `None` in the base export and the repository's `pylintrc` in the tree. `py
 it, because it is unknown and so always counts as changed (V251_EVAL.md section 6a). It can matter only where the
 import-time comparison runs and the changed values decide the selection. That is 5 of the 18 pylint cases:
 pylint-5231 (sweagent, honeycomb, OpenHands, amazon-q) and pylint-4970 (agentless MCTS). All five are at 100%, and their
-changed functions and always-selected tests reach only 3 to 9% of the time. The rows store the number of changed
-values (2 to 5) but not their names, so that these two keys are among them is inferred, not shown. Every pylint snapshot
+changed functions and always-selected tests reach only 3 to 9% of the time. The rows store the number of changed values (2 to 5) but not their names; section 6 shows the names: both keys are among them in all five cases. Every pylint snapshot
 shows them, and the B1b probe found pylint-5231's reference patch full only because of them (54 of 1,248 tests without
 them). In the other 11 pylint cases over 50%, changed functions that nearly every test runs (`PyLinter.make_options`,
 `set_option`, `PyLinter.__init__`, `Similar.__init__`, `_set_msg_status`) already reach 70 to 92% of the time, with 3
@@ -229,4 +228,30 @@ it is counted the same way.
 | pytest-11178 20240728_sweagent_gpt4o | 27.2 | 2 (2) | `ApproxMapping.__eq__` 0.4 (0.0) | no / no |
 | pytest-11217 20240820_honeycomb | 100.0 (the 90% shortcut) | 7 (0) | `Class._inject_setup_method_fixture` 100.0 (100.0) | yes / yes |
 | pytest-8428 20240820_honeycomb | 100.0 (the 90% shortcut) | 1 (0) | `fixture` 100.0 (100.0) | yes / yes |
+
+## 6. The five pylint cases at 100% through import-time values: which values changed
+
+From `research/v2/pylint_rc_b3.py` (results/b3/pylint_rc_b3.json): each case's B3 base and agent patch rebuilt in a scratch tree, ValueRTS v2.5.1 run on the instance's stored map, as B1b's probe (pylint_rc_probe.py) did: once as is, once with the two values that differ between the base copy and the working tree (`pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`) filtered out of the import-time comparison. The tool is unchanged; nothing is installed.
+
+| Case | Changed values (row / probe) | The two keys among them | Values the patch changes | ValueRTS % | Without the two: tests, % of time |
+|---|---|---|---|---|---|
+| pylint-4970 20250627_agentless_MCTS-Refi | 2 / 2 | both | none | 100.0 | 28, 3.1 |
+| pylint-5231 20240620_sweagent_claude3.5s | 4 / 4 | both | `NumpyDocstring.re_param_line`, `NumpyDocstring._parse_section` | 100.0 | 141, 8.8 |
+| pylint-5231 20240820_honeycomb | 5 / 5 | both | `GoogleDocstring._parse_numpy_params`, `NumpyDocstring._parse_numpy_params`, `NumpyDocstring.match_param_docs` | 100.0 | 200, 8.9 |
+| pylint-5231 20241103_OpenHands-CodeAct-2 | 3 / 3 | both | `NumpyDocstring.re_param_line` | 100.0 | 109, 8.8 |
+| pylint-5231 20250131_amazon-q-developer- | 3 / 3 | both | `NumpyDocstring.re_param_line` | 100.0 | 65, 8.6 |
+
+<!-- section 6 -->
+**In all five cases, the 100% comes from the two values that differ between the base copy and the working tree, not
+from the patch.** `PYLINTRC` and `MANAGER` are among the changed values in every case, and the probe's counts equal the
+rows' (2 to 5). pylint-4970 (agentless MCTS) changes no import-time value of its own: its 2 changed values are exactly
+those two. Its patch moves code inside `similar.py`, and its one changed function, `Similar.run`, reaches 0.1% of the
+time. The four pylint-5231 cases also change 1 to 3 values of their own, as the fix for this issue must. They change the
+`NumpyDocstring.re_param_line` regex, or they add or replace docstring-parsing methods of `NumpyDocstring` /
+`GoogleDocstring`, which the comparison sees as class attributes. Those values are read only by the docstring-parameter
+checker's code, and with the two keys left out the selection falls to 8.6 to 8.9% of the time (65 to 200 tests; the
+reference patch in B1b: 54 of 1,248). So these five cases are the same tool limit already reported for B1b
+(V251_EVAL.md section 6a), not costs of the patches. Without them, as section 3 says, pylint's median stays 100%
+(its 11 hot-function cases, section 5) and the pooled B3 median falls from 41.4% to 28.2%.
+<!-- end -->
 
