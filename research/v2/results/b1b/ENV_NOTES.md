@@ -583,3 +583,10 @@ avg60) 0.00 in both, the machine's 8.9 against 6.4; IO some 0.5, memory 0. Host:
 performance cores (260 against 11, summed % over logical processors), wait per dispatch about 2.3 us, as before.
 Both lanes resumed at 16:59:35-37Z (b3.pause removed; held-out restarted with resume_all's tsess command). The rest of
 the pair runs beside them, so its total is not a clean measurement.
+
+Decision (user, 2026-12-07, about 17:10Z): the sqlalchemy slowdown is no longer investigated, and all lanes keep running
+as before. Finding: the other lanes account for about half of it (plain run at P about 1,400 s with B3 and the held-out
+lane stopped, against 1,640 to 1,740 s with them running; about 1,100 s in the first 19 pairs). The rest is unexplained.
+There was no CPU pressure (unit b1's CPU pressure 0.00 in both runs), and about 96% of WSL's guest time ran on
+performance cores. The test script (tmux b1test) and the host sampler were stopped at 17:13Z, before the test pair's
+row, so b4e04dc28f8e's total is not reported as part of the test. No hold, pause or stop file is left.
