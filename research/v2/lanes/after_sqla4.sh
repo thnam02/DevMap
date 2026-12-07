@@ -230,6 +230,12 @@ if [ ! -f $OV/dask3.done ] || { [ -f $OV/main.window ] && [ ! -f $OV/dask_window
   echo "$(date -u +%FT%TZ) SIDE: B1 sqlalchemy done and dask's 3 pairs done; side lanes released" >> $O
   tsess redorest "REDO_IDS=pytest-dev__pytest-8428,pytest-dev__pytest-11143,pytest-dev__pytest-11148,pytest-dev__pytest-11160,pytest-dev__pytest-11178,pytest-dev__pytest-11217 bash $B/b1b_redo_resume.sh; bash $B/b1b_redo_resume.sh"
   log "B1b redo: the 6 deferred pytest instances first, then the rest (tmux redorest)"
+  # (user, 2026-12-07) MISS_CAUSES comes back after sqlalchemy, at the lowest priority: each of its items waits in
+  # heldout_select._turn while the B1b redo (tmux redorest) or another higher side job runs
+  rm -f $OV/misscause.after-sqla
+  if tmux has-session -t =misscause 2>/dev/null; then log "MISS_CAUSES: tmux misscause already runs"
+  else tsess misscause "bash ~/proviso-logs/bin/miss_causes_run.sh; echo '[miss_causes_run finished]'; sleep infinity"
+    echo "$(date -u +%FT%TZ) SIDE: MISS_CAUSES back (tmux misscause), lowest priority, behind the B1b redo (user, 2026-12-07)" >> $O; fi
 fi
 # 4. NameRTS's isolation runs beside the lanes
 if [ ! -f $OV/nriso_main.done ]; then
