@@ -1,6 +1,6 @@
 # Order-dependent failing tests
 
-Written 2026-12-01 13:56Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit), where the full plain run passed it. The reports keep their counts and add a second column with these tests excluded.
+Written 2026-12-07 03:00Z by `research/v2/orderdep.py` (read-only; the tool and the scoring are not changed). A failing test of a breaking pair (B1: scenarios S and F; B1b: R) is **order-dependent** when it also fails with its test file run alone (plain pytest as in the plain run: no recorder, no xdist) at the parent (B1b: the fixed commit; B3: the instance's base with the reference tests), where the full plain run passed it. B3: scenario A's broken tests; session-level collection failures are left out. The reports keep their counts and add a second column with these tests excluded.
 
 | Set | Project | Breaking pairs checked | Files run alone | Failing entries | Order-dependent |
 |---|---|---|---|---|---|
@@ -18,6 +18,12 @@ Written 2026-12-01 13:56Z by `research/v2/orderdep.py` (read-only; the tool and 
 | b1b | pydata__xarray | 104 | 140 | 1704 | 0 |
 | b1b | pylint-dev__pylint | 36 | 45 | 106 | 0 |
 | b1b | sphinx-doc__sphinx | 80 | 92 | 165 | 0 |
+| b3 | mwaskom__seaborn | 27 | 114 | 869 | 0 |
+| b3 | pallets__flask | 3 | 7 | 16 | 0 |
+| b3 | pydata__xarray | 27 | 302 | 27821 | 0 |
+| b3 | pylint-dev__pylint | 20 | 86 | 1160 | 0 |
+| b3 | pytest-dev__pytest | 5 | 13 | 39 | 0 |
+| b3 | sphinx-doc__sphinx | 15 | 137 | 1985 | 1 |
 
 ## Every order-dependent test
 
@@ -28,3 +34,7 @@ Written 2026-12-01 13:56Z by `research/v2/orderdep.py` (read-only; the tool and 
 | b1 | sphinx | dcfaa98e8072 | `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` | namerts (v2.5.1 row), proviso (v2.5.1 row), testmon (v2.5.1 row) |
 | b1 | sphinx | f7b98a03c631 | `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` | none |
 | b1 | sphinx | fdf5411c1c32 | `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs` | namerts (v2.5.1 row), proviso (v2.5.1 row), tdad (v2.5.1 row), testmon (v2.5.1 row) |
+| b3 | sphinx-doc__sphinx | sphinx-doc__sphinx-9829::test/20240820_honeycomb | `tests/test_build_linkcheck.py::test_too_many_requests_retry_after_int_delay` | namerts, tdad |
+
+Not decided (the file alone timed out, or the test was not run alone): pylint-dev__pylint pylint-dev__ `tests/test_self.py::TestRunTC::test_stdin[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py-mymodule-/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_self.py::TestRunTC::test_stdin[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py-mymodule-/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/import_assign.py]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/special_attr_scope_lookup_crash.py]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/try_finally_disable_msg_crash]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/absimp/string.py-<lambda>]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/bad_package-<lambda>]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/classdoc_usage.py-<lambda>]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/decimal_inference.py-<lambda>]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/regrtest_data/module_global.py-<lambda>]` (not run alone); pylint-dev__pylint pylint-dev__ `tests/test_self.py::TestRunTC::test_stdin[/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py-mymodule-/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/w0/tests/mymodule.py]` (not run alone)
+
