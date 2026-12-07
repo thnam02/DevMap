@@ -34,6 +34,8 @@ order-dependent at the base: every missed test passes with its file run alone at
     next test's output.
   - So this is a failure that depends on test order after the patch. The base-alone rule does not catch it, because
     at the base nothing crashes.
+  - sphinx-9698's 2 apidoc tests are of the same kind, but across test files: they fail after the patch only because
+    an earlier file left `autodoc_target` in `sys.modules`, and they pass alone (section F).
 - **Other tools.** Traditional and testmon miss the same tests in every case where ValueRTS misses many (sphinx-9698
   196 and 194, cortexa 244 and 244, glm-4.6 21 and 21). They also record per test, so they see the same missing link.
   In the blackboxai case they miss none. NameRTS misses 0-3 of them, EkstaP none (it selects the whole suite in these
@@ -244,7 +246,7 @@ and writes `results/b3/sphinx_shared.json`. A test that builds read the document
       so there is no reuse.
     - Their records at the base hold no `PyProperty` function, yet after the patch they fail with the patch's
       `TypeError`.
-    - Explaining this would need a run, which was not done (read-only).
+    - Explained by a small run in section F: a module cached by an earlier test file in the same session.
 
 **D. sympy, before the measurement.** In B1 sympy (50 commits, 24 breaking scenarios, 39 failing tests), no failing
 test was selected only through a fallback.
@@ -264,3 +266,51 @@ test was selected only through a fallback.
 
 The base tree that the order-dependence check builds differs from the rows' base commit only in the tool's own
 `.dc-engine/` state files (`import_funcs.json`, `record_times.json`). The source and test files are identical.
+
+**F. sphinx-9698 (lingma): the 2 apidoc tests, `test_ext_apidoc.py::test_simple` and `::test_multibyte_parameters`.**
+- **The run.** It ran on 2026-12-07 at 04:05:51Z in the B3 lane, between two cases: worker 0 stopped at its case
+  boundary, the run used B3's cores (2,4) under its memory cap (4 GB), and worker 0 started again at 04:06:09Z. It
+  ran the two tests under a call tracer (`b3_missdiag.py trace`, output `b3missdiag/<case>.trace.json`) in three
+  ways: alone at the base, with their whole file at the base, and alone after the patch. All three passed (2, 24 and
+  2 tests). The failure itself comes from the earlier rerun of all 196 failing tests in one session (junit kept beside
+  it).
+- **Where the TypeError is raised.** The traceback below is identical for both tests:
+  `tests/test_ext_apidoc.py:56 test_simple: app.build()` → `builders/__init__.py:475 read_doc` → `io.py:189` →
+  `ext/autodoc/directive.py:173 run` (the `automodule:: autodoc_target` that apidoc wrote) → `directives/__init__.py:208`
+  (nested content) → `directives/__init__.py:200 run` → `domains/python.py:558 add_target_and_index` →
+  `domains/python.py:939 PyProperty.get_index_text`: `return _('%s property') % (attrname, clsname)`.
+  The patch's only change is on that line: it turns `'%s (%s property)'` into `'%s property'` but still passes two
+  arguments.
+- **The changed function on the stack** is `PyProperty.get_index_text` (sphinx/domains/python.py:927 at the base). It
+  runs for every property that autodoc documents.
+- **Why it is absent from the two base records: a module cache shared between test files.** It is not a subprocess,
+  and it is not code that ran before the recording started.
+  - apidoc writes a `conf.py` without `sys.path.insert` (`--append-syspath` is off), so in a fresh interpreter
+    `autodoc_target` cannot be imported. The automodule then documents nothing, and no property's index text is made.
+    The trace shows this. Alone, and with their file, the two tests call only `python.py`'s class bodies and
+    `PythonDomain` setup, never `get_index_text`. Their base records hold the same 28 `python.py` entries, all at
+    import or setup time.
+  - In a session that runs the whole suite, an earlier test file builds the test root `root` first, for example
+    `test_environment.py::test_object_inventory`, the test just before them in the rerun. That root's `conf.py` appends
+    its directory to `sys.path` (line 9), and its `autodoc.txt` imports `autodoc_target`.
+    `SphinxTestApp.cleanup()` (`sphinx/testing/util.py`, around line 143) restores `sys.path`, but it removes only
+    `autodoc_fodder` from `sys.modules`. So `autodoc_target` stays in `sys.modules`, and autodoc's `import_module`
+    (`importer.py:70`, `importlib.import_module`) returns it in the apidoc tests. Its properties (lines 93, 167 and
+    174) are then documented, which calls the changed function.
+  - The recorder runs one fresh interpreter per test file (`src/dc_engine/record.py`, line 1: so that results cached by
+    one file's tests cannot hide another file's dependencies). The base records therefore show these tests as they
+    behave in their own interpreter, where nothing is cached. The scored run after the patch (`pipeline.run_tests`)
+    is one pytest session for the whole suite, where the module is cached. The dependency exists only through state
+    left by another file.
+- **Did any ValueRTS rule apply as written?** No.
+  - Function edits: the changed function is not in either test's record, nor in a record of its fixtures (`apidoc`,
+    `make_app`, `tempdir`).
+  - Import-state comparison: the patch changes one function body, so the import-time state is the same.
+  - Always select: that rule covers what the recorder cannot see (subprocesses, unmerged or leaked workers, timeouts),
+    and none of these happened. The tests ran in-process and their recording is complete for their own interpreter.
+  - Data files: `tests/roots/test-root/autodoc_target.py` is unchanged and never read in these tests' records.
+  - Name index: no reader of the changed name is in these tests.
+  - So the miss is a difference in execution model between recording (an interpreter per file) and the scored run (one
+    session), not a rule that failed to fire. Like pylint-6358, these are failures that depend on test order after
+    the patch: they pass alone after the patch. The order-dependence check does not mark them, because it tests the
+    base.
