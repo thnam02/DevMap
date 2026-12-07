@@ -1,16 +1,18 @@
 ## Summary (2026-12-07)
 
-Five B3 cases, four of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
-broken tests were confirmed: they failed in all 3 reruns after the patch and passed in all 3 at the base. None is
-order-dependent at the base: every missed test passes with its file run alone at the base.
+Seven B3 cases, six of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
+broken tests were confirmed: they failed in all 3 reruns after the patch and passed in all 3 at the base. For the first
+five, none is order-dependent at the base: every missed test passes with its file run alone at the base. The two
+sphinx-10323 cases (added 2026-12-07 ~10:50Z, section G) have not had that check: it needs a run, and their misses are
+explained without one.
 
-- **Every test whose saved record contains a changed function was selected, in all five cases**: pylint-6358 755 of
-  755, sphinx-10673 (blackboxai) 433 of 433, (cortexa) 132 of 132, (glm-4.6) 185 of 185, sphinx-9698 13 of 13. The
-  missed tests are exactly those whose own records, and their fixtures' records, have none of the changed functions.
-  So the misses come from the recording: the map has no link from these tests to the change, and the selection rule
-  followed the map.
-- **sphinx (4 cases, 465 missed tests): work that sphinx does once and caches across tests.**
-  - 395 of the 465 missed tests are marked as shared builds (`@pytest.mark.test_params(shared_result=...)`), and 394
+- **Every test whose saved record contains a changed function was selected, in all seven cases**: pylint-6358 755 of
+  755, sphinx-10673 (blackboxai) 433 of 433, (cortexa) 132 of 132, (glm-4.6) 185 of 185, sphinx-9698 13 of 13,
+  sphinx-10323 (ugaiforge) 42 of 42, (mini-v0.0.0-gpt-4o) 45 of 45. The missed tests are exactly those whose own
+  records, and their fixtures' records, have none of the changed functions. So the misses come from the recording: the
+  map has no link from these tests to the change, and the selection rule followed the map.
+- **sphinx (6 cases, 493 missed tests): work that sphinx does once and caches across tests.**
+  - 409 of the 493 missed tests are marked as shared builds (`@pytest.mark.test_params(shared_result=...)`), and 407
     are `tests/test_build_html.py` parametrisations. The build runs once, in the first test that uses it, so only
     that test's record holds the build's functions. ValueRTS selected that test, often another parametrisation of
     the same function, and not the ones that reuse the cached result. Their records hold 4-6 functions, all assertion
@@ -19,15 +21,18 @@ order-dependent at the base: every missed test passes with its file run alone at
     has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
     The test root's source tree and its pickled environment are shared between the tests of a session, so the
     documents are read, and the changed directive code runs, only in the first build (lines below).
-  - **By cause, all 465:** 463 are shared-build reuse: 395 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
-    21, lingma 178) and 68 that reuse a test root's built environment without the mark (cortexa 52, lingma 16). The
-    other 2 are state left by another test file: lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`
-    (section F).
+  - **By cause, all 493:** 488 are shared-build reuse: 409 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
+    21, lingma 178, ugaiforge 1, gpt-4o 13) and 79 that reuse a test root's built environment without the mark
+    (cortexa 52, lingma 16, gpt-4o 11). The other 5 are not shared builds: 2 are state left by another test file
+    (lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`, section F), and 3 are a method the patch
+    removed, looked up by name in code the tests ran but never run in them at the base (gpt-4o's 3 `*_warnings`
+    tests, section G).
   - Failure messages:
     - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
       `_('%s property') % (attrname, clsname)`.
     - sphinx-10673: missing xpath nodes in the built HTML (toctree and caption numbers), plus `RecursionError` in
       glm-4.6's toctree resolution.
+    - sphinx-10323: not captured (the missed tests were not run again; section G gives the failure from the code).
 - **pylint-6358 (not counted: inclusion rule; 2 missed tests): a failure caused by other tests of the same file.**
   - The patch deletes `self.name = name` in `LineSet.__init__`. So `checker.close()` of the similarity checker crashes
     (`AttributeError: 'LineSet' object has no attribute 'name'`) in the tests that lint more than one module, and
@@ -42,8 +47,10 @@ order-dependent at the base: every missed test passes with its file run alone at
     an earlier file left `autodoc_target` in `sys.modules`, and they pass alone (section F).
 - **Other tools.** Traditional and testmon miss the same tests in every case where ValueRTS misses many (sphinx-9698
   196 and 194, cortexa 244 and 244, glm-4.6 21 and 21). They also record per test, so they see the same missing link.
-  In the blackboxai case they miss none. NameRTS misses 0-3 of them, EkstaP none (it selects the whole suite in these
-  cases), and TDAD most. Per case and tool, with the shared-build tests among the misses: the table "Broken tests each
+  In the blackboxai case they miss none. In sphinx-10323 traditional misses the same tests as ValueRTS (ugaiforge 1,
+  gpt-4o 27); testmon misses ugaiforge's 1 but none of gpt-4o's 27: it selected 1,525 tests there. That patch
+  changes `LiteralIncludeReader`'s class body, which testmon fingerprints as a block; it keeps no per-test reason. NameRTS misses 0-3 of them, EkstaP
+  none (it selects the whole suite in these cases), and TDAD most. Per case and tool, with the shared-build tests among the misses: the table "Broken tests each
   tool missed" below.
 
 **The mechanism in sphinx's test code (2026-12-07).**
@@ -318,3 +325,37 @@ The base tree that the order-dependence check builds differs from the rows' base
     session), not a rule that failed to fire. Like pylint-6358, these are failures that depend on test order after
     the patch: they pass alone after the patch. The order-dependence check does not mark them, because it tests the
     base.
+
+**G. sphinx-10323 (2026-12-07, ugaiforge and mini-v0.0.0-gpt-4o).** Both counted. Read-only, from the rows, the
+instance's saved map and the base tree; no run (the missed tests' failure messages are not captured, and their files
+alone at the base were not checked). Both patches change `sphinx/directives/code.py` `LiteralIncludeReader`
+(`prepend_filter`, and `append_filter` or `end_filter`), which runs while sphinx reads a document with a
+`literalinclude`.
+- **ugaiforge: 1 of 2 broken tests missed**, `test_html5_output[includes.html-expect21]`. It is marked
+  `shared_result=test_build_html_output`: the build ran in `test_html5_output[images.html-expect0]`, which ValueRTS
+  selected; the missed test's record has 4 functions, none of `LiteralIncludeReader`. Shared-build reuse, marked.
+  Traditional, testmon and TDAD miss it too; NameRTS and EkstaP do not.
+- **mini-v0.0.0-gpt-4o: 27 of 49 missed.** The patch re-indents `prepend_filter` one level, so it becomes a function
+  defined inside `end_filter` after its `return`. The class no longer has `prepend_filter`.
+  - 13 marked shared_result: 12 `test_html5_output[includes.html-*]` and `[subdir/includes.html-*]`
+    (`test_build_html_output`, built in `[images.html-expect0]`, selected), and `test_intl.py::test_gettext_literalblock`
+    (`test_intl_gettext`, built in `test_gettext_section`, selected).
+  - 11 unmarked, pickled-environment reuse: `tests/test_directive_code.py` tests of the test root `directive-code`
+    (`test_literal_include`, `test_linenothreshold`, `test_literalinclude_*` and others). Their builds read no document;
+    the first reader of that root was `test_build_manpage.py::test_captioned_code_block`, which ValueRTS selected.
+  - 3 not shared builds: `test_build_html.py::test_html_warnings`, `test_build_latex.py::test_latex_warnings`,
+    `test_build_texinfo.py::test_texinfo_warnings` (test root `warnings`; each read the documents itself).
+    - `tests/roots/test-warnings/index.rst` has `.. literalinclude:: wrongenc.inc` with `:language: none`, and the tests
+      expect the warning "file '.../wrongenc.inc' seems to be wrong, try giving an :encoding: option".
+    - At the base, `LiteralIncludeReader.read` (code.py lines 219-234) builds its list of bound filter methods,
+      `self.prepend_filter` among them (line 227), and then calls `read_file`, which raises on the encoding. So no
+      filter runs. The 3 records hold `read` and `read_file`, and none of the filters.
+    - After the patch, `self.prepend_filter` raises `AttributeError` at line 227, before `read_file`.
+      `LiteralInclude.run` (line 447-448) turns any exception into a warning, so the expected warning is replaced by
+      the `AttributeError` text and the 3 tests fail.
+    - So the tests depend on the method's name, through an attribute lookup in code they ran, not on the method's
+      body. The function-edit rule links tests whose records hold the removed function; these never ran it. The
+      import-state comparison counted no changed value (the row's `import_state_changed` is 0), and a method is not
+      a value it compares. No rule as written applies.
+  - Traditional misses the same 27. testmon, NameRTS and EkstaP miss none. TDAD misses 17: 16 of these (the 13 marked
+    and the 3 warnings tests) and `test_ext_viewcode.py::test_local_source_files`.
