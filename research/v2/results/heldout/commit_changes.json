@@ -1,0 +1,3596 @@
+{
+ "boto3": {
+  "pairs": [
+   {
+    "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+    "parent": "1ed03968e75360fefc605171905b86b0e64f7549",
+    "subject": "Merge branch 'release-1.44.15' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.15.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "1ed03968e75360fefc605171905b86b0e64f7549",
+    "parent": "c810942ef93dc922a52a890edfed35cf40151982",
+    "subject": "Merge branch 'release-1.44.14' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.14.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "c810942ef93dc922a52a890edfed35cf40151982",
+    "parent": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+    "subject": "Merge branch 'release-1.44.13' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.13.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+    "parent": "90060c7df787e8ffb731f8349adb8d77c5c66c8d",
+    "subject": "Merge branch 'release-1.44.12' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.12.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "a0eb97d2bd10fa51b7ec212609acb1c6160f6998",
+    "parent": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+    "subject": "Merge branch 'release-1.44.11' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.11.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+    "parent": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+    "subject": "Merge branch 'release-1.44.10' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.10.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+    "parent": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+    "subject": "Merge branch 'release-1.44.9' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.9.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+    "parent": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+    "subject": "Merge branch 'release-1.44.8' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.8.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+    "parent": "589452046d39783b6235e4beae37058c96cc9b9c",
+    "subject": "Merge branch 'release-1.44.7' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.7.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "79109820731d82542af19c600f7f2cbfa9876b17",
+    "parent": "c5b893f63a704f55264067a7c2e58d8dfa746636",
+    "subject": "Merge branch 'release-1.44.6' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.6.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "b227dd16318b4a8eb6a10370f4fd642bd6aa8a9d",
+    "parent": "6240ee14da114396e5134a801cf32c048076c445",
+    "subject": "Merge branch 'release-1.44.5' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.5.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "af133c55518b2804d9299e5d7cde8cdc422fde73",
+    "parent": "3755d3acd73da0fc52c079965e271724e0f68044",
+    "subject": "Merge branch 'release-1.44.4' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.4.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "3755d3acd73da0fc52c079965e271724e0f68044",
+    "parent": "f87bd415809edb1f1c010241e94a974010dae153",
+    "subject": "Merge branch 'release-1.44.3' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.3.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "f87bd415809edb1f1c010241e94a974010dae153",
+    "parent": "5f71de5799f75541ad26071ee0f21450636782df",
+    "subject": "Merge branch 'release-1.44.2' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.2.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "5f71de5799f75541ad26071ee0f21450636782df",
+    "parent": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+    "subject": "Merge branch 'release-1.44.1' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.1.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+    "parent": "e56de7bb5906009088518397a38988bbc3be3162",
+    "subject": "Merge branch 'release-1.44.0' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.44.0.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "024beed3da4a8d86dd8d5b89eb18d7924da748ae",
+    "parent": "cad6fc24790294a409d84a0dc69be2209894f674",
+    "subject": "Merge branch 'release-1.43.127' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 3
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.127.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": ".changes/next-release/bugfix-botocore-90193.json",
+      "status": "D",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "cad6fc24790294a409d84a0dc69be2209894f674",
+    "parent": "1dcbb0fb9132e3b017a12411181a79fff95d6960",
+    "subject": "Skip DynamoDB docstring customizations when botocore lacks DocumentModifiedShape (#4875)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 2,
+     "changelog": 1,
+     "tests": 2
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": ".changes/next-release/bugfix-botocore-90193.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/docs/utils.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "boto3/dynamodb/transform.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "tests/unit/docs/test_utils.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "tests/unit/dynamodb/test_transform.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d",
+    "parent": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+    "subject": "Merge branch 'release-1.43.126' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.126.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+    "parent": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+    "subject": "Merge branch 'release-1.43.125' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.125.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+    "parent": "fa83b4c2a1d763a88fac52a6600871f23f4af186",
+    "subject": "Merge branch 'release-1.43.124' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.124.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "8497462b46b68dce45949279ca7cd10f884d1a9e",
+    "parent": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+    "subject": "Merge branch 'release-1.43.123' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.123.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+    "parent": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+    "subject": "Merge branch 'release-1.43.122' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.122.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+    "parent": "bb4b50f1658d6bd9c2ad673bebf7648086bce240",
+    "subject": "Merge branch 'release-1.43.121' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.121.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "117bf30473f73a2398e54a01a466292e81ea6262",
+    "parent": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+    "subject": "Merge branch 'release-1.43.120' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.120.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+    "parent": "41e4d29823648423d424a301126d69f7c4b6d0c5",
+    "subject": "Merge branch 'release-1.43.119' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.119.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "c0c0756bdd5154d1261479348fa06831189f1858",
+    "parent": "69e35c33ecdb461f226c479190ee8909b10a279c",
+    "subject": "Merge branch 'release-1.43.118' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.118.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "ea1363487385e9c0788b08208a33f0c3e0c25951",
+    "parent": "cfa48089b7c2d51815e49c7aeac1398ce955d83f",
+    "subject": "Merge branch 'release-1.43.117' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.117.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "fd4bd17d950135fdfe27e249d5f44481263ab248",
+    "parent": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+    "subject": "Merge branch 'release-1.43.116' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.116.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+    "parent": "3701f39273ca475587170a8caec92dc33e286068",
+    "subject": "Merge branch 'release-1.43.115' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.115.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "899bd858c1116f2bacdf614b3af4ed0f7f5a0dee",
+    "parent": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+    "subject": "Merge branch 'release-1.43.114' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.114.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+    "parent": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+    "subject": "Merge branch 'release-1.43.113' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.113.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+    "parent": "3557491c6c13cc69596d5391f77b7febef579065",
+    "subject": "Merge branch 'release-1.43.112' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.112.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "3557491c6c13cc69596d5391f77b7febef579065",
+    "parent": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+    "subject": "Merge branch 'release-1.43.111' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.111.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+    "parent": "76f85a723a20f562fc0d7eb1437d7b1865e01b7a",
+    "subject": "Merge branch 'release-1.43.110' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.110.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "1a2fc5c27d8830186f75423e25293dc5a97694bc",
+    "parent": "97c94267beacd31360bdcde884cd294215bb3341",
+    "subject": "Merge branch 'release-1.43.109' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.109.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "97c94267beacd31360bdcde884cd294215bb3341",
+    "parent": "65340debb6393c434f864f86245c46aad08ab3fe",
+    "subject": "Merge branch 'release-1.43.108' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.108.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "65340debb6393c434f864f86245c46aad08ab3fe",
+    "parent": "c2a321bb8a8513706b906703fc9945e6de62e400",
+    "subject": "Merge branch 'release-1.43.107' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.107.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "fac0859a5381737c27dd088886e99286031db120",
+    "parent": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+    "subject": "Merge branch 'release-1.43.106' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.106.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+    "parent": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+    "subject": "Merge branch 'release-1.43.105' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.105.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+    "parent": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+    "subject": "Merge branch 'release-1.43.104' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.104.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+    "parent": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+    "subject": "Merge branch 'release-1.43.103' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.103.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+    "parent": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+    "subject": "Merge branch 'release-1.43.102' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.102.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+    "parent": "50dcfb23f7007694067549bff55036292db1cdc1",
+    "subject": "Merge branch 'release-1.43.101' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.101.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "9506482f327a433726a9498a3946c09e209ebfae",
+    "parent": "399bd00bf646ab04c63c00a20847975cb8920d30",
+    "subject": "Merge branch 'release-1.43.100' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.100.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "399bd00bf646ab04c63c00a20847975cb8920d30",
+    "parent": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+    "subject": "Merge branch 'release-1.43.99' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.99.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+    "parent": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+    "subject": "Merge branch 'release-1.43.98' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.98.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+    "parent": "bc6248938c188c427b902be1362e85e0bce2be32",
+    "subject": "Merge branch 'release-1.43.97' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.97.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "bc6248938c188c427b902be1362e85e0bce2be32",
+    "parent": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+    "subject": "Merge branch 'release-1.43.96' into develop",
+    "merge": true,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 3,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": ".changes/1.43.96.json",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "CHANGELOG.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "boto3/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.cfg",
+      "status": "M",
+      "kind": "version bump"
+     },
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+    "parent": "2d18ca8b7ba0a13858ac958962bac4946afe33b0",
+    "subject": "Update PyPI package summary to add Boto3 (#4846)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "CI/build config": 1
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "setup.py",
+      "status": "M",
+      "kind": "CI/build config"
+     }
+    ]
+   }
+  ],
+  "clone": "/home/thnam/proviso-work/v2/heldout/boto3/repo"
+ },
+ "networkx": {
+  "pairs": [
+   {
+    "commit": "892de25b36a610a2b7664653138f30849f509e6d",
+    "parent": "e33fa19ae7d8fc1d7872a19543dbb5d1204a4a07",
+    "subject": "ENH: Consistent node location in bipartite_layout (#8982) (#8984)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/drawing/layout.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/drawing/tests/test_layout.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "8452f83512c72302ed21ed21fcb3fac35972ef34",
+    "parent": "3739ec9b18de3cf217ccb7510fefec76b79578ef",
+    "subject": "Bugfix kosaraku (#9021)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/components/strongly_connected.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/components/tests/test_strongly_connected.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "2e0ae8ad957821e4ad545b50bc246aa89b7f5c0e",
+    "parent": "ada19dd8000ec550fd45cf72841c416319dc568d",
+    "subject": "Speed up chain_decomposition and bridges 2.5x to 4x by dropping the intermediate DiGraph (#9002)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/chains.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_chains.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "6855cd586982cc2e4710b8eb87251ccf56674bf1",
+    "parent": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+    "subject": "Fix: weisfeiler_lehman_graph_hash drops directed edge-label prefixes causing hash collisions (#8946)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/graph_hashing.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_graph_hashing.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+    "parent": "c32b376b53229f2b2a2d06029c25a852737efdc2",
+    "subject": "BUG: preserve node degrees during double edge swaps with self-loops (#8993)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/swap.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_swap.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "c32b376b53229f2b2a2d06029c25a852737efdc2",
+    "parent": "d42ee47c09901f074e73e45e2016edf40d1b154a",
+    "subject": "BUG: view_pygraphviz removes graph attrs in some cases  (#8947)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/drawing/nx_agraph.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/drawing/tests/test_agraph.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "d42ee47c09901f074e73e45e2016edf40d1b154a",
+    "parent": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+    "subject": "DOC: correct uniformity claim in random_regular_graph (#8996)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/generators/random_graphs.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+    "parent": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+    "subject": "BUG: capacity_scaling raises NetworkXUnfeasible on infeasible demands with no residual edges (#8934) (#8936)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/flow/capacityscaling.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/flow/tests/test_mincost.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+    "parent": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d",
+    "subject": "Fix docstring spacing and scraper image move (#8929)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 77,
+     "changelog": 6,
+     "tests": 1,
+     "docs": 7,
+     "CI/build config": 4
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": ".circleci/config.yml",
+      "status": "M",
+      "kind": "CI/build config"
+     },
+     {
+      "path": ".gitignore",
+      "status": "M",
+      "kind": "CI/build config"
+     },
+     {
+      "path": "CONTRIBUTING.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/conf.py",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/developer/nxeps/nxep-0004.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/reference/algorithms/isomorphism.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/reference/algorithms/tree.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/reference/classes/index.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/reference/generators.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/release/api_1.4.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/api_1.5.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/api_1.9.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/old_release_log.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/release_3.0.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/release_3.7.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "networkx/algorithms/approximation/connectivity.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/approximation/traveling_salesman.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/assortativity/correlation.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/assortativity/mixing.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/assortativity/pairs.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/bipartite/basic.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/bipartite/edgelist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/bipartite/projection.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/betweenness.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/betweenness_subset.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/current_flow_betweenness.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/current_flow_closeness.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/laplacian.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/reaching.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/subgraph_alg.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/centrality/trophic.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/chordal.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/clique.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/coloring/greedy_coloring.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/community/kclique.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/components/strongly_connected.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/connectivity/connectivity.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/connectivity/edge_augmentation.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/connectivity/stoerwagner.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/covering.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/cycles.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/dag.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/distance_regular.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/flow/capacityscaling.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/flow/mincost.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/graph_hashing.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/ismags.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/isomorph.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/isomorphvf2.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/vf2userfunc.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/link_analysis/pagerank_alg.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/matching.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/node_classification.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/operators/product.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/planar_drawing.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/planarity.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/polynomials.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/regular.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/shortest_paths/dense.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/shortest_paths/weighted.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/similarity.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/simple_paths.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/smallworld.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/summarization.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_summarization.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/algorithms/tournament.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/classes/digraph.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/classes/function.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/classes/graph.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/classes/multigraph.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/convert_matrix.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/drawing/layout.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/drawing/nx_pydot.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/classic.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/community.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/degree_seq.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/geometric.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/harary_graph.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/internet_as_graphs.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/joint_degree_seq.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/line.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/random_graphs.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/sudoku.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/generators/trees.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/linalg/graphmatrix.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/readwrite/edgelist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/readwrite/gexf.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/readwrite/graph6.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/readwrite/graphml.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/readwrite/sparse6.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/utils/decorators.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/utils/misc.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "pyproject.toml",
+      "status": "M",
+      "kind": "CI/build config"
+     },
+     {
+      "path": "requirements/doc.txt",
+      "status": "M",
+      "kind": "CI/build config"
+     }
+    ]
+   },
+   {
+    "commit": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d",
+    "parent": "e178cad23be90570e92b45354e213fb810ba9bd0",
+    "subject": "BUG: don't pop \"id\" from G.graph in the GraphML writers (#8956)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/graphml.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/readwrite/tests/test_graphml.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "9d866a5f447d9fe1c989b31f90c520dc2813ee26",
+    "parent": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+    "subject": "ENH: add Infomap community detection (map equation) (#8727)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 3,
+     "real source (docstrings/comments only)": 2,
+     "tests": 2,
+     "docs": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "doc/reference/algorithms/community.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "networkx/algorithms/community/__init__.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/community/infomap.py",
+      "status": "A",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/community/leiden.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/community/louvain.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     },
+     {
+      "path": "networkx/algorithms/community/quality.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/community/tests/test_infomap.py",
+      "status": "A",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/algorithms/community/tests/test_quality.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+    "parent": "971eee9bd4e075811bc82069936bcddbd97d1330",
+    "subject": "BUG: Prominent group refactor and correction of betweenness values (#8938)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "971eee9bd4e075811bc82069936bcddbd97d1330",
+    "parent": "abf2feda2252ee4e0d5a66964addf179225dfe76",
+    "subject": "Ignoring self loops in chordal graphs -  8471 (#8913)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/chordal.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_chordal.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "abf2feda2252ee4e0d5a66964addf179225dfe76",
+    "parent": "6da4704cbf32ba6f50f6d9c46cc0a071e3a87985",
+    "subject": "ENH: Speed up node_connectivity and minimum_node_cut with a pre-filter (#8862)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 2
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/connectivity/connectivity.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/connectivity/cuts.py",
+      "status": "M",
+      "kind": "real source"
+     }
+    ]
+   },
+   {
+    "commit": "92f497e2eb8192d1ce9205595f512294e4a9b696",
+    "parent": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+    "subject": "DOCS: changes for group_betweenness_centrality and prominent_group (#8932)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+    "parent": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+    "subject": "BUG: group betweenness centrality changes output with reorder of input group nodes (#8931)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+    "parent": "4a72b69adcf22da900710cd39cf6212b9420db12",
+    "subject": "BUG: Fix row-max normalization in vectorized effective_size (#8906)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/structuralholes.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/tests/test_structuralholes.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "4a72b69adcf22da900710cd39cf6212b9420db12",
+    "parent": "bbc0dfcd35e26c2a224673d158c1628490e4394a",
+    "subject": "Optimize _triangles_and_degree_iter by caching neighbor sets (#8743)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/cluster.py",
+      "status": "M",
+      "kind": "real source"
+     }
+    ]
+   },
+   {
+    "commit": "141985b49f66591f27c12111fff8469591c707ee",
+    "parent": "e925a69809a152c211da4a9023a049d7f0697a62",
+    "subject": "CI: Execute sphinx gallery examples in parallel (#8842)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "docs": 2,
+     "CI/build config": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "doc/conf.py",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "examples/algorithms/plot_parallel_betweenness.py",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "pyproject.toml",
+      "status": "M",
+      "kind": "CI/build config"
+     },
+     {
+      "path": "requirements/doc.txt",
+      "status": "M",
+      "kind": "CI/build config"
+     }
+    ]
+   },
+   {
+    "commit": "f1baf0318551bb74aa084802085ee5fcb1e60277",
+    "parent": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+    "subject": "remove arbitrary 2-digit rounding in prominent_group centrality measure (#8925)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+    "parent": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+    "subject": "Bump release version",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 1
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "networkx/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+    "parent": "bd45cfe38f6e4eb3aac1aca073acad24285b87de",
+    "subject": "Designate 3.7 release",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 1,
+     "changelog": 3,
+     "docs": 1
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "doc/_static/version_switcher.json",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "doc/release/index.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/release_3.7.rst",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/release_dev.rst",
+      "status": "D",
+      "kind": "changelog"
+     },
+     {
+      "path": "networkx/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "fee1ebc14f482add9bb9288bf6a5aabc2cf354b5",
+    "parent": "4106c33b2ad8582804241d4352d08f213b45c05d",
+    "subject": "Bump release version",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 1
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "networkx/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "4106c33b2ad8582804241d4352d08f213b45c05d",
+    "parent": "083e47255d7087340e97ec13d256e9241ec25e77",
+    "subject": "Designate 3.7rc0 release",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "version bump": 1,
+     "changelog": 2
+    },
+    "real_source": false,
+    "files": [
+     {
+      "path": "doc/release/index.rst",
+      "status": "M",
+      "kind": "changelog"
+     },
+     {
+      "path": "doc/release/release_dev.rst",
+      "status": "A",
+      "kind": "changelog"
+     },
+     {
+      "path": "networkx/__init__.py",
+      "status": "M",
+      "kind": "version bump"
+     }
+    ]
+   },
+   {
+    "commit": "083e47255d7087340e97ec13d256e9241ec25e77",
+    "parent": "8977f1cfbae61ed7f33a33d19a40fd2c3f16c05c",
+    "subject": "BUG: Hold the graph weakly in cached edge and degree views (#8892)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 2,
+     "tests": 2
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/classes/graph.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/classes/reportviews.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/classes/tests/test_graph.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/classes/tests/test_reportviews.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "4e74880b0da01977da79915167c64e5c2af38b47",
+    "parent": "c94928ed94899033126c9d47f797a1f698584b20",
+    "subject": "Fix typo while dispatching vf2pp (#8904)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/isomorphism/vf2pp.py",
+      "status": "M",
+      "kind": "real source"
+     }
+    ]
+   },
+   {
+    "commit": "c94928ed94899033126c9d47f797a1f698584b20",
+    "parent": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+    "subject": "fix: handle empty candidate sets in ISMAGS.largest_common_subgraph (#8890)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/isomorphism/ismags.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/tests/test_ismags.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+    "parent": "eb92c282bdf9bc136ee5192016344af412453560",
+    "subject": "Add: Shrikhande graph (#8884)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1,
+     "docs": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "doc/reference/generators.rst",
+      "status": "M",
+      "kind": "docs"
+     },
+     {
+      "path": "networkx/generators/small.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/generators/tests/test_small.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "56c7b0d0b6141ec0ffa6a9ebb5494417120b7f50",
+    "parent": "9058e2f3029d1dd3b1952448049cb0d8302a06a8",
+    "subject": "BUG: Fix vf2 handling of isomorphism_iter with isolated subgraph nodes (#8895)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 2
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/isomorphism/isomorphvf2.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/tests/test_common.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "9058e2f3029d1dd3b1952448049cb0d8302a06a8",
+    "parent": "31ab6fd7e1e149e887282b83a91752c486d071b6",
+    "subject": "DOC: Fix Parameters indentation in generate_gexf (#8897)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/gexf.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "31ab6fd7e1e149e887282b83a91752c486d071b6",
+    "parent": "675034adb14a790336121e4e0f9d8097b880ec41",
+    "subject": "BUG: Fix _hits_numpy inf/NaN when eigh returns negated eigenvector (#8899)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/link_analysis/hits_alg.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/link_analysis/tests/test_hits.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "675034adb14a790336121e4e0f9d8097b880ec41",
+    "parent": "caa3b60b526afe51f0120d22b91df10f10972352",
+    "subject": "[BUG][PERF] Fix ISMAGS directed matching and monomorphism overhead (#8900)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 2,
+     "other": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "benchmarks/benchmarks/benchmark_ismags.py",
+      "status": "A",
+      "kind": "other"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/ismags.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/tests/test_common.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/algorithms/isomorphism/tests/test_ismags.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "caa3b60b526afe51f0120d22b91df10f10972352",
+    "parent": "0db8227000872d7a9f6ce84c54ba1e5e99429122",
+    "subject": "MAINT: sparse.eye is deprecated, use eye_array (#8901)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/convert_matrix.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "0db8227000872d7a9f6ce84c54ba1e5e99429122",
+    "parent": "5377a1bd531faef7e35af10df949c753404f7628",
+    "subject": "BUG: correct normalization of group betweenness centrality when endpoints is true (#8883)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "5377a1bd531faef7e35af10df949c753404f7628",
+    "parent": "9979772bb51fb52164e5dd67afd5e16fd6205dbd",
+    "subject": "DOC: Fix gml docstring examples (#8894)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/gml.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "68206456ba00ec15c9e557330f58e2d8052b21b6",
+    "parent": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+    "subject": "ENH: Speed up connectivity checks in random_reference and lattice_reference (#8893)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/smallworld.py",
+      "status": "M",
+      "kind": "real source"
+     }
+    ]
+   },
+   {
+    "commit": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+    "parent": "cc8987fd8675a85c09a54b0a7cf2cd948d388000",
+    "subject": "DOC: Fix multiadjlist docstring examples (#8886)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/multiline_adjlist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "8da1628bfaa979fbbc239fba99fa5bf74a0f6e53",
+    "parent": "6f39270c5765b258abeec42f479d69b89b744ecd",
+    "subject": "DOC: Update bipartite.read_edgelist docstring examples. (#8887)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/bipartite/edgelist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "6f39270c5765b258abeec42f479d69b89b744ecd",
+    "parent": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+    "subject": "DOC: Fix pajek docstring examples (#8888)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/pajek.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+    "parent": "c279073cc33dab38777e701370210d0a7a98849a",
+    "subject": "BUG: Handle KeyErrors in directed not strongly-connected group_betweenness_centrality (#8882)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "c279073cc33dab38777e701370210d0a7a98849a",
+    "parent": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+    "subject": "BUG: Group betweenness skips adjustments if any sigma is zero (#8881)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+    "parent": "73cb92bbaed12828848f2609340442119e7e0fe8",
+    "subject": "BUG: Group betweenness centrality counts paths incorrectly for directed but not strongly connected. (#8880)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "73cb92bbaed12828848f2609340442119e7e0fe8",
+    "parent": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+    "subject": "BUG: group betweenness gives incorrect values for undirected connected graph (#8879)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/centrality/group.py",
+      "status": "M",
+      "kind": "real source"
+     },
+     {
+      "path": "networkx/algorithms/centrality/tests/test_group.py",
+      "status": "M",
+      "kind": "tests"
+     }
+    ]
+   },
+   {
+    "commit": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+    "parent": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+    "subject": "DOC: Fixing `bipartite.write_edgelist` docstring examples (#8872)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/bipartite/edgelist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+    "parent": "39f3ffae934c3812b56e725f615e7dce97fd4250",
+    "subject": "DOC: Fix gexf docstring examples (#8877)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/gexf.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "39f3ffae934c3812b56e725f615e7dce97fd4250",
+    "parent": "39c1671bbc29e45a48ec824e4e202e47fa867294",
+    "subject": "DOC: Fixing adjlist docstring examples (#8875)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/adjlist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "39c1671bbc29e45a48ec824e4e202e47fa867294",
+    "parent": "853bb2c8caa3293378675f2c38683c3b34221314",
+    "subject": "DOC: Fix TeX docstring examples (#8874)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/drawing/nx_latex.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "853bb2c8caa3293378675f2c38683c3b34221314",
+    "parent": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+    "subject": "DOC: Fix edgelist docstring examples (#8876)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/readwrite/edgelist.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+    "parent": "d66d81f54f9d3b609bdbb29e4367acecadd6326c",
+    "subject": "DOC: Fix write graphml docstring examples (#8873)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source (docstrings/comments only)": 1,
+     "tests": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/conftest.py",
+      "status": "M",
+      "kind": "tests"
+     },
+     {
+      "path": "networkx/readwrite/graphml.py",
+      "status": "M",
+      "kind": "real source (docstrings/comments only)"
+     }
+    ]
+   },
+   {
+    "commit": "d66d81f54f9d3b609bdbb29e4367acecadd6326c",
+    "parent": "0c0c31bc54c563bb31771ef6420454a697aed12c",
+    "subject": "Add and correct ISMAGS method docs (#8856)",
+    "merge": false,
+    "parent_is_first_parent": true,
+    "kinds": {
+     "real source": 1
+    },
+    "real_source": true,
+    "files": [
+     {
+      "path": "networkx/algorithms/isomorphism/ismags.py",
+      "status": "M",
+      "kind": "real source"
+     }
+    ]
+   }
+  ],
+  "clone": "/home/thnam/proviso-work/v2/heldout/networkx/repo"
+ },
+ "rule": "Each file changed between the pair's parent and its commit (git diff parent commit, renames as delete + add) gets one kind, in this order: changelog (.changes/, CHANGELOG*, doc/release/); tests (a tests/ or test/ folder, test_*.py, conftest.py); version bump (a modified file whose every changed line differs only in version strings and names a version or an x.y.z number: __version__, the botocore>=x.y.z pin in setup.cfg and setup.py); generated data (.json or .yaml under the package); real source (.py under the package), split off as 'docstrings/comments only' when the module's AST without docstrings is the same at both ends; other files under the package; docs (doc/, docs/, examples/, top-level .rst/.md/.txt); CI/build config (.github/, .circleci/, requirements/, setup.py, setup.cfg, pyproject.toml, .gitignore and other top-level config); other. A pair changes real source code when at least one file is real source, the docstrings/comments-only ones included."
+}
