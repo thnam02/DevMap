@@ -562,3 +562,13 @@ between cases (since 13:06:20Z), so no B3 case was cut. The test pair never star
 handled before the lanes restart: `overnight/b1-pause-sqlalchemy` (holds sqlalchemy before its next pair),
 `overnight/b3.pause` (B3 waits) and `boto3/b1-stop-boto3` (the held-out lane stops at its next boundary). The test script
 `b1_lanepause_test.sh` (tmux b1test) does not survive the shutdown. Host sampler `hvsample.ps1` stopped at the same time.
+
+WSL started again at 15:40Z ("continue", user). resume_all.sh (boot) moved the three cut pair folders aside
+(`*.interrupted-20261207T1540Z`) and resumed every lane. The hold and `b3.pause` stayed in force: sqlalchemy's worker
+waits before its next pair (the rerun of b4e04dc28f8e), and B3 waits before its first case. The held-out lane cleared
+`b1-stop-boto3` at its run's start (heldout_lane.sh does this) and reran its cut pair fd4bd17d9501. The stop file was set
+again at 15:41:58Z, so the lane stops at that pair's end; nothing was killed. The test was re-armed at 15:42:29Z with the
+same rule: hold until both lanes have stopped (at most 75 minutes from the re-arm), resume both when the test pair's plain
+run at P ends, xarray keeps running. The host sampler restarted against the WSL VM's new id
+(82D0EA12-9EB0-44CE-B2E0-D65AF2720677; it changes at each WSL start). b4e04dc28f8e's cut run counts only for its plain
+run (about 1,609 s, lanes partly running); it has no total.
