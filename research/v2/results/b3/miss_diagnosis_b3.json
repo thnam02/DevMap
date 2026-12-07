@@ -154,6 +154,667 @@
   ]
  },
  {
+  "case": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+  "repo": "sphinx-doc__sphinx",
+  "instance": "sphinx-doc__sphinx-10323",
+  "submission": "20250112_ugaiforge",
+  "counted": true,
+  "broken": 2,
+  "missed": 1,
+  "selected": 46,
+  "universe": 1739,
+  "patch": "diff --git a/sphinx/directives/code.py b/sphinx/directives/code.py\nindex 2bf31d0..ee3a365 100644\n--- a/sphinx/directives/code.py\n+++ b/sphinx/directives/code.py\n@@ -343,14 +343,26 @@ class LiteralIncludeReader:\n     def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:\n         prepend = self.options.get('prepend')\n         if prepend:\n-            lines.insert(0, prepend + '\\n')\n+            # Find indentation from first non-empty line\n+            indent = ''\n+            for line in lines:\n+                if line.strip():\n+                    indent = re.match(r'^\\s*', line).group()\n+                    break\n+            lines.insert(0, indent + prepend + '\\n')\n \n         return lines\n \n     def append_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:\n         append = self.options.get('append')\n         if append:\n-            lines.append(append + '\\n')\n+            # Find indentation from last non-empty line\n+            indent = ''\n+            for line in reversed(lines):\n+                if line.strip():\n+                    indent = re.match(r'^\\s*', line).group()\n+                    break\n+            lines.append(indent + append + '\\n')\n \n         return lines\n \n",
+  "changed_functions": [
+   "sphinx/directives/code.py:343 LiteralIncludeReader.prepend_filter",
+   "sphinx/directives/code.py:350 LiteralIncludeReader.append_filter"
+  ],
+  "module_level": [],
+  "flaky_after_patch": [],
+  "flaky_at_base": [],
+  "other_tools": {
+   "traditional": {
+    "missed_same": 1,
+    "missed_total": 1
+   },
+   "testmon": {
+    "missed_same": 1,
+    "missed_total": 1
+   },
+   "NameRTS": {
+    "missed_same": 0,
+    "missed_total": 0
+   },
+   "EkstaP": {
+    "missed_same": 0,
+    "missed_total": 0
+   },
+   "TDAD": {
+    "missed_same": 1,
+    "missed_total": 1
+   }
+  },
+  "run": null,
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 1,
+    "shared_build": 1
+   },
+   "traditional": {
+    "missed": 1,
+    "shared_build": 1
+   },
+   "testmon": {
+    "missed": 1,
+    "shared_build": 1
+   },
+   "NameRTS": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 1,
+    "shared_build": 1
+   }
+  },
+  "holders": {
+   "n": 42,
+   "selected": 42,
+   "examples": [
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build_gettext.py::test_build_gettext",
+    "tests/test_build_gettext.py::test_gettext_disable_index_entries",
+    "tests/test_build_gettext.py::test_gettext_index_entries",
+    "tests/test_build_gettext.py::test_gettext_template",
+    "tests/test_build_html.py::test_docutils18_output[index.html-expect0]",
+    "tests/test_build_html.py::test_html4_output",
+    "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 1,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect21]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "testmon",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   }
+  ]
+ },
+ {
+  "case": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+  "repo": "sphinx-doc__sphinx",
+  "instance": "sphinx-doc__sphinx-10323",
+  "submission": "20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+  "counted": true,
+  "broken": 49,
+  "missed": 27,
+  "selected": 49,
+  "universe": 1739,
+  "patch": "diff --git a/conf.py b/conf.py\nnew file mode 100644\nindex 000000000..909ed1c01\n--- /dev/null\n+++ b/conf.py\n@@ -0,0 +1,4 @@\n+# Minimal Sphinx configuration\n+project = 'Test Project'\n+extensions = []\n+master_doc = 'index'\ndiff --git a/sphinx/directives/code.py b/sphinx/directives/code.py\nindex dc44ed314..a3a6f6861 100644\n--- a/sphinx/directives/code.py\n+++ b/sphinx/directives/code.py\n@@ -340,10 +340,12 @@ class LiteralIncludeReader:\n \n         return lines\n \n-    def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:\n-        prepend = self.options.get('prepend')\n-        if prepend:\n-            lines.insert(0, prepend + '\\n')\n+        def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:\n+            prepend = self.options.get(\"prepend\")\n+            if prepend:\n+                leading_whitespace = len(lines[0]) - len(lines[0].lstrip())\n+                lines.insert(0, \" \" * leading_whitespace + prepend + \"\\n\")\n+            return lines\n \n         return lines\n \ndiff --git a/test_literalinclude.py b/test_literalinclude.py\nnew file mode 100644\nindex 000000000..9a46a978f\n--- /dev/null\n+++ b/test_literalinclude.py\n@@ -0,0 +1,89 @@\n+from sphinx.application import Sphinx\n+from sphinx.util.docutils import new_document\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.source = \"test_doc.rst\"\n+document[\"source\"] = \"test_doc.rst\"\n+from sphinx.environment import BuildEnvironment\n+from docutils.parsers.rst import Parser\n+from docutils.frontend import OptionParser\n+from docutils.utils import new_document\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.source = \"test_doc.rst\"\n+document[\"source\"] = \"test_doc.rst\"\n+app = Sphinx(srcdir=\".\", confdir=\".\", outdir=\"build\", doctreedir=\"build\", buildername=\"html\")\n+pp = Sphinx(srcdir=\".\", confdir=\".\", outdir=\"build\", doctreedir=\"build\", buildername=\"html\")\n+# Create a minimal Sphinx application\n+app.env = BuildEnvironment(app)\n+pp.env.temp_data[\"docname\"] = \"test_doc\"\n+app.env.setup(app)\n+\n+# Create a minimal document\n+settings = OptionParser(components=(Parser,)).get_default_values()\n+document = new_document('<test>', settings)\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document.settings.source = \"test_doc.rst\"\n+document[\"source\"] = \"test_doc.rst\"\n+document.source = \"test_doc.rst\"\n+document[\"source\"] = \"test_doc.rst\"\n+document.settings.env = app.env\n+\n+# Define a literalinclude directive with prepend\n+directive_content = \"\"\"\n+.. literalinclude:: example.xml\n+   :language: xml\n+   :prepend: <plugin>\n+   :start-at: <groupId>com.github.ekryd.sortpom</groupId>\n+   :end-at: </plugin>\n+\"\"\"\n+\n+# Parse the directive\n+parser = Parser()\n+parser.parse(directive_content, document)\n+\n+# Output the resulting document\n+print(document.pformat())\n",
+  "changed_functions": [
+   "sphinx/directives/code.py:316 LiteralIncludeReader.end_filter",
+   "sphinx/directives/code.py:343 LiteralIncludeReader.prepend_filter"
+  ],
+  "module_level": [
+   [
+    "conf.py",
+    "new file"
+   ],
+   [
+    "test_literalinclude.py",
+    "new file"
+   ]
+  ],
+  "flaky_after_patch": [],
+  "flaky_at_base": [],
+  "other_tools": {
+   "traditional": {
+    "missed_same": 27,
+    "missed_total": 27
+   },
+   "testmon": {
+    "missed_same": 0,
+    "missed_total": 0
+   },
+   "NameRTS": {
+    "missed_same": 0,
+    "missed_total": 0
+   },
+   "EkstaP": {
+    "missed_same": 0,
+    "missed_total": 0
+   },
+   "TDAD": {
+    "missed_same": 16,
+    "missed_total": 17
+   }
+  },
+  "run": null,
+  "per_tool": {
+   "ValueRTS": {
+    "missed": 27,
+    "shared_build": 13
+   },
+   "traditional": {
+    "missed": 27,
+    "shared_build": 13
+   },
+   "testmon": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "NameRTS": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "EkstaP": {
+    "missed": 0,
+    "shared_build": 0
+   },
+   "TDAD": {
+    "missed": 17,
+    "shared_build": 13
+   }
+  },
+  "holders": {
+   "n": 45,
+   "selected": 45,
+   "examples": [
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build_gettext.py::test_build_gettext",
+    "tests/test_build_gettext.py::test_gettext_disable_index_entries",
+    "tests/test_build_gettext.py::test_gettext_index_entries",
+    "tests/test_build_gettext.py::test_gettext_template",
+    "tests/test_build_html.py::test_docutils18_output[index.html-expect0]",
+    "tests/test_build_html.py::test_html4_output",
+    "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+   ]
+  },
+  "groups": [
+   {
+    "group": "shared_result=test_build_html_output",
+    "missed": 12,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ]
+   },
+   {
+    "group": "testroot=directive-code",
+    "missed": 11,
+    "holders_n": 2,
+    "holders_selected": 2,
+    "holders": [
+     "tests/test_build_manpage.py::test_captioned_code_block",
+     "tests/test_directive_code.py::test_code_block"
+    ]
+   },
+   {
+    "group": "testroot=warnings",
+    "missed": 3,
+    "holders_n": 0,
+    "holders_selected": 0,
+    "holders": []
+   },
+   {
+    "group": "shared_result=test_intl_gettext",
+    "missed": 1,
+    "holders_n": 1,
+    "holders_selected": 1,
+    "holders": [
+     "tests/test_intl.py::test_gettext_section"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect12]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (5 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect16]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect17]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect18]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect19]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect20]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect21]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect22]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect23]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[includes.html-expect24]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect10]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect11]",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (4 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [
+     "tests/test_build_html.py::test_html5_output[images.html-expect0]"
+    ],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_html.py::test_html_warnings",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (740 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_latex.py::test_latex_warnings",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (602 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_build_texinfo.py::test_texinfo_warnings",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (570 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_code_block_emphasize_latex",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (258 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_linenothreshold",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (359 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literal_include",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (135 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literal_include_block_start_with_comment_or_brank",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (134 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literal_include_linenos",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (358 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_caption_html",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (357 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_caption_latex",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (258 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_classes",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (134 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_file_whole_of_emptyline",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (259 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_namedlink_latex",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (258 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_directive_code.py::test_literalinclude_pydecorators",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (134 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": false,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   },
+   {
+    "test": "tests/test_intl.py::test_gettext_literalblock",
+    "message": null,
+    "after_patch_alone": "not run",
+    "link": "its record (5 functions, ok True) and its fixtures' records have none of the changed functions",
+    "shared_build": true,
+    "selected_same_function": [],
+    "also_missed_by": [
+     "traditional",
+     "TDAD"
+    ],
+    "alone_at_base": "not checked yet",
+    "reruns_after_patch_failed": "3 of 3",
+    "reruns_at_base_failed": "0 of 3"
+   }
+  ]
+ },
+ {
   "case": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
   "repo": "sphinx-doc__sphinx",
   "instance": "sphinx-doc__sphinx-10673",
