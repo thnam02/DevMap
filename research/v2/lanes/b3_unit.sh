@@ -2,7 +2,7 @@
 # b3_unit.sh UNIT WHAT ARGS... (user, 2026-12-06): one B3 unit from the B3 worktree (~/devmap-v251-b3: src at
 # proviso-v2.5.1, research/v2 from ~/proviso-dev), 1 worker, MemoryMax 4 GB (no swap), OOMScoreAdjust 800 (kill order:
 # side lane 900, B3 800, held-out 700, xarray 500, sqlalchemy 200), nice 10, on the CPUs the other lanes use least
-# (B3_CPUS, else the 2 least busy over 10 s), OOMPolicy=continue. Its window goes to overnight/main_overlap.json.
+# (B3_CPUS, else overnight/b3.cpus.<UNIT>, else the 2 least busy over 10 s), OOMPolicy=continue. Its window goes to overnight/main_overlap.json.
 # WHAT is the text of that window. ARGS: b3.py's arguments. Exit: the unit's exit status.
 set -u
 U=$1; WHAT=$2; shift 2
@@ -44,7 +44,11 @@ EOF
 # research/v2 from ~/proviso-dev into the worktree (its src stays at 6de5486)
 rsync -a --exclude results/ --exclude __pycache__/ $DEV/research/v2/ $WT/research/v2/
 [ -n "$(git -C $WT status --porcelain -- src)" ] && { log "STOP: the worktree's src has local changes"; exit 1; }
-if [ -n "${B3_CPUS:-}" ]; then CPUS=$B3_CPUS; else read -r CPUS LOAD <<< "$(least_cpus 2)"; log "CPU busy over 10 s: $LOAD"; fi
+# (user, 2026-12-07) overnight/b3.cpus.<UNIT> names the unit's CPUs (b3: two of sqlalchemy's least used cores; b3-w1: 9)
+if [ -n "${B3_CPUS:-}" ]; then CPUS=$B3_CPUS
+elif [ -s $W/overnight/b3.cpus.$U ]; then CPUS=$(head -1 $W/overnight/b3.cpus.$U | tr -d ' 
+'); log "CPUs from overnight/b3.cpus.$U: $CPUS"
+else read -r CPUS LOAD <<< "$(least_cpus 2)"; log "CPU busy over 10 s: $LOAD"; fi
 NOTE="B3 lane: 1 worker on CPUs $CPUS, MemoryMax 4 GB, beside B1 sqlalchemy, B1 xarray, the held-out lane and the side lane: its times are not comparable with a run alone"
 TEXT="$WHAT (b3_unit.sh $U, user 2026-12-06): 1 worker on CPUs $CPUS, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
 window open "$TEXT"
