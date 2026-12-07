@@ -1072,12 +1072,12 @@ def report(names):
                                                 for n, v in lr.items() if v) or "none") + "."]
     # (user, 2026-12-07) sqlalchemy only: 3600 s from the start for its remaining pairs
     fl = {n: [r for r in rows(n, any_version=True).values() if r.get("suite_limit_s", 0) >= 3600] for n in names}
-    if any(fl.values()):
+    if True:   # stated from the decision on, before its first row
         lines[-1] += (" **sqlalchemy (user, 2026-12-07)**: from the pair after b4e04dc28f8e on, every suite run of every "
                       "tool runs at 3600 s from the start, with the same outcome as the rule above (1800 s, then one whole "
                       "rerun at 3600 s) but without the wasted first attempt; such a row says so (`suite_limit_s`: 3600) "
                       "and is not rerun. The pairs whose run hit 1800 s before the change stay in the rerun queue. Rows run "
-                      "at 3600 s from the start so far: " + "; ".join(f"{n} {len(v)}" for n, v in fl.items() if v) + ".")
+                      "at 3600 s from the start so far: " + ("; ".join(f"{n} {len(v)}" for n, v in fl.items() if v) or "none yet") + ".")
     lines += [""]
     for name in names:
         rs = list(rows(name, any_version=True).values())
