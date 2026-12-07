@@ -161,9 +161,9 @@ def run_b1b(repo):
 
 def _tree_norm(s):
     """B3 test ids that hold the tree's own path (pylint's and flask's parametrised ids) name the lane's tree, trees/wN;
-    the check runs in trees/od. The tree's name is replaced so that the same test matches in both."""
+    the check runs in trees/wod. The tree's name is replaced so that the same test matches in both."""
     import re
-    return re.sub(r"(/b3-[^/]+/trees/)(?:w\d+|od|md)(?=[/\]-])", r"\1@", s)
+    return re.sub(r"(/b3-[^/]+/trees/)w(?:\d+|od|md)(?=[/\]-])", r"\1@", s)
 
 
 def redo_b3(repo):
@@ -229,7 +229,7 @@ def run_b3(repo):
                 t0 = time.time()
                 outc = _alone(tree, [f], os.path.join(tmp, "alone.json"))
                 secs = round(time.time() - t0, 1)
-                if outc is not None:   # parametrised ids can hold the tree's path (trees/w0 in the lane, trees/od here)
+                if outc is not None:   # parametrised ids can hold the tree's path (trees/w0 in the lane, trees/wod here)
                     outc = {_tree_norm(k): x for k, x in outc.items()}
                 for r in rr:
                     fl = sorted(t for t in r["A"]["failing"] if t.split("::", 1)[0] == f)
