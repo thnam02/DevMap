@@ -578,13 +578,17 @@ LOCK = os.path.join(W, "overnight", "side.lock")
 
 
 def _busy():
-    """Another side job that goes first: the v2.5.1 validation lane (until it logs 'selections done') or the
-    ValueRTS-only redo (tmux vo, or one of its units)."""
+    """Another side job that goes first: the v2.5.1 validation lane (until it logs 'selections done'), the
+    ValueRTS-only redo (tmux vo, or one of its units) or the B1b redo (tmux redorest)."""
     log = os.path.expanduser("~/proviso-logs/v251.log")
     if os.path.exists(log) and "selections done" not in open(log).read():
         return "the v2.5.1 validation"
     if subprocess.run(["tmux", "has-session", "-t", "vo"], capture_output=True).returncode == 0:
         return "the ValueRTS-only redo (tmux vo)"
+    # (user, 2026-12-07) MISS_CAUSES runs at the lowest priority, behind the B1b redo: its whole tmux session, so it
+    # cannot slip in between the redo's two runs
+    if subprocess.run(["tmux", "has-session", "-t", "=redorest"], capture_output=True).returncode == 0:
+        return "the B1b redo (tmux redorest)"
     if os.path.exists(os.path.join(W, "overnight", "abl251.pending")):   # (2026-12-01) lane251.sh: ablation goes first
         return "the v2.5.1 ablation"
     units = subprocess.run(["systemctl", "--user", "list-units", "--state=active", "--no-legend", "side-vo-*",
