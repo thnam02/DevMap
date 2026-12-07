@@ -1440,8 +1440,9 @@ def tool_table(rep, title, note):
     lines = ["", f"## {title}", "", f"{note} Cases: {len(rep)}. Order-dependence (each broken test's file alone at the "
              f"base, `orderdep.py run b3`) checked for {sum(1 for r in need if r['id'] in checked)} of the {len(need)} "
              "cases it applies to (session-level collection failures are left out).", "",
-             "| Tool | Cases | Every broken test selected | Every broken test selected, order-dependent tests excluded | "
-             "At least one selected | None selected | % tests (median) | "
+             "*No failure seen by the agent*: the tool selected none of the broken tests, so the selected run passes (session-level cases: the tool's own run does not show the collection error).", "",
+             "| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | "
+             "Every broken test selected, order-dependent tests excluded | At least one selected | % tests (median) | "
              "% test time (median) | End-to-end % (median) |", "|---|---|---|---|---|---|---|---|---|"]
     for t in TOOLS:
         ss = [r["b3"][t] for r in rep if t in (r.get("b3") or {})]
@@ -1454,8 +1455,8 @@ def tool_table(rep, title, note):
         wo = [_all_wo_od(r, t) for r in rep if t in (r.get("b3") or {})]
         wo_n = sum(1 for x in wo if x is not None)
         wo_s = f"{sum(1 for x in wo if x)} ({100 * sum(1 for x in wo if x) / max(1, wo_n):.0f}%)" +             (f" of {wo_n}" if wo_n != n else "")
-        lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {wo_s} | {pct('any_broken_selected')} | "
-                     f"{pct('none_broken_selected')} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
+        lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {pct('none_broken_selected')} | {wo_s} | "
+                     f"{pct('any_broken_selected')} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
                      f"{med([s.get('e2e_pct') for s in ss])} |")
     return lines
 
@@ -1464,7 +1465,7 @@ def by_tool(views):
     """(user, 2026-12-07) Per tool, the three ways side by side: cases with every broken test selected, at least one
     selected, none selected. views: [(label, reproduced cases)]."""
     L = ["", "## Broken tests selected, per tool, three ways", "",
-         "Each cell: every broken test selected / at least one selected / none selected, of the cases where the tool "
+         "Each cell: every broken test selected / at least one selected / none selected (no failure seen by the agent), of the cases where the tool "
          "ran. " + "; ".join(f"*{lab}*: {len(rr)} cases" for lab, rr in views) + ".", "",
          "| Tool | " + " | ".join(lab for lab, _ in views) + " |", "|---|" + "---|" * len(views)]
     for t in TOOLS:
