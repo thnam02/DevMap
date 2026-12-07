@@ -1,21 +1,23 @@
 # B3: cases where ValueRTS did not select every broken test
 
-Written 2026-12-07 05:26Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+Written 2026-12-07 10:49Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
 
 
 ## Summary (2026-12-07)
 
-Five B3 cases, four of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
-broken tests were confirmed: they failed in all 3 reruns after the patch and passed in all 3 at the base. None is
-order-dependent at the base: every missed test passes with its file run alone at the base.
+Seven B3 cases, six of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
+broken tests were confirmed: they failed in all 3 reruns after the patch and passed in all 3 at the base. For the first
+five, none is order-dependent at the base: every missed test passes with its file run alone at the base. The two
+sphinx-10323 cases (added 2026-12-07 ~10:50Z, section G) have not had that check: it needs a run, and their misses are
+explained without one.
 
-- **Every test whose saved record contains a changed function was selected, in all five cases**: pylint-6358 755 of
-  755, sphinx-10673 (blackboxai) 433 of 433, (cortexa) 132 of 132, (glm-4.6) 185 of 185, sphinx-9698 13 of 13. The
-  missed tests are exactly those whose own records, and their fixtures' records, have none of the changed functions.
-  So the misses come from the recording: the map has no link from these tests to the change, and the selection rule
-  followed the map.
-- **sphinx (4 cases, 465 missed tests): work that sphinx does once and caches across tests.**
-  - 395 of the 465 missed tests are marked as shared builds (`@pytest.mark.test_params(shared_result=...)`), and 394
+- **Every test whose saved record contains a changed function was selected, in all seven cases**: pylint-6358 755 of
+  755, sphinx-10673 (blackboxai) 433 of 433, (cortexa) 132 of 132, (glm-4.6) 185 of 185, sphinx-9698 13 of 13,
+  sphinx-10323 (ugaiforge) 42 of 42, (mini-v0.0.0-gpt-4o) 45 of 45. The missed tests are exactly those whose own
+  records, and their fixtures' records, have none of the changed functions. So the misses come from the recording: the
+  map has no link from these tests to the change, and the selection rule followed the map.
+- **sphinx (6 cases, 493 missed tests): work that sphinx does once and caches across tests.**
+  - 409 of the 493 missed tests are marked as shared builds (`@pytest.mark.test_params(shared_result=...)`), and 407
     are `tests/test_build_html.py` parametrisations. The build runs once, in the first test that uses it, so only
     that test's record holds the build's functions. ValueRTS selected that test, often another parametrisation of
     the same function, and not the ones that reuse the cached result. Their records hold 4-6 functions, all assertion
@@ -24,15 +26,18 @@ order-dependent at the base: every missed test passes with its file run alone at
     has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
     The test root's source tree and its pickled environment are shared between the tests of a session, so the
     documents are read, and the changed directive code runs, only in the first build (lines below).
-  - **By cause, all 465:** 463 are shared-build reuse: 395 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
-    21, lingma 178) and 68 that reuse a test root's built environment without the mark (cortexa 52, lingma 16). The
-    other 2 are state left by another test file: lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`
-    (section F).
+  - **By cause, all 493:** 488 are shared-build reuse: 409 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
+    21, lingma 178, ugaiforge 1, gpt-4o 13) and 79 that reuse a test root's built environment without the mark
+    (cortexa 52, lingma 16, gpt-4o 11). The other 5 are not shared builds: 2 are state left by another test file
+    (lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`, section F), and 3 are a method the patch
+    removed, looked up by name in code the tests ran but never run in them at the base (gpt-4o's 3 `*_warnings`
+    tests, section G).
   - Failure messages:
     - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
       `_('%s property') % (attrname, clsname)`.
     - sphinx-10673: missing xpath nodes in the built HTML (toctree and caption numbers), plus `RecursionError` in
       glm-4.6's toctree resolution.
+    - sphinx-10323: not captured (the missed tests were not run again; section G gives the failure from the code).
 - **pylint-6358 (not counted: inclusion rule; 2 missed tests): a failure caused by other tests of the same file.**
   - The patch deletes `self.name = name` in `LineSet.__init__`. So `checker.close()` of the similarity checker crashes
     (`AttributeError: 'LineSet' object has no attribute 'name'`) in the tests that lint more than one module, and
@@ -47,8 +52,10 @@ order-dependent at the base: every missed test passes with its file run alone at
     an earlier file left `autodoc_target` in `sys.modules`, and they pass alone (section F).
 - **Other tools.** Traditional and testmon miss the same tests in every case where ValueRTS misses many (sphinx-9698
   196 and 194, cortexa 244 and 244, glm-4.6 21 and 21). They also record per test, so they see the same missing link.
-  In the blackboxai case they miss none. NameRTS misses 0-3 of them, EkstaP none (it selects the whole suite in these
-  cases), and TDAD most. Per case and tool, with the shared-build tests among the misses: the table "Broken tests each
+  In the blackboxai case they miss none. In sphinx-10323 traditional misses the same tests as ValueRTS (ugaiforge 1,
+  gpt-4o 27); testmon misses ugaiforge's 1 but none of gpt-4o's 27: it selected 1,525 tests there. That patch
+  changes `LiteralIncludeReader`'s class body, which testmon fingerprints as a block; it keeps no per-test reason. NameRTS misses 0-3 of them, EkstaP
+  none (it selects the whole suite in these cases), and TDAD most. Per case and tool, with the shared-build tests among the misses: the table "Broken tests each
   tool missed" below.
 
 **The mechanism in sphinx's test code (2026-12-07).**
@@ -324,11 +331,47 @@ The base tree that the order-dependence check builds differs from the rows' base
     the patch: they pass alone after the patch. The order-dependence check does not mark them, because it tests the
     base.
 
+**G. sphinx-10323 (2026-12-07, ugaiforge and mini-v0.0.0-gpt-4o).** Both counted. Read-only, from the rows, the
+instance's saved map and the base tree; no run (the missed tests' failure messages are not captured, and their files
+alone at the base were not checked). Both patches change `sphinx/directives/code.py` `LiteralIncludeReader`
+(`prepend_filter`, and `append_filter` or `end_filter`), which runs while sphinx reads a document with a
+`literalinclude`.
+- **ugaiforge: 1 of 2 broken tests missed**, `test_html5_output[includes.html-expect21]`. It is marked
+  `shared_result=test_build_html_output`: the build ran in `test_html5_output[images.html-expect0]`, which ValueRTS
+  selected; the missed test's record has 4 functions, none of `LiteralIncludeReader`. Shared-build reuse, marked.
+  Traditional, testmon and TDAD miss it too; NameRTS and EkstaP do not.
+- **mini-v0.0.0-gpt-4o: 27 of 49 missed.** The patch re-indents `prepend_filter` one level, so it becomes a function
+  defined inside `end_filter` after its `return`. The class no longer has `prepend_filter`.
+  - 13 marked shared_result: 12 `test_html5_output[includes.html-*]` and `[subdir/includes.html-*]`
+    (`test_build_html_output`, built in `[images.html-expect0]`, selected), and `test_intl.py::test_gettext_literalblock`
+    (`test_intl_gettext`, built in `test_gettext_section`, selected).
+  - 11 unmarked, pickled-environment reuse: `tests/test_directive_code.py` tests of the test root `directive-code`
+    (`test_literal_include`, `test_linenothreshold`, `test_literalinclude_*` and others). Their builds read no document;
+    the first reader of that root was `test_build_manpage.py::test_captioned_code_block`, which ValueRTS selected.
+  - 3 not shared builds: `test_build_html.py::test_html_warnings`, `test_build_latex.py::test_latex_warnings`,
+    `test_build_texinfo.py::test_texinfo_warnings` (test root `warnings`; each read the documents itself).
+    - `tests/roots/test-warnings/index.rst` has `.. literalinclude:: wrongenc.inc` with `:language: none`, and the tests
+      expect the warning "file '.../wrongenc.inc' seems to be wrong, try giving an :encoding: option".
+    - At the base, `LiteralIncludeReader.read` (code.py lines 219-234) builds its list of bound filter methods,
+      `self.prepend_filter` among them (line 227), and then calls `read_file`, which raises on the encoding. So no
+      filter runs. The 3 records hold `read` and `read_file`, and none of the filters.
+    - After the patch, `self.prepend_filter` raises `AttributeError` at line 227, before `read_file`.
+      `LiteralInclude.run` (line 447-448) turns any exception into a warning, so the expected warning is replaced by
+      the `AttributeError` text and the 3 tests fail.
+    - So the tests depend on the method's name, through an attribute lookup in code they ran, not on the method's
+      body. The function-edit rule links tests whose records hold the removed function; these never ran it. The
+      import-state comparison counted no changed value (the row's `import_state_changed` is 0), and a method is not
+      a value it compares. No rule as written applies.
+  - Traditional misses the same 27. testmon, NameRTS and EkstaP miss none. TDAD misses 17: 16 of these (the 13 marked
+    and the 3 warnings tests) and `test_ext_viewcode.py::test_local_source_files`.
+
 ## Cases
 
 | Case | Counted | Broken | ValueRTS missed | Same tests missed by: traditional / testmon / NameRTS / EkstaP / TDAD |
 |---|---|---|---|---|
 | pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | no | 51 | 2 | 2 / 2 / 0 / 0 / 2 |
+| sphinx-doc__sphinx-10323::verified/20250112_ugaiforge | yes | 2 | 1 | 1 / 1 / 0 / 0 / 1 |
+| sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | yes | 49 | 27 | 27 / 0 / 0 / 0 / 16 |
 | sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | yes | 17 | 4 | 0 / 0 / 0 / 0 / 4 |
 | sphinx-doc__sphinx-10673::verified/20250410_cortexa | yes | 279 | 244 | 244 / 244 / 2 / 0 / 190 |
 | sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | yes | 35 | 21 | 21 / 21 / 0 / 0 / 18 |
@@ -341,6 +384,8 @@ Each cell: missed / of which shared-build (sphinx `@pytest.mark.test_params(shar
 | Case | Broken | ValueRTS | traditional | testmon | NameRTS | EkstaP |
 |---|---|---|---|---|---|---|
 | pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | 51 | 2 / 0 | 2 / 0 | 3 / 0 | 1 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10323::verified/20250112_ugaiforge | 2 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | 49 | 27 / 13 | 27 / 13 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | 17 | 4 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20250410_cortexa | 279 | 244 / 192 | 244 / 192 | 248 / 192 | 3 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | 35 | 21 / 21 | 21 / 21 | 21 / 21 | 0 / 0 | 0 / 0 |
@@ -354,13 +399,14 @@ Per sphinx version of B3 and B1b (one line per version; the instances' saved map
 |---|---|---|---|---|---|
 | B3 | 4.2 | 1 | 1675 | 1274 (76%) | 484 (29%) |
 | B3 | 4.3 | 6 | 1681-1686 | 1280-1283 (76%) | 484 (29%) |
-| B3 | 4.4 | 1 | 1747 | 1313 (75%) | 484 (28%) |
-| B3 | 5.0 | 1 | 1761 | 1323 (75%) | 485 (28%) |
-| B3 | 5.1 | 1 | 1758 | 1321 (75%) | 485 (28%) |
+| B3 | 4.4 | 2 | 1743-1747 | 1309-1313 (75%) | 484 (28%) |
+| B3 | 5.0 | 4 | 1747-1761 | 1313-1323 (75%) | 484-485 (28%) |
+| B3 | 5.1 | 2 | 1758-1769 | 1321-1328 (75%) | 485 (27%-28%) |
 | B3 | 5.2 | 1 | 1816 | 1342 (74%) | 485 (27%) |
+| B3 | 6.2 | 1 | 1822 | 1357 (74%) | 485 (27%) |
 | B3 | 7.1 | 1 | 1858 | 1407 (76%) | 485 (26%) |
-| B3 | 7.2 | 1 | 2028 | 1502 (74%) | 485 (24%) |
-| B3 | all | 13 | 22744 | 17169 (75%) | 6297 (28%) |
+| B3 | 7.2 | 2 | 1951-2028 | 1484-1502 (74%-76%) | 485 (24%-25%) |
+| B3 | all | 20 | 35285 | 26597 (75%) | 9690 (27%) |
 | B1b | 3.5 | 18 | 1580-1610 | 1192-1220 (75%-76%) | 481-484 (30%) |
 | B1b | 4.0 | 5 | 1478-1598 | 1119-1210 (75%-76%) | 481 (30%-33%) |
 | B1b | 4.2 | 3 | 1675-1677 | 1274-1276 (76%) | 484 (29%) |
@@ -463,6 +509,172 @@ index 000000000..c0f50e183
 |---|---|---|---|---|---|
 | `tests/test_func.py::test_functionality[func_i0013.py]` | AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0013. | its record (99 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
 | `tests/test_func.py::test_functionality[func_i0014.py]` | AssertionError: Wrong output for '/home/thnam/proviso-work/v2/b3-pylint-dev__pylint/trees/wmd/tests/messages/func_i0014. | its record (100 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-10323::verified/20250112_ugaiforge
+
+- **Case.** sphinx-doc__sphinx-10323, submission `20250112_ugaiforge`; counted. 2 broken tests; ValueRTS selected 46 of 1739 and missed 1.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/directives/code.py:343 LiteralIncludeReader.prepend_filter`, `sphinx/directives/code.py:350 LiteralIncludeReader.append_filter`.
+
+```diff
+diff --git a/sphinx/directives/code.py b/sphinx/directives/code.py
+index 2bf31d0..ee3a365 100644
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -343,14 +343,26 @@ class LiteralIncludeReader:
+     def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
+         prepend = self.options.get('prepend')
+         if prepend:
+-            lines.insert(0, prepend + '\n')
++            # Find indentation from first non-empty line
++            indent = ''
++            for line in lines:
++                if line.strip():
++                    indent = re.match(r'^\s*', line).group()
++                    break
++            lines.insert(0, indent + prepend + '\n')
+ 
+         return lines
+ 
+     def append_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
+         append = self.options.get('append')
+         if append:
+-            lines.append(append + '\n')
++            # Find indentation from last non-empty line
++            indent = ''
++            for line in reversed(lines):
++                if line.strip():
++                    indent = re.match(r'^\s*', line).group()
++                    break
++            lines.append(indent + append + '\n')
+ 
+         return lines
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 1 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 1 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 1 of 1 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 1 of 1, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 42, of which ValueRTS selected 42 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_gettext.py::test_gettext_disable_index_entries`, `tests/test_build_gettext.py::test_gettext_index_entries`).
+  - 1 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+- **Other tools** (same missed tests / their own misses): traditional 1 / 1; testmon 1 / 1; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 1 / 1.
+- **The missed tests alone after the patch** (only the missed tests run): not run 1.
+- **File alone at the base:** not checked yet 1 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 1 tests; at the base, failed 0 of 3: 1 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[includes.html-expect21]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20
+
+- **Case.** sphinx-doc__sphinx-10323, submission `20250720_mini-v0.0.0-gpt-4o-2024-11-20`; counted. 49 broken tests; ValueRTS selected 49 of 1739 and missed 27.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/directives/code.py:316 LiteralIncludeReader.end_filter`, `sphinx/directives/code.py:343 LiteralIncludeReader.prepend_filter`; module level: `conf.py` new file, `test_literalinclude.py` new file.
+
+```diff
+diff --git a/conf.py b/conf.py
+new file mode 100644
+index 000000000..909ed1c01
+--- /dev/null
++++ b/conf.py
+@@ -0,0 +1,4 @@
++# Minimal Sphinx configuration
++project = 'Test Project'
++extensions = []
++master_doc = 'index'
+diff --git a/sphinx/directives/code.py b/sphinx/directives/code.py
+index dc44ed314..a3a6f6861 100644
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -340,10 +340,12 @@ class LiteralIncludeReader:
+ 
+         return lines
+ 
+-    def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
+-        prepend = self.options.get('prepend')
+-        if prepend:
+-            lines.insert(0, prepend + '\n')
++        def prepend_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
++            prepend = self.options.get("prepend")
++            if prepend:
++                leading_whitespace = len(lines[0]) - len(lines[0].lstrip())
++                lines.insert(0, " " * leading_whitespace + prepend + "\n")
++            return lines
+ 
+         return lines
+ 
+diff --git a/test_literalinclude.py b/test_literalinclude.py
+new file mode 100644
+index 000000000..9a46a978f
+--- /dev/null
++++ b/test_literalinclude.py
+@@ -0,0 +1,89 @@
++from sphinx.application import Sphinx
++from sphinx.util.docutils import new_document
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.source = "test_doc.rst"
++document["source"] = "test_doc.rst"
++from sphinx.environment import BuildEnvironment
++from docutils.parsers.rst import Parser
++from docutils.frontend import OptionParser
++from docutils.utils import new_document
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.settings.source = "test_doc.rst"
++document.source = "test_doc.rst"
++document["source"] = "test_doc.rst"
++
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 13, `tests/test_directive_code.py` 11, `tests/test_build_latex.py` 1, `tests/test_build_texinfo.py` 1, `tests/test_intl.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 27 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 11 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (258 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (134 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (740 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (602 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 13 of 27 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 12 of 27, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 45, of which ValueRTS selected 45 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_gettext.py::test_gettext_disable_index_entries`, `tests/test_build_gettext.py::test_gettext_index_entries`).
+  - 12 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 11 missed tests build in `testroot=directive-code`; tests of that directory whose record holds the change: 2 (selected 2): `tests/test_build_manpage.py::test_captioned_code_block`, `tests/test_directive_code.py::test_code_block`.
+  - 3 missed tests build in `testroot=warnings`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `shared_result=test_intl_gettext`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_gettext_section`.
+- **Other tools** (same missed tests / their own misses): traditional 27 / 27; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 16 / 17.
+- **The missed tests alone after the patch** (only the missed tests run): not run 27.
+- **File alone at the base:** not checked yet 27 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 27 tests; at the base, failed 0 of 3: 27 tests. Flaky after the patch (case-wide): 0; at the base: 0.
 
 ## sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1
 
