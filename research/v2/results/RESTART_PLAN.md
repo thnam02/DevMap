@@ -103,8 +103,9 @@ named with what holds it (`research/v2/stallcheck.py`; LANE WAITING lines in ove
    2 h for the 3 pairs (dask's pairs: 7,061 s median, 7,981 s max, 3 at once); about 2-3 h in all.**
 3. The window closes: the held-out lane and B3 go on, with workers by the existing rules (held-out: each project's
    check-pair peak, a third worker after xarray by third_worker(); B3: a second worker once xarray has finished).
-   Side lanes released (side.hold removed); the B1b redo resumes (6 deferred pytest instances first). B1 sqlalchemy's
+   Side lanes released (side.hold removed); the B1b redo resumes (6 deferred pytest instances first). MISS_CAUSES (tmux misscause), stopped by the side-lane drop of 2026-12-06T17:42Z, comes back here at the lowest priority: each item waits while the B1b redo (tmux redorest) runs. Until then `overnight/misscause.after-sqla` keeps it off, at boot resume too (user, 2026-12-07). B1 sqlalchemy's
    NameRTS/EkstaP rerun (`sqla_rerun.sh`, waiting for dask3.done) starts by itself.
+   B3's CPUs: `overnight/b3.cpus.<unit>` names them for b3_unit.sh (b3: the two least used of sqlalchemy's cores 0-5, chosen by `b3_rebind.sh` from an hour of `coremon.sh` per-core use; b3-w1: core 9 once B1 xarray is done; user, 2026-12-07).
 4. NameRTS's isolation measurement, pilot and dask registry-keyword rerun (`nriso_main.sh`, tmux nrisomain) beside the
    lanes, under its 16 GB cap: each run starts only when MemAvailable is at least 18 GB and no window is open, holds
    main_rerun.lock for that run only, and is the first the kernel kills (OOMScoreAdjust 950). Every record carries
