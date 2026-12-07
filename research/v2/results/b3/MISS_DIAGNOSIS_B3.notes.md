@@ -19,6 +19,10 @@ order-dependent at the base: every missed test passes with its file run alone at
     has 927 functions in its record but not `PyProperty.get_index_text`, while `test_build_all[dirhtml]` has it.
     The test root's source tree and its pickled environment are shared between the tests of a session, so the
     documents are read, and the changed directive code runs, only in the first build (lines below).
+  - **By cause, all 465:** 463 are shared-build reuse: 395 marked shared_result (blackboxai 4, cortexa 192, glm-4.6
+    21, lingma 178) and 68 that reuse a test root's built environment without the mark (cortexa 52, lingma 16). The
+    other 2 are state left by another test file: lingma's 2 apidoc tests, through `autodoc_target` in `sys.modules`
+    (section F).
   - Failure messages:
     - sphinx-9698: `TypeError: not all arguments converted during string formatting`, from the patch's
       `_('%s property') % (attrname, clsname)`.
