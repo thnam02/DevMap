@@ -87,7 +87,7 @@ B3's pooled median (41.4% over the 110 counted cases now; 57.1% over the first 7
 scenario S and 20.8% in F, v2.5.1), for three reasons. **(1) The project mix.** Three of B1's 11 projects with v2.5.1
 rows have a median under 3% (pvlib, pygments, sqlalchemy: large suites, local changes). B3 has none of those, and it has
 pylint (100%) and pytest (67.1%). Weighting projects equally gives B1 15.2% (S) and 20.2% (F) against B3's 39.5%.
-**(2) Within the same project, B3's patches reach more.** xarray is 34.6% against 14.8 / 30.7, sphinx 39.5% against
+**(2) Within the same project, B3's patches reach more.** xarray is 34.6% against 14.8 / 21.9 (F was 30.7 over its first 47 pairs), sphinx 39.5% against
 20.3 / 20.6, and pylint 100% against 19.4 / 49.3; seaborn is the exception (4.3% against 12.1 / 25.1). An agent's fix
 for a reported bug edits the code the bug runs through, and that is often a hot path. In 27 of the 52 cases over 50%,
 the changed functions alone account for most of the selected time: `Aligner.find_matching_indexes`,
@@ -126,8 +126,8 @@ B1 at v2.5.1 (the ValueRTS-only redo where there is one, else the project's own 
 | sphinx | 50 | 20.3 | 20.6 | 2.5.1 run | 28 | 39.5 |
 | sqlalchemy | 28 | 2.3 | 2.4 | 2.5.1 run | – | – |
 | sqlglot | 52 | 70.9 | 71.7 | 2.5.1 redo | – | – |
-| xarray | 47 | 14.8 | 30.7 | 2.5.1 run | 41 | 34.6 |
-| **all** | 530 | 16.5 | 20.8 | | 110 | 41.4 |
+| xarray | 49 | 14.8 | 21.9 | 2.5.1 run | 41 | 34.6 |
+| **all** | 532 | 16.5 | 20.8 | | 110 | 41.4 |
 | **projects weighted equally** | | 15.2 | 20.2 | | | 39.5 |
 
 ## 4. sphinx-10323: the 3 tests under "removed method looked up by name"
@@ -165,3 +165,68 @@ Case: mini-v0.0.0-gpt-4o (counted; 27 of 49 broken tests missed). The 3 tests ar
 - `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge`: changed functions 2 (LiteralIncludeReader.prepend_filter, LiteralIncludeReader.append_filter); statement-level edits: none; changed functions the map records as running at import: none; the row's import_state_changed 0.
 - `sphinx-doc__sphinx-10323::verified/20250616_Skywork-SWE-32B+TTS_Bo8`: changed functions 10 (LiteralIncludeReader.read_file, LiteralIncludeReader.read, LiteralIncludeReader.start_filter, LiteralIncludeReader.pyobject_filter, LiteralIncludeReader.prepend_filter, LiteralIncludeReader.lines_filter); statement-level edits: none; changed functions the map records as running at import: none; the row's import_state_changed 0.
 - `sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20`: changed functions 2 (LiteralIncludeReader.prepend_filter, LiteralIncludeReader.end_filter); statement-level edits: none; changed functions the map records as running at import: none; the row's import_state_changed 0.
+
+## 5. pylint and pytest: patches that change a function more than half the tests run
+
+Every counted case of the two repositories. *Hot*: the patch changes a function whose saved records show it run by more than half of the instance's tests (the map's tests, counted, not timed). Changed functions as in section 2 (line-based on a -U0 diff, plus by-name matching), less those whose code is unchanged apart from docstrings, comments and formatting, as the tool drops them. *Hot by time*: the same, with more than half of the plain-run time instead of the tests. In brackets below: the function's share of the plain-run time.
+
+| Repository | Counted cases | Hot (tests) | Share | Hot by time | Share | ValueRTS median, hot | ValueRTS median, not hot |
+|---|---|---|---|---|---|---|---|
+| pylint | 18 | 0 | 0.0% | 11 | 61.1% | – | 100.0 |
+| pytest | 8 | 3 | 37.5% | 3 | 37.5% | 100.0 | 29.0 |
+
+<!-- section 5 -->
+**Pylint: no case by the count of tests, 11 of 18 by time.** The most-run changed functions (`PyLinter.make_options`,
+`set_option`, `PyLinter.__init__`, `MessagesHandlerMixIn._set_msg_status`, `Similar.__init__`, `Similar.append_stream`)
+are run by 40 to 49% of pylint's 1,295 to 1,415 tests, just under half. Those tests take 68 to 91% of the plain-run
+time, because the tests that build a linter and run it on files are the slow ones. These 11 cases are the ones section 3
+names: 10 are at 100% and one at 76.3%. Of the 7 cases without a hot function, 5 are still at 100%: pylint-5231 (4
+cases) and pylint-4970 (agentless MCTS). Their changed functions reach 0.1 to 0.3% of the time, so their 100% comes
+from the import-time values (section 3). The other two are at 8.9% and 14.6%. So pylint's 100% median has two causes:
+hot functions in 11 cases, and the import-time values in 5.
+
+**Pytest: 3 of 8 by either measure,** each through a function that every test runs:
+- `import_path` (11148, agentless);
+- the test-running path (11217: `Class._inject_setup_method_fixture`, `TestReport.from_item_and_call`, `call_and_report`);
+- the `fixture` decorator, which runs at import (8428).
+
+All three end at 100% through the 90% shortcut. The other 5 have a median of 29.0%. Four are between 27.2% and 34.2%,
+with changed functions that reach under 2% of the tests. The fifth, 11148 (IBM), is at 100% with no changed function:
+a statement-level edit in `src/_pytest/config/__init__.py` changed an import-time value, and the value rule selects the
+rest. In 11148 (SWE-Fixer), the -U0 diff also marks `resolve_collection_argument`, which every test runs, because of
+one blank line added above its `def`. The tool drops such format-only edits, and so does this count (its row says 1
+changed function), so the case is not hot. That leaves 34.2% (changed function `search_pypath`, 0.3% of the tests).
+In every case that is not a full-suite answer, this count of changed functions equals the row's own count; full-suite
+answers store 0. One codartai patch (pytest-11143) applies only with patch(1)'s offset handling, not with `git apply`;
+it is counted the same way.
+<!-- end -->
+
+| Case | ValueRTS % | Changed functions (tool's count) | Most-run changed function: % of tests (% of time) | Hot (tests / time) |
+|---|---|---|---|---|
+| pylint-4339 20240820_honeycomb | 100.0 (fallback: the package no longer imports) | 3 (3) | `PyLinter.make_options` 48.6 (83.1) | no / yes |
+| pylint-4339 20250131_amazon-q-developer- | 100.0 | 10 (10) | `PyLinter.make_options` 48.6 (83.1) | no / yes |
+| pylint-4339 20250227_sweagent-claude-3-7 | 100.0 | 5 (5) | `PyLinter.set_option` 48.6 (83.1) | no / yes |
+| pylint-4339 20251219_sonar-foundation-ag | 100.0 | 2 (2) | `PyLinter.make_options` 48.6 (83.1) | no / yes |
+| pylint-4492 20240620_sweagent_claude3.5s | 100.0 | 5 (5) | `PyLinter.__init__` 49.1 (85.7) | no / yes |
+| pylint-4492 20240728_sweagent_gpt4o | 100.0 | 7 (7) | `PyLinter.set_option` 49.1 (85.7) | no / yes |
+| pylint-4669 20240820_honeycomb | 100.0 | 8 (8) | `Similar.append_stream` 39.9 (68.4) | no / yes |
+| pylint-4669 20241121_autocoderover-v2.0- | 76.3 | 1 (1) | `stripped_lines` 39.9 (68.4) | no / yes |
+| pylint-4970 20240820_honeycomb | 100.0 | 9 (9) | `Similar.__init__` 47.7 (91.4) | no / yes |
+| pylint-4970 20241120_artemis_agent | 8.9 | 1 (1) | `Similar._find_common` 1.7 (3.1) | no / no |
+| pylint-4970 20250627_agentless_MCTS-Refi | 100.0 | 1 (1) | `Similar.run` 1.1 (0.1) | no / no |
+| pylint-4970 20250726_mini-v1.0.0_gemini- | 100.0 (fallback: a changed file no longer parses) | 27 (0) | `Similar._compute_sims` 43.9 (86.4) | no / yes |
+| pylint-5136 20250131_amazon-q-developer- | 100.0 | 11 (11) | `MessagesHandlerMixIn._set_msg_status` 47.8 (90.6) | no / yes |
+| pylint-5231 20240620_sweagent_claude3.5s | 100.0 | 1 (1) | `GoogleDocstring.match_param_docs` 6.0 (0.2) | no / no |
+| pylint-5231 20240728_sweagent_gpt4o | 14.6 | 1 (1) | `DocstringParameterChecker.check_arguments_in_docstring` 9.2 (0.3) | no / no |
+| pylint-5231 20240820_honeycomb | 100.0 | 3 (3) | `GoogleDocstring._parse_section` 10.1 (0.3) | no / no |
+| pylint-5231 20241103_OpenHands-CodeAct-2 | 100.0 | 1 (1) | `GoogleDocstring.match_param_docs` 6.0 (0.2) | no / no |
+| pylint-5231 20250131_amazon-q-developer- | 100.0 | 0 (0) | – (statement-level edits only) | no / no |
+| pytest-11143 20250515_codartai | 29.0 | 1 (1) | `AssertionRewriter.is_rewrite_disabled` 1.8 (0.9) | no / no |
+| pytest-11148 20241016_IBM-SWE-1.0 | 100.0 | 0 (0) | – (statement-level edits only) | no / no |
+| pytest-11148 20241128_SWE-Fixer_Qwen2.5-7 | 34.2 | 1 (1) | `search_pypath` 0.3 (0.3) | no / no |
+| pytest-11148 20250214_agentless_lite_o3_m | 100.0 (the 90% shortcut) | 1 (0) | `import_path` 100.0 (100.0) | yes / yes |
+| pytest-11160 20241121_autocoderover-v2.0- | 27.4 | 1 (1) | `WarningsRecorder.pop` 0.2 (0.0) | no / no |
+| pytest-11178 20240728_sweagent_gpt4o | 27.2 | 2 (2) | `ApproxMapping.__eq__` 0.4 (0.0) | no / no |
+| pytest-11217 20240820_honeycomb | 100.0 (the 90% shortcut) | 7 (0) | `Class._inject_setup_method_fixture` 100.0 (100.0) | yes / yes |
+| pytest-8428 20240820_honeycomb | 100.0 (the 90% shortcut) | 1 (0) | `fixture` 100.0 (100.0) | yes / yes |
+
