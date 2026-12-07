@@ -151,6 +151,12 @@ if [ "$sq" -lt 50 ]; then
   tsess stallwatch "bash ~/proviso-logs/bin/stallwatch.sh sqlalchemy"
 fi
 
+# (user, 2026-12-07) 50 ok rows but overnight/sqla.done not yet a file: sqla_lane.sh goes on with sqlalchemy's suite-limit
+# reruns (3600 s, one pair per fresh process), then writes sqla.done
+if [ "$sq" -ge 50 ] && [ ! -f $W/overnight/sqla.done ]; then
+  tsess sqlarestart "bash ~/proviso-logs/bin/sqla_lane.sh"; started="${started:+$started; }sqlalchemy's suite-limit reruns (sqla_lane.sh)"
+fi
+
 # A3 xarray beside sqlalchemy
 if [ "$xr" -lt 50 ] && [ "$sq" -lt 50 ]; then
   if [ -e $W/overnight/beside.end ]; then
