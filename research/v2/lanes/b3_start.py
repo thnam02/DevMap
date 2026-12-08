@@ -8,7 +8,7 @@
      heldout_third_worker; or unit b1x inactive with 50 ok xarray rows), by the same fit check, while worker 0 still
      has non-sympy cases (no overnight/b3.phase1.w0). b3.py makes it take only instances on a SWE environment other
      than worker 0's.
-Nothing starts while overnight/b3.stop, b3.stopped or b3.done exists. Decisions go to overnight.log.
+Nothing starts while overnight/b3.stop, b3.stopped, b3.done or a b3.memkill.<UNIT> (user, 2026-12-08) exists. Decisions go to overnight.log.
 Runs in tmux b3-start (resume_all.sh starts it again after a restart; a running lane is never started twice: its lock)."""
 import glob
 import json
@@ -35,7 +35,8 @@ def say(msg):
 
 
 def blocked():
-    return [f for f in ("b3.stop", "b3.stopped", "b3.done") if os.path.exists(os.path.join(OV, f))]
+    return ([f for f in ("b3.stop", "b3.stopped", "b3.done") if os.path.exists(os.path.join(OV, f))]
+            + sorted(os.path.basename(f) for f in glob.glob(os.path.join(OV, "b3.memkill.*"))))
 
 
 def tmux_alive(name):
