@@ -34,6 +34,8 @@ _NRTS0 = os.environ.get("NRTS_PYTEST_ARGS", "")
 
 
 _ON = [False]
+NOT_RUNNABLE_WHY = ("not runnable within the suite limit: the plain run at the base, without the slow-marked tests, "
+                    "exceeds {limit} s (user, 2026-12-08)")
 
 
 def apply(repo):
