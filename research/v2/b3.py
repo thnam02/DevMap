@@ -479,8 +479,16 @@ def setup_instance(x, i, with_fix=False):
         if err:
             return {"status": "skip", "why": f"{b1b.OLD_BUILD_WHY}; without install: {err}", **inst}
     t = time.time()
-    with STEPS.step("plain run (base)"):
-        base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
+    try:
+        with STEPS.step("plain run (base)"):
+            base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
+    except subprocess.TimeoutExpired:
+        if not PL.CFG.get("noslow"):
+            raise
+        # (user, 2026-12-08) sympy: an instance whose plain run (without its slow-marked tests) still exceeds the suite
+        # limit is recorded as not runnable within the suite limit, counted in the report's "not runnable" line
+        return {"status": "not_runnable", "why": noslow.NOT_RUNNABLE_WHY.format(limit=PL.run_tests.__defaults__[-1]),
+                **inst}
     base_s = round(time.time() - t, 1)
     retried = PL.LAST_RETRY[0]
     if retried:
