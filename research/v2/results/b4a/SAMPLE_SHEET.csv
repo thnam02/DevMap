@@ -564,134 +564,28 @@ def _parse_annotation(annotation: str, env) -> list[nodes.Node]:
 30:        if isinstance(node, ast.Name):
 31:            return [nodes.Text(n
 [... 3421 more characters]
---- step 14
-$ python minimal_test.py
-
-Traceback (most recent call last):
-  File ""/root/miniconda3/envs/sphinx-doc__sphinx__6.2/lib/python3.9/subprocess.py"", line 73, in <module>
-    import msvcrt
-ModuleNotFoundError: No module named 'msvcrt'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File ""/sphinx-doc__sphinx/sphinx/domains/minimal_test.py"", line 2, in <module>
-    from sphinx.addnodes import desc_sig_punctuation, desc_sig_space
-  File ""/sphinx-doc__sphinx/sphinx/__init__.py"", line 40, in <module>
-    import subprocess
-  File ""/root/miniconda3/envs/sphinx-doc__sphinx__6.2/lib/python3.9/subprocess.py"", line 80, in <module>
-    import selectors
-  File ""/root/miniconda3/envs/sphinx-doc__sphinx__6.2/lib/python3.9/selectors.py"", line 11, in <module>
-    import math
-  File ""/sphinx-doc__sphinx/sphinx/domains/math.py"", line 11, in <module>
-    from sphinx.domains import Domain
-  File ""/sphinx-doc__sphinx/sphinx/domains/__init__.py"", line 20, in <module>
-    from sphinx.roles import XRefRole
-  File ""/sphinx-doc__sphinx/sphinx/roles.py"", line 16, in <module>
-    from sphinx.util import ws_re
-  File ""/sphinx-doc__sphinx/sphinx/util/__init__.py"", line 20, in <module>
-    from sphinx.util import exceptions as _exceptions
-  File ""/sphinx-doc__sphinx/sphinx/util/exceptions.py"", line 5, in <module>
-    from tempfile import NamedTemporaryFile
-  File ""/root/miniconda3/envs/sphinx-doc__sphinx__6.2/lib/python3.9/tempfile.py"", line 45, in <module>
-    from random import
-[... 363 more characters]
---- step 15
-$ create mock_test.py
-
-[File: /sphinx-doc__sphinx/sphinx/domains/mock_test.py (1 lines total)]
-1:
---- step 16
-$ edit 1:1
-import ast
-
-class MockNode:
-    def __init__(self, text):
-        self.text = text
-
-    def astext(self):
-        return self.text
-
-def mock_unparse(node):
-    if isinstance(node, ast.BinOp):
-        return mock_unparse(node.left) + mock_unparse(node.op) + mock_unparse(node.right)
-    if isinstance(node, ast.BitOr):
-        return [MockNode(' | ')]
-    if isinstance(node, ast.Constant):
-        return [MockNode(repr(node.value))]
-    if isinstance(node, ast.Expr):
-        return mock_unparse(node.value)
-    if isinstance(node, ast.Index):
-        return mock_unparse(node.value)
-    if isinstance(node, ast.List):
-        result = [MockNode('[')]
-        if node.elts:
-            for elem in node.elts:
-                result.extend(mock_unparse(elem))
-                result.append(M
-[File: /sphinx-doc__sphinx/sphinx/domains/mock_test.py (110 lines total)]
-1:import ast
-2:
-3:class MockNode:
-4:    def __init__(self, text):
-5:        self.text = text
-6:
-7:    def astext(self):
-8:        return self.text
-9:
-10:def mock_unparse(node):
-11:    if isinstance(node, ast.BinOp):
-12:        return mock_unparse(node.left) + mock_unparse(node.op) + mock_unparse(node.right)
-13:    if isinstance(node, ast.BitOr):
-14:        return [MockNode(' | ')]
-15:    if isinstance(node, ast.Constant):
-16:        return [MockNode(repr(node.value))]
-17:    if isinstance(node, ast.Expr):
-18:        return mock_unparse(node.value)
-19:    if isinstance(node, ast.Index):
-20:        return mock_unparse(node.value)
-21:    if isinstance(node, ast.List):
-22:        result = [MockNode('[')]
-23:        if node.elts:
-24:            for elem in node.elts:
-25:                result.extend(mock_unparse(elem))
-26:                result.append(MockNode(', '))
-27:            result.pop()
-28:        result.append(MockNode(']'))
-29:        return result
-30:    if isinstance(node, ast.Module):
-31:        return sum((mock_unparse(e) for e in node.body), [])
-32:    if isinstance(node, ast.Name):
-33:        return [MockNode(node.id)]
-34:    if isinstance(node, ast.Subscript):
-35:        if getattr(node.value, 'id', '') in {'Optional', 'Union'}:
-36:            return mock_unparse_pep_604_annotation(node)
-37:        result = mock_unparse(node.value)
-38:        result.append(MockNode('['))
-39:        result.ex
-[... 2643 more characters]
---- step 17
+[... 38 step(s) left out here (step 14 to 51): none of them runs a test command; every step that does is shown ...]
+--- step 52
 $ python mock_test.py
 
 Traceback (most recent call last):
-  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 110, in <module>
+  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 116, in <module>
     test_parse_annotation()
-  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 106, in test_parse_annotation
-    assert """".join(node.astext() for node in result) == ""'X' | 'Y' | 'Z'""
+  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 107, in test_parse_annotation
+Parsed AST tree for Union: Module(body=[Expr(value=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='int', ctx=Load()), Name(id='str', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load()), ctx=Load()))], type_ignores=[])
+Parsed AST tree for Optional: Module(body=[Expr(value=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='int', ctx=Load()), Name(id='str', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load()), ctx=Load()))], type_ignores=[])
+Optional test result: 
+    assert """".join(node.astext() for node in result) == ""int | None""
 AssertionError
---- step 18
-$ edit 105:105
-    print(""Literal test result:"", """".join(node.astext() for node in result))
+--- step 53
+$ edit 72:74
+    if getattr(node.value, 'id', '') == 'Union' and any(isinstance(elt, ast.Name) and elt.id == 'NoneType' for elt in subscript.elts):
+        flattened = [elt for elt in flattened if not (isinstance(elt, MockNode) and elt.text == 'NoneType')]
+        flattened.append(MockNode(' | None'))
 end_of_edit
 
-[File: /sphinx-doc__sphinx/sphinx/domains/mock_test.py (110 lines total)]
-(10 more lines above)
-11:    if isinstance(node, ast.BinOp):
-12:        return mock_unparse(node.left) + mock_unparse(node.op) + mock_unparse(node.right)
-13:    if isinstance(node, ast.BitOr):
-14:        return [MockNode(' | ')]
-15:    if isinstance(node, ast.Constant):
-16:        return [MockNode(repr(node.value))]
+[File: /sphinx-doc__sphinx/sphinx/domains/mock_test.py (116 lines total)]
+(16 more lines above)
 17:    if isinstance(node, ast.Expr):
 18:        return mock_unparse(node.value)
 19:    if isinstance(node, ast.Index):
@@ -706,7 +600,7 @@ end_of_edit
 28:        result.append(MockNode(']'))
 29:        return result
 30:    if isinstance(node, ast.Module):
-31:        return sum((mock_unparse(e) for e in node.body), [])
+31:        return sum((mock_unparse(e) or [] for e in node.body), [])
 32:    if isinstance(node, ast.Name):
 33:        return [MockNode(node.id)]
 34:    if isinstance(node, ast.Subscript):
@@ -716,8 +610,70 @@ end_of_edit
 38:        result.append(MockNode('['))
 39:        result.extend(mock_unparse(node.slice))
 40:        result.append(MockNode(']'))
-41:        if result[0].text in ('Literal', 'typi
-[... cut at 12000 characters]",,
+41:        if result[0].text in ('Literal', 'typing.Literal'):
+42:            for i, subnode in enumerate(result[1:], start=1):
+43:                if isinstance(subnode, MockNode):
+44:                    result[i] = MockNode(f""'{subnode.text}'"")
+45:        return result
+46:    if isinstance(node, ast.UnaryOp):
+47:        return mock_unparse(node.op) + mock_unparse(node.op
+[... 3153 more characters]
+--- step 54
+$ python mock_test.py
+
+Traceback (most recent call last):
+  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 116, in <module>
+    test_parse_annotation()
+  File ""/sphinx-doc__sphinx/sphinx/domains/mock_test.py"", line 107, in test_parse_annotation
+    assert """".join(node.astext() for node in result) == ""int | None""
+AssertionError
+Parsed AST tree for Union: Module(body=[Expr(value=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='int', ctx=Load()), Name(id='str', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load()), ctx=Load()))], type_ignores=[])
+Parsed AST tree for Optional: Module(body=[Expr(value=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='int', ctx=Load()), Name(id='str', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load()), ctx=Load()))], type_ignores=[])
+Optional test result: 
+--- step 55
+$ edit 72:74
+    if getattr(node.value, 'id', '') == 'Union' and any(isinstance(elt, ast.Name) and elt.id == 'NoneType' for elt in subscript.elts):
+        flattened = [elt for elt in flattened if not (isinstance(elt, MockNode) and elt.text == 'NoneType')]
+        flattened.append(MockNode(' | None'))
+end_of_edit
+
+[File: /sphinx-doc__sphinx/sphinx/domains/mock_test.py (116 lines total)]
+(16 more lines above)
+17:    if isinstance(node, ast.Expr):
+18:        return mock_unparse(node.value)
+19:    if isinstance(node, ast.Index):
+20:        return mock_unparse(node.value)
+21:    if isinstance(node, ast.List):
+22:        result = [MockNode('[')]
+23:        if node.elts:
+24:            for elem in node.elts:
+25:                result.extend(mock_unparse(elem))
+26:                result.append(MockNode(', '))
+27:            result.pop()
+28:        result.append(MockNode(']'))
+29:        return result
+30:    if isinstance(node, ast.Module):
+31:        return sum((mock_unparse(e) or [] for e in node.body), [])
+32:    if isinstance(node, ast.Name):
+33:        return [MockNode(node.id)]
+34:    if isinstance(node, ast.Subscript):
+35:        if getattr(node.value, 'id', '') in {'Optional', 'Union'}:
+36:            return mock_unparse_pep_604_annotation(node)
+37:        result = mock_unparse(node.value)
+38:        result.append(MockNode('['))
+39:        result.extend(mock_unparse(node.slice))
+40:        result.append(MockNode(']'))
+41:        if result[0].text in ('Literal', 'typing.Literal'):
+42:            for i, subnode in enumerate(result[1:], start=1):
+43:                if isinstance(subnode, MockNode):
+44:                    result[i] = MockNode(f""'{subnode.text}'"")
+45:        return result
+46:    if isinstance(node, ast.UnaryOp):
+47:        return mock_unparse(node.op) + mock_unparse(node.op
+[... 3153 more characters]
+--- step 56
+$ exit_cost
+Exited (autosubmitted)",,
 7,pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,pydata__xarray,20250720_mini-v0.0.0-gpt-4o-2024-11-20,xarray/tests/test_indexes.py::TestIndex::test_concat; xarray/tests/test_indexes.py::TestIndex::test_copy[False]; xarray/tests/test_indexes.py::TestIndex::test_copy[True]; xarray/tests/test_indexes.py::TestIndex::test_create_variables; xarray/tests/test_indexes.py::TestIndex::test_equals; xarray/tests/test_indexes.py::TestIndex::test_from_variables; xarray/tests/test_indexes.py::TestIndex::test_getitem; xarray/tests/test_indexes.py::TestIndex::test_isel; xarray/tests/test_indexes.py::TestIndex::test_join; xarray/tests/test_indexes.py::TestIndex::test_reindex_like; xarray/tests/test_indexes.py::,"[last edit: step 109, sed xarray/core/dataset.py]
 --- step 110 (+87 s (summed execution_time))
 $ python3 test_stack_dtype.py
@@ -2026,148 +1982,87 @@ autodoc_typehints = 'description'
     (source_dir / 'conf.py').write_text(conf_content)
 [{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\nIf you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.\nIf you're using grep or find and it produced too much output, you can use a more selective search pattern.\nIf you really need to see something from the full command's output, you can redirect output to a file and then search in that file.\n</warning><output_head>\n\n================================================================================\nTEST CASE: Function with documented *args/**kwargs\n================================================================================\n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mmaking output directory... \u001b[39;49;00mdone\n\u001b[01mbuilding [mo]: \u001b[39;49;00mtargets for 0 po files that are out of date\n\u001b[01mbuilding [text]: \u001b[39;49;00mtargets for 1 source files that are out of date\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[91m/tmp/sphinx_test_oe9g92fx/source/test_module.py:docstring of test_module.func_with_star_args:4: WARNING: Inline emphasis start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_oe9g
 [... 9968 more characters]
---- step 9
-$ cat <<'EOF' > /testbed/test_simple_check.py
-""""""Simple test to verify the fix works.""""""
-import os
-import sys
-import tempfile
-import shutil
-from pathlib import Path
+[... 4 step(s) left out here (step 9 to 12): none of them runs a test command; every step that does is shown ...]
+--- step 13
+$ cd /testbed && python -m pytest tests/test_ext_autodoc_configs.py -xvs -k typehints 2>&1 | head -100
 
-# Create a temporary directory for our test
-test_dir = tempfile.mkdtemp(prefix='sphinx_test_')
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nlibraries: Sphinx-5.1.0+/195e911f1, docutils-0.18.1\nbase tempdir: /tmp/pytest-of-root/pytest-0\nrootdir: /testbed\nconfigfile: setup.cfg\ncollecting ... collected 31 items / 15 deselected / 16 selected\n\ntests/test_ext_autodoc_configs.py::test_autodoc_typehints_signature PASSED# testroot: root\n# builder: html\n# srcdir: /tmp/pytest-of-root/pytest-0/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-0/ext-autodoc/_build/html\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\n# warning: \n\n\ntests/test_ext_autodoc_configs.py::test_autodoc_typehints_none PASSED# testroot: root\n# builder: html\n# srcdir: /tmp/pytest-of-root/pytest-0/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-0/ext-autodoc/_build/html\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\n# warning: \n\n\ntests/test_ext_autodoc_configs.py::test_autodoc_typehints_none_for_overload PASSED# testroot: root\n# builder: html\n# srcdir: /tmp/pytest-of-root/pytest-0/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-0/ext-autodoc/_build/html\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\n# warning: \n\n\ntests/test_ext_autodoc_configs.py::test_autodoc_typehints_descripti
+[... 3699 more characters]
+--- step 14
+$ cd /testbed && python -m pytest tests/test_ext_autodoc_configs.py::test_autodoc_typehints_description -xvs
 
-# Create the source directory structure
-source_dir = Path(test_dir) / 'source'
-source_dir.mkdir()
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nlibraries: Sphinx-5.1.0+/195e911f1, docutils-0.18.1\nbase tempdir: /tmp/pytest-of-root/pytest-1\nrootdir: /testbed\nconfigfile: setup.cfg\ncollecting ... collected 1 item\n\ntests/test_ext_autodoc_configs.py::test_autodoc_typehints_description PASSED# testroot: root\n# builder: text\n# srcdir: /tmp/pytest-of-root/pytest-1/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-1/ext-autodoc/_build/text\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mbuilding [mo]: \u001b[39;49;00mtargets for 0 po files that are out of date\n\u001b[01mbuilding [text]: \u001b[39;49;00mtargets for 1 source files that are out of date\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mchecking consistency... \u001b[39;49;00mdone\n\u001b[01mpreparing documents... \u001b[39;49;00mdone\n\u001b[01mwriting output... \u001b[39;49;00m[100%] \u001b[32mindex\u001b[39;49;00m                           
+[... 264 more characters]
+[... 1 step(s) left out here (step 15): none of them runs a test command; every step that does is shown ...]
+--- step 16
+$ cd /testbed && python -m pytest tests/test_ext_autodoc_configs.py -x --tb=short 2>&1 | tail -50
 
-# Create conf.py
-conf_content = """"""
-project = 'Test'
-extensions = ['sphinx.ext.autodoc']
-autodoc_typehints = 'description'
-""""""
-(source_dir / 'conf.py').write_text(conf_content)
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0\nlibraries: Sphinx-5.1.0+/195e911f1, docutils-0.18.1\nbase tempdir: /tmp/pytest-of-root/pytest-2\nrootdir: /testbed\nconfigfile: setup.cfg\ncollected 31 items\n\ntests/test_ext_autodoc_configs.py ...............................        [100%]\n\n============================== 31 passed in 1.39s ==============================\n</output>""}]
+--- step 17
+$ cd /testbed && python -m pytest tests/test_ext_autodoc.py -x --tb=short 2>&1 | tail -50
 
-# Create the test module
-test_module = """"""
-class _ClassWithDocumentedInitAndStarArgs:
-    \""\""\""Class docstring.\""\""\""
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0\nlibraries: Sphinx-5.1.0+/195e911f1, docutils-0.18.1\nbase tempdir: /tmp/pytest-of-root/pytest-3\nrootdir: /testbed\nconfigfile: setup.cfg\ncollected 70 items\n\ntests/test_ext_autodoc.py .............................................. [ 65%]\n........................                                                 [100%]\n\n============================== 70 passed in 3.45s ==============================\n</output>""}]
+[... 2 step(s) left out here (step 18 to 19): none of them runs a test command; every step that does is shown ...]
+--- step 20
+$ cd /testbed && python -m pytest tests/test_ext_autodoc.py tests/test_ext_autodoc_configs.py -x -q
 
-    def __init__(self, x: int, *args: int, **kwargs: int) -> None:
-        \""\""\""Init docstring.
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n........................................................................ [ 71%]\n.............................                                            [100%]\n101 passed in 4.54s\n</output>""}]
+[... 7 step(s) left out here (step 21 to 27): none of them runs a test command; every step that does is shown ...]
+--- step 28
+$ cd /testbed && python -m pytest tests/test_ext_autodoc_configs.py tests/test_ext_autodoc.py -x -q --tb=short
 
-        :param x: Some integer
-        :param
-[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mmaking output directory... \u001b[39;49;00mdone\n\u001b[01mbuilding [mo]: \u001b[39;49;00mtargets for 0 po files that are out of date\n\u001b[01mbuilding [text]: \u001b[39;49;00mtargets for 1 source files that are out of date\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[91m/tmp/sphinx_test_iqidrkq1/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:4: WARNING: Inline emphasis start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_iqidrkq1/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:5: WARNING: Inline strong start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_iqidrkq1/source/test_module.py:docstring of test_module.func_with_star_args:4: WARNING: Inline emphasis start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_iqidrkq1/source/test_module.py:docstring of test_module.func_with_star_args:5: WARNING: Inline strong start-string without end-string.\u001b[39;49;00m\n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mcheck
-[... 1978 more characters]
---- step 10
-$ cat <<'EOF' > /testbed/test_check_output.py
-""""""Check what's actually in the output.""""""
-import os
-import sys
-import tempfile
-import shutil
-from pathlib import Path
+[{""type"": ""text"", ""text"": ""<returncode>1</returncode>\n<output>\n........................................................................ [ 71%]\n.......................F\n=================================== FAILURES ===================================\n_________________________________ test_autodoc _________________________________\ntests/test_ext_autodoc.py:2329: in test_autodoc\n    assert content[3][0].astext() == 'autodoc_dummy_module.test()'\nE   AssertionError: assert 'target.typeh...ple[int, int]' == 'autodoc_dummy_module.test()'\nE     \nE     - autodoc_dummy_module.test()\nE     + target.typehints.tuple_args(x: Tuple[int, Union[int, str]]) -> Tuple[int, int]\n--------------------------- Captured stdout teardown ---------------------------\n# testroot: root\n# builder: dummy\n# srcdir: /tmp/pytest-of-root/pytest-5/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-5/ext-autodoc/_build/dummy\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mloading pickled environment... \u001b[39;49;00mdone\n\u001b[01mbuilding [dummy]: \u001b[39;49;00mall source files\n\u001b[01mupdating environment: \u001b[39;49;00m[config changed ('autodoc_typehints')] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mc
+[... 538 more characters]
+--- step 29
+$ cd /testbed && python -m pytest tests/test_ext_autodoc.py::test_autodoc -xvs
 
-# Create a temporary directory for our test
-test_dir = tempfile.mkdtemp(prefix='sphinx_test_')
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python\ncachedir: .pytest_cache\nlibraries: Sphinx-5.1.0+/195e911f1, docutils-0.18.1\nbase tempdir: /tmp/pytest-of-root/pytest-6\nrootdir: /testbed\nconfigfile: setup.cfg\ncollecting ... collected 1 item\n\ntests/test_ext_autodoc.py::test_autodoc PASSED# testroot: root\n# builder: dummy\n# srcdir: /tmp/pytest-of-root/pytest-6/ext-autodoc\n# outdir: /tmp/pytest-of-root/pytest-6/ext-autodoc/_build/dummy\n# status: \n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mbuilding [dummy]: \u001b[39;49;00mall source files\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mchecking consistency... \u001b[39;49;00mdone\n\u001b[01mpreparing documents... \u001b[39;49;00mdone\n\u001b[01mwriting output... \u001b[39;49;00m[100%] \u001b[32mindex\u001b[39;49;00m                                                 \n\n# warning: \n\n\n\n============================== 1 passed in 0.28s ===============================\n</output>""}]
+--- step 30
+$ cd /testbed && python -m pytest tests/test_ext_autodoc_configs.py -x -q
 
-# Create the source directory structure
-source_dir = Path(test_dir) / 'source'
-source_dir.mkdir()
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n...............................                                          [100%]\n31 passed in 1.42s\n</output>""}]
+--- step 31
+$ cd /testbed && python -m pytest tests/test_ext_autodoc.py -x -q
 
-# Create conf.py
-conf_content = """"""
-project = 'Test'
-extensions = ['sphinx.ext.autodoc']
-autodoc_typehints = 'description'
-""""""
-(source_dir / 'conf.py').write_text(conf_content)
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n......................................................................   [100%]\n70 passed in 3.27s\n</output>""}]
+[... 1 step(s) left out here (step 32): none of them runs a test command; every step that does is shown ...]
+--- step 33
+$ rm /testbed/validate_fix.py && cd /testbed && git status
 
-# Create the test module
-test_module = """"""
-class _ClassWithDocumentedInitAndStarArgs:
-    \""\""\""Class docstring.\""\""\""
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\nOn branch master\nChanges not staged for commit:\n  (use \""git add <file>...\"" to update what will be committed)\n  (use \""git restore <file>...\"" to discard changes in working directory)\n\tmodified:   sphinx/ext/autodoc/typehints.py\n\nno changes added to commit (use \""git add\"" and/or \""git commit -a\"")\n</output>"", ""cache_control"": {""type"": ""ephemeral""}}]
+--- step 34
+$ cd /testbed && git diff sphinx/ext/autodoc/typehints.py | head -100
 
-    def __init__(self, x: int, *args: int, **kwargs: int) -> None:
-        \""\""\""Init docstring.
+[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\ndiff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py\nindex d912cd7d5..549cf785e 100644\n--- a/sphinx/ext/autodoc/typehints.py\n+++ b/sphinx/ext/autodoc/typehints.py\n@@ -24,10 +24,19 @@ def record_typehints(app: Sphinx, objtype: str, name: str, obj: Any,\n         if callable(obj):\n             annotations = app.env.temp_data.setdefault('annotations', {})\n             annotation = annotations.setdefault(name, OrderedDict())\n+            # Store parameter kinds for *args and **kwargs handling\n+            annotations_param_kinds = app.env.temp_data.setdefault('annotations_param_kinds', {})\n+            param_kinds = annotations_param_kinds.setdefault(name, {})\n+            \n             sig = inspect.signature(obj, type_aliases=app.config.autodoc_type_aliases)\n             for param in sig.parameters.values():\n                 if param.annotation is not param.empty:\n                     annotation[param.name] = typing.stringify(param.annotation, mode)\n+                # Store parameter kind for VAR_POSITIONAL (*args) and VAR_KEYWORD (**kwargs)\n+                if param.kind == inspect.Parameter.VAR_POSITIONAL:\n+                    param_kinds[param.name] = 'VAR_POSITIONAL'\n+                elif param.kind == inspect.Parameter.VAR_KEYWORD:\n+                    param_kinds[param.name] = 'VAR_KEYWORD'\n             if sig.return_annotation is not sig.empty:\n                
+[... 3896 more characters]
+--- step 35
+$ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && git add -A && git diff --cached
 
-        :param x: Some integer
-        :param
-[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mmaking output directory... \u001b[39;49;00mdone\n\u001b[01mbuilding [mo]: \u001b[39;49;00mtargets for 0 po files that are out of date\n\u001b[01mbuilding [text]: \u001b[39;49;00mtargets for 1 source files that are out of date\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[91m/tmp/sphinx_test_knn06oxb/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:4: WARNING: Inline emphasis start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_knn06oxb/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:5: WARNING: Inline strong start-string without end-string.\u001b[39;49;00m\n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mchecking consistency... \u001b[39;49;00mdone\n\u001b[01mpreparing documents... \u001b[39;49;00mdone\n\u001b[01mwriting output... \u001b[39;49;00m[100%] \u001b[32mindex\u001b[39;49;00m                                                 \n\u001b[01mbuild succeeded, 2 warnings.\u001b[39;49;00m\n\nThe text files are in ../build.\nSearching for 'args' patterns:\n  Found:
-[... 414 more characters]
---- step 11
-$ cat <<'EOF' > /testbed/test_raw_output.py
-""""""Check the raw output.""""""
-import os
-import sys
-import tempfile
-import shutil
-from pathlib import Path
-
-# Create a temporary directory for our test
-test_dir = tempfile.mkdtemp(prefix='sphinx_test_')
-
-# Create the source directory structure
-source_dir = Path(test_dir) / 'source'
-source_dir.mkdir()
-
-# Create conf.py
-conf_content = """"""
-project = 'Test'
-extensions = ['sphinx.ext.autodoc']
-autodoc_typehints = 'description'
-""""""
-(source_dir / 'conf.py').write_text(conf_content)
-
-# Create the test module
-test_module = """"""
-class _ClassWithDocumentedInitAndStarArgs:
-    \""\""\""Class docstring.\""\""\""
-
-    def __init__(self, x: int, *args: int, **kwargs: int) -> None:
-        \""\""\""Init docstring.
-
-        :param x: Some integer
-        :param *args: Some inte
-[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mmaking output directory... \u001b[39;49;00mdone\n\u001b[01mbuilding [mo]: \u001b[39;49;00mtargets for 0 po files that are out of date\n\u001b[01mbuilding [text]: \u001b[39;49;00mtargets for 1 source files that are out of date\n\u001b[01mupdating environment: \u001b[39;49;00m[new config] 1 added, 0 changed, 0 removed\n\u001b[01mreading sources... \u001b[39;49;00m[100%] \u001b[35mindex\u001b[39;49;00m                                                \n\u001b[91m/tmp/sphinx_test_u6pnj_w0/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:4: WARNING: Inline emphasis start-string without end-string.\u001b[39;49;00m\n\u001b[91m/tmp/sphinx_test_u6pnj_w0/source/test_module.py:docstring of test_module._ClassWithDocumentedInitAndStarArgs.__init__:5: WARNING: Inline strong start-string without end-string.\u001b[39;49;00m\n\u001b[01mlooking for now-outdated files... \u001b[39;49;00mnone found\n\u001b[01mpickling environment... \u001b[39;49;00mdone\n\u001b[01mchecking consistency... \u001b[39;49;00mdone\n\u001b[01mpreparing documents... \u001b[39;49;00mdone\n\u001b[01mwriting output... \u001b[39;49;00m[100%] \u001b[32mindex\u001b[39;49;00m                                                 \n\u001b[01mbuild succeeded, 2 warnings.\u001b[39;49;00m\n\nThe text files are in ../build.\nLines containing 'args' or 'kwargs':\n  
-[... 292 more characters]
---- step 12
-$ cat <<'EOF' > /testbed/final_validation.py
-""""""Final validation against expected output from PR.""""""
-import os
-import sys
-import tempfile
-import shutil
-from pathlib import Path
-
-# Create a temporary directory for our test
-test_dir = tempfile.mkdtemp(prefix='sphinx_test_')
-
-# Create the source directory structure
-source_dir = Path(test_dir) / 'source'
-source_dir.mkdir()
-
-# Create conf.py
-conf_content = """"""
-project = 'Test'
-extensions = ['sphinx.ext.autodoc']
-autodoc_typehints = 'description'
-""""""
-(source_dir / 'conf.py').write_text(conf_content)
-
-# Create the test module - exact same as in PR description
-test_module = """"""
-class _ClassWithDocumentedInitAndStarArgs:
-    \""\""\""Class docstring.\""\""\""
-
-    def __init__(self, x: int, *args: int, **kwargs: int) -> None:
-        \""\""\""Init docstring.
-
-[{""type"": ""text"", ""text"": ""<returncode>0</returncode>\n<output>\n\u001b[01mRunning Sphinx v5.1.0+/195e911f1\u001b[39;49;00m\n\u001b[01mmaking output directory... \u001b[39;49;0
-[... cut at 12000 characters]",,
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index d912cd7d5..549cf785e 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -24,10 +24,19 @@ def record_typehints(app: Sphinx, objtype: str, name: str, obj: Any,
+         if callable(obj):
+             annotations = app.env.temp_data.setdefault('annotations', {})
+             annotation = annotations.setdefault(name, OrderedDict())
++            # Store parameter kinds for *args and **kwargs handling
++            annotations_param_kinds = app.env.temp_data.setdefault('annotations_param_kinds', {})
++            param_kinds = annotations_param_kinds.setdefault(name, {})
++            
+             sig = inspect.signature(obj, type_aliases=app.config.autodoc_type_aliases)
+             for param in sig.parameters.values():
+                 if param.annotation is not param.empty:
+                     annotation[param.name] = typing.stringify(param.annotation, mode)
++                # Store parameter kind for VAR_POSITIONAL (*args) and VAR_KEYWORD (**kwargs)
++                if param.kind == inspect.Parameter.VAR_POSITIONAL:
++                    param_kinds[param.name] = 'VAR_POSITIONAL'
++                elif param.kind == inspect.Parameter.VAR_KEYWORD:
++                    param_kinds[param.name] = 'VAR_KEYWORD'
+             if sig.return_annotation is not sig.empty:
+                 annotation['return'] = typing.stringify(sig.return_annotation, mode)
+     except (Type
+[... 6003 more characters]",,
 23,sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o,sphinx-doc__sphinx,20240728_sweagent_gpt4o,tests/test_build_linkcheck.py::test_TooManyRedirects_on_HEAD; tests/test_build_linkcheck.py::test_anchors_ignored; tests/test_build_linkcheck.py::test_anchors_ignored_for_url; tests/test_build_linkcheck.py::test_auth_header_no_match; tests/test_build_linkcheck.py::test_auth_header_uses_first_match; tests/test_build_linkcheck.py::test_connect_to_selfsigned_fails; tests/test_build_linkcheck.py::test_connect_to_selfsigned_nonexistent_cert_file; tests/test_build_linkcheck.py::test_connect_to_selfsigned_with_requests_env_var; tests/test_build_linkcheck.py::test_connect_to_selfsigned_with_tls_cacert,"[last edit: step 55, edit sphinx/builders/linkcheck.py]
 --- step 56
 $ exit_cost
@@ -2312,138 +2207,108 @@ Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/__init__.py
   1627	        if __qualname__ is None:
   1628	 
 [... 1124 more characters]
---- step 54 (+9 s (summed execution_time))
-$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1700 1750
+[... 18 step(s) left out here (step 54 to 71): none of them runs a test command; every step that does is shown ...]
+--- step 72 (+12 s (summed execution_time))
+$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1550 1600
 Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/__init__.py:
-  1700	        lines = getattr(self, '_new_docstrings', None)
-  1701	        if lines is not None:
-  1702	            return lines
-  1703	
-  1704	        classdoc_from = self.options.get('class-doc-from', self.config.autoclass_content)
-  1705	
-  1706	        docstrings = []
-  1707	        attrdocstring = self.get_attr(self.object, '__doc__', None)
-  1708	        if attrdocstring:
-  1709	            docstrings.append(attrdocstring)
-  1710	
-  1711	        # for classes, what the ""docstring"" is can be controlled via a
-  1712	        # config value; the default is only the class docstring
-  1713	        if classdoc_from in ('both', 'init'):
-  1714	            __init__ = self.get_attr(self.object, '__init__', None)
-  1715	            initdocstring = getdoc(__init__, self.get_attr,
-  1716	                                   self.config.autodoc_inherit_docstrings,
-  1717	                                   self.object, '__init__')
-  1718	            # for new-style classes, no __init__ means default __init__
-  1719	            if (initdocstring is not None and
-  1720	                (initdocstring == object.__init__.__doc__ or  # for pypy
-  1721	                 initdocstring.strip() == object.__init__.__doc__)):  # for !pypy
-  1722	                initdocstring = None
-  1723	            if not initdocstring:
-  1724	                # try __new__
-  1725	                __new__ = 
-[... 1474 more characters]
---- step 55 (+10 s (summed execution_time))
-$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1800 1850
+  1550	        try:
+  1551	            sig = inspect.signature(self.object, bound_method=False,
+  1552	                                    type_aliases=self.config.autodoc_type_aliases)
+  1553	            return None, None, sig
+  1554	        except ValueError:
+  1555	            pass
+  1556	
+  1557	        # Still no signature: happens e.g. for old-style classes
+  1558	        # with __init__ in C and no `__text_signature__`.
+  1559	        return None, None, None
+  1560	
+  1561	    def format_args(self, **kwargs: Any) -> str:
+  1562	        if self.config.autodoc_typehints in ('none', 'description'):
+  1563	            kwargs.setdefault('show_annotation', False)
+  1564	
+  1565	        try:
+  1566	            self._signature_class, self._signature_method_name, sig = self._get_signature()
+  1567	        except TypeError as exc:
+  1568	            # __signature__ attribute contained junk
+  1569	            logger.warning(__(""Failed to get a constructor signature for %s: %s""),
+  1570	                           self.fullname, exc)
+  1571	            return None
+  1572	
+  1573	        if sig is None:
+  1574	            return None
+  1575	
+  1576	        return stringify_signature(sig, show_return_annotation=False, **kwargs)
+  1577	
+  1578	    def format_signature(self, **kwargs: Any) -> str:
+  1579	        if self.doc_as_attr:
+  1580	            return ''
+  1581	     
+[... 1161 more characters]
+--- step 73 (+12 s (summed execution_time))
+$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1600 1650
 Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/__init__.py:
-  1800	    parent: Any = None
-  1801	    object: Any = None
-  1802	    objpath: List[str] = None
-  1803	
-  1804	    def should_suppress_directive_header(self) -> bool:
-  1805	        """"""Check directive header should be suppressed.""""""
-  1806	        return False
-  1807	
-  1808	    def should_suppress_value_header(self) -> bool:
-  1809	        """"""Check :value: header should be suppressed.""""""
-  1810	        return False
-  1811	
-  1812	    def update_content(self, more_content: StringList) -> None:
-  1813	        """"""Update docstring for the NewType object.""""""
-  1814	        pass
-  1815	
-  1816	
-  1817	class GenericAliasMixin(DataDocumenterMixinBase):
-  1818	    """"""
-  1819	    Mixin for DataDocumenter and AttributeDocumenter to provide the feature for
-  1820	    supporting GenericAliases.
-  1821	    """"""
-  1822	
-  1823	    def should_suppress_directive_header(self) -> bool:
-  1824	        return (inspect.isgenericalias(self.object) or
-  1825	                super().should_suppress_directive_header())
-  1826	
-  1827	    def update_content(self, more_content: StringList) -> None:
-  1828	        if inspect.isgenericalias(self.object):
-  1829	            more_content.append(_('alias of %s') % restify(self.object), '')
-  1830	            more_content.append('', '')
-  1831	
-  1832	        super().update_content(more_content)
-  1833	
-  1834	
-  1835	class NewTypeMixin(DataD
-[... 701 more characters]
---- step 56 (+10 s (summed execution_time))
-$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1900 1950
+  1600	                sig = stringify_signature(overload, **kwargs)
+  1601	                sigs.append(sig)
+  1602	        else:
+  1603	            sigs.append(sig)
+  1604	
+  1605	        return ""\n"".join(sigs)
+  1606	
+  1607	    def get_overloaded_signatures(self) -> List[Signature]:
+  1608	        if self._signature_class and self._signature_method_name:
+  1609	            for cls in self._signature_class.__mro__:
+  1610	                try:
+  1611	                    analyzer = ModuleAnalyzer.for_module(cls.__module__)
+  1612	                    analyzer.analyze()
+  1613	                    qualname = '.'.join([cls.__qualname__, self._signature_method_name])
+  1614	                    if qualname in analyzer.overloads:
+  1615	                        return analyzer.overloads.get(qualname)
+  1616	                    elif qualname in analyzer.tagorder:
+  1617	                        # the constructor is defined in the class, but not overridden.
+  1618	                        return []
+  1619	                except PycodeError:
+  1620	                    pass
+  1621	
+  1622	        return []
+  1623	
+  1624	    def get_canonical_fullname(self) -> Optional[str]:
+  1625	        __modname__ = safe_getattr(self.object, '__module__', self.modname)
+  1626	        __qualname__ = safe_getattr(self.object, '__qualname__', None)
+  1627	        if __qualname__ is None:
+  1628	 
+[... 1124 more characters]
+--- step 74 (+12 s (summed execution_time))
+$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 1650 1700
 Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/__init__.py:
-  1900	    """"""
-  1901	
-  1902	    def import_object(self, raiseerror: bool = False) -> bool:
-  1903	        try:
-  1904	            return super().import_object(raiseerror=True)  # type: ignore
-  1905	        except ImportError as exc:
-  1906	            # annotation only instance variable (PEP-526)
-  1907	            try:
-  1908	                with mock(self.config.autodoc_mock_imports):
-  1909	                    parent = import_module(self.modname, self.config.autodoc_warningiserror)
-  1910	                    annotations = get_type_hints(parent, None,
-  1911	                                                 self.config.autodoc_type_aliases)
-  1912	                    if self.objpath[-1] in annotations:
-  1913	                        self.object = UNINITIALIZED_ATTR
-  1914	                        self.parent = parent
-  1915	                        return True
-  1916	            except ImportError:
-  1917	                pass
-  1918	
-  1919	            if raiseerror:
-  1920	                raise
-  1921	            else:
-  1922	                logger.warning(exc.args[0], type='autodoc', subtype='import_object')
-  1923	                self.env.note_reread()
-  1924	                return False
-  1925	
-  1926	    def should_suppress_value_header(self) -> bool:
-  1927	        return (self.object is UNINITIALIZED_ATTR or
-  1928	                super().should_suppress_val
-[... 950 more characters]
---- step 57 (+10 s (summed execution_time))
-$ str_replace_editor view /testbed/sphinx/ext/autodoc/__init__.py  --view_range 2000 2050
-Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/__init__.py:
-  2000	                    objrepr = stringify_typehint(annotations.get(self.objpath[-1]))
-  2001	                    self.add_line('   :type: ' + objrepr, sourcename)
-  2002	
-  2003	            try:
-  2004	                if self.options.no_value or self.should_suppress_value_header():
-  2005	                    pass
-  2006	                else:
-  2007	                    objrepr = object_description(self.object)
-  2008	                    self.add_line('   :value: ' + objrepr, sourcename)
-  2009	            except ValueError:
-  2010	                pass
-  2011	
-  2012	    def document_members(self, all_members: bool = False) -> None:
-  2013	        pass
-  2014	
-  2015	    def get_real_modname(self) -> str:
-  2016	        real_modname = self.get_attr(self.parent or self.object, '__module__', None)
-  2017	        return real_modname or self.modname
-  2018	
-  2019	    def get_module_comment(self, attrname: str) -> Optional[List[str]]:
-  2020	        try:
-  2021	            analyzer = ModuleAnalyzer.for_module(self.modname)
-  2022	            analyzer.analyze()
-  2023	            key = ('', attrname)
-  2024	
-[... cut at 12000 characters]",,
+  1650	            self.add_line('   :canonical: %s' % canonical_fullname, sourcename)
+  1651	
+  1652	        # add inheritance info, if wanted
+  1653	        if not self.doc_as_attr and self.options.show_inheritance:
+  1654	            if hasattr(self.object, '__orig_bases__') and len(self.object.__orig_bases__):
+  1655	                # A subclass of generic types
+  1656	                # refs: PEP-560 <https://www.python.org/dev/peps/pep-0560/>
+  1657	                bases = list(self.object.__orig_bases__)
+  1658	            elif hasattr(self.object, '__bases__') and len(self.object.__bases__):
+  1659	                # A normal class
+  1660	                bases = list(self.object.__bases__)
+  1661	            else:
+  1662	                bases = []
+  1663	
+  1664	            self.env.events.emit('autodoc-process-bases',
+  1665	                                 self.fullname, self.object, self.options, bases)
+  1666	
+  1667	            base_classes = [restify(cls) for cls in bases]
+  1668	            sourcename = self.get_sourcename()
+  1669	            self.add_line('', sourcename)
+  1670	            self.add_line('   ' + _('Bases: %s') % ', '.join(base_classes), sourcename)
+  1671	
+  1672	    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+  1673	        members = get_class_members(self.object, self.objpath, self.get_attr)
+  1674	        
+[... 1299 more characters]
+--- step 75 (+12 s (summed execution_time))
+$ 
+Exited (autosubmitted)",,
 26,sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,sympy__sympy,20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,test_Integral; test_NumPyPrinter; test_codegen_ast_nodes; test_frac; test_issue_14283; test_sqrt,"[last edit: step 2, sed sympy/printing/pycode.py]
 --- step 3 (+2 s (summed execution_time))
 $ cat <<'EOF' > test.py
@@ -2635,39 +2500,7 @@ Parameter: Args, Type: , Description: file (str): Path to the input.
 
 Parameters with documentation: {'Args'}
 Parameters with type: set()
---- step 41 (+15 s (summed execution_time))
-$ str_replace_editor view /testbed/pylint/extensions/_check_docs_utils.py  --view_range 637 666
-Here's the result of running `cat -n` on /testbed/pylint/extensions/_check_docs_utils.py:
-   637	    def match_param_docs(self):
-   638	        params_with_doc = set()
-   639	        params_with_type = set()
-   640	
-   641	        entries = self._parse_section(self.re_param_section)
-   642	        entries.extend(self._parse_section(self.re_keyword_param_section))
-   643	        for entry in entries:
-   644	            match = self.re_param_line.match(entry)
-   645	            if not match:
-   646	                continue
-   647	
-   648	            # check if parameter has description only
-   649	            re_only_desc = re.search("":\n"", entry)
-   650	            if re_only_desc:
-   651	                param_name = match.group(1)
-   652	                param_desc = match.group(2)
-   653	                param_type = None
-   654	            else:
-   655	                param_name = match.group(1)
-   656	                param_type = match.group(2)
-   657	                param_desc = match.group(3)
-   658	
-   659	            if param_type:
-   660	                params_with_type.add(param_name)
-   661	
-   662	            if param_desc:
-   663	                params_with_doc.add(param_name)
-   664	
-   665	        return params_with_doc, params_with_type
-   666
+[... 1 step(s) left out here (step 41): none of them runs a test command; every step that does is shown ...]
 --- step 42 (+15 s (summed execution_time))
 $ str_replace_editor view /testbed/pylint/extensions/_check_docs_utils.py  --view_range 680 717
 Here's the result of running `cat -n` on /testbed/pylint/extensions/_check_docs_utils.py:
@@ -2783,8 +2616,14 @@ index e1a7301e0..b19ef67a5 100644
 -        \s*  (\w+)                                                          # identifier
 -        \s*  :
 +        ^(?!\s{{4}})                                                        # not starting with 4 spaces (to avoid matching description lines)
-+        \s*  (\*{{0,2}}\w+)                
-[... cut at 12000 characters]",,
++        \s*  (\*{{0,2}}\w+)                                                 # identifier, possibly with asterisks (0-2)
++        \s*  (?::
+         \s*  (?:({GoogleDocstring.re_multiple_type})(?:,\s+optional)?)?     # optional type declaration
++        )?
+         \s* (.*)                                                            # optional description
+     """""",
+         re.X | re.S,
+",,
 28,pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219,pydata__xarray,20250227_sweagent-claude-3-7-20250219,xarray/tests/test_dataset.py::TestDataset::test_reduce_keepdims,"[last edit: step 29, str_replace xarray/core/dataset.py]
 --- step 30 (+23 s (summed execution_time))
 $ cd /testbed && python reproduce_issue.py
