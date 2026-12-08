@@ -12,6 +12,10 @@
 # recorded as a result; overnight/b3.pause, overnight/b3.stop). Patch rule: install-step hunks removed, forward only.
 # One lane per worker (overnight/b3.lane.lock, b3.lane.w<N>.lock). Rows: results/b3/rows.w<N>.jsonl, committed after
 # each worker exit. Done: overnight/b3.done (worker 0, after phase 2).
+# (user, 2026-12-08) After a memory kill (b3_unit.sh exit 4, overnight/b3.memkill.<UNIT>) the worker stops for good: no
+# automatic restart, and the lane does not start again while that file exists (only the user removes it). A worker
+# whose unit was stopped by hand (exit 0 with overnight/b3.stopped) is reported as stopped, not done. The sympy phase
+# runs at the cap in overnight/b3.memmax.sympy (B3_MEMMAX; 4G when the file is missing).
 set -u
 I=${1:-0}
 W=$HOME/proviso-work/v2; OV=$W/overnight; DEV=$HOME/proviso-dev; B=$HOME/proviso-logs; R=research/v2/results/b3
@@ -26,8 +30,11 @@ nrows() { python3 -c "import json;print(sum(1 for l in open('$DEV/$R/rows.w$I.js
 [ -f $OV/b3.done ] && { say "B3: already done"; exit 0; }
 exec 7>$LOCK
 flock -n 7 || { say "B3: worker $I's lane already runs ($(basename $LOCK)); not started twice"; exit 0; }
+if [ -f $OV/b3.memkill.$UNIT ]; then
+  say "B3 LANE worker $I not started: overnight/b3.memkill.$UNIT exists ($(head -c 300 $OV/b3.memkill.$UNIT)); stopped for good after a memory kill; waiting for the user"; exit 4
+fi
 rm -f $OV/b3.stopped
-say "B3 LANE worker $I starts: non-sympy cases first (1800 s limit), in the sample's stored order; sympy only after the user's go (deadline 2026-12-18T00:00Z); unit $UNIT, MemoryMax 4 GB; patch rule: install-step hunks removed, forward only"
+say "B3 LANE worker $I starts: non-sympy cases first (1800 s limit), in the sample's stored order; sympy only after the user's go (deadline 2026-12-18T00:00Z); unit $UNIT, MemoryMax 4 GB (sympy phase: $(cat $OV/b3.memmax.sympy 2>/dev/null || echo 4G)); patch rule: install-step hunks removed, forward only"
 for limit in 1800 3600; do
   if [ $limit = 3600 ]; then
     touch $OV/b3.phase1.w$I
@@ -36,6 +43,7 @@ for limit in 1800 3600; do
       exit 0
     fi
     export B3_DEADLINE=2026-12-18T00:00:00Z
+    export B3_MEMMAX=$(cat $OV/b3.memmax.sympy 2>/dev/null || echo 4G)
   fi
   last=""
   for k in 1 2 3 4 5; do   # a worker that ended mid-case (its unit killed) starts again; that case is logged, not a row
@@ -43,10 +51,13 @@ for limit in 1800 3600; do
     rc=$?
     n=$(nrows)
     commit "$n rows (worker $I, suite limit $limit s phase, worker exit $rc)"
-    [ $rc = 0 ] && break
+    if [ $rc = 4 ] || [ -f $OV/b3.memkill.$UNIT ]; then
+      say "B3 LANE worker $I stopped for good after a memory kill ($(head -c 300 $OV/b3.memkill.$UNIT 2>/dev/null)); $n rows; no automatic restart; waiting for the user"; exit 4
+    fi
     if [ $rc = 3 ] || [ -f $OV/b3.stopped ] || [ -f $OV/b3.stop ]; then
       say "B3 LANE worker $I stopped ($(cat $OV/b3.stopped 2>/dev/null || echo 'overnight/b3.stop')); $n rows; waiting for the user"; exit 3
     fi
+    [ $rc = 0 ] && break
     last="worker exit $rc"; say "B3: worker $I ended with exit $rc during the $limit s phase; starting it again ($k of 5)"
   done
   [ $rc = 0 ] || { say "B3 LANE worker $I: failed 5 times in the $limit s phase; stopped, waiting for the user"; exit 1; }
