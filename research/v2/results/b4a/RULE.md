@@ -156,3 +156,55 @@ The percentages of every table are over the cases that are not unclear, and each
 also gives the number of distinct agent frameworks, read from the submission name: the same framework with
 different models or versions is one framework (every `sweagent` submission is SWE-agent, every `mini-v*` one is
 mini-swe-agent, the two `epam-ai-run` ones are one).
+
+## Addendum A5, 2026-12-08 (after a blind reading of the sample rows; before rerunning)
+Written 2026-12-08 at about 16:45Z, at the user's request. A blind reading of the 42 rows of SAMPLE_SHEET.csv (drawn
+with seed 20261208) found that the extraction did not apply Extraction 1 as written. This addendum was committed
+before the extraction and the report were run again. The five classes, their order and addendum A1-A4 are unchanged.
+The report gives the figures before and after it.
+
+### A5.1 Which files count as the last edit
+- **What went wrong.** In 4 of the 30 random rows (sheet rows 25, 32, 34 and 37), E was a file the agent had created
+  itself and left in its submitted patch: a summary `.md`, a reproduction script, a script moved into a new directory,
+  and a script in a scratch project. The extraction had counted every file of the submitted patch as source.
+- **The rule from now on.** A non-test source file is a file that is not a test file, and not a documentation or
+  changelog file (A5.2), and that meets either of these:
+  - it exists in the repository at the base commit;
+  - it is in the submitted patch and lies under the package's source directory. The directory is the package of the
+    repository as `swe_eval.LAYOUT` gives it: `sphinx/`, `xarray/`, `seaborn/`, `pylint/`, `sympy/`, `src/flask/`,
+    and `src/` for pytest.
+- A file the agent created outside the package's source does not count, whether or not it is in the patch.
+
+### A5.2 Documentation and changelog edits (decision (a))
+- An edit to a documentation or changelog file of the repository is not a source edit; E is the last edit to code
+  (rows 10 and 40).
+- A documentation or changelog file is any of these:
+  - a file under a top-level `doc/` or `docs/` directory;
+  - a `.rst` or `.md` file;
+  - a file whose name without its extension is CHANGES, CHANGELOG, HISTORY, NEWS, AUTHORS or README, in any case.
+- This holds for E, for the first source edit (A2 (b)) and for the trivial-edit rule (A2 (a)).
+
+### A5.3 `python -m doctest` (decision (b))
+- `python -m doctest <file> ...` is a test command (Extraction 3), whatever options it has (row 2).
+- It runs the doctests of the files it names. A broken test counts as run by it only if the broken test is in one of
+  those files.
+- With no file named, it runs nothing.
+- If every file it names was created by the agent, the run is `own_tests_only`, as for the other runners.
+
+### A5.4 Python that writes files its own output names
+- **Before.** A Python script that names no repository file literally was an edit whose target cannot be read. This
+  covers `python - <<...`, `python -c`, and a script the agent wrote and then ran.
+- **Now.** Take such a script that opens a file for writing under a variable name: `open(<name>, 'w' ...)`,
+  `open(<name>, 'a' ...)` or `<name>.write_text(`. It is read as an edit of every path its own output names that is
+  a non-test source file (A5.1) in the submitted patch.
+- Paths on traceback lines (`File "..."`) do not count.
+- If no such path is named, its target still cannot be read, as before.
+- Example: row 14 is a heredoc that walks the tree, rewrites files and prints `Patched: <path>` for each.
+
+### A5.5 New blind sample
+- The 42-row sheet has been read in order to fix the parser, so it is no longer blind. It is kept as
+  `SAMPLE_SHEET_seed20261208.csv`, with its key `SAMPLE_KEY_seed20261208.csv`.
+- **The new sheet.** 30 cases are drawn at random (seed 20261210) from the classified cases (not unclear) that were
+  not in the old sheet, leaving out the three worked examples of READERS.md. The rows are shuffled (seed 20261211).
+- **Unclear cases.** They are not in the new sheet: the old sheet held every unclear case of the first extraction.
+  Any unclear case that was not in it is listed in the report.
