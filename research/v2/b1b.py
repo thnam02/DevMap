@@ -581,6 +581,7 @@ def report():
                   f"{n_all - k} stay queued and are not run. {sum(r['repo'] == repo for r in rs)} of the {k} have a row "
                   "so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit "
                   "(superseded.jsonl), not counted as errors.", ""]
+    lines += [noslow.header_line(os.path.dirname(OUT)), ""]   # (user, 2026-12-08) sympy without its slow-marked tests
 
     def tool_table(xs_all, label):
         out = [f"{label}", "",
