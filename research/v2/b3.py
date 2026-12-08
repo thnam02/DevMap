@@ -1094,6 +1094,13 @@ def run(i=0):
                 if time.time() >= deadline:
                     swe_envlock.release()
                     return _cutoff(x, i)
+                # (2026-12-08) the cases left are read again after the wait: the instance may have been run meanwhile
+                # by the other worker (its rows written and its claim gone), so it is never run twice
+                done, ks = rows(), killed()
+                cs = [c for c in cs if c["id"] not in done and ks[c["id"]] < attempt and ks[c["id"]] < 2]
+                if not cs:
+                    swe_envlock.release()
+                    continue
             else:
                 lk = _try_env(py)
                 if lk is None:   # another worker or process uses this environment: take the instance later
@@ -1218,7 +1225,8 @@ def run(i=0):
                     f"{row.get('universe')} missed {len(pv.get('missed') or [])}", f"({row['secs']} s)")
             os.remove(inprog) if os.path.exists(inprog) else None
             swe_envlock.release()
-            _unclaim(x["instance"])
+            if not strict:   # (2026-12-08) sympy: the claim stays while this worker lives, so a worker that waited for
+                _unclaim(x["instance"])   # this environment with an older case list skips the instance
             try:
                 PC.clean(tmp, glob.glob(os.path.join(PL.WORK, "trees", f"*-w{i}")) if PL.WORK else [])
             except Exception:  # noqa: BLE001
