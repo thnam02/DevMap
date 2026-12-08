@@ -599,3 +599,51 @@ Each such row says so (`suite_limit_s`: 3600; b1.py writes it when the lane sets
 queue: 8b3f58444cfc, 3c5e31f76855, baff8f671c24, 6dfabf42c6de. b4e04dc28f8e itself runs at 1800 s. The watcher
 (tmux sqlarestart) was restarted mid-pair at 17:12Z to load the new launch line, and nothing running was touched. The
 every-pair worker restart stays. No other project changes. The B1 report's suite-limit paragraph says the same.
+
+## sympy without its slow-marked tests, B3 and B1b (2026-12-08, user)
+
+What: every run of every tool on a sympy instance of B3 and of B1b leaves out the tests marked slow (or tooslow).
+The harness's own runs (the plain run, ValueRTS's and testmon's recordings and selections, the ground truth, the
+confirmation reruns) take `-o addopts= -p noslow` (plug/noslow.py, the setting B1 uses for sympy). NameRTS's and
+EkstaP's own pytest runs take `-p noslow` through `NRTS_PYTEST_ARGS` (nrts-bin/pytest). TDAD runs no tests. Code:
+noslow.py, called by b3.configure and b1b.configure (commits 59aab34, 82e97dc, 1644367); every sympy row carries
+`suite_excludes`. It is an environment setting; no tool is changed.
+
+Why: with the whole suite, the plain run at the base exceeds the 3,600 s suite limit. Measured on the first instance
+of each version in SYMPY_ORDER.json (one CPU each, results/b3/measure_sympy/plain.jsonl): 1.8, 1.9, 1.11 and 1.12
+over 3,600 s (peaks 1,418 to 1,899 MB); 1.10 and 1.13 not run that way. B1 runs sympy without these tests: its
+sympy (1.14-dev) has `addopts = "-m 'not slow and not tooslow'"` in pyproject.toml, and B1's harness passes
+`-p noslow`. SWE-bench's own command for every sympy version, `bin/test -C --verbose` on the instance's test files
+(harness constants, tag v3.0.0), skips @slow tests by default (runtests.py: `if getattr(f, '_slow', False) and not
+slow: raise Skipped("Slow")`). sympy 1.8 to 1.13 have no such addopts, so the setting is given by the harness.
+
+Checked before it was applied (results/b3/measure_sympy/noslow_check.json; collect-only, Python 3.12.16, pytest
+7.4.3): in each version `slow` is a pytest mark (`slow = pytest.mark.slow`; no version defines `tooslow`), and noslow
+deselects exactly the slow-marked tests and nothing else:
+
+| Version | Collected | Deselected (slow-marked) | Plain run with noslow | Tests with an outcome | Peak (MB) |
+|---|---|---|---|---|---|
+| 1.8 | 10,132 | 158 | 1,951 s | 9,764 | 999 |
+| 1.9 | 10,540 | 182 | 1,378 s | 10,125 | 868 |
+| 1.10 | 10,651 | 180 | 1,491 s | 10,235 | 1,032 |
+| 1.11 | 10,820 | 181 | 1,708 s | 10,404 | 1,041 |
+| 1.12 | 11,061 | 188 | 1,504 s | 10,638 | 1,042 |
+| 1.13 | 11,165 | 193 | 1,262 s | 10,737 | 793 |
+
+(Plain-run times on the monotonic clock; WSL's wall clock gave about 5% less over each run.)
+
+When: decided by the user on 2026-12-08 and in the code from 2026-12-08 about 05:20Z, before any tool ran on a sympy
+instance of B3 (its only sympy rows are the measurements in measure_sympy/) or on the 25 queued B1b sympy instances
+(none has a row). No stored result changes.
+
+Tool check (user, 2026-12-08): on the first sympy instance each lane runs, after the tools' set-up, every tool's own
+record is read: the plain run's outcomes, ValueRTS's map, testmon's database, and NameRTS's and EkstaP's own pytest
+processes (plug/runlist.py, passed through NRTS_PYTEST_ARGS for that instance only). No slow-marked test may appear in
+any of them, and each count must equal the plain run's matching set (ValueRTS: the tests with an outcome; testmon,
+NameRTS, EkstaP: every collected test, skips at set-up included) within the number of test files that fail to collect.
+The counts go into the row (`noslow_toolcheck`) and noslow_toolcheck.json; a failed check writes no row and stops the
+lane (B3: overnight/b3.stopped; B1b: its sympy stop file).
+
+Rule (user, 2026-12-08): a sympy instance whose plain run still exceeds 3,600 s with this setting is recorded as "not
+runnable within the suite limit" (B3: status not_runnable, in the report's "not runnable" line; B1b: counted as skipped
+with that cause, as its other not-runnable instances).
