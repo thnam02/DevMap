@@ -18,6 +18,8 @@ is read after the set-up: the plain run's outcomes, ValueRTS's map, testmon's da
 pytest processes (plug/runlist.py through NRTS_PYTEST_ARGS, that instance only). No slow-marked test may appear in any
 of them (the slow-marked set is collected at the same tree with `-m "slow or tooslow"`), and each tool's test count
 must equal the plain run's within the number of test files that fail to collect at the base. Otherwise the lane stops.
+testmon's database also lists the slow-marked tests -p noslow deselected, with no duration, failure or result; those
+count as deselected and must all be slow-marked (user, 2026-12-08, after sympy-22005's first check).
 """
 import json
 import os
@@ -150,10 +152,21 @@ def check(tree, base, skips, cov, assets, rl, repo, version, instance, out_dir):
     if assets.get("testmon"):
         con = sqlite3.connect(assets["testmon"])
         try:
-            ids = [r[0] for r in con.execute("select distinct test_name from test_execution")]
+            rows = con.execute("select test_name, duration, failed, forced from test_execution").fetchall()
         finally:
             con.close()
-        entry("testmon", ids, "testmondata (test_execution.test_name)", ref="collected")
+        # (user, 2026-12-08) testmon writes every test pytest collected into its database before -p noslow deselects
+        # the slow-marked ones (testmon_core.sync_db_fs_tests, a placeholder dependency on the test's file); a test it
+        # never ran has no duration, no failure and no result (forced is NULL: testmon sets it for every test that ran)
+        # and counts as deselected. A deselected test that is not slow-marked fails the check, and a slow-marked test
+        # with a duration, a failure or a result is one testmon ran: it stays in the tool's set and fails the check.
+        desel = {n for n, du, fa, fo in rows if not du and not fa and fo is None}
+        entry("testmon", {n for n, *_ in rows} - desel, "testmondata (test_execution.test_name, less the tests it "
+              "lists without a duration, a failure or a result: deselected)",
+              {"deselected": len(desel), "deselected_not_slow": len(desel - slow),
+               "deselected_examples": sorted(desel)[:5]}, ref="collected")
+        e = res["tools"]["testmon"]
+        e["ok"] = e["ok"] and not e["deselected_not_slow"]
     else:
         res["tools"]["testmon"] = {"ok": False, "why": assets.get("testmon_error") or "no database"}
     for name, tk, ek in (("NameRTS", "nr_tree", "nr_error"), ("EkstaP", "ek_tree", "ek_error")):
