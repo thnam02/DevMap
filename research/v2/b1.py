@@ -634,6 +634,71 @@ def prepare_assets(tree, p, i, d, avail, side_tree=None):
     return a, secs
 
 
+_TRI_XARGS = "bash -c 'xargs -a tests_to_run.txt pytest"
+_TRI_INTERRUPTED = re.compile(r"Interrupted: \d+ errors? during collection")
+_TRI_ERROR = re.compile(r"ERROR (\S+) - ([^\n]{0,80})")
+_TRI_ANSI = re.compile(r"\x1b\[[0-9;]*m")
+_TRI_SUMMARY = re.compile(r"=+ [^=\n]*? in [\d.]+s(?: \([^)]*\))? =+")
+_TRI_SUMMARY_OPEN = re.compile(r"=+ [^=\n]* in [\d.]+s \(")
+_TRI_CRASH = re.compile(r"node down[^\n]{0,80}|worker '?\w+'? crashed[^\n]{0,40}|replacing crashed worker \w+|"
+                        r"terminated by signal \d+")
+_TRI_FOUND = re.compile(r"=+ [^=\n]*\d+ (passed|failed)")
+
+
+def _scan_tool_log(f, tree):
+    """(2026-12-08, user) One pass over a tool run log, line by line, with the patterns tool_run_interrupted used on the
+    whole text (its earlier version read the whole log: 1.69 GB for NameRTS on B3's sympy 1.9, which took b3.py over
+    its 10 GB cap). The file is opened as before (text mode, errors="replace", universal newlines), so the lines are
+    the old text's lines. Each pattern that the old code anchored with "\\n" (ERROR, the summary) is matched at the
+    start of a line other than the first; the summary and the crash are searched from the first
+    `bash -c 'xargs -a tests_to_run.txt pytest` on, with colour codes removed, as before. The one pattern that can
+    cross a line break is the summary's `\\([^)]*\\)`: a summary line whose last ` in <t>s (` has no `)` after it on
+    that line matches when the first `)` on a later line is followed by ` =`, as the old regex did."""
+    s = {"tree": False, "interrupted": False, "err": None, "xargs": False, "summary": False, "crash": None,
+         "found": False}
+    pending = False   # a summary candidate whose "(" is still open (the old regex's [^)]* runs across lines)
+    with open(f, errors="replace") as fh:
+        for n, line in enumerate(fh):
+            if line.endswith("\n"):
+                line = line[:-1]
+            if not s["tree"] and tree in line:
+                s["tree"] = True
+            if not s["interrupted"] and _TRI_INTERRUPTED.search(line):
+                s["interrupted"] = True
+            if n and s["err"] is None:
+                m = _TRI_ERROR.match(line)
+                if m:
+                    s["err"] = (m.group(1), m.group(2))
+            if n and not s["found"] and _TRI_FOUND.match(line):
+                s["found"] = True
+            if not s["xargs"]:
+                i = line.find(_TRI_XARGS)
+                if i < 0:
+                    continue
+                s["xargs"] = True
+                m = _TRI_CRASH.search(_TRI_ANSI.sub("", line[i:]))
+                if m:
+                    s["crash"] = m.group(0)
+                continue
+            seg = _TRI_ANSI.sub("", line)
+            if s["crash"] is None:
+                m = _TRI_CRASH.search(seg)
+                if m:
+                    s["crash"] = m.group(0)
+            if not s["summary"]:
+                if pending and ")" in seg:
+                    s["summary"] = seg[seg.index(")") + 1:].startswith(" =")
+                    pending = False
+                if not s["summary"]:
+                    if _TRI_SUMMARY.match(seg):
+                        s["summary"] = True
+                    else:
+                        m = _TRI_SUMMARY_OPEN.match(seg)
+                        if m and ")" not in seg[m.end():]:
+                            pending = True
+    return s
+
+
 def tool_run_interrupted(tree, since):
     """(2026-11-28) NameRTS's and EkstaP's own initial pytest run stops at the first test file that fails to collect
     (they do not pass --continue-on-collection-errors): then they ran no test. Their per-run logs (nr-logs) say so;
@@ -641,29 +706,26 @@ def tool_run_interrupted(tree, since):
     (2026-12-06, user) Also a run killed for memory: its pytest run ends without a pytest summary, or pytest-xdist
     reports a crashed worker (isolation mode, `-n N --dist=isolation`). The reason then says "did not run (killed for
     memory)" when the kernel log shows a kill for memory in this unit during the run (`PL.oom_kills`), else names
-    what the log shows. Such an entry is kept for the record and never counted, like a collection stop."""
+    what the log shows. Such an entry is kept for the record and never counted, like a collection stop.
+    (2026-12-08, user) Each log is read line by line (_scan_tool_log), with the same patterns and decisions."""
     found = None
     for f in glob.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
         try:
             if os.path.getmtime(f) < since - 5:
                 continue
-            txt = open(f, errors="replace").read()
+            s = _scan_tool_log(f, tree)
         except OSError:
             continue
-        if tree not in txt:
+        if not s["tree"]:
             continue
-        if re.search(r"Interrupted: \d+ errors? during collection", txt):
-            err = re.search(r"\nERROR (\S+) - ([^\n]{0,80})", txt)
+        if s["interrupted"]:
+            err = s["err"]
             return ("tool did not run: its pytest run was interrupted at collection"
-                    + (f" ({err.group(1)}: {err.group(2)})" if err else ""))
-        i = txt.find("bash -c 'xargs -a tests_to_run.txt pytest")
-        if i >= 0:
-            rest = re.sub(r"\x1b\[[0-9;]*m", "", txt[i:])   # a project's --color=yes (dask) colours the summary line
-            summary = re.search(r"\n=+ [^=\n]*? in [\d.]+s(?: \([^)]*\))? =+", rest)
-            crash = re.search(r"node down[^\n]{0,80}|worker '?\w+'? crashed[^\n]{0,40}|replacing crashed worker \w+|"
-                              r"terminated by signal \d+", rest)
-            if not summary or crash:
-                what = (f"pytest-xdist: {crash.group(0).strip()}" if crash else
+                    + (f" ({err[0]}: {err[1]})" if err else ""))
+        if s["xargs"]:
+            crash = s["crash"]
+            if not s["summary"] or crash:
+                what = (f"pytest-xdist: {crash.strip()}" if crash else
                         "its pytest run ended without a pytest summary")
                 kills = PL.oom_kills(since)
                 if kills:
@@ -671,7 +733,7 @@ def tool_run_interrupted(tree, since):
                     return (f"did not run (killed for memory): {what}; the kernel killed {len(kills)} process(es) in "
                             f"this unit's memory limit during the run (first: {k['task']}, pid {k['pid']})")
                 return f"did not run: {what} (no kill for memory in the kernel log)"
-        found = found or bool(re.search(r"\n=+ [^=\n]*\d+ (passed|failed)", txt))
+        found = found or s["found"]
     return None
 
 
