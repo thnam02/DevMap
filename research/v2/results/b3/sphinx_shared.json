@@ -10665,6 +10665,2277 @@
  ],
  "C": [
   {
+   "case": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
+   "case": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "not_shared": 14,
+   "causes": {
+    "read the documents itself, without running the changed code": 3,
+    "pickled-environment reuse (its build read no document; another test of the same test root did)": 11
+   },
+   "tests": [
+    {
+     "test": "tests/test_build_html.py::test_html_warnings",
+     "group": "testroot=warnings",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_html.py::test_html_warnings"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_latex_warnings",
+     "group": "testroot=warnings",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_html.py::test_html_warnings"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_warnings",
+     "group": "testroot=warnings",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_html.py::test_html_warnings"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_code_block_emphasize_latex",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_linenothreshold",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literal_include",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literal_include_block_start_with_comment_or_brank",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literal_include_linenos",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_caption_html",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_caption_latex",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_classes",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_file_whole_of_emptyline",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_namedlink_latex",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_literalinclude_pydecorators",
+     "group": "testroot=directive-code",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build_manpage.py::test_captioned_code_block"
+    }
+   ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
+   "case": "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "not_shared": 304,
+   "causes": {
+    "pickled-environment reuse (its build read no document; another test of the same test root did)": 287,
+    "read the documents itself, without running the changed code": 16,
+    "no document read in its build, and no test of its test root read one either": 1
+   },
+   "tests": [
+    {
+     "test": "tests/test_api_translator.py::test_html_translator",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_application.py::test_build_specific",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_application.py::test_emit_with_nonascii_name_node",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_application.py::test_events",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_application.py::test_extension_in_blacklist",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_application.py::test_extensions",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[linkcheck]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[pseudoxml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[singlehtml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[text]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[xml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_build_single_pot",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_msgfmt",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_html.py::test_html_parallel",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_html.py::test_html_signaturereturn_icon",
+     "group": "testroot=html_signaturereturn_icon",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_html.py::test_html_signaturereturn_icon"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_footnote",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_linkcheck.py::test_limit_rate_bails_out_after_waiting_max_time",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_linkcheck.py::test_limit_rate_clips_wait_time_to_max_time",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_linkcheck.py::test_limit_rate_default_sleep",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_linkcheck.py::test_limit_rate_doubles_previous_wait_time",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_linkcheck.py::test_limit_rate_user_max_delay",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_escape_id",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_samp_with_variable",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_xrefs",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_config.py::test_builtin_conf",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_LiteralIncludeReader_lines_and_lineno_match2",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_directive_code.py::test_LiteralIncludeReader_lines_and_lineno_match3",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_directive_patch.py::test_code_directive",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_directive_patch.py::test_math_directive",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_c.py::test_domain_c_build_semicolon",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_c.py::test_domain_c_parse_cfunction",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_c.py::test_domain_c_parse_cmember",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_c.py::test_domain_c_parse_cvar",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_c.py::test_domain_c_parse_noindexentry",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_cpp.py::test_domain_cpp_parse_mix_decl_duplicate",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_cpp.py::test_domain_cpp_parse_noindexentry",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_js.py::test_js_class",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_js.py::test_js_data",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_js.py::test_js_function",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_js.py::test_js_module",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_js.py::test_noindexentry",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_canonical",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_canonical_definition_overrides",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_canonical_definition_skip",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_canonical_duplicated",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_info_field_list",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_info_field_list_Literal",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_info_field_list_piped_type",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_info_field_list_var",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_modindex_common_prefix",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_module_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_module_index_not_collapsed",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_module_index_submodule",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_noindexentry",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_optional_pyfunction_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_parse_annotation",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_parse_annotation_Literal",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_parse_annotation_suppress",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyattribute",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyclass_options",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyclassmethod",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydata",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydata_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydata_signature_old",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydata_with_union_type_operator",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydecorator_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pydecoratormethod_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyexception_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction_signature_full",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction_signature_full_py38",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction_with_number_literals",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyfunction_with_union_type_operator",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pymethod_options",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyobject_prefix",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pyproperty",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_pystaticmethod",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_type_field",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive_and_directive_option",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive_option",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive_option_type",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive_option_with_argument",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_directive_with_argument",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_rst.py::test_rst_role",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_cmd_option_starting_with_bracket",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_cmd_option_with_optional_value",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_cmdoption",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_cmdoption_for_None",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_disabled_docref",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_alphanumeric",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_comment",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_comment2",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_conflicted_labels",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_sorted",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_glossary_warning",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_labeled_rubric",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_multiple_cmdoptions",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_std.py::test_productionlist2",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment.py::test_config_status",
+     "group": "testroot=basic",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_epub.py::test_build_epub"
+    },
+    {
+     "test": "tests/test_environment.py::test_object_inventory",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_index_by_key",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_index_with_name",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_main_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_pair_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_see_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_seealso_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_single_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment_indexentries.py::test_create_triple_index",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_multibyte_parameters",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_pep_0420_disabled",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_pep_0420_disabled_top_level_verify",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_pep_0420_enabled",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_pep_0420_enabled_separate",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_simple",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_trailing_underscore",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autoattribute_instance_attributes",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_Annotated",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_attributes",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_class_scope",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_classmethod",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_decorator",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_for_egged_code",
+     "group": "testroot=pycode-egg",
+     "read_docs_itself": false,
+     "cause": "no document read in its build, and no test of its test root read one either",
+     "first_reader_of_root": null
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_module_scope",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_process_signature_typehints",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_staticmethod",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_undoc_members_for_metadata_only",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_autodoc_warnings",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_automethod_for_builtin",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_automethod_for_decorated",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_bound_method",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_format_signature",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_get_doc",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_imported_partialfunction_should_not_shown_without_imported_members",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_new_documenter",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_parse_name",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_partialfunction",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_py_module",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_pyclass_for_ClassLevelDocumenter",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_pymodule_for_ClassLevelDocumenter",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_singledispatch",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc.py::test_singledispatchmethod_automethod",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_GenericAlias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_NewType",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_TypeVar",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_hide_value",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable_in_alias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable_without_comment",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_novalue",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_slots_variable_dict",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_slots_variable_list",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_slots_variable_str",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoattribute.py::test_autoattribute_typed_variable_in_alias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoclass.py::test_classes",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_GenericAlias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_NewType",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_TypeVar",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_hide_value",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_novalue",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autodata.py::test_autodata_type_comment",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_async_generator",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_builtin_function",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_callable",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_cfunction",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_classes",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_coroutine",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_decorated",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_method",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_methoddescriptor",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_synchronized_coroutine",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_wrapped_function",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autofunction.py::test_wrapped_function_contextmanager",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_automodule.py::test_automodule_special_members",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_automodule.py::test_automodule_undoc_members",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_automodule.py::test_empty_all",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoproperty.py::test_cached_properties",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoproperty.py::test_class_properties",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_autoproperty.py::test_properties",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_configs.py::test_autodoc_inherit_docstrings",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_configs.py::test_autodoc_typehints_both",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_configs.py::test_autodoc_typehints_description_for_invalid_node",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_configs.py::test_autodoc_typehints_format_fully_qualified_for_generic_alias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_configs.py::test_autodoc_typehints_format_fully_qualified_for_newtype_alias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_between",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_between_exclude",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_cut_lines",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_process_docstring",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_process_docstring_for_nondatadescriptor",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_events.py::test_skip_module_member",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_private_members.py::test_private_field",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autodoc_private_members.py::test_private_members",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module___all__",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module_imported_members",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module_skipped",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_overwrite1",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_generate_overwrite2",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_autosummary_latex_table_colspec",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_escaping",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_generate_autosummary_docs_property",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_ext_autosummary.py::test_invalid_autosummary_generate",
+     "group": "testroot=ext-autosummary",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autosummary.py::test_autosummary_generate"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items_quiet",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_doctest.py::test_reporting_with_autodoc",
+     "group": "testroot=ext-doctest-with-autodoc",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_ext_doctest.py::test_reporting_with_autodoc"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_fetch_inventory_redirection",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_inventory_not_having_version",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_load_mappings_fallback",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_load_mappings_warnings",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_missing_reference",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_missing_reference_disabled_domain",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_missing_reference_jsdomain",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_missing_reference_pydomain",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_intersphinx.py::test_missing_reference_stddomain",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_napoleon_docstring.py::TestNumpyDocstring::test_token_type_invalid",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_viewcode.py::test_viewcode_epub_default",
+     "group": "testroot=ext-viewcode",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_viewcode.py::test_viewcode"
+    },
+    {
+     "test": "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+     "group": "testroot=ext-viewcode",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_viewcode.py::test_viewcode"
+    },
+    {
+     "test": "tests/test_extension.py::test_needs_extensions",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_highlighting.py::test_add_lexer",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_locale.py::test_add_message_catalog",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_XRefRole",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_download_role",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-\"John\"-<p>\\u201cJohn\\u201d</p>-\\\\sphinxAtStartPar\\n\\u201cJohn\\u201d]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-.. glossary::\\n\\n   term1\\n   term2\\n       description-<dl class=\"glossary docutils\">\\n<dt id=\"term-term1\">term1<a class=\"headerlink\" href=\"#term-term1\" title=\"Permalink to this term\">\\xb6</a></dt><dt id=\"term-term2\">term2<a class=\"headerlink\" href=\"#term-term2\" title=\"Permalink to this term\">\\xb6</a></dt><dd>description</dd>\\n</dl>-None]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-::\\n\\n @\\u0393\\\\\\u221e${}-None-\\\\begin{sphinxVerbatim}[commandchars=\\\\\\\\\\\\{\\\\}]\\n@\\u0393\\\\PYGZbs{}\\\\(\\\\infty\\\\)\\\\PYGZdl{}\\\\PYGZob{}\\\\PYGZcb{}\\n\\\\end{sphinxVerbatim}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:guilabel:`&Foo -&&- &Bar`-<p><span class=\"guilabel\"><span class=\"accelerator\">F</span>oo -&amp;- <span class=\"accelerator\">B</span>ar</span></p>-\\\\sphinxAtStartPar\\n\\\\sphinxguilabel{\\\\sphinxaccelerator{F}oo \\\\sphinxhyphen{}\\\\&\\\\sphinxhyphen{} \\\\sphinxaccelerator{B}ar}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:guilabel:`Foo`-<p><span class=\"guilabel\">Foo</span></p>-\\\\sphinxAtStartPar\\n\\\\sphinxguilabel{Foo}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`-`-<p><kbd class=\"kbd docutils literal notranslate\">-</kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{\\\\sphinxhyphen{}}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`Alt+^`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Alt</kbd>+<kbd class=\"kbd docutils literal notranslate\">^</kbd></kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{Alt+\\\\textasciicircum{}}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`Caps Lock`-<p><kbd class=\"kbd docutils literal notranslate\">Caps Lock</kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{Caps Lock}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`Control+X`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Control</kbd>+<kbd class=\"kbd docutils literal notranslate\">X</kbd></kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{Control+X}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`M-x  M-s`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">x</kbd>  <kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">s</kbd></kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{M\\\\sphinxhyphen{}x  M\\\\sphinxhyphen{}s}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:kbd:`space`-<p><kbd class=\"kbd docutils literal notranslate\">space</kbd></p>-\\\\sphinxAtStartPar\\n\\\\sphinxkeyboard{\\\\sphinxupquote{space}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:manpage:`mp(1)`-<p><em class=\"manpage\">mp(1)</em></p>-\\\\sphinxAtStartPar\\n\\\\sphinxstyleliteralemphasis{\\\\sphinxupquote{mp(1)}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:menuselection:`&Foo -&&- &Bar`-<p><span class=\"menuselection\"><span class=\"accelerator\">F</span>oo -&amp;- <span class=\"accelerator\">B</span>ar</span></p>-\\\\sphinxAtStartPar\\n\\\\sphinxmenuselection{\\\\sphinxaccelerator{F}oo \\\\sphinxhyphen{}\\\\&\\\\sphinxhyphen{} \\\\sphinxaccelerator{B}ar}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:menuselection:`a --> b`-<p><span class=\"menuselection\">a \\u2023 b</span></p>-\\\\sphinxAtStartPar\\n\\\\sphinxmenuselection{a \\\\(\\\\rightarrow\\\\) b}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:pep:`8#id1`-<p><span class=\"target\" id=\"index-0\"></span><a class=\"pep reference external\" href=\"https://peps.python.org/pep-0008/#id1\"><strong>PEP 8#id1</strong></a></p>-\\\\sphinxAtStartPar\\n\\\\index{Python Enhancement Proposals@\\\\spxentry{Python Enhancement Proposals}!PEP 8\\\\#id1@\\\\spxentry{PEP 8\\\\#id1}}\\\\sphinxhref{https://peps.python.org/pep-0008/\\\\#id1}{\\\\sphinxstylestrong{PEP 8\\\\#id1}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:pep:`8`-<p><span class=\"target\" id=\"index-0\"></span><a class=\"pep reference external\" href=\"https://peps.python.org/pep-0008/\"><strong>PEP 8</strong></a></p>-\\\\sphinxAtStartPar\\n\\\\index{Python Enhancement Proposals@\\\\spxentry{Python Enhancement Proposals}!PEP 8@\\\\spxentry{PEP 8}}\\\\sphinxhref{https://peps.python.org/pep-0008/}{\\\\sphinxstylestrong{PEP 8}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:rfc:`2324#id1`-<p><span class=\"target\" id=\"index-0\"></span><a class=\"rfc reference external\" href=\"https://datatracker.ietf.org/doc/html/rfc2324.html#id1\"><strong>RFC 2324#id1</strong></a></p>-\\\\sphinxAtStartPar\\n\\\\index{RFC@\\\\spxentry{RFC}!RFC 2324\\\\#id1@\\\\spxentry{RFC 2324\\\\#id1}}\\\\sphinxhref{https://datatracker.ietf.org/doc/html/rfc2324.html\\\\#id1}{\\\\sphinxstylestrong{RFC 2324\\\\#id1}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-:rfc:`2324`-<p><span class=\"target\" id=\"index-0\"></span><a class=\"rfc reference external\" href=\"https://datatracker.ietf.org/doc/html/rfc2324.html\"><strong>RFC 2324</strong></a></p>-\\\\sphinxAtStartPar\\n\\\\index{RFC@\\\\spxentry{RFC}!RFC 2324@\\\\spxentry{RFC 2324}}\\\\sphinxhref{https://datatracker.ietf.org/doc/html/rfc2324.html}{\\\\sphinxstylestrong{RFC 2324}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-\\u0393\\\\\\\\\\u221e$-None-\\\\sphinxAtStartPar\\n\\u0393\\\\textbackslash{}\\\\(\\\\infty\\\\)\\\\$]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-``\"John\"``-<p><code class=\"docutils literal notranslate\"><span class=\"pre\">&quot;John&quot;</span></code></p>-\\\\sphinxAtStartPar\\n\\\\sphinxcode{\\\\sphinxupquote{\"John\"}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-term : class1 : class2\\n    description-<dl class=\"docutils\">\\n<dt>term<span class=\"classifier\">class1</span><span class=\"classifier\">class2</span></dt><dd>description</dd>\\n</dl>-None]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify-term\\n    description-<dl class=\"docutils\">\\n<dt>term</dt><dd>description</dd>\\n</dl>-None]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify_re-:option:`--with-option`-<p><code( class=\"xref std std-option docutils literal notranslate\")?><span class=\"pre\">--with-option</span></code></p>$-\\\\\\\\sphinxAtStartPar\\\\n\\\\\\\\sphinxcode{\\\\\\\\sphinxupquote{\\\\\\\\sphinxhyphen{}\\\\\\\\sphinxhyphen{}with\\\\\\\\sphinxhyphen{}option}}$]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify_re-``code   sample``-<p><code class=\"(samp )?docutils literal notranslate\"><span class=\"pre\">code</span>&#160;&#160; <span class=\"pre\">sample</span></code></p>-\\\\\\\\sphinxAtStartPar\\\\n\\\\\\\\sphinxcode{\\\\\\\\sphinxupquote{code   sample}}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline[verify_re-`test <https://www.google.com/~me/>`_-None-\\\\\\\\sphinxAtStartPar\\\\n\\\\\\\\sphinxhref{https://www.google.com/~me/}{test}.*]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline_docutils16[verify-4 backslashes \\\\\\\\\\\\\\\\-<p>4 backslashes \\\\\\\\</p>-None]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_inline_for_unicode_latex_engine[verify-::\\n\\n @\\u0393\\\\\\u221e${}-None-\\\\begin{sphinxVerbatim}[commandchars=\\\\\\\\\\\\{\\\\}]\\n@\\u0393\\\\PYGZbs{}\\u221e\\\\PYGZdl{}\\\\PYGZob{}\\\\PYGZcb{}\\n\\\\end{sphinxVerbatim}]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_markup.py::test_samp_role",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_templating.py::test_autosummary_class_template_overloading",
+     "group": "testroot=templating",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_templating.py::test_layout_overloading"
+    },
+    {
+     "test": "tests/test_util.py::test_progress_message",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util.py::test_status_iterator",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_docutils.py::test_SphinxTranslator",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_i18n.py::test_get_filename_for_language",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isattributedescriptor",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isbuiltin",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isclassmethod",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_iscoroutinefunction",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isdescriptor",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isfunction",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isgenericalias",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isproperty",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_isstaticmethod",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_inspect.py::test_signature_annotations_py38",
+     "group": "testroot=ext-autodoc",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_autodoc.py::test_autodoc"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_Exception",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_colored_logs",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_info_and_warning",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_info_location",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_logging_in_ParallelTasks",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_nonl_info_log",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_once_warning_log",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_output_with_unencodable_char",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_pending_warnings",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_prefixed_warnings",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_skip_warningiserror",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_suppress_logging",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_suppress_warnings",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_verbosity_filter",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_warning_location",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_logging.py::test_warningiserror",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[--id0]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-0sphinx-sphinx]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-Hello=\\u60a0\\u597d=\\u3053\\u3093\\u306b\\u3061\\u306f-Hello]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-\\u60a0\\u597d-id0]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-\\uff53\\uff50\\uff48\\uff49\\uff4e\\uff58-sphinx]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-_io.StringIO-io.StringIO]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-f\\xfcnf-funf]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-io.StringIO-io.StringIO]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-sphinx--sphinx]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[-sphinx.setup_command-sphinx.setup_command]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[term--term-0]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id[term-Sphinx-term-Sphinx]",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id_already_registered",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_nodes.py::test_make_id_sequential",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_rst.py::test_append_epilog",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_rst.py::test_prepend_prolog",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_rst.py::test_prepend_prolog_with_CR",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_util_rst.py::test_prepend_prolog_without_CR",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    }
+   ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
+   "case": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
    "case": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
    "not_shared": 0,
    "causes": {},
@@ -11051,6 +13322,378 @@
    "tests": []
   },
   {
+   "case": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
+   "not_shared": 16,
+   "causes": {
+    "read the documents itself, without running the changed code": 5,
+    "pickled-environment reuse (its build read no document; another test of the same test root did)": 11
+   },
+   "tests": [
+    {
+     "test": "tests/test_build.py::test_build_all[linkcheck]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[pseudoxml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[singlehtml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[text]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[xml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_build_single_pot",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_msgfmt",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_html.py::test_html_parallel",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_footnote",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_samp_with_variable",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_xrefs",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment.py::test_object_inventory",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items_quiet",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_viewcode.py::test_viewcode_epub_default",
+     "group": "testroot=ext-viewcode",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_viewcode.py::test_viewcode"
+    },
+    {
+     "test": "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+     "group": "testroot=ext-viewcode",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_ext_viewcode.py::test_viewcode"
+    }
+   ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
+   "case": "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5",
+   "not_shared": 13,
+   "causes": {
+    "pickled-environment reuse (its build read no document; another test of the same test root did)": 9,
+    "read the documents itself, without running the changed code": 1,
+    "no document read in its build, and no test of its test root read one either": 3
+   },
+   "tests": [
+    {
+     "test": "tests/test_build_gettext.py::test_build_single_pot",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_msgfmt",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_html.py::test_html_translator",
+     "group": "testroot=build-html-translator",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build_html.py::test_html_translator"
+    },
+    {
+     "test": "tests/test_build_html.py::test_option_reference_with_value",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_footnote",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_latex_table_custom_template_caseA",
+     "group": "testroot=latex-table",
+     "read_docs_itself": false,
+     "cause": "no document read in its build, and no test of its test root read one either",
+     "first_reader_of_root": null
+    },
+    {
+     "test": "tests/test_build_latex.py::test_latex_table_custom_template_caseB",
+     "group": "testroot=latex-table",
+     "read_docs_itself": false,
+     "cause": "no document read in its build, and no test of its test root read one either",
+     "first_reader_of_root": null
+    },
+    {
+     "test": "tests/test_build_latex.py::test_latex_table_with_booktabs_and_colorrows",
+     "group": "testroot=latex-table",
+     "read_docs_itself": false,
+     "cause": "no document read in its build, and no test of its test root read one either",
+     "first_reader_of_root": null
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_samp_with_variable",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_texinfo.py::test_texinfo_xrefs",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_environment.py::test_object_inventory",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items_quiet",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    }
+   ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+   "not_shared": 18,
+   "causes": {
+    "read the documents itself, without running the changed code": 7,
+    "pickled-environment reuse (its build read no document; another test of the same test root did)": 11
+   },
+   "tests": [
+    {
+     "test": "tests/test_build.py::test_build_all[linkcheck]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[pseudoxml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[singlehtml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[text]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build.py::test_build_all[xml]",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_build_single_pot",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_gettext.py::test_msgfmt",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_html.py::test_html_parallel",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_build_latex.py::test_footnote",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_domain_py_find_obj",
+     "group": "testroot=domain-py",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_domain_py.py::test_domain_py_xrefs"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_domain_py_objects",
+     "group": "testroot=domain-py",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_domain_py.py::test_domain_py_xrefs"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_domain_py_xrefs_abbreviations",
+     "group": "testroot=domain-py",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_domain_py.py::test_domain_py_xrefs"
+    },
+    {
+     "test": "tests/test_domain_py.py::test_resolve_xref_for_properties",
+     "group": "testroot=domain-py",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_domain_py.py::test_domain_py_xrefs"
+    },
+    {
+     "test": "tests/test_environment.py::test_object_inventory",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_multibyte_parameters",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_apidoc.py::test_simple",
+     "group": "testroot=root",
+     "read_docs_itself": true,
+     "cause": "read the documents itself, without running the changed code",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    },
+    {
+     "test": "tests/test_ext_coverage.py::test_show_missing_items_quiet",
+     "group": "testroot=root",
+     "read_docs_itself": false,
+     "cause": "pickled-environment reuse (its build read no document; another test of the same test root did)",
+     "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
+    }
+   ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
+  },
+  {
    "case": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
    "not_shared": 18,
    "causes": {
@@ -11185,6 +13828,12 @@
      "first_reader_of_root": "tests/test_build.py::test_build_all[dirhtml]"
     }
    ]
+  },
+  {
+   "case": "sphinx-doc__sphinx-9902::test/20240820_honeycomb",
+   "not_shared": 0,
+   "causes": {},
+   "tests": []
   }
  ]
 }
