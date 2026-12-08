@@ -1,6 +1,6 @@
 # Scoring: the original rule and the visible rule, every tool
 
-Written 2026-12-03 11:20Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
+Written 2026-12-08 02:34Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
 
 **(a) Original rule** (`rts.missed`): a failing test file (a file that fails to import or collect in the changed state) is caught when the tool's scored set, cut to the universe, holds a test of that file.
 
@@ -71,35 +71,37 @@ Each cell: breaking pairs with a missed failure / failing tests missed. Rows are
 | sphinx | testmon | 16 | 7 / 33 | 4 / 4 | 0 / 0 |
 | sphinx | NameRTS | 16 | 3 / 3 | 3 / 3 | 0 / 0 |
 | sphinx | EkstaP | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sphinx | TDAD | 9 | 7 / 591 | 7 / 591 | 7 / 589 |
-| xarray | ValueRTS (the row's version) | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | traditional | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | testmon | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | NameRTS | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | EkstaP | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | TDAD | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sphinx | TDAD | 16 | 11 / 703 | 11 / 703 | 10 / 699 |
+| xarray | ValueRTS (the row's version) | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
+| xarray | traditional | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
+| xarray | testmon | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
+| xarray | NameRTS | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
+| xarray | EkstaP | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
+| xarray | TDAD | 3 | 3 / 86 | 3 / 86 (2 not yet re-scored) | 3 / 86 (2 not yet re-scored) |
 | dask | ValueRTS (the row's version) | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | traditional | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | testmon | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | NameRTS | 6 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | EkstaP | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | TDAD | 7 | 5 / 25 | 5 / 25 | 5 / 25 |
-| sqlalchemy | ValueRTS (the row's version) | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | traditional | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | testmon | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | TDAD | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | ValueRTS (the row's version) | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | traditional | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | testmon | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | NameRTS | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | EkstaP | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | TDAD | 2 | 2 / 4 | 2 / 4 | 2 / 4 |
 
 Total, B1 scenario S:
 
 | Tool | Breaking pairs | (a) original | (b) visible | (c) visible, order-dependent excluded |
 |---|---|---|---|---|
-| ValueRTS (the row's version) | 107 | 3 / 3 | 3 / 3 | 0 / 0 |
+| ValueRTS (the row's version) | 112 | 3 / 3 | 3 / 3 (2 not yet re-scored) | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 28 | 0 / 0 | 0 / 0 | 0 / 0 |
-| traditional | 107 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 107 | 23 / 49 | 12 / 12 | 8 / 8 |
-| NameRTS | 106 | 20 / 37 | 20 / 37 | 17 / 34 |
-| EkstaP | 107 | 7 / 8 | 7 / 8 | 7 / 8 |
-| TDAD | 83 | 69 / 876 | 69 / 876 | 69 / 874 |
+| traditional | 112 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 |
+| testmon | 112 | 23 / 49 | 12 / 12 (2 not yet re-scored) | 8 / 8 |
+| NameRTS | 110 | 20 / 37 | 20 / 37 (2 not yet re-scored) | 17 / 34 |
+| EkstaP | 111 | 7 / 8 | 7 / 8 (2 not yet re-scored) | 7 / 8 |
+| TDAD | 95 | 78 / 1078 | 78 / 1078 (2 not yet re-scored) | 77 / 1074 |
 
 ### Scenario F
 
@@ -161,12 +163,12 @@ Total, B1 scenario S:
 | sphinx | NameRTS | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx | EkstaP | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx | TDAD | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | ValueRTS (the row's version) | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | traditional | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | testmon | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | NameRTS | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | EkstaP | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| xarray | TDAD | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | ValueRTS (the row's version) | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | traditional | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | testmon | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | NameRTS | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | EkstaP | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | TDAD | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | ValueRTS (the row's version) | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | traditional | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | testmon | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -176,19 +178,21 @@ Total, B1 scenario S:
 | sqlalchemy | ValueRTS (the row's version) | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sqlalchemy | traditional | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sqlalchemy | testmon | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | NameRTS | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | EkstaP | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sqlalchemy | TDAD | 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 Total, B1 scenario F:
 
 | Tool | Breaking pairs | (a) original | (b) visible | (c) visible, order-dependent excluded |
 |---|---|---|---|---|
-| ValueRTS (the row's version) | 17 | 0 / 0 | 0 / 0 | 0 / 0 |
+| ValueRTS (the row's version) | 18 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 6 | 0 / 0 | 0 / 0 | 0 / 0 |
-| traditional | 17 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 17 | 5 / 5 | 5 / 5 | 5 / 5 |
-| NameRTS | 17 | 6 / 35 | 6 / 35 | 6 / 35 |
-| EkstaP | 17 | 3 / 32 | 3 / 32 | 3 / 32 |
-| TDAD | 10 | 8 / 40 | 8 / 40 | 8 / 40 |
+| traditional | 18 | 0 / 0 | 0 / 0 | 0 / 0 |
+| testmon | 18 | 5 / 5 | 5 / 5 | 5 / 5 |
+| NameRTS | 18 | 6 / 35 | 6 / 35 | 6 / 35 |
+| EkstaP | 18 | 3 / 32 | 3 / 32 | 3 / 32 |
+| TDAD | 11 | 8 / 40 | 8 / 40 | 8 / 40 |
 
 ## B1 redo
 
@@ -342,7 +346,7 @@ Total, B1 redo scenario F:
 | sphinx-doc__sphinx | TDAD | 80 | 47 / 101 | 47 / 101 | 47 / 101 |
 | pytest-dev__pytest | ValueRTS (the row's version) | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | pytest-dev__pytest | traditional | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
-| pytest-dev__pytest | testmon | 6 | 0 / 0 | 0 / 0 | 0 / 0 |
+| pytest-dev__pytest | testmon | 6 | 1 / 1 | 1 / 1 | 1 / 1 |
 | pytest-dev__pytest | EkstaP | 7 | 3 / 5 | 3 / 5 | 3 / 5 |
 | pytest-dev__pytest | TDAD | 7 | 5 / 22 | 5 / 22 | 5 / 22 |
 
@@ -353,7 +357,7 @@ Total, B1b scenario R:
 | ValueRTS (the row's version) | 150 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
 | traditional | 150 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 149 | 7 / 10 | 1 / 1 | 1 / 1 |
+| testmon | 149 | 8 / 11 | 2 / 2 | 2 / 2 |
 | NameRTS | 110 | 7 / 13 | 7 / 13 | 7 / 13 |
 | EkstaP | 150 | 4 / 6 | 4 / 6 | 4 / 6 |
 | TDAD | 150 | 100 / 274 | 100 / 274 | 100 / 274 |
@@ -429,4 +433,3 @@ Per group and tool, over the counted rows: file-level failures the original rule
 | B1b redo | NameRTS | 6 | 0 | 1 | 5 | pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py |
 | B1b redo | TDAD | 10 | 0 | 9 | 1 | pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py |
 
-(2026-12-05) The four B1b testmon lines above (pylint-dev__pylint and the B1b totals, main table and all rows) were updated after testmon's B1b pylint re-scoring with `-m ""` (TESTMON_DEACTIVATED.md); the rest is as written on 2026-12-03, because a full rewrite now would take in the B1 xarray and sqlalchemy rows still being written.
