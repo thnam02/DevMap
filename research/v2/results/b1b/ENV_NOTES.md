@@ -764,3 +764,46 @@ When: the waiter was restarted at 2026-12-08T20:05:31Z. It started worker 1 at 2
 13,054 MB at the third check, beside B1 sqlalchemy (not finished), B1 xarray and B3 worker 0 (on sympy-21313). The
 two workers take different instances and different SWE environments (claims and environment locks, as before). Rows
 from worker 1 carry its unit and cap in `timing_note_beside`.
+
+## Held-out urllib3: its generated _version.py in every tree (2026-12-09, user)
+
+What: `src/urllib3/_version.py`, which urllib3's own build writes (hatch-vcs's `version-file`, set in pyproject.toml's
+`[tool.hatch.build.hooks.vcs]`), is put into every tree each held-out urllib3 pair makes at its parent. That covers the
+plain run, ValueRTS's map, testmon, NameRTS, EkstaP and TDAD, on both sides of the pair, scenarios S and F.
+`heldout_b1.py gen urllib3` makes one file per pair parent:
+- urllib3's own build hook, `hatchling build -t wheel --hooks-only`, runs in a scratch clone at the parent
+  (`heldout/urllib3/vgen-tree`; the version comes from that commit's history and tags);
+- the build packages are those pyproject's build-system names: hatchling 1.33.0, hatch-vcs 0.5.0, setuptools-scm 10.3.4
+  and vcs-versioning 2.6.0. They were installed into `heldout/urllib3/vgen-venv` from uv's cache, offline, with
+  `--exclude-newer 2026-12-01`, the probe's date;
+- the files are kept in `heldout/urllib3/generated/<parent>/` (index.json: hash and version per parent).
+The 50 files are 50 different versions, one per parent (for example `2.8.1.dev40` at rank 0's parent 01f386e3fa31).
+`heldout_b1.py` copies the parent's file byte for byte into each tree that `pipeline.make_tree` makes at the parent.
+`b1.KEEP_ON_CLEAN` keeps it through `to_parent`. It is put back after scenario F's `nrbench.put_current`, whose clean
+has no keep list. A tree made at any commit without a stored file, such as a pair's child commit, is refused.
+The file is untracked and ignored by git (urllib3's .gitignore), so no tracked file is edited. No urllib3 pair changes
+that path: `gen` checks each pair's diff and stops if one does.
+
+Why: `urllib3/__init__.py` imports `._version`, so a plain checkout does not import. All three check pairs of
+2026-12-08 gave no outcomes (exit 4, `ModuleNotFoundError: No module named 'urllib3._version'`, twice each), and no tool
+ran (CHECKS_URLLIB3.md of 18:05Z). The selection probe (heldout_select.py) passed "installs and collects" because it
+installs the project editable (`uv pip install -e .`, newest commit, then again at the oldest). That install builds the
+project, and the hatch-vcs hook writes the file into the checkout. The probe's file at d9f9b0ad5b99 (2.8.1.dev41) is byte
+for byte the one `gen`'s hook writes at that commit.
+
+The same file on both sides: the file is made at the parent only and never at the child. Every tree of the pair, and
+both sides of it, has that one file, which `generated_files` in each row records (hash, trees at the parent that hold it
+at the pair's end, and any that differ). A dry run on rank 0's pair (scratch work folder, no network) showed:
+- the identical file after make_tree, scenario S, to_parent, scenario F, reset and to_parent again;
+- collect-only at the parent and on the changed side: 3,037 tests each, exit 0;
+- a tree at the child commit refused.
+
+When: made on 2026-12-08 (UTC) while no urllib3 job ran (the lane stopped at 18:05Z). This was before any tool ran on
+urllib3: the three check pairs stopped at the plain run, before the recording. Their three skip rows were moved aside
+before the checks were rerun.
+
+s3transfer and fsspec, checked the same day: s3transfer sets `__version__` in its `__init__.py` (setuptools, no
+generated file). fsspec has the same kind of file (`fsspec/_version.py`, hatch-vcs), but at all 50 pairs, parent and
+child, its `__init__` falls back to `__version__ = "unknown"` on ImportError. No commit tracks the file, and no test
+reads fsspec's own version (`fsspec.fuse` imports `__version__`, which the fallback provides). So both import and collect
+without a generated file, and nothing was changed for them.
