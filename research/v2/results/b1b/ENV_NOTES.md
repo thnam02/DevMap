@@ -686,3 +686,38 @@ colour-stripped copy of that). On this instance that log is 1.69 GB (NameBDP_tre
 in the same process but is not what grew. Before the read, the instance's set-up peaked at 1.77 GB (plain run and
 ValueRTS recording) and 4.87 GB (NameRTS's set-up, unit memory with page cache; b3_memwatch.b3.log). The 10 GB cap
 stays; worker 0 is stopped (overnight/b3.memkill.b3) until the user replies.
+
+## b1.tool_run_interrupted reads each log line by line; the held-out lane keeps the earlier b1.py (2026-12-08, user)
+
+What: from commit dd7d46e, `b1.tool_run_interrupted` (whether NameRTS's or EkstaP's own pytest run stopped at
+collection, ended without a pytest summary, or lost a pytest-xdist worker) reads each tool run log line by line, with
+the same patterns and the same decisions. Before, it read the whole log into memory, which took B3's harness process
+over its 10 GB cap on sympy 1.9, where NameRTS's run log is 1.69 GB. B1 sqlalchemy uses the new function from its pair
+39 on (pair 38 started at 11:41:33Z with the earlier file and keeps it in memory), and B3 from worker 0's restart at
+12:50Z (sympy-22005). The earlier file is kept as research/v2/b1.py.bak-20261208 until two sqlalchemy pairs have
+finished cleanly with the new one.
+
+The held-out lane does not take the change and runs the earlier b1.py. That lane never loads the development copy of
+b1.py: boto3 runs from ~/devmap-v251-6de5486 (b1.py of 2026-12-05), and packaging, urllib3, s3transfer and fsspec run
+from the lane's own worktree ~/devmap-v251-heldout (b1.py of 2026-12-06). Each project runs as one process that
+imports b1.py once at its start. The lane's harness stays fixed after its first project, so the new function is not
+copied into either worktree (user, 2026-12-08).
+
+Why this does not affect results: the equivalence test (research/v2/tri_equiv.py, ae817cd; output
+results/tri_equiv/full.json, 858fffd) ran the earlier and the new function on every stored tool run log. That is
+11,136 logs (B1 all projects, B1b, B3, held-out), with every tree each log names, and 20 synthetic logs for the cases
+the stored logs may lack, such as a summary whose "(...)" spans lines, "\r" line breaks and colour codes. It made
+11,369 comparisons with 0 differences: 10,846 "ran", 418 "stopped at collection", 85 "did not run". For the two
+1.69 GB sympy logs, the earlier function's result was taken from grep, which searched the same patterns line by line
+(valid because the files have no "\r" and no summary line with an open "("). Both agree with the new function: the
+tool ran. So the two versions give the same decision on every log, and the held-out rows would be the same under
+either. The held-out logs are small: the largest of the 27 stored is 20.8 MB, and the lane's cap is 3.5 GB at
+1 worker and 5 GB above that.
+
+Stop rule (user, 2026-12-08): if a held-out harness process (heldout_b1.py, or a b1.py worker it starts) is ever
+killed for memory, the lane stops and the user is told. lanes/heldout_memstop.sh (tmux heldoutmemstop, in
+resume_all.sh) follows the kernel log. It touches b1-stop-<p> so that the project's workers stop at their next pair
+boundary, after which heldout_lane.sh pauses the lane (heldout.paused, restarted by hand). It writes
+overnight/heldout.memkill and a "HELDOUT STOP" line. A tool's or the plain run's own process killed for memory is not
+this; b1.py records those as before. A dry run with stubbed inputs passed: a killed pytest process did not stop the
+lane; a killed harness process did.
