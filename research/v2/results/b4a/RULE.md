@@ -101,3 +101,58 @@ For each class:
 - **What each row shows.** The case id, the repository, the agent, the class with its reason, and the session excerpt
   after E: each action and up to 1,500 characters of its output, at most 12,000 characters per case.
 - **Labels.** Two empty label columns, one per reader, to be filled with one of the five class names.
+
+## Addendum, 2026-12-08 (added after the first results)
+Written on 2026-12-08 at about 10:15Z, after REPORT.md (22a4e9d) had shown the first results, at the user's request.
+Nothing above changes: the five classes, their order and the main figure are the same. The addendum adds a split of
+one class, three other ways of counting the main figure, and how the unclear cases are reported.
+
+### A1. The class "no test after the last edit", split three ways
+Every action after E is given one kind:
+- **test**: it holds a test command (Extraction 3);
+- **own code**: no test command, and it runs a file the agent created (an own script, or a runner on the agent's own
+  test files only) or Python given inline (`python -c`, `python - <<...`);
+- **write**: a shell command that only writes files (`cat`/`echo`/`printf` into a file, `sed -i`, `tee`, `mv`,
+  `cp`), with every target readable; nothing is run;
+- **other**: any other shell command (lint, build, install, git, `ls`, `grep`, `cat`, `rm`, ...);
+- editor calls, viewing and navigation tools (`open`, `goto`, `scroll_*`, `search_*`, `find_file`, `view`), the
+  submission (`submit`, `exit_*`, or the `echo ..._FINAL_OUTPUT && git add -A && git diff --cached` that ends a
+  mini-swe-agent session) and empty actions run nothing.
+
+A case of the class falls in the first of these that holds:
+1. **ran only code the agent wrote**: at least one action after E is own code. Other commands may also have run; the
+   report gives how many cases of this subclass also ran an "other" command.
+2. **ran other commands, no project test**: no own code, and at least one "other" command.
+3. **ran nothing after it**: anything else, which means editor calls, writes, viewing or navigation, and the
+   submission only.
+
+### A2. The main figure counted three more ways
+A **project test** is a test command whose targets are not only files the agent created (it is not `own_tests_only`).
+The main figure is the share of cases with no test command after E.
+- **(a) Trivial last edits ignored.** If E changes 3 lines or fewer and only removes or comments out code, E is
+  ignored and the previous edit to a non-test source file becomes E; this is repeated while the new E is such an edit.
+  The case is then classified again by the rules above with that E. If no edit is left, the case is unclear.
+  - "Changes 3 lines or fewer, only removes or comments out" means that at most 3 old lines are removed or replaced,
+    and every line the edit adds is blank or a comment.
+  - It can be read from `edit N:M` (M-N+1 lines replaced, by the new text), `str_replace` (old and new strings
+    compared by lines), `edit_file_by_replace` (to_replace and new_content), `sed -i 'N[,M]d'` (a single sed in the
+    command), and `apply_patch`/`git apply`/`patch` hunks (`-` and `+` lines).
+  - An edit whose size cannot be read this way is not trivial.
+- **(b) No project test after any source edit.** No project test after the first edit to a non-test source file of
+  the session. Cases with no located edit are left out.
+- **(c) Never ran a project test.** No project test anywhere in the session.
+
+### A3. Unclear cases
+They are reported in groups by cause:
+- **session has no command log**: the session cannot be read as a log of commands, for example a localization and
+  repair record or a list of high-level actions;
+- **no source edit located**: E cannot be located;
+- **other causes**: the other unclear rules of the main classes, each named.
+
+The percentages of every table are over the cases that are not unclear, and each table states how many it leaves out.
+
+### A4. Agents and repositories
+"By agent" means by submission (one SWE-bench leaderboard entry, a directory of `swe-bench-submissions`). The report
+also gives the number of distinct agent frameworks, read from the submission name: the same framework with
+different models or versions is one framework (every `sweagent` submission is SWE-agent, every `mini-v*` one is
+mini-swe-agent, the two `epam-ai-run` ones are one).
