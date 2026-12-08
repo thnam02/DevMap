@@ -247,7 +247,15 @@ def run_instance(x: dict, i: int) -> dict:
         if err:
             return {"status": "skip", "why": f"{OLD_BUILD_WHY}; without install: {err}", **inst}
     t = time.time()
-    base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
+    try:
+        base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
+    except subprocess.TimeoutExpired:
+        if not PL.CFG.get("noslow"):
+            raise
+        # (user, 2026-12-08) sympy: a plain run (without the slow-marked tests) over the suite limit: not runnable
+        # within the suite limit; B1b counts not-runnable instances as skipped, with the cause (as NOT_RUNNABLE)
+        return {"status": "skip", "why": noslow.NOT_RUNNABLE_WHY.format(limit=run_limit()),
+                "not_runnable": "suite limit", **inst}
     base_s = round(time.time() - t, 1)
     if not base:
         tail = PL.LAST_NO_OUTCOMES[0] or {}   # (2026-12-02) the plain run's exit status and last 50 lines
