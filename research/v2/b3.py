@@ -420,6 +420,12 @@ def configure(repo, version, py):
                       "test_dirs": targets[0], "pythonpath": b1b.SRC_LAYOUT.get(repo, []), "pytest_args": [],
                       "before_test": "", "nr_repo": repo.split("__", 1)[1], "pip": []}
     PL.use(name)
+    # (user, 2026-12-08) B1's TDAD skip (pipeline.TDAD_SKIP, keyed on B1's project name, e.g. "sympy") applies under B3's
+    # project name too, so TDAD's index is not attempted where B1 recorded it as not completing (sympy: its test linking
+    # ran out of memory, over 23 GB); b1.prepare_assets then records B1's reason as TDAD's error
+    short = repo.split("__", 1)[1]
+    if short in PL.TDAD_SKIP:
+        PL.TDAD_SKIP[name] = PL.TDAD_SKIP[short]
     noslow.apply(repo)   # (user, 2026-12-08) sympy: its suite without the slow-marked tests, for every run (noslow.py)
     PL.PY = py
     b1._FP = None
