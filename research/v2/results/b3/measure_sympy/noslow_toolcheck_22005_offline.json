@@ -1,0 +1,107 @@
+{
+ "instance": "sympy__sympy-22005",
+ "repo": "sympy__sympy",
+ "version": "1.9",
+ "at": "2026-12-08T16:32:29Z",
+ "slow_marked": 182,
+ "slow_collect_rc": 0,
+ "plain": 10125,
+ "plain_collected": 10358,
+ "files_failing_to_collect": 0,
+ "tolerance": 0,
+ "tools": {
+  "plain run": {
+   "tests": 10125,
+   "compared_with": "plain run, tests ran (10125)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "base_outcomes.json (outcomes plugin)",
+   "ok": true
+  },
+  "plain run, collected": {
+   "tests": 10358,
+   "compared_with": "plain run, tests collected (10358)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "base_outcomes.json + .skips (skipped at set-up)",
+   "ok": true
+  },
+  "ValueRTS": {
+   "tests": 10125,
+   "compared_with": "plain run, tests ran (10125)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "covmap.json (the map's test entries)",
+   "ok": true
+  },
+  "testmon": {
+   "tests": 10358,
+   "compared_with": "plain run, tests collected (10358)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "testmondata (test_execution.test_name, less the tests it lists without a duration, a failure or a result: deselected)",
+   "deselected": 182,
+   "deselected_not_slow": 0,
+   "deselected_examples": [
+    "sympy/assumptions/tests/test_query.py::test_known_facts_consistent",
+    "sympy/combinatorics/tests/test_coset_table.py::test_coset_enumeration",
+    "sympy/combinatorics/tests/test_fp_groups.py::test_order",
+    "sympy/combinatorics/tests/test_perm_groups.py::test_presentation",
+    "sympy/concrete/tests/test_sums_products.py::test_evalf_euler_maclaurin"
+   ],
+   "ok": true
+  },
+  "NameRTS": {
+   "tests": 10358,
+   "compared_with": "plain run, tests collected (10358)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "its own pytest processes (plug/runlist.py)",
+   "processes": 1,
+   "deselected": 182,
+   "deselected_not_slow": 0,
+   "collect_only_processes": 1,
+   "collect_only_tests": 0,
+   "collect_only_slow_found": 0,
+   "ok": true
+  },
+  "EkstaP": {
+   "tests": 10358,
+   "compared_with": "plain run, tests collected (10358)",
+   "diff_vs_plain": 0,
+   "not_in_plain": 0,
+   "plain_not_in_tool": 0,
+   "slow_found": 0,
+   "slow_examples": [],
+   "source": "its own pytest processes (plug/runlist.py)",
+   "processes": 1,
+   "deselected": 182,
+   "deselected_not_slow": 0,
+   "collect_only_processes": 1,
+   "collect_only_tests": 0,
+   "collect_only_slow_found": 0,
+   "ok": true
+  },
+  "TDAD": {
+   "ok": true,
+   "note": "runs no tests (static index)"
+  }
+ },
+ "ok": true,
+ "check_s": 70.0
+}
