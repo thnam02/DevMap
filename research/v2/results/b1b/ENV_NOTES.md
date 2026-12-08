@@ -676,3 +676,13 @@ When: set on 2026-12-08 while no sympy job ran (B3 worker 0 killed at 10:11:50Z,
 The two set-ups that did not finish are logged in overnight.log, not as case kills: their in-progress files were
 moved to `overnight/b3.inprogress-stale/` so that the restart takes SYMPY_ORDER from its first instance
 (sympy-22005), in order.
+
+Correction (2026-12-08 12:20Z): the cause given above for the 4 GB kill is wrong. At 10 GB, sympy-22005's set-up was
+killed again at 12:06:42Z, 7 s after NameRTS's set-up ended, as at 4 GB (6 s after it). The kernel's report names
+b3.py itself, anonymous RSS 10.46 GB. What b3.py does in those seconds is `b1.tool_run_interrupted`, which reads
+NameRTS's own run log whole into memory (`open(f).read()`, then a copy from the `xargs ... pytest` line on and a
+colour-stripped copy of that). On this instance that log is 1.69 GB (NameBDP_trees_*.log; B1's sympy logs were
+103 MB). NameRTS's dependencies.json is read before that step ends and is not the cause. The map (covmap.json) is held
+in the same process but is not what grew. Before the read, the instance's set-up peaked at 1.77 GB (plain run and
+ValueRTS recording) and 4.87 GB (NameRTS's set-up, unit memory with page cache; b3_memwatch.b3.log). The 10 GB cap
+stays; worker 0 is stopped (overnight/b3.memkill.b3) until the user replies.
