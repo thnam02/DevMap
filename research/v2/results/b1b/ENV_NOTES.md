@@ -721,3 +721,14 @@ boundary, after which heldout_lane.sh pauses the lane (heldout.paused, restarted
 overnight/heldout.memkill and a "HELDOUT STOP" line. A tool's or the plain run's own process killed for memory is not
 this; b1.py records those as before. A dry run with stubbed inputs passed: a killed pytest process did not stop the
 lane; a killed harness process did.
+
+## NameRTS's run log on sympy 1.8 to 1.12: about 1.7 GB (2026-12-08)
+
+On sympy 1.9, NameRTS's own run log (nr-logs/NameBDP_trees_*.log) is 1.69 GB; on B1's sympy checkout (2025) it was
+103 MB. About 1.59 GB (94%) of it is NameRTS's INFO-level dump of Python bytecode for sympy's Rubi integration rules
+(sympy/integrals/rubi: constraints.py with 2,060 CustomConstraint calls, and 19 rule files of about 4 MB). Its most
+repeated lines are instruction lines such as `CALL:1;` and `LOAD_NAME:'CustomConstraint';`. It is not a warning
+repeated per test. The Rubi rules are in sympy 1.8 to 1.12 (the B3 nscheck trees) and not in 1.13, nor in B1's
+checkout. So 1.8, 1.10, 1.11 and 1.12 are expected to give logs of about the same size, but only 1.9 was measured.
+The log size affected only the harness's reading of it (see "b1.tool_run_interrupted reads each log line by line"
+above). NameRTS and its options were not changed.
