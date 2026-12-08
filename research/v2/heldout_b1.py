@@ -54,10 +54,12 @@ run on the main slice later reuses nothing (no map, no tree) from the checks.
   <b1-venv>/bin/python research/v2/heldout_b1.py PROJECT [N] [--workers W]    b1.py's run, rows in results/heldout/b1
   <b1-venv>/bin/python research/v2/heldout_b1.py nochange PROJECT             gaps_eval's no-change check (check mode)
   python research/v2/heldout_b1.py checks-write PROJECT        results/heldout/CHECKS_<PROJECT>.md
+  python research/v2/heldout_b1.py gen PROJECT                 the files its build generates, per pair parent (GENERATED)
 Run from the v2.5.1 worktree (~/devmap-v251-6de5486), as every B1 run on v2.5.1."""
 from __future__ import annotations
 
 import configparser
+import glob
 import json
 import os
 import subprocess
@@ -79,6 +81,78 @@ TDAD_DEPS = ["neo4j==6.4.1", "pydantic-settings==2.16.3", "networkx==3.5"]
 SIX = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad"]
 # (2026-12-06, user) projects whose suite and tools run online; every other held-out project runs offline
 ONLINE = {"networkx"}
+# (user, 2026-12-09) files a project's own build writes into its tree, which its import needs: untracked and ignored by
+# git, so a plain checkout lacks them. urllib3: src/urllib3/_version.py (hatch-vcs's version-file; urllib3/__init__.py
+# imports it), which the selection probe's editable install wrote and the B1 trees lacked (every check pair: exit 4,
+# "No module named 'urllib3._version'"). An environment setting to make the project collect, for every tool: `gen`
+# makes the file once per pair at its parent with the project's own build hook (`hatchling build -t wheel --hooks-only`
+# in a scratch clone at the parent; build packages from pyproject's build-system, from uv's cache offline, at FIXED) and
+# keeps it in <HW>/<p>/generated/<parent>/; every tree the pair makes at the parent (PL.make_tree: the plain run, the map,
+# testmon, NameRTS, EkstaP, TDAD) gets that file byte for byte; b1.KEEP_ON_CLEAN keeps it through to_parent, and it is
+# put back after scenario F's put_current (whose clean has no keep list), so both sides of the pair and every tool's
+# runs have the identical file. No tracked file is edited. Each row carries
+# generated_files (its hash, and the trees at the parent that hold it at the pair's end).
+GENERATED = {"urllib3": {"files": ["src/urllib3/_version.py"],
+                         "build": ["hatchling>=1.27.0,<2", "hatch-vcs>=0.4.0,<0.6.0", "setuptools-scm>=8,<11"],
+                         "hook": ["hatchling", "build", "-t", "wheel", "--hooks-only"]}}
+
+
+def _sha(f):
+    import hashlib
+    return hashlib.sha256(open(f, "rb").read()).hexdigest()
+
+
+def gen(name):
+    """(user, 2026-12-09) GENERATED's files for every pair parent of `name` (selection.json's pairs), from the
+    project's own build hook at the parent; <HW>/<name>/generated/<parent>/<file> and generated/index.json. Stops if
+    a pair changes a generated path (the file would then not be the same on both sides)."""
+    import shutil
+    g = GENERATED.get(name)
+    if not g:
+        sys.exit(f"heldout_b1 gen: {name} has no generated files")
+    H = os.path.join(HW, name)
+    V, T, repo = os.path.join(H, "vgen-venv"), os.path.join(H, "vgen-tree"), os.path.join(H, "repo")
+    uv = os.environ.get("HELDOUT_UV") or shutil.which("uv") or os.path.expanduser("~/.local/bin/uv")
+    vpy = os.path.join(V, "bin", "python")
+    if not os.path.exists(vpy):
+        subprocess.run([uv, "venv", "-q", "-p", "3.12", V], check=True)
+    subprocess.run([uv, "pip", "install", "-q", "--offline", "--python", vpy, "--exclude-newer", FIXED, *g["build"]],
+                   check=True)
+    frz = subprocess.run([uv, "pip", "freeze", "--python", vpy], capture_output=True, text=True).stdout.split()
+    if not os.path.isdir(os.path.join(T, ".git")):
+        subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", repo, T], check=True)
+
+    def git(*a):
+        return subprocess.run(["git", "-C", T, *a], capture_output=True, text=True, check=True).stdout
+
+    idx = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "project": name, "files": g["files"],
+           "hook": " ".join(g["hook"]), "build_packages": frz, "exclude_newer": FIXED, "parents": {}}
+    for pr in _sel()[name]["pairs"]:
+        par, c = pr["parent"], pr["commit"]
+        touched = sorted(set(git("diff", "--name-only", "--no-renames", par, c).split()) & set(g["files"]))
+        if touched:
+            sys.exit(f"heldout_b1 gen: pair {c[:12]} changes {touched}: the file would differ between its two sides")
+        git("checkout", "-q", "-f", par)
+        git("clean", "-fdqx")
+        r = subprocess.run([os.path.join(V, "bin", g["hook"][0]), *g["hook"][1:]], cwd=T, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f"heldout_b1 gen: the build hook failed at {par[:12]}: {(r.stdout + r.stderr)[-500:]}")
+        out = {}
+        for f in g["files"]:
+            src, dst = os.path.join(T, f), os.path.join(H, "generated", par, f)
+            if not os.path.isfile(src):
+                sys.exit(f"heldout_b1 gen: the build hook wrote no {f} at {par[:12]}")
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst + ".new", "wb").write(open(src, "rb").read())
+            os.replace(dst + ".new", dst)
+            out[f] = {"sha256": _sha(dst), "first_line_with_version": next(
+                (l.strip() for l in open(dst) if l.startswith("__version__ =")), None)}
+        idx["parents"][par] = {"commit": c, "rank": len(idx["parents"]), "files": out}
+        print(par[:12], c[:12], {f: v["first_line_with_version"] for f, v in out.items()}, flush=True)
+    p = os.path.join(H, "generated", "index.json")
+    open(p + ".new", "w").write(json.dumps(idx, indent=1))
+    os.replace(p + ".new", p)
+    print(f"heldout_b1 gen: {name}: {len(idx['parents'])} parents, files {g['files']}, index {p}")
 NETNS = ["unshare", "-rn", "sh", "-c", 'ip link set lo up && exec "$@"', "sh"]   # = heldout_select.py _run_suite
 # (2026-12-06, user) from packaging on: the loopback as on the host (`localhost.` resolves; unroutable addresses time out)
 NETNS_HOSTS = os.path.join(HW, "netns-hosts")
@@ -320,6 +394,71 @@ def register():
             return _testmon_args(tree) + (["-p", "outcomes"] if rec[0] else [])
 
         PL.testmon, PL.env, PL._testmon_args = testmon, env, _testmon_args_rec
+    # (user, 2026-12-09) GENERATED: every tree made at a pair's parent gets the project's generated files of that parent
+    # (made beforehand by `gen`; none is made here), kept through to_parent by b1.KEEP_ON_CLEAN (a path that does not
+    # exist is a no-op for the other projects)
+    for g in GENERATED.values():
+        for f in g["files"]:
+            if f not in b1.KEEP_ON_CLEAN:
+                b1.KEEP_ON_CLEAN.append(f)
+    def put_generated(d, commit):
+        g = GENERATED.get(PL.REPO)
+        if not g:
+            return
+        for f in g["files"]:
+            src = os.path.join(HW, PL.REPO, "generated", commit, f)
+            if not os.path.isfile(src):   # only a pair's parent has one: never a file of another commit
+                raise RuntimeError(f"heldout_b1: no generated {f} for {commit[:12]} (heldout_b1.py gen {PL.REPO})")
+            dst, data = os.path.join(d, f), open(src, "rb").read()
+            if not (os.path.isfile(dst) and open(dst, "rb").read() == data):
+                open(dst + ".new", "wb").write(data)
+                os.replace(dst + ".new", dst)
+
+    orig_make_tree = PL.make_tree
+
+    def make_tree(tname, commit):
+        d = orig_make_tree(tname, commit)
+        if GENERATED.get(PL.REPO):
+            put_generated(d, PL.git(d, "rev-parse", "HEAD").strip())
+        return d
+
+    PL.make_tree = make_tree
+    # scenario F's put_current (nrbench) cleans with -x and no keep list: the parent's file is put back after it, so the
+    # changed side keeps the parent's file
+    orig_put_current = b1.NB.put_current
+
+    def put_current(tree, parent, current):
+        out = orig_put_current(tree, parent, current)
+        put_generated(tree, parent)
+        return out
+
+    b1.NB.put_current = put_current
+    orig_run_g = b1.run_pair
+
+    def run_pair_g(p, c, info, i):
+        r = orig_run_g(p, c, info, i)
+        g = GENERATED.get(PL.REPO)
+        if g and isinstance(r, dict):
+            files = {}
+            for f in g["files"]:
+                src = os.path.join(HW, PL.REPO, "generated", p, f)
+                sha = _sha(src) if os.path.isfile(src) else None
+                same, differ = [], []
+                for t in sorted(glob.glob(os.path.join(PL.WORK, "trees", "*"))):
+                    try:
+                        if PL.git(t, "rev-parse", "HEAD").strip() != p:
+                            continue
+                    except Exception:  # noqa: BLE001
+                        continue
+                    tf = os.path.join(t, f)
+                    (same if sha and os.path.isfile(tf) and _sha(tf) == sha else differ).append(os.path.basename(t))
+                files[f] = {"sha256": sha, "trees_at_parent_identical": same, "trees_at_parent_differing": differ}
+            r["generated_files"] = {"files": files, "made": "once per pair at the parent by the project's own build "
+                                    "hook (heldout_b1.py gen); the identical file on both sides and for every tool; "
+                                    "untracked, no tracked file edited (user, 2026-12-09)"}
+        return r
+
+    b1.run_pair = run_pair_g
     b1.__file__ = os.path.abspath(__file__)   # b1.main_project starts its extra workers through this file
     return b1
 
@@ -479,6 +618,8 @@ def main():
         return env(a[1])
     if a[0] == "checks-write":
         return checks_write(a[1])
+    if a[0] == "gen":
+        return gen(a[1])
     if a[0] == "testmon-verify":
         return testmon_verify(a[1])
     if a[0] == "config":
