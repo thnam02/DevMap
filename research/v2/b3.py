@@ -1649,7 +1649,8 @@ def report():
     cf = collections.Counter(r.get("collect_failure") for r in ran if r.get("collect_failure"))
     lines = ["# B3: agent regressions (Proviso v2.5.1)", "",
              f"Rows: {len(rs)} of 449 cases. ok {len(ok)}; reproduced {len(ran)}, of which counted (inclusion rule) "
-             f"{len(rep)}; not reproduced {sum(1 for r in ok if not r.get('reproduced'))}; not runnable "
+             f"{len(rep)}; not reproduced {sum(1 for r in ok if not r.get('reproduced'))} (of which the suite timed out after "
+             f"the patch: {sum(1 for r in ok if (r.get('A') or {}).get('timeout'))}, user 2026-12-09); not runnable "
              f"{sum(1 for r in rs if r.get('status') == 'not_runnable')}; skip {sum(1 for r in rs if r.get('status') == 'skip')}; "
              f"error {sum(1 for r in rs if r.get('status') == 'error')}; harness (not results) "
              f"{sum(1 for r in rs if r.get('status') == 'harness')}; killed for memory (not results) {len(killed())}. "
