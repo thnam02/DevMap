@@ -60,6 +60,8 @@ Lane rules (user, 2026-12-06), applied between cases:
   - a kill for memory in another lane (memory.events oom_kill of b1, b1x, b1h, b1h-chk or a side unit) stops B3;
   - a case during which the kernel killed a process of B3's own unit for memory is never recorded as a result: it is
     logged in killed.jsonl and retried once, after the other cases; killed twice, it stays in killed.jsonl only;
+    in the sympy phase (user, 2026-12-08) such a kill (a step over the unit's 4 GB cap) stops that worker instead: no
+    retry, the cap is not raised, its claim on the instance is kept; a failed sympy tool check stops every worker;
   - overnight/b3.pause pauses between cases while it exists; overnight/b3.stop ends the run between cases.
 Lane rules (user, 2026-12-06, the lane's go):
   - order: every non-sympy case first, in the sample's stored order, grouped by instance (one set-up per instance);
@@ -199,6 +201,14 @@ def _mem_counters(cg):
 
 def _mem_delta(a, b):
     return {k: b[k] - a[k] for k in a} if a and b else None
+
+
+def _mem_events(cg):
+    """The unit's memory.events counters (max: times at MemoryMax; oom: OOM events; oom_kill: processes killed)."""
+    try:
+        return "memory.events " + ", ".join(l.strip() for l in open(os.path.join(cg, "memory.events")) if l.strip())
+    except (OSError, TypeError):
+        return "memory.events not readable"
 
 
 def _oom_count(cg):
@@ -1076,6 +1086,14 @@ def run(i=0):
                 if time.time() >= deadline:
                     swe_envlock.release()
                     return _cutoff(x, i)
+                # (user, 2026-12-08) the lock may come after a long wait: the lane rules again before the set-up (a
+                # quiet-window pause, overnight/b3.stop or the memory guard that came meanwhile)
+                if not guard.between_cases():
+                    swe_envlock.release()
+                    return 3
+                if time.time() >= deadline:
+                    swe_envlock.release()
+                    return _cutoff(x, i)
             else:
                 lk = _try_env(py)
                 if lk is None:   # another worker or process uses this environment: take the instance later
@@ -1106,6 +1124,12 @@ def run(i=0):
                     _write(os.path.join(OUT, "killed.jsonl"), {"id": c["id"], "instance": x["instance"],
                            "step": "instance set-up", "attempt": attempt, "kills": PL.oom_kills(since0)[:3],
                            "logged": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                if strict:   # (user, 2026-12-08) sympy: a step over the 4 GB cap stops this worker; the cap is not raised
+                    guard.stop(f"worker {i}: {x['instance']} went over the 4 GB cap (MemoryMax) during its set-up; "
+                               f"{_mem_events(cg)}; this worker stops (no retry; its claim on the instance is kept)")
+                    os.remove(inprog)
+                    swe_envlock.release()
+                    return 3
                 say(f"B3: {x['instance']} killed for memory during its set-up (attempt {attempt}); retried once later")
                 retry.append((x, cs))
                 os.remove(inprog)
@@ -1114,6 +1138,7 @@ def run(i=0):
                 continue
             if ctx.get("status") == "stop":   # (user, 2026-12-08) sympy's noslow tool check failed: no row, the lane stops
                 guard.stop(ctx["why"])
+                open(os.path.join(OV, "b3.stop"), "a").close()   # every worker, at its next case boundary
                 os.remove(inprog)
                 swe_envlock.release()
                 _unclaim(x["instance"])
@@ -1152,6 +1177,12 @@ def run(i=0):
                     _write(os.path.join(OUT, "killed.jsonl"), {"id": c["id"], "instance": x["instance"], "step": "case",
                            "attempt": attempt, "kills": PL.oom_kills(since)[:3], "steps": steps,
                            "logged": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                    if strict:   # (user, 2026-12-08) sympy: a step over the 4 GB cap stops this worker; cap not raised
+                        guard.stop(f"worker {i}: case {c['id']} went over the 4 GB cap (MemoryMax); {_mem_events(cg)}; "
+                                   f"this worker stops (no retry; its claim on the instance is kept)")
+                        os.remove(inprog)
+                        swe_envlock.release()
+                        return 3
                     say(f"B3: case {c['id']} killed for memory (attempt {attempt}); "
                         + ("retried once later" if attempt == 1 else "not retried again"))
                     if attempt == 1 and (x, cs) not in retry:
