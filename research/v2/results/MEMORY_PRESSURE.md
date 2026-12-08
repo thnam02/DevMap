@@ -1,6 +1,6 @@
 # Rows written under memory pressure
 
-Written 2026-12-08 06:41Z by `research/v2/mempressure.py` (user, 2026-12-06).
+Written 2026-12-08 07:42Z by `research/v2/mempressure.py` (user, 2026-12-06).
 
 Each new row's window gets its unit's change in swap-ins (`pswpin`), major faults and memory stall time (`memory.pressure`), sampled every 10 s (sidecar `results/mempressure/<lane>.jsonl`, keyed by row id). A row is **under memory pressure** when its full stall is above 1% of its window (stall time only; swap-ins and major faults are information, not a flag). Absolute times of flagged rows are reported apart below; shares computed from one plain run (% of tests, % of time) are kept for all rows. A unit running several workers gives each pair the whole unit's change over its window (unit_workers). Rows written before the watcher started have no entry.
 
@@ -10,7 +10,7 @@ B1 sqlalchemy's rows written before the watcher: see `results/b1/SQLALCHEMY_OOM.
 |---|---|---|---|---|---|
 | b1-sqlalchemy | 16 | 0 | 4 | 11325.2 / 1544.7 / 275.3 | - / - / - |
 | b1-xarray | 24 | 0 | 1 | 5140.3 / 590.7 / 1017.5 | - / - / - |
-| heldout | 42 | 0 | 3 | 4055.1 / 558.8 / 544.0 | - / - / - |
+| heldout | 43 | 0 | 3 | 4053.3 / 557.4 / 542.7 | - / - / - |
 | b3 | 260 | 1 | 3 | 143.3 / 90.5 / 72.5 | 5.9 / 3.6 / 8.0 |
 | b3-w1 | 49 | 0 | 1 | 135.3 / 90.4 / 137.8 | - / - / - |
 | b3-measure | 4 | 0 | 1 | 89.2 / 59.5 / 68.1 | - / - / - |
