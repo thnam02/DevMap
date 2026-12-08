@@ -42,7 +42,7 @@ Written by comparing `extract.jsonl` before addendum A5 (543cb80) with the rerun
 | `sympy__sympy-21379::verified/20251209_mini-v1.17.2_devstral-small-2512` | no test after the last edit | tested, none of the broken tests | step 104, `demonstrate_fix.py` | step 90, `sympy/polys/polyutils.py` | A5.1: the earlier E was a file the agent created (not at the base commit, not in the patch under the package) | 4 test command(s) after the last edit, none ran a broken test |
 
 Cases whose last edit moved but whose class did not change: 18.
-The five cases that became unclear with no source edit located (sphinx-9591 Llama-4-Scout, 9987, 9997, 10191, 10320,
+The six cases that became unclear with no source edit located (sphinx-9591 Llama-4-Scout, 9987, 9997, 10191, 10320,
 10353 claude3.5/gpt4o) submitted patches that change no file under `sphinx/`: their only edits were to `doc/conf.py`,
 `.rst` files and scratch files, besides the `setup.py`/`tox.ini` lines of the SWE environment's own set-up. Under A5.1
 and A5.2 no edit of theirs is a source edit, so E cannot be located (RULE.md, class 1).
