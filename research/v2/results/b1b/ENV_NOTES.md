@@ -732,3 +732,35 @@ repeated per test. The Rubi rules are in sympy 1.8 to 1.12 (the B3 nscheck trees
 checkout. So 1.8, 1.10, 1.11 and 1.12 are expected to give logs of about the same size, but only 1.9 was measured.
 The log size affected only the harness's reading of it (see "b1.tool_run_interrupted reads each log line by line"
 above). NameRTS and its options were not changed.
+
+## B3 sympy: the second worker judged by PSS, without waiting for sqlalchemy (2026-12-09, user)
+
+What: B3's second worker (unit b3-w1, CPU 9, the sympy cap of 10 GB from `overnight/b3.memmax.sympy`) now starts on
+two conditions (`lanes/b3_w1wait.py`).
+1. Twice the first sympy instance's peak fits under 12 GB. The peak is now the PSS peak of b3.py and its children
+   (`pss_peak_mb` over the set-up's `instance_steps` and the first case's `steps`). Before, it was the unit's cgroup
+   peak (`cgroup_peak_mb`), which counts page cache.
+2. MemAvailable is above 12 GB at three checks a minute apart.
+The condition "after B1 sqlalchemy has finished" (`overnight/sqla.done`) is dropped. The memory guard is unchanged:
+b3.py pauses a worker at a case boundary when MemAvailable falls below 5 GB, resumes it above 7 GB, and stops it after
+a pause of over 30 min. A memory kill stops that worker for good (`overnight/b3.memkill.b3-w1`).
+
+Why: on the old rule the waiter started nothing. sympy-22005 (1.9, the first instance, worker 0) peaked at
+**cgroup 6,212 MB** (EkstaP's set-up) and **PSS 3,933 MB** (NameRTS's set-up), and 2 x 6,212 MB is over 12 GB. The
+cgroup figure includes the page cache of a 142 MB map, a 35 MB testmon database and NameRTS's 1.7 GB run log. The
+kernel can drop that cache under pressure, so it is not memory two workers need at once. Other per-step peaks of
+that instance, PSS / cgroup in MB:
+
+| Step | PSS | cgroup |
+|---|---|---|
+| plain run | 928 | 953 |
+| ValueRTS recording | 1,680 | 1,827 |
+| NameRTS set-up | 3,933 | 5,229 |
+| EkstaP set-up | 3,347 | 6,212 |
+| case selections | 1,232 to 2,151 | 3,773 to 5,001 |
+| full run | 1,762 | 4,036 |
+
+When: the waiter was restarted at 2026-12-08T20:05:31Z. It started worker 1 at 20:07:26Z, with MemAvailable at
+13,054 MB at the third check, beside B1 sqlalchemy (not finished), B1 xarray and B3 worker 0 (on sympy-21313). The
+two workers take different instances and different SWE environments (claims and environment locks, as before). Rows
+from worker 1 carry its unit and cap in `timing_note_beside`.
