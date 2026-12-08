@@ -82,8 +82,8 @@ def run(inst, cpu, setting="full"):
     try:
         b3.STEPS = b3.STEPS or b3.Steps()
         b3.configure(REPO, ver, py)
-        if setting == "noslow":
-            PL.CFG["pytest_args"] = list(NOSLOW)
+        # b3.configure sets sympy's noslow setting since 2026-12-08 (noslow.py); "full" is the whole suite, as measured
+        PL.CFG["pytest_args"] = list(NOSLOW) if setting == "noslow" else []
         t0 = time.monotonic()
         tree, _, inst_info = b3.base_tree(x, f"m{cpu}")
         row["setup_s"] = round(time.monotonic() - t0, 1)
