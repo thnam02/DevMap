@@ -832,19 +832,53 @@ def extract_one(c, insts):
 
 
 def excerpt(rec, st, limit=12000, per=1500):
+    """The session after the last edit for the readers: each step with its command (to 800 characters) and up to `per`
+    characters of its output. When the steps do not fit in `limit` characters, the first steps (up to half of it) and
+    the last steps (up to the other half) are kept, with every step between them that runs a test command, and each run
+    of left-out steps is replaced by a marker. (User 2026-12-09, after the second blind reading: a test run after a
+    flat cut at `limit` characters was hidden from the readers. The sheet changes, the rule does not.)"""
     E = (rec.get("last_edit") or {}).get("step")
     ks = range(E + 1, len(st)) if E is not None else range(max(0, len(st) - 12), len(st))
-    out = []
+    T = {a["step"] for a in rec.get("after") or [] if a.get("test_commands")}
     if E is None:
-        out.append("[no last edit located: the session's last 12 steps]")
+        out = ["[no last edit located: the session's last 12 steps]"]
     else:
-        out.append(f"[last edit: step {E}, {rec['last_edit']['kind']} {rec['last_edit']['file']}]")
+        out = [f"[last edit: step {E}, {rec['last_edit']['kind']} {rec['last_edit']['file']}]"]
+    blocks = []
     for k in ks:
         o = st[k]["obs"] or ""
-        out.append(f"--- step {k}" + (f" ({st[k]['t']})" if st[k]["t"] else "") + f"\n$ {st[k]['cmd'][:800]}\n"
-                   + (o[:per] + (f"\n[... {len(o) - per} more characters]" if len(o) > per else "")))
-    s = "\n".join(out)
-    return s if len(s) <= limit else s[:limit] + f"\n[... cut at {limit} characters]"
+        blocks.append((k, f"--- step {k}" + (f" ({st[k]['t']})" if st[k]["t"] else "") + f"\n$ {st[k]['cmd'][:800]}\n"
+                       + (o[:per] + (f"\n[... {len(o) - per} more characters]" if len(o) > per else ""))))
+    keep = {k for k, _ in blocks}
+    if len("\n".join([out[0]] + [b for _, b in blocks])) > limit:
+        keep, n = set(), 0
+        for k, b in blocks:                       # the first steps
+            if n + len(b) + 1 > limit // 2:
+                break
+            keep.add(k)
+            n += len(b) + 1
+        n = 0
+        for k, b in reversed(blocks):             # the last steps
+            if k in keep or n + len(b) + 1 > limit // 2:
+                break
+            keep.add(k)
+            n += len(b) + 1
+        keep |= T                                 # every test command, wherever it is
+    gap = []
+
+    def flush():
+        if gap:
+            out.append(f"[... {len(gap)} step(s) left out here (step {gap[0]}" + (f" to {gap[-1]}" if len(gap) > 1 else "")
+                       + "): none of them runs a test command; every step that does is shown ...]")
+            gap.clear()
+    for k, b in blocks:
+        if k in keep:
+            flush()
+            out.append(b)
+        else:
+            gap.append(k)
+    flush()
+    return "\n".join(out)
 
 
 def do_extract():
@@ -1248,9 +1282,11 @@ def main():
     if a in ("extract", "all"):
         recs = do_extract()
     else:
-        recs = [json.loads(l) for l in open(os.path.join(OUT, "extract.jsonl"))] if a == "report" else None
+        recs = [json.loads(l) for l in open(os.path.join(OUT, "extract.jsonl"))] if a in ("report", "sheet") else None
     if a in ("report", "all"):
         report(recs)
+    if a == "sheet":            # the sheet and key alone, from the last extract's excerpts (REPORT.md unchanged)
+        print(sheet(recs))
 
 
 if __name__ == "__main__":
