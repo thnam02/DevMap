@@ -1,43 +1,31 @@
 sheet_row,case_id,label_rule,rule_reason,unclear_group,why_in_sample
-1,pylint-dev__pylint-4398::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: test_fail_on.py),,random (seed 20261208)
-2,sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: final_verification.py, verify_fix.py)",,random (seed 20261208)
-3,sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: final_test.py, reproduce_error.py, test_fix.py)",,random (seed 20261208)
-4,mwaskom__seaborn-3190::lite/20240829_Isoform,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
-5,sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022,unclear,the session cannot be read: not JSON (Expecting value: line 1 column 1 (char 0)),session has no command log,every unclear case
-6,sympy__sympy-23413::verified/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-7,sympy__sympy-21930::verified/20241212_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: no steps in it,session has no command log,every unclear case
-8,pydata__xarray-6744::verified/20251201_mini-v1.17.1_glm-4.6,no test after the last edit,"no test command after the last edit (own scripts run: reproduce_issue.py, test_comprehensive.py, test_edge_cases_fixed.py)",,random (seed 20261208)
-9,sympy__sympy-22773::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-10,sphinx-doc__sphinx-9931::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-11,pydata__xarray-6599::verified/20250228_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: a nested attempts format (epam) this parser does not read,session has no command log,every unclear case
-12,sympy__sympy-23534::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
-13,sphinx-doc__sphinx-9698::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
-14,sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano,unclear,no edit to a non-test source file could be located (1 shell command(s) write files whose target cannot be read),no source edit located,every unclear case
-15,sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: no steps in it,session has no command log,every unclear case
-16,sympy__sympy-22914::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,no test after the last edit,no test command after the last edit (own scripts run: test_min_max.py),,random (seed 20261208)
-17,sphinx-doc__sphinx-11192::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-18,sphinx-doc__sphinx-11109::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-19,sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-20,sympy__sympy-24213::lite/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-21,sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-22,sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-23,pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-24,sphinx-doc__sphinx-10457::test/20251027_salesforce_SAGE,"ran a broken test, outcome not visible",48 broken test(s) ran; no output shows them failing (48 output(s) not visible),,random (seed 20261208)
-25,pydata__xarray-4759::test/20251027_salesforce_SAGE,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-26,sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,no test after the last edit,no test command after the last edit (own scripts run: reproduce_issue.py),,random (seed 20261208)
-27,sympy__sympy-21101::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-28,sympy__sympy-21596::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
-29,sphinx-doc__sphinx-9591::test/20240728_sweagent_gpt4o,unclear,no edit to a non-test source file could be located,no source edit located,every unclear case
-30,sympy__sympy-21171::lite/20240829_Isoform,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
-31,sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-32,pydata__xarray-4939::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit (own scripts run: reproduce_error.py),,random (seed 20261208)
-33,sympy__sympy-21432::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-34,mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o,no test after the last edit,"no test command after the last edit (own scripts run: ../scripts/heatmap_test.py, ../scripts/heatmap_test_execution.py, ../scripts/heatmap_test_final.py, ../scripts/heatmap_t)",,random (seed 20261208)
-35,pydata__xarray-5126::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-36,pallets__flask-4992::lite/20240808_RepoGraph_gpt4o,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
-37,sphinx-doc__sphinx-10067::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: render_conf.py),,random (seed 20261208)
-38,pydata__xarray-6798::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
-39,sympy__sympy-22080::verified/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-40,sphinx-doc__sphinx-11489::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
-41,sphinx-doc__sphinx-10492::test/20240728_sweagent_gpt4o,ran a broken test and saw it fail,step 7: 1 broken test(s) shown failing: tests/test_config.py::test_conf_py_language_none,,random (seed 20261208)
-42,pydata__xarray-7112::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+1,sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+2,sympy__sympy-23117::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,"random (seed 20261210), not in the first sheet"
+3,pallets__flask-4575::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: minimal_test.py, simple_test.py, test_redirect.py)",,"random (seed 20261210), not in the first sheet"
+4,sympy__sympy-21101::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: reproduce_issue.py, test_edge_cases.py, verify_fix.py)",,"random (seed 20261210), not in the first sheet"
+5,mwaskom__seaborn-3216::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,"random (seed 20261210), not in the first sheet"
+6,sphinx-doc__sphinx-11109::test/20240728_sweagent_gpt4o,no test after the last edit,"no test command after the last edit (own scripts run: minimal_test.py, mock_test.py, test_annotation.py)",,"random (seed 20261210), not in the first sheet"
+7,pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,no test after the last edit,no test command after the last edit (own scripts run: test_stack_dtype.py),,"random (seed 20261210), not in the first sheet"
+8,sphinx-doc__sphinx-10021::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+9,sphinx-doc__sphinx-9999::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+10,pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.5-flash,no test after the last edit,no test command after the last edit (own scripts run: reproduce_issue.py),,"random (seed 20261210), not in the first sheet"
+11,pydata__xarray-4879::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+12,pydata__xarray-6386::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+13,sphinx-doc__sphinx-11503::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+14,sphinx-doc__sphinx-10137::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: reproduce_issue.py, test_extlinks_edge_cases.py)",,"random (seed 20261210), not in the first sheet"
+15,sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6,"tested, none of the broken tests","2 test command(s) after the last edit, none ran a broken test",,"random (seed 20261210), not in the first sheet"
+16,sphinx-doc__sphinx-11316::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+17,sympy__sympy-24370::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+18,sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+19,sphinx-doc__sphinx-9547::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit (own scripts run: comprehensive_test.py),,"random (seed 20261210), not in the first sheet"
+20,pydata__xarray-6889::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+21,sympy__sympy-23296::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit (own scripts run: reproduce_issue.py),,"random (seed 20261210), not in the first sheet"
+22,sphinx-doc__sphinx-10451::test/20251027_salesforce_SAGE,"ran a broken test, outcome not visible",3 broken test(s) ran; no output shows them failing (15 output(s) not visible),,"random (seed 20261210), not in the first sheet"
+23,sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+24,sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
+25,sphinx-doc__sphinx-9658::verified/20250511_sweagent_lm_32b,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,"random (seed 20261210), not in the first sheet"
+26,sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,no test after the last edit,no test command after the last edit (own scripts run: test.py),,"random (seed 20261210), not in the first sheet"
+27,pylint-dev__pylint-5175::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: test_google_regex.py, test_numpy_docstring.py, test_numpy_regex.py)",,"random (seed 20261210), not in the first sheet"
+28,pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: reproduce_issue.py, test_edge_cases.py)",,"random (seed 20261210), not in the first sheet"
+29,pydata__xarray-4966::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,no test after the last edit,no test command after the last edit (own scripts run: test_unsigned_attribute.py),,"random (seed 20261210), not in the first sheet"
+30,sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,"random (seed 20261210), not in the first sheet"
