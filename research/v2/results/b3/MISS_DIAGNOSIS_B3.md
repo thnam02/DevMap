@@ -1,7 +1,38 @@
 # B3: cases where ValueRTS did not select every broken test
 
-Written 2026-12-07 10:49Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+Written 2026-12-08 02:03Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
 
+
+## Update (2026-12-08): 10 more sphinx cases, by-cause line over all 17
+
+Ten more B3 cases where ValueRTS did not select every broken test came in on 2026-12-07/08, all sphinx and all counted
+(section H). With them, 17 cases: 16 sphinx (1,715 missed tests) and pylint-6358 (2).
+
+**By cause, all 1,715 sphinx missed tests:**
+- **Shared-build reuse: 1,226.**
+  - 1,103 are marked `shared_result` (the 409 of the first six cases and 694 new).
+  - 123 reuse a test root's built environment without the mark (79 and 44).
+- **Cross-file state: 7.** These tests pass alone and with their own file after the patch and fail only in the
+  full session:
+  - lingma-7b's 2 apidoc tests (section F);
+  - Co-PatcheR's 2 apidoc tests (the same mechanism, not run again);
+  - 3 `test_markup.py` tests in lingma-72b (mechanism not traced).
+- **Name lookup: 482.**
+  - gpt-4o's 3 `*_warnings` tests (section G).
+  - 478 in lingma-72b: an import-time `NameError` (section H). Its patch adds a parameter annotated `Config` to
+    `augment_descriptions_with_types` in `sphinx/ext/autodoc/typehints.py`, which never imports `Config`. So the module
+    fails to import, and every app that loads `sphinx.ext.autodoc` fails in its setup.
+  - glm-4.5's `test_html_translator` (section H): `SeeAlso` changed its base class and gained its own `run`.
+- **Unexplained: 0.**
+
+**Every test whose own record holds a function the patch really changes was selected**, in all 17 cases. In 3 new
+cases the diagnosis's list of changed functions also names a function that only a hunk's context lines touch:
+- lingma-72b `typehints.setup`;
+- artemis `Documenter.add_directive_header`;
+- sweagent `ModuleDocumenter.__init__`.
+
+ValueRTS correctly did not count those as changed. This is a limit of the diagnosis script's hunk-to-function mapping,
+not of the tool. Its "holders" line counts them.
 
 ## Summary (2026-12-07)
 
@@ -365,6 +396,84 @@ alone at the base were not checked). Both patches change `sphinx/directives/code
   - Traditional misses the same 27. testmon, NameRTS and EkstaP miss none. TDAD misses 17: 16 of these (the 13 marked
     and the 3 warnings tests) and `test_ext_viewcode.py::test_local_source_files`.
 
+**H. Ten more sphinx cases (2026-12-08).** All counted. Read-only from the rows, the saved maps and the base trees
+(`b3_missdiag.py write`, `sphinx_shared.py`). Two cases also had a small run: the missed tests run once on the patched
+tree (`b3_missdiag.py run`, 2026-12-08 01:55-01:57Z, CPU 9, while no B3 sphinx case ran). That was lingma-72b and
+glm-4.5, the two cases with misses the saved data could not explain.
+
+The table gives, per case, the broken tests each tool missed (ValueRTS / traditional / testmon / NameRTS / EkstaP),
+then ValueRTS's misses by cause:
+- *marked*: shared build, `shared_result`;
+- *unmarked*: shared build, test-root reuse;
+- *cross-file*: state left by another test file;
+- *name*: name lookup.
+
+| Case | Broken | Missed: V / trad / testmon / NR / EkstaP | Marked | Unmarked | Cross-file | Name | Unexplained |
+|---|---|---|---|---|---|---|---|
+| sphinx-10435 mini-v1.7.0 gpt-5-nano | 81 | 27 / 27 / 27 / 0 / 0 | 27 | 0 | 0 | 0 | 0 |
+| sphinx-10449 lingma-swe-gpt-72b | 600 | 481 / 485 / 0 / 5 / 0 | 0 | 0 | 3 | 478 | 0 |
+| sphinx-10449 artemis | 119 | 2 / 2 / 2 / 0 / 0 | 2 | 0 | 0 | 0 | 0 |
+| sphinx-10451 marscode | 147 | 2 / 2 / 2 / 17 / 0 | 2 | 0 | 0 | 0 | 0 |
+| sphinx-10807 sweagent claude3.5 | 286 | 193 / 0 / 0 / 3 / 0 | 177 | 16 | 0 | 0 | 0 |
+| sphinx-10807 autocoderover-v2.0 | 150 | 1 / 0 / 0 / 0 / 0 | 1 | 0 | 0 | 0 | 0 |
+| sphinx-11510 mini-v1.9.1 glm-4.5 | 225 | 198 / 0 / 0 / 0 / 0 | 185 | 12 | 0 | 1 | 0 |
+| sphinx-9591 patchpilot Co-PatcheR | 208 | 196 / 196 / 198 / 7 / 0 | 178 | 16 | 2 | 0 | 0 |
+| sphinx-9591 mini-v1.0.0 o3 | 24 | 1 / 1 / 1 / 0 / 0 | 1 | 0 | 0 | 0 | 0 |
+| sphinx-9902 honeycomb | 163 | 121 / 121 / 0 / 0 / 0 | 121 | 0 | 0 | 0 | 0 |
+| **all 10** | 2,003 | 1,222 / 834 / 230 / 32 / 0 | 694 | 44 | 5 | 479 | 0 |
+
+**lingma-72b: an import-time name error, not shared builds.**
+- 478 of its 481 missed tests fail with `NameError: name 'Config' is not defined`, 462 of them already in setup.
+- The patch changes the signature of `augment_descriptions_with_types` to `config: Config`. `typehints.py` imports
+  `Config` nowhere and has no postponed annotations, so the `def` raises when the module is imported.
+- `sphinx.ext.autodoc` loads `sphinx.ext.autodoc.typehints` as an extension. Every app whose `conf.py` or test marker
+  loads autodoc therefore fails when it is created, whether it would build or reuse a build.
+- The 177 marked shared_result tests among them fail for this reason, not because of shared builds, so they are
+  counted under name lookup here. The 7 apidoc tests fail the same way, for the same reason.
+- **Why ValueRTS did not see it.**
+  - The row has `changed_functions` 2 and `import_state_changed` 0, and ValueRTS did not run the full suite.
+  - The function-edit rule selected every test whose record holds `ClassDocumenter.add_content` (118),
+    `ClassDocumenter.document_members` (113) or `augment_descriptions_with_types` (4).
+  - The import-state comparison found no changed value. A module that no longer imports is not a value it compares,
+    and no existing rule as written selects on it.
+  - Traditional misses 485, because its import-time rule does not fire on a signature change. testmon misses none,
+    because it fingerprints the `def` line's block.
+- **The other 3** (`test_markup.py::test_inline[verify-...glossary...]`, `test_inline[verify-::...]`,
+  `test_inline_for_unicode_latex_engine[verify-::...]`) pass when only the missed tests run and pass with their whole
+  file. They fail only in the full session, so they are cross-file state. Which earlier file leaves the state was not
+  traced.
+
+**glm-4.5: shared builds, plus one name lookup.**
+- 192 of the 198 missed tests fail with `AttributeError: 'TabularColumns' object has no attribute
+  'parse_column_spec'`. The patch rewrites `TabularColumns.run`.
+- At the base, those tests reused a build that another test had read, so their records hold no `TabularColumns` code.
+  After the patch, the first build fails while reading, so nothing is cached and each later test reads, and fails, in
+  its own build.
+- 185 of them are marked shared_result. The 12 unmarked are 9 test-root reuses and 3 `latex-table` tests. For the
+  `latex-table` tests, the first reader of that directory is `test_latex_table_tabulars` (shared, 440 functions in its
+  record, selected), as cortexa's `test_latex_table_custom_template_caseA` in section C.
+- `test_build_html.py::test_html_translator` reads its documents itself and fails with `assert 9 == 10`
+  (`depart_with_node`).
+  - Its test root `build-html-translator` has a `.. seealso::`.
+  - At the base, `SeeAlso` is `class SeeAlso(BaseAdmonition)` with only `node_class`, so its `run` is docutils' and
+    the record holds no project function of `SeeAlso`.
+  - The patch makes it a `SphinxDirective` with its own `run`, which builds a different node.
+  - So the test depends on which `run` attribute lookup finds on the class, not on a function it ran. A changed base
+    class or a newly defined method is not a value the import-state comparison compares (section A), and no rule as
+    written applies.
+
+**The other 8 cases.**
+- gpt-5-nano, artemis, marscode, autocoderover, o3 and honeycomb: every missed test is a shared_result test of a
+  build that another, selected test made.
+- sweagent and Co-PatcheR have 16 unmarked reuses each: 11 through their own test root, and 5 `test_build_all[...]`
+  partial reuses (the `nonascii_srcdir` copy, as lingma-7b's in section C).
+- Co-PatcheR's 2 apidoc tests change `PyProperty` (here `handle_signature`), as in lingma-7b. They are counted as the
+  section F mechanism (`autodoc_target` left in `sys.modules`) without a new run.
+- The failure messages of these 8 cases were not captured. They are counted by structure: the marks, the test root
+  and the first reader of each directory in the saved map.
+- In sweagent the patch also changes `ModuleDocumenter`'s class body (`option_spec`) and adds an `add_content`. So
+  traditional runs the full suite and misses none, and testmon misses none.
+
 ## Cases
 
 | Case | Counted | Broken | ValueRTS missed | Same tests missed by: traditional / testmon / NameRTS / EkstaP / TDAD |
@@ -372,10 +481,20 @@ alone at the base were not checked). Both patches change `sphinx/directives/code
 | pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | no | 51 | 2 | 2 / 2 / 0 / 0 / 2 |
 | sphinx-doc__sphinx-10323::verified/20250112_ugaiforge | yes | 2 | 1 | 1 / 1 / 0 / 0 / 1 |
 | sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | yes | 49 | 27 | 27 / 0 / 0 / 0 / 16 |
+| sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano | yes | 81 | 27 | 27 / 27 / 0 / 0 / 27 |
+| sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b | yes | 600 | 481 | 481 / 0 / 5 / 0 / 460 |
+| sphinx-doc__sphinx-10449::verified/20241120_artemis_agent | yes | 119 | 2 | 2 / 2 / 0 / 0 / 2 |
+| sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev | yes | 147 | 2 | 2 / 2 / 0 / 0 / 2 |
 | sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | yes | 17 | 4 | 0 / 0 / 0 / 0 / 4 |
 | sphinx-doc__sphinx-10673::verified/20250410_cortexa | yes | 279 | 244 | 244 / 244 / 2 / 0 / 190 |
 | sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | yes | 35 | 21 | 21 / 21 / 0 / 0 / 18 |
+| sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet | yes | 286 | 193 | 0 / 0 / 1 / 0 / 185 |
+| sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 | yes | 150 | 1 | 0 / 0 / 0 / 0 / 1 |
+| sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5 | yes | 225 | 198 | 0 / 0 / 0 / 0 / 196 |
+| sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR | yes | 208 | 196 | 196 / 194 / 3 / 0 / 192 |
+| sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16 | yes | 24 | 1 | 1 / 1 / 0 / 0 / 1 |
 | sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b | yes | 209 | 196 | 196 / 194 / 3 / 0 / 192 |
+| sphinx-doc__sphinx-9902::test/20240820_honeycomb | yes | 163 | 121 | 121 / 0 / 0 / 0 / 121 |
 
 ### Broken tests each tool missed, and how many of them are shared-build tests
 
@@ -386,10 +505,20 @@ Each cell: missed / of which shared-build (sphinx `@pytest.mark.test_params(shar
 | pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o | 51 | 2 / 0 | 2 / 0 | 3 / 0 | 1 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10323::verified/20250112_ugaiforge | 2 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | 49 | 27 / 13 | 27 / 13 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano | 81 | 27 / 27 | 27 / 27 | 27 / 27 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b | 600 | 481 / 177 | 485 / 177 | 0 / 0 | 5 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10449::verified/20241120_artemis_agent | 119 | 2 / 2 | 2 / 2 | 2 / 2 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev | 147 | 2 / 2 | 2 / 2 | 2 / 2 | 17 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 | 17 | 4 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20250410_cortexa | 279 | 244 / 192 | 244 / 192 | 248 / 192 | 3 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 | 35 | 21 / 21 | 21 / 21 | 21 / 21 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet | 286 | 193 / 177 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 | 150 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5 | 225 | 198 / 185 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR | 208 | 196 / 178 | 196 / 178 | 198 / 178 | 7 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16 | 24 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 0 | 0 / 0 |
 | sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b | 209 | 196 / 178 | 196 / 178 | 198 / 178 | 7 / 0 | 0 / 0 |
+| sphinx-doc__sphinx-9902::test/20240820_honeycomb | 163 | 121 / 121 | 121 / 121 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 ### How exposed sphinx is: tests that build in a reused directory, per version
 
@@ -397,16 +526,17 @@ Per sphinx version of B3 and B1b (one line per version; the instances' saved map
 
 | Kind | Version | Instances | Tests | App (share) | Shared build (share) |
 |---|---|---|---|---|---|
-| B3 | 4.2 | 1 | 1675 | 1274 (76%) | 484 (29%) |
-| B3 | 4.3 | 6 | 1681-1686 | 1280-1283 (76%) | 484 (29%) |
-| B3 | 4.4 | 2 | 1743-1747 | 1309-1313 (75%) | 484 (28%) |
-| B3 | 5.0 | 4 | 1747-1761 | 1313-1323 (75%) | 484-485 (28%) |
-| B3 | 5.1 | 2 | 1758-1769 | 1321-1328 (75%) | 485 (27%-28%) |
-| B3 | 5.2 | 1 | 1816 | 1342 (74%) | 485 (27%) |
-| B3 | 6.2 | 1 | 1822 | 1357 (74%) | 485 (27%) |
-| B3 | 7.1 | 1 | 1858 | 1407 (76%) | 485 (26%) |
-| B3 | 7.2 | 2 | 1951-2028 | 1484-1502 (74%-76%) | 485 (24%-25%) |
-| B3 | all | 20 | 35285 | 26597 (75%) | 9690 (27%) |
+| B3 | 4.2 | 3 | 1675-1677 | 1274-1276 (76%) | 484 (29%) |
+| B3 | 4.3 | 9 | 1681-1688 | 1280-1285 (76%) | 484 (29%) |
+| B3 | 4.4 | 7 | 1735-1747 | 1302-1313 (75%) | 484 (28%) |
+| B3 | 5.0 | 14 | 1743-1767 | 1309-1326 (75%) | 467-485 (27%-28%) |
+| B3 | 5.1 | 5 | 1758-1769 | 1321-1328 (75%) | 485 (27%-28%) |
+| B3 | 5.2 | 4 | 1813-1817 | 1339-1343 (74%) | 485 (27%) |
+| B3 | 5.3 | 1 | 1820 | 1346 (74%) | 485 (27%) |
+| B3 | 6.2 | 3 | 1822-1827 | 1353-1359 (74%-75%) | 485 (27%) |
+| B3 | 7.1 | 5 | 1856-1890 | 1405-1439 (76%) | 485 (26%) |
+| B3 | 7.2 | 5 | 1892-2028 | 1436-1502 (74%-76%) | 485 (24%-26%) |
+| B3 | all | 56 | 99501 | 74861 (75%) | 27120 (27%) |
 | B1b | 3.5 | 18 | 1580-1610 | 1192-1220 (75%-76%) | 481-484 (30%) |
 | B1b | 4.0 | 5 | 1478-1598 | 1119-1210 (75%-76%) | 481 (30%-33%) |
 | B1b | 4.2 | 3 | 1675-1677 | 1274-1276 (76%) | 484 (29%) |
@@ -675,6 +805,325 @@ index 000000000..9a46a978f
 - **The missed tests alone after the patch** (only the missed tests run): not run 27.
 - **File alone at the base:** not checked yet 27 ("fails alone" = order-dependent).
 - **Reruns:** after the patch, failed 3 of 3: 27 tests; at the base, failed 0 of 3: 27 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano
+
+- **Case.** sphinx-doc__sphinx-10435, submission `20250807_mini-v1.7.0_gpt-5-nano`; counted. 81 broken tests; ValueRTS selected 350 of 1747 and missed 27.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/transforms/post_transforms/code.py:70 HighlightLanguageVisitor.visit_literal_block`, `sphinx/transforms/post_transforms/code.py:107 TrimDoctestFlagsTransform.is_pyconsole`, `sphinx/writers/html.py:444 HTMLTranslator.visit_literal_block`, `sphinx/writers/html.py:502 HTMLTranslator.visit_literal`, `sphinx/writers/html.py:706 HTMLTranslator.visit_Text`, `sphinx/writers/html5.py:403 HTML5Translator.visit_literal_block`, `sphinx/writers/html5.py:461 HTML5Translator.visit_literal`, `sphinx/writers/html5.py:650 HTML5Translator.visit_Text`, `sphinx/writers/latex.py:587 LaTeXTranslator.visit_title`, `sphinx/writers/latex.py:800 LaTeXTranslator.depart_seealso`, `sphinx/writers/latex.py:803 LaTeXTranslator.visit_rubric`, `sphinx/writers/latex.py:942 LaTeXTranslator.visit_entry`, `sphinx/writers/latex.py:1512 LaTeXTranslator.visit_raw`, `sphinx/writers/latex.py:1635 LaTeXTranslator.depart_literal_strong`, `sphinx/writers/latex.py:1638 LaTeXTranslator.visit_abbreviation`, `sphinx/writers/latex.py:1695 LaTeXTranslator.visit_literal`, `sphinx/writers/latex.py:1746 LaTeXTranslator.depart_captioned_literal_block`, `sphinx/writers/latex.py:1749 LaTeXTranslator.visit_literal_block`, `sphinx/writers/latex.py:1885 LaTeXTranslator.depart_option_list_item`, `sphinx/writers/latex.py:1888 LaTeXTranslator.visit_option_string`, `sphinx/writers/latex.py:1980 LaTeXTranslator.encode_uri`, `sphinx/writers/latex.py:1989 LaTeXTranslator.visit_Text`, `sphinx/writers/latex.py:1993 LaTeXTranslator.depart_Text`, `sphinx/writers/latex.py:2009 LaTeXTranslator.visit_math`, `sphinx/writers/latex.py:2016 LaTeXTranslator.visit_math_block`, `sphinx/writers/manpage.py:237 ManualPageTranslator.visit_rubric`, `sphinx/writers/manpage.py:293 ManualPageTranslator.visit_reference`, `sphinx/writers/manpage.py:412 ManualPageTranslator.visit_title`, `sphinx/writers/manpage.py:432 ManualPageTranslator.visit_raw`, `sphinx/writers/manpage.py:437 ManualPageTranslator.visit_meta`, `sphinx/writers/texinfo.py:210 TexinfoTranslator.init_settings`, `sphinx/writers/texinfo.py:552 TexinfoTranslator.depart_document`, `sphinx/writers/texinfo.py:556 TexinfoTranslator.visit_Text`, `sphinx/writers/texinfo.py:625 TexinfoTranslator.depart_title`, `sphinx/writers/texinfo.py:628 TexinfoTranslator.visit_rubric`, `sphinx/writers/texinfo.py:677 TexinfoTranslator.visit_reference`, `sphinx/writers/texinfo.py:743 TexinfoTranslator.visit_number_reference`, `sphinx/writers/texinfo.py:748 TexinfoTranslator.visit_title_reference`, `sphinx/writers/texinfo.py:848 TexinfoTranslator.depart_collected_footnote`, `sphinx/writers/texinfo.py:852 TexinfoTranslator.visit_footnote_reference`, `sphinx/writers/texinfo.py:1167 TexinfoTranslator.visit_raw`, `sphinx/writers/texinfo.py:1173 TexinfoTranslator.visit_figure`, `sphinx/writers/texinfo.py:1254 TexinfoTranslator.visit_system_message`, `sphinx/writers/texinfo.py:1260 TexinfoTranslator.visit_comment`, `sphinx/writers/texinfo.py:1341 TexinfoTranslator.depart_start_of_file`, `sphinx/writers/texinfo.py:1345 TexinfoTranslator.visit_centered`, `sphinx/writers/texinfo.py:1466 TexinfoTranslator.visit_desc_parameter`, `sphinx/writers/texinfo.py:1483 TexinfoTranslator.visit_desc_annotation`, `sphinx/writers/texinfo.py:1502 TexinfoTranslator.depart_inline`, `sphinx/writers/texinfo.py:1505 TexinfoTranslator.visit_abbreviation`, `sphinx/writers/texinfo.py:1544 TexinfoTranslator.depart_pending_xref`, `sphinx/writers/texinfo.py:1547 TexinfoTranslator.visit_math`, `sphinx/writers/texinfo.py:1551 TexinfoTranslator.visit_math_block`, `sphinx/writers/text.py:486 TextTranslator.visit_title`, `sphinx/writers/text.py:603 TextTranslator.visit_desc_parameter`, `sphinx/writers/text.py:611 TextTranslator.visit_desc_optional`, `sphinx/writers/text.py:1110 TextTranslator.depart_superscript`, `sphinx/writers/text.py:1113 TextTranslator.visit_footnote_reference`, `sphinx/writers/text.py:1117 TextTranslator.visit_citation_reference`, `sphinx/writers/text.py:1121 TextTranslator.visit_Text`, `sphinx/writers/text.py:1124 TextTranslator.depart_Text`, `sphinx/writers/text.py:1153 TextTranslator.visit_system_message`, `sphinx/writers/text.py:1166 TextTranslator.visit_raw`.
+
+```diff
+diff --git a/sphinx/transforms/post_transforms/code.py b/sphinx/transforms/post_transforms/code.py
+index 3c3f54328..3b8ee17ae 100644
+--- a/sphinx/transforms/post_transforms/code.py
++++ b/sphinx/transforms/post_transforms/code.py
+@@ -73,7 +73,7 @@ class HighlightLanguageVisitor(nodes.NodeVisitor):
+             node['language'] = setting.language
+             node['force'] = setting.force
+         if 'linenos' not in node:
+-            lines = node.astext().count('\n')
++            lines = node.astext().strip().count('\n')
+             node['linenos'] = (lines >= setting.lineno_threshold - 1)
+ 
+ 
+@@ -105,7 +105,7 @@ class TrimDoctestFlagsTransform(SphinxTransform):
+ 
+     @staticmethod
+     def is_pyconsole(node: nodes.literal_block) -> bool:
+-        if node.rawsource != node.astext():
++        if node.rawsource != node.astext().strip():
+             return False  # skip parsed-literal node
+ 
+         language = node.get('language')
+diff --git a/sphinx/writers/html.py b/sphinx/writers/html.py
+index b0d442aef..aa972b48b 100644
+--- a/sphinx/writers/html.py
++++ b/sphinx/writers/html.py
+@@ -442,7 +442,7 @@ class HTMLTranslator(SphinxTranslator, BaseTranslator):
+ 
+     # overwritten
+     def visit_literal_block(self, node: Element) -> None:
+-        if node.rawsource != node.astext():
++        if node.rawsource != node.astext().strip():
+             # most probably a parsed-literal block -- don't highlight
+             return super().visit_literal_block(node)
+ 
+@@ -513,7 +513,7 @@ class HTMLTranslator(SphinxTranslator, BaseTranslator):
+ 
+         opts = self.config.highlight_options.get(lang, {})
+         highlighted = self.highlighter.highlight_block(
+-            node.astext(), lang, opts=opts, location=node, nowrap=True)
++            node.astext().strip(), lang, opts=opts, location=node, nowrap=True)
+         starttag = self.starttag(
+             node,
+             "code",
+@@ -704,7 +704,7 @@ class HTMLTranslator(SphinxTranslator, BaseTranslator):
+ 
+     # overwritten
+     def visit_Text(self, node: Text) -> None:
+-        text = node.astext()
++        text = node.astext().strip()
+         encoded = self.encode(text)
+         if self.protect_literal_text:
+             # moved here from base class's visit_literal to support
+diff --git a/sphinx/writers/html5.py b/sphinx/writers/html5.py
+index 9f33f5458..1a373990b 100644
+--- a/sphinx/writers/html5.py
++++ b/sphinx/writers/html5.py
+@@ -401,7 +401,7 @@ class HTML5Translator(SphinxTranslator, BaseTranslator):
+ 
+     # overwritten
+     def visit_literal_block(self, node: Element) -> None:
+-        if node.rawsource != node.astext():
++        if node.rawsource != node.astext().strip():
+             # most probably a parsed-literal block -- don't highlight
+             return super().visit_literal_block(node)
+ 
+@@ -472,7 +472,7 @@ class HTML5Translator(SphinxTranslator, BaseTranslator):
+ 
+         opts = self.config.highlight_options.get(lang, {})
+         highlighted = self.highlighter.highlight_block(
+-
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 19, `tests/test_intl.py` 8.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 27 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 19 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 4 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (6 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (7 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 27 of 27 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 19 of 27, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 336, of which ValueRTS selected 336 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 19 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 8 missed tests build in `shared_result=test_intl_basic`; tests of that directory whose record holds the change: 4 (selected 4): `tests/test_intl.py::test_html_meta`, `tests/test_intl.py::test_text_emit_warnings`, `tests/test_intl.py::test_text_references`.
+- **Other tools** (same missed tests / their own misses): traditional 27 / 27; testmon 27 / 27; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 27 / 69.
+- **The missed tests alone after the patch** (only the missed tests run): not run 27.
+- **File alone at the base:** not checked yet 27 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 27 tests; at the base, failed 0 of 3: 27 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b
+
+- **Case.** sphinx-doc__sphinx-10449, submission `20240918_lingma-agent_lingma-swe-gpt-72b`; counted. 600 broken tests; ValueRTS selected 126 of 1746 and missed 481.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/ext/autodoc/__init__.py:1755 ClassDocumenter.add_content`, `sphinx/ext/autodoc/__init__.py:1776 ClassDocumenter.document_members`, `sphinx/ext/autodoc/typehints.py:133 augment_descriptions_with_types`, `sphinx/ext/autodoc/typehints.py:182 setup`.
+
+```diff
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index e16ab8c..3edcbe5 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -1771,6 +1771,9 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+             except AttributeError:
+                 pass  # Invalid class object is passed.
+ 
++        node = nodes.field_list()
++        augment_descriptions_with_types(node, self.annotations, self.force_rtype, self.config)
++        more_content += node
+         super().add_content(more_content)
+ 
+     def document_members(self, all_members: bool = False) -> None:
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index 0676816..2a09a7b 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -133,7 +133,8 @@ def modify_field_list(node: nodes.field_list, annotations: Dict[str, str]) -> No
+ def augment_descriptions_with_types(
+     node: nodes.field_list,
+     annotations: Dict[str, str],
+-    force_rtype: bool
++    force_rtype: bool,
++    config: Config
+ ) -> None:
+     fields = cast(Iterable[nodes.field], node)
+     has_description = set()  # type: Set[str]
+@@ -173,10 +174,11 @@ def augment_descriptions_with_types(
+         rtype = annotations['return']
+         if 'return' not in has_type and ('return' in has_description or
+                                          (force_rtype and rtype != "None")):
+-            field = nodes.field()
+-            field += nodes.field_name('', 'rtype')
+-            field += nodes.field_body('', nodes.paragraph('', rtype))
+-            node += field
++            if config.autodoc_typehints != "description":
++                field = nodes.field()
++                field += nodes.field_name('', 'rtype')
++                field += nodes.field_body('', nodes.paragraph('', rtype))
++                node += field
+ 
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 179, `tests/test_domain_py.py` 38, `tests/test_markup.py` 30, `tests/test_ext_autodoc.py` 26, `tests/test_util_logging.py` 16, `tests/test_domain_std.py` 15, `tests/test_util_nodes.py` 14, `tests/test_ext_autodoc_autoattribute.py` 13, `tests/test_ext_autodoc_autofunction.py` 12, `tests/test_ext_autosummary.py` 10, `tests/test_util_inspect.py` 10, `tests/test_ext_intersphinx.py` 9, `tests/test_environment_indexentries.py` 8, `tests/test_domain_rst.py` 7, `tests/test_ext_apidoc.py` 7, `tests/test_ext_autodoc_autodata.py` 7, `tests/test_ext_autodoc_events.py` 6, `tests/test_application.py` 5, `tests/test_build.py` 5, `tests/test_build_linkcheck.py` 5, `tests/test_domain_c.py` 5, `tests/test_domain_js.py` 5, `tests/test_ext_autodoc_configs.py` 5, `tests/test_util_rst.py` 4, `tests/test_build_texinfo.py` 3, `tests/test_ext_autodoc_automodule.py` 3, `tests/test_ext_autodoc_autoproperty.py` 3, `tests/test_ext_autodoc_private_members.py` 3, `tests/test_build_gettext.py` 2, `tests/test_directive_code.py` 2, `tests/test_directive_patch.py` 2, `tests/test_domain_cpp.py` 2, `tests/test_environment.py` 2, `tests/test_ext_coverage.py` 2, `tests/test_ext_viewcode.py` 2, `tests/test_util.py` 2, `tests/test_api_translator.py` 1, `tests/test_build_latex.py` 1, `tests/test_config.py` 1, `tests/test_ext_autodoc_autoclass.py` 1, `tests/test_ext_doctest.py` 1, `tests/test_ext_napoleon_docstring.py` 1, `tests/test_extension.py` 1, `tests/test_highlighting.py` 1, `tests/test_locale.py` 1, `tests/test_templating.py` 1, `tests/test_util_docutils.py` 1, `tests/test_util_i18n.py` 1.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-08T01:55:55Z):
+  - 462 x `failed on setup with "NameError: name 'Config' is not defined"`
+  - 16 x `NameError: name 'Config' is not defined`
+  - 3 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 465 x the changed function(s) are in its fixtures' records only: setup
+  - 16 x its record has the changed function(s) setup
+- **Shared builds:** 177 of 481 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 181 of 481, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 136, of which ValueRTS selected 120 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 206 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 27 (selected 15): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`.
+  - 161 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 84 missed tests build in `testroot=ext-autodoc`; tests of that directory whose record holds the change: 84 (selected 84): `tests/test_ext_autodoc.py::test_abstractmethods`, `tests/test_ext_autodoc.py::test_autoclass_instance_attributes`, `tests/test_ext_autodoc.py::test_autodoc`.
+  - 16 missed tests build in `shared_result=test_build_html_output_docutils18`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`.
+  - 7 missed tests build in `testroot=ext-autosummary`; tests of that directory whose record holds the change: 4 (selected 2): `tests/test_ext_autosummary.py::test_autosummary_generate`, `tests/test_ext_autosummary.py::test_autosummary_generate_overwrite1`, `tests/test_ext_autosummary.py::test_autosummary_generate_overwrite2`.
+  - 2 missed tests build in `testroot=ext-viewcode`; tests of that directory whose record holds the change: 3 (selected 3): `tests/test_ext_viewcode.py::test_linkcode`, `tests/test_ext_viewcode.py::test_viewcode`, `tests/test_search.py::test_objects_are_escaped`.
+  - 1 missed tests build in `testroot=html_signaturereturn_icon`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `testroot=basic`; tests of that directory whose record holds the change: 1 (selected 0): `tests/test_environment.py::test_config_status`.
+  - 1 missed tests build in `testroot=pycode-egg`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `testroot=ext-doctest-with-autodoc`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `testroot=templating`; tests of that directory whose record holds the change: 3 (selected 2): `tests/test_templating.py::test_autosummary_class_template_overloading`, `tests/test_templating.py::test_autosummary_context`, `tests/test_templating.py::test_layout_overloading`.
+- **Other tools** (same missed tests / their own misses): traditional 481 / 485; testmon 0 / 0; NameRTS 5 / 5; EkstaP 0 / 0; TDAD 460 / 575.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 478, passes alone and with its file 3.
+- **File alone at the base:** not checked yet 481 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 481 tests; at the base, failed 0 of 3: 481 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-10449::verified/20241120_artemis_agent
+
+- **Case.** sphinx-doc__sphinx-10449, submission `20241120_artemis_agent`; counted. 119 broken tests; ValueRTS selected 199 of 1746 and missed 2.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/ext/autodoc/__init__.py:462 Documenter._call_format_args`, `sphinx/ext/autodoc/__init__.py:473 Documenter.format_signature`, `sphinx/ext/autodoc/__init__.py:508 Documenter.add_directive_header`.
+
+```diff
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -471,39 +471,23 @@
+         return self.format_args()
+ 
+     def format_signature(self, **kwargs: Any) -> str:
+-        """Format the signature (arguments and return annotation) of the object.
+-
+-        Let the user process it via the ``autodoc-process-signature`` event.
+-        """
+-        if self.args is not None:
+-            # signature given explicitly
+-            args = "(%s)" % self.args
++        if self.args is None and self.retann is None:
++            return ''
++
++        # don't show return type annotation for classes when autodoc_typehints = "description"
++        if self.config.autodoc_typehints == "description":
++            retann = None
++        else:
+             retann = self.retann
+-        else:
+-            # try to introspect the signature
+-            try:
+-                retann = None
+-                args = self._call_format_args(**kwargs)
+-                if args:
+-                    matched = re.match(r'^(\(.*\))\s+->\s+(.*)$', args)
+-                    if matched:
+-                        args = matched.group(1)
+-                        retann = matched.group(2)
+-            except Exception as exc:
+-                logger.warning(__('error while formatting arguments for %s: %s'),
+-                               self.fullname, exc, type='autodoc')
+-                args = None
+-
+-        result = self.env.events.emit_firstresult('autodoc-process-signature',
+-                                                  self.objtype, self.fullname,
+-                                                  self.object, self.options, args, retann)
+-        if result:
+-            args, retann = result
+-
+-        if args is not None:
+-            return args + ((' -> %s' % retann) if retann else '')
+-        else:
+-            return ''
++            
++        sig = ''
++        if self.args:
++            _args = self.args.replace('\\', '\\\\')
++            sig += f'({_args})'
++        if retann:
++            sig += ' -> %s' % retann
++
++        return sig
+ 
+     def add_directive_header(self, sig: str) -> None:
+         """Add the directive header and options to the generated content."""
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 2.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 2 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 2 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 2 of 2 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 2 of 2, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 201, of which ValueRTS selected 197 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`, `tests/test_build_html.py::test_html4_output`).
+  - 2 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+- **Other tools** (same missed tests / their own misses): traditional 2 / 2; testmon 2 / 2; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 2 / 116.
+- **The missed tests alone after the patch** (only the missed tests run): not run 2.
+- **File alone at the base:** not checked yet 2 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 2 tests; at the base, failed 0 of 3: 2 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[autodoc.html-expect26]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[autodoc.html-expect27]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev
+
+- **Case.** sphinx-doc__sphinx-10451, submission `20240723_marscode-agent-dev`; counted. 147 broken tests; ValueRTS selected 184 of 1747 and missed 2.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/ext/autodoc/__init__.py:1221 DocstringSignatureMixin.format_signature`.
+
+```diff
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index e16ab8ce5..34ab6c0bc 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -1225,7 +1225,29 @@ class DocstringSignatureMixin:
+             result = self._find_signature()
+             if result is not None:
+                 self.args, self.retann = result
++        
++        # Process *args and **kwargs separately
++        args = []
++        var_args = None
++        var_kwargs = None
++        for arg in self.args or []:
++            if arg.startswith('*') and not arg.startswith('**'):
++                var_args = arg
++            elif arg.startswith('**'):
++                var_kwargs = arg
++            else:
++                args.append(arg)
++        
++        # Generate signature without *args and **kwargs
++        self.args = args
+         sig = super().format_signature(**kwargs)  # type: ignore
++        
++        # Add *args and **kwargs back to the signature
++        if var_args:
++            sig += f', {var_args}'
++        if var_kwargs:
++            sig += f', {var_kwargs}'
++        
+         if self._signatures:
+             return "\n".join([sig] + self._signatures)
+         else:
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 2.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 2 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 2 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 2 of 2 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 2 of 2, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 181, of which ValueRTS selected 181 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`, `tests/test_build_html.py::test_html4_output`).
+  - 2 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+- **Other tools** (same missed tests / their own misses): traditional 2 / 2; testmon 2 / 2; NameRTS 0 / 17; EkstaP 0 / 0; TDAD 2 / 144.
+- **The missed tests alone after the patch** (only the missed tests run): not run 2.
+- **File alone at the base:** not checked yet 2 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 2 tests; at the base, failed 0 of 3: 2 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[autodoc.html-expect26]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
+| `tests/test_build_html.py::test_html5_output[autodoc.html-expect27]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
 
 ## sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1
 
@@ -966,6 +1415,404 @@ index 9678e3c7c..3b9e3b174 100644
 | `tests/test_intl.py::test_text_topic` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/tex | its record (6 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
 | `tests/test_intl.py::test_text_warning_node` | FileNotFoundError: [Errno 2] No such file or directory: path('/tmp/pytest-of-thnam/pytest-125/test_intl_basic/_build/tex | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | passes alone | 3 of 3 / 0 of 3 |
 
+## sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet
+
+- **Case.** sphinx-doc__sphinx-10807, submission `20240620_sweagent_claude3.5sonnet`; counted. 286 broken tests; ValueRTS selected 150 of 1803 and missed 193.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/ext/autodoc/__init__.py:976 ModuleDocumenter.__init__`, `sphinx/ext/autodoc/__init__.py:982 ModuleDocumenter.can_document_member`, `sphinx/ext/autodoc/__init__.py:987 ModuleDocumenter.resolve_name`, `sphinx/ext/autodoc/__init__.py:994 ModuleDocumenter.parse_name`; module level: `sphinx/ext/autodoc/__init__.py` lines 958-975.
+
+```diff
+
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 2a6bf1880..bc4b3a009 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -958,18 +958,26 @@ class ModuleDocumenter(Documenter):
+     """
+     Specialized Documenter subclass for modules.
+     """
++
+     objtype = 'module'
+     content_indent = ''
+     titles_allowed = True
+ 
+     option_spec: OptionSpec = {
+-        'members': members_option, 'undoc-members': bool_option,
+-        'noindex': bool_option, 'inherited-members': inherited_members_option,
+-        'show-inheritance': bool_option, 'synopsis': identity,
+-        'platform': identity, 'deprecated': bool_option,
+-        'member-order': member_order_option, 'exclude-members': exclude_members_option,
+-        'private-members': members_option, 'special-members': members_option,
+-        'imported-members': bool_option, 'ignore-module-all': bool_option,
++        'members': members_option,
++        'undoc-members': bool_option,
++        'noindex': bool_option,
++        'inherited-members': inherited_members_option,
++        'show-inheritance': bool_option,
++        'synopsis': identity,
++        'platform': identity,
++        'deprecated': bool_option,
++        'member-order': member_order_option,
++        'exclude-members': exclude_members_option,
++        'private-members': bool_option,
++        'special-members': members_option,
++        'imported-members': bool_option,
++        'ignore-module-all': bool_option,
+         'no-value': bool_option,
+     }
+ 
+@@ -978,18 +986,16 @@ class ModuleDocumenter(Documenter):
+         merge_members_option(self.options)
+         self.__all__: Optional[Sequence[str]] = None
+ 
++    def add_content(self, more_content: Optional[StringList]) -> None:
++        old_indent = self.indent
++        self.indent += '   '
++        super().add_content(more_content)
++        self.indent = old_indent
++
+     @classmethod
+     def can_document_member(cls, member: Any, membername: str, isattr: bool, parent: Any
+                             ) -> bool:
+-        # don't document submodules automatically
+-        return False
+-
+-    def resolve_name(self, modname: str, parents: Any, path: str, base: Any
+-                     ) -> Tuple[str, List[str]]:
+-        if modname is not None:
+-            logger.warning(__('"::" in automodule name doesn\'t make sense'),
+-                           type='autodoc')
+-        return (path or '') + base, []
++        return isinstance(member, ModuleType)
+ 
+     def parse_name(self) -> bool:
+         ret = super().parse_name()
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 178, `tests/test_build.py` 5, `tests/test_build_gettext.py` 2, `tests/test_build_texinfo.py` 2, `tests/test_ext_coverage.py` 2, `tests/test_ext_viewcode.py` 2, `tests/test_build_latex.py` 1, `tests/test_environment.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 193 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 163 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 13 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (91 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (744 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (733 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (1011 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 177 of 193 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 181 of 193, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 109, of which ValueRTS selected 108 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`, `tests/test_build_html.py::test_html4_output`).
+  - 161 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 16 missed tests build in `shared_result=test_build_html_output_docutils18`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`.
+  - 14 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 21 (selected 20): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_html4_output`.
+  - 2 missed tests build in `testroot=ext-viewcode`; tests of that directory whose record holds the change: 3 (selected 3): `tests/test_ext_viewcode.py::test_linkcode`, `tests/test_ext_viewcode.py::test_viewcode`, `tests/test_search.py::test_objects_are_escaped`.
+- **Other tools** (same missed tests / their own misses): traditional 0 / 0; testmon 0 / 0; NameRTS 1 / 3; EkstaP 0 / 0; TDAD 185 / 273.
+- **The missed tests alone after the patch** (only the missed tests run): not run 193.
+- **File alone at the base:** not checked yet 193 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 193 tests; at the base, failed 0 of 3: 193 tests. Flaky after the patch (case-wide): 1; at the base: 0.
+
+## sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022
+
+- **Case.** sphinx-doc__sphinx-10807, submission `20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`; counted. 150 broken tests; ValueRTS selected 207 of 1803 and missed 1.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/ext/autodoc/__init__.py:571 Documenter.add_content`; module level: `sphinx/domains/python.py` lines 967-973.
+
+```diff
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index b83e22b8f..7e6a9d3ae 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -967,7 +967,7 @@ class PyModule(SphinxDirective):
+     Directive to mark description of a new module.
+     """
+ 
+-    has_content = False
++    has_content = True
+     required_arguments = 1
+     optional_arguments = 0
+     final_argument_whitespace = False
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 2a6bf1880..4ea35daae 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -570,6 +570,10 @@ class Documenter:
+ 
+     def add_content(self, more_content: Optional[StringList]) -> None:
+         """Add content from docstrings, attribute documentation and user."""
++        # Increase indentation for module content
++        old_indent = self.indent
++        self.indent += '   '
++        
+         docstring = True
+ 
+         # set sourcename and add content from attribute documentation
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 1 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 1 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 1 of 1 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 1 of 1, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 205, of which ValueRTS selected 205 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_docutils18_output[index.html-expect0]`, `tests/test_build_html.py::test_html4_output`).
+  - 1 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+- **Other tools** (same missed tests / their own misses): traditional 0 / 0; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 1 / 150.
+- **The missed tests alone after the patch** (only the missed tests run): not run 1.
+- **File alone at the base:** not checked yet 1 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 1 tests; at the base, failed 0 of 3: 1 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_build_html.py::test_html5_output[autodoc.html-expect28]` | - | its record (4 functions, ok True) and its fixtures' records have none of the changed functions | TDAD | not checked yet | 3 of 3 / 0 of 3 |
+
+## sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5
+
+- **Case.** sphinx-doc__sphinx-11510, submission `20250822_mini-v1.9.1_glm-4.5`; counted. 225 broken tests; ValueRTS selected 154 of 2008 and missed 198.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/directives/other.py:83 TocTree.parse_content`, `sphinx/directives/other.py:179 Author.run`, `sphinx/directives/other.py:219 TabularColumns.run`, `sphinx/directives/other.py:236 Centered.run`, `sphinx/directives/other.py:258 Acks.run`, `sphinx/directives/other.py:282 HList.run`, `sphinx/directives/other.py:371 Include.run`; module level: `conf.py` new file, `my-extension.py` new file.
+
+```diff
+diff --git a/conf.py b/conf.py
+new file mode 100644
+index 000000000..b9d42863e
+--- /dev/null
++++ b/conf.py
+@@ -0,0 +1,8 @@
++import sys
++import os
++
++sys.path.insert(0, '/testbed')
++
++extensions = [
++        'my-extension'
++]
+diff --git a/index.rst b/index.rst
+new file mode 100644
+index 000000000..f2dec1395
+--- /dev/null
++++ b/index.rst
+@@ -0,0 +1,6 @@
++This is a test
++==============
++
++.. include:: something-to-include.rst
++
++&REPLACE_ME;
+diff --git a/my-extension.py b/my-extension.py
+new file mode 100644
+index 000000000..4c8e93b19
+--- /dev/null
++++ b/my-extension.py
+@@ -0,0 +1,23 @@
++#!/usr/bin/env python3
++
++from sphinx.application import Sphinx
++
++
++__version__ = "1.0"
++
++
++def subst_vars_replace(app: Sphinx, docname, source):
++    result = source[0]
++    result = result.replace("&REPLACE_ME;", "REPLACED")
++    source[0] = result
++
++
++def setup(app: Sphinx):
++
++    app.connect("source-read", subst_vars_replace)
++
++    return dict(
++        version=__version__,
++        parallel_read_safe=True,
++        parallel_write_safe=True
++    )
+diff --git a/something-to-include.rst b/something-to-include.rst
+new file mode 100644
+index 000000000..e63253568
+--- /dev/null
++++ b/something-to-include.rst
+@@ -0,0 +1,4 @@
++Testing
++=======
++
++&REPLACE_ME;
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+index 19f7c0a8d..608e821b9 100644
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -131,44 +131,29 @@ class TocTree(SphinxDirective):
+ 
+             # absolutise filenames
+             docname = docname_join(current_docname, docname)
+-            if url_match or ref == 'self':
++            if url_match:
++                # this is a direct URL
+                 toctree['entries'].append((title, ref))
+-                continue
+-
+-            if docname not in frozen_all_docnames:
+-                if excluded(self.env.doc2path(docname, False)):
+-                    message = __('toctree contains reference to excluded document %r')
+-                    subtype = 'excluded'
+-                else:
+-                    message = __('toctree contains reference to nonexisting document %r')
+-                    subtype = 'not_readable'
+-
+-                logger.warning(message, docname, type='toc', subtype=subtype,
+-                               location=toctree)
+-                self.env.note_reread()
+-                continue
+-
+-            if docname in all_docnames:
+-                all_docnames.remove(docname)
++            elif docname in frozen_all_docnames:
++                if docname in generated_docnames:
++                    # don't include generated documents in toctree
++                    continue
++                all_docnames.remove(docname)  # don't include it again
++                toctree['entries'].append((title, docname))
++                toctree['includefiles'].append(docname)
++            elif excluded(docname):
++                logger.warning(__('toctree contains reference to excluded document %r'),
++
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 179, `tests/test_build_latex.py` 7, `tests/test_environment_toctree.py` 4, `tests/test_build_gettext.py` 2, `tests/test_build_texinfo.py` 2, `tests/test_ext_coverage.py` 2, `tests/test_environment.py` 1, `tests/test_intl.py` 1.
+- **Failure messages** (missed tests run once on the patched tree, 2026-12-08T01:57:25Z):
+  - 192 x `AttributeError: 'TabularColumns' object has no attribute 'parse_column_spec'`
+  - 4 x `AssertionError: The node has 3 child nodes, not 4`
+  - 1 x `AssertionError: assert 9 == 10`
+  - 1 x `assert '12. I18N WIT...hort text 2\n' == '12. I18N WIT...LONG TEXT 2\n'`
+- **The missed tests' records in the saved map:**
+  - 178 x its record (2 functions, ok True) and its fixtures' records have none of the changed functions
+  - 4 x its record (29 functions, ok True) and its fixtures' records have none of the changed functions
+  - 3 x its record (260 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (259 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (106 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (378 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 185 of 198 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 176 of 198, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 146, of which ValueRTS selected 146 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 161 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 16 missed tests build in `shared_result=test_build_html_output_docutils18`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_docutils_output[index.html-expect0]`.
+  - 9 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 28 (selected 28): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`.
+  - 4 missed tests build in `shared_result=test_environment_toctree_basic`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_environment_toctree.py::test_process_doc`.
+  - 3 missed tests build in `shared_result=latex-table`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_latex.py::test_latex_table_tabulars`.
+  - 3 missed tests build in `testroot=latex-table`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `testroot=build-html-translator`; tests of that directory whose record holds the change: 0 (selected 0).
+  - 1 missed tests build in `shared_result=test_intl_basic`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_text_emit_warnings`.
+- **Other tools** (same missed tests / their own misses): traditional 0 / 0; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 196 / 215.
+- **The missed tests alone after the patch** (only the missed tests run): fails alone 198.
+- **File alone at the base:** not checked yet 198 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 198 tests; at the base, failed 0 of 3: 198 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR
+
+- **Case.** sphinx-doc__sphinx-9591, submission `20250528_patchpilot_Co-PatcheR`; counted. 208 broken tests; ValueRTS selected 19 of 1649 and missed 196.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/domains/python.py:859 PyProperty.handle_signature`.
+
+```diff
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 38aeecb..b07a73c 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -859,9 +859,30 @@ class PyProperty(PyObject):
+     def handle_signature(self, sig: str, signode: desc_signature) -> Tuple[str, str]:
+         fullname, prefix = super().handle_signature(sig, signode)
+ 
++        # Add type annotation from 'type' option if provided
+         typ = self.options.get('type')
+         if typ:
+             signode += addnodes.desc_annotation(typ, ': ' + typ)
++        
++        # If not from option, try to get type annotation from the signature
++        if not typ:
++            # Get the property object from the environment
++            env = self.env
++            modname = signode['module']
++            objpath = fullname.split('.')
++            if len(objpath) > 1:
++                objname = objpath.pop()
++                modpath = '.'.join(objpath)
++                parent = env.temp_data.get('autodoc:docpath', modpath)
++                if parent in env.modindex_cache:
++                    obj = env.modindex_cache[parent].get(objname)
++                    if obj and callable(obj) and hasattr(obj, '__annotations__'):
++                        if 'return' in obj.__annotations__:
++                            return_type = obj.__annotations__['return']
++                            # If autodoc_type_aliases is set, we need to stringify the type
++                            if env.config.autodoc_type_aliases:
++                                return_type = typing.stringify(return_type)
++                            signode += addnodes.desc_annotation(return_type, ': ' + return_type)
+ 
+         return fullname, prefix
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 179, `tests/test_build.py` 5, `tests/test_domain_py.py` 4, `tests/test_build_gettext.py` 2, `tests/test_ext_apidoc.py` 2, `tests/test_ext_coverage.py` 2, `tests/test_build_latex.py` 1, `tests/test_environment.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 196 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 164 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 13 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (199 functions, ok True) and its fixtures' records have none of the changed functions
+  - 2 x its record (91 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (736 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (726 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 178 of 196 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 182 of 196, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 13, of which ValueRTS selected 13 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_html4_output`, `tests/test_build_html.py::test_html5_output[images.html-expect0]`).
+  - 178 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+  - 14 missed tests build in `testroot=root`; tests of that directory whose record holds the change: 10 (selected 10): `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_gettext.py::test_build_gettext`, `tests/test_build_html.py::test_html4_output`.
+  - 4 missed tests build in `testroot=domain-py`; tests of that directory whose record holds the change: 2 (selected 2): `tests/test_domain_py.py::test_domain_py_canonical`, `tests/test_domain_py.py::test_domain_py_xrefs`.
+- **Other tools** (same missed tests / their own misses): traditional 196 / 196; testmon 194 / 198; NameRTS 3 / 7; EkstaP 0 / 0; TDAD 192 / 202.
+- **The missed tests alone after the patch** (only the missed tests run): not run 196.
+- **File alone at the base:** not checked yet 196 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 196 tests; at the base, failed 0 of 3: 196 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+## sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16
+
+- **Case.** sphinx-doc__sphinx-9591, submission `20250726_mini-v1.0.0_o3-2025-04-16`; counted. 24 broken tests; ValueRTS selected 89 of 1649 and missed 1.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/domains/python.py:425 PyObject.handle_signature`, `sphinx/domains/python.py:859 PyProperty.handle_signature`.
+
+```diff
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index e8330e81c..74181ba32 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -476,7 +476,7 @@ class PyObject(ObjectDescription[Tuple[str, str]]):
+             nodetext = modname + '.'
+             signode += addnodes.desc_addname(nodetext, nodetext)
+ 
+-        signode += addnodes.desc_name(name, name)
++            signode += addnodes.desc_name(name, name)
+         if arglist:
+             try:
+                 signode += _parse_arglist(arglist, self.env)
+@@ -861,7 +861,10 @@ class PyProperty(PyObject):
+ 
+         typ = self.options.get('type')
+         if typ:
+-            signode += addnodes.desc_annotation(typ, ': ' + typ)
++            # Parse the annotation to generate proper cross-references,
++            # mimicking the behaviour of PyAttribute.handle_signature.
++            annotations = _parse_annotation(typ, self.env)
++            signode += addnodes.desc_annotation(typ, "", nodes.Text(": "), *annotations)
+ 
+         return fullname, prefix
+```
+
+- **Missed tests by file:** `tests/test_intl.py` 1.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 1 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 1 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 1 of 1 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 0 of 1, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 85, of which ValueRTS selected 85 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build_changes.py::test_build`, `tests/test_build_changes.py::test_no_changes`, `tests/test_build_epub.py::test_epub_cover`).
+  - 1 missed tests build in `shared_result=test_intl_basic`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_intl.py::test_text_emit_warnings`.
+- **Other tools** (same missed tests / their own misses): traditional 1 / 1; testmon 1 / 1; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 1 / 4.
+- **The missed tests alone after the patch** (only the missed tests run): not run 1.
+- **File alone at the base:** not checked yet 1 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 1 tests; at the base, failed 0 of 3: 1 tests. Flaky after the patch (case-wide): 0; at the base: 0.
+
+| Missed test | Failure | Record vs change | Also missed by | Alone at base | Reruns failed (patch / base) |
+|---|---|---|---|---|---|
+| `tests/test_intl.py::test_text_docfields` | - | its record (5 functions, ok True) and its fixtures' records have none of the changed functions | traditional, testmon, TDAD | not checked yet | 3 of 3 / 0 of 3 |
+
 ## sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b
 
 - **Case.** sphinx-doc__sphinx-9698, submission `20240918_lingma-agent_lingma-swe-gpt-7b`; counted. 209 broken tests; ValueRTS selected 20 of 1661 and missed 196.
@@ -1007,3 +1854,85 @@ index cd02eaa..b9cace7 100644
 - **The missed tests alone after the patch** (only the missed tests run): fails alone 196.
 - **File alone at the base:** passes alone 196 ("fails alone" = order-dependent).
 - **Reruns:** after the patch, failed 3 of 3: 196 tests; at the base, failed 0 of 3: 196 tests. Flaky after the patch (case-wide): 1; at the base: 4.
+
+## sphinx-doc__sphinx-9902::test/20240820_honeycomb
+
+- **Case.** sphinx-doc__sphinx-9902, submission `20240820_honeycomb`; counted. 163 broken tests; ValueRTS selected 101 of 1707 and missed 121.
+- **What the patch changes** (agent patch as run: reference test edits dropped, install-step hunks removed): `sphinx/domains/python.py:1270 PythonDomain.merge_domaindata`, `sphinx/domains/python.py:1279 PythonDomain.find_obj`, `sphinx/domains/python.py:1335 PythonDomain.resolve_xref`, `sphinx/domains/python.py:1382 PythonDomain.resolve_any_xref`.
+
+```diff
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index b932a9ea5..3a5ca1290 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1277,10 +1277,13 @@ class PythonDomain(Domain):
+                 self.modules[modname] = mod
+ 
+     def find_obj(self, env: BuildEnvironment, modname: str, classname: str,
+-                 name: str, type: str, searchmode: int = 0
+-                 ) -> List[Tuple[str, ObjectEntry]]:
++                 name: str, type: str, searchmode: int = 0,
++                 consider_local_import: bool = False) -> List[Tuple[str, ObjectEntry]]:
+         """Find a Python object for "name", perhaps using the given module
+         and/or classname.  Returns a list of (name, object entry) tuples.
++
++        If consider_local_import is True, this method will also search for locally
++        imported names when no match is found in the global namespace.
+         """
+         # skip parens
+         if name[-2:] == '()':
+@@ -1328,18 +1331,36 @@ class PythonDomain(Domain):
+             elif modname and classname and \
+                     modname + '.' + classname + '.' + name in self.objects:
+                 newname = modname + '.' + classname + '.' + name
+-        if newname is not None:
+-            matches.append((newname, self.objects[newname]))
+-        return matches
++            if newname is not None:
++                matches.append((newname, self.objects[newname]))
++
++            if consider_local_import and not matches:
++                # Search for local imports
++                local_name = name.split('.')[-1]  # Get the last part of the name
++                local_matches = []
++                for oname, obj in self.objects.items():
++                    if oname.endswith('.' + local_name):
++                        local_matches.append((oname, obj))
++                # If we found local imports, prefer the shortest (most likely to be the correct local import)
++                if local_matches:
++                    local_matches.sort(key=lambda x: len(x[0]))
++                    matches.append(local_matches[0])  # Add the best local match to the matches list
++
++            return matches
+ 
+     def resolve_xref(self, env: BuildEnvironment, fromdocname: str, builder: Builder,
+-                     type: str, target: str, node: pending_xref, contnode: Element
+-                     ) -> Optional[Element]:
++                     type: str, target: str, node: pending_xref, contnode: Element,
++                     consider_local_import: bool = False) -> Optional[Element]:
+         modname = node.get('py:module')
+         clsname = node.get('py:class')
+         searchmode = 1 if node.hasattr('refspecific') else 0
+         matches = self.find_obj(env, modname, clsname, target,
+-                                type, searchmode)
++                                type, searchmode, consider_local_import=False)
++
++        if not matches:
++            # Try again with local imports
++            matches = self.
+```
+
+- **Missed tests by file:** `tests/test_build_html.py` 121.
+- **Failure messages** (missed tests run once on the patched tree: not run yet):
+  - 121 x `no message captured`
+- **The missed tests' records in the saved map:**
+  - 114 x its record (4 functions, ok True) and its fixtures' records have none of the changed functions
+  - 6 x its record (5 functions, ok True) and its fixtures' records have none of the changed functions
+  - 1 x its record (6 functions, ok True) and its fixtures' records have none of the changed functions
+- **Shared builds:** 121 of 121 missed tests are sphinx shared-result tests (`shared_result`: the build runs once, in the first test that uses it). For 120 of 121, ValueRTS selected another parametrisation of the same test function.
+- **Tests whose own record holds a changed function:** 86, of which ValueRTS selected 86 (e.g. `tests/test_build.py::test_build_all[dirhtml]`, `tests/test_build.py::test_build_all[linkcheck]`, `tests/test_build.py::test_build_all[pseudoxml]`, `tests/test_build.py::test_build_all[singlehtml]`).
+  - 121 missed tests build in `shared_result=test_build_html_output`; tests of that directory whose record holds the change: 1 (selected 1): `tests/test_build_html.py::test_html5_output[images.html-expect0]`.
+- **Other tools** (same missed tests / their own misses): traditional 121 / 121; testmon 0 / 0; NameRTS 0 / 0; EkstaP 0 / 0; TDAD 121 / 155.
+- **The missed tests alone after the patch** (only the missed tests run): not run 121.
+- **File alone at the base:** not checked yet 121 ("fails alone" = order-dependent).
+- **Reruns:** after the patch, failed 3 of 3: 121 tests; at the base, failed 0 of 3: 121 tests. Flaky after the patch (case-wide): 0; at the base: 0.
