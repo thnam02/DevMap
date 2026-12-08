@@ -1,0 +1,103 @@
+# B4a: the classification rule, fixed before any session was parsed
+
+Written 2026-12-08, before B4a downloaded, parsed or classified any session. This file was committed first, and
+`b4a.py` applies it unchanged. If it ever changes, the change goes in a new commit with a reason, and the report
+names both versions.
+
+## Inputs
+- **Cases.** These are the B3 cases (results/swe/sample.json) whose agent submission publishes its session in the
+  public `swe-bench-submissions` store: a SWE-agent `.traj` or mini-swe-agent messages. The store's listing is
+  results/b4a/sessions.json; the plan's figure is 183.
+- **Broken tests (B).** B is the case's `broken` list in sample.json: the tests the submitted patch breaks in
+  SWE-bench's own evaluation. It is defined for every case, sympy included, so the class does not depend on B3 having
+  run the case. B3's own reproduced broken tests are used only in the join (section 4 of the report).
+- **The session.** The steps are taken in order. Each step is one agent action (a command or an editor call) with the
+  output the agent saw.
+
+## Extraction
+1. **Last edit (E).** E is the last step that edits a non-test source file. A non-test source file is a repository
+   file that is not a test file and that either exists at the base commit or is in the submitted patch.
+   - Test files are under `test/`, `tests/` or `testing/`, or are named `test_*.py`, `*_test.py` or `conftest.py`.
+   - Files the agent created and left out of the submitted patch are scratch files, not source files.
+   - Edits are located from editor calls (`edit N:M` on the open file, `str_replace_editor`/`edit_file`
+     create/str_replace/insert/undo_edit, `create`) and from shell commands that write files (`sed -i`, redirection
+     into a file, `tee`, heredocs, `git apply`, `patch`, Python writing a file, `mv`/`cp` onto a `.py` file).
+   - The step number of E is recorded, and its time where the session has one (message timestamps, or summed
+     execution times).
+2. **Commands after E.** Every action after E is listed with its text, cut to 300 characters.
+3. **Test commands.** A command is a test command if it runs a test runner: `pytest`/`py.test`,
+   `python -m pytest`, `python -m unittest`, `tox`, `bin/test`, `runtests.py`, `sympy.test(`/`doctest(`, or
+   `python -m <pkg>.tests...`. A direct `python` run of a test file of the repository (one that exists at the base
+   commit) also counts.
+   - A `python` run of a file the agent created is an own script, listed but not a test command. The same holds for
+     a runner whose only targets are files the agent created; that run is also recorded as `own_tests_only`.
+4. **Tests each test command ran**, as far as the command shows them:
+   - no target at the repository root: every test (whole suite);
+   - a file or directory target: the tests in it;
+   - a `file::name` target: that test (and its parametrisations);
+   - `-k EXPR`: a test is kept if EXPR, read as a boolean of name substrings (`and`, `or`, `not`, brackets), is true
+     for its name. An EXPR that cannot be read this way leaves the command's tests as "may have run".
+   - sympy's broken tests are bare function names. Their file is the one test file that defines them at the base
+     commit, found with `git grep` in the read-only clone. A name defined in several files can only be "may have run".
+   - The test ids are resolved against the patched run's outcomes (B3's `A_outcomes.json`) where B3 ran the case.
+     Otherwise they stay as file and name patterns.
+5. **Output of each test command**:
+   - `shows_failure`: the output shows any failing test, which is any of these:
+     - a `FAILED`/`ERROR` line;
+     - a nonzero `N failed`/`N errors` in a pytest summary;
+     - unittest's `FAILED (`;
+     - sympy's `tests finished: ... N failed` or `N exceptions` with N > 0;
+     - `ERROR collecting`;
+     - a traceback ending the run.
+   - Per broken test that the command ran or may have ran, one of:
+     - `failed`: the test's name is on a failing line, or its file has a collection error in that output;
+     - `passed`: the test's name is on a passing line (`PASSED`, `ok`, a verbose `.`);
+     - `not visible`: anything else, which covers quiet output, a summary only, a cut (truncated) output and a run
+       that stopped early.
+
+## Classes (first match wins)
+1. **unclear** if any of these holds:
+   - the session cannot be read;
+   - E cannot be located;
+   - a shell command after E may write a file whose target cannot be read, and no test command follows it;
+   - every broken test that some test command after E may have run is only "may have run" (none certainly ran);
+   - a broken test was certainly run and every output for it shows it passing. The sub-reason for this one is "a
+     broken test is shown passing".
+2. **no test after the last edit**: no test command after E. Own scripts after E are listed but do not count.
+3. **ran a broken test and saw it fail**: a test command after E certainly ran a broken test, and its output shows that
+   test `failed`.
+4. **ran a broken test, outcome not visible**: a test command after E certainly ran a broken test, and no output shows
+   it failed. At least one of its outputs is `not visible`.
+5. **tested, none of the broken tests**: at least one test command after E, and none of them ran or may have run a
+   broken test. Runs of the agent's own test files only (`own_tests_only`) fall here too.
+
+How the session ended (for example `submitted (exit_cost)`, an automatic submission when the agent ran out of budget)
+is recorded with each case and does not change its class.
+
+## Comparison with the earlier check
+TRAJ_FEASIBILITY.md (2026-11-29) classified 20 of these cases. Its classes map to these as follows: (a) to no test
+after the last edit, (b) to tested, none of the broken tests, (c) to ran a broken test and saw it fail, and (d) to
+unclear or outcome not visible. Every case where the two disagree is listed with the reason.
+- That check located E only among the files of the submitted patch. It also counted a `python` run of a `test_*.py`
+  scratch file as a test command.
+
+## Join with B3 (only for cases B3 has run, status ok)
+For each class:
+- **Cases.** The number of cases.
+- **Broken tests selected.** For each tool: the cases where its selection holds every broken test, at least one, or
+  none. This uses B3's flags (`b3.<tool>.all/any/none_broken_selected`, on B3's reproduced broken tests, where B3
+  sets them).
+- **Share of test time.** For each tool: its test time divided by the time of the repository tests the agent ran after
+  E. Both are taken from the patched run's per-test durations (`A_outcomes.json`). The tool's test time is
+  `A.tools.<tool>.test_s`, or the sum over its selection.
+  - The ratio is the median over the class's cases where the agent's tests resolve to at least one test id with a
+    duration.
+  - In the class "no test after the last edit" the agent ran no tests, so only the tools' share of the whole suite is
+    given.
+- **Sympy.** Sympy cases join as B3 finishes them; the report says how many are still to come.
+
+## Sample sheet for two human readers
+- **Which cases.** Every "unclear" case, plus 30 cases drawn at random (seed 20261208) from the other classes.
+- **What each row shows.** The case id, the repository, the agent, the class with its reason, and the session excerpt
+  after E: each action and up to 1,500 characters of its output, at most 12,000 characters per case.
+- **Labels.** Two empty label columns, one per reader, to be filled with one of the five class names.
