@@ -11,7 +11,10 @@ lock is held for the whole run (one lock per environment); the memory guard (b3.
 Times are taken on the monotonic clock (WSL's wall clock was stepped back ~160 s during the first measurement).
 
   python b3_plain_measure.py versions                 # the instance list (first per version)
-  python b3_plain_measure.py run INSTANCE CPU         # one instance (the CPU only labels the tree and the row)
+  python b3_plain_measure.py run INSTANCE CPU [noslow]   # one instance (the CPU only labels the tree and the row)
+
+Setting "noslow" (user, 2026-12-08): the plain run with B1's sympy setting, `-o addopts= -p noslow` (plug/noslow.py
+deselects tests marked slow or tooslow at collection), everything else as above. The row's "setting" says which.
 """
 import json
 import os
@@ -50,7 +53,10 @@ def versions():
     return out
 
 
-def run(inst, cpu):
+NOSLOW = ["-o", "addopts=", "-p", "noslow"]   # B1's sympy setting (b1.py)
+
+
+def run(inst, cpu, setting="full"):
     limit = b3.SUITE_LIMIT[REPO]
     if int(os.environ.get("PROVISO_TEST_TIMEOUT", "0")) != limit:   # run_tests's default is read at import
         sys.exit(f"PROVISO_TEST_TIMEOUT must be {limit} (the lane's sympy suite limit)")
@@ -60,7 +66,7 @@ def run(inst, cpu):
     envs = b1b.envs_ok()
     py = envs.get((REPO, ver))
     row = {"id": inst, "repo": REPO, "version": ver, "rank": ent["rank"], "cases": len(ent["cases"]),
-           "measurement": WHY, "suite_limit_s": limit, "cpu": int(cpu),
+           "measurement": WHY, "setting": setting, "suite_limit_s": limit, "cpu": int(cpu),
            "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not py:
         row.update(status="no environment", why="no working SWE environment for this version")
@@ -76,6 +82,8 @@ def run(inst, cpu):
     try:
         b3.STEPS = b3.STEPS or b3.Steps()
         b3.configure(REPO, ver, py)
+        if setting == "noslow":
+            PL.CFG["pytest_args"] = list(NOSLOW)
         t0 = time.monotonic()
         tree, _, inst_info = b3.base_tree(x, f"m{cpu}")
         row["setup_s"] = round(time.monotonic() - t0, 1)
@@ -91,7 +99,7 @@ def run(inst, cpu):
             if err:
                 row.update(status="skip", why=f"{b1b.OLD_BUILD_WHY}; without install: {err}")
                 return _write(row)
-        d = os.path.join(PL.WORK, "measure-plain", inst)
+        d = os.path.join(PL.WORK, "measure-plain", inst + ("" if setting == "full" else "-" + setting))
         os.makedirs(d, exist_ok=True)
         t = time.monotonic()
         try:
@@ -118,7 +126,8 @@ def _write(row):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "a") as fh:
         fh.write(json.dumps(row) + "\n")
-    b3.say(f"B3 SYMPY PLAIN: {row['id']} ({row['version']}) on CPU {row['cpu']}: {row['status']}"
+    b3.say(f"B3 SYMPY PLAIN: {row['id']} ({row['version']}, {row.get('setting', 'full')}) on CPU {row['cpu']}: "
+           f"{row['status']}"
            + (f", plain run {row['plain_s']} s" if "plain_s" in row else "")
            + (f", {row['tests']} tests" if row.get("tests") else ""))
     print(json.dumps(row)[:600], flush=True)
@@ -130,4 +139,4 @@ if __name__ == "__main__":
         for v in versions():
             print(*v)
     else:
-        sys.exit(run(sys.argv[2], sys.argv[3]))
+        sys.exit(run(sys.argv[2], sys.argv[3], *(sys.argv[4:5] or ["full"])))
