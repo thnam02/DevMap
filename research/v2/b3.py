@@ -1607,6 +1607,7 @@ def report():
              "any tool that runs one test shows those, so the counted cases are also given without them. Every tool "
              "table is given three ways: counted cases; counted cases without session-level collection failures; every "
              "reproduced case that ran."]
+    lines += ["", noslow.header_line(RES)]   # (user, 2026-12-08) sympy without its slow-marked tests
     # (user, 2026-12-08) every tool on the same cases: the three tool tables keep only the cases where every tool has a
     # result; the cases left out, per tool that has none there, are listed (the per-tool table below keeps each tool's own)
     every = lambda r: all(t in (r.get("b3") or {}) for t in TOOLS)
