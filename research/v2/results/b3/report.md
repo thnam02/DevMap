@@ -1,6 +1,6 @@
 # B3: agent regressions (Proviso v2.5.1)
 
-Rows: 309 of 449 cases. ok 301; reproduced 249, of which counted (inclusion rule) 197; not reproduced 52; not runnable 5; skip 0; error 1; harness (not results) 2; killed for memory (not results) 0. Reproduced through a collection failure: session 22, files 10.
+Rows: 310 of 449 cases. ok 302; reproduced 249, of which counted (inclusion rule) 197; not reproduced 53 (of which the suite timed out after the patch: 1, user 2026-12-09); not runnable 5; skip 0; error 1; harness (not results) 2; killed for memory (not results) 0. Reproduced through a collection failure: session 22, files 10.
 
 Inclusion rule (B1b's, per instance): an instance with more than 10% of its tests failing at the base, or a universe under 5 s, is excluded from the counted results and kept in the data, marked (`inclusion`). *Session*: the whole session fails to collect after the patch, so every universe test counts as failing; any tool that runs one test shows those, so the counted cases are also given without them. Every tool table is given three ways: counted cases; counted cases without session-level collection failures; every reproduced case that ran.
 
@@ -122,6 +122,7 @@ Over every reproduced case (249); *counted* = of an instance included by the inc
 - the patch does not apply here: agent patch does not apply: error: patch failed: : 1
 - the patch breaks no test here (1 failing test(s) are new, outside the universe): 1
 - the patch breaks no test here (1 failing test(s) were flaky): 1
+- the suite timed out after the patch: 1
 
 Of those that break no test here: SWE-bench log artifact 36, other 15.
 
@@ -131,14 +132,14 @@ No replacement cases are drawn: the 449 stay as sampled. *Artifact*: breaks no t
 
 | repository | sampled | artifacts | not reproduced, other | not runnable | reproduced (included) | skip/error/harness/killed | not yet run | reproduced / sampled | share of sample | share of reproduced |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sympy__sympy | 140 | 0 | 0 | 0 | 0 (0) | 0 | 140 | 0.0% | 31.2% | 0.0% |
+| sympy__sympy | 140 | 0 | 1 | 0 | 0 (0) | 0 | 139 | 0.0% | 31.2% | 0.0% |
 | sphinx-doc__sphinx | 130 | 36 | 10 | 0 | 82 (82) | 2 | 0 | 63.1% | 29.0% | 32.9% |
 | pydata__xarray | 95 | 0 | 2 | 0 | 93 (74) | 0 | 0 | 97.9% | 21.2% | 37.3% |
 | pylint-dev__pylint | 34 | 0 | 1 | 5 | 27 (18) | 1 | 0 | 79.4% | 7.6% | 10.8% |
 | mwaskom__seaborn | 31 | 0 | 0 | 0 | 31 (15) | 0 | 0 | 100.0% | 6.9% | 12.4% |
 | pytest-dev__pytest | 10 | 0 | 2 | 0 | 8 (8) | 0 | 0 | 80.0% | 2.2% | 3.2% |
 | pallets__flask | 9 | 0 | 1 | 0 | 8 (0) | 0 | 0 | 88.9% | 2.0% | 3.2% |
-| **all** | 449 | 36 | 16 | 5 | 249 (197) | 3 | 140 | 55.5% | 100% | 100% |
+| **all** | 449 | 36 | 17 | 5 | 249 (197) | 3 | 139 | 55.5% | 100% | 100% |
 
 ## Inclusion per repository
 
@@ -146,17 +147,17 @@ Cases that ran (rows, any status), reproduced, reproduced but excluded by the in
 
 | repository | sampled | ran | reproduced | excluded: >10% failing at base | excluded: universe < 5 s | counted | not yet run, instance predicted included | forecast counted (95% interval) |
 |---|---|---|---|---|---|---|---|---|
-| sympy__sympy | 140 | 0 | 0 | 0 | 0 | 0 | 0 | not forecast (140 cases with no base data yet) |
+| sympy__sympy | 140 | 1 | 0 | 0 | 0 | 0 | 0 | not forecast (139 cases with no base data yet) |
 | sphinx-doc__sphinx | 130 | 130 | 82 | 0 | 0 | 82 | 0 | 82 (82-82) |
 | pydata__xarray | 95 | 95 | 93 | 19 | 0 | 74 | 0 | 74 (74-74) |
 | pylint-dev__pylint | 34 | 34 | 27 | 9 | 0 | 18 | 0 | 18 (18-18) |
 | mwaskom__seaborn | 31 | 31 | 31 | 16 | 0 | 15 | 0 | 15 (15-15) |
 | pytest-dev__pytest | 10 | 10 | 8 | 0 | 0 | 8 | 0 | 8 (8-8) |
 | pallets__flask | 9 | 9 | 8 | 8 | 8 | 0 | 0 | 0 (0-0) |
-| **all** | 449 | 309 | 249 | 52 | 8 | 197 | 0 | 197 (197-197) without the 140 unforecast |
+| **all** | 449 | 310 | 249 | 52 | 8 | 197 | 0 | 197 (197-197) without the 139 unforecast |
 
-Reproduction rate so far: 249 of 309 cases that ran (81%, 95% interval 76-85%). **Caveat:** 309 cases from 127 instances of 6 repositories; cases of one instance share its environment and inclusion, so the effective sample is nearer the number of instances, and the interval above is too narrow. sympy (140 cases) has no base data yet: if every sympy case were included it would add about 113 (106-118); if none, 0. A plain check, counted per case so far times the whole sample: 0.64 x 449 = 286.
+Reproduction rate so far: 249 of 310 cases that ran (80%, 95% interval 76-84%). **Caveat:** 310 cases from 128 instances of 7 repositories; cases of one instance share its environment and inclusion, so the effective sample is nearer the number of instances, and the interval above is too narrow. sympy (140 cases) has no base data yet: if every sympy case were included it would add about 112 (106-118); if none, 0. A plain check, counted per case so far times the whole sample: 0.64 x 449 = 285.
 
 ## sympy (fixed-order subset)
 
-sympy cases run: 0 of 140 (0 of 53 instances), in the fixed order of SYMPY_ORDER.json (the sample's stored, seeded order). No time cut-off so far.
+sympy cases run: 1 of 140 (1 of 53 instances), in the fixed order of SYMPY_ORDER.json (the sample's stored, seeded order). No time cut-off so far.
