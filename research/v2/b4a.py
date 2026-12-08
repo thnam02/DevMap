@@ -32,6 +32,7 @@ import time
 import urllib.error
 import urllib.parse
 
+import swe_eval as SE
 import traj_feasibility as TF
 
 OUT = os.path.join(TF.RES, "b4a")
@@ -40,6 +41,13 @@ PW = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 OV = os.path.join(PW, "overnight")
 SEED = 20261208
 N_SAMPLE = 30
+# (user, 2026-12-08, RULE.md A5.5) the first sheet (seed 20261208) was read to fix the parser: a new blind sample of 30
+# from the classified cases not in it, without READERS.md's three worked examples
+SEED2 = 20261210
+OLD_KEY = "SAMPLE_KEY_seed20261208.csv"
+READERS_EXAMPLES = {"pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219",
+                    "pydata__xarray-6992::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+                    "pytest-dev__pytest-11178::test/20240728_sweagent_gpt4o"}
 CLASSES = ["no test after the last edit", "tested, none of the broken tests", "ran a broken test and saw it fail",
            "ran a broken test, outcome not visible", "unclear"]
 OLD_MAP = {"a": CLASSES[0], "b": CLASSES[1], "c": CLASSES[2], "d": "unclear or outcome not visible"}
@@ -131,11 +139,15 @@ def do_fetch():
 
 TEST_FILE = re.compile(r"(^|/)(tests?|testing)/|(^|/)test_[^/]*\.py$|_test\.py$|(^|/)conftest\.py$")
 RUNNER = [r"\b(?:py\.test|pytest)\b", r"\bpython[0-9.]*\s+-m\s+(?:pytest|unittest)\b", r"\btox\b", r"\bruntests(?:\.py)?\b",
-          r"\bbin/test\b", r"\bpython[0-9.]*\s+-m\s+[\w.]+\.tests?\b", r"\bsympy\.test\(", r"\bdoctest\("]
+          r"\bbin/test\b", r"\bpython[0-9.]*\s+-m\s+[\w.]+\.tests?\b", r"\bsympy\.test\(", r"\bdoctest\(",
+          r"\bpython[0-9.]*\s+-m\s+doctest\b"]   # (A5.3) python -m doctest <file>: the doctests of the files it names
 PYRUN = re.compile(r"^(?:\S+=\S+\s+)*(?:timeout\s+\d+\s+)?python[0-9.]*\s+((?:-[^-\s]\S*\s+)*)(\S+\.py)\b")
 OPT_VAL = {"-k", "-m", "-p", "-c", "-o", "-W", "-n", "--rootdir", "--tb", "--deselect", "--ignore", "--maxfail",
            "--durations", "-r", "--junitxml", "--cov", "--log-level", "--timeout", "--override-ini", "--confcutdir",
            "--basetemp", "--import-mode", "-e"}
+# (user, 2026-12-08, RULE.md A5.2) documentation and changelog files are not source files
+DOC_FILE = re.compile(r"^docs?/|\.(?:rst|md)$|(?:^|/)(?:changes|changelog|history|news|authors|readme)(?:\.(?:rst|md|txt))?$",
+                      re.I)
 EDITOR_KINDS = ("create", "str_replace", "insert", "undo_edit", "edit")
 FAIL_ANY = re.compile(r"^(FAILED|ERROR)\b|\b[1-9]\d* failed\b|\b[1-9]\d* errors?\b|^FAILED \(|FAILED \((failures|errors)=|"
                       r"tests finished:.*\b[1-9]\d* (failed|exceptions?)|ERROR collecting|^E\s{3}", re.M)
@@ -286,7 +298,28 @@ def py_writes(text, cwd, repo, pfiles):
     return sorted(set(out))
 
 
-def edits_in(cmd, state, cwd, repo, pfiles, scripts):
+WRITE_VAR = re.compile(r"open\(\s*[A-Za-z_]\w*\s*,\s*(?:mode\s*=\s*)?['\"][wa]|\b[A-Za-z_]\w*\.write_text\(")
+OUT_PATH = re.compile(r"(?<![\w.-])((?:\.{1,2}/|/)?(?:[\w.-]+/)+[\w.-]+\.\w+)")
+
+
+def named_writes(text, obs, cwd, repo, pfiles, pkg):
+    """(RULE.md A5.4, user 2026-12-08) the files a Python script that writes under a variable name has written, read
+    from its own output: the paths it names (not on traceback lines) that are non-test source files in the submitted
+    patch; [] if it names none."""
+    if not WRITE_VAR.search(text or ""):
+        return []
+    out = set()
+    for line in (obs or "").splitlines():
+        if re.match(r'\s*File "', line):
+            continue
+        for x in OUT_PATH.findall(line):
+            f = resolve(x, cwd, repo)
+            if f and f in pfiles and is_source(f, repo, pfiles, pkg):
+                out.add(f)
+    return sorted(out)
+
+
+def edits_in(cmd, state, cwd, repo, pfiles, scripts, obs="", pkg=None):
     """[(file or None, kind)] for one action (RULE.md, Extraction 1): editor calls, apply_patch/git apply/patch,
     Python that writes files (its literal repository paths), heredocs and redirections into files, sed -i, tee, mv/cp
     onto a file. Also records the scripts the agent writes (scripts[file] = text), so a later python run of one that
@@ -303,11 +336,13 @@ def edits_in(cmd, state, cwd, repo, pfiles, scripts):
     for m in PY_HEREDOC.finditer(cmd):
         w = py_writes(m.group(2), cwd, repo, pfiles)
         if w is not None:
-            out += [(x, "python") for x in w] or [(None, "python")]
+            out += [(x, "python") for x in w] or [(x, "python (named in its output)") for x in
+                                                  named_writes(m.group(2), obs, cwd, repo, pfiles, pkg)] or [(None, "python")]
     for m in re.finditer(r"python[0-9.]*\s+-c\s+(['\"])(.*?)\1", cmd, re.S):
         w = py_writes(m.group(2), cwd, repo, pfiles)
         if w is not None:
-            out += [(x, "python") for x in w] or [(None, "python")]
+            out += [(x, "python") for x in w] or [(x, "python (named in its output)") for x in
+                                                  named_writes(m.group(2), obs, cwd, repo, pfiles, pkg)] or [(None, "python")]
     for m in CAT_HEREDOC.finditer(cmd):
         tgt = resolve(m.group(1) or m.group(4), cwd, repo)
         scripts[tgt] = m.group(5)
@@ -318,10 +353,13 @@ def edits_in(cmd, state, cwd, repo, pfiles, scripts):
         p = part.strip()
         m = PYRUN.match(p)
         if m and resolve(m.group(2), cwd, repo) in scripts:
-            w = py_writes(scripts[resolve(m.group(2), cwd, repo)], cwd, repo, pfiles)
+            sc = scripts[resolve(m.group(2), cwd, repo)]
+            w = py_writes(sc, cwd, repo, pfiles)
             understood = True
             if w is not None:
-                out += [(x, "python script") for x in w] or [(None, "python script")]
+                out += [(x, "python script") for x in w] or [(x, "python script (named in its output)") for x in
+                                                             named_writes(sc, obs, cwd, repo, pfiles, pkg)] or \
+                    [(None, "python script")]
         toks = tokens(p)
         if not toks:
             continue
@@ -378,10 +416,17 @@ def new_cwd(cmd, cwd, state):
     return "" if cwd in (".",) else cwd
 
 
-def is_source(f, repo, pfiles):
-    if not f or TEST_FILE.search(f):
+def in_pkg(f, pkg):
+    return bool(pkg) and bool(f) and f.startswith(pkg.rstrip("/") + "/")
+
+
+def is_source(f, repo, pfiles, pkg=None):
+    """(RULE.md Extraction 1, addendum A5.1-A5.2, user 2026-12-08) a file that is not a test file, not documentation or
+    a changelog, and that exists at the base commit or is in the submitted patch under the package's source directory
+    (swe_eval.LAYOUT): files the agent created elsewhere, in the patch or not, are not source files."""
+    if not f or TEST_FILE.search(f) or DOC_FILE.search(f):
         return False
-    return f in pfiles or bool(repo.exists(f))
+    return bool(repo.exists(f)) or (f in pfiles and in_pkg(f, pkg))
 
 
 def tokens(part):
@@ -432,7 +477,7 @@ def parse_test0(part, repo, own):
         targets += [TF.rel(x) for x in re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))]
     start = None
     for j, x in enumerate(toks):
-        if re.search(r"(pytest|py\.test|unittest|tox|runtests(\.py)?|bin/test)$", x) or re.match(r"[\w.]+\.tests?(\.|$)", x):
+        if re.search(r"(pytest|py\.test|unittest|doctest|tox|runtests(\.py)?|bin/test)$", x) or re.match(r"[\w.]+\.tests?(\.|$)", x):
             start = j + 1
             if re.match(r"[\w.]+\.tests?(\.|$)", x) and x not in ("pytest", "unittest"):
                 targets.append(x.replace(".", "/").rstrip("/") + ("" if x.endswith("tests") else ".py"))
@@ -465,8 +510,9 @@ def parse_test0(part, repo, own):
         targets = [t for t in targets if t != mm] + [mm.replace(".", "/") + ".py"]
     own_t = [t for t in targets if ("/" in t or t.endswith(".py") or "::" in t)
              and (t.split("::")[0] in own or repo.exists(t.split("::")[0]) is False)]
+    doct = re.search(r"-m\s+doctest\b", p) is not None   # (A5.3) runs the doctests of the files it names, or nothing
     return {"cmd": p[:300], "runner": re.search("|".join(RUNNER), p).group(0), "targets": targets[:20],
-            "own_targets": own_t[:10], "k": k, "whole_suite": not targets,
+            "own_targets": own_t[:10], "k": k, "whole_suite": not targets and not doct,
             "own_tests_only": bool(targets) and len(own_t) == len(targets)}
 
 
@@ -686,24 +732,25 @@ def extract_one(c, insts):
     base = (insts.get(c["instance"]) or {}).get("base_commit")
     repo = Repo(c["repo"], base)
     rec["base_files_read"] = repo.files is not None
+    pkg = (SE.LAYOUT.get(c["repo"]) or (None,))[0]   # (A5.1) the package's source directory
     own, edits, unknown, kinds, scripts, cwds = set(), [], [], {}, {}, []
     cwd = ""
     for k, s in enumerate(st):
         after_cd = new_cwd(s["cmd"], cwd, s["state"])
         cwds.append((cwd, after_cd))
         k0 = TF.edit_target(s["cmd"], s["state"])[1]
-        es = edits_in(s["cmd"], s["state"], [cwd, after_cd], repo, pfiles, scripts)
+        es = edits_in(s["cmd"], s["state"], [cwd, after_cd], repo, pfiles, scripts, s["obs"], pkg)
         kinds[k] = k0 if k0 in EDITOR_KINDS else ("shell" if es else None)
         for f, kind in es:
             if f and not f.startswith("/") and repo.exists(f) is False and f not in pfiles:
                 bn = [x for x in pfiles if os.path.basename(x) == os.path.basename(f) and not TEST_FILE.search(x)]
                 if len(bn) == 1 and "/" not in f:   # a bare file name after a cd: the one patch file of that name
                     f = bn[0]
-            if f and repo.exists(f) is False and f not in pfiles:
-                own.add(f)
+            if f and repo.exists(f) is False and not (f in pfiles and in_pkg(f, pkg)):
+                own.add(f)   # (A5.1) created by the agent: outside the patch, or in it outside the package's source
             if f is None:
                 unknown.append(k)
-            elif is_source(f, repo, pfiles):
+            elif is_source(f, repo, pfiles, pkg):
                 edits.append((k, kind, f))
         cwd = after_cd if persistent else ""   # mini-swe-agent runs each action in a new shell: a cd does not last
     E = edits[-1][0] if edits else None
@@ -900,13 +947,19 @@ def med(xs):
 
 def sheet(recs):
     """SAMPLE_SHEET.csv for the two readers, blind (no class, reason or why in the sample), rows shuffled; the rule's
-    own label, its reason and why the case is in the sample go to SAMPLE_KEY.csv."""
+    own label, its reason and why the case is in the sample go to SAMPLE_KEY.csv. (RULE.md A5.5, user 2026-12-08) The
+    first sheet (every unclear case and 30 random others, seed 20261208) was read to fix the parser and is kept as
+    SAMPLE_SHEET_seed20261208.csv / SAMPLE_KEY_seed20261208.csv; this sheet holds 30 classified cases drawn at random
+    (seed SEED2) from those not in it, without READERS.md's worked examples. Returns (unclear cases not in the old sheet,
+    cases drawn, cases in the old sheet)."""
     ex = TF.jload(os.path.join(TF.CACHE, "b4a_excerpts.json"), {})
-    unc = [r for r in recs if r["cls"] == "unclear"]
-    rest = sorted((r for r in recs if r["cls"] != "unclear"), key=lambda r: r["id"])
-    pick = random.Random(SEED).sample(rest, min(N_SAMPLE, len(rest)))
-    rows_ = sorted(unc, key=lambda r: r["id"]) + sorted(pick, key=lambda r: r["id"])
-    random.Random(SEED + 1).shuffle(rows_)
+    old = {x["case_id"] for x in csv.DictReader(open(os.path.join(OUT, OLD_KEY)))}   # missing: stop, never redraw blind
+    unc_new = sorted(r["id"] for r in recs if r["cls"] == "unclear" and r["id"] not in old)
+    rest = sorted((r for r in recs if r["cls"] != "unclear" and r["id"] not in old and r["id"] not in READERS_EXAMPLES),
+                  key=lambda r: r["id"])
+    pick = random.Random(SEED2).sample(rest, min(N_SAMPLE, len(rest)))
+    rows_ = sorted(pick, key=lambda r: r["id"])
+    random.Random(SEED2 + 1).shuffle(rows_)
     p, pk = os.path.join(OUT, "SAMPLE_SHEET.csv"), os.path.join(OUT, "SAMPLE_KEY.csv")
     with open(p + ".tmp", "w", newline="") as fh, open(pk + ".tmp", "w", newline="") as fk:
         w, wk = csv.writer(fh), csv.writer(fk)
@@ -917,10 +970,10 @@ def sheet(recs):
             w.writerow([n, r["id"], r["repo"], r["agent"], "; ".join(r.get("broken") or [])[:600],
                         ex.get(r["id"], "(no session)"), "", ""])
             wk.writerow([n, r["id"], r["cls"], r["reason"], r.get("unclear_group") or "",
-                         "every unclear case" if r["cls"] == "unclear" else f"random (seed {SEED})"])
+                         f"random (seed {SEED2}), not in the first sheet"])
     os.replace(p + ".tmp", p)
     os.replace(pk + ".tmp", pk)
-    return len(unc), len(pick)
+    return unc_new, len(pick), len(old)
 
 
 DISP = {"run_all": "run all", "proviso": "ValueRTS", "traditional": "traditional rule", "testmon": "testmon",
@@ -957,7 +1010,7 @@ def class_table(L, groups, recs, key_name):
 def report(recs):
     J = join(recs)
     TF.jdump(J, os.path.join(TF.CACHE, "b4a_join.json"))
-    n_unc, n_pick = sheet(recs)
+    unc_new, n_pick, n_old = sheet(recs)
     doc = TF.jload(os.path.join(OUT, "sessions.json"))
     old = {(a["instance"], a["submission"]): a for a in TF.jload(os.path.join(TF.CACHE, "analysis.json"), []) or []}
     cnt = collections.Counter(r["cls"] for r in recs)
@@ -972,7 +1025,11 @@ def report(recs):
          "no tool and no test was run, nothing in src/ changed, B3's rows and work files were only read. Rule: "
          "[RULE.md](RULE.md), committed before any session was parsed (97fa1cc) and applied unchanged; its addendum "
          "(dated 2026-12-08, added after the first results at the user's request) defines sections 3.2 to 3.4 and how "
-         "unclear cases are reported. Sessions: the public `swe-bench-submissions` store over HTTPS, downloaded once and "
+         "unclear cases are reported. Addendum A5 (f5f11ef, written after a blind reading of the first sample sheet and "
+         "before this run) makes precise which files count as the last edit (base files, or patch files under the "
+         "package's source; not documentation or changelogs), counts `python -m doctest` as a test command and reads "
+         "Python writes named in their own output; the report before it is "
+         "[REPORT_before_lastedit_fix.md](REPORT_before_lastedit_fix.md). Sessions: the public `swe-bench-submissions` store over HTTPS, downloaded once and "
          "kept outside the repository (`<PROVISO_WORK>/swe/trajs/files/`); the list is [sessions.json](sessions.json), "
          "the derived data [extract.jsonl](extract.jsonl).", ""]
     bad = [c for c in doc["cases"] if c.get("fetch_error")]
@@ -1128,9 +1185,13 @@ def report(recs):
                      f"{('%.0f%%' % med(ptc)) if ptc else '-'} ({len(ptc)}) | {('%.0f×' % med(ra)) if ra else '-'} ({len(ra)}) |")
         L.append("")
     L += ["## 5. Sample sheet for two readers", "",
-          f"[SAMPLE_SHEET.csv](SAMPLE_SHEET.csv): every unclear case ({n_unc}) and {n_pick} others drawn at random (seed "
-          f"{SEED}), in a shuffled order (seed {SEED + 1}), each with its session excerpt after the last edit and two "
-          "empty label columns. The sheet shows no class, reason or why a case is in it; the rule's own label (the third "
+          f"[SAMPLE_SHEET.csv](SAMPLE_SHEET.csv): {n_pick} classified cases drawn at random (seed {SEED2}) from those not "
+          f"in the first sheet ({n_old} cases, read to fix the parser and kept as "
+          "[SAMPLE_SHEET_seed20261208.csv](SAMPLE_SHEET_seed20261208.csv) with "
+          "[SAMPLE_KEY_seed20261208.csv](SAMPLE_KEY_seed20261208.csv); RULE.md A5.5), leaving out READERS.md's worked "
+          f"examples, in a shuffled order (seed {SEED2 + 1}), each with its session excerpt after the last edit and two "
+          "empty label columns. Unclear cases not in the first sheet (not in this one either): "
+          + (", ".join(f"`{x}`" for x in unc_new) if unc_new else "none") + ". The sheet shows no class, reason or why a case is in it; the rule's own label (the third "
           "label), its reason and why the case was drawn are in [SAMPLE_KEY.csv](SAMPLE_KEY.csv), to be opened only "
           "after both readers have labelled. For sessions with no command log the excerpt is the start of the stored "
           "file. Instructions for the readers: [READERS.md](READERS.md).", "",
