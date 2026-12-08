@@ -1,6 +1,6 @@
 # B3: cases where ValueRTS did not select every broken test
 
-Written 2026-12-08 02:03Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
+Written 2026-12-08 02:17Z by `research/v2/b3_missdiag.py` (read-only; the tool is not changed). Per case: the broken tests ValueRTS missed, their failure messages (the missed tests run once on the patched tree, plain pytest), what the patch changes, the missed tests' records in the instance's saved map, the other tools, and for each missed test its file alone at the base (orderdep.py run b3) and the 3 reruns after the patch and 3 at the base that confirmed it. Every test: `results/b3/miss_diagnosis_b3.json`.
 
 
 ## Update (2026-12-08): 10 more sphinx cases, by-cause line over all 17
@@ -24,6 +24,57 @@ Ten more B3 cases where ValueRTS did not select every broken test came in on 202
     fails to import, and every app that loads `sphinx.ext.autodoc` fails in its setup.
   - glm-4.5's `test_html_translator` (section H): `SeeAlso` changed its base class and gained its own `run`.
 - **Unexplained: 0.**
+
+**Second axis: the kind of change (2026-12-08, `research/v2/testmon_why.py`, `results/b3/TESTMON_WHY.md`).**
+
+Each case's patch is classified from the base and patched source, package files only. The kinds are:
+- function body;
+- signature;
+- function or method added or removed;
+- class attribute;
+- module fails on later import (a changed `def`'s annotation, default or decorator names something the module does not
+  bind when it is imported);
+- other: base classes, classes added or removed, module-level statements.
+
+Missed tests by cause and by whether the case's patch changes only function bodies:
+
+| Cause | Function body only (9 cases) | Also a change outside function bodies (7 cases) | All |
+|---|---|---|---|
+| Shared build, marked | 602 | 501 | 1,103 |
+| Shared build, unmarked | 84 | 39 | 123 |
+| Cross-file state | 4 | 3 | 7 |
+| Name lookup | 0 | 482 | 482 |
+| **All** | 690 | 1,025 | 1,715 |
+
+The kinds of change in the 7 cases:
+- signature: lingma-72b and honeycomb;
+- function or method added or removed: gpt-4o, blackboxai, sweagent and glm-4.5;
+- class attribute: sweagent, autocoderover and glm-4.5;
+- module fails on later import: lingma-72b;
+- other: blackboxai (module constants and an import) and glm-4.5 (`SeeAlso`'s base class).
+
+**The 7 cases with a change outside function bodies are exactly the 7 where testmon misses no broken test.**
+- testmon keeps one block per file for everything outside function bodies. Every test that ran a line of that file holds
+  that block. Each of these patches changes it, so testmon selects every test that touched the file: 48-88% of the
+  suite, against ValueRTS's 3-45%.
+- That block is what links ValueRTS's missed tests in testmon's stored records, in all 7 cases. The exception is
+  lingma-72b: for 49 of its tests, testmon's reason is not recorded, because its stored record for each holds only the
+  test's own file.
+- In the 9 cases that change only function bodies, testmon misses tests too (1 to 248 per case).
+
+**Of ValueRTS's missed tests in the 7, how many reused a build made by an earlier test**, by the build's structure
+(marked + unmarked):
+- gpt-4o: 24 of 27;
+- lingma-72b: 469 of 481;
+- blackboxai: 4 of 4;
+- sweagent: 193 of 193;
+- autocoderover: 1 of 1;
+- glm-4.5: 197 of 198;
+- honeycomb: 121 of 121.
+
+So in 6 of the 7, the shared-build limit and the change outside function bodies act together. The change outside
+function bodies is what testmon catches; the shared build is why ValueRTS's records hold no changed function. In
+lingma-72b the build structure is the same, but every missed test fails first on the import-time error.
 
 **Every test whose own record holds a function the patch really changes was selected**, in all 17 cases. In 3 new
 cases the diagnosis's list of changed functions also names a function that only a hunk's context lines touch:
