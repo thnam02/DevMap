@@ -3,7 +3,12 @@
 # proviso-v2.5.1, research/v2 from ~/proviso-dev), 1 worker, MemoryMax 4 GB (no swap), OOMScoreAdjust 800 (kill order:
 # side lane 900, B3 800, held-out 700, xarray 500, sqlalchemy 200), nice 10, on the CPUs the other lanes use least
 # (B3_CPUS, else overnight/b3.cpus.<UNIT>, else the 2 least busy over 10 s), OOMPolicy=continue. Its window goes to overnight/main_overlap.json.
-# WHAT is the text of that window. ARGS: b3.py's arguments. Exit: the unit's exit status.
+# WHAT is the text of that window. ARGS: b3.py's arguments. Exit: the unit's exit status, or 4 after a memory kill.
+# (user, 2026-12-08) B3_MEMMAX: the unit's MemoryMax (default 4G; the sympy phase reads overnight/b3.memmax.sympy in
+# b3_run.sh); it goes into B3_TIMING_NOTE, so every row carries the cap it ran under. Every -E value is quoted (a value
+# with spaces, such as B3_LAST_RESULT="worker exit 255", made systemd-run try to run `exit`). A process of the unit
+# killed by the OOM killer (b3.py itself or any child) writes overnight/b3.memkill.<UNIT> and exits 4: b3_run.sh then
+# stops that worker for good (no automatic restart) and b3_start.py starts nothing while such a file exists.
 set -u
 U=$1; WHAT=$2; shift 2
 W=$HOME/proviso-work/v2; DEV=$HOME/proviso-dev; WT=$HOME/devmap-v251-b3; B=$HOME/proviso-logs; LOG=$B/b3.log
@@ -49,20 +54,28 @@ if [ -n "${B3_CPUS:-}" ]; then CPUS=$B3_CPUS
 elif [ -s $W/overnight/b3.cpus.$U ]; then CPUS=$(head -1 $W/overnight/b3.cpus.$U | tr -d ' 
 '); log "CPUs from overnight/b3.cpus.$U: $CPUS"
 else read -r CPUS LOAD <<< "$(least_cpus 2)"; log "CPU busy over 10 s: $LOAD"; fi
-NOTE="B3 lane: 1 worker on CPUs $CPUS, MemoryMax 4 GB, beside B1 sqlalchemy, B1 xarray, the held-out lane and the side lane: its times are not comparable with a run alone"
-TEXT="$WHAT (b3_unit.sh $U, user 2026-12-06): 1 worker on CPUs $CPUS, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+CAP=${B3_MEMMAX:-4G}
+NOTE="B3 lane: 1 worker on CPUs $CPUS, MemoryMax $CAP, beside B1 sqlalchemy, B1 xarray, the held-out lane and the side lane: its times are not comparable with a run alone"
+TEXT="$WHAT (b3_unit.sh $U, user 2026-12-06): 1 worker on CPUs $CPUS, MemoryMax $CAP, OOMScoreAdjust 800, nice 10"
 window open "$TEXT"
 trap 'window close "$TEXT"' EXIT
 log "start on CPUs $CPUS: b3.py $*"
 systemctl --user reset-failed $U 2>/dev/null
-systemd-run --user --wait --collect --quiet --unit=$U --slice=app.slice -p MemoryMax=4G -p MemorySwapMax=0 \
+T0=$(date +%s)
+systemd-run --user --wait --collect --quiet --unit=$U --slice=app.slice -p MemoryMax=$CAP -p MemorySwapMax=0 \
   -p CPUQuota=200% -p Nice=10 -p OOMScoreAdjust=800 -p OOMPolicy=continue -p LimitNOFILE=65536 \
   -p StandardOutput=append:$LOG -p StandardError=append:$LOG -p WorkingDirectory=$WT \
-  -E PROVISO_WORK=$W -E RESCORE_RESULTS=$DEV/research/v2/results -E B3_OUT=${B3_OUT:-$DEV/research/v2/results/b3} \
-  -E B3_ONLY=${B3_ONLY:-} -E "B3_TIMING_NOTE=$NOTE" -E B3_LAST_RESULT=${B3_LAST_RESULT:-} -E B3_DEADLINE=${B3_DEADLINE:-} \
-  -E PROVISO_TEST_TIMEOUT=${PROVISO_TEST_TIMEOUT:-1800} -E PROVISO_WORKERS=${PROVISO_WORKERS:-4} -E NAMERTS_WORKERS=1 \
+  -E "PROVISO_WORK=$W" -E "RESCORE_RESULTS=$DEV/research/v2/results" -E "B3_OUT=${B3_OUT:-$DEV/research/v2/results/b3}" \
+  -E "B3_ONLY=${B3_ONLY:-}" -E "B3_TIMING_NOTE=$NOTE" -E "B3_LAST_RESULT=${B3_LAST_RESULT:-}" -E "B3_DEADLINE=${B3_DEADLINE:-}" \
+  -E "PROVISO_TEST_TIMEOUT=${PROVISO_TEST_TIMEOUT:-1800}" -E "PROVISO_WORKERS=${PROVISO_WORKERS:-4}" -E NAMERTS_WORKERS=1 \
   -E NAMERTS_HOME=$W/NameRTS -E NAMERTS_DEPS=$W/nr-deps-3.12 -E TDAD_SRC=$W/TDAD/tdad/src -E PROVISO_TAG=proviso-v2.5.1 \
   -E HOME=$HOME -E PATH=$PATH /usr/bin/taskset -c $CPUS $W/../venv/bin/python -u research/v2/b3.py "$@"
 rc=$?
 log "exit $rc ($(systemctl --user show $U -p Result --value 2>/dev/null))"
+oom=$(journalctl --user -u $U --since "@$T0" -o short-iso --no-pager 2>/dev/null | grep -m1 -iE "killed by the OOM killer|oom-kill")
+if [ -n "$oom" ]; then
+  echo "$(date -u +%FT%TZ) unit $U (MemoryMax $CAP): a process was killed for memory; journal: $oom" > $W/overnight/b3.memkill.$U
+  log "memory kill (MemoryMax $CAP): $oom; wrote overnight/b3.memkill.$U; exit 4 (the worker stops for good)"
+  exit 4
+fi
 exit $rc
