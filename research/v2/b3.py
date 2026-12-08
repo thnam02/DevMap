@@ -1582,10 +1582,23 @@ def report():
              "any tool that runs one test shows those, so the counted cases are also given without them. Every tool "
              "table is given three ways: counted cases; counted cases without session-level collection failures; every "
              "reproduced case that ran."]
-    lines += tool_table(rep, "Counted cases (inclusion rule)", "Reproduced cases of included instances.")
-    lines += tool_table([r for r in rep if not sess(r)], "Counted cases, without session-level collection failures",
+    # (user, 2026-12-08) every tool on the same cases: the three tool tables keep only the cases where every tool has a
+    # result; the cases left out, per tool that has none there, are listed (the per-tool table below keeps each tool's own)
+    every = lambda r: all(t in (r.get("b3") or {}) for t in TOOLS)
+    gone = lambda rr: "; ".join(f"{t} {n}" for t, n in ((t, sum(1 for r in rr if t not in (r.get("b3") or {})))
+                                                        for t in TOOLS) if n)
+    lines += ["", "**Every tool on the same cases** (user, 2026-12-08): the three tables below keep only the cases where "
+              "every tool has a result. Left out, by the tool with no result there: counted " + (gone(rep) or "none") +
+              f" ({len(rep) - len([r for r in rep if every(r)])} cases); counted without session failures " +
+              (gone([r for r in rep if not sess(r)]) or "none") + "; all that ran " + (gone(ran) or "none") +
+              f" ({len(ran) - len([r for r in ran if every(r)])} cases). The per-tool table after them gives each tool "
+              "on every case where it ran."]
+    lines += tool_table([r for r in rep if every(r)], "Counted cases (inclusion rule)",
+                        "Reproduced cases of included instances, every tool with a result.")
+    lines += tool_table([r for r in rep if not sess(r) and every(r)], "Counted cases, without session-level collection failures",
                         "As above, without the cases whose whole session fails to collect.")
-    lines += tool_table(ran, "Every reproduced case that ran", "Every reproduced case, included or not.")
+    lines += tool_table([r for r in ran if every(r)], "Every reproduced case that ran",
+                        "Every reproduced case, included or not, every tool with a result.")
     lines += by_tool([("Counted", rep), ("Counted, without session failures", [r for r in rep if not sess(r)]),
                       ("All that ran", ran)])
     lines += notes(rs)
