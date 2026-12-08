@@ -1,6 +1,6 @@
 # Scoring: the original rule and the visible rule, every tool
 
-Written 2026-12-08 02:34Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
+Written 2026-12-08 02:42Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
 
 **(a) Original rule** (`rts.missed`): a failing test file (a file that fails to import or collect in the changed state) is caught when the tool's scored set, cut to the universe, holds a test of that file.
 
@@ -72,12 +72,12 @@ Each cell: breaking pairs with a missed failure / failing tests missed. Rows are
 | sphinx | NameRTS | 16 | 3 / 3 | 3 / 3 | 0 / 0 |
 | sphinx | EkstaP | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sphinx | TDAD | 16 | 11 / 703 | 11 / 703 | 10 / 699 |
-| xarray | ValueRTS (the row's version) | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
-| xarray | traditional | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
-| xarray | testmon | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
-| xarray | NameRTS | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
-| xarray | EkstaP | 3 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 (2 not yet re-scored) |
-| xarray | TDAD | 3 | 3 / 86 | 3 / 86 (2 not yet re-scored) | 3 / 86 (2 not yet re-scored) |
+| xarray | ValueRTS (the row's version) | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | traditional | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | testmon | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | NameRTS | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | EkstaP | 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| xarray | TDAD | 3 | 3 / 86 | 3 / 86 | 3 / 86 |
 | dask | ValueRTS (the row's version) | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | traditional | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | testmon | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -95,13 +95,13 @@ Total, B1 scenario S:
 
 | Tool | Breaking pairs | (a) original | (b) visible | (c) visible, order-dependent excluded |
 |---|---|---|---|---|
-| ValueRTS (the row's version) | 112 | 3 / 3 | 3 / 3 (2 not yet re-scored) | 0 / 0 |
+| ValueRTS (the row's version) | 112 | 3 / 3 | 3 / 3 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 28 | 0 / 0 | 0 / 0 | 0 / 0 |
-| traditional | 112 | 0 / 0 | 0 / 0 (2 not yet re-scored) | 0 / 0 |
-| testmon | 112 | 23 / 49 | 12 / 12 (2 not yet re-scored) | 8 / 8 |
-| NameRTS | 110 | 20 / 37 | 20 / 37 (2 not yet re-scored) | 17 / 34 |
-| EkstaP | 111 | 7 / 8 | 7 / 8 (2 not yet re-scored) | 7 / 8 |
-| TDAD | 95 | 78 / 1078 | 78 / 1078 (2 not yet re-scored) | 77 / 1074 |
+| traditional | 112 | 0 / 0 | 0 / 0 | 0 / 0 |
+| testmon | 112 | 23 / 49 | 12 / 12 | 8 / 8 |
+| NameRTS | 110 | 20 / 37 | 20 / 37 | 17 / 34 |
+| EkstaP | 111 | 7 / 8 | 7 / 8 | 7 / 8 |
+| TDAD | 95 | 78 / 1078 | 78 / 1078 | 77 / 1074 |
 
 ### Scenario F
 
