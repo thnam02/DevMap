@@ -119,22 +119,22 @@ Without a v2.5.1 result: `a1dd0d7dcdd8`, `8fcd3ac17435`, `d8c57107dfde`, `f340d6
 
 ## B3: counted cases
 
-As results/b3/report.md counts them (reproduced cases of included instances; every one breaks a test). 12 are session-level collection failures, where a tool whose own run crashed on the collection error is scored as showing it (not a miss).
+As results/b3/report.md counts them (reproduced cases of included instances; every one breaks a test). 15 are session-level collection failures, where a tool whose own run crashed on the collection error is scored as showing it (not a miss).
 
-All cases counted: 124. Common sets: 6 tools: **116**; 5 tools (without NameRTS): **124**; 4 tools (without NameRTS and TDAD): **124**.
+All cases counted: 197. Common sets: 6 tools: **189**; 5 tools (without NameRTS): **197**; 4 tools (without NameRTS and TDAD): **197**.
 
-| Tool | 6 tools (116) | 5 tools (without NameRTS) (124) | 4 tools (without NameRTS and TDAD) (124) | Every case the tool ran on |
+| Tool | 6 tools (189) | 5 tools (without NameRTS) (197) | 4 tools (without NameRTS and TDAD) (197) | Every case the tool ran on |
 |---|---|---|---|---|
-| ValueRTS | 10 (8.6%) | 10 (8.1%) | 10 (8.1%) | 10 of 124 (8.1%) |
-| traditional | 9 (7.8%) | 9 (7.3%) | 9 (7.3%) | 9 of 124 (7.3%) |
-| testmon | 15 (12.9%) | 17 (13.7%) | 17 (13.7%) | 17 of 124 (13.7%) |
-| NameRTS | 20 (17.2%) | – | – | 20 of 116 (17.2%) |
-| EkstaP | 1 (0.9%) | 3 (2.4%) | 3 (2.4%) | 3 of 124 (2.4%) |
-| TDAD | 90 (77.6%) | 95 (76.6%) | – | 95 of 124 (76.6%) |
+| ValueRTS | 16 (8.5%) | 16 (8.1%) | 16 (8.1%) | 16 of 197 (8.1%) |
+| traditional | 12 (6.3%) | 12 (6.1%) | 12 (6.1%) | 12 of 197 (6.1%) |
+| testmon | 21 (11.1%) | 23 (11.7%) | 23 (11.7%) | 23 of 197 (11.7%) |
+| NameRTS | 34 (18.0%) | – | – | 34 of 189 (18.0%) |
+| EkstaP | 1 (0.5%) | 3 (1.5%) | 3 (1.5%) | 3 of 197 (1.5%) |
+| TDAD | 152 (80.4%) | 157 (79.7%) | – | 157 of 197 (79.7%) |
 
 ### Cases a tool did not run on (by repository and reason)
 
-**NameRTS**: did not run on 8 of 124 cases.
+**NameRTS**: did not run on 8 of 197 cases.
 
 - pytest, 8: RuntimeError: NameRTS's own test run recorded nothing (dynamic_deps empty  
   `pytest-11143 20250515_codartai`, `pytest-11148 20241016_IBM-SWE-1.0`, `pytest-11148 20241128_SWE-Fixer_Qwen2.5-7b-retriever_`, `pytest-11148 20250214_agentless_lite_o3_mini`, `pytest-11160 20241121_autocoderover-v2.0-claude-3-5-s`, `pytest-11178 20240728_sweagent_gpt4o`, `pytest-11217 20240820_honeycomb`, `pytest-8428 20240820_honeycomb`
