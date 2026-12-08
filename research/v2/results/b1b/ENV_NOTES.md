@@ -647,3 +647,32 @@ lane (B3: overnight/b3.stopped; B1b: its sympy stop file).
 Rule (user, 2026-12-08): a sympy instance whose plain run still exceeds 3,600 s with this setting is recorded as "not
 runnable within the suite limit" (B3: status not_runnable, in the report's "not runnable" line; B1b: counted as skipped
 with that cause, as its other not-runnable instances).
+
+## B3 sympy phase: memory cap 10 GB (2026-12-08, user)
+
+What: B3's unit for the sympy phase (3,600 s limit) runs with MemoryMax 10 GB instead of 4 GB, swap still 0. It is
+written in `overnight/b3.memmax.sympy` (`10G`), read by lanes/b3_run.sh (B3_MEMMAX) and applied by lanes/b3_unit.sh
+(commits 5f8b804, eb9b239). The cap is the unit's, so it applies to every tool: the harness process (b3.py) and every
+tool's set-up and selection run in the same unit. Each row carries the cap it ran under in `timing_note_beside`
+("MemoryMax 10G"); the non-sympy rows ran under 4 GB. The memory guard and the kill order (OOMScoreAdjust 800) are
+unchanged. A process killed for memory stops that worker for good (`overnight/b3.memkill.<UNIT>`, no automatic
+restart) and the cap is not raised again without the user's reply. b3.py's own stop message still names "the 4 GB
+cap" (its text is not changed); the cap in force is the one in the row's note.
+
+Why: the 4 GB cap was a sharing limit, chosen so that B3 fits beside the other lanes, not a limit of any tool. It was
+exceeded on the first sympy instance (sympy-22005, 1.9) at 10:11:50Z, during the instance's set-up, after the
+ValueRTS recording, testmon's recording and NameRTS's set-up had finished. The process killed was the harness process
+itself: b3.py, anonymous RSS 4.18 GB, holding the instance's ValueRTS map (covmap.json, 142 MB on disk) while it read
+NameRTS's output (dependencies.json, 29 MB). No tool process went over the cap, no case ran and no row was written.
+
+How it was chosen: by the user, without per-step memory data. B1's sympy rows record each step's time, not its memory
+(record_s, testmon_record_s, namerts_init_s, ekstap_init_s), and the only B1 memory record is mem.log's per-minute
+reading of the whole B1 unit, with 3 sympy workers at once and page cache included (hourly maxima 7.5 to 16.6 GB,
+peak 16.6 GB). B3's rows record peak memory per step (`instance_steps` for the set-up, `steps` for the case: PSS of b3.py and its children, and the unit's cgroup
+memory), so the first sympy instance run at 10 GB is its own measurement.
+
+When: set on 2026-12-08 while no sympy job ran (B3 worker 0 killed at 10:11:50Z, worker 1 stopped by hand at
+10:29Z during sympy-21313's set-up; B1b's sympy instances have not started). No row ran under it before this note.
+The two set-ups that did not finish are logged in overnight.log, not as case kills: their in-progress files were
+moved to `overnight/b3.inprogress-stale/` so that the restart takes SYMPY_ORDER from its first instance
+(sympy-22005), in order.
