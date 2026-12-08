@@ -199,6 +199,23 @@ def say(msg):
     print(time.strftime("%H:%M:%S"), msg, flush=True)
 
 
+def header_line(res_dir):
+    """The reports' header line (B3 and B1b): the setting and the slow-marked tests left out per version."""
+    try:
+        v = json.load(open(os.path.join(res_dir, "b3", "measure_sympy", "noslow_check.json")))["versions"]
+    except (OSError, ValueError, KeyError):
+        v = {}
+    key = lambda k: tuple(int(x) for x in k.split("."))
+    per = "; ".join(f"{k} {q['noslow (B1' + chr(39) + 's setting)']['deselected']} of "
+                    f"{q['as B3 today (no options)']['collected']:,}" for k, q in sorted(v.items(), key=lambda kv: key(kv[0]))
+                    if q.get("works"))
+    return ("**sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool "
+            "ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool "
+            "leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests "
+            "left out, of those collected, at the first instance of each version (results/b3/measure_sympy/"
+            "noslow_check.json): " + (per or "not measured") + ".")
+
+
 def summary(res):
     """{tool: tests} for the row."""
     return {"ok": res.get("ok"), "slow_marked": res.get("slow_marked"), "tolerance": res.get("tolerance"),
