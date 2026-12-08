@@ -4,6 +4,8 @@ Rows: 309 of 449 cases. ok 301; reproduced 249, of which counted (inclusion rule
 
 Inclusion rule (B1b's, per instance): an instance with more than 10% of its tests failing at the base, or a universe under 5 s, is excluded from the counted results and kept in the data, marked (`inclusion`). *Session*: the whole session fails to collect after the patch, so every universe test counts as failing; any tool that runs one test shows those, so the counted cases are also given without them. Every tool table is given three ways: counted cases; counted cases without session-level collection failures; every reproduced case that ran.
 
+**sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests left out, of those collected, at the first instance of each version (results/b3/measure_sympy/noslow_check.json): 1.8 158 of 10,132; 1.9 182 of 10,540; 1.10 180 of 10,651; 1.11 181 of 10,820; 1.12 188 of 11,061; 1.13 193 of 11,165.
+
 **Every tool on the same cases** (user, 2026-12-08): the three tables below keep only the cases where every tool has a result. Left out, by the tool with no result there: counted namerts 8 (8 cases); counted without session failures namerts 5; all that ran namerts 9; ekstap 1 (9 cases). The per-tool table after them gives each tool on every case where it ran.
 
 ## Counted cases (inclusion rule)
