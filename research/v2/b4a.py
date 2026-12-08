@@ -348,6 +348,8 @@ def edits_in(cmd, state, cwd, repo, pfiles, scripts):
             out += [(resolve(x, cwd, repo), "tee") for x in toks[1:] if not x.startswith("-")][:3]
         if toks[0] in ("mv", "cp") and len(toks) >= 3 and not toks[-1].startswith("-"):
             dst = resolve(toks[-1], cwd, repo)
+            if dst and repo.files is not None and dst not in repo.files and (repo.exists(dst) or toks[-1].endswith("/")):
+                dst = os.path.join(dst, os.path.basename(toks[-2]))   # moved into a directory
             if dst and (dst.endswith(".py") or repo.exists(dst)):
                 out.append((dst, toks[0]))
         if toks[0] not in ("cat",):
@@ -545,88 +547,75 @@ def status(obs, bfile, rest):
     return "not visible"
 
 
-def extract_one(c, insts):
-    rec = {k: c[k] for k in ("id", "instance", "repo", "version", "agent", "split", "store_key")}
-    rec["broken"] = c["broken"]
-    try:
-        t = json.load(open(local(c["store_key"])))
-    except (OSError, ValueError) as e:
-        rec.update(cls="unclear", reason=f"the session cannot be read: not JSON ({str(e)[:80]})", cause="the session cannot be read")
-        return rec, []
-    why = not_a_log(t)
-    if why:
-        rec.update(cls="unclear", reason=f"the session cannot be read: {why}", cause="the session cannot be read", steps=None)
-        return rec, []
-    st, info = steps_t(t)
-    rec["format"] = ("OpenDevin CodeAct" if isinstance(t, dict) and isinstance(t.get("traj"), list) else
-                     "SWE-agent .traj" if isinstance(t, dict) and t.get("trajectory") else "messages")
-    persistent = rec["format"] == "OpenDevin CodeAct" or any((s["state"] or {}).get("working_dir") for s in st)
-    if not st:
-        rec.update(cls="unclear", reason="the session cannot be read: no steps in it", cause="the session cannot be read")
-        return rec, []
-    rec["exit_status"] = info.get("exit_status")
-    rec["steps"] = len(st)
-    pfiles = set(TF.patch_files(info.get("submission") or ""))
-    rec["patch_files"] = sorted(pfiles)
-    base = (insts.get(c["instance"]) or {}).get("base_commit")
-    repo = Repo(c["repo"], base)
-    rec["base_files_read"] = repo.files is not None
-    own, edits, unknown, kinds, scripts, cwds = set(), [], [], {}, {}, []
-    cwd = ""
-    for k, s in enumerate(st):
-        after_cd = new_cwd(s["cmd"], cwd, s["state"])
-        cwds.append((cwd, after_cd))
-        k0 = TF.edit_target(s["cmd"], s["state"])[1]
-        es = edits_in(s["cmd"], s["state"], [cwd, after_cd], repo, pfiles, scripts)
-        kinds[k] = k0 if k0 in EDITOR_KINDS else ("shell" if es else None)
-        for f, kind in es:
-            if f and not f.startswith("/") and repo.exists(f) is False and f not in pfiles:
-                bn = [x for x in pfiles if os.path.basename(x) == os.path.basename(f) and not TEST_FILE.search(x)]
-                if len(bn) == 1 and "/" not in f:   # a bare file name after a cd: the one patch file of that name
-                    f = bn[0]
-            if f and repo.exists(f) is False and f not in pfiles:
-                own.add(f)
-            if f is None:
-                unknown.append(k)
-            elif is_source(f, repo, pfiles):
-                edits.append((k, kind, f))
-        cwd = after_cd if persistent else ""   # mini-swe-agent runs each action in a new shell: a cd does not last
-    E = edits[-1][0] if edits else None
-    rec["last_edit"] = {"step": E, "kind": edits[-1][1], "file": edits[-1][2], "time": st[E]["t"]} if edits else None
-    rec["source_edits"] = len(edits)
-    rec["own_files"] = sorted(own)[:20]
-    bw = {b: broken_where(b, repo) for b in c["broken"]}
-    rec["broken_files"] = {b: v[0] for b, v in bw.items()}
-    after, tests = [], []
-    for k in range(E + 1 if E is not None else 0, len(st)):
-        s = st[k]
-        item = {"step": k, "cmd": s["cmd"][:300], "time": s["t"], "editor": kinds.get(k) in EDITOR_KINDS,
-                "may_edit_unknown": k in unknown, "test_commands": [], "own_scripts": []}
-        if kinds.get(k) not in EDITOR_KINDS:
-            for part in split_parts(TF.HEREDOC.sub("<<HEREDOC", s["cmd"].replace("\\\n", " "))):
-                r = parse_test(part, repo, own, cwds[k][1] if re.match(r"\s*cd\s", s["cmd"]) else cwds[k][0])
-                if r is None:
-                    continue
-                if isinstance(r, tuple):
-                    item["own_scripts"].append(r[1])
-                    continue
-                r["broken"] = {}
-                for b, (bf, rest) in bw.items():
-                    lvl = runs(r, bf, rest)
-                    if lvl:
-                        r["broken"][b] = {"ran": lvl, "output": status(s["obs"], bf, rest)}
-                r["shows_failure"] = bool(FAIL_ANY.search(s["obs"])) or (
-                    "Traceback (most recent call last)" in s["obs"] and "Error" in "\n".join(s["obs"].splitlines()[-5:]))
-                r["truncated"] = bool(TF.TRUNC.search(s["obs"]))
-                r["summary"] = (SUMMARY.findall(s["obs"]) or [""])[-1][:160]
-                r["step"] = k
-                item["test_commands"].append(r)
-                tests.append(r)
-        after.append(item)
-    rec["after"] = after
-    rec["test_commands_after"] = len(tests)
-    rec["any_failure_shown"] = any(r["shows_failure"] for r in tests)
-    # ------------------------------------------------------------------ the rule (RULE.md, first match wins)
+NOTEST_SUB = ["ran nothing after it", "ran only code the agent wrote", "ran other commands, no project test"]
+NAV = re.compile(r"^\s*(open|goto|scroll_up|scroll_down|search_file|search_dir|find_file|filemap|submit|exit_\w+|skip|"
+                 r"str_replace_editor\s+view|view)\b")
+SUBMIT = re.compile(r"COMPLETE_TASK_AND_SUBMIT|[A-Z_]*SWE_AGENT_FINAL_OUTPUT|^\s*submit\b|^\s*exit_\w+")
+INLINE_PY = re.compile(r"\bpython[0-9.]*\s+(-c\s|-\s*<<)")
+
+
+def action_kind(cmd, kind):
+    """editor (an edit), nav (viewing/navigation tools), submit, empty or shell (A1)."""
+    if kind in EDITOR_KINDS:
+        return "editor"
+    if not cmd.strip():
+        return "empty"
+    if SUBMIT.search(cmd):
+        return "submit"
+    if NAV.match(cmd):
+        return "nav"
+    return "shell"
+
+
+def is_comment_or_blank(l):
+    return not l.strip() or l.strip().startswith("#")
+
+
+def trivial_edit(cmd, kind):
+    """Addendum A2 (a): True if the edit changes 3 lines or fewer and only removes or comments out code (every line it
+    adds is blank or a comment); False otherwise or when its size cannot be read."""
+    import difflib
+    old = new = None
+    if kind == "edit":
+        m = re.match(r"\s*edit\s+(\d+)(?::(\d+))?\s*\n(.*?)\n?end_of_edit", cmd, re.S)
+        if not m:
+            return False
+        n_old = int(m.group(2) or m.group(1)) - int(m.group(1)) + 1
+        body = [l for l in m.group(3).split("\n")] if m.group(3).strip() else []
+        return 0 < n_old <= 3 and all(is_comment_or_blank(l) for l in body)
+    if kind == "str_replace":
+        try:
+            toks = shlex.split(cmd)
+            old, new = toks[toks.index("--old_str") + 1], toks[toks.index("--new_str") + 1]
+        except (ValueError, IndexError):
+            return False
+    elif kind == "python":
+        m = re.search(r"to_replace\s*=\s*r?(?:\"{3}|'{3})(.*?)(?:\"{3}|'{3})\s*,\s*new_content\s*=\s*r?(?:\"{3}|'{3})(.*?)(?:\"{3}|'{3})", cmd, re.S)
+        if not m:
+            return False
+        old, new = m.group(1), m.group(2)
+    elif kind == "sed":
+        m = re.search(r"sed\s+-i\S*\s+['\"]?(\d+)(?:,(\d+))?d['\"]?\s", cmd + " ")
+        if not m or re.search(r"sed\s+-i.*sed\s+-i", cmd, re.S):
+            return False
+        n = int(m.group(2) or m.group(1)) - int(m.group(1)) + 1
+        return 0 < n <= 3
+    elif kind in ("apply_patch", "patch"):
+        rm = [l[1:] for l in cmd.split("\n") if l.startswith("-") and not l.startswith("---")]
+        ad = [l[1:] for l in cmd.split("\n") if l.startswith("+") and not l.startswith("+++")]
+        return 0 < len(rm) <= 3 and all(is_comment_or_blank(l) for l in ad)
+    else:
+        return False
+    d = list(difflib.ndiff(old.split("\n"), new.split("\n")))
+    rm = [l[2:] for l in d if l.startswith("- ")]
+    ad = [l[2:] for l in d if l.startswith("+ ")]
+    return 0 < len(rm) <= 3 and all(is_comment_or_blank(l) for l in ad)
+
+
+def classify(E, info_k, unknown):
+    """RULE.md's classes for a last edit at step E (first match wins)."""
+    after = info_k[E + 1:] if E is not None else info_k
+    tests = [t for a in after for t in a["test_commands"]]
     cert = {b for r in tests for b, v in r["broken"].items() if v["ran"] == "certain"}
     maybe = {b for r in tests for b, v in r["broken"].items() if v["ran"] == "maybe"} - cert
     outs = collections.defaultdict(list)
@@ -664,8 +653,134 @@ def extract_one(c, insts):
         own_only = all(r["own_tests_only"] for r in tests)
         cls, why = CLASSES[1], (f"{len(tests)} test command(s) after the last edit, none ran a broken test"
                                 + (" (only the agent's own test files)" if own_only else ""))
-    rec.update(cls=cls, reason=why, cause=cause, broken_certain=sorted(cert), broken_maybe=sorted(maybe),
-               passing_and_failing_conflict=bool(passing_only) and any("failed" in outs[b] for b in cert))
+    return cls, why, cause, {"broken_certain": sorted(cert), "broken_maybe": sorted(maybe),
+                             "passing_and_failing_conflict": bool(passing_only) and any("failed" in outs[b] for b in cert),
+                             "not_visible_summary_no_failure": bool(cert) and cls == CLASSES[3] and all(
+                                 re.search(r"\d+ passed", t["summary"] or "") and not re.search(r"failed|error", t["summary"] or "")
+                                 for t in tests if any(b in cert for b in t["broken"]))}
+
+
+def extract_one(c, insts):
+    rec = {k: c[k] for k in ("id", "instance", "repo", "version", "agent", "split", "store_key")}
+    rec["broken"] = c["broken"]
+    try:
+        t = json.load(open(local(c["store_key"])))
+    except (OSError, ValueError) as e:
+        rec.update(cls="unclear", reason=f"the session cannot be read: not JSON ({str(e)[:80]})", cause="the session cannot be read", unclear_group="session has no command log")
+        return rec, []
+    why = not_a_log(t)
+    if why:
+        rec.update(cls="unclear", reason=f"the session cannot be read: {why}", cause="the session cannot be read", unclear_group="session has no command log", steps=None)
+        return rec, []
+    st, info = steps_t(t)
+    rec["format"] = ("OpenDevin CodeAct" if isinstance(t, dict) and isinstance(t.get("traj"), list) else
+                     "SWE-agent .traj" if isinstance(t, dict) and t.get("trajectory") else "messages")
+    persistent = rec["format"] == "OpenDevin CodeAct" or any((s["state"] or {}).get("working_dir") for s in st)
+    if not st:
+        rec.update(cls="unclear", reason="the session cannot be read: no steps in it", cause="the session cannot be read", unclear_group="session has no command log")
+        return rec, []
+    rec["exit_status"] = info.get("exit_status")
+    rec["steps"] = len(st)
+    pfiles = set(TF.patch_files(info.get("submission") or ""))
+    rec["patch_files"] = sorted(pfiles)
+    base = (insts.get(c["instance"]) or {}).get("base_commit")
+    repo = Repo(c["repo"], base)
+    rec["base_files_read"] = repo.files is not None
+    own, edits, unknown, kinds, scripts, cwds = set(), [], [], {}, {}, []
+    cwd = ""
+    for k, s in enumerate(st):
+        after_cd = new_cwd(s["cmd"], cwd, s["state"])
+        cwds.append((cwd, after_cd))
+        k0 = TF.edit_target(s["cmd"], s["state"])[1]
+        es = edits_in(s["cmd"], s["state"], [cwd, after_cd], repo, pfiles, scripts)
+        kinds[k] = k0 if k0 in EDITOR_KINDS else ("shell" if es else None)
+        for f, kind in es:
+            if f and not f.startswith("/") and repo.exists(f) is False and f not in pfiles:
+                bn = [x for x in pfiles if os.path.basename(x) == os.path.basename(f) and not TEST_FILE.search(x)]
+                if len(bn) == 1 and "/" not in f:   # a bare file name after a cd: the one patch file of that name
+                    f = bn[0]
+            if f and repo.exists(f) is False and f not in pfiles:
+                own.add(f)
+            if f is None:
+                unknown.append(k)
+            elif is_source(f, repo, pfiles):
+                edits.append((k, kind, f))
+        cwd = after_cd if persistent else ""   # mini-swe-agent runs each action in a new shell: a cd does not last
+    E = edits[-1][0] if edits else None
+    rec["last_edit"] = {"step": E, "kind": edits[-1][1], "file": edits[-1][2], "time": st[E]["t"]} if edits else None
+    rec["source_edits"] = len(edits)
+    rec["own_files"] = sorted(own)[:20]
+    bw = {b: broken_where(b, repo) for b in c["broken"]}
+    rec["broken_files"] = {b: v[0] for b, v in bw.items()}
+    # every step of the session, parsed once: test commands (with the broken tests they ran), runs of the agent's own
+    # code, other shell commands, navigation/editor actions and the submission (addendum A1)
+    info_k = []
+    for k, s in enumerate(st):
+        item = {"step": k, "cmd": s["cmd"][:300], "time": s["t"], "editor": kinds.get(k) in EDITOR_KINDS,
+                "may_edit_unknown": k in unknown, "test_commands": [], "own_scripts": [], "act": action_kind(s["cmd"], kinds.get(k))}
+        if kinds.get(k) not in EDITOR_KINDS:
+            for part in split_parts(TF.HEREDOC.sub("<<HEREDOC", s["cmd"].replace("\\\n", " "))):
+                r = parse_test(part, repo, own, cwds[k][1] if re.match(r"\s*cd\s", s["cmd"]) else cwds[k][0])
+                if r is None:
+                    continue
+                if isinstance(r, tuple):
+                    item["own_scripts"].append(r[1])
+                    continue
+                r["broken"] = {}
+                for b, (bf, rest) in bw.items():
+                    lvl = runs(r, bf, rest)
+                    if lvl:
+                        r["broken"][b] = {"ran": lvl, "output": status(s["obs"], bf, rest)}
+                r["shows_failure"] = bool(FAIL_ANY.search(s["obs"])) or (
+                    "Traceback (most recent call last)" in s["obs"] and "Error" in "\n".join(s["obs"].splitlines()[-5:]))
+                r["truncated"] = bool(TF.TRUNC.search(s["obs"]))
+                r["summary"] = (SUMMARY.findall(s["obs"]) or [""])[-1][:160]
+                r["step"] = k
+                item["test_commands"].append(r)
+            if item["act"] == "shell" and not item["test_commands"] and (item["own_scripts"] or INLINE_PY.search(s["cmd"])):
+                item["act"] = "own code"
+            elif item["test_commands"]:
+                item["act"] = "test"
+            elif item["act"] == "shell" and kinds.get(k) == "shell" and k not in unknown and all(
+                    re.match(r"\s*(cat\b|echo\b|printf\b|sed\s+-i|tee\b|mv\b|cp\b)", p_) for p_ in split_parts(
+                        TF.HEREDOC.sub("<<HEREDOC", s["cmd"].replace("\\\n", " "))) if p_.strip()):
+                item["act"] = "write"   # only writes a file (a scratch file or a test file): nothing is run
+        info_k.append(item)
+    cls, why, cause, extra = classify(E, info_k, unknown)
+    after = info_k[E + 1:] if E is not None else info_k
+    rec["after"] = after
+    tests = [t for a in after for t in a["test_commands"]]
+    rec["test_commands_after"] = len(tests)
+    rec["any_failure_shown"] = any(r["shows_failure"] for r in tests)
+    rec.update(cls=cls, reason=why, cause=cause, **extra)
+    if cause in ("the session cannot be read", "no edit to a non-test source file located"):
+        rec["unclear_group"] = "session has no command log" if cause == "the session cannot be read" else "no source edit located"
+    # A1: what a case without a test after its last edit ran instead
+    if cls == CLASSES[0]:
+        acts = [a["act"] for a in after]
+        rec["no_test_sub"] = (NOTEST_SUB[1] if "own code" in acts else NOTEST_SUB[2] if "shell" in acts else NOTEST_SUB[0])
+        rec["no_test_other_cmds"] = sorted({(a["cmd"].strip().split() or ["?"])[0] for a in after if a["act"] == "shell"})[:12]
+        rec["no_test_own_code_and_other"] = "own code" in acts and "shell" in acts
+    # A2 (a): trailing edits of 3 changed lines or fewer that only remove or comment out code are ignored
+    triv = [(k, trivial_edit(st[k]["cmd"], kd)) for k, kd, f in edits]
+    Ea, skipped = E, []
+    for k, tv in reversed(triv):
+        if k != Ea:
+            continue
+        if tv:
+            skipped.append(k)
+            prev = [x for x, _, _ in edits if x < k]
+            Ea = prev[-1] if prev else None
+        else:
+            break
+    rec["sens_a"] = {"last_edit": Ea, "skipped_trivial_edits": skipped,
+                     "cls": classify(Ea, info_k, unknown)[0] if Ea is not None else "unclear"}
+    # A2 (b), (c): project tests (a test command that is not on the agent's own test files only)
+    proj = [a["step"] for a in info_k if any(not t["own_tests_only"] for t in a["test_commands"])]
+    first = edits[0][0] if edits else None
+    rec["sens_b_no_project_test_after_first_edit"] = None if first is None else not any(k > first for k in proj)
+    rec["sens_c_never_ran_project_test"] = not proj
+    rec["main_project_test"] = None if E is None else not any(k > E for k in proj)
     return rec, st
 
 
@@ -700,7 +815,11 @@ def do_extract():
         wait_window()
         rec, st = extract_one(c, insts)
         recs.append(rec)
-        ex[c["id"]] = excerpt(rec, st)
+        if st:
+            ex[c["id"]] = excerpt(rec, st)
+        else:
+            raw = open(local(c["store_key"]), errors="replace").read(12000)
+            ex[c["id"]] = "[the session file is not a log of commands the parser reads; its first 12,000 characters]\n" + raw
         print(time.strftime("%H:%M:%S"), c["id"][:70], "|", rec["cls"], flush=True)
     p = os.path.join(OUT, "extract.jsonl")
     with open(p + ".tmp", "w") as fh:
@@ -755,6 +874,8 @@ def join(recs):
             j["flags"] = {t: {k: v.get(k) for k in ("all_broken_selected", "any_broken_selected", "none_broken_selected")}
                           for t, v in (r.get("b3") or {}).items()}
             j["tool_test_s"] = {t: v.get("test_s") for t, v in (A.get("tools") or {}).items() if isinstance(v, dict)}
+            j["pct_time"] = {t: v.get("pct_time") for t, v in (r.get("b3") or {}).items() if isinstance(v, dict)}
+            j["included"] = bool((r.get("inclusion") or {}).get("included"))
             sel = (A.get("selections") or {}).get("file")
             op = os.path.join(PW, os.path.dirname(sel), "A_outcomes.json") if sel else None
             try:
@@ -778,22 +899,59 @@ def med(xs):
 
 
 def sheet(recs):
+    """SAMPLE_SHEET.csv for the two readers, blind (no class, reason or why in the sample), rows shuffled; the rule's
+    own label, its reason and why the case is in the sample go to SAMPLE_KEY.csv."""
     ex = TF.jload(os.path.join(TF.CACHE, "b4a_excerpts.json"), {})
     unc = [r for r in recs if r["cls"] == "unclear"]
     rest = sorted((r for r in recs if r["cls"] != "unclear"), key=lambda r: r["id"])
     pick = random.Random(SEED).sample(rest, min(N_SAMPLE, len(rest)))
     rows_ = sorted(unc, key=lambda r: r["id"]) + sorted(pick, key=lambda r: r["id"])
-    p = os.path.join(OUT, "SAMPLE_SHEET.csv")
-    with open(p + ".tmp", "w", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["case_id", "repository", "agent", "why_in_sample", "rule_class", "rule_reason", "last_edit_step",
-                    "broken_tests", "session_excerpt_after_last_edit", "label_reader_1", "label_reader_2"])
-        for r in rows_:
-            w.writerow([r["id"], r["repo"], r["agent"], "every unclear case" if r["cls"] == "unclear" else f"random (seed {SEED})",
-                        r["cls"], r["reason"], (r.get("last_edit") or {}).get("step"), "; ".join(r.get("broken") or [])[:600],
+    random.Random(SEED + 1).shuffle(rows_)
+    p, pk = os.path.join(OUT, "SAMPLE_SHEET.csv"), os.path.join(OUT, "SAMPLE_KEY.csv")
+    with open(p + ".tmp", "w", newline="") as fh, open(pk + ".tmp", "w", newline="") as fk:
+        w, wk = csv.writer(fh), csv.writer(fk)
+        w.writerow(["sheet_row", "case_id", "repository", "agent", "broken_tests", "session_excerpt",
+                    "label_reader_1", "label_reader_2"])
+        wk.writerow(["sheet_row", "case_id", "label_rule", "rule_reason", "unclear_group", "why_in_sample"])
+        for n, r in enumerate(rows_, 1):
+            w.writerow([n, r["id"], r["repo"], r["agent"], "; ".join(r.get("broken") or [])[:600],
                         ex.get(r["id"], "(no session)"), "", ""])
+            wk.writerow([n, r["id"], r["cls"], r["reason"], r.get("unclear_group") or "",
+                         "every unclear case" if r["cls"] == "unclear" else f"random (seed {SEED})"])
     os.replace(p + ".tmp", p)
+    os.replace(pk + ".tmp", pk)
     return len(unc), len(pick)
+
+
+DISP = {"run_all": "run all", "proviso": "ValueRTS", "traditional": "traditional rule", "testmon": "testmon",
+        "namerts": "NameRTS", "ekstap": "EkstaP", "tdad": "TDAD"}
+J_ORDER = ["run_all", "proviso", "traditional", "testmon", "namerts", "ekstap", "tdad"]
+
+
+def framework(a):
+    for k, v in (("sweagent", "SWE-agent"), ("mini-v", "mini-swe-agent"), ("opendevin", "OpenDevin"),
+                 ("RepoGraph", "RepoGraph"), ("Isoform", "Isoform"), ("emergent", "emergent"),
+                 ("epam-ai-run", "epam-ai-run"), ("KGCompass", "KGCompass"), ("SAGE", "Salesforce SAGE")):
+        if k in a:
+            return v
+    return a
+
+
+def pc(n, d):
+    return f"{n} ({100 * n / d:.0f}%)" if d else f"{n}"
+
+
+def class_table(L, groups, recs, key_name):
+    """Rows: groups of cases; columns: the four main classes, unclear, % no test of the classified."""
+    short = ["no test", "tested none", "saw fail", "not visible"]
+    L += [f"| {key_name} | Cases | " + " | ".join(short) + " | unclear | no test, % of classified |",
+          "|---|---|" + "---|" * (len(short) + 2)]
+    for g, rs in groups:
+        c = collections.Counter(r["cls"] for r in rs)
+        k = len(rs) - c["unclear"]
+        L.append(f"| {g} | {len(rs)} | " + " | ".join(str(c[x]) for x in CLASSES[:4]) + f" | {c['unclear']} | "
+                 + (f"{100 * c[CLASSES[0]] / k:.0f}%" if k else "-") + " |")
+    L.append("")
 
 
 def report(recs):
@@ -803,26 +961,28 @@ def report(recs):
     doc = TF.jload(os.path.join(OUT, "sessions.json"))
     old = {(a["instance"], a["submission"]): a for a in TF.jload(os.path.join(TF.CACHE, "analysis.json"), []) or []}
     cnt = collections.Counter(r["cls"] for r in recs)
+    unc = [r for r in recs if r["cls"] == "unclear"]
+    cl = [r for r in recs if r["cls"] != "unclear"]
+    N = len(cl)
+    ugrp = collections.Counter(r.get("unclear_group") or f"other: {r.get('cause') or r['reason'][:60]}" for r in unc)
+    excl = (f"Percentages are over the {N} classified cases; the {len(unc)} unclear cases are left out ("
+            + "; ".join(f"{k}: {v}" for k, v in ugrp.most_common()) + ").")
     L = ["# B4a: what the agents tested after their last edit", "",
          f"Written {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())} by `research/v2/b4a.py` (user, 2026-12-08). Read-only: "
          "no tool and no test was run, nothing in src/ changed, B3's rows and work files were only read. Rule: "
-         "[RULE.md](RULE.md), committed before any session was parsed (97fa1cc) and applied unchanged. Sessions: the "
-         "public `swe-bench-submissions` store over HTTPS, downloaded once and kept outside the repository "
-         "(`<PROVISO_WORK>/swe/trajs/files/`); the list is [sessions.json](sessions.json), the derived data "
-         "[extract.jsonl](extract.jsonl).", ""]
+         "[RULE.md](RULE.md), committed before any session was parsed (97fa1cc) and applied unchanged; its addendum "
+         "(dated 2026-12-08, added after the first results at the user's request) defines sections 3.2 to 3.4 and how "
+         "unclear cases are reported. Sessions: the public `swe-bench-submissions` store over HTTPS, downloaded once and "
+         "kept outside the repository (`<PROVISO_WORK>/swe/trajs/files/`); the list is [sessions.json](sessions.json), "
+         "the derived data [extract.jsonl](extract.jsonl).", ""]
     bad = [c for c in doc["cases"] if c.get("fetch_error")]
     L += ["## 1. Cases with a published session", "",
           f"{len(doc['cases'])} of B3's 449 cases (the plan's figure: 183). Downloaded: {len(doc['cases']) - len(bad)}"
           + (f"; not downloaded: {len(bad)} (" + "; ".join(f"{c['id']}: {c['fetch_error']}" for c in bad[:5]) + ")" if bad else "; none refused")
-          + f", {sum(c.get('bytes_local') or 0 for c in doc['cases']) / 1e6:.0f} MB.", "",
-          "| Repository | Cases | Agents (submissions) |", "|---|---|---|"]
-    by = collections.defaultdict(list)
-    for c in doc["cases"]:
-        by[c["repo"]].append(c)
-    for k in sorted(by, key=lambda k: -len(by[k])):
-        L.append(f"| {k} | {len(by[k])} | {len({c['agent'] for c in by[k]})} |")
-    ag = collections.Counter(c["agent"] for c in doc["cases"])
-    L += ["", "Agents: " + ", ".join(f"{a} {n}" for a, n in ag.most_common()) + ".", ""]
+          + f", {sum(c.get('bytes_local') or 0 for c in doc['cases']) / 1e6:.0f} MB. "
+          f"{len({c['agent'] for c in doc['cases']})} distinct agents (submissions) from "
+          f"{len({framework(c['agent']) for c in doc['cases']})} agent frameworks, on "
+          f"{len({c['repo'] for c in doc['cases']})} repositories.", ""]
     ok = [r for r in recs if r.get("steps") is not None]
     L += ["## 2. Extraction", "",
           f"- Sessions parsed: {len(ok)}; last edit to a non-test source file located in "
@@ -834,18 +994,86 @@ def report(recs):
           f"- Cases that ran own scripts (not tests of the repository) after the last edit: "
           f"{sum(1 for r in ok if any(a['own_scripts'] for a in r['after']))}.",
           f"- Session end: " + ", ".join(f"{k} {v}" for k, v in collections.Counter(str(r.get('exit_status')) for r in ok).most_common(6)) + ".", ""]
-    L += ["## 3. Classes", "", "| Class | Cases | non-sympy | sympy |", "|---|---|---|---|"]
-    for k in CLASSES:
+    L += ["## 3. Classes", "", excl, "",
+          "| Class | Cases | % of classified | non-sympy | sympy |", "|---|---|---|---|---|"]
+    for k in CLASSES[:4]:
         rs = [r for r in recs if r["cls"] == k]
-        L.append(f"| {k} | {len(rs)} | {sum(r['repo'] != 'sympy__sympy' for r in rs)} | {sum(r['repo'] == 'sympy__sympy' for r in rs)} |")
-    sub = collections.Counter(r.get("cause") or r["reason"][:60] for r in recs if r["cls"] == "unclear")
-    L += ["", "Unclear, by cause: " + "; ".join(f"{k} ({v})" for k, v in sub.most_common()) + ".", ""]
+        L.append(f"| {k} | {len(rs)} | {100 * len(rs) / N:.0f}% | {sum(r['repo'] != 'sympy__sympy' for r in rs)} | "
+                 f"{sum(r['repo'] == 'sympy__sympy' for r in rs)} |")
+    L += [f"| unclear (left out) | {len(unc)} | - | {sum(r['repo'] != 'sympy__sympy' for r in unc)} | "
+          f"{sum(r['repo'] == 'sympy__sympy' for r in unc)} |", "",
+          "Unclear, reported apart:", ""]
+    for g in ("session has no command log", "no source edit located"):
+        rs = [r for r in unc if r.get("unclear_group") == g]
+        L.append(f"- **{g}**: {len(rs)}" + (" (" + ", ".join(f"{a} {n}" for a, n in collections.Counter(
+            r["agent"] for r in rs).most_common()) + ")" if rs else "") + ".")
+    oth = [r for r in unc if not r.get("unclear_group")]
+    for c_, n in collections.Counter(r.get("cause") or r["reason"][:60] for r in oth).most_common():
+        L.append(f"- other: {c_}: {n}.")
+    L.append("")
     conf = [r for r in recs if r.get("passing_and_failing_conflict")]
     if conf:
         L += [f"Rule consequence: {len(conf)} case(s) where one broken test was shown failing and another only passing "
               "are unclear by the first-match order (" + ", ".join(r["id"] for r in conf) + ").", ""]
-    # comparison with the 20
-    L += ["### The 20 cases of the earlier check (TRAJ_FEASIBILITY.md, 2026-11-29)", "",
+    nv = [r for r in recs if r["cls"] == CLASSES[3]]
+    if nv:
+        L += [f"Of the {len(nv)} cases 'ran a broken test, outcome not visible', {sum(1 for r in nv if r.get('not_visible_summary_no_failure'))} case(s) "
+              "have outputs whose only summary reports passing tests and no failure (for example a cut output ending "
+              "'N passed'); the rule keeps them in this class because no line names the broken test.", ""]
+    # 3.1 subclasses
+    nt = [r for r in recs if r["cls"] == CLASSES[0]]
+    L += ["### 3.1 No test after the last edit, split (addendum A1)", "",
+          "| What the agent ran after its last edit | Cases | % of the class | % of classified |", "|---|---|---|---|"]
+    for s_ in (NOTEST_SUB[0], NOTEST_SUB[1], NOTEST_SUB[2]):
+        n = sum(1 for r in nt if r.get("no_test_sub") == s_)
+        L.append(f"| {s_} | {n} | {100 * n / len(nt):.0f}% | {100 * n / N:.0f}% |")
+    both = sum(1 for r in nt if r.get("no_test_own_code_and_other"))
+    oc = collections.Counter(x for r in nt if r.get("no_test_sub") == NOTEST_SUB[2] for x in r.get("no_test_other_cmds") or [])
+    L += ["", f"Of the cases that ran only code the agent wrote, {both} also ran other commands (the subclass takes own "
+          "code first). Commands in 'ran other commands' (first word, cases): "
+          + ", ".join(f"`{k}` {v}" for k, v in oc.most_common(12)) + ".", ""]
+    # 3.2 sensitivity
+    a_rs = [r for r in cl if (r.get("sens_a") or {}).get("cls") not in (None, "unclear")]
+    a_lost = N - len(a_rs)
+    a_moved = sum(1 for r in cl if (r.get("sens_a") or {}).get("skipped_trivial_edits"))
+    b_rs = [r for r in cl if r.get("sens_b_no_project_test_after_first_edit") is not None]
+    L += ["### 3.2 The main figure counted other ways (addendum A2)", "",
+          "| Count | No test | Of | % |", "|---|---|---|---|",
+          f"| Main: no test command after the last edit | {len(nt)} | {N} | {100 * len(nt) / N:.0f}% |",
+          f"| Main, counting runs on the agent's own test files as no test | {sum(1 for r in cl if r.get('main_project_test'))} | {N} | "
+          f"{100 * sum(1 for r in cl if r.get('main_project_test')) / N:.0f}% |",
+          f"| (a) last edits of ≤3 lines that only remove or comment out code ignored | "
+          f"{sum(1 for r in a_rs if r['sens_a']['cls'] == CLASSES[0])} | {len(a_rs)} | "
+          f"{100 * sum(1 for r in a_rs if r['sens_a']['cls'] == CLASSES[0]) / len(a_rs):.0f}% |",
+          f"| (b) no project test after the first source edit | {sum(1 for r in b_rs if r['sens_b_no_project_test_after_first_edit'])} | "
+          f"{len(b_rs)} | {100 * sum(1 for r in b_rs if r['sens_b_no_project_test_after_first_edit']) / len(b_rs):.0f}% |",
+          f"| (c) never ran a project test in the session | {sum(1 for r in cl if r.get('sens_c_never_ran_project_test'))} | {N} | "
+          f"{100 * sum(1 for r in cl if r.get('sens_c_never_ran_project_test')) / N:.0f}% |", "",
+          f"All four over the {N} classified cases ({len(unc)} unclear left out). (a): {a_moved} case(s) had a trivial "
+          f"last edit ignored; {a_lost} case(s) became unclear under (a) and are left out of its row. "
+          "(b) and (c) count project tests only: a runner on the agent's own test files is not a project test.", ""]
+    ach = collections.Counter((r["cls"], r["sens_a"]["cls"]) for r in cl if r.get("sens_a") and r["sens_a"]["cls"] != r["cls"])
+    if ach:
+        L += ["Class changes under (a): " + "; ".join(f"{a} → {b}: {n}" for (a, b), n in ach.most_common()) + ".", ""]
+    # 3.3 agents, repositories
+    L += ["### 3.3 By agent and by repository", "",
+          f"{len({r['agent'] for r in recs})} distinct agents (submissions), {len({framework(r['agent']) for r in recs})} "
+          "frameworks. Classes: no test after the last edit, tested none of the broken tests, saw a broken test fail, "
+          "ran one with the outcome not visible.", ""]
+    by = collections.defaultdict(list)
+    for r in recs:
+        by[r["agent"]].append(r)
+    class_table(L, [(a, by[a]) for a in sorted(by, key=lambda a: (-len(by[a]), a))], recs, "Agent (submission)")
+    byf = collections.defaultdict(list)
+    for r in recs:
+        byf[framework(r["agent"])].append(r)
+    class_table(L, [(a, byf[a]) for a in sorted(byf, key=lambda a: (-len(byf[a]), a))], recs, "Framework")
+    byr = collections.defaultdict(list)
+    for r in recs:
+        byr[r["repo"]].append(r)
+    class_table(L, [(a, byr[a]) for a in sorted(byr, key=lambda a: (-len(byr[a]), a))], recs, "Repository")
+    # 3.4 the 20
+    L += ["### 3.4 The 20 cases of the earlier check (TRAJ_FEASIBILITY.md, 2026-11-29)", "",
           "| Case | Earlier class | This rule | Agrees | Why they differ |", "|---|---|---|---|---|"]
     agree = 0
     byid = {(r["instance"], r["agent"]): r for r in recs if "instance" in r}
@@ -860,15 +1088,19 @@ def report(recs):
         why = "" if same else diff_why(a, r)
         L.append(f"| {inst} ({subm[:30]}) | ({a['cls']}) {o} | {r['cls']} | {'yes' if same else '**no**'} | {why} |")
     L += ["", f"Agreement: {agree} of {len(old)}.", ""]
-    # join
+    # 4 join
     done = {k for k, v in J.items() if v.get("status") == "ok"}
     sym_left = sum(1 for r in recs if r["repo"] == "sympy__sympy" and r["id"] not in done)
     L += ["## 4. Join with B3's rows", "",
           f"B3 rows with status ok for {len(done)} of the {len(recs)} cases; {sym_left} sympy case(s) still to come (they join "
-          "as B3's sympy lane finishes them; rerun `b4a.py report`). Broken tests selected: B3's own flags, on B3's "
-          "reproduced broken tests (only where B3 sets them). Share of time: the tool's test time divided by the time of "
-          "the repository tests the agent ran after its last edit, both from the patched run's per-test durations "
-          "(A_outcomes.json); median over the class's cases where the agent's tests resolve to at least one test id.", ""]
+          "as B3's sympy lane finishes them; rerun `b4a.py report`).",
+          "- **Broken tests selected**: B3's own flags, on B3's reproduced broken tests, over the cases where B3 reproduced "
+          "them; given on all of these and on the counted cases only (B3's inclusion rule, `inclusion.included`).",
+          "- **Share of test time**: B3's `pct_time`, the tool's test time as a share of the whole suite's time on the "
+          "patched run; median over the class's cases with a B3 row (all / counted only).",
+          "- **× the agent's tests**: the tool's test time divided by the time of the repository tests the agent ran "
+          "after its last edit, both from the patched run's per-test durations (A_outcomes.json); median over the cases "
+          "where the agent's tests resolve to at least one test id.", ""]
     for k in CLASSES:
         rs = [r for r in recs if r["cls"] == k and r["id"] in done]
         L += [f"### {k}: {sum(1 for r in recs if r['cls'] == k)} cases, {len(rs)} with a B3 row", ""]
@@ -877,26 +1109,31 @@ def report(recs):
             continue
         fl = [J[r["id"]] for r in rs]
         withag = [j for j in fl if j.get("agent_test_s")]
-        L += [f"Agent's own tests after the last edit resolve to test ids in {len(withag)} case(s)"
-              + (f" (median {med([j['agent_tests'] for j in withag])} tests, {med([j['agent_test_s'] for j in withag])} s)" if withag else "") + ".", "",
-              "| Tool | every / at least one / none broken test selected | median share of test time vs the agent's tests | median share of the whole suite's time |",
-              "|---|---|---|---|"]
         rep = [j for j in fl if j.get("reproduced")]
-        L.insert(len(L) - 2 - 0, f"B3 reproduced the broken tests in {len(rep)} of these {len(fl)} cases; the selection "
-                                 "counts are over those.")
-        L.insert(len(L) - 2, "")
-        for t in TOOLS:
-            ff = [j["flags"][t] for j in rep if t in (j.get("flags") or {})]
-            c3 = (f"{sum(bool(x['all_broken_selected']) for x in ff)} / {sum(bool(x['any_broken_selected']) for x in ff)} / "
-                  f"{sum(bool(x['none_broken_selected']) for x in ff)} of {len(ff)}") if ff else "n/a"
+        repc = [j for j in rep if j.get("included")]
+        L += [f"B3 reproduced the broken tests in {len(rep)} of these {len(fl)} cases, {len(repc)} of them counted. "
+              f"The agent's own tests after the last edit resolve to test ids in {len(withag)} case(s)"
+              + (f" (median {med([j['agent_tests'] for j in withag])} tests, {med([j['agent_test_s'] for j in withag])} s)" if withag else "") + ".", "",
+              "| Tool | every / at least one / none broken test selected, reproduced | same, counted only | median share of test time, all / counted | × the agent's tests |",
+              "|---|---|---|---|---|"]
+        for t in J_ORDER:
+            def c3(js):
+                ff = [j["flags"][t] for j in js if (j.get("flags") or {}).get(t, {}).get("any_broken_selected") is not None]
+                return (f"{sum(bool(x['all_broken_selected']) for x in ff)} / {sum(bool(x['any_broken_selected']) for x in ff)} / "
+                        f"{sum(bool(x['none_broken_selected']) for x in ff)} of {len(ff)}") if ff else "n/a"
+            pt = [j["pct_time"][t] for j in fl if (j.get("pct_time") or {}).get(t) is not None]
+            ptc = [j["pct_time"][t] for j in fl if j.get("included") and (j.get("pct_time") or {}).get(t) is not None]
             ra = [j["tool_test_s"].get(t) / j["agent_test_s"] for j in withag if j.get("tool_test_s", {}).get(t) is not None]
-            rs_ = [j["tool_test_s"].get(t) / j["suite_s"] for j in fl if j.get("suite_s") and j.get("tool_test_s", {}).get(t) is not None]
-            L.append(f"| {t} | {c3} | {('%.2f×' % med(ra)) if ra else '-'} ({len(ra)}) | {('%.0f%%' % (100 * med(rs_))) if rs_ else '-'} ({len(rs_)}) |")
+            L.append(f"| {DISP[t]} | {c3(rep)} | {c3(repc)} | {('%.0f%%' % med(pt)) if pt else '-'} ({len(pt)}) / "
+                     f"{('%.0f%%' % med(ptc)) if ptc else '-'} ({len(ptc)}) | {('%.0f×' % med(ra)) if ra else '-'} ({len(ra)}) |")
         L.append("")
     L += ["## 5. Sample sheet for two readers", "",
           f"[SAMPLE_SHEET.csv](SAMPLE_SHEET.csv): every unclear case ({n_unc}) and {n_pick} others drawn at random (seed "
-          f"{SEED}), each with its session excerpt after the last edit and two empty label columns (one of the five "
-          "class names per reader).", "",
+          f"{SEED}), in a shuffled order (seed {SEED + 1}), each with its session excerpt after the last edit and two "
+          "empty label columns. The sheet shows no class, reason or why a case is in it; the rule's own label (the third "
+          "label), its reason and why the case was drawn are in [SAMPLE_KEY.csv](SAMPLE_KEY.csv), to be opened only "
+          "after both readers have labelled. For sessions with no command log the excerpt is the start of the stored "
+          "file. Instructions for the readers: [READERS.md](READERS.md).", "",
           "## Notes", "",
           "- Test commands and their targets are read from free text by pattern; a test run inside a script the agent "
           "wrote, or inside a Python one-liner without a runner call, is not seen as a test command.",
@@ -904,17 +1141,19 @@ def report(recs):
           "failing line of that command's output; quiet runs and summaries give 'not visible'.",
           "- The broken tests used for the class are sample.json's (SWE-bench's evaluation); the join's flags are on "
           "B3's reproduced broken tests, which can differ.",
-          "- The extraction code was corrected once before this report, after a first pass: 21 sessions had given no "
+          "- The extraction code was corrected once before the first report, after a first pass: 21 sessions had given no "
           "located edit, because some formats were read as 0 steps and some write commands were not read. The fixes "
           "were: OpenDevin's session format is now read; localize-and-repair pipelines, high-level action logs, the "
           "nested epam format and a text log are reported as 'cannot be read'; `sed -i` with line continuations, "
           "`apply_patch` blocks, Python heredocs or scripts that write a named repository file, and paths relative to "
           "the agent's working directory are now read. The rule (RULE.md) was not changed.",
+          "- With the addendum the extraction also reads `mv`/`cp` into a directory as a write of the file it moves.",
           "- TRAJ_FEASIBILITY.md counted all 183 sessions as readable formats; "
           f"{sum(1 for r in recs if (r.get('cause') == 'the session cannot be read'))} of them hold no command log "
           "this rule can read.", ""]
     open(os.path.join(OUT, "REPORT.md"), "w").write("\n".join(L) + "\n")
-    print("\n".join(L[:60]))
+    print("\n".join(L[:80]))
+
 
 
 def diff_why(a, r):
