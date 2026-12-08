@@ -103,6 +103,7 @@ import swe_eval as E  # noqa: E402
 import swe_probe as P  # noqa: E402
 import swe_envlock  # noqa: E402
 import swe_install_edits as IE  # noqa: E402
+import noslow  # noqa: E402
 
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUT = os.environ.get("B3_OUT") or os.path.join(RES, "b3")
@@ -409,6 +410,7 @@ def configure(repo, version, py):
                       "test_dirs": targets[0], "pythonpath": b1b.SRC_LAYOUT.get(repo, []), "pytest_args": [],
                       "before_test": "", "nr_repo": repo.split("__", 1)[1], "pip": []}
     PL.use(name)
+    noslow.apply(repo)   # (user, 2026-12-08) sympy: its suite without the slow-marked tests, for every run (noslow.py)
     PL.PY = py
     b1._FP = None
     PL.CFG["testmon_extra"] = ["-m", ""] if (repo, version) in TESTMON_M else []
@@ -512,7 +514,14 @@ def setup_instance(x, i, with_fix=False):
         os.environ["NAMERTS_EXCLUDE"] = ",".join(excl)
     else:
         os.environ.pop("NAMERTS_EXCLUDE", None)
-    assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, b1b.side_tree(tree, f))
+    repo_ = x["instance_id"].rsplit("-", 1)[0]
+    ns_check = noslow.check_due(repo_, OUT)   # (user, 2026-12-08) the first sympy instance: each tool's own record
+    rl = noslow.begin(d) if ns_check else None
+    try:
+        assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, b1b.side_tree(tree, f))
+    finally:
+        if ns_check:
+            noslow.end()
     row = {**inst, "base_s": base_s, "base_tests": len(base), "base_failing": len(base_fail),
            "universe_def": "plain", "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "universe": len(universe), "universe_s": round(sum(plain.get(n, 0) for n in universe), 2),
@@ -524,6 +533,16 @@ def setup_instance(x, i, with_fix=False):
     if PL.LAST_STALLS[0]:
         row["recorder_stalls"] = PL.LAST_STALLS[0]
         row["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
+    if PL.CFG.get("noslow"):
+        row["suite_excludes"] = "tests marked slow or tooslow (noslow.py, user 2026-12-08)"
+    if ns_check:
+        ok_, res = noslow.check(tree, base, PL.jload(os.path.join(d, "base_outcomes.json.skips"), {}), cov, assets,
+                                rl, repo_, x["version"], x["instance_id"], OUT)
+        row["noslow_toolcheck"] = noslow.summary(res)
+        if not ok_:
+            return {"status": "stop", "why": "B3 SYMPY NOSLOW CHECK failed on " + x["instance_id"] + ": " +
+                    (res.get("why") or "")}
+        noslow.say(f"B3 SYMPY NOSLOW CHECK: {x['instance_id']} passed: {noslow.summary(res)['tests']}")
     return {"status": "ok", "tree": tree, "f": f, "d": d, "cov": cov, "universe": universe, "missing": missing,
             "plain": plain, "base_fail": base_fail, "assets": assets, "row": row}
 
@@ -1085,6 +1104,12 @@ def run(i=0):
                 swe_envlock.release()
                 _unclaim(x["instance"])
                 continue
+            if ctx.get("status") == "stop":   # (user, 2026-12-08) sympy's noslow tool check failed: no row, the lane stops
+                guard.stop(ctx["why"])
+                os.remove(inprog)
+                swe_envlock.release()
+                _unclaim(x["instance"])
+                return 3
             if ctx.get("status") != "ok":
                 for c in cs:
                     _write(os.path.join(OUT, f"rows.w{i}.jsonl"),
