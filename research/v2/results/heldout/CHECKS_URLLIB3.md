@@ -1,6 +1,6 @@
 # Held-out checks before the runs: urllib3
 
-Written 2026-12-08T20:15:32Z by `research/v2/heldout_b1.py checks-write urllib3`. SELECTION.md (2026-12-02): before the first held-out project runs, the no-change check and the "every tool ran" check are run on it and reported. Both ran on the side lane (1 CPU, 2 GB, lowest priority, untimed), beside B1 sqlalchemy and xarray, with Proviso v2.5.1 (6de5486) from its worktree; work under `heldout/check`, so the timed run later reuses nothing from them. The tool is reported on, not changed.
+Written 2026-12-08T20:22:06Z by `research/v2/heldout_b1.py checks-write urllib3`. SELECTION.md (2026-12-02): before the first held-out project runs, the no-change check and the "every tool ran" check are run on it and reported. Both ran on the side lane (1 CPU, 2 GB, lowest priority, untimed), beside B1 sqlalchemy and xarray, with Proviso v2.5.1 (6de5486) from its worktree; work under `heldout/check`, so the timed run later reuses nothing from them. The tool is reported on, not changed.
 
 ## Environment
 
@@ -9,13 +9,17 @@ Written 2026-12-08T20:15:32Z by `research/v2/heldout_b1.py checks-write urllib3`
 
 ## "Every tool ran" check (one B1 pair)
 
-Pair rank 0, d9f9b0ad5b99 (parent 01f386e3fa31): status **skip**: does not build here: the plain run at the parent gave no outcomes, twice (exit 4), 1.7 s on 1 CPU; universe None tests.
+Pair rank 0, d9f9b0ad5b99 (parent 01f386e3fa31): status **ok**, 335.2 s on 1 CPU; universe 2461 tests.
 
-Pair rank 1, 6da1f82193a6 (parent 6ddeb83d0196): status **skip**: does not build here: the plain run at the parent gave no outcomes, twice (exit 4), 1.7 s on 1 CPU; universe None tests.
+| Scenario | run_all | proviso | traditional | testmon | namerts | tdad | other tools |
+|---|---|---|---|---|---|---|---|
+| S (0 failing) | ran: 2461 selected, 0 missed | ran: 737 selected, 0 missed | ran: 737 selected, 0 missed | ran: 737 selected, 0 missed | ran: 1337 selected, 0 missed | ran: 213 selected, 0 missed | none |
+| F (0 failing) | ran: 2461 selected, 0 missed | ran: 872 selected, 0 missed | ran: 872 selected, 0 missed | ran: 874 selected, 0 missed | ran: 1337 selected, 0 missed | ran: 444 selected, 0 missed | none |
 
-Pair rank 2, 6ddeb83d0196 (parent a35bf900be46): status **skip**: does not build here: the plain run at the parent gave no outcomes, twice (exit 4), 1.5 s on 1 CPU; universe None tests.
+Every tool ran on both scenarios: **yes**.
 
 ## No-change check (gaps_eval, at the pair's parent)
 
-Error: no pair with a usable saved map
+(a) a comment appended to `src/urllib3/__init__.py` (outside any function): ValueRTS v2.5.1 reports **0** import-time value(s) changed (expected 0), reason None, 0 test(s) selected, 0.8 s.
+(b) two import-time snapshots of the same code: 4 values, **0** differ; computed docstrings that differ: 0.
 
