@@ -7,7 +7,7 @@
 set -u
 B=$HOME/proviso-logs/bin; DEV=$HOME/proviso-dev; L=research/v2/lanes
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
-FILES="b3_plainmeasure.sh b3_run.sh b3_unit.sh b3_start.py b3_daily.sh resume_all.sh heldout_lane.sh heldout_switch.sh sidewatch2.sh beside3.sh guardpause.sh sqla_lane.sh heartbeat.sh lanes_sync.sh after_sqla4.sh nriso_main.sh coremon.sh b3_rebind.sh b3_orderdep.sh b3_missdiag.sh misswatch.sh b3_odredo.sh b3_fdiag.sh tdadcap.sh tdadcap_sqla.sh b3_move.sh b1_lanepause_test.sh"   # after_sqla4.sh, nriso_main.sh: 2026-12-07
+FILES="b3_plainmeasure.sh b3_memwatch.sh b3_run.sh b3_unit.sh b3_start.py b3_daily.sh resume_all.sh heldout_lane.sh heldout_switch.sh sidewatch2.sh beside3.sh guardpause.sh sqla_lane.sh heartbeat.sh lanes_sync.sh after_sqla4.sh nriso_main.sh coremon.sh b3_rebind.sh b3_orderdep.sh b3_missdiag.sh misswatch.sh b3_odredo.sh b3_fdiag.sh tdadcap.sh tdadcap_sqla.sh b3_move.sh b1_lanepause_test.sh"   # after_sqla4.sh, nriso_main.sh: 2026-12-07
 pass() {
   mkdir -p $DEV/$L
   for f in $FILES; do
