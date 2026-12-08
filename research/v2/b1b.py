@@ -40,6 +40,7 @@ import pipeline as PL  # noqa: E402
 import swe_eval as E  # noqa: E402
 import swe_probe as P  # noqa: E402
 from dc_engine import impact as I  # noqa: E402
+import noslow  # noqa: E402
 
 OUT = os.path.join(HERE, "results", "b1b")
 SEED = "b1b-2026-11-24"
@@ -105,6 +106,7 @@ def configure(repo: str, py: str):
                       "test_dirs": targets[0], "pythonpath": SRC_LAYOUT.get(repo, []), "pytest_args": [],
                       "before_test": "", "nr_repo": repo.split("__", 1)[1], "pip": []}
     PL.use(name)
+    noslow.apply(repo)   # (user, 2026-12-08) sympy: its suite without the slow-marked tests, for every run (noslow.py)
     PL.PY = py
     b1._FP = None   # the environment fingerprint is per interpreter
     # (2026-12-06, user) one lock per SWE environment, shared with B3 and the side lane (swe_envlock.py): this process
@@ -269,7 +271,14 @@ def run_instance(x: dict, i: int) -> dict:
     how = "map" if x["instance_id"].rsplit("-", 1)[0] in MAP_UNIVERSE else "plain"
     universe, missing = b1.universe_at(cov, base, base_fail, how)
     avail = b1.tools_available()
-    assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, side_tree(tree, f))
+    repo_ = x["instance_id"].rsplit("-", 1)[0]
+    ns_check = noslow.check_due(repo_, OUT)   # (user, 2026-12-08) the first sympy instance: each tool's own record
+    rl = noslow.begin(d) if ns_check else None
+    try:
+        assets, asset_s = b1.prepare_assets(tree, f, i, d, avail, side_tree(tree, f))
+    finally:
+        if ns_check:
+            noslow.end()
     row = {"status": "ok", **inst, "base_s": base_s, "base_tests": len(base), "base_failing": len(base_fail),
            "universe_def": how, "universe_map_missing": len(missing), "universe_map_missing_ids": missing[:20],
            "universe": len(universe), "universe_s": round(sum(plain.get(n, 0) for n in universe), 2),
@@ -278,6 +287,16 @@ def run_instance(x: dict, i: int) -> dict:
     if PL.LAST_STALLS[0]:   # (2026-12-01) recwatch: the recording stalled once and was retried
         row["recorder_stalls"] = PL.LAST_STALLS[0]
         row["timing_unusable"] = "the recording stalled and was retried (recwatch): record_s not used for overhead"
+    if PL.CFG.get("noslow"):
+        row["suite_excludes"] = "tests marked slow or tooslow (noslow.py, user 2026-12-08)"
+    if ns_check:
+        ok_, res = noslow.check(tree, base, PL.jload(os.path.join(d, "base_outcomes.json.skips"), {}), cov, assets,
+                                rl, repo_, x["version"], x["instance_id"], OUT)
+        row["noslow_toolcheck"] = noslow.summary(res)
+        if not ok_:
+            return {"status": "stop", "why": "B1B SYMPY NOSLOW CHECK failed on " + x["instance_id"] + ": " +
+                    (res.get("why") or "")}
+        noslow.say(f"B1B SYMPY NOSLOW CHECK: {x['instance_id']} passed: {noslow.summary(res)['tests']}")
     try:
         changed = reverse(tree, f, fix)
         ref, ch = b1.affected(tree, cov, universe)
@@ -499,6 +518,10 @@ def worker(i: int, n: int, want: int, repos):
             except Exception as e:  # noqa: BLE001
                 r = {"status": "recorder stalled", "why": str(e)[:500]} if type(e).__name__ == "RecorderStalled" \
                     else {"status": "error", "error": repr(e)[:500]}
+            if r.get("status") == "stop":   # (user, 2026-12-08) sympy's noslow tool check failed: no row; the project stops
+                open(os.path.join(PL.WORK, f"b1b-stop-{repo}"), "w").write(r["why"] + "\n")
+                noslow.say(r["why"] + "; B1b sympy stops (b1b-stop file), waiting for the user")
+                return
             r = {"id": x["instance_id"], "repo": repo, "version": version, **r, "secs": round(time.time() - t, 1),
                  "suite_limit_s": run_limit(), "format": PL.ROW_FORMAT, "env": b1.fingerprint(), "env_deps": deps_fingerprint(PL.PY, repo),
                  "proviso": b1.proviso_version()}
