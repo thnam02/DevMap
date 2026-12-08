@@ -1,3 +1,34 @@
+## Update (2026-12-08): 10 more sphinx cases, by-cause line over all 17
+
+Ten more B3 cases where ValueRTS did not select every broken test came in on 2026-12-07/08, all sphinx and all counted
+(section H). With them, 17 cases: 16 sphinx (1,715 missed tests) and pylint-6358 (2).
+
+**By cause, all 1,715 sphinx missed tests:**
+- **Shared-build reuse: 1,226.**
+  - 1,103 are marked `shared_result` (the 409 of the first six cases and 694 new).
+  - 123 reuse a test root's built environment without the mark (79 and 44).
+- **Cross-file state: 7.** These tests pass alone and with their own file after the patch and fail only in the
+  full session:
+  - lingma-7b's 2 apidoc tests (section F);
+  - Co-PatcheR's 2 apidoc tests (the same mechanism, not run again);
+  - 3 `test_markup.py` tests in lingma-72b (mechanism not traced).
+- **Name lookup: 482.**
+  - gpt-4o's 3 `*_warnings` tests (section G).
+  - 478 in lingma-72b: an import-time `NameError` (section H). Its patch adds a parameter annotated `Config` to
+    `augment_descriptions_with_types` in `sphinx/ext/autodoc/typehints.py`, which never imports `Config`. So the module
+    fails to import, and every app that loads `sphinx.ext.autodoc` fails in its setup.
+  - glm-4.5's `test_html_translator` (section H): `SeeAlso` changed its base class and gained its own `run`.
+- **Unexplained: 0.**
+
+**Every test whose own record holds a function the patch really changes was selected**, in all 17 cases. In 3 new
+cases the diagnosis's list of changed functions also names a function that only a hunk's context lines touch:
+- lingma-72b `typehints.setup`;
+- artemis `Documenter.add_directive_header`;
+- sweagent `ModuleDocumenter.__init__`.
+
+ValueRTS correctly did not count those as changed. This is a limit of the diagnosis script's hunk-to-function mapping,
+not of the tool. Its "holders" line counts them.
+
 ## Summary (2026-12-07)
 
 Seven B3 cases, six of them counted, where ValueRTS (v2.5.1, frozen) did not select every broken test. In each one the
@@ -359,3 +390,82 @@ alone at the base were not checked). Both patches change `sphinx/directives/code
       a value it compares. No rule as written applies.
   - Traditional misses the same 27. testmon, NameRTS and EkstaP miss none. TDAD misses 17: 16 of these (the 13 marked
     and the 3 warnings tests) and `test_ext_viewcode.py::test_local_source_files`.
+
+**H. Ten more sphinx cases (2026-12-08).** All counted. Read-only from the rows, the saved maps and the base trees
+(`b3_missdiag.py write`, `sphinx_shared.py`). Two cases also had a small run: the missed tests run once on the patched
+tree (`b3_missdiag.py run`, 2026-12-08 01:55-01:57Z, CPU 9, while no B3 sphinx case ran). That was lingma-72b and
+glm-4.5, the two cases with misses the saved data could not explain.
+
+The table gives, per case, the broken tests each tool missed (ValueRTS / traditional / testmon / NameRTS / EkstaP),
+then ValueRTS's misses by cause:
+- *marked*: shared build, `shared_result`;
+- *unmarked*: shared build, test-root reuse;
+- *cross-file*: state left by another test file;
+- *name*: name lookup.
+
+| Case | Broken | Missed: V / trad / testmon / NR / EkstaP | Marked | Unmarked | Cross-file | Name | Unexplained |
+|---|---|---|---|---|---|---|---|
+| sphinx-10435 mini-v1.7.0 gpt-5-nano | 81 | 27 / 27 / 27 / 0 / 0 | 27 | 0 | 0 | 0 | 0 |
+| sphinx-10449 lingma-swe-gpt-72b | 600 | 481 / 485 / 0 / 5 / 0 | 0 | 0 | 3 | 478 | 0 |
+| sphinx-10449 artemis | 119 | 2 / 2 / 2 / 0 / 0 | 2 | 0 | 0 | 0 | 0 |
+| sphinx-10451 marscode | 147 | 2 / 2 / 2 / 17 / 0 | 2 | 0 | 0 | 0 | 0 |
+| sphinx-10807 sweagent claude3.5 | 286 | 193 / 0 / 0 / 3 / 0 | 177 | 16 | 0 | 0 | 0 |
+| sphinx-10807 autocoderover-v2.0 | 150 | 1 / 0 / 0 / 0 / 0 | 1 | 0 | 0 | 0 | 0 |
+| sphinx-11510 mini-v1.9.1 glm-4.5 | 225 | 198 / 0 / 0 / 0 / 0 | 185 | 12 | 0 | 1 | 0 |
+| sphinx-9591 patchpilot Co-PatcheR | 208 | 196 / 196 / 198 / 7 / 0 | 178 | 16 | 2 | 0 | 0 |
+| sphinx-9591 mini-v1.0.0 o3 | 24 | 1 / 1 / 1 / 0 / 0 | 1 | 0 | 0 | 0 | 0 |
+| sphinx-9902 honeycomb | 163 | 121 / 121 / 0 / 0 / 0 | 121 | 0 | 0 | 0 | 0 |
+| **all 10** | 2,003 | 1,222 / 834 / 230 / 32 / 0 | 694 | 44 | 5 | 479 | 0 |
+
+**lingma-72b: an import-time name error, not shared builds.**
+- 478 of its 481 missed tests fail with `NameError: name 'Config' is not defined`, 462 of them already in setup.
+- The patch changes the signature of `augment_descriptions_with_types` to `config: Config`. `typehints.py` imports
+  `Config` nowhere and has no postponed annotations, so the `def` raises when the module is imported.
+- `sphinx.ext.autodoc` loads `sphinx.ext.autodoc.typehints` as an extension. Every app whose `conf.py` or test marker
+  loads autodoc therefore fails when it is created, whether it would build or reuse a build.
+- The 177 marked shared_result tests among them fail for this reason, not because of shared builds, so they are
+  counted under name lookup here. The 7 apidoc tests fail the same way, for the same reason.
+- **Why ValueRTS did not see it.**
+  - The row has `changed_functions` 2 and `import_state_changed` 0, and ValueRTS did not run the full suite.
+  - The function-edit rule selected every test whose record holds `ClassDocumenter.add_content` (118),
+    `ClassDocumenter.document_members` (113) or `augment_descriptions_with_types` (4).
+  - The import-state comparison found no changed value. A module that no longer imports is not a value it compares,
+    and no existing rule as written selects on it.
+  - Traditional misses 485, because its import-time rule does not fire on a signature change. testmon misses none,
+    because it fingerprints the `def` line's block.
+- **The other 3** (`test_markup.py::test_inline[verify-...glossary...]`, `test_inline[verify-::...]`,
+  `test_inline_for_unicode_latex_engine[verify-::...]`) pass when only the missed tests run and pass with their whole
+  file. They fail only in the full session, so they are cross-file state. Which earlier file leaves the state was not
+  traced.
+
+**glm-4.5: shared builds, plus one name lookup.**
+- 192 of the 198 missed tests fail with `AttributeError: 'TabularColumns' object has no attribute
+  'parse_column_spec'`. The patch rewrites `TabularColumns.run`.
+- At the base, those tests reused a build that another test had read, so their records hold no `TabularColumns` code.
+  After the patch, the first build fails while reading, so nothing is cached and each later test reads, and fails, in
+  its own build.
+- 185 of them are marked shared_result. The 12 unmarked are 9 test-root reuses and 3 `latex-table` tests. For the
+  `latex-table` tests, the first reader of that directory is `test_latex_table_tabulars` (shared, 440 functions in its
+  record, selected), as cortexa's `test_latex_table_custom_template_caseA` in section C.
+- `test_build_html.py::test_html_translator` reads its documents itself and fails with `assert 9 == 10`
+  (`depart_with_node`).
+  - Its test root `build-html-translator` has a `.. seealso::`.
+  - At the base, `SeeAlso` is `class SeeAlso(BaseAdmonition)` with only `node_class`, so its `run` is docutils' and
+    the record holds no project function of `SeeAlso`.
+  - The patch makes it a `SphinxDirective` with its own `run`, which builds a different node.
+  - So the test depends on which `run` attribute lookup finds on the class, not on a function it ran. A changed base
+    class or a newly defined method is not a value the import-state comparison compares (section A), and no rule as
+    written applies.
+
+**The other 8 cases.**
+- gpt-5-nano, artemis, marscode, autocoderover, o3 and honeycomb: every missed test is a shared_result test of a
+  build that another, selected test made.
+- sweagent and Co-PatcheR have 16 unmarked reuses each: 11 through their own test root, and 5 `test_build_all[...]`
+  partial reuses (the `nonascii_srcdir` copy, as lingma-7b's in section C).
+- Co-PatcheR's 2 apidoc tests change `PyProperty` (here `handle_signature`), as in lingma-7b. They are counted as the
+  section F mechanism (`autodoc_target` left in `sys.modules`) without a new run.
+- The failure messages of these 8 cases were not captured. They are counted by structure: the marks, the test root
+  and the first reader of each directory in the saved map.
+- In sweagent the patch also changes `ModuleDocumenter`'s class body (`option_spec`) and adds an `add_content`. So
+  traditional runs the full suite and misses none, and testmon misses none.
+
