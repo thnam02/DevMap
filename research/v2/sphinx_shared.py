@@ -33,9 +33,16 @@ REPO = "sphinx-doc__sphinx"
 TREE = sorted(glob.glob(os.path.join(W, f"b3-{REPO}", "trees", "w*")))[0]
 
 
+TREES = sorted(glob.glob(os.path.join(W, f"b3-{REPO}", "trees", "w*")))
+
+
 def show(commit, path):
-    p = subprocess.run(["git", "-C", TREE, "show", f"{commit}:{path}"], capture_output=True)
-    return p.stdout.decode("utf-8", errors="surrogateescape") if p.returncode == 0 else None
+    """The file at the commit, from the first B3 sphinx tree that has the commit (worker 1's instances are in w1 only)."""
+    for t in TREES:
+        p = subprocess.run(["git", "-C", t, "show", f"{commit}:{path}"], capture_output=True)
+        if p.returncode == 0:
+            return p.stdout.decode("utf-8", errors="surrogateescape")
+    return None
 
 
 def spans(text):
