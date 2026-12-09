@@ -362,6 +362,35 @@ def run(which):
 
 # --------------------------------------------------------------------------------------------- report
 
+def _vis(s, part):
+    """(user, 2026-12-09) the visible rule on a rerun selection: a file-level failing entry is caught when the selection
+    holds a test of that file before the cut to the universe (visible.file_seen for TDAD); in a session-level case, when
+    any test is selected"""
+    m = list(s[part]["missed"])
+    if s.get("session"):
+        return m if not s[part]["selected"] else []
+    files = {n.split("::", 1)[0] for n in s["sel"][part]}
+    return [x for x in m if "::" in x or x not in files]
+
+
+def _asrun_vis(tg, r, k, s):
+    """the visible rule's misses as run, from the stored row (`missed_visible`; B3 session cases: the row's `b3`
+    summary); None when the row is not found (then the original count decides)"""
+    t = tg.get(r["key"])
+    if t is None:
+        return None
+    if r["bench"] == "B3":
+        row, sc = next((x for x in t["rows"] if x["id"] == k), None), "A"
+    else:
+        row, sc = t["row"], ("R" if r["bench"] == "B1b" else k)
+    if row is None:
+        return None
+    e = ((row.get(sc) or {}).get("tools") or {}).get("tdad") or {}
+    if s.get("session"):
+        return [] if ((row.get("b3") or {}).get("tdad") or {}).get("all_broken_selected") else list(e.get("missed") or [])
+    return list(e.get("missed_visible", e.get("missed")) or [])
+
+
 def write():
     rows = [json.loads(line) for line in open(OUT)]
     groups = collections.OrderedDict((g, []) for g in ("B1", "B1b", "B3", "B3 (session)"))
@@ -381,12 +410,26 @@ def write():
          "pair scenario and every counted B1b and B3 case where TDAD as run (cap 50, its default) missed a failing "
          "test, TDAD's selection was taken again on the same base tree and changed files, with cap 50 and with no cap "
          "(`tdad_select.select(..., cap=None)`). Each base tree was rebuilt and indexed in a separate clone, one at a "
-         "time, on a free core. Scored as the run scored it (`rts.missed`: a test file that fails to load counts as "
-         "selected if any of its tests is) against the row's own failing tests, universe and edited test files.", "",
+         "time, on a free core. Scored against the row's own failing tests, universe and edited test files.", "",
+         "**Scoring:** the visible rule is the main scoring (2026-12-09; results/SCORING_VISIBLE.md): a test file that "
+         "fails to import or collect counts as caught when TDAD's selection holds a test of that file before the cut to "
+         "the universe (its own run shows the error); in a case where the whole session fails to collect, when TDAD "
+         "selected any test. As run: the row's `missed_visible`. The original rule (`rts.missed`: caught only when a "
+         "test of that file in the universe is selected), by which the targets were chosen, is shown beside it. The "
+         "share columns are over the cases with a miss under the visible rule.", "",
          "| Benchmark | With a TDAD miss as run | Still a miss, capped rerun | Still a miss, uncapped | "
          "Failing tests missed: as run / uncapped | Uncapped share of tests: median (max) | "
-         "Uncapped share of test time: median (max) | Capped share of tests: median |",
-         "|---|---|---|---|---|---|---|---|"]
+         "Uncapped share of test time: median (max) | Capped share of tests: median | "
+         "Original rule: with a miss as run / still a miss uncapped / failing tests missed as run, uncapped |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    tg = {t["key"]: t for t in targets()}
+    vgroups = collections.OrderedDict((g, []) for g in groups)
+    for g, sc in groups.items():
+        for r, k, s in sc:
+            a = _asrun_vis(tg, r, k.rsplit(":", 1)[-1] if r["bench"] == "B1" else k, s)
+            s["vis"] = {"asrun": a, "capped": _vis(s, "capped"), "uncapped": _vis(s, "uncapped")}
+            if a or (a is None and s["stored"]["missed"]):
+                vgroups[g].append((r, k, s))
     for g, sc in groups.items():
         if not sc:
             continue
@@ -409,20 +452,32 @@ def write():
              "not_superset": [k for _, k, s in sc if not s["uncapped_superset_of_capped"]],
              "index_s_median": med(sorted({r["key"]: r["index_s"] for r, _, _ in sc}.values())),
              "index_s_max": max({r["key"]: r["index_s"] for r, _, _ in sc}.values())}
+        vs = vgroups[g]
+        vsh = sorted(s["uncapped"]["share"] for _, _, s in vs)
+        vts = sorted(s["uncapped"]["time_share"] for _, _, s in vs)
+        vcs = sorted(s["capped"]["share"] for _, _, s in vs)
+        a["visible"] = {"scenarios": len(vs), "missed_capped_rerun": sum(1 for _, _, s in vs if s["vis"]["capped"]),
+                        "missed_uncapped": sum(1 for _, _, s in vs if s["vis"]["uncapped"]),
+                        "failing_missed_as_run": sum(len(s["vis"]["asrun"]) if s["vis"]["asrun"] is not None
+                                                     else s["stored"]["missed"] for _, _, s in vs),
+                        "failing_missed_uncapped": sum(len(s["vis"]["uncapped"]) for _, _, s in vs)}
         agg[g] = a
-        L.append(f"| {label[g]} | {a['scenarios']} | {a['missed_capped_rerun']} | {a['missed_uncapped']} | "
-                 f"{a['failing_missed_as_run']} / {a['failing_missed_uncapped']} | {med(sh):.1%} ({sh[-1]:.1%}) | "
-                 f"{med(ts):.1%} ({ts[-1]:.1%}) | {med(cs):.1%} |")
-    L += ["", "Per project: with a miss as run; still a miss uncapped; uncapped share of tests (median).", ""]
-    for g, sc in groups.items():
+        b = a["visible"]
+        pc = lambda v: f"{med(v):.1%} ({v[-1]:.1%})" if v else "-"   # noqa: E731
+        L.append(f"| {label[g]} | {b['scenarios']} | {b['missed_capped_rerun']} | {b['missed_uncapped']} | "
+                 f"{b['failing_missed_as_run']} / {b['failing_missed_uncapped']} | {pc(vsh)} | "
+                 f"{pc(vts)} | {f'{med(vcs):.1%}' if vcs else '-'} | "
+                 f"{a['scenarios']} / {a['missed_uncapped']} / {a['failing_missed_as_run']}, {a['failing_missed_uncapped']} |")
+    L += ["", "Per project (visible rule): with a miss as run; still a miss uncapped; uncapped share of tests (median).", ""]
+    for g, sc in vgroups.items():
         pp = collections.defaultdict(list)
         for r, _, s in sc:
             pp[r["project"]].append(s)
         if pp:
             L.append(f"- {label[g]}: " + "; ".join(
-                f"{p} {len(v)}, {sum(1 for s in v if s['uncapped']['missed'])}, "
+                f"{p} {len(v)}, {sum(1 for s in v if s['vis']['uncapped'])}, "
                 f"{sorted(s['uncapped']['share'] for s in v)[len(v) // 2]:.0%}" for p, v in sorted(pp.items())))
-    L += ["", "Checks:", ""]
+    L += ["", "Checks (over every computed target, chosen by the original rule):", ""]
     for g, a in agg.items():
         L.append(f"- {label[g]}: the stored capped selection (the pair's or case's selection side file, present for "
                  f"{a['stored_selection_found']} of {a['scenarios']}), cut to the universe, gives the stored number "
@@ -463,7 +518,8 @@ def write():
           "the changed files."]
     with open(os.path.join(RES, "TDAD_UNCAPPED.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
-    slim = [{**r, "scen": {k: {kk: vv for kk, vv in s.items() if kk != "sel"} for k, s in (r.get("scen") or {}).items()}}
+    slim = [{**r, "scen": {k: {kk: vv for kk, vv in s.items() if kk not in ("sel", "vis")}
+                           for k, s in (r.get("scen") or {}).items()}}
             for r in rows]
     PL.jdump({"summary": agg, "rows": slim}, os.path.join(RES, "tdad_uncapped.json"))
     print("\n".join(L))
