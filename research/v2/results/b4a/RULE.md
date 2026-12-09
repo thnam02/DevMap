@@ -287,3 +287,37 @@ parsed.
   session excerpt after E as in the existing sheet. It does not show the class or the group.
 - Each row has two label columns, one per reader, to be filled with one of the five class names.
 - The key is a separate file.
+
+## Addendum A7, 2026-12-09: how each session ended (written before these figures were computed)
+Written 2026-12-09, at the user's request, before the figures below were computed. It adds tables to the report. The
+classes, Extraction and addenda A1-A6 are unchanged.
+
+### A7.1 How the session ended
+- The session's own recorded `exit_status` (SWE-agent's `info.exit_status`, mini-swe-agent's `info.exit_status`) is
+  read and grouped into three kinds:
+  - **ended on a cost or step limit**: the status names a limit, i.e. it contains `exit_cost`, `exit_context`,
+    `exit_step`, `cost_limit`, `step_limit` or `LimitsExceeded`, in any case. This includes `submitted (exit_cost)`:
+    the harness submitted the current state when the budget ran out.
+  - **submitted by the agent**: the status is `submitted` (in any case) and names no limit.
+  - **other**: any other status (an error, a format error, a timeout), and sessions that record no status. Sessions
+    that record no status are counted apart inside "other".
+- The kinds are reported per class and per framework.
+
+### A7.2 Ended on a limit right after an edit (the "no test after the last edit" class)
+- **Strict.** The session ended on a limit, and no agent action follows the last edit E except the submission and
+  empty actions: the limit came right after E.
+- **Loose.** The session ended on a limit, and the last agent action before the submission is an edit of any file: E,
+  an editor call on another file, or a shell command that only writes files (A1's "write").
+- Both are given as a share of the class.
+
+### A7.3 Final state that fails to parse or to import
+- **Fails to parse.** The submitted patch, as SWE-bench evaluated it (`<PROVISO_WORK>/swe/patches/<split>/<agent>/
+  <instance>.diff`), is applied with `git apply` in a temporary folder to the changed files at the base commit. Each
+  patched `.py` file is parsed with Python's `ast` (Python 3.12, the analysis Python; nothing is run or compiled to a
+  file). A case fails to parse if any patched `.py` file does not parse. A patch that does not apply this way is
+  counted apart.
+- **Fails to import.** This is read from B3's row for the case, where B3 has run it:
+  - `collect_failure: "session"` means the whole patched suite fails to collect: the package does not import.
+  - `collect_failure: "files"` means some test files fail to collect.
+  - Both are reported, and a case B3 has not run is "not known".
+- The shares are given over all cases and by how the session ended.
