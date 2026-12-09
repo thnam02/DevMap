@@ -1,5 +1,7 @@
 # B3: agent regressions (Proviso v2.5.1)
 
+**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or collect counts as caught when the tool's own run of its selection shows the error; in a session-level failure, when the tool selected at least one test or its own run crashed on the error; results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown beside it as "Every broken test selected, original rule". An entry without `missed_visible` is scored by `missed`.
+
 Rows: 317 of 449 cases. ok 309; reproduced 255, of which counted (inclusion rule) 203; not reproduced 54 (of which the suite timed out after the patch: 1, user 2026-12-09); not runnable 5; skip 0; error 1; harness (not results) 2; killed for memory (not results) 0. Reproduced through a collection failure: session 23, files 10.
 
 Inclusion rule (B1b's, per instance): an instance with more than 10% of its tests failing at the base, or a universe under 5 s, is excluded from the counted results and kept in the data, marked (`inclusion`). *Session*: the whole session fails to collect after the patch, so every universe test counts as failing; any tool that runs one test shows those, so the counted cases are also given without them. Every tool table is given three ways: counted cases; counted cases without session-level collection failures; every reproduced case that ran.
@@ -14,15 +16,15 @@ Reproduced cases of included instances, every tool with a result. Cases: 189. Or
 
 *No failure seen by the agent*: the tool selected none of the broken tests, so the selected run passes (session-level cases: the tool's own run does not show the collection error).
 
-| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | % tests (median) | % test time (median) | End-to-end % (median) |
-|---|---|---|---|---|---|---|---|---|
-| run_all | 189 | 189 (100%) | 0 (0%) | 189 (100%) | 189 (100%) | 100.0 | 100.0 | 100.0 |
-| proviso | 189 | 173 (92%) | 0 (0%) | 173 (92%) | 189 (100%) | 11.5 | 31.4 | 35.4 |
-| traditional | 189 | 177 (94%) | 0 (0%) | 177 (94%) | 189 (100%) | 100.0 | 100.0 | 100.0 |
-| testmon | 189 | 168 (89%) | 2 (1%) | 168 (89%) | 187 (99%) | 26.4 | 45.1 | 50.4 |
-| namerts | 189 | 155 (82%) | 10 (5%) | 156 (83%) | 179 (95%) | 55.7 | 66.7 | 70.1 |
-| ekstap | 189 | 188 (99%) | 0 (0%) | 188 (99%) | 189 (100%) | 100.0 | 100.0 | 103.1 |
-| tdad | 189 | 37 (20%) | 76 (40%) | 37 (20%) | 113 (60%) | 2.8 | 3.0 | 4.7 |
+| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | Every broken test selected, original rule | % tests (median) | % test time (median) | End-to-end % (median) |
+|---|---|---|---|---|---|---|---|---|---|
+| run_all | 189 | 189 (100%) | 0 (0%) | 189 (100%) | 189 (100%) | 189 (100%) | 100.0 | 100.0 | 100.0 |
+| proviso | 189 | 173 (92%) | 0 (0%) | 173 (92%) | 189 (100%) | 173 (92%) | 11.5 | 31.4 | 35.4 |
+| traditional | 189 | 177 (94%) | 0 (0%) | 177 (94%) | 189 (100%) | 177 (94%) | 100.0 | 100.0 | 100.0 |
+| testmon | 189 | 174 (92%) | 0 (0%) | 174 (92%) | 189 (100%) | 168 (89%) | 26.4 | 45.1 | 50.4 |
+| namerts | 189 | 155 (82%) | 10 (5%) | 156 (83%) | 179 (95%) | 155 (82%) | 55.7 | 66.7 | 70.1 |
+| ekstap | 189 | 188 (99%) | 0 (0%) | 188 (99%) | 189 (100%) | 188 (99%) | 100.0 | 100.0 | 103.1 |
+| tdad | 189 | 37 (20%) | 76 (40%) | 37 (20%) | 113 (60%) | 37 (20%) | 2.8 | 3.0 | 4.7 |
 
 ## Counted cases, without session-level collection failures
 
@@ -30,15 +32,15 @@ As above, without the cases whose whole session fails to collect. Cases: 177. Or
 
 *No failure seen by the agent*: the tool selected none of the broken tests, so the selected run passes (session-level cases: the tool's own run does not show the collection error).
 
-| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | % tests (median) | % test time (median) | End-to-end % (median) |
-|---|---|---|---|---|---|---|---|---|
-| run_all | 177 | 177 (100%) | 0 (0%) | 177 (100%) | 177 (100%) | 100.0 | 100.0 | 100.0 |
-| proviso | 177 | 161 (91%) | 0 (0%) | 161 (91%) | 177 (100%) | 11.1 | 29.0 | 30.5 |
-| traditional | 177 | 165 (93%) | 0 (0%) | 165 (93%) | 177 (100%) | 100.0 | 100.0 | 100.0 |
-| testmon | 177 | 156 (88%) | 2 (1%) | 156 (88%) | 175 (99%) | 26.4 | 45.1 | 50.4 |
-| namerts | 177 | 148 (84%) | 5 (3%) | 149 (84%) | 172 (97%) | 58.5 | 68.3 | 75.8 |
-| ekstap | 177 | 176 (99%) | 0 (0%) | 176 (99%) | 177 (100%) | 100.0 | 100.0 | 103.1 |
-| tdad | 177 | 25 (14%) | 76 (43%) | 25 (14%) | 101 (57%) | 2.8 | 3.4 | 4.8 |
+| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | Every broken test selected, original rule | % tests (median) | % test time (median) | End-to-end % (median) |
+|---|---|---|---|---|---|---|---|---|---|
+| run_all | 177 | 177 (100%) | 0 (0%) | 177 (100%) | 177 (100%) | 177 (100%) | 100.0 | 100.0 | 100.0 |
+| proviso | 177 | 161 (91%) | 0 (0%) | 161 (91%) | 177 (100%) | 161 (91%) | 11.1 | 29.0 | 30.5 |
+| traditional | 177 | 165 (93%) | 0 (0%) | 165 (93%) | 177 (100%) | 165 (93%) | 100.0 | 100.0 | 100.0 |
+| testmon | 177 | 162 (92%) | 0 (0%) | 162 (92%) | 177 (100%) | 156 (88%) | 26.4 | 45.1 | 50.4 |
+| namerts | 177 | 148 (84%) | 5 (3%) | 149 (84%) | 172 (97%) | 148 (84%) | 58.5 | 68.3 | 75.8 |
+| ekstap | 177 | 176 (99%) | 0 (0%) | 176 (99%) | 177 (100%) | 176 (99%) | 100.0 | 100.0 | 103.1 |
+| tdad | 177 | 25 (14%) | 76 (43%) | 25 (14%) | 101 (57%) | 25 (14%) | 2.8 | 3.4 | 4.8 |
 
 ## Every reproduced case that ran
 
@@ -46,15 +48,15 @@ Every reproduced case, included or not, every tool with a result. Cases: 240. Or
 
 *No failure seen by the agent*: the tool selected none of the broken tests, so the selected run passes (session-level cases: the tool's own run does not show the collection error).
 
-| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | % tests (median) | % test time (median) | End-to-end % (median) |
-|---|---|---|---|---|---|---|---|---|
-| run_all | 240 | 240 (100%) | 0 (0%) | 240 (100%) | 240 (100%) | 100.0 | 100.0 | 100.0 |
-| proviso | 240 | 223 (93%) | 0 (0%) | 223 (93%) | 240 (100%) | 11.5 | 31.0 | 34.3 |
-| traditional | 240 | 227 (95%) | 0 (0%) | 227 (95%) | 240 (100%) | 100.0 | 100.0 | 100.0 |
-| testmon | 240 | 212 (88%) | 4 (2%) | 212 (88%) | 236 (98%) | 22.7 | 33.0 | 43.9 |
-| namerts | 240 | 191 (80%) | 17 (7%) | 192 (80%) | 223 (93%) | 51.8 | 54.9 | 69.6 |
-| ekstap | 240 | 238 (99%) | 0 (0%) | 238 (99%) | 240 (100%) | 100.0 | 100.0 | 103.1 |
-| tdad | 240 | 47 (20%) | 103 (43%) | 47 (20%) | 137 (57%) | 2.9 | 2.9 | 4.8 |
+| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | Every broken test selected, order-dependent tests excluded | At least one selected | Every broken test selected, original rule | % tests (median) | % test time (median) | End-to-end % (median) |
+|---|---|---|---|---|---|---|---|---|---|
+| run_all | 240 | 240 (100%) | 0 (0%) | 240 (100%) | 240 (100%) | 240 (100%) | 100.0 | 100.0 | 100.0 |
+| proviso | 240 | 223 (93%) | 0 (0%) | 223 (93%) | 240 (100%) | 223 (93%) | 11.5 | 31.0 | 34.3 |
+| traditional | 240 | 227 (95%) | 0 (0%) | 227 (95%) | 240 (100%) | 227 (95%) | 100.0 | 100.0 | 100.0 |
+| testmon | 240 | 218 (91%) | 0 (0%) | 218 (91%) | 240 (100%) | 212 (88%) | 22.7 | 33.0 | 43.9 |
+| namerts | 240 | 191 (80%) | 17 (7%) | 192 (80%) | 223 (93%) | 191 (80%) | 51.8 | 54.9 | 69.6 |
+| ekstap | 240 | 238 (99%) | 0 (0%) | 238 (99%) | 240 (100%) | 238 (99%) | 100.0 | 100.0 | 103.1 |
+| tdad | 240 | 47 (20%) | 103 (43%) | 47 (20%) | 137 (57%) | 47 (20%) | 2.9 | 2.9 | 4.8 |
 
 ## Broken tests selected, per tool, three ways
 
@@ -65,7 +67,7 @@ Each cell: every broken test selected / at least one selected / none selected (n
 | run_all | 203 / 203 / 0 of 203 | 187 / 187 / 0 of 187 | 255 / 255 / 0 of 255 |
 | proviso | 187 / 203 / 0 of 203 | 171 / 187 / 0 of 187 | 238 / 255 / 0 of 255 |
 | traditional | 191 / 203 / 0 of 203 | 175 / 187 / 0 of 187 | 242 / 255 / 0 of 255 |
-| testmon | 179 / 201 / 2 of 203 | 163 / 185 / 2 of 187 | 223 / 250 / 5 of 255 |
+| testmon | 185 / 203 / 0 of 203 | 169 / 187 / 0 of 187 | 229 / 255 / 0 of 255 |
 | namerts | 160 / 185 / 10 of 195 | 152 / 177 / 5 of 182 | 196 / 229 / 17 of 246 |
 | ekstap | 199 / 202 / 1 of 203 | 183 / 186 / 1 of 187 | 249 / 253 / 1 of 254 |
 | tdad | 40 / 118 / 79 of 197 | 25 / 103 / 79 of 182 | 50 / 143 / 106 of 249 |
