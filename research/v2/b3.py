@@ -1997,7 +1997,14 @@ def main():
     if a and a[0] == "collect-reclassify":
         return collect_reclassify("--write" in a)
     if not a or a[0] == "run":
-        sys.exit(run(int(a[1]) if len(a) > 1 else 0))
+        i = int(a[1]) if len(a) > 1 else 0
+        rc = run(i)
+        # (user, 2026-12-09) b3.py reached its own end: b3_run.sh reads an exit 0 as the end of a phase only with this
+        # file. systemd counts a unit stopped from outside (SIGTERM) as a clean exit 0, so without it a stop looked
+        # like "done" (2026-12-09 12:06Z: b3.done written while the sympy phase was running).
+        with open(os.path.join(OV, f"b3.rundone.w{i}"), "w") as fh:
+            json.dump({"rc": rc, "pid": os.getpid(), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, fh)
+        sys.exit(rc)
     if a[0] == "sympy-order":
         return sympy_order()
     if a[0] == "daily":
