@@ -28,7 +28,14 @@
    ],
    "not_superset": [],
    "index_s_median": 2.7,
-   "index_s_max": 10.4
+   "index_s_max": 10.4,
+   "visible": {
+    "scenarios": 80,
+    "missed_capped_rerun": 80,
+    "missed_uncapped": 35,
+    "failing_missed_as_run": 1002,
+    "failing_missed_uncapped": 186
+   }
   },
   "B1b": {
    "scenarios": 100,
@@ -95,7 +102,14 @@
    ],
    "not_superset": [],
    "index_s_median": 3.5,
-   "index_s_max": 6.7
+   "index_s_max": 6.7,
+   "visible": {
+    "scenarios": 100,
+    "missed_capped_rerun": 98,
+    "missed_uncapped": 28,
+    "failing_missed_as_run": 274,
+    "failing_missed_uncapped": 42
+   }
   },
   "B3": {
    "scenarios": 63,
@@ -116,7 +130,14 @@
    "universe_map": [],
    "not_superset": [],
    "index_s_median": 3.2,
-   "index_s_max": 6.2
+   "index_s_max": 6.2,
+   "visible": {
+    "scenarios": 63,
+    "missed_capped_rerun": 63,
+    "missed_uncapped": 39,
+    "failing_missed_as_run": 29022,
+    "failing_missed_uncapped": 16641
+   }
   },
   "B3 (session)": {
    "scenarios": 8,
@@ -137,7 +158,14 @@
    "universe_map": [],
    "not_superset": [],
    "index_s_median": 4.0,
-   "index_s_max": 5.5
+   "index_s_max": 5.5,
+   "visible": {
+    "scenarios": 0,
+    "missed_capped_rerun": 0,
+    "missed_uncapped": 0,
+    "failing_missed_as_run": 0,
+    "failing_missed_uncapped": 0
+   }
   }
  },
  "rows": [
