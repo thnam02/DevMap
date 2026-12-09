@@ -47,8 +47,16 @@ for limit in 1800 3600; do
   fi
   last=""
   for k in 1 2 3 4 5; do   # a worker that ended mid-case (its unit killed) starts again; that case is logged, not a row
+    rm -f $OV/b3.rundone.w$I
     B3_LAST_RESULT=$last PROVISO_TEST_TIMEOUT=$limit bash $B/bin/b3_unit.sh $UNIT "B3 lane worker $I (suite limit $limit s)" run $I
     rc=$?
+    # (user, 2026-12-09) an exit 0 is the end of the phase only when b3.py reached its own end (overnight/b3.rundone.wN,
+    # b3.py 2026-12-09): systemd counts a unit stopped from outside (SIGTERM) as exit 0, which made this script write
+    # b3.done while the sympy phase was running (12:06Z). Without the file the worker stops here, as for a stop.
+    if [ $rc = 0 ] && [ ! -f $OV/b3.rundone.w$I ]; then
+      commit "$(nrows) rows (worker $I, suite limit $limit s phase, unit stopped from outside)"
+      say "B3 LANE worker $I stopped: unit $UNIT ended with exit 0 but b3.py did not reach its end (no overnight/b3.rundone.w$I): stopped from outside, not the end of the phase; nothing marked done; $(nrows) rows; waiting for the user"; exit 3
+    fi
     n=$(nrows)
     commit "$n rows (worker $I, suite limit $limit s phase, worker exit $rc)"
     if [ $rc = 4 ] || [ -f $OV/b3.memkill.$UNIT ]; then
@@ -63,6 +71,15 @@ for limit in 1800 3600; do
   [ $rc = 0 ] || { say "B3 LANE worker $I: failed 5 times in the $limit s phase; stopped, waiting for the user"; exit 1; }
 done
 [ "$I" = 0 ] || { say "B3 LANE worker $I: done ($(nrows) rows)"; exit 0; }
+# (user, 2026-12-09) worker 0 ends the lane (report.md, b3.done) only after every other worker's lane script has ended:
+# its instances left may be claimed by a worker that is still running them
+for k in $(seq 1 100000); do
+  busy=""
+  for lk in $OV/b3.lane.w*.lock; do [ -e "$lk" ] && ! flock -n "$lk" true && busy="$busy $(basename $lk)"; done
+  [ -z "$busy" ] && break
+  [ $k = 1 ] && say "B3 LANE worker 0: its own cases are done; waiting for the other workers' lanes to end ($busy) before report.md and b3.done"
+  sleep 300
+done
 (cd $HOME/devmap-v251-b3 && RESCORE_RESULTS=$DEV/research/v2/results B3_OUT=$DEV/$R $W/../venv/bin/python research/v2/b3.py report > /dev/null 2>&1)
 cd $DEV && git add -- $R/report.md && $G commit -q -m "B3 report.md: every case run (sympy to the deadline)" -- $R/report.md
 touch $OV/b3.done
