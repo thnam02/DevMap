@@ -1041,6 +1041,166 @@ def class_table(L, groups, recs, key_name):
     L.append("")
 
 
+# --------------------------------------------------------------------------------------------- A7 how sessions ended
+
+ENDINGS = ["submitted by the agent", "ended on a cost or step limit", "other"]
+LIMIT_RE = re.compile(r"exit_cost|exit_context|exit_step|cost_limit|step_limit|limitsexceeded", re.I)
+GENV = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
+
+
+def ending(r):
+    """(A7.1) (kind, records no status)."""
+    s = r.get("exit_status")
+    if not s:
+        return ENDINGS[2], True
+    if LIMIT_RE.search(str(s)):
+        return ENDINGS[1], False
+    if str(s).strip().lower() == "submitted":
+        return ENDINGS[0], False
+    return ENDINGS[2], False
+
+
+def limit_after_edit(r):
+    """(A7.2) (strict, loose) for a session that ended on a limit."""
+    if ending(r)[0] != ENDINGS[1] or not r.get("last_edit"):
+        return False, False
+    acts = [a["act"] for a in (r.get("after") or []) if a["act"] not in ("submit", "empty")]
+    strict = not acts
+    return strict, strict or acts[-1] in ("editor", "write")
+
+
+def _base_text(repo_dir, base, path):
+    ls_ = subprocess.run(["git", "-C", repo_dir, "ls-tree", base, "--", path], capture_output=True, env=GENV)
+    if ls_.returncode:
+        raise OSError(f"{(base or '')[:12]} not in the clone")
+    if not ls_.stdout.strip():
+        return None
+    r = subprocess.run(["git", "-C", repo_dir, "cat-file", "-p", ls_.stdout.split()[2].decode()], capture_output=True,
+                       env=GENV)
+    if r.returncode:
+        raise OSError(f"{path}: object not in the clone")
+    return r.stdout.decode("utf-8", errors="surrogateescape")
+
+
+def final_parse(rec, insts):
+    """(A7.3) (True: every patched .py file parses / False: one does not / None: not known, why)."""
+    import ast
+    import tempfile
+    import warnings
+    p = os.path.join(TF.WORK, "patches", rec.get("split") or "", rec.get("agent") or "", rec.get("instance", "") + ".diff")
+    if not os.path.exists(p):
+        return None, "the submitted patch is not here"
+    patch = open(p, encoding="utf-8", errors="surrogateescape").read()
+    files = TF.patch_files(patch)
+    base = (insts.get(rec.get("instance")) or {}).get("base_commit")
+    repo_dir = os.path.join(TF.WORK, "repos", rec.get("repo") or "")
+    try:
+        texts = {f: _base_text(repo_dir, base, f) for f in files}
+    except OSError as e:
+        return None, f"base files not read: {str(e)[:80]}"
+    with tempfile.TemporaryDirectory(prefix="b4a-final-") as d:
+        for f, t in texts.items():
+            if t is not None:
+                os.makedirs(os.path.dirname(os.path.join(d, f)) or d, exist_ok=True)
+                open(os.path.join(d, f), "w", encoding="utf-8", errors="surrogateescape").write(t)
+        r = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=d, capture_output=True,
+                           input=(patch if patch.endswith("\n") else patch + "\n").encode("utf-8", errors="surrogateescape"),
+                           env={**GENV, "GIT_CEILING_DIRECTORIES": os.path.dirname(d)})
+        if r.returncode:
+            return None, "the patch does not apply outside the repository"
+        bad = []
+        for f in files:
+            q = os.path.join(d, f)
+            if f.endswith(".py") and os.path.isfile(q):
+                try:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        ast.parse(open(q, encoding="utf-8", errors="surrogateescape").read(), filename=f)
+                except (SyntaxError, ValueError) as e:
+                    bad.append(f"{f}: {type(e).__name__} line {getattr(e, 'lineno', '?')}")
+    return (not bad), "; ".join(bad)
+
+
+def endings_section(recs, num, b3=None):
+    """(A7) Endings per class and per framework; the no-test class's limit right after an edit; final states that fail
+    to parse or import, by ending. Read-only (git objects of the read-only clones, B3's rows)."""
+    insts = {}
+    for l in open(os.path.join(TF.SWE, "instances.jsonl")):
+        x = json.loads(l)
+        insts[x["instance_id"]] = x
+    b3 = b3_rows() if b3 is None else b3
+    E_ = {r["id"]: ending(r) for r in recs}
+
+    def head(key):
+        return [f"| {key} | Cases | " + " | ".join(ENDINGS) + " | of which no status recorded |", "|---|---|---|---|---|---|"]
+
+    def row(g, rs):
+        c = collections.Counter(E_[r["id"]][0] for r in rs)
+        ns = sum(1 for r in rs if E_[r["id"]][1])
+        return f"| {g} | {len(rs)} | " + " | ".join(pc(c[e], len(rs)) for e in ENDINGS) + f" | {ns} |"
+    L = [f"## {num}. How the sessions ended (addendum A7)", "",
+         "From the session's own `exit_status`: a status that names a limit (`exit_cost`, `exit_context`, `exit_step`, "
+         "`LimitsExceeded`, ...; `submitted (exit_cost)` included) is a limit; `submitted` alone is the agent's own "
+         "submission; anything else, or no status, is other (RULE.md A7.1).", "",
+         f"### {num}.1 Per class", ""] + head("Class")
+    for k in CLASSES:
+        rs = [r for r in recs if r.get("cls") == k]
+        if rs:
+            L.append(row(k, rs))
+    L.append(row("**all**", recs))
+    L += ["", f"### {num}.2 Per framework", ""] + head("Framework")
+    byf = collections.defaultdict(list)
+    for r in recs:
+        byf[framework(r.get("agent") or "")].append(r)
+    for f in sorted(byf, key=lambda f: (-len(byf[f]), f)):
+        L.append(row(f, byf[f]))
+    L.append(row("**all**", recs))
+    nt = [r for r in recs if r.get("cls") == CLASSES[0]]
+    lim = [r for r in nt if E_[r["id"]][0] == ENDINGS[1]]
+    st = sum(limit_after_edit(r)[0] for r in nt)
+    lo = sum(limit_after_edit(r)[1] for r in nt)
+    L += ["", f"### {num}.3 \"No test after the last edit\": ended on a limit right after an edit", "",
+          f"Of the {len(nt)} cases of the class, {pc(len(lim), len(nt))} ended on a limit. Right after an edit "
+          f"(RULE.md A7.2): strict (nothing but the submission after the last source edit) {pc(st, len(nt))}; loose "
+          f"(the last action before the submission is an edit of any file) {pc(lo, len(nt))}.", ""]
+    rows_ = []
+    for r in recs:
+        ok, why = final_parse(r, insts) if r.get("instance") else (None, "no case record")
+        b = b3.get(r["id"])
+        imp = None if not b or b.get("status") != "ok" else (b.get("collect_failure") or "collects")
+        rows_.append((r, ok, why, imp))
+    L += [f"### {num}.4 Final state that fails to parse or to import, by how the session ended", "",
+          "Parse: every `.py` file of the submitted patch, applied to the base commit's files in a temporary folder, "
+          "read by Python 3.12's `ast` (nothing is run). Import: B3's patched run, where B3 has run the case "
+          "(`collect_failure`: `session` = the whole suite fails to collect, the package does not import; `files` = "
+          "some test files fail to collect) (RULE.md A7.3). Percentages over the cases in the row; the import columns "
+          "over the cases B3 has run.", "",
+          "| How the session ended | Cases | Fails to parse | Parse not known | B3 has run | Fails to import (session) | "
+          "Test files fail to collect | Fails to parse or to import (session) |",
+          "|---|---|---|---|---|---|---|---|"]
+    for g in ENDINGS + ["**all**"]:
+        rs = [x for x in rows_ if g == "**all**" or E_[x[0]["id"]][0] == g]
+        ran = [x for x in rs if x[3] is not None]
+        L.append(f"| {g} | {len(rs)} | {pc(sum(1 for x in rs if x[1] is False), len(rs))} | "
+                 f"{sum(1 for x in rs if x[1] is None)} | {len(ran)} | "
+                 f"{pc(sum(1 for x in ran if x[3] == 'session'), len(ran))} | "
+                 f"{pc(sum(1 for x in ran if x[3] == 'files'), len(ran))} | "
+                 f"{pc(sum(1 for x in rs if x[1] is False or x[3] == 'session'), len(rs))} |")
+    bad = [x for x in rows_ if x[1] is False]
+    unk = collections.Counter(x[2] for x in rows_ if x[1] is None)
+
+    def outside(x):   # every unparsable file lies outside the package's source (A5.1's directory)
+        pkg = (SE.LAYOUT.get(x[0].get("repo")) or (None,))[0]
+        fs = [p_.split(":", 1)[0].strip() for p_ in x[2].split("; ") if p_]
+        return bool(fs) and not any(in_pkg(f, pkg) for f in fs)
+    L += ["", f"Of the {len(bad)} cases that fail to parse, {sum(1 for x in bad if outside(x))} fail only in files "
+          "outside the package's source (files the agent created and left in its patch); A7.3 counts them as written.",
+          "", "Cases whose final state does not parse: " + ("; ".join(
+        f"`{x[0]['id']}` ({E_[x[0]['id']][0]}; {x[2][:120]})" for x in bad) or "none") + ".",
+          "Parse not known: " + ("; ".join(f"{k} {n}" for k, n in unk.most_common()) or "none") + ".", ""]
+    return L
+
+
 def report(recs):
     J = join(recs)
     TF.jdump(J, os.path.join(TF.CACHE, "b4a_join.json"))
@@ -1246,6 +1406,8 @@ def report(recs):
           "- TRAJ_FEASIBILITY.md counted all 183 sessions as readable formats; "
           f"{sum(1 for r in recs if (r.get('cause') == 'the session cannot be read'))} of them hold no command log "
           "this rule can read.", ""]
+    i_notes = L.index("## Notes")
+    L[i_notes:i_notes] = endings_section(recs, "6")   # (user, 2026-12-09, RULE.md A7)
     open(os.path.join(OUT, "REPORT.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L[:80]))
 
