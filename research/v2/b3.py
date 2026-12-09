@@ -409,6 +409,31 @@ class Guard:
                 return False
         return True
 
+    def worker_pause(self, i):
+        """(user, 2026-12-09) overnight/b3.pause.w<i> pauses this worker alone, at its instance boundary in the sympy
+        phase (no environment lock and no claim held, so the other workers go on in the fixed order). The 6 GB guard
+        (b3_newest_guard.sh) writes it, newest worker first, when MemAvailable falls under 6 GB. While the worker
+        waits, overnight/b3.paused.w<i> says so. False when overnight/b3.stop comes meanwhile."""
+        f, mark = os.path.join(OV, f"b3.pause.w{i}"), os.path.join(OV, f"b3.paused.w{i}")
+        if not os.path.exists(f):
+            return True
+        t = time.time()
+        say(f"B3 WORKER PAUSE: worker {i} paused at its instance boundary (overnight/b3.pause.w{i}; MemAvailable "
+            f"{mem_available_mb()} MB)")
+        with open(mark, "w") as fh:
+            fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+        try:
+            while os.path.exists(f):
+                if os.path.exists(os.path.join(OV, "b3.stop")):
+                    say(f"B3: overnight/b3.stop found while worker {i} was paused; the run ends")
+                    return False
+                time.sleep(20)
+        finally:
+            if os.path.exists(mark):
+                os.remove(mark)
+        say(f"B3 WORKER PAUSE: worker {i} resumed after {round(time.time() - t)} s (MemAvailable {mem_available_mb()} MB)")
+        return True
+
 
 # --------------------------------------------------------------------------------------------- per instance
 
@@ -1111,6 +1136,8 @@ def run(i=0):
       while todo:
         deferred = []
         for x, cs in todo:
+            if strict and not guard.worker_pause(i):
+                return 3
             done, ks = rows(), killed()
             cs = [c for c in cs if (not only or c["id"] in only) and c["id"] not in done
                   and ks[c["id"]] < attempt and ks[c["id"]] < 2]
