@@ -1,0 +1,144 @@
+{
+ "stall_id": "urllib3-0cb21c7b2c26-1",
+ "at": "2026-12-09T01:47:54Z",
+ "project": "urllib3",
+ "pair": "0cb21c7b2c26",
+ "unit": "b1h",
+ "job": {
+  "pid": 4048261,
+  "cmd": "/home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python /home/thnam/devmap-v251-heldout/research/v2/heldout_b1.py urllib3 --worker 0 3 50 50"
+ },
+ "tree": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+ "registered": true,
+ "attempt": 1,
+ "idle_s": 902,
+ "test_files_in_flight": [],
+ "in_flight_how": "unknown (no record directory found)",
+ "processes": {
+  "job": {
+   "pid": 4048261,
+   "ps": "4048261 4048054 4048054   20696 00:01:30 SNl  /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python /home/thnam/devmap-v251-heldout/research/v2/heldout_b1.py urllib3 --worker 0 3 50 50",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "4048054",
+    "VmRSS": "233176 kB",
+    "Threads": "2",
+    "voluntary_ctxt_switches": "166810",
+    "nonvoluntary_ctxt_switches": "1940"
+   },
+   "wchan": "anon_pipe_read",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/devmap-v251-heldout",
+   "threads": [
+    {
+     "tid": 4048261,
+     "state": "S",
+     "wchan": "anon_pipe_read",
+     "cpu_ticks": 3439
+    },
+    {
+     "tid": 937148,
+     "state": "S",
+     "wchan": "hrtimer_nanosleep",
+     "cpu_ticks": 264
+    }
+   ],
+   "fds": {
+    "0": "/dev/null",
+    "1": "/home/thnam/proviso-work/v2/urllib3/b1.w0.log",
+    "2": "/home/thnam/proviso-work/v2/urllib3/b1.w0.log",
+    "5": "pipe:[11937928]"
+   },
+   "pytest_current_test": []
+  },
+  "recorder 939845": {
+   "pid": 939845,
+   "ps": " 939845 4048261 4048054    1036 00:00:03 SN   /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -m dc_engine.forkrec",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "4048261",
+    "VmRSS": "29196 kB",
+    "Threads": "1",
+    "voluntary_ctxt_switches": "194656",
+    "nonvoluntary_ctxt_switches": "16"
+   },
+   "wchan": "hrtimer_nanosleep",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+   "threads": [
+    {
+     "tid": 939845,
+     "state": "S",
+     "wchan": "hrtimer_nanosleep",
+     "cpu_ticks": 390
+    }
+   ],
+   "fds": {
+    "0": "pipe:[11937927]",
+    "1": "pipe:[11937928]",
+    "2": "/dev/null"
+   },
+   "pytest_current_test": []
+  },
+  "worker 940695": {
+   "pid": 940695,
+   "ps": " 940695  939845 4048054    1025 00:00:00 SNl  /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -m dc_engine.forkrec",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "939845",
+    "VmRSS": "74452 kB",
+    "Threads": "2",
+    "voluntary_ctxt_switches": "102",
+    "nonvoluntary_ctxt_switches": "222"
+   },
+   "wchan": "wait_woken",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+   "threads": [
+    {
+     "tid": 940695,
+     "state": "S",
+     "wchan": "wait_woken",
+     "cpu_ticks": 60
+    },
+    {
+     "tid": 940789,
+     "state": "S",
+     "wchan": "do_epoll_wait",
+     "cpu_ticks": 13
+    }
+   ],
+   "fds": {
+    "0": "/dev/null",
+    "1": "/tmp/proviso-tmp-b1-urllib3/w0/#651695 (deleted)",
+    "2": "/tmp/proviso-tmp-b1-urllib3/w0/#652172 (deleted)",
+    "3": "/dev/null",
+    "4": "/dev/null",
+    "5": "/dev/null",
+    "6": "/dev/null",
+    "7": "/tmp/proviso-tmp-b1-urllib3/w0/#651695 (deleted)",
+    "8": "/dev/null",
+    "9": "/tmp/proviso-tmp-b1-urllib3/w0/#652172 (deleted)",
+    "10": "/dev/null",
+    "11": "/dev/null",
+    "12": "anon_inode:[eventpoll]",
+    "13": "socket:[11941048] ",
+    "14": "socket:[11941049] ",
+    "15": "socket:[11941050] ",
+    "16": "socket:[11941051] ",
+    "17": "socket:[11941052] ",
+    "18": "socket:[11939320] ",
+    "19": "socket:[11939321] "
+   },
+   "pytest_current_test": []
+  }
+ },
+ "action": "killed (2 processes); the harness retries once (attempt 1)",
+ "killed": [
+  940695,
+  939845
+ ]
+}
