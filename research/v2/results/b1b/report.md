@@ -1,5 +1,7 @@
 # B1b: reversed SWE-bench fixes
 
+**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or collect counts as caught when the tool's own run of its selection shows the error; results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown beside it. An entry without `missed_visible` is scored by `missed` and marked "not yet re-scored".
+
 **Not runnable here, counted as skipped for every tool** (user decision, 2026-11-30): 5 instances whose stored rows are install errors; no separate environment is made for them (results/b1b/ENV_NOTES.md). pylint-dev__pylint 3.0 (8683, 8757, 8799, 8819): the isolated build fails (setuptools~=62.6 uses pkgutil.ImpImporter, removed in 3.12); without build isolation the tree installs, but pylint does not import with the environment's astroid 3.0.1 (no nodes.TryExcept), and no astroid fits the whole group; pytest-dev__pytest 6.3 (8250): no setuptools both accepts the commit's setup.cfg (setup_requires >=>=42.0) and builds on 3.12; the other pytest 6.3 instances install but collect nothing on 3.12.
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
@@ -18,7 +20,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 9 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 96.4 | 99.4 |
 | namerts (provisional) | 9 / 9 | 0/9 | 0/12 | 0 / 0 | 0 / 0 | 0 / 0 | 13.3 | 8.1 |
@@ -35,7 +37,7 @@ ValueRTS misses in the instances the inclusion rule excludes (12 excluded): none
 
 Beside it: every instance that ran (21, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 92.2 | 99.2 |
 | namerts (provisional) | 21 / 21 | 0/21 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 10.1 | 6.3 |
@@ -54,7 +56,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 0 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
@@ -63,7 +65,7 @@ ValueRTS misses in the instances the inclusion rule excludes (10 excluded): none
 
 Beside it: every instance that ran (10, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | namerts (provisional) | 10 / 10 | 0/4 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 13.1 | 6.1 |
@@ -82,7 +84,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 37 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | namerts (provisional) | 34 / 37 | 0/32 | 0/107 | 0 / 0 | 0 / 0 | 0 / 0 | 19.7 | 36.5 |
@@ -90,7 +92,7 @@ Main table: the 37 included instances.
 | proviso-v2.3.2 | 7 / 37 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 13.5 | 27.7 |
 | run_all | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 37 / 37 | 28/35 | 100/113 | 28 / 100 | 28 / 100 | 28 / 100 | 3.0 | 0.9 |
-| testmon | 37 / 37 | 1/35 | 1/113 | 1 / 1 | 0 / 0 | 0 / 0 | 9.3 | 17.6 |
+| testmon | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 1 / 1 | 1 / 1 | 9.3 | 17.6 |
 | traditional | 37 / 37 | 0/35 | 0/113 | 0 / 0 | 0 / 0 | 0 / 0 | 9.6 | 19.7 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
@@ -101,7 +103,7 @@ ValueRTS misses in the instances the inclusion rule excludes (70 excluded): `pyd
 
 Beside it: every instance that ran (107, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | namerts (provisional) | 104 / 107 | 8/101 | 1058/1698 | 8 / 1058 | 8 / 1058 | 8 / 1058 | 30.5 | 43.9 |
@@ -109,7 +111,7 @@ Beside it: every instance that ran (107, included or not; the inclusion rule not
 | proviso-v2.3.2 | 54 / 107 | 1/53 | 1/1386 | 1 / 1 | 1 / 1 | 1 / 1 | 7.9 | 14.1 |
 | run_all | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 107 / 107 | 83/104 | 1625/1704 | 83 / 1625 | 83 / 1625 | 83 / 1625 | 1.3 | 0.9 |
-| testmon | 107 / 107 | 9/104 | 15/1704 | 9 / 15 | 2 / 3 | 2 / 3 | 13.7 | 33.5 |
+| testmon | 107 / 107 | 2/104 | 3/1704 | 2 / 3 | 9 / 15 | 9 / 15 | 13.7 | 33.5 |
 | traditional | 107 / 107 | 0/104 | 0/1704 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
@@ -120,14 +122,14 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 21 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 21 / 21 | 1/19 | 1/73 | 1 / 1 | 1 / 1 | 1 / 1 | 99.8 | 100.0 |
 | namerts (provisional) | 11 / 21 | 0/10 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 47.2 | 92.7 |
 | proviso | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 87.3 | 99.8 |
 | run_all | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 21 / 21 | 12/19 | 40/73 | 12 / 40 | 12 / 40 | 12 / 40 | 3.9 | 0.2 |
-| testmon | 21 / 21 | 6/19 | 9/73 | 6 / 9 | 1 / 1 | 1 / 1 | 37.5 | 63.4 |
+| testmon | 21 / 21 | 1/19 | 1/73 | 1 / 1 | 6 / 9 | 6 / 9 | 37.5 | 63.4 |
 | traditional | 21 / 21 | 0/19 | 0/73 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
@@ -136,14 +138,14 @@ ValueRTS misses in the instances the inclusion rule excludes (19 excluded): none
 
 Beside it: every instance that ran (40, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 40 / 40 | 1/36 | 1/106 | 1 / 1 | 1 / 1 | 1 / 1 | 99.8 | 100.0 |
 | namerts (provisional) | 25 / 40 | 2/22 | 2/51 | 2 / 2 | 2 / 2 | 2 / 2 | 54.6 | 87.5 |
 | proviso | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 85.0 | 99.8 |
 | run_all | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 40 / 40 | 25/36 | 66/106 | 25 / 66 | 25 / 66 | 25 / 66 | 3.9 | 1.7 |
-| testmon | 40 / 40 | 8/36 | 11/106 | 8 / 11 | 1 / 1 | 1 / 1 | 47.5 | 79.8 |
+| testmon | 40 / 40 | 1/36 | 1/106 | 1 / 1 | 8 / 11 | 8 / 11 | 47.5 | 79.8 |
 | traditional | 40 / 40 | 0/36 | 0/106 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
@@ -154,7 +156,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 7 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 7 / 7 | 3/7 | 5/26 | 3 / 5 | 3 / 5 | 3 / 5 | 82.4 | 80.9 |
 | namerts (provisional) | 0 / 7 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
@@ -170,7 +172,7 @@ ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
 Beside it: every instance that ran (7, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 7 / 7 | 3/7 | 5/26 | 3 / 5 | 3 / 5 | 3 / 5 | 82.4 | 80.9 |
 | namerts (provisional) | 0 / 7 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
@@ -188,7 +190,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 Main table: the 85 included instances.
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 99.9 | 100.0 |
 | namerts (provisional) | 64 / 85 | 7/59 | 13/136 | 7 / 13 | 7 / 13 | 7 / 13 | 57.4 | 63.5 |
@@ -204,7 +206,7 @@ ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
 Beside it: every instance that ran (85, included or not; the inclusion rule not applied).
 
-| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | Median % tests | Median % time |
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 85 / 85 | 0/80 | 0/165 | 0 / 0 | 0 / 0 | 0 / 0 | 99.9 | 100.0 |
 | namerts (provisional) | 64 / 85 | 7/59 | 13/136 | 7 / 13 | 7 / 13 | 7 / 13 | 57.4 | 63.5 |
@@ -293,7 +295,9 @@ adjusted (frozen). Where a row was re-scored, its as-is values stay in the row o
 | testmon | B1b pytest, 5 rows | Each database re-recorded at F with F installed, then the selection rerun and cut to the universe (`testmon_pytest_rerecord.py`, user-approved, 2026-12-05). The redo rows follow once the redo writes them. | Each database was recorded with another pytest commit installed than at selection, so testmon's package check re-executed everything (`TESTMON_DEACTIVATED.md` c) | All tests selected in 5 of 6 rows. Counted rows (6), median: 100% of tests and 100% of time (adjusted: 47.1% and 65.5%). Misses: 0 rows (adjusted: 1 row, 1 test, also under the visible rule: pytest-11148 `test_doctest_and_normal_imports_with_importlib`). The as-is values are in each row (`R.tools.testmon.as_is`). |
 | testmon (scoring) | B1b (the v2.5.1 redo; pylint's `-m` rerun) | Test ids that contain a tree's path are renamed to the plain run's tree before the cut (`TREE_PATH_IDS.md`) | Parametrized ids carry the tree's absolute path, so a selection made in another tree never matches them | Those tests count as not selected |
 | TDAD | B1, B1b, B3: the scenarios and counted cases where it missed (an analysis, not a change to any row) | Nothing changed in the rows: TDAD runs with its default cap of 50 tests. Its uncapped selection (`tdad_select.select(..., cap=None)`) was computed beside them on the same base trees and changed files (`tdad_uncapped.py`, user, 2026-12-07) | To separate the cap's effect from TDAD's links | As run (cap 50): a miss in 80 B1 scenarios, 100 B1b and 71 B3 cases. Uncapped: still a miss in 35, 28 and 47, at a median 71%, 82% and 63-83% of the tests (`results/TDAD_UNCAPPED.md`; B1 sqlalchemy's 2 scenarios pending) |
+| TDAD | B3 sympy, B1b sympy | Not run: B1's skip (`pipeline.TDAD_SKIP`) now also applies under B3's and B1b's project names (`b3-sympy__sympy`, `b1b-sympy__sympy`; `b3.configure`, `b1b.configure`, user, 2026-12-08), so TDAD's index is not attempted and its selection is recorded with B1's reason | B1 recorded TDAD as "did not complete: TDAD's test linking ran out of memory (over 23 GB)" on sympy. B3 and B1b named the project differently, so the skip did not match and they would have attempted the index (found before any B3 sympy instance reached TDAD: the first one stopped earlier, at the memory cap; no B1b sympy instance has run, so no result changes) | Did not complete (out of memory, B1); no B3 or B1b sympy row has a TDAD selection |
 | every tool | B3 and B1b sympy (1.8 to 1.13) | The tests marked slow are left out of every run: `-o addopts= -p noslow` (plug/noslow.py) for the harness's runs (plain run, ValueRTS's and testmon's recordings and selections, ground truth, confirmation reruns); `-p noslow` through `NRTS_PYTEST_ARGS` for NameRTS's and EkstaP's own runs (noslow.py; an environment setting, made 2026-12-08 before any tool ran on these instances; ENV_NOTES.md) | With the whole suite the plain run at the base exceeds the 3,600 s suite limit (1.8, 1.9, 1.11, 1.12 measured); B1's sympy runs without these tests (its pyproject.toml addopts, and `-p noslow`), and SWE-bench's own `bin/test` skips them by default. 158 to 193 tests per version (first instance of each version) | Not run as is: the plain run alone exceeds the suite limit |
+| every tool | held-out urllib3 (all 50 pairs, the check pairs included) | `src/urllib3/_version.py` is put into every tree a pair makes at its parent (the plain run, ValueRTS's map, testmon, NameRTS, EkstaP, TDAD), on both sides of the pair. The file is made once per pair at the parent by urllib3's own build hook (`hatchling build -t wheel --hooks-only`, hatch-vcs's `version-file`, in a scratch clone at the parent; build packages from pyproject's build-system, offline from uv's cache, `--exclude-newer 2026-12-01`), stored under `heldout/urllib3/generated/<parent>/` and copied byte for byte. It is kept through `to_parent` by `b1.KEEP_ON_CLEAN` and put back after scenario F's `put_current`. The file is untracked and git-ignored; no tracked file is edited (`heldout_b1.py gen`, user 2026-12-09) | urllib3 writes that file only when it is built, and `urllib3/__init__.py` imports it. A plain checkout lacks it. The selection probe's editable install had written it, so the probe collected; the B1 trees did not | The plain run at the parent stopped at conftest import (exit 4, `No module named 'urllib3._version'`) on all three check pairs, twice each. No tool ran. Each row carries `generated_files` (the file's hash and the trees at the parent that hold it at the pair's end) |
 
 ### NameRTS's settings against NameRTS's own configuration (audit, user, 2026-12-05)
 
