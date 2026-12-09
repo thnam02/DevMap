@@ -20,5 +20,30 @@ pass() {
       && echo "$(date -u +%FT%TZ) lanes_sync: committed $L/$f")
   done
 }
-if [ "${1:-}" = once ]; then pass; exit 0; fi
-while true; do pass; sleep 600; done
+# (user, 2026-12-09) B3's row files too: b3_run.sh commits them only when a worker exits, and in the sympy phase a worker
+# runs to the deadline, so its rows would stay uncommitted for days. A row file that changed is committed alone
+# ("B3 <file>: N rows (lanes sync, ...)"), only when it ends in a whole line that parses (never half a row).
+ROWS="research/v2/results/b3/rows.w0.jsonl research/v2/results/b3/rows.w1.jsonl research/v2/results/b3/killed.jsonl research/v2/results/b3/cutoff.w0.json research/v2/results/b3/cutoff.w1.json"
+rows_pass() {
+  cd $DEV || return
+  for f in $ROWS; do
+    [ -f $f ] || continue
+    git ls-files --error-unmatch -- $f > /dev/null 2>&1 && git diff --quiet -- $f && continue
+    n=$(python3 - "$f" <<'EOF'
+import json, sys
+b = open(sys.argv[1], "rb").read()
+if sys.argv[1].endswith(".json"):
+    json.loads(b); print(1); sys.exit(0)
+if not b.endswith(b"\n"):
+    sys.exit(1)
+ls = [l for l in b.split(b"\n") if l.strip()]
+json.loads(ls[-1])
+print(len(ls))
+EOF
+) || { echo "$(date -u +%FT%TZ) lanes_sync: $f not committed: it does not end in a whole row (written just now); next pass"; continue; }
+    git add -- $f && $G commit -q -m "B3 $(basename $f): $n rows (lanes sync, rows written since the last commit)" -- $f \
+      && echo "$(date -u +%FT%TZ) lanes_sync: committed $f ($n rows)"
+  done
+}
+if [ "${1:-}" = once ]; then pass; rows_pass; exit 0; fi
+while true; do pass; rows_pass; sleep 600; done
