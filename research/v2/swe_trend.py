@@ -1,0 +1,616 @@
+"""Agent regression rate over time and by agent strength (user, 2026-12-10): read-only, from SWE-bench's published
+evaluation reports, on exactly the population behind the paper's corrected figure (6,270 regressing of 42,116 scanned
+patches, results/swe/INSTALL_EDITS_POPULATION.md).
+
+  python3 research/v2/swe_trend.py fetch     pin the experiments repository to the scan's date, list and fetch the
+                                             report.json files (S3, anonymous HTTPS) into $PROVISO_WORK/swe/trend/
+  python3 research/v2/swe_trend.py recount   the population again from the fetched reports, by swe_regressions.py's
+                                             rules and the sphinx artifact removal; compared with the stored figures
+  python3 research/v2/swe_trend.py tables    results/swe/REGRESSION_TREND.md (only when the recount matches)
+
+Pinning (user, 2026-12-10): the experiments repository (github.com/swe-bench/experiments) is cloned treeless with its
+history and checked out at its last commit on or before the commit time of 004b7db ("SWE-bench agent regressions",
+2026-11-06 02:28:02 +11:00 = 2026-11-05T15:28:02Z), which stored the scan's results. The submissions, their metadata.yaml
+and results/results.json come from that commit only. report.json is fetched only for those submissions and only for the
+eight repositories of the scan (swe_regressions.USABLE), from s3://swe-bench-submissions; submissions whose logs are
+in their own GitHub repository (metadata.yaml assets.repo) are listed, not fetched (S3 only). One process, a few
+threads, waiting at swe_regressions' side gate (sidegate.gate: side.hold, the memory guard's side.pause) and while
+overnight/main.window exists, before every submission. Cache: $PROVISO_WORK/swe/trend/ (not committed), with
+manifest.jsonl (submission, instances, bytes, fetch time). Stops before downloading when the listing exceeds 5 GB or
+the projected time exceeds 3 h (user's limits), writing trend/STOPPED with the numbers."""
+from __future__ import annotations
+
+import collections
+import concurrent.futures as cf
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import swe_regressions as SR  # noqa: E402  (USABLE, log_location, report_body: the scan's own rules)
+import sidegate  # noqa: E402
+
+RES = os.path.join(HERE, "results", "swe")
+PW = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
+T = os.path.join(PW, "swe", "trend")
+EXP = os.path.join(T, "experiments")
+CACHE = os.path.join(T, "reports")
+MANIFEST = os.path.join(T, "manifest.jsonl")
+LISTING = os.path.join(T, "listing.jsonl")
+PIN = os.path.join(T, "pin.json")
+STOPPED = os.path.join(T, "STOPPED")
+LOG = os.path.join(T, "fetch.log")
+OV = os.path.join(PW, "overnight")
+SCAN_TIME = "2026-11-05T15:28:02Z"     # commit time of 004b7db
+SPLITS = ["verified", "lite", "test"]    # swe_regressions.py's default --splits
+BUCKET_URL = "https://swe-bench-submissions.s3.amazonaws.com/"
+MAX_BYTES = 5 * 1024 ** 3
+MAX_S = 3 * 3600
+THREADS = 4
+TARGET = {"scanned": 42116, "regressing": 6270, "genuine": 6912, "rows": 7081, "submissions": 212, "artifacts": 642}
+
+
+def say(msg):
+    line = f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {msg}"
+    print(line, flush=True)
+    os.makedirs(T, exist_ok=True)
+    with open(LOG, "a") as fh:
+        fh.write(line + "\n")
+
+
+def wait_gate(item):
+    """sidegate (side.hold, side.pause), then the quiet-machine window"""
+    sidegate.gate(item)
+    told = False
+    while os.path.exists(os.path.join(OV, "main.window")):
+        if not told:
+            say(f"waiting: overnight/main.window exists (before {item})")
+            told = True
+        time.sleep(60)
+        sidegate.gate(item)
+
+
+def git(*a, check=True):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    r = subprocess.run(["git", "-C", EXP, *a], capture_output=True, text=True, env=env)
+    if check and r.returncode:
+        raise RuntimeError(f"git {' '.join(a)}: {r.stderr[:300]}")
+    return r.stdout
+
+
+def get(url, tries=4):
+    url = urllib.parse.quote(url, safe=":/?&=%")
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "research-script"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404) or k == tries - 1:
+                return e.code, b""
+        except Exception as e:  # noqa: BLE001
+            if k == tries - 1:
+                return repr(e)[:120], b""
+        time.sleep(2 * (k + 1))
+    return "failed", b""
+
+
+# --------------------------------------------------------------------------------------------- pin
+
+def pin():
+    if os.path.exists(PIN):
+        return json.load(open(PIN))
+    wait_gate("clone experiments")
+    if not os.path.isdir(os.path.join(EXP, ".git")):
+        os.makedirs(T, exist_ok=True)
+        say("cloning github.com/swe-bench/experiments (treeless: commits only; trees and blobs on demand)")
+        r = subprocess.run(["git", "clone", "-q", "--filter=tree:0", "--no-checkout",
+                            "https://github.com/swe-bench/experiments.git", EXP], capture_output=True, text=True,
+                           env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+        if r.returncode:
+            raise SystemExit(f"clone failed: {r.stderr[:300]}")
+    commit = git("rev-list", "-1", f"--before={SCAN_TIME}", "HEAD").strip()
+    info = git("log", "-1", "--format=%H %cI %s", commit).strip()
+    git("sparse-checkout", "set", "--no-cone", "/evaluation/*/*/metadata.yaml", "/evaluation/*/*/results/results.json")
+    git("-c", "advice.detachedHead=false", "checkout", "-q", commit)
+    subs = {}
+    for split in SPLITS:
+        out = git("ls-tree", "-d", "--name-only", f"{commit}:evaluation/{split}", check=False)
+        subs[split] = sorted(x for x in out.split() if x)
+    p = {"commit": commit, "commit_info": info, "remote_head_at_clone": git("rev-parse", "refs/remotes/origin/HEAD", check=False).strip(),
+         "scan_time": SCAN_TIME, "submissions": subs, "pinned_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    json.dump(p, open(PIN, "w"), indent=1)
+    say(f"pinned to {info}; submissions: " + ", ".join(f"{s} {len(v)}" for s, v in subs.items()))
+    return p
+
+
+# --------------------------------------------------------------------------------------------- listing and fetch
+
+def s3_list(prefix):
+    """[(key, size)] of report.json files under prefix/<repo>- for the eight repositories (ListObjectsV2, anonymous)"""
+    out = []
+    ns = "{http://s3.amazonaws.com/doc/2006-03-01/}"
+    for repo in SR.USABLE:
+        token = None
+        while True:
+            q = {"list-type": "2", "prefix": f"{prefix}/{repo}-"}
+            if token:
+                q["continuation-token"] = token
+            st, body = get(BUCKET_URL + "?" + urllib.parse.urlencode(q), tries=5)
+            if st != 200:
+                raise RuntimeError(f"list {prefix}/{repo}-: {st}")
+            x = ET.fromstring(body)
+            for c in x.findall(ns + "Contents"):
+                k = c.find(ns + "Key").text
+                if k.endswith("/report.json"):
+                    out.append((k, int(c.find(ns + "Size").text)))
+            if (x.findtext(ns + "IsTruncated") or "false") == "true":
+                token = x.findtext(ns + "NextContinuationToken")
+            else:
+                break
+    return out
+
+
+def listing(p):
+    done = {}
+    if os.path.exists(LISTING):
+        for line in open(LISTING):
+            r = json.loads(line)
+            done[(r["split"], r["name"])] = r
+    for split, names in p["submissions"].items():
+        for name in names:
+            if (split, name) in done:
+                continue
+            wait_gate(f"list {split}/{name}")
+            kind, where = SR.log_location(os.path.join(EXP, "evaluation", split, name), split, name)
+            r = {"split": split, "name": name, "kind": kind, "where": where, "keys": []}
+            if kind == "s3":
+                r["keys"] = s3_list(where)
+            with open(LISTING, "a") as fh:
+                fh.write(json.dumps(r) + "\n")
+            done[(split, name)] = r
+    return done
+
+
+def fetch():
+    p = pin()
+    L = listing(p)
+    n = sum(len(r["keys"]) for r in L.values())
+    size = sum(s for r in L.values() for _, s in r["keys"])
+    git_hosted = sorted(f"{s}/{nm}" for (s, nm), r in L.items() if r["kind"] == "git")
+    say(f"listing: {len(L)} submissions, {n} report.json files, {size / 1e9:.2f} GB; hosted on GitHub (not fetched): "
+        f"{len(git_hosted)} {git_hosted[:12]}")
+    if size > MAX_BYTES:
+        open(STOPPED, "w").write(f"listing {size} bytes > 5 GB ({n} files)\n")
+        raise SystemExit(say(f"STOPPED: {size / 1e9:.2f} GB is over the 5 GB limit; nothing downloaded"))
+    manifest = {}
+    if os.path.exists(MANIFEST):
+        for line in open(MANIFEST):
+            r = json.loads(line)
+            manifest[(r["split"], r["name"])] = r
+    got, active = 0, 0.0
+    for (split, name), r in sorted(L.items()):
+        if (split, name) in manifest or not r["keys"]:
+            continue
+        wait_gate(f"fetch {split}/{name}")
+        d = os.path.join(CACHE, split, name)
+        os.makedirs(d, exist_ok=True)
+
+        def one(ks):
+            k, s = ks
+            inst = k.rsplit("/", 2)[-2]
+            path = os.path.join(d, inst + ".json")
+            if os.path.exists(path) and os.path.getsize(path) == s:
+                return inst, s, True
+            st, body = get(BUCKET_URL + k)
+            if st != 200:
+                return inst, 0, False
+            tmp = path + ".tmp"
+            open(tmp, "wb").write(body)
+            os.replace(tmp, path)
+            return inst, len(body), True
+        a = time.time()
+        with cf.ThreadPoolExecutor(THREADS) as ex:
+            res = list(ex.map(one, r["keys"]))
+        bad = [i for i, _, ok in res if not ok]
+        got += len(res)
+        m = {"split": split, "name": name, "instances": len(res) - len(bad), "failed": bad,
+             "bytes": sum(b for _, b, _ in res), "secs": round(time.time() - a, 1),
+             "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        with open(MANIFEST, "a") as fh:
+            fh.write(json.dumps(m) + "\n")
+        active += m["secs"]   # fetch time only, not time spent waiting at the gate
+        el = active
+        if got >= 500 and el / got * n > MAX_S and not os.path.exists(os.path.join(T, "TIME_OK")):
+            open(STOPPED, "w").write(f"projected {el / got * n:.0f} s > 3 h after {got} of {n} files\n")
+            raise SystemExit(say(f"STOPPED: projected {el / got * n / 3600:.1f} h for {n} files (over 3 h); "
+                                 f"{got} fetched so far, kept"))
+    say(f"fetch done: {sum(1 for _ in open(MANIFEST))} submissions in the manifest")
+
+
+# --------------------------------------------------------------------------------------------- recount
+
+def load_reports(split, name):
+    d = os.path.join(CACHE, split, name)
+    out = {}
+    if not os.path.isdir(d):
+        return out
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"):
+            try:
+                out[f[:-5]] = json.load(open(os.path.join(d, f)))
+            except ValueError:
+                out[f[:-5]] = {}
+    return out
+
+
+def population():
+    """swe_regressions.main's loop over the fetched reports -> (patches, rows): one patch per (split, submission,
+    instance) report, scanned as the scan scanned it; rows as regressions.jsonl's, with p2p_failed_genuine"""
+    p = json.load(open(PIN))
+    patches, rows = [], []
+    p2p_pass = collections.defaultdict(collections.Counter)
+    for split in SPLITS:
+        for name in p["submissions"].get(split, []):
+            for inst, rep in sorted(load_reports(split, name).items()):
+                v = SR.report_body(rep, inst)
+                ts = v.get("tests_status") or {}
+                applied = v.get("patch_successfully_applied", True)
+                p2f = (ts.get("PASS_TO_PASS") or {}).get("failure") or []
+                f2p = ts.get("FAIL_TO_PASS") or {}
+                pt = {"split": split, "submission": name, "instance": inst, "repo": inst.rsplit("-", 1)[0],
+                      "applied": applied, "has_status": bool(ts), "resolved": bool(v.get("resolved")),
+                      "f2p_all_pass": bool(f2p.get("success")) and not f2p.get("failure")}
+                patches.append(pt)
+                if applied and ts:
+                    for t in (ts.get("PASS_TO_PASS") or {}).get("success") or []:
+                        p2p_pass[inst][t] += 1
+                if p2f and applied:
+                    rows.append({**pt, "p2p_failed": p2f})
+    for r in rows:
+        r["p2p_failed_genuine"] = [t for t in r["p2p_failed"] if p2p_pass[r["instance"]][t] > 0]
+    art = {r["case"] for r in json.load(open(os.path.join(RES, "install_edits_sphinx.json")))["rows"] if r.get("artifact")}
+    for r in rows:
+        r["artifact"] = f"{r['split']}/{r['submission']}/{r['instance']}" in art
+    return patches, rows, art
+
+
+def recount():
+    patches, rows, art = population()
+    gen = [r for r in rows if r["p2p_failed_genuine"]]
+    reg = [r for r in gen if not r["artifact"]]
+    stored = [json.loads(line) for line in open(os.path.join(RES, "regressions.jsonl"))]
+    key = lambda r: (r["split"], r["submission"], r["instance"])  # noqa: E731
+    sk, nk = {key(r) for r in stored}, {key(r) for r in rows}
+    ssub, nsub = {(r["split"], r["submission"]) for r in stored}, {(r["split"], r["submission"]) for r in rows}
+    sgen = {key(r) for r in stored if r["p2p_failed_genuine"]}
+    ngen = {key(r) for r in gen}
+    by_repo = collections.Counter(p["repo"] for p in patches)
+    summ = open(os.path.join(RES, "summary.md")).read()
+    stored_repo = {m.group(1): int(m.group(2)) for m in re.finditer(r"(?m)^\| (\w[\w.-]+__[\w.-]+) \| (\d+) \|", summ)}
+    out = {"scanned": len(patches), "genuine": len(gen), "regressing": len(reg), "rows": len(rows),
+           "artifacts_found": sum(r["artifact"] for r in gen), "artifact_cases_listed": len(art),
+           "submissions_with_rows": len(nsub), "target": TARGET,
+           "scanned_by_split": dict(collections.Counter(p["split"] for p in patches)),
+           "regressing_by_split": dict(collections.Counter(r["split"] for r in reg)),
+           "scanned_by_repo": dict(by_repo), "scanned_by_repo_stored": stored_repo,
+           "stored_rows_not_reproduced": len(sk - nk), "new_rows": len(nk - sk),
+           "stored_rows_not_reproduced_by_submission": dict(collections.Counter(f"{s}/{n}" for s, n, _ in sk - nk)),
+           "new_rows_by_submission": dict(collections.Counter(f"{s}/{n}" for s, n, _ in nk - sk)),
+           "stored_submissions_not_reproduced": sorted(f"{s}/{n}" for s, n in ssub - nsub),
+           "new_submissions_with_rows": sorted(f"{s}/{n}" for s, n in nsub - ssub),
+           "genuine_differs": len(sgen ^ ngen)}
+    out["match"] = (out["scanned"] == TARGET["scanned"] and out["regressing"] == TARGET["regressing"])
+    out["rows_all_reproduced"] = sk == nk and sgen == ngen
+    json.dump(out, open(os.path.join(T, "recount.json"), "w"), indent=1)
+    print(json.dumps(out, indent=1))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- tables
+# Fixed before any report was fetched (user, 2026-12-10): no grouping is added or changed after the numbers are seen.
+
+SPLIT_SIZE = {"verified": 500, "lite": 300, "test": 2294}   # SWE-bench Verified, Lite, full test
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def half(date):
+    return f"{date.year}H{1 if date.month <= 6 else 2}" if date else "no date"
+
+
+def spearman(xs, ys):
+    import math
+
+    def ranks(v):
+        o = sorted(range(len(v)), key=lambda i: v[i])
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[o[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return r
+    n = len(xs)
+    if n < 3:
+        return None, n, None
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    sx = sum((a - mx) ** 2 for a in rx) ** 0.5
+    sy = sum((b - my) ** 2 for b in ry) ** 0.5
+    rho = sxy / (sx * sy) if sx and sy else 0.0
+    t = rho * ((n - 2) / max(1e-12, 1 - rho * rho)) ** 0.5
+    return rho, n, math.erfc(abs(t) / 2 ** 0.5)   # normal approximation to the t test: approximate
+
+
+def submissions_info(patches):
+    import datetime
+    import yaml  # noqa: F401  (metadata is read only to report it; the date is the folder name's)
+    p = json.load(open(PIN))
+    info = {}
+    for split, names in p["submissions"].items():
+        for name in names:
+            m = re.match(r"(20\d{2})(\d{2})(\d{2})_", name)
+            try:
+                date = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+            except ValueError:
+                date = None
+            rf = os.path.join(EXP, "evaluation", split, name, "results", "results.json")
+            res = None
+            if os.path.exists(rf):
+                try:
+                    rj = json.load(open(rf))
+                    if isinstance(rj.get("resolved"), list):
+                        res = len(set(rj["resolved"])) / SPLIT_SIZE[split]
+                except (ValueError, AttributeError):
+                    res = None
+            info[(split, name)] = {"split": split, "name": name, "date": date, "resolved_rate": res,
+                                   "patches": 0, "reg": 0, "fbb": 0}
+    for x in patches:
+        s = info[(x["split"], x["submission"])]
+        s["patches"] += 1
+        s["reg"] += x["reg"]
+        s["fbb"] += x["fbb"]
+    return info
+
+
+def group_row(label, ps, info, extra=""):
+    n, k = len(ps), sum(x["reg"] for x in ps)
+    lo, hi = wilson(k, n)
+    subs = collections.Counter((x["split"], x["submission"]) for x in ps)
+    top = subs.most_common(1)[0] if subs else (None, 0)
+    flags = []
+    if 0 < len(subs) < 5:
+        flags.append(f"{len(subs)} submission(s)")
+    if n and top[1] / n > 0.25:
+        flags.append(f"one submission is {100 * top[1] / n:.0f}% of the patches ({top[0][1]})")
+    if 0 < n < 300:
+        flags.append("under 300 patches")
+    return (f"| {label} | {n:,} | {k:,} | {100 * k / n if n else 0:.1f}% | {100 * lo:.1f}–{100 * hi:.1f}% | {len(subs)} |"
+            f"{extra} {'; '.join(flags) or ''} |")
+
+
+HDR = "| Group | Patches | Regressions | Rate | 95% Wilson | Submissions |"
+
+
+def tables():
+    import datetime
+    rc = json.load(open(os.path.join(T, "recount.json")))
+    if not rc.get("match"):
+        sys.exit("the recount does not match 42,116 / 6,270: no tables (user, 2026-12-10)")
+    patches, rows, _ = population()
+    regk = {(r["split"], r["submission"], r["instance"]) for r in rows if r["p2p_failed_genuine"] and not r["artifact"]}
+    for x in patches:
+        x["reg"] = (x["split"], x["submission"], x["instance"]) in regk
+        x["fbb"] = x["reg"] and x["f2p_all_pass"]
+    info = submissions_info(patches)
+    for x in patches:
+        x["date"] = info[(x["split"], x["submission"])]["date"]
+        x["half"] = half(x["date"])
+    assert len(patches) == TARGET["scanned"] and sum(x["reg"] for x in patches) == TARGET["regressing"]
+    pin_ = json.load(open(PIN))
+    used = {k: v for k, v in info.items() if v["patches"]}
+    ver = [x for x in patches if x["split"] == "verified"]
+    vsubs = [v for v in used.values() if v["split"] == "verified"]
+    L = ["# Agent regression rate over time and by agent strength", "",
+         f"Generated by `research/v2/swe_trend.py` on {time.strftime('%Y-%m-%d', time.gmtime())} (read-only; no test run).", "",
+         "**Data source.** SWE-bench's published evaluation reports (`report.json` per submission and instance, "
+         "s3://swe-bench-submissions, anonymous) for the eight repositories of the scan, and the submission list, "
+         f"`metadata.yaml` and `results/results.json` from github.com/swe-bench/experiments at commit "
+         f"`{pin_['commit'][:12]}` ({pin_['commit_info'][41:66]}), its last commit on or before the commit time of "
+         "004b7db (2026-11-05T15:28:02Z), which stored the scan behind the paper's figure.", "",
+         "**Population.** Exactly the corrected population figure (results/swe/INSTALL_EDITS_POPULATION.md), recounted "
+         f"from the fetched reports by swe_regressions.py's own rules: {len(patches):,} patches scanned, "
+         f"{sum(x['reg'] for x in patches):,} regressions ({100 * TARGET['regressing'] / TARGET['scanned']:.1f}%). "
+         "Totals over every table's groups add back to these.", "",
+         "**Definitions.**",
+         "- Patch: one (split, submission, instance) with a `report.json` in the eight repositories, as scanned.",
+         "- Regression: a patch that applied and broke one or more PASS_TO_PASS tests that another patch of the same "
+         "instance left passing (`p2p_failed_genuine`), less the 642 sphinx install-step log artifacts.",
+         "- Submission: one folder under `evaluation/<split>/`. Date: the YYYYMMDD in its folder name "
+         f"({sum(1 for v in used.values() if v['date'] is None)} of {len(used)} submissions with patches have none).",
+         "- Strength: the submission's resolved rate on its own split as stored: `results/results.json`'s `resolved` "
+         "list over the split's size (Verified 500, Lite 300, full test 2,294) "
+         f"({sum(1 for v in used.values() if v['resolved_rate'] is None)} submissions with patches have no such list).",
+         "- \"Fixed but broke\": a regression whose FAIL_TO_PASS tests all pass (none in `failure`, at least one in "
+         "`success`).",
+         "- 95% intervals: Wilson score intervals on the pooled patches of the group. Groups pool patches, so larger "
+         "submissions weigh more. Notes in the last column flag groups with under 5 submissions, under 300 patches, or "
+         "one submission above 25% of the group's patches.", ""]
+    # 1 by split
+    L += ["## 1. By split", "", HDR + " Notes |", "|---|---|---|---|---|---|---|"]
+    for s in sorted({x["split"] for x in patches}, key=lambda s: (s not in SPLIT_SIZE, s)):
+        L.append(group_row(s, [x for x in patches if x["split"] == s], info))
+    L.append(group_row("**all**", patches, info))
+    # 2 by half-year
+    hs = sorted({x["half"] for x in patches})
+    for lab, ps in (("all splits", patches), ("Verified only", ver)):
+        L += ["", f"## 2. By half-year of submission date, {lab}", "", HDR + " Notes |", "|---|---|---|---|---|---|---|"]
+        for h in hs:
+            g = [x for x in ps if x["half"] == h]
+            if g:
+                L.append(group_row(h, g, info))
+        L.append(group_row("**all**", ps, info))
+    # 3 by strength, Verified
+    st = sorted([v for v in vsubs if v["resolved_rate"] is not None], key=lambda v: (v["resolved_rate"], v["name"]))
+    nq = len(st)
+    sizes = [nq // 4 + (1 if i < nq % 4 else 0) for i in range(4)]
+    L += ["", "## 3. By strength, Verified only (quartiles of submissions by resolved rate)", "",
+          f"{nq} Verified submissions with patches and a resolved rate, sorted by it and cut into four groups of "
+          f"{', '.join(map(str, sizes))}"
+          + (f"; {len(vsubs) - nq} without a resolved rate are left out of this table" if len(vsubs) - nq else "") + ".", "",
+          "| Group | Patches | Regressions | Rate | 95% Wilson | Submissions | Resolved rate range | Notes |",
+          "|---|---|---|---|---|---|---|---|"]
+    i = 0
+    qrows = []
+    for q, sz in enumerate(sizes):
+        grp = st[i:i + sz]
+        i += sz
+        keys = {(v["split"], v["name"]) for v in grp}
+        g = [x for x in ver if (x["split"], x["submission"]) in keys]
+        rng = f" {100 * grp[0]['resolved_rate']:.1f}–{100 * grp[-1]['resolved_rate']:.1f}% |" if grp else " - |"
+        L.append(group_row(f"Q{q + 1} ({['weakest', 'second', 'third', 'strongest'][q]})", g, info, rng))
+        qrows.append(g)
+    # 4 recent and strongest
+    def subrow(v):
+        k, n = v["reg"], v["patches"]
+        res = "-" if v["resolved_rate"] is None else "%.1f%%" % (100 * v["resolved_rate"])
+        return f"| {v['name']} | {v['date'] or '-'} | {res} | {n} | {k} | {100 * k / n:.1f}% |"
+    rec = sorted([v for v in vsubs if v["date"]], key=lambda v: (v["date"], v["name"]), reverse=True)[:10]
+    strong = sorted([v for v in vsubs if v["resolved_rate"] is not None],
+                    key=lambda v: (v["resolved_rate"], v["name"]), reverse=True)[:10]
+    for lab, vs in (("The 10 most recent Verified submissions", rec), ("The 10 strongest Verified submissions", strong)):
+        k, n = sum(v["reg"] for v in vs), sum(v["patches"] for v in vs)
+        lo, hi = wilson(k, n)
+        L += ["", f"## 4. {lab}", "", "| Submission | Date | Resolved rate | Patches | Regressions | Rate |",
+              "|---|---|---|---|---|---|"] + [subrow(v) for v in vs]
+        L.append(f"| **together** | | | {n} | {k} | {100 * k / n if n else 0:.1f}% ({100 * lo:.1f}–{100 * hi:.1f}%) |")
+    # 5 fixed instance set
+    nv = len(vsubs)
+    att = collections.Counter(x["instance"] for x in ver)
+    every = {i for i, c in att.items() if c == nv}
+    rule = "attempted by every Verified submission"
+    if len(every) < 100:
+        every = {i for i, c in att.items() if c >= 0.9 * nv}
+        rule = (f"attempted by at least 90% of the {nv} Verified submissions (\"every\" leaves "
+                f"{sum(1 for c in att.values() if c == nv)}, under 100)")
+    fx = [x for x in ver if x["instance"] in every]
+    L += ["", "## 5. Fixed instance set, Verified only, by half-year", "",
+          f"{len(every)} Verified instances (of the eight repositories) {rule}; {len(fx):,} patches on them.", "",
+          HDR + " Notes |", "|---|---|---|---|---|---|---|"]
+    for h in hs:
+        g = [x for x in fx if x["half"] == h]
+        if g:
+            L.append(group_row(h, g, info))
+    L.append(group_row("**all**", fx, info))
+    # 6 fixed but broke
+    L += ["", "## 6. \"Fixed but broke\", Verified only, by half-year", "",
+          "| Half-year | Patches | Fixed but broke | Share of patches | 95% Wilson | Regressions | Share of regressions | "
+          "Submissions |", "|---|---|---|---|---|---|---|---|"]
+    for h in hs + ["**all**"]:
+        g = ver if h == "**all**" else [x for x in ver if x["half"] == h]
+        if not g:
+            continue
+        f, n, r = sum(x["fbb"] for x in g), len(g), sum(x["reg"] for x in g)
+        lo, hi = wilson(f, n)
+        L.append(f"| {h} | {n:,} | {f:,} | {100 * f / n:.1f}% | {100 * lo:.1f}–{100 * hi:.1f}% | {r:,} | "
+                 f"{100 * f / r if r else 0:.1f}% | {len({x['submission'] for x in g})} |")
+    # 7 per repository
+    L += ["", "## 7. Per repository, Verified only: earliest and latest half-year with 500 patches or more", "",
+          "| Repository | Earliest | Patches | Rate (95% Wilson) | Latest | Patches | Rate (95% Wilson) |",
+          "|---|---|---|---|---|---|---|"]
+    for repo in SR.USABLE:
+        g = [x for x in ver if x["repo"] == repo]
+        ok = [h for h in hs if h != "no date" and sum(1 for x in g if x["half"] == h) >= 500]
+
+        def cell(h):
+            gg = [x for x in g if x["half"] == h]
+            k, n = sum(x["reg"] for x in gg), len(gg)
+            lo, hi = wilson(k, n)
+            return f"{h} | {n:,} | {100 * k / n:.1f}% ({100 * lo:.1f}–{100 * hi:.1f}%)"
+        if not ok:
+            L.append(f"| {repo} | no half-year with 500 patches ({len(g):,} Verified patches in all) | | | | | |")
+        elif len(ok) == 1:
+            L.append(f"| {repo} | {cell(ok[0])} | only one half-year with 500 | | |")
+        else:
+            L.append(f"| {repo} | {cell(ok[0])} | {cell(ok[-1])} |")
+    # correlations
+    rr = [(v["resolved_rate"], v["reg"] / v["patches"]) for v in vsubs if v["resolved_rate"] is not None]
+    dd = [(v["date"].toordinal(), v["reg"] / v["patches"]) for v in vsubs if v["date"]]
+    c1 = spearman([a for a, _ in rr], [b for _, b in rr])
+    c2 = spearman([a for a, _ in dd], [b for _, b in dd])
+    fmt = lambda c: f"ρ = {c[0]:+.2f}, n = {c[1]}, p ≈ {c[2]:.3f}" if c[0] is not None else f"n = {c[1]}"  # noqa: E731
+    L += ["", "## Correlations per submission, Verified only", "",
+          "Each submission's own regression rate (its regressions over its patches), unweighted; p from a normal "
+          "approximation (approximate).", "",
+          f"- Resolved rate vs regression rate: {fmt(c1)}.",
+          f"- Date vs regression rate: {fmt(c2)}.", ""]
+    # summary paragraph from the numbers
+    vh = [h for h in hs if h != "no date" and any(x["half"] == h for x in ver)]
+
+    def rate(g):
+        k, n = sum(x["reg"] for x in g), len(g)
+        lo, hi = wilson(k, n)
+        return f"{100 * k / n:.1f}% ({100 * lo:.1f}–{100 * hi:.1f}%, {n:,} patches)"
+    first, last = [x for x in ver if x["half"] == vh[0]], [x for x in ver if x["half"] == vh[-1]]
+    fxf, fxl = [x for x in fx if x["half"] == vh[0]], [x for x in fx if x["half"] == vh[-1]]
+    rk, rn = sum(v["reg"] for v in rec), sum(v["patches"] for v in rec)
+    sk, sn = sum(v["reg"] for v in strong), sum(v["patches"] for v in strong)
+    L += ["## Summary (as measured)", "",
+          f"In Verified, the regression rate was {rate(first)} in {vh[0]} and {rate(last)} in {vh[-1]}; on the fixed "
+          f"instance set, {rate(fxf) if fxf else 'no patches'} in {vh[0]} and {rate(fxl) if fxl else 'no patches'} in "
+          f"{vh[-1]}. Per submission, date and regression rate have {fmt(c2)}. By strength, the weakest quartile had "
+          f"{rate(qrows[0])} and the strongest {rate(qrows[3])}; resolved rate and regression rate have {fmt(c1)}. "
+          f"The 10 most recent Verified submissions together: {rk} of {rn} patches, "
+          f"{100 * rk / rn if rn else 0:.1f}%; the 10 strongest: {sk} of {sn}, {100 * sk / sn if sn else 0:.1f}%.", ""]
+    # reliability
+    L += ["## What limits these tables", "",
+          f"- Submissions with patches but no date in the folder name: {sum(1 for v in used.values() if v['date'] is None)}; "
+          f"without a resolved rate: {sum(1 for v in used.values() if v['resolved_rate'] is None)}.",
+          f"- Submissions in the pinned list with no report in the eight repositories (no patches, no rate): "
+          f"{sum(1 for v in info.values() if not v['patches'])}.",
+          "- Group notes in each table name the groups with few submissions, few patches, or one submission above 25% "
+          "of the group's patches.",
+          "- Groups pool patches: a submission that attempted more instances of these eight repositories weighs more. "
+          "The per-submission correlations weigh every submission equally.", "",
+          "## Splits proposed, not run", "",
+          "- By base model family (from `metadata.yaml`), Verified only: the same submission scaffold with different "
+          "models, and the same model in different scaffolds.",
+          "- By strength on the fixed instance set (table 3 restricted to table 5's instances), so that strength and "
+          "instance mix are not confounded.", ""]
+    out = os.path.join(RES, "REGRESSION_TREND.md")
+    open(out + ".new", "w").write("\n".join(L) + "\n")
+    os.replace(out + ".new", out)
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "fetch":
+        fetch()
+    elif cmd == "recount":
+        recount()
+    elif cmd == "tables":
+        tables()
+    else:
+        sys.exit(__doc__)
