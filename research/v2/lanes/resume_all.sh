@@ -116,6 +116,7 @@ tsess lanes-sync "bash ~/proviso-logs/bin/lanes_sync.sh >> ~/proviso-logs/lanes_
 [ -f $HOME/proviso-work/v2/overnight/b3.w2-wait ] && tsess b3-w2wait "python3 -u ~/proviso-logs/bin/b3_w2wait.py >> ~/proviso-logs/b3_start.log 2>&1"   # (user, 2026-12-09) B3 sympy: third worker after sqlalchemy, its limit reruns and the dask window
 [ -f $HOME/proviso-work/v2/overnight/nightwatch.on ] && tsess nightwatch "bash ~/proviso-logs/bin/nightwatch.sh >> ~/proviso-logs/nightwatch.log 2>&1"   # (user, 2026-12-09) night watcher: safe fixes, alerts for the rest
 [ -f $HOME/proviso-work/v2/overnight/sqlapace.on ] && tsess sqlapace "bash ~/proviso-logs/bin/sqlapace.sh"   # (user, 2026-12-09) sqlalchemy pair times against the earlier median, 15% line
+[ -f $HOME/proviso-work/v2/overnight/b3guard6.on ] && tsess b3guard6 "bash ~/proviso-logs/bin/b3_newest_guard.sh"   # (user, 2026-12-09) B3 third worker: under 6 GB MemAvailable the newest worker pauses first
 [ -f $HOME/proviso-work/v2/overnight/b3.done ] || tsess b3memwatch "bash ~/proviso-logs/bin/b3_memwatch.sh b3"   # (user, 2026-12-08) B3 step peaks beside the unit
 [ -f $HOME/proviso-work/v2/overnight/heldout.done ] || tsess heldoutmemstop "bash ~/proviso-logs/bin/heldout_memstop.sh >> ~/proviso-logs/heldout_memstop.log 2>&1"   # (user, 2026-12-08) a held-out harness process killed for memory stops the lane at its pair boundary
 tsess b1 "tail -f ~/proviso-logs/b1.log"
