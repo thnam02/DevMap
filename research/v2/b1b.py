@@ -563,7 +563,7 @@ def report():
     for r in rs:
         by.setdefault(r["repo"], []).append(r)
     nr = [r for r in rs if r.get("stored_status")]
-    lines = ["# B1b: reversed SWE-bench fixes", "",
+    lines = ["# B1b: reversed SWE-bench fixes", "", b1.SCORING_LINE, "",
              f"**Not runnable here, counted as skipped for every tool** (user decision, 2026-11-30): {len(nr)} instances "
              "whose stored rows are install errors; no separate environment is made for them (results/b1b/ENV_NOTES.md). "
              + "; ".join(f"{k} ({', '.join(i.rsplit('-', 1)[1] for i in sorted(NOT_RUNNABLE) if NOT_RUNNABLE[i] == why)}): "
@@ -600,7 +600,7 @@ def report():
     def tool_table(xs_all, label):
         out = [f"{label}", "",
                "| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent "
-               "tests excluded (bugs / tests) | Visible rule (bugs / tests) | Visible, order-dependent excluded | "
+               "tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | "
                "Median % tests | Median % time |",
                "|---|---|---|---|---|---|---|---|---|"]
         for t in sorted({t for r in xs_all for t in r["R"]["tools"]}):
@@ -609,10 +609,12 @@ def report():
             brk = [r for r in xs if r["R"]["failing"]]
             g = lambda r: r["R"]["tools"][t]
             lab = f"{t} (provisional)" if t in ("namerts", "ekstap") else t   # (2026-12-06) not verifiable: no published B1b results
-            out.append(f"| {lab} | {len(xs)} / {len(xs_all)} | {sum(bool(g(r)['missed']) for r in brk)}/{len(brk)} | "
-                       f"{sum(len(g(r)['missed']) for r in brk)}/{sum(len(r['R']['failing']) for r in brk)} | "
+            vp, vt, vpend = b1._vis_main(brk, "R", t)
+            out.append(f"| {lab} | {len(xs)} / {len(xs_all)} | {vp}/{len(brk)}{f' ({vpend} not yet re-scored)' if vpend else ''} | "
+                       f"{vt}/{sum(len(r['R']['failing']) for r in brk)} | "
+                       f"{b1._vis_cells(brk, 'R', t, None, 'b1b')[1]} | "
+                       f"{sum(bool(g(r)['missed']) for r in brk)} / {sum(len(g(r)['missed']) for r in brk)} | "
                        f"{_od_b1b(brk, t)} | "
-                       + " | ".join(b1._vis_cells(brk, "R", t, None, "b1b")) + " | "
                        f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
                        f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
         return out + ["", "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits "
@@ -645,8 +647,9 @@ def report():
         for r in exc:
             for t in ("proviso", "proviso-v2.3.2"):
                 g = r["R"]["tools"].get(t) or {}
-                if g and "error" not in g and not g.get("did_not_run") and g.get("missed"):
-                    miss.setdefault(r["id"], {}).setdefault(tuple(g["missed"]), []).append(t)
+                gm = g.get("missed_visible", g.get("missed")) if g else None   # (2026-12-09) the visible rule
+                if g and "error" not in g and not g.get("did_not_run") and gm:
+                    miss.setdefault(r["id"], {}).setdefault(tuple(gm), []).append(t)
         lines += ["ValueRTS misses in the instances the inclusion rule excludes "
                   f"({len(exc)} excluded): "
                   + ("; ".join(f"`{i}` (" + "; ".join(f"{', '.join(ts)}: " + ", ".join(f"`{m}`" for m in ms[:3])
