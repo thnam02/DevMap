@@ -692,8 +692,10 @@ def build():
             ch = classify(files, pkg) if not err else {"class": "undecided", "kinds": [], "files": {}, "removed": [],
                                                        "removed_args": [], "changed_names": [], "why": err}
             s = r.get("b3") or {}
+            import visible as VIS   # (2026-12-09) the visible rule for B3's file-level failures too
             tv = {t: {"ran": t in s and "all_broken_selected" in s[t],
-                      "missed": ([1] if (t in s and not s[t].get("all_broken_selected", True)) else []),
+                      "missed": ([1] if (bool(VIS.b3_missed_visible(r, t)) if VIS.b3_missed_visible(r, t) is not None
+                                         else (t in s and not s[t].get("all_broken_selected", True))) else []),
                       "share": (s[t].get("pct_time") / 100 if t in s and s[t].get("pct_time") is not None else None),
                       "as_a": False} for t in TOOLS}
             b3.append({"bench": "B3", "project": proj, "id": r["id"], **ch, "_files": files, "_pkg": pkg,
