@@ -195,234 +195,212 @@ row,benchmark,project,change,class,kinds,files compared,diff excerpt
 +
      surf
 [... 42213 more characters of diff left out ...]"
-6,B1b,sphinx-doc__sphinx,sphinx-doc__sphinx-11502,function body only,,sphinx/transforms/i18n.py,"--- a/sphinx/transforms/i18n.py
-+++ b/sphinx/transforms/i18n.py
-@@ -514,2 +514,7 @@
+6,B1b,sphinx-doc__sphinx,sphinx-doc__sphinx-11316,import-time only,module-level table or constant,sphinx/ext/napoleon/docstring.py,"--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -25,5 +25,3 @@
+     r'((?::(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:`.+?`)|'
+-    r'(?:``.+?``)|'
+-    r'(?::meta .+:.*)|'
+-    r'(?:`.+?\s*(?<!\x00)<.*?>`))')
++    r'(?:``.+?``))')
+ _xref_regex = re.compile("
+7,B1b,pylint-dev__pylint,pylint-dev__pylint-5231,import-time only,class attribute; import; removed or added name,pylint/extensions/_check_docs_utils.py,"--- a/pylint/extensions/_check_docs_utils.py
++++ b/pylint/extensions/_check_docs_utils.py
+@@ -25,3 +25,3 @@
+ import re
+-from typing import List, Set, Tuple
++from typing import List
  
-+        # remove translated attribute that is used for avoiding double translation.
-+        matcher = NodeMatcher(translated=Any)
-+        for translated in self.document.findall(matcher):  # type: nodes.Element
-+            translated.delattr('translated')
-+
+@@ -733,4 +733,5 @@
+         fr""""""
+-        \s*  (\*{{0,2}}\w+)(\s?(:|\n))                                      # identifier with potential asterisks
+-        \s*  (?:({GoogleDocstring.re_multiple_type})(?:,\s+optional)?\n)?   # optional type declaration
++        \s*  (\*{{0,2}}\w+)                                                 # identifier with potential asterisks
++        \s*  :
++        \s*  (?:({GoogleDocstring.re_multiple_type})(?:,\s+optional)?)?     # optional type declaration
+         \s* (.*)                                                            # optional description
+@@ -772,34 +773,2 @@
+     supports_yields = True
+-
+-    def match_param_docs(self) -> Tuple[Set[str], Set[str]]:
+-        """"""Matches parameter documentation section to parameter documentation rules""""""
+-        params_with_doc = set()
+-        params_with_type = set()
+-
+-        entries = self._parse_section(self.re_param_section)
+-        print(entries)
+-        entries.extend(self._parse_section(self.re_keyword_param_section))
+-        for entry in entries:
+-            match = self.re_param_line.match(entry)
+-            if not match:
+-                continue
+-
+-            # check if parameter has description only
+-            re_only_desc = re.match(r""\s*  (\*{0,2}\w+)\s*:?\n"", entry)
+-            if re_only_desc:
+-                param_name = match.group(1)
+-                param_desc = match.group(2)
+-                param_type = None
+-            else:
+-                param_name = match.group(1)
+-                param_type = match.group(3)
+-                param_desc = match.group(4)
+-
+-            if param_type:
+-                params_with_type.add(param_name)
+-
+-            if param_desc:
+-                params_with_doc.add(param_name)
+-
+-        return params_with_doc, params_with_type
  "
-7,B1b,pytest-dev__pytest,pytest-dev__pytest-11125,both,signature; removed or added name,src/_pytest/config/__init__.py,"--- a/src/_pytest/config/__init__.py
-+++ b/src/_pytest/config/__init__.py
-@@ -529,8 +529,5 @@
-         self,
--        args: Sequence[Union[str, Path]],
--        pyargs: bool,
--        noconftest: bool,
-+        namespace: argparse.Namespace,
-         rootpath: Path,
--        confcutdir: Optional[Path],
--        importmode: Union[ImportMode, str],
-+        testpaths_ini: Sequence[str],
-     ) -> None:
-@@ -544,8 +541,13 @@
-         current = Path.cwd()
--        self._confcutdir = absolutepath(current / confcutdir) if confcutdir else None
--        self._noconftest = noconftest
--        self._using_pyargs = pyargs
-+        self._confcutdir = (
-+            absolutepath(current / namespace.confcutdir)
-+            if namespace.confcutdir
-+            else None
-+        )
-+        self._noconftest = namespace.noconftest
-+        self._using_pyargs = namespace.pyargs
-+        testpaths = namespace.file_or_dir + testpaths_ini
-         foundanchor = False
--        for intitial_path in args:
--            path = str(intitial_path)
-+        for testpath in testpaths:
-+            path = str(testpath)
-             # remove node-id syntax
-@@ -563,6 +565,6 @@
-             if anchor_exists:
--                self._try_load_conftest(anchor, importmode, rootpath)
-+                self._try_load_conftest(anchor, namespace.importmode, rootpath)
-                 foundanchor = True
-         if not foundanchor:
--            self._try_load_conftest(current, importmode, rootpath)
-+            self._try_load_conftest(current, namespace.importmode, rootpath)
- 
-@@ -1140,21 +1142,6 @@
-     def pytest_load_initial_conftests(self, early_config: ""Config"") -> None:
--        # We haven't fully parsed the command line arguments yet, so
--        # early_config.args it not set yet. But we need it for
--        # discovering the initial conftests. So ""pre-run"" the logic here.
--        # It will be done for real in `parse()`.
--        args, args_source = early_config._decide_args(
--            args=early_config.known_args_namespace.file_or_dir,
--            pyargs=early_config.known_args_namespace.pyargs,
--            testpaths=early_config.getini(""testpaths""),
--            invocation_dir=early_config.invocation_params.dir,
-+        self.pluginmanager._set_initial_conftests(
-+            early_config.known_args_namespace,
-             rootpath=early_config.rootpath,
--            warn=False,
--        )
--        self.pluginmanager._set_initial_conftests(
--            args=args,
--            pyargs=
-[... 3910 more characters of diff left out ...]"
-8,B1,sympy,155ebb1e55809340e320dd892d5d7378d61f77e4,both,module-level table or constant; removed or added name,sympy/printing/pytorch.py; sympy/utilities/lambdify.py,"--- a/sympy/printing/pytorch.py
-+++ b/sympy/printing/pytorch.py
-@@ -0,0 +1,313 @@
-+from collections.abc import Iterable
-+
-+from sympy.printing.pycode import AbstractPythonCodePrinter, ArrayPrinter
-+from sympy.matrices.expressions import MatrixExpr
-+from sympy.core.mul import Mul
-+from sympy.printing.precedence import PRECEDENCE
-+from sympy.external import import_module
-+from sympy.codegen.cfunctions import Sqrt
-+from sympy import S
-+from sympy import Integer
-+
-+import sympy
-+
-+torch = import_module('torch')
-+
-+
-+class TorchPrinter(ArrayPrinter, AbstractPythonCodePrinter):
-+
-+    printmethod = ""_torchcode""
-+
-+    mapping = {
-+        sympy.Abs: ""torch.abs"",
-+        sympy.sign: ""torch.sign"",
-+
-+        # XXX May raise error for ints.
-+        sympy.ceiling: ""torch.ceil"",
-+        sympy.floor: ""torch.floor"",
-+        sympy.log: ""torch.log"",
-+        sympy.exp: ""torch.exp"",
-+        Sqrt: ""torch.sqrt"",
-+        sympy.cos: ""torch.cos"",
-+        sympy.acos: ""torch.acos"",
-+        sympy.sin: ""torch.sin"",
-+        sympy.asin: ""torch.asin"",
-+        sympy.tan: ""torch.tan"",
-+        sympy.atan: ""torch.atan"",
-+        sympy.atan2: ""torch.atan2"",
-+        # XXX Also may give NaN for complex results.
-+        sympy.cosh: ""torch.cosh"",
-+        sympy.acosh: ""torch.acosh"",
-+        sympy.sinh: ""torch.sinh"",
-+        sympy.asinh: ""torch.asinh"",
-+        sympy.tanh: ""torch.tanh"",
-+        sympy.atanh: ""torch.atanh"",
-+        sympy.Pow: ""torch.pow"",
-+
-+        sympy.re: ""torch.real"",
-+        sympy.im: ""torch.imag"",
-+        sympy.arg: ""torch.angle"",
-+
-+        # XXX May raise error for ints and complexes
-+        sympy.erf: ""torch.erf"",
-+        sympy.loggamma: ""torch.lgamma"",
-+
-+        sympy.Eq: ""torch.eq"",
-+        sympy.Ne: ""torch.ne"",
-+        sympy.StrictGreaterThan: ""torch.gt"",
-+        sympy.StrictLessThan: ""torch.lt"",
-+        sympy.LessThan: ""torch.le"",
-+        sympy.GreaterThan: ""torch.ge"",
-+
-+        sympy.And: ""torch.logical_and"",
-+        sympy.Or: ""torch.logical_or"",
-+        sympy.Not: ""torch.logical_not"",
-+        sympy.Max: ""torch.max"",
-+        sympy.Min: ""torch.min"",
-+
-+        # Matrices
-+        sympy.MatAdd: ""torch.add"",
-+        sympy.HadamardProduct: ""torch.mul"",
-+        sympy.Trace: ""torch.trace"",
-+
-+        # XXX May raise error for integer matrices.
-+        sympy.Determinant: ""torch.det"",
-+    }
-+
-+    _default_settings = dict(
-+        AbstractPythonCodePrinter._default_settings,
-+        torch_version=None,
-+        requires_grad=False,
-+ 
-[... 10145 more characters of diff left out ...]"
-9,B1b,pylint-dev__pylint,pylint-dev__pylint-4812,function body only,,pylint/config/option_manager_mixin.py,"--- a/pylint/config/option_manager_mixin.py
-+++ b/pylint/config/option_manager_mixin.py
-@@ -260,3 +260,3 @@
-         if config_file is not None:
--            config_file = os.path.expandvars(os.path.expanduser(config_file))
-+            config_file = os.path.expanduser(config_file)
-             if not os.path.exists(config_file):"
-10,B1,xarray,30743945538ca2d276fc28eb221afa7bcb03978a,both,module-level table or constant; import,xarray/coding/times.py; xarray/core/coordinate_transform.py; xarray/core/dataarray.py; xarray/core/dataset.py; xarray/core/indexes.py; xarray/indexes/__init__.py,"--- a/xarray/coding/times.py
-+++ b/xarray/coding/times.py
-@@ -1519,16 +1519,16 @@
-                 if self._emit_decode_timedelta_future_warning:
-+                    var_string = f""the variable {name!r}"" if name else """"
-                     emit_user_level_warning(
-                         ""In a future version, xarray will not decode ""
--                        ""timedelta values based on the presence of a ""
--                        ""timedelta-like units attribute by default. Instead ""
--                        ""it will rely on the presence of a timedelta64 dtype ""
--                        ""attribute, which is now xarray's default way of ""
--                        ""encoding timedelta64 values. To continue decoding ""
--                        ""timedeltas based on the presence of a timedelta-like ""
--                        ""units attribute, users will need to explicitly ""
--                        ""opt-in by passing True or ""
--                        ""CFTimedeltaCoder(decode_via_units=True) to ""
--                        ""decode_timedelta. To silence this warning, set ""
--                        ""decode_timedelta to True, False, or a ""
--                        ""'CFTimedeltaCoder' instance."",
-+                        f""{var_string} into a timedelta64 dtype based on the ""
-+                        ""presence of a timedelta-like 'units' attribute by ""
-+                        ""default. Instead it will rely on the presence of a ""
-+                        ""timedelta64 'dtype' attribute, which is now xarray's ""
-+                        ""default way of encoding timedelta64 values.\n""
-+                        ""To continue decoding into a timedelta64 dtype, either ""
-+                        ""set `decode_timedelta=True` when opening this ""
-+                        ""dataset, or add the attribute ""
-+                        ""`dtype='timedelta64[ns]'` to this variable on disk.\n""
-+                        ""To opt-in to future behavior, set ""
-+                        ""`decode_timedelta=False`."",
-                         FutureWarning,
---- a/xarray/core/coordinate_transform.py
-+++ b/xarray/core/coordinate_transform.py
-@@ -11,4 +11,5 @@
- 
--    EXPERIMENTAL (not ready for public use yet).
--
-+    .. caution::
-+        This API is experimental and subject to change. Please report any bugs or surprising
-+        behaviour you encounter.
+8,B1,sympy,09f466791138546881871bdeee2c352d03f7abba,both,import,sympy/core/evalf.py,"--- a/sympy/core/evalf.py
++++ b/sympy/core/evalf.py
+@@ -15,6 +15,6 @@
+ from mpmath.libmp import (from_int, from_man_exp, from_rational, fhalf,
+-        fnan, finf, fninf, fnone, fone, fzero, mpf_abs, mpf_add,
+-        mpf_atan, mpf_atan2, mpf_cmp, mpf_cos, mpf_e, mpf_exp, mpf_log, mpf_lt,
+-        mpf_mul, mpf_neg, mpf_pi, mpf_pow, mpf_pow_int, mpf_shift, mpf_sin,
+-        mpf_sqrt, normalize, round_nearest, to_int, to_str)
++                          fnan, finf, fninf, fnone, fone, fzero, mpf_abs, mpf_add,
++                          mpf_atan, mpf_atan2, mpf_cmp, mpf_cos, mpf_e, mpf_exp, mpf_log, mpf_lt,
++                          mpf_mul, mpf_neg, mpf_pi, mpf_pow, mpf_pow_int, mpf_shift, mpf_sin,
++                          mpf_sqrt, normalize, round_nearest, to_int, to_str, mpf_tan)
+ from mpmath.libmp import bitcount as mpmath_bitcount
+@@ -897,7 +897,6 @@
      """"""
---- a/xarray/core/dataarray.py
-+++ b/xarray/core/dataarray.py
-@@ -6917,3 +6917,3 @@
- 
--        :doc:`xarray-tutorial:intermediate/01-high-level-
-[... 1232 more characters of diff left out ...]"
-11,B1b,pydata__xarray,pydata__xarray-7120,function body only,,xarray/core/dataset.py,"--- a/xarray/core/dataset.py
-+++ b/xarray/core/dataset.py
-@@ -5403,9 +5403,2 @@
-         """"""
--        # Raise error if list is passed as dims
--        if (len(dims) > 0) and (isinstance(dims[0], list)):
--            list_fix = [f""{repr(x)}"" if isinstance(x, str) else f""{x}"" for x in dims[0]]
--            raise TypeError(
--                f'transpose requires dims to be passed as multiple arguments. Expected `{"", "".join(list_fix)}`. Received `{dims[0]}` instead'
--            )
+-    This function handles sin and cos of complex arguments.
 -
-         # Use infix_dims to check once for missing dimensions"
-12,B1b,pytest-dev__pytest,pytest-dev__pytest-11143,function body only,,src/_pytest/assertion/rewrite.py,"--- a/src/_pytest/assertion/rewrite.py
-+++ b/src/_pytest/assertion/rewrite.py
-@@ -678,3 +678,2 @@
-                 and isinstance(item.value, ast.Constant)
--                and isinstance(item.value.value, str)
-             ):"
+-    TODO: should also handle tan of complex arguments.
+-    """"""
+-    from sympy.functions.elementary.trigonometric import cos, sin
++    This function handles sin , cos and tan of complex arguments.
++
++    """"""
++    from sympy.functions.elementary.trigonometric import cos, sin, tan
+     if isinstance(v, cos):
+@@ -906,2 +905,4 @@
+         func = mpf_sin
++    elif isinstance(v,tan):
++        func = mpf_tan
+     else:
+@@ -921,2 +922,4 @@
+         elif isinstance(v, sin):
++            return None, None, None, None
++        elif isinstance(v,tan):
+             return None, None, None, None
+@@ -945,3 +948,3 @@
+             if options.get('verbose'):
+-                print(""SIN/COS"", accuracy, ""wanted"", prec, ""gap"", gap)
++                print(""SIN/COS/TAN"", accuracy, ""wanted"", prec, ""gap"", gap)
+                 print(to_str(y, 10))
+@@ -1405,3 +1408,3 @@
+     from sympy.functions.elementary.piecewise import Piecewise
+-    from sympy.functions.elementary.trigonometric import atan, cos, sin
++    from sympy.functions.elementary.trigonometric import atan, cos, sin, tan
+     from sympy.integrals.integrals import Integral
+@@ -1427,2 +1430,3 @@
+         sin: evalf_trig,
++        tan: evalf_trig,
+ "
+9,B1b,pylint-dev__pylint,pylint-dev__pylint-4661,import-time only,module-level table or constant; import; removed or added name,pylint/config/__init__.py,"--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -38,4 +38,2 @@
+ 
+-import appdirs
+-
+ from pylint.config.configuration_mixin import ConfigurationMixIn
+@@ -67,11 +65,3 @@
+ else:
+-    PYLINT_HOME = appdirs.user_cache_dir(""pylint"")
+-
+-    old_home = os.path.join(USER_HOME, "".pylint.d"")
+-    if os.path.exists(old_home):
+-        print(
+-            f""PYLINTHOME is now '{PYLINT_HOME}' but obsolescent '{old_home}' is found; ""
+-            ""you can safely remove the latter"",
+-            file=sys.stderr,
+-        )
++    PYLINT_HOME = os.path.join(USER_HOME, "".pylint.d"")
+ "
+10,B1,xarray,28a6b63a0c8b154440c6f91fde8898e26b602892,function body only,,xarray/core/coordinates.py; xarray/structure/merge.py,"--- a/xarray/core/coordinates.py
++++ b/xarray/core/coordinates.py
+@@ -790,3 +790,3 @@
+         new_coord_names = set(coords)
+-        for dim in dims.keys():
++        for dim in dims:
+             if dim in variables:
+--- a/xarray/structure/merge.py
++++ b/xarray/structure/merge.py
+@@ -720,3 +720,3 @@
+         coord_names.update(explicit_coords)
+-    for dim in dims.keys():
++    for dim in dims:
+         if dim in variables:"
+11,B1b,pydata__xarray,pydata__xarray-7101,function body only,,xarray/core/coordinates.py,"--- a/xarray/core/coordinates.py
++++ b/xarray/core/coordinates.py
+@@ -317,3 +317,2 @@
+         )
+-        self._data._coord_names.intersection_update(variables)
+         self._data._variables = variables
+@@ -444,3 +443,3 @@
+                 ""assigning new coordinate values."",
+-                FutureWarning,
++                DeprecationWarning,
+                 stacklevel=4,"
+12,B1b,pylint-dev__pylint,pylint-dev__pylint-8898,both,module-level table or constant; import; removed or added name,pylint/config/argument.py; pylint/utils/__init__.py; pylint/utils/utils.py,"--- a/pylint/config/argument.py
++++ b/pylint/config/argument.py
+@@ -116,3 +116,3 @@
+     patterns: list[Pattern[str]] = []
+-    for pattern in pylint_utils._check_regexp_csv(value):
++    for pattern in _csv_transformer(value):
+         patterns.append(_regex_transformer(pattern))
+--- a/pylint/utils/__init__.py
++++ b/pylint/utils/__init__.py
+@@ -16,3 +16,2 @@
+     _check_csv,
+-    _check_regexp_csv,
+     _splitstrip,
+@@ -35,3 +34,2 @@
+     ""_check_csv"",
+-    ""_check_regexp_csv"",
+     ""_splitstrip"",
+--- a/pylint/utils/utils.py
++++ b/pylint/utils/utils.py
+@@ -24,4 +24,3 @@
+ import warnings
+-from collections import deque
+-from collections.abc import Iterable, Sequence
++from collections.abc import Sequence
+ from io import BufferedReader, BytesIO
+@@ -256,27 +255,2 @@
+ 
+-def _check_regexp_csv(value: list[str] | tuple[str] | str) -> Iterable[str]:
+-    r""""""Split a comma-separated list of regexps, taking care to avoid splitting
+-    a regex employing a comma as quantifier, as in `\d{1,2}`.""""""
+-    if isinstance(value, (list, tuple)):
+-        yield from value
+-    else:
+-        # None is a sentinel value here
+-        regexps: deque[deque[str] | None] = deque([None])
+-        open_braces = False
+-        for char in value:
+-            if char == ""{"":
+-                open_braces = True
+-            elif char == ""}"" and open_braces:
+-                open_braces = False
+-
+-            if char == "","" and not open_braces:
+-                regexps.append(None)
+-            elif regexps[-1] is None:
+-                regexps.pop()
+-                regexps.append(deque([char]))
+-            else:
+-                regexps[-1].append(char)
+-        yield from ("""".join(regexp).strip() for regexp in regexps if regexp is not None)
+-
+-
+ def _comment(string: str) -> str:"
 13,B1,dask,37f4687723705de75700104c1c87772f3158b577,function body only,,dask/_task_spec.py; dask/array/__init__.py; dask/array/chunk.py; dask/backends.py; dask/bag/__init__.py; dask/bag/core.py; dask/dataframe/dask_expr/io/parquet.py; dask/order.py; dask/tokenize.py,"--- a/dask/_task_spec.py
 +++ b/dask/_task_spec.py
 @@ -801,3 +801,3 @@
@@ -553,46 +531,66 @@ row,benchmark,project,change,class,kinds,files compared,diff excerpt
 +        or ``export LOGURU_FORMAT=""{time} - {message}""``.
  "
 16,B1,sphinx,83442bee4b16ee5a44efe28f04425db86a8390f0,no package source file,,,
-17,B1,sqlglot,af9915fa4cc1f20fcae8b09058be5b96b2cbc8b0,import-time only,class attribute; removed or added name,sqlglot/expressions/string.py; sqlglot/generator.py; sqlglot/parser.py,"--- a/sqlglot/expressions/string.py
-+++ b/sqlglot/expressions/string.py
-@@ -260,2 +260,6 @@
-     _sql_names = [""UPPER"", ""UCASE""]
+17,B1,sqlglot,a7fcf9e07f53ee47d330466675c9614deb5c5d60,both,removed or added name,sqlglot/parsers/tsql.py,"--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -742,2 +742,15 @@
+         return this
 +
++    def _parse_table_part(self, schema: bool = False) -> exp.Expr | None:
++        # Schema mode already skips function parsing; otherwise, '(' may start a bare table hint.
++        if not schema and self._next.token_type == TokenType.L_PAREN:
++            index = self._index
++            self._advance(2)
++            is_hint = self._match_texts(self.BARE_TABLE_HINTS) and self._match(TokenType.R_PAREN)
++            self._retreat(index)
 +
-+class WeightString(Expression, Func):
-+    arg_types = {""this"": True, ""to"": False}
++            if is_hint and (this := self._parse_id_var(any_token=False)):
++                return this
++
++        return super()._parse_table_part(schema=schema)
  
---- a/sqlglot/generator.py
-+++ b/sqlglot/generator.py
-@@ -6429,2 +6429,7 @@
- 
-+    def weightstring_sql(self, expression: exp.WeightString) -> str:
-+        to = self.sql(expression, ""to"")
-+        to = f"" AS {to}"" if to else """"
-+        return self.func(""WEIGHT_STRING"", f""{self.sql(expression, 'this')}{to}"")
-+
-     def block_sql(self, expression: exp.Block) -> str:
---- a/sqlglot/parser.py
-+++ b/sqlglot/parser.py
-@@ -1593,2 +1593,3 @@
-         ""TRY_CONVERT"": lambda self: self._parse_convert(False, safe=True),
-+        ""WEIGHT_STRING"": lambda self: self._parse_weight_string(),
-         ""XMLELEMENT"": lambda self: self._parse_xml_element(),
-@@ -8259,2 +8260,14 @@
- 
-+    def _parse_weight_string(self) -> exp.WeightString | exp.Anonymous:
-+        name = self._tokens[self._index - 2].text
-+        args = self._parse_csv(self._parse_assignment)
-+
-+        # MySQL also accepts an undocumented WEIGHT_STRING(str, n, n, n) form
-+        if len(args) != 1:
-+            return self.expression(exp.Anonymous(this=name, expressions=args))
-+
-+        return self.expression(
-+            exp.WeightString(this=args[0], to=self._match(TokenType.ALIAS) and self._parse_types())
-+        )
-+
-     def _parse_cast(self, strict: bool, safe: bool | None = None) -> exp.Expr:"
+@@ -762,28 +775,20 @@
+         )
+-        if isinstance(table, exp.Table) and not table.args.get(""hints""):
+-            function = table.this
+-            alias = table.args.get(""alias"")
+-            hint = None
+-            if isinstance(function, exp.Anonymous) and len(function.expressions) == 1:
+-                argument = function.expressions[0]
+-                if isinstance(argument, exp.Column) and not argument.table:
+-                    hint = argument.this
+-            elif isinstance(function, exp.Identifier) and alias and len(alias.columns) == 1:
+-                hint = alias.columns[0]
+-
+-            if (
+-                isinstance(hint, exp.Identifier)
+-                and not hint.quoted
+-                and hint.name.upper() in self.BARE_TABLE_HINTS
+-            ):
+-                if isinstance(function, exp.Anonymous):
+-                    table.set(""this"", exp.to_identifier(function.this))
+-                elif alias:
+-                    alias.set(""columns"", None)
+-                    if not alias.this:
+-                        table.set(""alias"", None)
+-                table.set(
+-                    ""hints"",
+-                    [exp.WithTableHint(expressions=[exp.var(hint.name.upper())])],
+-                )
++        if (
++            isinstance(table, exp.Table)
++            and not table.args.get(""hints"")
++            and (alias := table.args.get(""alias""))
++            and len(alias.columns) == 1
++            and isinstance(hint := alias.columns[0], exp.Identifier)
++            and not hint.quoted
++            and hint.name.upper() in self.BARE_TABLE_HINTS
++            and all(isinstance(part, exp.Identifier) for part in table.parts)
++        ):
++            var = exp.var(hint.name)
++            var.add_comments(hint.pop_comments())
+
+[... 313 more characters of diff left out ...]"
 18,B1,pygments,aabba32860b5ba15acabdcba9b436a32e92ce75e,import-time only,class attribute,pygments/lexers/amdgpu.py; pygments/lexers/asm.py; pygments/lexers/business.py; pygments/lexers/cplint.py; pygments/lexers/dsls.py; pygments/lexers/esoteric.py; pygments/lexers/graphics.py; pygments/lexers/html.py; pygments/lexers/idl.py; pygments/lexers/javascript.py; pygments/lexers/kuin.py; pygments/lexers/lisp.py; pygments/lexers/nit.py; pygments/lexers/prolog.py; pygments/lexers/r.py; pygments/lexers/sas.py,"--- a/pygments/lexers/amdgpu.py
 +++ b/pygments/lexers/amdgpu.py
 @@ -47,3 +47,3 @@
@@ -655,79 +653,40 @@ row,benchmark,project,change,class,kinds,files compared,diff excerpt
              (r'\s+', Text),
 -            (r'(%
 [... 3101 more characters of diff left out ...]"
-19,B1,sympy,2149e26627dfc25d883616a9b7b4a9dd30e6dc3d,both,import,sympy/algebras/quaternion.py; sympy/core/mod.py; sympy/physics/mechanics/pathway.py; sympy/polys/monomials.py; sympy/polys/numberfields/subfield.py,"--- a/sympy/algebras/quaternion.py
-+++ b/sympy/algebras/quaternion.py
-@@ -1097,3 +1097,2 @@
-         """"""
--        # TODO: is this expression correct?
-         return Quaternion(integrate(self.a, *args), integrate(self.b, *args),
---- a/sympy/core/mod.py
-+++ b/sympy/core/mod.py
-@@ -7,2 +7,3 @@
- from .numbers import equal_valued
-+from .relational import is_le, is_lt, is_ge, is_gt
- from .singleton import S
-@@ -98,17 +99,16 @@
-             # -2|q| < p < 2|q|
--            d = abs(p)
--            for _ in range(2):
--                d -= abs(q)
--                if d.is_negative:
--                    if q.is_positive:
--                        if p.is_positive:
--                            return d + q
--                        elif p.is_negative:
--                            return -d
--                    elif q.is_negative:
--                        if p.is_positive:
--                            return d
--                        elif p.is_negative:
--                            return -d + q
--                    break
-+            if q.is_positive:
-+                comp1, comp2 = is_le, is_lt
-+            elif q.is_negative:
-+                comp1, comp2 = is_ge, is_gt
-+            else:
-+                return
-+            ls = -2*q
-+            r = p - q
-+            for _ in range(4):
-+                if not comp1(ls, p):
-+                    return
-+                if comp2(r, ls):
-+                    return p - ls
-+                ls += q
- 
---- a/sympy/physics/mechanics/pathway.py
-+++ b/sympy/physics/mechanics/pathway.py
-@@ -324,3 +324,3 @@
- 
--    attachments : tuple[Point, Point]
-+    attachments : tuple[Point, ...]
-         The set of ``Point`` objects that define the segmented obstacle-set
---- a/sympy/polys/monomials.py
-+++ b/sympy/polys/monomials.py
-@@ -87,4 +87,4 @@
-     """"""
--    n = len(variables)
-     if is_sequence(max_degrees):
-+        n = len(variables)
-         if len(max_degrees) != n:
-@@ -100,3 +100,9 @@
-                 raise ValueError(""min_degrees cannot contain negative numbers"")
--        total_degree = False
-+        if any(min_degrees[i] > max_degrees[i] for i in range(n)):
-+            raise ValueError('min_degrees[i] must be <= max_degrees[i] for all i')
-+        power_lists = []
-+        for var, min_d, max_d in zip(variables, min_degrees, max_degrees):
-+            power_lists.append([var**i for i in range(min_d, max_d + 1)])
-+        for powers in product(*power_lists):
-+            yield Mul(*powers)
-     else:
-@@ -111,4 +117,2 @@
-    
-[... 2519 more characters of diff left out ...]"
+19,B1,sympy,1b4e606898d8f3e005740e61149c186b004e5544,both,import,sympy/series/limits.py,"--- a/sympy/series/limits.py
++++ b/sympy/series/limits.py
+@@ -5,2 +5,3 @@
+ from sympy.core.function import AppliedUndef
++from sympy.core.symbol import Dummy
+ from sympy.functions.combinatorial.factorials import factorial
+@@ -328,9 +329,12 @@
+                 e = factor_terms(e)
+-            newe = e.subs(z, 1/z)
++            dummy = Dummy('z', positive=z.is_positive, negative=z.is_negative, real=z.is_real)
++            newe = e.subs(z, 1/dummy)
+             # cdir changes sign as oo- should become 0+
+             cdir = -cdir
++            newz = dummy
+         else:
+             newe = e.subs(z, z + z0)
++            newz = z
+         try:
+-            coeff, ex = newe.leadterm(z, cdir=cdir)
++            coeff, ex = newe.leadterm(newz, cdir=cdir)
+         except (ValueError, NotImplementedError, PoleError):
+@@ -344,5 +348,5 @@
+             try:
+-                coeff = newe.as_leading_term(z, cdir=cdir)
++                coeff = newe.as_leading_term(newz, cdir=cdir)
+                 if coeff != newe and (coeff.has(exp) or coeff.has(S.Exp1)):
+-                    return gruntz(coeff, z, 0, ""-"" if re(cdir).is_negative else ""+"")
++                    return gruntz(coeff, newz, 0, ""-"" if re(cdir).is_negative else ""+"")
+             except (ValueError, NotImplementedError, PoleError):
+@@ -354,3 +358,3 @@
+                 return self
+-            if not coeff.has(z):
++            if not coeff.has(newz):
+                 if ex.is_positive:"
 20,B1,sphinx,b5870e6904d4c1c3683e46f645add8c56226472d,both,removed or added name,sphinx/ext/autodoc/_documenters.py,"--- a/sphinx/ext/autodoc/_documenters.py
 +++ b/sphinx/ext/autodoc/_documenters.py
 @@ -169,3 +169,4 @@
