@@ -1,5 +1,7 @@
 # B1: real consecutive history
 
+**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or collect counts as caught when the tool's own run of its selection shows the error; results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown beside it. An entry without `missed_visible` is scored by `missed` and marked "not yet re-scored".
+
 **Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 43; sqlglot map 52; sympy plain 50; xarray plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
@@ -16,7 +18,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 49 pairs, 7 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 49 | 0/7 | 0/28 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.2 / 100.2*, 49 > 100% |
 | namerts (provisional) | 48 | 0/6 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.9 | 0 | 72.6 / 57.2*, 14 > 100% |
@@ -30,7 +32,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 49 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 49 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.2 / 100.2*, 49 > 100% |
 | namerts (provisional) | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 38/46 | 15.0 | 67.7 | 71.7 | 57.6 | 0 | 72.7 / 58.4*, 14 > 100% |
@@ -58,7 +60,7 @@ Recorder stalls (recwatch): 1; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 6 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 47/48 | 0.0 | 100.0 | 100.0 | 1.9 | 0 | 101.4 / 99.4, 51 > 100% |
 | namerts (provisional) | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 21/48 | 323.0 | 62.5 | 77.7 | 58.6 | 0 | 80.4 / 66.8, 1 > 100% |
@@ -70,14 +72,14 @@ Recorder stalls (recwatch): 1; pairs marked recorder stalled: 0; pairs whose rec
 | proviso-snapshot | 52 | 1/6 | 2/33 | 1 / 2 | 1 / 2 | 1 / 2 | 46/48 | 0.5 | 37.2 | 70.0 | 46.4 | 9 | 71.0 / 58.6, 15 > 100% |
 | run_all | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 52 | 4/6 | 31/33 | 4 / 31 | 4 / 31 | 4 / 31 | 8/48 | 2483.5 | 1.9 | 1.2 | 94.2 | 0 | 2.2 / 2.4, 0 > 100% |
-| testmon | 52 | 1/6 | 1/33 | 1 / 1 | 0 / 0 | 0 / 0 | 46/48 | 4.0 | 92.6 | 93.7 | 5.4 | 0 | 100.6 / 100.1, 28 > 100% |
+| testmon | 52 | 0/6 | 0/33 | 0 / 0 | 1 / 1 | 1 / 1 | 46/48 | 4.0 | 92.6 | 93.7 | 5.4 | 0 | 100.6 / 100.1, 28 > 100% |
 | traditional | 52 | 0/6 | 0/33 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 24.5 | 34 | 100.0 / 76.8†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
 ### Scenario F (full commit): 52 pairs, 0 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 101.4 / 101.5, 52 > 100% |
 | namerts (provisional) | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 22/48 | 338.0 | 62.5 | 77.7 | 58.3 | 0 | 81.3 / 67.2, 1 > 100% |
@@ -110,7 +112,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 5 break a test; flaky failures dropped 23, flaky at parent 3
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/5 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 48/49 | 0.0 | 98.2 | 95.3 | 26.7 | 0 | 96.2 / 73.1, 19 > 100% |
 | namerts (provisional) | 50 | 1/5 | 17/29 | 1 / 17 | 1 / 17 | 1 / 17 | 38/49 | 92.5 | 19.2 | 14.3 | 59.7 | 0 | 15.9 / 43.4, 6 > 100% |
@@ -130,7 +132,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 50 pairs, 4 break a test; flaky failures dropped 19, flaky at parent 4
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 2/4 | 31/33 | 2 / 31 | 2 / 31 | 2 / 31 | 48/49 | 0.0 | 98.2 | 95.5 | 10.9 | 0 | 96.4 / 88.8, 24 > 100% |
 | namerts (provisional) | 50 | 2/4 | 31/33 | 2 / 31 | 2 / 31 | 2 / 31 | 38/49 | 120.5 | 26.2 | 42.6 | 56.8 | 0 | 44.0 / 48.6, 7 > 100% |
@@ -164,7 +166,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 14 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 | 101.7 / 93.8, 46 > 100% |
 | namerts (provisional) | 50 | 3/14 | 3/54 | 3 / 3 | 3 / 3 | 3 / 3 | 32/45 | 944.5 | 0.9 | 0.3 | 95.2 | 0 | 2.9 / 10.9, 1 > 100% |
@@ -176,14 +178,14 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 | proviso-snapshot | 50 | 2/14 | 2/54 | 2 / 2 | 2 / 2 | 2 / 2 | 40/45 | 31.5 | 1.5 | 1.5 | 78.3 | 8 | 2.6 / 28.7, 8 > 100% |
 | run_all | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 50 | 11/14 | 31/54 | 11 / 31 | 11 / 31 | 11 / 31 | 26/45 | 1293.5 | 0.6 | 0.7 | 96.9 | 0 | 1.0 / 3.3, 0 > 100% |
-| testmon | 50 | 3/14 | 3/54 | 3 / 3 | 2 / 2 | 2 / 2 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 | 5.7 / 22.3, 0 > 100% |
+| testmon | 50 | 2/14 | 2/54 | 2 / 2 | 3 / 3 | 3 / 3 | 43/45 | 895.5 | 1.3 | 1.8 | 91.0 | 0 | 5.7 / 22.3, 0 > 100% |
 | traditional | 50 | 0/14 | 0/54 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 37.0 | 31 | 100.0 / 63.1†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
 ### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/45 | 0.0 | 100.0 | 100.0 | 8.0 | 0 | 102.0 / 94.1, 46 > 100% |
 | namerts (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 35/45 | 944.5 | 2.4 | 1.1 | 94.5 | 0 | 4.5 / 12.6, 1 > 100% |
@@ -216,7 +218,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 8 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 7/8 | 8/9 | 7 / 8 | 7 / 8 | 7 / 8 | 43/51 | 5301.5 | 0.0 | 0.0 | 99.8 | 0 | 10.0 / 12.3, 0 > 100% |
 | namerts (provisional) | 52 | 7/8 | 8/9 | 7 / 8 | 7 / 8 | 7 / 8 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 | 13.9 / 14.2, 0 > 100% |
@@ -236,7 +238,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 52 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 1/2 | 1/2 | 1 / 1 | 1 / 1 | 1 / 1 | 43/51 | 5301.0 | 0.0 | 0.0 | 99.8 | 0 | 10.3 / 12.0, 0 > 100% |
 | namerts (provisional) | 52 | 1/2 | 1/2 | 1 / 1 | 1 / 1 | 1 / 1 | 43/51 | 5305.0 | 0.0 | 0.0 | 100.0 | 0 | 14.1 / 14.5, 0 > 100% |
@@ -270,7 +272,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 10 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 9.2 | 0 | 101.5 / 93.6, 46 > 100% |
 | namerts (provisional) | 50 | 0/10 | 0/84 | 0 / 0 | 0 / 0 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.1 | 0 | 93.7 / 67.0, 11 > 100% |
@@ -289,7 +291,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 50 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 2.0 | 99.9 | 100.0 | 7.2 | 0 | 101.5 / 95.5, 47 > 100% |
 | namerts (provisional) | 50 | 0/2 | 0/5 | 0 / 0 | 0 / 0 | 0 / 0 | 42/49 | 593.0 | 59.7 | 90.2 | 79.0 | 0 | 93.1 / 68.1, 10 > 100% |
@@ -322,7 +324,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 9 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.8 | 0 | 100.3 / 80.7, 36 > 100% |
 | namerts (provisional) | 50 | 3/9 | 3/64 | 3 / 3 | 3 / 3 | 3 / 3 | 40/50 | 510.5 | 26.1 | 30.1 | 83.9 | 0 | 30.8 / 39.9, 0 > 100% |
@@ -334,14 +336,14 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 | proviso-snapshot | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 48/50 | 131.5 | 18.8 | 25.4 | 73.7 | 4 | 25.6 / 36.2, 4 > 100% |
 | run_all | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 50 | 9/9 | 63/64 | 9 / 63 | 9 / 63 | 9 / 63 | 5/50 | 2199.0 | 2.3 | 0.4 | 94.9 | 0 | 0.6 / 2.9, 0 > 100% |
-| testmon | 50 | 4/9 | 4/64 | 4 / 4 | 0 / 0 | 0 / 0 | 46/50 | 725.5 | 20.4 | 26.5 | 77.2 | 0 | 27.6 / 35.7, 0 > 100% |
+| testmon | 50 | 0/9 | 0/64 | 0 / 0 | 4 / 4 | 4 / 4 | 46/50 | 725.5 | 20.4 | 26.5 | 77.2 | 0 | 27.6 / 35.7, 0 > 100% |
 | traditional | 50 | 0/9 | 0/64 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 39.1 | 28 | 100.0 / 64.5†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
 ### Scenario F (full commit): 50 pairs, 2 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 26.6 | 0 | 100.4 / 81.1, 36 > 100% |
 | namerts (provisional) | 50 | 0/2 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 42/50 | 422.0 | 26.1 | 30.8 | 82.9 | 0 | 31.4 / 41.1, 1 > 100% |
@@ -374,21 +376,21 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 16 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 8.0 | 0 | 102.0 / 94.1, 46 > 100% |
 | namerts (provisional) | 50 | 3/16 | 3/813 | 0 / 0 | 3 / 3 | 0 / 0 | 15/42 | 1552.0 | 29.9 | 61.8 | 54.0 | 0 | 68.1 / 73.4, 18 > 100% |
 | proviso | 50 | 3/16 | 3/813 | 0 / 0 | 3 / 3 | 0 / 0 | 39/42 | 2059.5 | 11.2 | 20.3 | 60.4 | 3 | 24.6 / 42.4*, 6 > 100% |
 | run_all | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 30 | 11/16 | 703/813 | 10 / 699 | 11 / 703 | 10 / 699 | 4/22 | 2280.0 | 2.1 | 1.7 | 98.6 | 0 | 2.7 / 2.5, 0 > 100% |
-| testmon | 50 | 7/16 | 33/813 | 7 / 29 | 4 / 4 | 0 / 0 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 | 21.5 / 38.8, 5 > 100% |
+| testmon | 50 | 4/16 | 4/813 | 0 / 0 | 7 / 33 | 7 / 29 | 16/42 | 2066.5 | 11.2 | 19.1 | 65.7 | 0 | 21.5 / 38.8, 5 > 100% |
 | traditional | 50 | 0/16 | 0/813 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 9.5 | 45 | 100.0 / 90.5†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
 ### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 42/42 | 0.0 | 100.0 | 100.0 | 2.0 | 0 | 102.1 / 100.1, 49 > 100% |
 | namerts (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 15/42 | 1552.0 | 30.8 | 62.0 | 51.6 | 0 | 69.0 / 76.1, 19 > 100% |
@@ -416,7 +418,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 42 pairs, 4 break a test; flaky failures dropped 5, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 27 (+15 tool did not run) | 0/3 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 26/27 | 0 | 100.0 | 100.0 | 7.3 | 0 | 100.3 / 93.0, 25 > 100% |
 | namerts (provisional) | 27 (+15 tool did not run) | 1/3 | 13/15 | 1 / 13 | 1 / 13 | 1 / 13 | 12/27 | 13497 | 5.3 | 0.2 | 79.1 | 0 | 2.7 / 30.4, 4 > 100% |
@@ -430,7 +432,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 42 pairs, 0 break a test; flaky failures dropped 1, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 27 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 26/27 | 0 | 100.0 | 100.0 | 11.0 | 0 | 100.3 / 89.3, 24 > 100% |
 | namerts (provisional) | 27 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 12/27 | 9041 | 5.3 | 0.7 | 77.8 | 0 | 3.0 / 31.0, 4 > 100% |
@@ -458,7 +460,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 52 pairs, 15 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 0/15 | 0/21 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 | 102.6 / 99.0, 50 > 100% |
 | namerts (provisional) | 52 | 2/15 | 2/21 | 2 / 2 | 2 / 2 | 2 / 2 | 13/52 | 129.0 | 84.5 | 97.7 | 61.0 | 0 | 106.7 / 75.0, 31 > 100% |
@@ -478,7 +480,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 52 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 3.8 | 0 | 102.7 / 99.2, 50 > 100% |
 | namerts (provisional) | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/52 | 129.0 | 84.5 | 97.7 | 60.4 | 0 | 106.6 / 76.2, 31 > 100% |
@@ -512,21 +514,21 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 17 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 2.0 | 0 | 100.5 / 98.5, 49 > 100% |
 | namerts (provisional) | 50 | 1/17 | 1/25 | 1 / 1 | 1 / 1 | 1 / 1 | 36/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 | 54.7 / 51.8, 9 > 100% |
 | proviso | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 38/48 | 12118.5 | 1.6 | 4.2 | 80.8 | 0 | 5.7 / 24.7*, 5 > 100% |
 | run_all | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 0 | n/a: did not complete: TDAD's test linking ran out of memory (over 23 GB) | | | | | | | | | | | |
-| testmon | 50 | 3/17 | 3/25 | 3 / 3 | 1 / 1 | 1 / 1 | 32/48 | 12741.0 | 0.8 | 3.2 | 86.4 | 0 | 6.2 / 22.6, 0 > 100% |
+| testmon | 50 | 1/17 | 1/25 | 1 / 1 | 3 / 3 | 3 / 3 | 32/48 | 12741.0 | 0.8 | 3.2 | 86.4 | 0 | 6.2 / 22.6, 0 > 100% |
 | traditional | 50 | 0/17 | 0/25 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 37 | 100.0 / 74.7†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
 ### Scenario F (full commit): 50 pairs, 7 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/7 | 0/14 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.5 / 100.5, 50 > 100% |
 | namerts (provisional) | 50 | 3/7 | 3/14 | 3 / 3 | 3 / 3 | 3 / 3 | 40/48 | 4318.5 | 24.2 | 48.5 | 74.6 | 0 | 55.0 / 51.9, 9 > 100% |
@@ -554,7 +556,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario S (behaviour change): 50 pairs, 3 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/3 | 0/86 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 6.0 | 0 | 101.0 / 94.9, 47 > 100% |
 | namerts (provisional) | 50 | 0/3 | 0/86 | 0 / 0 | 0 / 0 | 0 / 0 | 39/49 | 13.0 | 21.0 | 38.0 | 68.4 | 0 | 39.6 / 46.4, 10 > 100% |
@@ -568,7 +570,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ### Scenario F (full commit): 50 pairs, 1 break a test; flaky failures dropped 0, flaky at parent 0
 
-| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap | 50 | 0/1 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 49/49 | 0.0 | 100.0 | 100.0 | 3.9 | 0 | 101.2 / 97.0, 48 > 100% |
 | namerts (provisional) | 50 | 0/1 | 0/4 | 0 / 0 | 0 / 0 | 0 / 0 | 40/49 | 13.0 | 21.7 | 38.8 | 67.2 | 0 | 40.8 / 49.2, 9 > 100% |
