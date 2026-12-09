@@ -984,6 +984,57 @@ def _claimed_by_other(inst, i):
     return c.get("worker") != i and _alive(c.get("pid", -1))
 
 
+CLAIM_POLL_S = 15
+
+
+def _hold_unless_claimed(py, inst, i, poll=CLAIM_POLL_S):
+    """(user, 2026-12-09) The sympy phase's lock wait: swe_envlock.hold(py, wait_busy=True), except that the lock is
+    tried every `poll` s instead of blocking, and between tries the claim on `inst` is read again. None when another
+    live worker claimed `inst` meanwhile (the caller moves on to the next instance in order). Before this, a worker that
+    found `inst` unclaimed blocked on its environment's lock while the other worker, which had just taken that lock for
+    the same instance, ran it: the waiting worker sat idle for the whole instance (2026-12-09: worker 0 from 04:34:49Z,
+    behind sympy-21055 on 1.8, then sympy-21627 on 1.9)."""
+    d = swe_envlock.env_of(py)
+    if not d:
+        return {}
+    name = os.path.basename(d)
+    if name in swe_envlock._held:
+        return {"env": name, "lock_wait_s": 0.0}
+    swe_envlock.release()
+    os.makedirs(swe_envlock.LOCKS, exist_ok=True)
+    fh = open(os.path.join(swe_envlock.LOCKS, name + ".lock"), "a")
+    t, said = time.time(), False
+    while True:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            pass
+        if _claimed_by_other(inst, i):
+            fh.close()
+            say(f"B3: worker {i} waited {round(time.time() - t)} s for environment {name}'s lock; {inst} was claimed "
+                f"by the other worker meanwhile, so worker {i} goes on to the next unclaimed instance in SYMPY_ORDER")
+            return None
+        if not said:
+            log(f"swe_envlock: waiting for the lock of environment {name} ({inst}; its claim read again every {poll} s)")
+            said = True
+        time.sleep(poll)
+    swe_envlock._held[name] = fh
+    out = {"env": name, "lock_wait_s": round(time.time() - t, 1)}
+    t, said = time.time(), False
+    while True:   # as swe_envlock.hold's wait_busy: another process running from the environment without its lock
+        b = swe_envlock.busy(py)
+        if not b:
+            break
+        if not said:
+            log(f"swe_envlock: environment {name} is in use by {len(b)} other process(es) (first: pid {b[0][0]} "
+                f"{b[0][1][:120]}); waiting")
+            said = True
+        time.sleep(30)
+    out["busy_wait_s"] = round(time.time() - t, 1)
+    return out
+
+
 def _claim(inst, i):
     os.makedirs(os.path.join(OUT, "claims"), exist_ok=True)
     p = os.path.join(OUT, "claims", inst + ".json")
@@ -1088,7 +1139,12 @@ def run(i=0):
                 continue
             py = envs[(repo, ver)]
             if strict:
-                lk = swe_envlock.hold(py, wait_busy=True, log=log)
+                # (user, 2026-12-09) the lock is waited for with the instance's claim checked between tries: an instance
+                # the other worker claims meanwhile is its, and this worker goes on to the next unclaimed instance in
+                # SYMPY_ORDER. An instance that is only waiting for a locked environment is never skipped: it is waited for.
+                lk = _hold_unless_claimed(py, x["instance"], i)
+                if lk is None:
+                    continue
                 if time.time() >= deadline:
                     swe_envlock.release()
                     return _cutoff(x, i)
