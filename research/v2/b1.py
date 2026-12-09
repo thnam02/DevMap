@@ -318,6 +318,20 @@ def _od_cell(name, bb, sc, t, kind="b1"):
     return f"{sum(bool(x) for x in w)} / {sum(len(x) for x in w)}"
 
 
+# (user, 2026-12-09) the reports' main scoring is the visible rule; the original rule is shown beside it
+SCORING_LINE = ("**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or "
+                "collect counts as caught when the tool's own run of its selection shows the error; "
+                "results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the "
+                "universe is selected) is shown beside it. An entry without `missed_visible` is scored by `missed` and "
+                "marked \"not yet re-scored\".")
+
+
+def _vis_main(bb, sc, t):
+    """(pairs with a miss, tests missed, entries without missed_visible) under the visible rule"""
+    vm = [(r[sc]["tools"][t].get("missed_visible", r[sc]["tools"][t].get("missed")) or []) for r in bb]
+    return sum(bool(x) for x in vm), sum(map(len, vm)), sum(1 for r in bb if "missed_visible" not in r[sc]["tools"][t])
+
+
 def _vis_cells(bb, sc, t, name, kind="b1"):
     """(2026-12-03, user) The visible rule's cells beside the original (visible.py)."""
     try:
@@ -1107,7 +1121,7 @@ def tool_label(project, tool):
 def report(names):
     if not names:
         names = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d))) if os.path.isdir(OUT) else []
-    lines = ["# B1: real consecutive history", ""]
+    lines = ["# B1: real consecutive history", "", SCORING_LINE, ""]
     defs = {}
     for name in names:
         for r in rows(name, any_version=True).values():
@@ -1163,7 +1177,7 @@ def report(names):
                       f"{len(brk)} break a test; flaky failures dropped {sum(len(r[sc]['flaky']) for r in have)}, "
                       f"flaky at parent {sum(len(r[sc]['flaky_at_parent']) for r in have)}", "",
                       "| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests "
-                      "excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | "
+                      "excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | "
                       "SafeR (func, files) | "
                       "Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | "
                       "End-to-end % (median / mean, pairs > 100%) |",
@@ -1182,12 +1196,14 @@ def report(names):
                 g = lambda r: r[sc]["tools"][t]
                 bb = [r for r in rr if r[sc]["failing"]]
                 safe = [r for r in rr if r[sc]["ref"].get("func") is not None]
+                vp, vt, vpend = _vis_main(bb, sc, t)
                 lines.append(
                     f"| {tool_label(name, t)} | {len(rr)}{f' (+{len(dnr)} tool did not run)' if dnr else ''} | "
-                    f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
-                    f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                    f"{vp}/{len(bb)}{f' ({vpend} not yet re-scored)' if vpend else ''} | "
+                    f"{vt}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                    f"{_vis_cells(bb, sc, t, name)[1]} | "
+                    f"{sum(bool(g(r)['missed']) for r in bb)} / {sum(len(g(r)['missed']) for r in bb)} | "
                     f"{_od_cell(name, bb, sc, t)} | "
-                    + " | ".join(_vis_cells(bb, sc, t, name)) + " | "
                     f"{sum(g(r).get('skipped_func_files', 0) == 0 for r in safe)}/{len(safe)} | "
                     f"{_med(g(r).get('skipped_exec') for r in rr)} | "
                     f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for r in rr)} | "
