@@ -12,8 +12,11 @@ Pinning (user, 2026-12-10): the experiments repository (github.com/swe-bench/exp
 history and checked out at its last commit on or before the commit time of 004b7db ("SWE-bench agent regressions",
 2026-11-06 02:28:02 +11:00 = 2026-11-05T15:28:02Z), which stored the scan's results. The submissions, their metadata.yaml
 and results/results.json come from that commit only. report.json is fetched only for those submissions and only for the
-eight repositories of the scan (swe_regressions.USABLE), from s3://swe-bench-submissions; submissions whose logs are
-in their own GitHub repository (metadata.yaml assets.repo) are listed, not fetched (S3 only). One process, a few
+eight repositories of the scan (swe_regressions.USABLE), from s3://swe-bench-submissions. Submissions whose logs are
+in their own GitHub repository (metadata.yaml assets.repo) were read from that repository by the scan
+(swe_regressions.reports_git: a depth-1 clone, logs/<instance>/report.json); they are fetched the same way (user,
+2026-12-10): anonymous, read-only, a blob-less clone with history checked out at its last commit on or before the scan
+time, or at its current state when it has none that early, marked "not pinned" in the manifest and the report. One process, a few
 threads, waiting at swe_regressions' side gate (sidegate.gate: side.hold, the memory guard's side.pause) and while
 overnight/main.window exists, before every submission. Cache: $PROVISO_WORK/swe/trend/ (not committed), with
 manifest.jsonl (submission, instances, bytes, fetch time). Stops before downloading when the listing exceeds 5 GB or
@@ -174,20 +177,77 @@ def listing(p):
             r = {"split": split, "name": name, "kind": kind, "where": where, "keys": []}
             if kind == "s3":
                 r["keys"] = s3_list(where)
+            else:
+                r.update(git_list(split, name, where))
             with open(LISTING, "a") as fh:
                 fh.write(json.dumps(r) + "\n")
             done[(split, name)] = r
     return done
 
 
+def git_list(split, name, url):
+    """A GitHub-hosted submission: blob-less clone with history; the commit (last on or before the scan time, else the
+    current head, "not pinned"); the report.json paths of the eight repositories there, as reports_git chose them."""
+    d = os.path.join(T, "git", split, name)
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    if not os.path.isdir(os.path.join(d, ".git")):
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        r = subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", url, d], capture_output=True,
+                           text=True, env=env)
+        if r.returncode:
+            return {"keys": [], "error": f"clone failed: {r.stderr[:200]}", "pinned": False, "commit": None}
+    g = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, env=env).stdout.strip()  # noqa: E731
+    c = g("rev-list", "-1", f"--before={SCAN_TIME}", "HEAD")
+    pinned = bool(c)
+    c = c or g("rev-parse", "HEAD")
+    names = g("ls-tree", "-r", "--name-only", c).split("\n")
+    want = [n for n in names if n.startswith("logs/") and n.endswith("report.json")
+            and len(n.split("/")) > 2 and any(n.split("/")[1].startswith(rp + "-") for rp in SR.USABLE)]
+    return {"keys": [[n, 0] for n in want], "pinned": pinned, "commit": c,
+            "commit_date": g("log", "-1", "--format=%cI", c)}
+
+
+def git_fetch(split, name, r):
+    """Check the report.json files out at the listed commit (blobs fetched on demand) and copy them to the cache."""
+    d = os.path.join(T, "git", split, name)
+    out = os.path.join(CACHE, split, name)
+    os.makedirs(out, exist_ok=True)
+    a = time.time()
+    want = [k for k, _ in r["keys"]]
+    for i in range(0, len(want), 200):
+        subprocess.run(["git", "-C", d, "-c", "advice.detachedHead=false", "checkout", "-q", r["commit"], "--",
+                        *want[i:i + 200]], capture_output=True, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+    n, b, bad = 0, 0, []
+    for k in want:
+        src = os.path.join(d, k)
+        inst = k.split("/")[1]
+        if os.path.exists(src):
+            body = open(src, "rb").read()
+            tmp = os.path.join(out, inst + ".json.tmp")
+            open(tmp, "wb").write(body)
+            os.replace(tmp, os.path.join(out, inst + ".json"))
+            n, b = n + 1, b + len(body)
+        else:
+            bad.append(inst)
+    return {"split": split, "name": name, "source": "github:" + r["where"], "commit": r["commit"],
+            "commit_date": r.get("commit_date"), "pinned": r.get("pinned", False), "instances": n, "failed": bad,
+            "bytes": b, "secs": round(time.time() - a, 1), "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
 def fetch():
     p = pin()
     L = listing(p)
     n = sum(len(r["keys"]) for r in L.values())
-    size = sum(s for r in L.values() for _, s in r["keys"])
+    s3n = sum(len(r["keys"]) for r in L.values() if r["kind"] == "s3")
+    s3size = sum(s for r in L.values() if r["kind"] == "s3" for _, s in r["keys"])
+    gitn = n - s3n
+    size = s3size + gitn * (s3size / max(1, s3n))   # git blob sizes are not known before the checkout: at the S3 mean
     git_hosted = sorted(f"{s}/{nm}" for (s, nm), r in L.items() if r["kind"] == "git")
-    say(f"listing: {len(L)} submissions, {n} report.json files, {size / 1e9:.2f} GB; hosted on GitHub (not fetched): "
-        f"{len(git_hosted)} {git_hosted[:12]}")
+    say(f"listing: {len(L)} submissions, {n} report.json files ({s3n} on S3, {s3size / 1e9:.2f} GB; {gitn} in "
+        f"{len(git_hosted)} GitHub-hosted submissions, estimated at the S3 mean), about {size / 1e9:.2f} GB in all; "
+        f"GitHub-hosted: {git_hosted[:20]}"
+        + "; not pinned (no commit on or before the scan time): "
+        + str(sorted(f"{s}/{nm}" for (s, nm), r in L.items() if r["kind"] == "git" and not r.get("pinned"))))
     if size > MAX_BYTES:
         open(STOPPED, "w").write(f"listing {size} bytes > 5 GB ({n} files)\n")
         raise SystemExit(say(f"STOPPED: {size / 1e9:.2f} GB is over the 5 GB limit; nothing downloaded"))
@@ -201,6 +261,14 @@ def fetch():
         if (split, name) in manifest or not r["keys"]:
             continue
         wait_gate(f"fetch {split}/{name}")
+        if r["kind"] == "git":
+            a = time.time()
+            m = git_fetch(split, name, r)
+            got += m["instances"]
+            active += m["secs"]
+            with open(MANIFEST, "a") as fh:
+                fh.write(json.dumps(m) + "\n")
+            continue
         d = os.path.join(CACHE, split, name)
         os.makedirs(d, exist_ok=True)
 
@@ -222,7 +290,8 @@ def fetch():
             res = list(ex.map(one, r["keys"]))
         bad = [i for i, _, ok in res if not ok]
         got += len(res)
-        m = {"split": split, "name": name, "instances": len(res) - len(bad), "failed": bad,
+        m = {"split": split, "name": name, "source": "s3://swe-bench-submissions/" + r["where"], "pinned": True,
+             "instances": len(res) - len(bad), "failed": bad,
              "bytes": sum(b for _, b, _ in res), "secs": round(time.time() - a, 1),
              "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         with open(MANIFEST, "a") as fh:
@@ -413,6 +482,16 @@ def group_row(label, ps, info, extra=""):
 HDR = "| Group | Patches | Regressions | Rate | 95% Wilson | Submissions |"
 
 
+def git_note():
+    ms = [json.loads(line) for line in open(MANIFEST)] if os.path.exists(MANIFEST) else []
+    g = [m for m in ms if str(m.get("source", "")).startswith("github:")]
+    nb = [f"{m['split']}/{m['name']}" for m in g if not m.get("pinned")]
+    return (f"{len(g)} submissions keep their logs in their own GitHub repository; the scan read them from there, and "
+            f"they were fetched the same way, at each repository's last commit on or before the scan time"
+            + (f", except {len(nb)} with no commit that early, fetched at their current state and **not pinned**: "
+               + ", ".join(nb) if nb else "; all of them pinned") + ".")
+
+
 def tables():
     import datetime
     rc = json.load(open(os.path.join(T, "recount.json")))
@@ -439,6 +518,7 @@ def tables():
          f"`metadata.yaml` and `results/results.json` from github.com/swe-bench/experiments at commit "
          f"`{pin_['commit'][:12]}` ({pin_['commit_info'][41:66]}), its last commit on or before the commit time of "
          "004b7db (2026-11-05T15:28:02Z), which stored the scan behind the paper's figure.", "",
+         "**GitHub-hosted submissions.** " + git_note() + "", "",
          "**Population.** Exactly the corrected population figure (results/swe/INSTALL_EDITS_POPULATION.md), recounted "
          f"from the fetched reports by swe_regressions.py's own rules: {len(patches):,} patches scanned, "
          f"{sum(x['reg'] for x in patches):,} regressions ({100 * TARGET['regressing'] / TARGET['scanned']:.1f}%). "
