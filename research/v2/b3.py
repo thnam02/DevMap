@@ -1548,6 +1548,33 @@ def inclusion_breakdown(rs):
     return L, short
 
 
+def _vis_view(r):
+    """(user, 2026-12-09) The row's per-tool summary under the visible rule: a test file that fails to import or collect
+    counts as caught when the tool's own run of its selection shows the error (`missed_visible`, visible.py). The row's
+    stored summary (`b3`, made from `missed`, the original rule) is kept as `b3_orig`. Session-level cases are scored
+    the same way in both (session_visible)."""
+    import visible as VIS
+    A, out = r.get("A") or {}, {}
+    truth = set(A.get("failing") or [])
+    for t, s_ in (r.get("b3") or {}).items():
+        s2 = dict(s_)
+        mv = VIS.b3_missed_visible(r, t)
+        if mv is not None:
+            mv = set(mv)
+            s2.update(all_broken_selected=not mv, any_broken_selected=len(mv) < len(truth),
+                      none_broken_selected=len(mv) >= len(truth))
+        out[t] = s2
+    return out
+
+
+SCORING_LINE = ("**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or "
+                "collect counts as caught when the tool's own run of its selection shows the error; in a session-level "
+                "failure, when the tool selected at least one test or its own run crashed on the error; "
+                "results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the "
+                "universe is selected) is shown beside it as \"Every broken test selected, original rule\". An entry "
+                "without `missed_visible` is scored by `missed`.")
+
+
 def _all_wo_od(r, t):
     """(user, 2026-12-07) Every broken test selected with the case's order-dependent tests left out (orderdep.py run b3:
     a broken test whose file fails alone at the base); None when every broken test of the case is order-dependent."""
@@ -1559,7 +1586,7 @@ def _all_wo_od(r, t):
     ex = OD.excluded("b3", r["repo"], r["id"])
     if set(r["A"].get("failing") or []) <= ex:
         return None
-    return not [m for m in v.get("missed") or [] if m not in ex]
+    return not [m for m in v.get("missed_visible", v.get("missed")) or [] if m not in ex]   # (2026-12-09) visible rule
 
 
 def _od_checked():
@@ -1576,8 +1603,9 @@ def tool_table(rep, title, note):
              "cases it applies to (session-level collection failures are left out).", "",
              "*No failure seen by the agent*: the tool selected none of the broken tests, so the selected run passes (session-level cases: the tool's own run does not show the collection error).", "",
              "| Tool | Cases | Every broken test selected | No failure seen by the agent (none selected) | "
-             "Every broken test selected, order-dependent tests excluded | At least one selected | % tests (median) | "
-             "% test time (median) | End-to-end % (median) |", "|---|---|---|---|---|---|---|---|---|"]
+             "Every broken test selected, order-dependent tests excluded | At least one selected | "
+             "Every broken test selected, original rule | % tests (median) | "
+             "% test time (median) | End-to-end % (median) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for t in TOOLS:
         ss = [r["b3"][t] for r in rep if t in (r.get("b3") or {})]
         if not ss:
@@ -1589,8 +1617,10 @@ def tool_table(rep, title, note):
         wo = [_all_wo_od(r, t) for r in rep if t in (r.get("b3") or {})]
         wo_n = sum(1 for x in wo if x is not None)
         wo_s = f"{sum(1 for x in wo if x)} ({100 * sum(1 for x in wo if x) / max(1, wo_n):.0f}%)" +             (f" of {wo_n}" if wo_n != n else "")
+        so = [(r.get("b3_orig") or r["b3"])[t] for r in rep if t in (r.get("b3") or {})]
+        orig = f"{sum(1 for s in so if s.get('all_broken_selected'))} ({100 * sum(1 for s in so if s.get('all_broken_selected')) / n:.0f}%)"
         lines.append(f"| {t} | {n} | {pct('all_broken_selected')} | {pct('none_broken_selected')} | {wo_s} | "
-                     f"{pct('any_broken_selected')} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
+                     f"{pct('any_broken_selected')} | {orig} | {med(tests)} | {med([s.get('pct_time') for s in ss])} | "
                      f"{med([s.get('e2e_pct') for s in ss])} |")
     return lines
 
@@ -1698,12 +1728,15 @@ def collect_by(rs):
 
 def report():
     rs = list(rows().values())
+    for r in rs:   # (user, 2026-12-09) the visible rule as the main scoring; the stored (original-rule) summary beside
+        if r.get("b3"):
+            r["b3_orig"], r["b3"] = r["b3"], _vis_view(r)
     ok = [r for r in rs if r.get("status") == "ok"]
     ran = [r for r in ok if r.get("reproduced")]
     rep = [r for r in ran if (r.get("inclusion") or {}).get("included")]
     sess = lambda r: r.get("collect_failure") == "session"
     cf = collections.Counter(r.get("collect_failure") for r in ran if r.get("collect_failure"))
-    lines = ["# B3: agent regressions (Proviso v2.5.1)", "",
+    lines = ["# B3: agent regressions (Proviso v2.5.1)", "", SCORING_LINE, "",
              f"Rows: {len(rs)} of 449 cases. ok {len(ok)}; reproduced {len(ran)}, of which counted (inclusion rule) "
              f"{len(rep)}; not reproduced {sum(1 for r in ok if not r.get('reproduced'))} (of which the suite timed out after "
              f"the patch: {sum(1 for r in ok if (r.get('A') or {}).get('timeout'))}, user 2026-12-09); not runnable "
