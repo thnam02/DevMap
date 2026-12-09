@@ -1,0 +1,144 @@
+{
+ "stall_id": "urllib3-07408cec79d1-1",
+ "at": "2026-12-09T03:12:27Z",
+ "project": "urllib3",
+ "pair": "07408cec79d1",
+ "unit": "b1h",
+ "job": {
+  "pid": 4048261,
+  "cmd": "/home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python /home/thnam/devmap-v251-heldout/research/v2/heldout_b1.py urllib3 --worker 0 3 50 50"
+ },
+ "tree": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+ "registered": true,
+ "attempt": 1,
+ "idle_s": 902,
+ "test_files_in_flight": [],
+ "in_flight_how": "unknown (no record directory found)",
+ "processes": {
+  "job": {
+   "pid": 4048261,
+   "ps": "4048261 4048054 4048054   26101 00:01:52 SNl  /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python /home/thnam/devmap-v251-heldout/research/v2/heldout_b1.py urllib3 --worker 0 3 50 50",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "4048054",
+    "VmRSS": "228644 kB",
+    "Threads": "2",
+    "voluntary_ctxt_switches": "190145",
+    "nonvoluntary_ctxt_switches": "2122"
+   },
+   "wchan": "anon_pipe_read",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/devmap-v251-heldout",
+   "threads": [
+    {
+     "tid": 1250101,
+     "state": "S",
+     "wchan": "hrtimer_nanosleep",
+     "cpu_ticks": 286
+    },
+    {
+     "tid": 4048261,
+     "state": "S",
+     "wchan": "anon_pipe_read",
+     "cpu_ticks": 3886
+    }
+   ],
+   "fds": {
+    "0": "/dev/null",
+    "1": "/home/thnam/proviso-work/v2/urllib3/b1.w0.log",
+    "2": "/home/thnam/proviso-work/v2/urllib3/b1.w0.log",
+    "5": "pipe:[12496786]"
+   },
+   "pytest_current_test": []
+  },
+  "recorder 1252404": {
+   "pid": 1252404,
+   "ps": "1252404 4048261 4048054    1015 00:00:05 SN   /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -m dc_engine.forkrec",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "4048261",
+    "VmRSS": "29212 kB",
+    "Threads": "1",
+    "voluntary_ctxt_switches": "190821",
+    "nonvoluntary_ctxt_switches": "3"
+   },
+   "wchan": "hrtimer_nanosleep",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+   "threads": [
+    {
+     "tid": 1252404,
+     "state": "S",
+     "wchan": "hrtimer_nanosleep",
+     "cpu_ticks": 582
+    }
+   ],
+   "fds": {
+    "0": "pipe:[12496785]",
+    "1": "pipe:[12496786]",
+    "2": "/dev/null"
+   },
+   "pytest_current_test": []
+  },
+  "worker 1252408": {
+   "pid": 1252408,
+   "ps": "1252408 1252404 4048054    1015 00:00:00 SNl  /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -m dc_engine.forkrec",
+   "status": {
+    "Name": "python",
+    "State": "S (sleeping)",
+    "PPid": "1252404",
+    "VmRSS": "74648 kB",
+    "Threads": "2",
+    "voluntary_ctxt_switches": "1276",
+    "nonvoluntary_ctxt_switches": "11"
+   },
+   "wchan": "wait_woken",
+   "stack": "<PermissionError>",
+   "cwd": "/home/thnam/proviso-work/v2/urllib3/trees/b1-w0",
+   "threads": [
+    {
+     "tid": 1252408,
+     "state": "S",
+     "wchan": "wait_woken",
+     "cpu_ticks": 63
+    },
+    {
+     "tid": 1252473,
+     "state": "S",
+     "wchan": "do_epoll_wait",
+     "cpu_ticks": 14
+    }
+   ],
+   "fds": {
+    "0": "/dev/null",
+    "1": "/tmp/proviso-tmp-b1-urllib3/w0/#738015 (deleted)",
+    "2": "/tmp/proviso-tmp-b1-urllib3/w0/#738016 (deleted)",
+    "3": "/dev/null",
+    "4": "/dev/null",
+    "5": "/dev/null",
+    "6": "/dev/null",
+    "7": "/tmp/proviso-tmp-b1-urllib3/w0/#738015 (deleted)",
+    "8": "/dev/null",
+    "9": "/tmp/proviso-tmp-b1-urllib3/w0/#738016 (deleted)",
+    "10": "/dev/null",
+    "11": "/dev/null",
+    "12": "anon_inode:[eventpoll]",
+    "13": "socket:[12497925] ",
+    "14": "socket:[12497926] ",
+    "15": "socket:[12497927] ",
+    "16": "socket:[12497928] ",
+    "17": "socket:[12497929] ",
+    "18": "socket:[12497989] ",
+    "19": "socket:[12477088] "
+   },
+   "pytest_current_test": []
+  }
+ },
+ "action": "killed (2 processes); the harness retries once (attempt 1)",
+ "killed": [
+  1252408,
+  1252404
+ ]
+}
