@@ -1,0 +1,792 @@
+row,benchmark,project,change,class,kinds,files compared,diff excerpt
+1,B1,pylint,7f5e9965f01a767490c2c9ae69e3150ba03999eb,both,removed or added name,pylint/extensions/docparams.py,"--- a/pylint/extensions/docparams.py
++++ b/pylint/extensions/docparams.py
+@@ -211,5 +211,3 @@
+         # skip functions smaller than 'docstring-min-length'
+-        lines = checker_utils.get_node_last_lineno(node) - node.lineno
+-        max_lines = self.linter.config.docstring_min_length
+-        if max_lines > -1 and lines < max_lines:
++        if self._is_shorter_than_min_length(node):
+             return
+@@ -283,2 +281,6 @@
+ 
++        # skip functions smaller than 'docstring-min-length'
++        if self._is_shorter_than_min_length(node):
++            return
++
+         # skip functions that match the 'no-docstring-rgx' config option
+@@ -364,2 +366,6 @@
+         if self.linter.config.accept_no_yields_doc:
++            return
++
++        # skip functions smaller than 'docstring-min-length'
++        if self._is_shorter_than_min_length(node):
+             return
+@@ -673,2 +679,18 @@
+ 
++    def _is_shorter_than_min_length(self, node: nodes.FunctionDef) -> bool:
++        """"""Returns true on functions smaller than 'docstring-min-length'.
++
++        :param node: Node for a function or method definition in the AST
++        :type node: :class:`astroid.scoped_nodes.Function`
++
++        :rtype: bool
++        """"""
++        node_line_count = checker_utils.get_node_last_lineno(node) - node.lineno
++        min_lines = self.linter.config.docstring_min_length
++        result = -1 < node_line_count < min_lines
++        assert isinstance(
++            result, bool
++        ), ""Result of int comparison should have been a boolean""
++        return result
++
+ "
+2,B1,seaborn,23860365816440b050e9211e1c395a966de3c403,both,import,seaborn/_base.py; seaborn/_core/plot.py,"--- a/seaborn/_base.py
++++ b/seaborn/_base.py
+@@ -1123,9 +1123,9 @@
+                 for converter, orig in grouped:
+-                    with pd.option_context('mode.use_inf_as_na', True):
+-                        orig = orig.dropna()
+-                        if var in self.var_levels:
+-                            # TODO this should happen in some centralized location
+-                            # it is similar to GH2419, but more complicated because
+-                            # supporting `order` in categorical plots is tricky
+-                            orig = orig[orig.isin(self.var_levels[var])]
++                    orig = orig.mask(orig.isin([np.inf, -np.inf]), np.nan)
++                    orig = orig.dropna()
++                    if var in self.var_levels:
++                        # TODO this should happen in some centralized location
++                        # it is similar to GH2419, but more complicated because
++                        # supporting `order` in categorical plots is tricky
++                        orig = orig[orig.isin(self.var_levels[var])]
+                     comp = pd.to_numeric(converter.convert_units(orig)).astype(float)
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -22,2 +22,3 @@
+ from matplotlib.figure import Figure
++import numpy as np
+ from PIL import Image
+@@ -1589,17 +1590,20 @@
+ 
+-                with pd.option_context(""mode.use_inf_as_na"", True):
+-                    if keep_na:
+-                        # The simpler thing to do would be x.dropna().reindex(x.index).
+-                        # But that doesn't work with the way that the subset iteration
+-                        # is written below, which assumes data for grouping vars.
+-                        # Matplotlib (usually?) masks nan data, so this should ""work"".
+-                        # Downstream code can also drop these rows, at some speed cost.
+-                        present = axes_df.notna().all(axis=1)
+-                        nulled = {}
+-                        for axis in ""xy"":
+-                            if axis in axes_df:
+-                                nulled[axis] = axes_df[axis].where(present)
+-                        axes_df = axes_df.assign(**nulled)
+-                    else:
+-                        axes_df = axes_df.dropna()
++                axes_df_inf_as_nan = axes_df.copy()
++                axes_df_inf_as_nan = axes_df_inf_as_nan.mask(
++                    axes_df_inf_as_nan.isin([np.inf, -np.inf]), np.nan
++          
+[... 864 more characters of diff left out ...]"
+3,B1,pylint,cb3f1a456d062fbc01a6cd90d618b3a6c76a7ed3,import-time only,module-level table or constant; import,pylint/config/_pylint_config/utils.py; pylint/extensions/code_style.py,"--- a/pylint/config/_pylint_config/utils.py
++++ b/pylint/config/_pylint_config/utils.py
+@@ -11,8 +11,3 @@
+ from pathlib import Path
+-from typing import Literal, TypeVar
+-
+-if sys.version_info >= (3, 10):
+-    from typing import ParamSpec
+-else:
+-    from typing_extensions import ParamSpec
++from typing import Literal, ParamSpec, TypeVar
+ 
+--- a/pylint/extensions/code_style.py
++++ b/pylint/extensions/code_style.py
+@@ -6,4 +6,3 @@
+ 
+-import sys
+-from typing import TYPE_CHECKING, cast
++from typing import TYPE_CHECKING, TypeGuard, cast
+ 
+@@ -17,7 +16,2 @@
+     from pylint.lint import PyLinter
+-
+-if sys.version_info >= (3, 10):
+-    from typing import TypeGuard
+-else:
+-    from typing_extensions import TypeGuard
+ "
+4,B1,loguru,06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c,docstring/formatting only,,loguru/_logger.py; loguru/_recattrs.py,"--- a/loguru/_logger.py
++++ b/loguru/_logger.py
+@@ -120,3 +120,3 @@
+ 
+-Level = namedtuple(""Level"", [""name"", ""no"", ""color"", ""icon""])
++Level = namedtuple(""Level"", [""name"", ""no"", ""color"", ""icon""])  # noqa: PYI024
+ 
+--- a/loguru/_recattrs.py
++++ b/loguru/_recattrs.py
+@@ -61,3 +61,5 @@
+ 
+-class RecordException(namedtuple(""RecordException"", (""type"", ""value"", ""traceback""))):
++class RecordException(
++    namedtuple(""RecordException"", (""type"", ""value"", ""traceback""))  # noqa: PYI024
++):
+     def __repr__(self):"
+5,B1,pvlib,41d6022c27792ea68a4e725c063f161506d79458,function body only,,pvlib/clearsky.py; pvlib/irradiance.py,"--- a/pvlib/clearsky.py
++++ b/pvlib/clearsky.py
+@@ -820,18 +820,27 @@
+ 
+-    if samples_per_window < 3:
+-        raise ValueError(f""Samples per window of {samples_per_window}""
+-                         "" found. Each window must contain at least 3 data""
+-                         "" points.""
+-                         f"" Window length of {window_length} found; increase""
+-                         f"" window length to {3*sample_interval} or longer."")
+-
+     # if infer_limits, find threshold values using the sample interval
+     if infer_limits:
+-        window_length, mean_diff, max_diff, lower_line_length, \
+-            upper_line_length, var_diff, slope_dev = \
+-                _clearsky_get_threshold(sample_interval)
++        (
++            window_length,
++            mean_diff,
++            max_diff,
++            lower_line_length,
++            upper_line_length,
++            var_diff,
++            slope_dev,
++        ) = _clearsky_get_threshold(sample_interval)
+ 
+         # recalculate samples_per_window using returned window_length
+-        _, samples_per_window = \
+-            tools._get_sample_intervals(times, window_length)
++        sample_interval, samples_per_window = tools._get_sample_intervals(
++            times, window_length
++        )
++
++    if samples_per_window < 3:
++        raise ValueError(
++            f""Samples per window of {samples_per_window}""
++            "" found. Each window must contain at least 3 data""
++            "" points.""
++            f"" Window length of {window_length} found. Increase""
++            f"" window length to {3 * sample_interval} or longer.""
++        )
+ 
+--- a/pvlib/irradiance.py
++++ b/pvlib/irradiance.py
+@@ -65,6 +65,7 @@
+     dni_extra : float, array, or Series
+-        The extraterrestrial radiation present in watts per square meter
+-        on a surface which is normal to the sun. Pandas Timestamp and
+-        DatetimeIndex inputs will yield a Pandas TimeSeries. All other
+-        inputs will yield a float or an array of floats.
++        The extraterrestrial radiation normal to the sun.
++        Pandas Timestamp and DatetimeIndex inputs for ``datetime_or_doy``
++        will return ``dni_extra`` as a Pandas TimeSeries. All other input
++        data types will yield ``dni_extra`` as a float or an array of floats.
++        See :term:`dni_extra`. [Wm⁻²]
+ 
+@@ -173,9 +174,12 @@
+     surface_tilt : numeric
+-        Panel tilt from horizontal.
++        Panel tilt from horizontal. See :term:`surface_tilt`. [°]
++
+     surf
+[... 42213 more characters of diff left out ...]"
+6,B1b,sphinx-doc__sphinx,sphinx-doc__sphinx-11502,function body only,,sphinx/transforms/i18n.py,"--- a/sphinx/transforms/i18n.py
++++ b/sphinx/transforms/i18n.py
+@@ -514,2 +514,7 @@
+ 
++        # remove translated attribute that is used for avoiding double translation.
++        matcher = NodeMatcher(translated=Any)
++        for translated in self.document.findall(matcher):  # type: nodes.Element
++            translated.delattr('translated')
++
+ "
+7,B1b,pytest-dev__pytest,pytest-dev__pytest-11125,both,signature; removed or added name,src/_pytest/config/__init__.py,"--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -529,8 +529,5 @@
+         self,
+-        args: Sequence[Union[str, Path]],
+-        pyargs: bool,
+-        noconftest: bool,
++        namespace: argparse.Namespace,
+         rootpath: Path,
+-        confcutdir: Optional[Path],
+-        importmode: Union[ImportMode, str],
++        testpaths_ini: Sequence[str],
+     ) -> None:
+@@ -544,8 +541,13 @@
+         current = Path.cwd()
+-        self._confcutdir = absolutepath(current / confcutdir) if confcutdir else None
+-        self._noconftest = noconftest
+-        self._using_pyargs = pyargs
++        self._confcutdir = (
++            absolutepath(current / namespace.confcutdir)
++            if namespace.confcutdir
++            else None
++        )
++        self._noconftest = namespace.noconftest
++        self._using_pyargs = namespace.pyargs
++        testpaths = namespace.file_or_dir + testpaths_ini
+         foundanchor = False
+-        for intitial_path in args:
+-            path = str(intitial_path)
++        for testpath in testpaths:
++            path = str(testpath)
+             # remove node-id syntax
+@@ -563,6 +565,6 @@
+             if anchor_exists:
+-                self._try_load_conftest(anchor, importmode, rootpath)
++                self._try_load_conftest(anchor, namespace.importmode, rootpath)
+                 foundanchor = True
+         if not foundanchor:
+-            self._try_load_conftest(current, importmode, rootpath)
++            self._try_load_conftest(current, namespace.importmode, rootpath)
+ 
+@@ -1140,21 +1142,6 @@
+     def pytest_load_initial_conftests(self, early_config: ""Config"") -> None:
+-        # We haven't fully parsed the command line arguments yet, so
+-        # early_config.args it not set yet. But we need it for
+-        # discovering the initial conftests. So ""pre-run"" the logic here.
+-        # It will be done for real in `parse()`.
+-        args, args_source = early_config._decide_args(
+-            args=early_config.known_args_namespace.file_or_dir,
+-            pyargs=early_config.known_args_namespace.pyargs,
+-            testpaths=early_config.getini(""testpaths""),
+-            invocation_dir=early_config.invocation_params.dir,
++        self.pluginmanager._set_initial_conftests(
++            early_config.known_args_namespace,
+             rootpath=early_config.rootpath,
+-            warn=False,
+-        )
+-        self.pluginmanager._set_initial_conftests(
+-            args=args,
+-            pyargs=
+[... 3910 more characters of diff left out ...]"
+8,B1,sympy,155ebb1e55809340e320dd892d5d7378d61f77e4,both,module-level table or constant; removed or added name,sympy/printing/pytorch.py; sympy/utilities/lambdify.py,"--- a/sympy/printing/pytorch.py
++++ b/sympy/printing/pytorch.py
+@@ -0,0 +1,313 @@
++from collections.abc import Iterable
++
++from sympy.printing.pycode import AbstractPythonCodePrinter, ArrayPrinter
++from sympy.matrices.expressions import MatrixExpr
++from sympy.core.mul import Mul
++from sympy.printing.precedence import PRECEDENCE
++from sympy.external import import_module
++from sympy.codegen.cfunctions import Sqrt
++from sympy import S
++from sympy import Integer
++
++import sympy
++
++torch = import_module('torch')
++
++
++class TorchPrinter(ArrayPrinter, AbstractPythonCodePrinter):
++
++    printmethod = ""_torchcode""
++
++    mapping = {
++        sympy.Abs: ""torch.abs"",
++        sympy.sign: ""torch.sign"",
++
++        # XXX May raise error for ints.
++        sympy.ceiling: ""torch.ceil"",
++        sympy.floor: ""torch.floor"",
++        sympy.log: ""torch.log"",
++        sympy.exp: ""torch.exp"",
++        Sqrt: ""torch.sqrt"",
++        sympy.cos: ""torch.cos"",
++        sympy.acos: ""torch.acos"",
++        sympy.sin: ""torch.sin"",
++        sympy.asin: ""torch.asin"",
++        sympy.tan: ""torch.tan"",
++        sympy.atan: ""torch.atan"",
++        sympy.atan2: ""torch.atan2"",
++        # XXX Also may give NaN for complex results.
++        sympy.cosh: ""torch.cosh"",
++        sympy.acosh: ""torch.acosh"",
++        sympy.sinh: ""torch.sinh"",
++        sympy.asinh: ""torch.asinh"",
++        sympy.tanh: ""torch.tanh"",
++        sympy.atanh: ""torch.atanh"",
++        sympy.Pow: ""torch.pow"",
++
++        sympy.re: ""torch.real"",
++        sympy.im: ""torch.imag"",
++        sympy.arg: ""torch.angle"",
++
++        # XXX May raise error for ints and complexes
++        sympy.erf: ""torch.erf"",
++        sympy.loggamma: ""torch.lgamma"",
++
++        sympy.Eq: ""torch.eq"",
++        sympy.Ne: ""torch.ne"",
++        sympy.StrictGreaterThan: ""torch.gt"",
++        sympy.StrictLessThan: ""torch.lt"",
++        sympy.LessThan: ""torch.le"",
++        sympy.GreaterThan: ""torch.ge"",
++
++        sympy.And: ""torch.logical_and"",
++        sympy.Or: ""torch.logical_or"",
++        sympy.Not: ""torch.logical_not"",
++        sympy.Max: ""torch.max"",
++        sympy.Min: ""torch.min"",
++
++        # Matrices
++        sympy.MatAdd: ""torch.add"",
++        sympy.HadamardProduct: ""torch.mul"",
++        sympy.Trace: ""torch.trace"",
++
++        # XXX May raise error for integer matrices.
++        sympy.Determinant: ""torch.det"",
++    }
++
++    _default_settings = dict(
++        AbstractPythonCodePrinter._default_settings,
++        torch_version=None,
++        requires_grad=False,
++ 
+[... 10145 more characters of diff left out ...]"
+9,B1b,pylint-dev__pylint,pylint-dev__pylint-4812,function body only,,pylint/config/option_manager_mixin.py,"--- a/pylint/config/option_manager_mixin.py
++++ b/pylint/config/option_manager_mixin.py
+@@ -260,3 +260,3 @@
+         if config_file is not None:
+-            config_file = os.path.expandvars(os.path.expanduser(config_file))
++            config_file = os.path.expanduser(config_file)
+             if not os.path.exists(config_file):"
+10,B1,xarray,30743945538ca2d276fc28eb221afa7bcb03978a,both,module-level table or constant; import,xarray/coding/times.py; xarray/core/coordinate_transform.py; xarray/core/dataarray.py; xarray/core/dataset.py; xarray/core/indexes.py; xarray/indexes/__init__.py,"--- a/xarray/coding/times.py
++++ b/xarray/coding/times.py
+@@ -1519,16 +1519,16 @@
+                 if self._emit_decode_timedelta_future_warning:
++                    var_string = f""the variable {name!r}"" if name else """"
+                     emit_user_level_warning(
+                         ""In a future version, xarray will not decode ""
+-                        ""timedelta values based on the presence of a ""
+-                        ""timedelta-like units attribute by default. Instead ""
+-                        ""it will rely on the presence of a timedelta64 dtype ""
+-                        ""attribute, which is now xarray's default way of ""
+-                        ""encoding timedelta64 values. To continue decoding ""
+-                        ""timedeltas based on the presence of a timedelta-like ""
+-                        ""units attribute, users will need to explicitly ""
+-                        ""opt-in by passing True or ""
+-                        ""CFTimedeltaCoder(decode_via_units=True) to ""
+-                        ""decode_timedelta. To silence this warning, set ""
+-                        ""decode_timedelta to True, False, or a ""
+-                        ""'CFTimedeltaCoder' instance."",
++                        f""{var_string} into a timedelta64 dtype based on the ""
++                        ""presence of a timedelta-like 'units' attribute by ""
++                        ""default. Instead it will rely on the presence of a ""
++                        ""timedelta64 'dtype' attribute, which is now xarray's ""
++                        ""default way of encoding timedelta64 values.\n""
++                        ""To continue decoding into a timedelta64 dtype, either ""
++                        ""set `decode_timedelta=True` when opening this ""
++                        ""dataset, or add the attribute ""
++                        ""`dtype='timedelta64[ns]'` to this variable on disk.\n""
++                        ""To opt-in to future behavior, set ""
++                        ""`decode_timedelta=False`."",
+                         FutureWarning,
+--- a/xarray/core/coordinate_transform.py
++++ b/xarray/core/coordinate_transform.py
+@@ -11,4 +11,5 @@
+ 
+-    EXPERIMENTAL (not ready for public use yet).
+-
++    .. caution::
++        This API is experimental and subject to change. Please report any bugs or surprising
++        behaviour you encounter.
+     """"""
+--- a/xarray/core/dataarray.py
++++ b/xarray/core/dataarray.py
+@@ -6917,3 +6917,3 @@
+ 
+-        :doc:`xarray-tutorial:intermediate/01-high-level-
+[... 1232 more characters of diff left out ...]"
+11,B1b,pydata__xarray,pydata__xarray-7120,function body only,,xarray/core/dataset.py,"--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -5403,9 +5403,2 @@
+         """"""
+-        # Raise error if list is passed as dims
+-        if (len(dims) > 0) and (isinstance(dims[0], list)):
+-            list_fix = [f""{repr(x)}"" if isinstance(x, str) else f""{x}"" for x in dims[0]]
+-            raise TypeError(
+-                f'transpose requires dims to be passed as multiple arguments. Expected `{"", "".join(list_fix)}`. Received `{dims[0]}` instead'
+-            )
+-
+         # Use infix_dims to check once for missing dimensions"
+12,B1b,pytest-dev__pytest,pytest-dev__pytest-11143,function body only,,src/_pytest/assertion/rewrite.py,"--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -678,3 +678,2 @@
+                 and isinstance(item.value, ast.Constant)
+-                and isinstance(item.value.value, str)
+             ):"
+13,B1,dask,37f4687723705de75700104c1c87772f3158b577,function body only,,dask/_task_spec.py; dask/array/__init__.py; dask/array/chunk.py; dask/backends.py; dask/bag/__init__.py; dask/bag/core.py; dask/dataframe/dask_expr/io/parquet.py; dask/order.py; dask/tokenize.py,"--- a/dask/_task_spec.py
++++ b/dask/_task_spec.py
+@@ -801,3 +801,3 @@
+                 *new_args,
+-                **new_kwargs,
++                **new_kwargs,  # type: ignore[arg-type]
+                 **extra_kwargs,
+--- a/dask/array/__init__.py
++++ b/dask/array/__init__.py
+@@ -29,3 +29,3 @@
+ 
+-    return use_array_expr if use_array_expr is not None else False
++    return bool(use_array_expr if use_array_expr is not None else False)
+ 
+--- a/dask/array/chunk.py
++++ b/dask/array/chunk.py
+@@ -1,2 +1,2 @@
+-"""""" A set of NumPy functions to apply per chunk """"""
++""""""A set of NumPy functions to apply per chunk""""""
+ 
+--- a/dask/backends.py
++++ b/dask/backends.py
+@@ -129,3 +129,3 @@
+         def decorator(
+-            fn: Callable[BackendFuncParams, BackendFuncReturn]
++            fn: Callable[BackendFuncParams, BackendFuncReturn],
+         ) -> Callable[BackendFuncParams, BackendFuncReturn]:
+--- a/dask/bag/__init__.py
++++ b/dask/bag/__init__.py
+@@ -22,3 +22,6 @@
+     from dask.bag.avro import read_avro
+-    from dask.bag.core import Bag, Item
++    from dask.bag.core import (
++        Bag,
++        Item,
++    )
+     from dask.bag.core import bag_map as map
+--- a/dask/bag/core.py
++++ b/dask/bag/core.py
+@@ -2580,3 +2580,3 @@
+         arr = np.frombuffer(random_data, dtype=np.uint32).reshape((n, -1))
+-        return [(3, tuple(row) + (624,), None) for row in arr.tolist()]  # type: ignore
++        return [(3, tuple(row) + (624,), None) for row in arr.tolist()]
+ 
+--- a/dask/dataframe/dask_expr/io/parquet.py
++++ b/dask/dataframe/dask_expr/io/parquet.py
+@@ -1737,3 +1737,3 @@
+             for p in [part] if isinstance(part, dict) else part:
+-                path = p.get(""piece"")[0]
++                path = p.get(""piece"")[0]  # type: ignore[index]
+                 groups[path].append(p)
+--- a/dask/order.py
++++ b/dask/order.py
+@@ -229,3 +229,2 @@
+     def add_to_result(item: Key) -> None:
+-        nonlocal crit_path_counter
+         # Earlier versions recursed into this method but this could cause
+@@ -271,3 +270,2 @@
+         # indentations that make things harder to read
+-        nonlocal _crit_path_counter_offset
+ 
+@@ -670,14 +668,9 @@
+         else:
+-            prev: set | frozenset | None = None
+-            new_set = None
+-            for tdeps in transitive_deps:
+-                if prev is None:
+-                    prev = tdeps
+-                    continue
+-                if tdeps.issubset(prev):
+-                    continue
+-                if new_set is None:
+-  
+[... 1013 more characters of diff left out ...]"
+14,B1,datasette,c6ba7b3298a5de41d5cb18439ac25613da0f4f68,function body only,,datasette/views/special.py,"--- a/datasette/views/special.py
++++ b/datasette/views/special.py
+@@ -799,2 +799,4 @@
+             )
++        if ""_r"" in request.actor:
++            raise Forbidden(""Restricted actors cannot create API tokens"")
+ "
+15,B1,loguru,92952b912c6e32866f2ec3dd6bee2aa5403d418b,function body only,,loguru/_colorama.py; loguru/_logger.py,"--- a/loguru/_colorama.py
++++ b/loguru/_colorama.py
+@@ -9,13 +9,17 @@
+ 
+-    # Per the spec (https://no-color.org/), this needs to check for a
+-    # non-empty string, not just presence of the variable:
+-    if os.getenv(""NO_COLOR""):
+-        return False
++    is_standard_stream = stream is sys.stdout or stream is sys.stderr
++    is_original_standard_stream = stream is sys.__stdout__ or stream is sys.__stderr__
+ 
+-    # Per the spec (https://force-color.org/), this needs to check for a
+-    # non-empty string, not just presence of the variable:
+-    if os.getenv(""FORCE_COLOR""):
+-        return True
++    if is_standard_stream or is_original_standard_stream:
++        # Per the spec (https://no-color.org/), this needs to check for a
++        # non-empty string, not just presence of the variable:
++        if os.getenv(""NO_COLOR""):
++            return False
+ 
+-    if getattr(builtins, ""__IPYTHON__"", False) and (stream is sys.stdout or stream is sys.stderr):
++        # Per the spec (https://force-color.org/), this needs to check for a
++        # non-empty string, not just presence of the variable:
++        if os.getenv(""FORCE_COLOR""):
++            return True
++
++    if getattr(builtins, ""__IPYTHON__"", False) and is_standard_stream:
+         try:
+@@ -33,3 +37,3 @@
+ 
+-    if stream is sys.__stdout__ or stream is sys.__stderr__:
++    if is_original_standard_stream:
+         if ""CI"" in os.environ and any(
+--- a/loguru/_logger.py
++++ b/loguru/_logger.py
+@@ -299,3 +299,3 @@
+         diagnose : |bool|, optional
+-            Whether the exception trace should display the variables values to eases the debugging.
++            Whether the exception trace should display the variables values to ease the debugging.
+             This should be set to ``False`` in production to avoid leaking sensitive data.
+@@ -751,4 +751,4 @@
+         Each of the |add| default parameter can be modified by setting the ``LOGURU_[PARAM]``
+-        environment variable. For example on Linux: ``export LOGURU_FORMAT=""{time} - {message}""``
+-        or ``export LOGURU_DIAGNOSE=NO``.
++        environment variable. For example on Linux: ``export LOGURU_LEVEL=""WARNING""``
++        or ``export LOGURU_FORMAT=""{time} - {message}""``.
+ "
+16,B1,sphinx,83442bee4b16ee5a44efe28f04425db86a8390f0,no package source file,,,
+17,B1,sqlglot,af9915fa4cc1f20fcae8b09058be5b96b2cbc8b0,import-time only,class attribute; removed or added name,sqlglot/expressions/string.py; sqlglot/generator.py; sqlglot/parser.py,"--- a/sqlglot/expressions/string.py
++++ b/sqlglot/expressions/string.py
+@@ -260,2 +260,6 @@
+     _sql_names = [""UPPER"", ""UCASE""]
++
++
++class WeightString(Expression, Func):
++    arg_types = {""this"": True, ""to"": False}
+ 
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -6429,2 +6429,7 @@
+ 
++    def weightstring_sql(self, expression: exp.WeightString) -> str:
++        to = self.sql(expression, ""to"")
++        to = f"" AS {to}"" if to else """"
++        return self.func(""WEIGHT_STRING"", f""{self.sql(expression, 'this')}{to}"")
++
+     def block_sql(self, expression: exp.Block) -> str:
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1593,2 +1593,3 @@
+         ""TRY_CONVERT"": lambda self: self._parse_convert(False, safe=True),
++        ""WEIGHT_STRING"": lambda self: self._parse_weight_string(),
+         ""XMLELEMENT"": lambda self: self._parse_xml_element(),
+@@ -8259,2 +8260,14 @@
+ 
++    def _parse_weight_string(self) -> exp.WeightString | exp.Anonymous:
++        name = self._tokens[self._index - 2].text
++        args = self._parse_csv(self._parse_assignment)
++
++        # MySQL also accepts an undocumented WEIGHT_STRING(str, n, n, n) form
++        if len(args) != 1:
++            return self.expression(exp.Anonymous(this=name, expressions=args))
++
++        return self.expression(
++            exp.WeightString(this=args[0], to=self._match(TokenType.ALIAS) and self._parse_types())
++        )
++
+     def _parse_cast(self, strict: bool, safe: bool | None = None) -> exp.Expr:"
+18,B1,pygments,aabba32860b5ba15acabdcba9b436a32e92ce75e,import-time only,class attribute,pygments/lexers/amdgpu.py; pygments/lexers/asm.py; pygments/lexers/business.py; pygments/lexers/cplint.py; pygments/lexers/dsls.py; pygments/lexers/esoteric.py; pygments/lexers/graphics.py; pygments/lexers/html.py; pygments/lexers/idl.py; pygments/lexers/javascript.py; pygments/lexers/kuin.py; pygments/lexers/lisp.py; pygments/lexers/nit.py; pygments/lexers/prolog.py; pygments/lexers/r.py; pygments/lexers/sas.py,"--- a/pygments/lexers/amdgpu.py
++++ b/pygments/lexers/amdgpu.py
+@@ -47,3 +47,3 @@
+             (r'(_L[0-9]*)', Name.Variable),
+-            (r'(s|v)_[a-z0-9_]+', Keyword),
++            (r'[sv]_[a-z0-9_]+', Keyword),
+             (r'(v[0-9.]+|vcc|exec|v)', Name.Variable),
+--- a/pygments/lexers/asm.py
++++ b/pygments/lexers/asm.py
+@@ -260,3 +260,3 @@
+     hexfloat = r'0[xX](([0-9a-fA-F]+\.[0-9a-fA-F]*)|([0-9a-fA-F]*\.[0-9a-fA-F]+))[pP][+-]?\d+'
+-    ieeefloat = r'0((h|H)[0-9a-fA-F]{4}|(f|F)[0-9a-fA-F]{8}|(d|D)[0-9a-fA-F]{16})'
++    ieeefloat = r'0(?:[hH][0-9a-fA-F]{4}|[fF][0-9a-fA-F]{8}|[dD][0-9a-fA-F]{16})'
+ 
+--- a/pygments/lexers/business.py
++++ b/pygments/lexers/business.py
+@@ -287,3 +287,3 @@
+             # call methodnames returning style
+-            (r'(?<=(=|-)>)([\w\-~]+)(?=\()', Name.Function),
++            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function),
+ 
+--- a/pygments/lexers/cplint.py
++++ b/pygments/lexers/cplint.py
+@@ -38,3 +38,3 @@
+             (r'([a-z]+)(:)', bygroups(String.Atom, Punctuation)),
+-            (r':(-|=)|::?|~=?|=>', Operator),
++            (r':[-=]|::?|~=?|=>', Operator),
+             (r'\?', Name.Builtin),
+--- a/pygments/lexers/dsls.py
++++ b/pygments/lexers/dsls.py
+@@ -289,3 +289,3 @@
+ 
+-            (r'(T|F)\b', Keyword.Constant),
++            (r'[TF]\b', Keyword.Constant),
+ 
+--- a/pygments/lexers/esoteric.py
++++ b/pygments/lexers/esoteric.py
+@@ -220,3 +220,3 @@
+             (r'0[xX][\da-fA-F]+', Number.Hex),
+-            (r'\d+(\.\d+)?(k|M)?', Number),
++            (r'\d+(\.\d+)?[kM]?', Number),
+             (words(('bits',), suffix=r'\b'), Number),
+--- a/pygments/lexers/graphics.py
++++ b/pygments/lexers/graphics.py
+@@ -337,7 +337,7 @@
+             # Slight abuse: use Oct to signify any explicit base system
+-            (r'[0-9]+\#(\-|\+)?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)'
+-             r'((e|E)[0-9]+)?' + delimiter_end, Number.Oct),
+-            (r'(\-|\+)?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)((e|E)[0-9]+)?'
++            (r'[0-9]+\#[+-]?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)'
++             r'([eE][0-9]+)?' + delimiter_end, Number.Oct),
++            (r'[+-]?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)([eE][0-9]+)?'
+              + delimiter_end, Number.Float),
+-            (r'(\-|\+)?[0-9]+' + delimiter_end, Number.Integer),
++            (r'[+-]?[0-9]+' + delimiter_end, Number.Integer),
+ 
+--- a/pygments/lexers/html.py
++++ b/pygments/lexers/html.py
+@@ -143,3 +143,3 @@
+             (r'\s+', Text),
+-            (r'(%
+[... 3101 more characters of diff left out ...]"
+19,B1,sympy,2149e26627dfc25d883616a9b7b4a9dd30e6dc3d,both,import,sympy/algebras/quaternion.py; sympy/core/mod.py; sympy/physics/mechanics/pathway.py; sympy/polys/monomials.py; sympy/polys/numberfields/subfield.py,"--- a/sympy/algebras/quaternion.py
++++ b/sympy/algebras/quaternion.py
+@@ -1097,3 +1097,2 @@
+         """"""
+-        # TODO: is this expression correct?
+         return Quaternion(integrate(self.a, *args), integrate(self.b, *args),
+--- a/sympy/core/mod.py
++++ b/sympy/core/mod.py
+@@ -7,2 +7,3 @@
+ from .numbers import equal_valued
++from .relational import is_le, is_lt, is_ge, is_gt
+ from .singleton import S
+@@ -98,17 +99,16 @@
+             # -2|q| < p < 2|q|
+-            d = abs(p)
+-            for _ in range(2):
+-                d -= abs(q)
+-                if d.is_negative:
+-                    if q.is_positive:
+-                        if p.is_positive:
+-                            return d + q
+-                        elif p.is_negative:
+-                            return -d
+-                    elif q.is_negative:
+-                        if p.is_positive:
+-                            return d
+-                        elif p.is_negative:
+-                            return -d + q
+-                    break
++            if q.is_positive:
++                comp1, comp2 = is_le, is_lt
++            elif q.is_negative:
++                comp1, comp2 = is_ge, is_gt
++            else:
++                return
++            ls = -2*q
++            r = p - q
++            for _ in range(4):
++                if not comp1(ls, p):
++                    return
++                if comp2(r, ls):
++                    return p - ls
++                ls += q
+ 
+--- a/sympy/physics/mechanics/pathway.py
++++ b/sympy/physics/mechanics/pathway.py
+@@ -324,3 +324,3 @@
+ 
+-    attachments : tuple[Point, Point]
++    attachments : tuple[Point, ...]
+         The set of ``Point`` objects that define the segmented obstacle-set
+--- a/sympy/polys/monomials.py
++++ b/sympy/polys/monomials.py
+@@ -87,4 +87,4 @@
+     """"""
+-    n = len(variables)
+     if is_sequence(max_degrees):
++        n = len(variables)
+         if len(max_degrees) != n:
+@@ -100,3 +100,9 @@
+                 raise ValueError(""min_degrees cannot contain negative numbers"")
+-        total_degree = False
++        if any(min_degrees[i] > max_degrees[i] for i in range(n)):
++            raise ValueError('min_degrees[i] must be <= max_degrees[i] for all i')
++        power_lists = []
++        for var, min_d, max_d in zip(variables, min_degrees, max_degrees):
++            power_lists.append([var**i for i in range(min_d, max_d + 1)])
++        for powers in product(*power_lists):
++            yield Mul(*powers)
+     else:
+@@ -111,4 +117,2 @@
+    
+[... 2519 more characters of diff left out ...]"
+20,B1,sphinx,b5870e6904d4c1c3683e46f645add8c56226472d,both,removed or added name,sphinx/ext/autodoc/_documenters.py,"--- a/sphinx/ext/autodoc/_documenters.py
++++ b/sphinx/ext/autodoc/_documenters.py
+@@ -169,3 +169,4 @@
+         result = self.directive.result
+-        sourcename = self.get_sourcename()
++        analyzer_source = '' if self.analyzer is None else self.analyzer.srcname
++        source_name = _docstring_source_name(props=self.props, source=analyzer_source)
+         for line in _directive_header_lines(
+@@ -178,20 +179,5 @@
+             if line.strip():  # not a blank line
+-                result.append(indent + line, sourcename)
++                result.append(indent + line, source_name)
+             else:
+-                result.append('', sourcename)
+-
+-    def get_sourcename(self) -> str:
+-        obj_module = inspect.safe_getattr(self.props._obj, '__module__', None)
+-        obj_qualname = inspect.safe_getattr(self.props._obj, '__qualname__', None)
+-        if obj_module and obj_qualname:
+-            # Get the correct location of docstring from props._obj
+-            # to support inherited methods
+-            fullname = f'{self.props._obj.__module__}.{self.props._obj.__qualname__}'
+-        else:
+-            fullname = self.props.full_name
+-
+-        if self.analyzer:
+-            return f'{self.analyzer.srcname}:docstring of {fullname}'
+-        else:
+-            return 'docstring of %s' % fullname
++                result.append('', source_name)
+ 
+@@ -199,2 +185,3 @@
+         """"""Add content from docstrings, attribute documentation and user.""""""
++        analyzer_source = '' if self.analyzer is None else self.analyzer.srcname
+         # add content from docstrings
+@@ -210,3 +197,3 @@
+             ),
+-            source=self.get_sourcename(),
++            source=_docstring_source_name(props=self.props, source=analyzer_source),
+         )
+@@ -453,3 +440,4 @@
+         indent = self.indent
+-        sourcename = self.get_sourcename()
++        analyzer_source = '' if self.analyzer is None else self.analyzer.srcname
++        source_name = _docstring_source_name(props=self.props, source=analyzer_source)
+ 
+@@ -458,3 +446,3 @@
+         # reST and no starting newline is present
+-        self.directive.result.append('', sourcename)
++        self.directive.result.append('', source_name)
+ 
+@@ -462,3 +450,3 @@
+         self.add_directive_header(indent=indent)
+-        self.directive.result.append('', sourcename)
++        self.directive.result.append('', source_name)
+ 
+@@ -645 +633,16 @@
+         raise AttributeError(msg)
++
++
++def _docstring_source_name(*, props: _Item
+[... 527 more characters of diff left out ...]"
