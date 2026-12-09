@@ -71305,6 +71305,354 @@
 },
 {
 "bench": "B1",
+"project": "sqlalchemy",
+"id": "6e52e0f409f778d85a2207139a0a0a87e47cfd67",
+"class": "import-time only",
+"kinds": [
+"class attribute"
+],
+"files": {
+"lib/sqlalchemy/engine/interfaces.py": {
+"status": "modified",
+"import_time": true,
+"body_changed": [],
+"body_lines": [],
+"kinds": [
+"class attribute"
+],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"S": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.0157,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.6924,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0004,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+},
+"F": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.0157,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.6924,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0004,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1",
+"project": "sqlalchemy",
+"id": "0649a731b14f30f694640d184d55f1470f194a95",
+"class": "function body only",
+"kinds": [],
+"files": {
+"lib/sqlalchemy/sql/sqltypes.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"SchemaType.__init__#0",
+"SchemaType._set_metadata#0"
+],
+"body_lines": [
+1125,
+1134,
+1264
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"S": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.2313,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.002,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+},
+"F": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.2313,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.0024,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0004,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1",
+"project": "sqlalchemy",
+"id": "36e47d3a281869defb7c31f4ea0c9309e2f4494c",
+"class": "function body only",
+"kinds": [],
+"files": {
+"lib/sqlalchemy/sql/selectable.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"FromClause._setup_collections#0"
+],
+"body_lines": [
+943
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"S": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.1524,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.0781,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 0.9347,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0001,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+},
+"F": {
+"failing": [],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.1524,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.0781,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 0.9347,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": true,
+"missed": [],
+"share": 0.0001,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1",
 "project": "sqlglot",
 "id": "7f1cf60c884868a295f76dfd42745b931dd9cfbb",
 "class": "both",
@@ -113583,9 +113931,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.8825,
 "as_a": false
 },
@@ -113739,9 +114085,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.9364,
 "as_a": false
 },
@@ -121912,9 +122256,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.4576,
 "as_a": false
 },
@@ -124079,9 +124421,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.3776,
 "as_a": false
 },
@@ -124335,9 +124675,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.9698,
 "as_a": false
 },
@@ -131206,9 +131544,7 @@
 },
 "testmon": {
 "ran": true,
-"missed": [
-1
-],
+"missed": [],
 "share": 0.9477,
 "as_a": false
 },
@@ -131658,6 +131994,193 @@
 "ran": true,
 "missed": [],
 "share": 0.06559999999999999,
+"as_a": false
+},
+"tdad": {
+"ran": false,
+"missed": [],
+"share": null,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B3",
+"project": "sympy__sympy",
+"id": "sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507",
+"class": "import-time only",
+"kinds": [
+"module-level table or constant"
+],
+"files": {
+"sympy/printing/pretty/pretty_symbology.py": {
+"status": "modified",
+"import_time": true,
+"body_changed": [],
+"body_lines": [],
+"kinds": [
+"module-level table or constant"
+],
+"removed": [],
+"added": [],
+"changed_names": [
+"GSUB"
+],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [
+"GSUB"
+],
+"sc": {
+"A": {
+"failing": [
+"(reproduced)"
+],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": null,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": false,
+"missed": [],
+"share": null,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B3",
+"project": "sympy__sympy",
+"id": "sympy__sympy-21055::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+"class": "both",
+"kinds": [
+"removed or added name"
+],
+"files": {
+"sympy/assumptions/.backup.refine.py": {
+"status": "added",
+"import_time": true,
+"body_changed": [],
+"kinds": [
+"removed or added name"
+],
+"removed": [],
+"added": [
+"_refine_reim",
+"handlers_dict",
+"refine",
+"refine_Pow",
+"refine_abs",
+"refine_atan2",
+"refine_im",
+"refine_matrixelement",
+"refine_re",
+"refine_sign"
+],
+"changed_names": [],
+"removed_args": [],
+"body_lines": []
+},
+"sympy/assumptions/refine.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"refine_abs#0"
+],
+"body_lines": [
+69
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [
+"_refine_reim",
+"handlers_dict",
+"refine",
+"refine_Pow",
+"refine_abs",
+"refine_atan2",
+"refine_im",
+"refine_matrixelement",
+"refine_re",
+"refine_sign"
+],
+"sc": {
+"A": {
+"failing": [
+"(reproduced)"
+],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.0264,
+"as_a": false
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.001,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 0.5345,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
 "as_a": false
 },
 "tdad": {
@@ -133659,37 +134182,37 @@
 {
 "bench": "B1b",
 "project": "sphinx-doc__sphinx",
-"id": "sphinx-doc__sphinx-11502"
-},
-{
-"bench": "B1b",
-"project": "pytest-dev__pytest",
-"id": "pytest-dev__pytest-11125"
-},
-{
-"bench": "B1",
-"project": "sympy",
-"id": "155ebb1e55809340e320dd892d5d7378d61f77e4"
+"id": "sphinx-doc__sphinx-11316"
 },
 {
 "bench": "B1b",
 "project": "pylint-dev__pylint",
-"id": "pylint-dev__pylint-4812"
+"id": "pylint-dev__pylint-5231"
+},
+{
+"bench": "B1",
+"project": "sympy",
+"id": "09f466791138546881871bdeee2c352d03f7abba"
+},
+{
+"bench": "B1b",
+"project": "pylint-dev__pylint",
+"id": "pylint-dev__pylint-4661"
 },
 {
 "bench": "B1",
 "project": "xarray",
-"id": "30743945538ca2d276fc28eb221afa7bcb03978a"
+"id": "28a6b63a0c8b154440c6f91fde8898e26b602892"
 },
 {
 "bench": "B1b",
 "project": "pydata__xarray",
-"id": "pydata__xarray-7120"
+"id": "pydata__xarray-7101"
 },
 {
 "bench": "B1b",
-"project": "pytest-dev__pytest",
-"id": "pytest-dev__pytest-11143"
+"project": "pylint-dev__pylint",
+"id": "pylint-dev__pylint-8898"
 },
 {
 "bench": "B1",
@@ -133714,7 +134237,7 @@
 {
 "bench": "B1",
 "project": "sqlglot",
-"id": "af9915fa4cc1f20fcae8b09058be5b96b2cbc8b0"
+"id": "a7fcf9e07f53ee47d330466675c9614deb5c5d60"
 },
 {
 "bench": "B1",
@@ -133724,7 +134247,7 @@
 {
 "bench": "B1",
 "project": "sympy",
-"id": "2149e26627dfc25d883616a9b7b4a9dd30e6dc3d"
+"id": "1b4e606898d8f3e005740e61149c186b004e5544"
 },
 {
 "bench": "B1",
