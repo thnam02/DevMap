@@ -62,6 +62,19 @@ def tm_from_run(raw, entry=None):
     return lambda f: f in seen
 
 
+def b3_missed_visible(r, t):
+    """(user, 2026-12-09) A B3 case, tool t: its missed failing tests under the visible rule, from the tool's
+    `missed_visible`, when the case's collection failure is not session-level (a session-level failure is scored in the
+    row's `b3` summary already: session_visible). None when the row's stored `b3` summary is the score (made from
+    `missed`, which is the same as the visible rule wherever no test file fails to import or collect)."""
+    A = r.get("A") or {}
+    s = (r.get("b3") or {}).get(t) or {}
+    v = (A.get("tools") or {}).get(t) or {}
+    if A.get("failing") and r.get("collect_failure") != "session" and "missed_visible" in v and "shows_error" not in s:
+        return list(v["missed_visible"])
+    return None
+
+
 def file_seen(tool, f, raw, tm=None):
     """True when the tool's own run of its selection shows file f's error, False when it does not, None when the
     stored data cannot tell (the entry is then scored as before)."""
