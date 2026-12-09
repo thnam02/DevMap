@@ -70,7 +70,9 @@ Per pair, the plain run at the parent (offline for every project but networkx). 
 | Project | Network | Ok pairs | Failing at the parent | Files failing to collect | Skipped at set-up (outside) | Skipped in the body (inside) | xfail (inside) |
 |---|---|---|---|---|---|---|---|
 | networkx | online | 50 | 0.0 (0-0) | 0.0 (0-0) | not recorded per pair; the probe's offline run at the newest qualifying commit skipped 1116 (phase not known) | not recorded | not recorded |
-| boto3 | NETNS | 14 | 89.0 (89-89) | 0.0 (0-0) | not recorded per pair; the probe's offline run at the newest qualifying commit skipped 23 (phase not known) | not recorded | not recorded |
+| boto3 | NETNS | 50 | 89.0 (89-89) | 0.0 (0-0) | not recorded per pair; the probe's offline run at the newest qualifying commit skipped 23 (phase not known) | not recorded | not recorded |
+| packaging | NETNS2 | 50 | 0.0 (0-0) | 0.0 (0-0) | 1.0 (1-1) | 2.0 (2-2) | 0.0 (0-0) |
+| urllib3 | NETNS2 | 39 | 1 (0-2) | 0 (0-0) | 573 (555-576) | 35 (33-35) | 2 (2-2) |
 
 ### Pooled over the held-out projects, with and without fsspec
 
@@ -78,112 +80,228 @@ Every pair of every held-out project together, per scenario and tool. fsspec fai
 
 Each table is given three ways (2026-12-07, user):
 - **all pairs**, as above;
-- **without the pairs whose code does not change**: a pair is dropped when, by the rule of "What the held-out commits change" (`commit_changes.json`), none of its files is real source. Dropped: boto3 49 of 50 (48 with version bump, changelog; 1 with CI/build config (238d6ecf8284); 14 of them have a row now); networkx 5 of 50 (1 with docs, CI/build config (141985b49f66); 2 with version bump (b69beb2c4f6e, fee1ebc14f48); 1 with version bump, changelog, docs (49ca2290b80c); 1 with version bump, changelog (4106c33b2ad8); 5 of them have a row now). Projects not classified there (packaging, urllib3, s3transfer, fsspec) keep every pair;
+- **without the pairs whose code does not change**: a pair is dropped when, by the rule of "What the held-out commits change" (`commit_changes.json`), none of its files is real source. Dropped: boto3 49 of 50 (48 with version bump, changelog; 1 with CI/build config (238d6ecf8284); 49 of them have a row now); networkx 5 of 50 (1 with docs, CI/build config (141985b49f66); 2 with version bump (b69beb2c4f6e, fee1ebc14f48); 1 with version bump, changelog, docs (49ca2290b80c); 1 with version bump, changelog (4106c33b2ad8); 5 of them have a row now). Projects not classified there (packaging, urllib3, s3transfer, fsspec) keep every pair;
 - **docstring/comment-only pairs**: only the pairs whose real-source files all change docstrings or comments only (the module's AST without docstrings is the same), networkx 15. These pairs are in the first two variants too.
 
 #### Scenario S (behaviour change)
 
 All pairs:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all held-out projects | run_all | 2 | 64 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| all held-out projects | proviso | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 98.0 | 0 | 0.6 / 3.3*, 0 > 100% |
-| all held-out projects | traditional | 2 | 64 | 0/1 | 0/1 | 0.3 | 0.6 | 60.4 | 25 | 0.6 / 39.5*†, 0 > 100% |
-| all held-out projects | testmon | 2 | 64 | 0/1 | 0/1 | 0.1 | 0.0 | 92.8 | 0 | 3.2 / 27.1*, 2 > 100% |
-| all held-out projects | namerts | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 99.0 | 0 | 4.5 / 5.8*, 1 > 100% |
-| all held-out projects | tdad | 2 | 64 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.8*, 0 > 100% |
-| all held-out projects | ekstap | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 60.9 | 0 | 4.4 / 41.8*, 25 > 100% |
-| without fsspec | run_all | 2 | 64 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| without fsspec | proviso | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 98.0 | 0 | 0.6 / 3.3*, 0 > 100% |
-| without fsspec | traditional | 2 | 64 | 0/1 | 0/1 | 0.3 | 0.6 | 60.4 | 25 | 0.6 / 39.5*†, 0 > 100% |
-| without fsspec | testmon | 2 | 64 | 0/1 | 0/1 | 0.1 | 0.0 | 92.8 | 0 | 3.2 / 27.1*, 2 > 100% |
-| without fsspec | namerts | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 99.0 | 0 | 4.5 / 5.8*, 1 > 100% |
-| without fsspec | tdad | 2 | 64 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.8*, 0 > 100% |
-| without fsspec | ekstap | 2 | 64 | 0/1 | 0/1 | 0.0 | 0.0 | 60.9 | 0 | 4.4 / 41.8*, 25 > 100% |
+| all held-out projects | run_all | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 4 | 189 | 0/7 | 0/52 | 0.0 | 0.0 / 9.0 | 89.2 | 2 | 1.1 / 22.8*, 6 > 100% |
+| all held-out projects | traditional | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 55.3 | 43.6 | 98 | 100.0 / 55.3*†, 0 > 100% |
+| all held-out projects | testmon | 4 | 189 | 1/7 | 2/52 | 4.9 | 12.1 / 35.0 | 82.5 | 0 | 66.0 / 81.7*, 32 > 100% |
+| all held-out projects | namerts | 4 | 189 | 0/7 | 0/52 | 0.0 | 0.0 / 13.7 | 90.5 | 0 | 7.0 / 22.8*, 8 > 100% |
+| all held-out projects | tdad | 4 | 189 | 7/7 | 52/52 | 0.0 | 0.0 / 1.4 | 96.9 | 0 | 1.2 / 3.7*, 0 > 100% |
+| all held-out projects | ekstap | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 70.3 | 29.7 | 0 | 100.2 / 77.1*, 129 > 100% |
+| without fsspec | run_all | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 4 | 189 | 0/7 | 0/52 | 0.0 | 0.0 / 9.0 | 89.2 | 2 | 1.1 / 22.8*, 6 > 100% |
+| without fsspec | traditional | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 55.3 | 43.6 | 98 | 100.0 / 55.3*†, 0 > 100% |
+| without fsspec | testmon | 4 | 189 | 1/7 | 2/52 | 4.9 | 12.1 / 35.0 | 82.5 | 0 | 66.0 / 81.7*, 32 > 100% |
+| without fsspec | namerts | 4 | 189 | 0/7 | 0/52 | 0.0 | 0.0 / 13.7 | 90.5 | 0 | 7.0 / 22.8*, 8 > 100% |
+| without fsspec | tdad | 4 | 189 | 7/7 | 52/52 | 0.0 | 0.0 / 1.4 | 96.9 | 0 | 1.2 / 3.7*, 0 > 100% |
+| without fsspec | ekstap | 4 | 189 | 0/7 | 0/52 | 100.0 | 100.0 / 70.3 | 29.7 | 0 | 100.2 / 77.1*, 129 > 100% |
 
 Without the pairs whose code does not change:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all held-out projects | run_all | 1 | 45 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| all held-out projects | proviso | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 97.1 | 0 | 0.6 / 4.6*, 0 > 100% |
-| all held-out projects | traditional | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 83.7 | 7 | 0.0 / 16.1*†, 0 > 100% |
-| all held-out projects | testmon | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 94.6 | 0 | 2.9 / 9.1*, 2 > 100% |
-| all held-out projects | namerts | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 98.6 | 0 | 5.3 / 7.4*, 1 > 100% |
-| all held-out projects | tdad | 1 | 45 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.0*, 0 > 100% |
-| all held-out projects | ekstap | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 84.4 | 0 | 4.1 / 19.1*, 7 > 100% |
-| without fsspec | run_all | 1 | 45 | 0/1 | 0/1 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| without fsspec | proviso | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 97.1 | 0 | 0.6 / 4.6*, 0 > 100% |
-| without fsspec | traditional | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 83.7 | 7 | 0.0 / 16.1*†, 0 > 100% |
-| without fsspec | testmon | 1 | 45 | 0/1 | 0/1 | 0.1 | 0.0 | 94.6 | 0 | 2.9 / 9.1*, 2 > 100% |
-| without fsspec | namerts | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 98.6 | 0 | 5.3 / 7.4*, 1 > 100% |
-| without fsspec | tdad | 1 | 45 | 1/1 | 1/1 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.0*, 0 > 100% |
-| without fsspec | ekstap | 1 | 45 | 0/1 | 0/1 | 0.0 | 0.0 | 84.4 | 0 | 4.1 / 19.1*, 7 > 100% |
+| all held-out projects | run_all | 4 | 135 | 0/7 | 0/52 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 4 | 135 | 0/7 | 0/52 | 0.3 | 0.4 / 12.6 | 84.8 | 2 | 6.5 / 31.8*, 6 > 100% |
+| all held-out projects | traditional | 4 | 135 | 0/7 | 0/52 | 3.6 | 7.0 / 38.9 | 59.5 | 46 | 7.0 / 38.9*†, 0 > 100% |
+| all held-out projects | testmon | 4 | 135 | 1/7 | 2/52 | 1.0 | 3.1 / 15.8 | 80.9 | 0 | 20.8 / 81.0*, 32 > 100% |
+| all held-out projects | namerts | 4 | 135 | 0/7 | 0/52 | 0.2 | 0.1 / 19.2 | 86.8 | 0 | 23.3 / 31.6*, 8 > 100% |
+| all held-out projects | tdad | 4 | 135 | 7/7 | 52/52 | 0.1 | 0.0 / 1.9 | 95.6 | 0 | 2.6 / 5.1*, 0 > 100% |
+| all held-out projects | ekstap | 4 | 135 | 0/7 | 0/52 | 100.0 | 100.0 / 59.8 | 40.1 | 0 | 105.4 / 69.3*, 77 > 100% |
+| without fsspec | run_all | 4 | 135 | 0/7 | 0/52 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 4 | 135 | 0/7 | 0/52 | 0.3 | 0.4 / 12.6 | 84.8 | 2 | 6.5 / 31.8*, 6 > 100% |
+| without fsspec | traditional | 4 | 135 | 0/7 | 0/52 | 3.6 | 7.0 / 38.9 | 59.5 | 46 | 7.0 / 38.9*†, 0 > 100% |
+| without fsspec | testmon | 4 | 135 | 1/7 | 2/52 | 1.0 | 3.1 / 15.8 | 80.9 | 0 | 20.8 / 81.0*, 32 > 100% |
+| without fsspec | namerts | 4 | 135 | 0/7 | 0/52 | 0.2 | 0.1 / 19.2 | 86.8 | 0 | 23.3 / 31.6*, 8 > 100% |
+| without fsspec | tdad | 4 | 135 | 7/7 | 52/52 | 0.1 | 0.0 / 1.9 | 95.6 | 0 | 2.6 / 5.1*, 0 > 100% |
+| without fsspec | ekstap | 4 | 135 | 0/7 | 0/52 | 100.0 | 100.0 / 59.8 | 40.1 | 0 | 105.4 / 69.3*, 77 > 100% |
 
 Docstring/comment-only pairs only:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.8 | 0 | 0.5 / 1.8*, 0 > 100% |
-| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 86.4 | 2 | 0.0 / 13.3*†, 0 > 100% |
-| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 93.2 | 0 | 2.6 / 10.2*, 1 > 100% |
-| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 100.0 | 0 | 5.3 / 5.1*, 0 > 100% |
-| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
-| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 93.3 | 0 | 4.2 / 10.7*, 1 > 100% |
+| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 0.1 | 99.8 | 0 | 0.5 / 1.8*, 0 > 100% |
+| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 / 13.3 | 86.4 | 2 | 0.0 / 13.3*†, 0 > 100% |
+| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 / 6.7 | 93.2 | 0 | 2.6 / 10.2*, 1 > 100% |
+| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 0.0 | 100.0 | 0 | 5.3 / 5.1*, 0 > 100% |
+| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 0.3 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
+| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 6.7 | 93.3 | 0 | 4.2 / 10.7*, 1 > 100% |
 
 #### Scenario F (full commit)
 
 All pairs:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all held-out projects | run_all | 2 | 64 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| all held-out projects | proviso | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 96.4 | 0 | 0.7 / 5.1*, 1 > 100% |
-| all held-out projects | traditional | 2 | 64 | 0/0 | 0/0 | 0.4 | 1.1 | 58.9 | 25 | 1.1 / 41.2*†, 0 > 100% |
-| all held-out projects | testmon | 2 | 64 | 0/0 | 0/0 | 0.2 | 0.0 | 91.2 | 0 | 3.2 / 28.9*, 3 > 100% |
-| all held-out projects | namerts | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 98.8 | 0 | 5.4 / 6.4*, 1 > 100% |
-| all held-out projects | tdad | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.2*, 0 > 100% |
-| all held-out projects | ekstap | 2 | 64 | 0/0 | 0/0 | 0.3 | 0.0 | 59.3 | 0 | 4.8 / 43.8*, 26 > 100% |
-| without fsspec | run_all | 2 | 64 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| without fsspec | proviso | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 96.4 | 0 | 0.7 / 5.1*, 1 > 100% |
-| without fsspec | traditional | 2 | 64 | 0/0 | 0/0 | 0.4 | 1.1 | 58.9 | 25 | 1.1 / 41.2*†, 0 > 100% |
-| without fsspec | testmon | 2 | 64 | 0/0 | 0/0 | 0.2 | 0.0 | 91.2 | 0 | 3.2 / 28.9*, 3 > 100% |
-| without fsspec | namerts | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 98.8 | 0 | 5.4 / 6.4*, 1 > 100% |
-| without fsspec | tdad | 2 | 64 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 1.2*, 0 > 100% |
-| without fsspec | ekstap | 2 | 64 | 0/0 | 0/0 | 0.3 | 0.0 | 59.3 | 0 | 4.8 / 43.8*, 26 > 100% |
+| all held-out projects | run_all | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 10.7 | 87.8 | 2 | 1.6 / 24.5*, 8 > 100% |
+| all held-out projects | traditional | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 56.7 | 42.3 | 98 | 100.0 / 56.7*†, 0 > 100% |
+| all held-out projects | testmon | 4 | 189 | 0/0 | 0/0 | 10.1 | 13.4 / 37.1 | 80.7 | 0 | 67.2 / 84.4*, 36 > 100% |
+| all held-out projects | namerts | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 14.1 | 90.1 | 0 | 7.4 / 24.4*, 9 > 100% |
+| all held-out projects | tdad | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 3.2 | 95.6 | 0 | 1.3 / 5.9*, 0 > 100% |
+| all held-out projects | ekstap | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 71.5 | 28.5 | 0 | 100.2 / 79.0*, 129 > 100% |
+| without fsspec | run_all | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 10.7 | 87.8 | 2 | 1.6 / 24.5*, 8 > 100% |
+| without fsspec | traditional | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 56.7 | 42.3 | 98 | 100.0 / 56.7*†, 0 > 100% |
+| without fsspec | testmon | 4 | 189 | 0/0 | 0/0 | 10.1 | 13.4 / 37.1 | 80.7 | 0 | 67.2 / 84.4*, 36 > 100% |
+| without fsspec | namerts | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 14.1 | 90.1 | 0 | 7.4 / 24.4*, 9 > 100% |
+| without fsspec | tdad | 4 | 189 | 0/0 | 0/0 | 0.0 | 0.0 / 3.2 | 95.6 | 0 | 1.3 / 5.9*, 0 > 100% |
+| without fsspec | ekstap | 4 | 189 | 0/0 | 0/0 | 100.0 | 100.0 / 71.5 | 28.5 | 0 | 100.2 / 79.0*, 129 > 100% |
 
 Without the pairs whose code does not change:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all held-out projects | run_all | 1 | 45 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| all held-out projects | proviso | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 94.9 | 0 | 0.8 / 7.1*, 1 > 100% |
-| all held-out projects | traditional | 1 | 45 | 0/0 | 0/0 | 0.2 | 0.0 | 81.5 | 7 | 0.0 / 18.6*†, 0 > 100% |
-| all held-out projects | testmon | 1 | 45 | 0/0 | 0/0 | 0.1 | 0.0 | 92.3 | 0 | 2.9 / 11.7*, 3 > 100% |
-| all held-out projects | namerts | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 98.3 | 0 | 5.5 / 8.3*, 1 > 100% |
-| all held-out projects | tdad | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 99.6 | 0 | 0.3 / 1.6*, 0 > 100% |
-| all held-out projects | ekstap | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 82.1 | 0 | 4.6 / 21.9*, 8 > 100% |
-| without fsspec | run_all | 1 | 45 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| without fsspec | proviso | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 94.9 | 0 | 0.8 / 7.1*, 1 > 100% |
-| without fsspec | traditional | 1 | 45 | 0/0 | 0/0 | 0.2 | 0.0 | 81.5 | 7 | 0.0 / 18.6*†, 0 > 100% |
-| without fsspec | testmon | 1 | 45 | 0/0 | 0/0 | 0.1 | 0.0 | 92.3 | 0 | 2.9 / 11.7*, 3 > 100% |
-| without fsspec | namerts | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 98.3 | 0 | 5.5 / 8.3*, 1 > 100% |
-| without fsspec | tdad | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 99.6 | 0 | 0.3 / 1.6*, 0 > 100% |
-| without fsspec | ekstap | 1 | 45 | 0/0 | 0/0 | 0.0 | 0.0 | 82.1 | 0 | 4.6 / 21.9*, 8 > 100% |
+| all held-out projects | run_all | 4 | 135 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| all held-out projects | proviso | 4 | 135 | 0/0 | 0/0 | 1.4 | 1.9 / 14.9 | 83.0 | 2 | 9.1 / 34.3*, 8 > 100% |
+| all held-out projects | traditional | 4 | 135 | 0/0 | 0/0 | 8.5 | 9.5 / 40.8 | 57.8 | 46 | 9.5 / 40.8*†, 0 > 100% |
+| all held-out projects | testmon | 4 | 135 | 0/0 | 0/0 | 2.4 | 5.7 / 18.9 | 78.4 | 0 | 23.6 / 84.8*, 36 > 100% |
+| all held-out projects | namerts | 4 | 135 | 0/0 | 0/0 | 3.6 | 5.0 / 19.8 | 86.2 | 0 | 25.0 / 33.9*, 9 > 100% |
+| all held-out projects | tdad | 4 | 135 | 0/0 | 0/0 | 0.4 | 0.3 / 4.4 | 93.8 | 0 | 5.1 / 8.2*, 0 > 100% |
+| all held-out projects | ekstap | 4 | 135 | 0/0 | 0/0 | 100.0 | 100.0 / 61.6 | 38.4 | 0 | 105.2 / 71.9*, 77 > 100% |
+| without fsspec | run_all | 4 | 135 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| without fsspec | proviso | 4 | 135 | 0/0 | 0/0 | 1.4 | 1.9 / 14.9 | 83.0 | 2 | 9.1 / 34.3*, 8 > 100% |
+| without fsspec | traditional | 4 | 135 | 0/0 | 0/0 | 8.5 | 9.5 / 40.8 | 57.8 | 46 | 9.5 / 40.8*†, 0 > 100% |
+| without fsspec | testmon | 4 | 135 | 0/0 | 0/0 | 2.4 | 5.7 / 18.9 | 78.4 | 0 | 23.6 / 84.8*, 36 > 100% |
+| without fsspec | namerts | 4 | 135 | 0/0 | 0/0 | 3.6 | 5.0 / 19.8 | 86.2 | 0 | 25.0 / 33.9*, 9 > 100% |
+| without fsspec | tdad | 4 | 135 | 0/0 | 0/0 | 0.4 | 0.3 / 4.4 | 93.8 | 0 | 5.1 / 8.2*, 0 > 100% |
+| without fsspec | ekstap | 4 | 135 | 0/0 | 0/0 | 100.0 | 100.0 / 61.6 | 38.4 | 0 | 105.2 / 71.9*, 77 > 100% |
 
 Docstring/comment-only pairs only:
 
-| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | Median % tests | % time (median / mean) | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 93.1 | 0 | 0.6 / 8.5*, 1 > 100% |
-| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 79.7 | 2 | 0.0 / 20.0*†, 0 > 100% |
-| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 | 86.6 | 0 | 2.6 / 17.4*, 2 > 100% |
-| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.9 | 0 | 5.5 / 5.8*, 0 > 100% |
-| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
-| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 | 86.7 | 0 | 4.6 / 17.6*, 2 > 100% |
+| docstring/comment-only pairs | run_all | 1 | 15 | 0/0 | 0/0 | 100.0 | 100.0 / 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| docstring/comment-only pairs | proviso | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 6.8 | 93.1 | 0 | 0.6 / 8.5*, 1 > 100% |
+| docstring/comment-only pairs | traditional | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 / 20.0 | 79.7 | 2 | 0.0 / 20.0*†, 0 > 100% |
+| docstring/comment-only pairs | testmon | 1 | 15 | 0/0 | 0/0 | 0.1 | 0.0 / 13.3 | 86.6 | 0 | 2.6 / 17.4*, 2 > 100% |
+| docstring/comment-only pairs | namerts | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 0.0 | 99.9 | 0 | 5.5 / 5.8*, 0 > 100% |
+| docstring/comment-only pairs | tdad | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 0.3 | 99.7 | 0 | 0.3 / 0.6*, 0 > 100% |
+| docstring/comment-only pairs | ekstap | 1 | 15 | 0/0 | 0/0 | 0.0 | 0.0 / 13.3 | 86.7 | 0 | 4.6 / 17.6*, 2 > 100% |
+
+### Per project: misses and test time, in seconds and as a share of the full suite
+
+Per held-out project and scenario. Test time is the selected tests' own time in the plain run at the parent (row `test_s`); the share is that time over the full suite's time on the same commit (row `time_share`), so projects with short and long suites can be compared. Median and mean are over the commits where the tool ran. A miss is a commit where a breaking test was not selected.
+
+#### networkx, scenario S (behaviour change)
+
+50 commits, 1 breaking (1 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/1 | 50.97 / 51.01 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/1 | 0.0 / 1.35 | 0.0 / 2.4 |
+| traditional rule | 50 | 0 | 0/1 | 0.01 / 11.39 | 0.0 / 22.5 |
+| testmon | 50 | 0 | 0/1 | 0.0 / 2.68 | 0.0 / 5.1 |
+| NameRTS | 50 | 0 | 0/1 | 0.0 / 1.16 | 0.0 / 1.9 |
+| TDAD | 50 | 1 | 1/1 | 0.0 / 0.35 | 0.0 / 0.7 |
+| EkstaP | 50 | 0 | 0/1 | 0.0 / 10.98 | 0.0 / 22.0 |
+
+#### networkx, scenario F (full commit)
+
+50 commits, 0 breaking (0 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/0 | 50.97 / 51.01 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/0 | 0.0 / 2.51 | 0.0 / 4.6 |
+| traditional rule | 50 | 0 | 0/0 | 0.01 / 12.52 | 0.0 / 24.7 |
+| testmon | 50 | 0 | 0/0 | 0.0 / 3.82 | 0.0 / 7.2 |
+| NameRTS | 50 | 0 | 0/0 | 0.0 / 1.4 | 0.0 / 2.4 |
+| TDAD | 50 | 0 | 0/0 | 0.0 / 0.61 | 0.0 / 1.2 |
+| EkstaP | 50 | 0 | 0/0 | 0.0 / 12.18 | 0.0 / 24.3 |
+
+#### boto3, scenario S (behaviour change)
+
+50 commits, 0 breaking (0 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/0 | 542.15 / 545.27 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/0 | 0.0 / 12.27 | 0.0 / 2.0 |
+| traditional rule | 50 | 0 | 0/0 | 542.15 / 534.57 | 100.0 / 98.0 |
+| testmon | 50 | 0 | 0/0 | 504.04 / 488.08 | 93.2 / 89.7 |
+| NameRTS | 50 | 0 | 0/0 | 0.0 / 11.65 | 0.0 / 1.9 |
+| TDAD | 50 | 0 | 0/0 | 0.0 / 11.98 | 0.0 / 2.0 |
+| EkstaP | 50 | 0 | 0/0 | 542.15 / 534.57 | 100.0 / 98.0 |
+
+#### boto3, scenario F (full commit)
+
+50 commits, 0 breaking (0 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/0 | 542.15 / 545.27 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/0 | 0.0 / 12.27 | 0.0 / 2.0 |
+| traditional rule | 50 | 0 | 0/0 | 542.15 / 534.57 | 100.0 / 98.0 |
+| testmon | 50 | 0 | 0/0 | 504.04 / 488.08 | 93.2 / 89.7 |
+| NameRTS | 50 | 0 | 0/0 | 0.0 / 11.65 | 0.0 / 1.9 |
+| TDAD | 50 | 0 | 0/0 | 0.0 / 11.98 | 0.0 / 2.0 |
+| EkstaP | 50 | 0 | 0/0 | 542.15 / 534.57 | 100.0 / 98.0 |
+
+#### packaging, scenario S (behaviour change)
+
+50 commits, 4 breaking (29 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/29 | 5.59 / 5.86 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/29 | 0.43 / 0.71 | 7.2 / 12.3 |
+| traditional rule | 50 | 0 | 0/29 | 3.3 / 3.08 | 63.0 / 53.1 |
+| testmon | 50 | 1 | 2/29 | 0.51 / 0.81 | 9.3 / 14.0 |
+| NameRTS | 50 | 0 | 0/29 | 0.9 / 1.46 | 15.0 / 25.0 |
+| TDAD | 50 | 4 | 29/29 | 0.0 / 0.07 | 0.0 / 1.2 |
+| EkstaP | 50 | 0 | 0/29 | 5.44 / 4.72 | 100.0 / 81.5 |
+
+#### packaging, scenario F (full commit)
+
+50 commits, 0 breaking (0 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 50 | 0 | 0/0 | 5.59 / 5.86 | 100.0 / 100.0 |
+| ValueRTS | 50 | 0 | 0/0 | 0.54 / 0.9 | 9.6 / 15.2 |
+| traditional rule | 50 | 0 | 0/0 | 5.19 / 3.22 | 100.0 / 55.1 |
+| testmon | 50 | 0 | 0/0 | 0.58 / 1.03 | 10.1 / 17.5 |
+| NameRTS | 50 | 0 | 0/0 | 0.9 / 1.48 | 15.0 / 25.2 |
+| TDAD | 50 | 0 | 0/0 | 0.01 / 0.33 | 0.2 / 5.5 |
+| EkstaP | 50 | 0 | 0/0 | 5.44 / 4.74 | 100.0 / 81.8 |
+
+#### urllib3, scenario S (behaviour change)
+
+39 commits, 2 breaking (22 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 39 | 0 | 0/22 | 20.47 / 20.8 | 100.0 / 100.0 |
+| ValueRTS | 39 | 0 | 0/22 | 0.28 / 4.77 | 1.4 / 22.2 |
+| traditional rule | 39 | 0 | 0/22 | 10.23 / 9.53 | 49.7 / 45.4 |
+| testmon | 39 | 0 | 0/22 | 5.53 / 6.4 | 26.9 / 30.0 |
+| NameRTS | 39 | 0 | 0/22 | 5.64 / 6.31 | 26.5 / 29.4 |
+| TDAD | 39 | 2 | 22/22 | 0.1 / 0.35 | 0.5 / 1.7 |
+| EkstaP | 39 | 0 | 0/22 | 20.44 / 17.17 | 100.0 / 82.1 |
+
+#### urllib3, scenario F (full commit)
+
+39 commits, 0 breaking (0 failing tests).
+
+| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | % of full suite time (median / mean) |
+|---|---|---|---|---|---|
+| run all | 39 | 0 | 0/0 | 20.47 / 20.8 | 100.0 / 100.0 |
+| ValueRTS | 39 | 0 | 0/0 | 1.67 / 5.1 | 8.1 / 23.7 |
+| traditional rule | 39 | 0 | 0/0 | 10.25 / 9.81 | 50.7 / 46.7 |
+| testmon | 39 | 0 | 0/0 | 7.83 / 7.07 | 37.5 / 33.3 |
+| NameRTS | 39 | 0 | 0/0 | 5.65 / 6.57 | 27.4 / 30.7 |
+| TDAD | 39 | 0 | 0/0 | 0.36 / 0.91 | 1.7 / 4.4 |
+| EkstaP | 39 | 0 | 0/0 | 20.44 / 17.74 | 100.0 / 84.9 |
 
 ### What the held-out commits change
 
@@ -193,7 +311,7 @@ Rule: Each file changed between the pair's parent and its commit (git diff paren
 
 #### boto3
 
-14 of the 50 pairs have an ok result row so far (rows present when this report was generated).
+50 of the 50 pairs have an ok result row so far (rows present when this report was generated).
 
 | Pair | Subject | Files changed, by kind | Real source | run_all | proviso | traditional | testmon | namerts | tdad | ekstap |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -211,8 +329,44 @@ Rule: Each file changed between the pair's parent and its commit (git diff paren
 | af133c55518b | Merge branch 'release-1.44.4' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.4.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
 | 3755d3acd73d | Merge branch 'release-1.44.3' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.3.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
 | f87bd415809e | Merge branch 'release-1.44.2' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.2.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
+| 5f71de5799f7 | Merge branch 'release-1.44.1' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.1.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
+| 9b4cfdaff5ce | Merge branch 'release-1.44.0' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.44.0.json, CHANGELOG.rst) | no | 1,537 (46) 100.0% | 0 (0) 0% | 1,537 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,537 (52) 100.0% |
+| 024beed3da4a | Merge branch 'release-1.43.127' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 3 (.changes/1.43.127.json, .changes/next-release/bugfix-botocore-90193.json, CHANGELOG.rst) | no | 1,538 (47) 100.0% | 0 (0) 0% | 1,538 (47) 100.0% | 500 (7) 92.8% | 0 (0) 0% | 0 (0) 0% | 1,538 (52) 100.0% |
+| cad6fc247902 | Skip DynamoDB docstring customizations when botocore lack... | real source 2 (boto3/docs/utils.py, boto3/dynamodb/transform.py); changelog 1 (.changes/next-release/bugfix-botocore-90193.json); tests 2 (tests/unit/docs/test_utils.py, tests/unit/dynamodb/test_transform.py) | yes | 1,534 (46) 100.0% | 1,534 (46) 100.0% | 1,534 (46) 100.0% | 68 (18) 9.7% | S 952 (8) 94.9%; F 956 (9) 94.9% | 504 (11) 97.6% | 1,534 (52) 100.0% |
+| ed37b7307d34 | Merge branch 'release-1.43.126' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.126.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.6% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 6b6c175381a9 | Merge branch 'release-1.43.125' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.125.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.5% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 6b03fe3f848c | Merge branch 'release-1.43.124' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.124.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 92.5% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 8497462b46b6 | Merge branch 'release-1.43.123' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.123.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 92.7% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| f0464ef1e875 | Merge branch 'release-1.43.122' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.122.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 807ecf82324a | Merge branch 'release-1.43.121' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.121.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.3% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 117bf30473f7 | Merge branch 'release-1.43.120' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.120.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 3fa3f507d591 | Merge branch 'release-1.43.119' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.119.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.4% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| c0c0756bdd51 | Merge branch 'release-1.43.118' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.118.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 92.8% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| ea1363487385 | Merge branch 'release-1.43.117' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.117.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.4% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| fd4bd17d9501 | Merge branch 'release-1.43.116' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.116.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 92.9% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| ca7458bacab4 | Merge branch 'release-1.43.115' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.115.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.9% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 899bd858c111 | Merge branch 'release-1.43.114' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.114.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 3abaa49c8b7c | Merge branch 'release-1.43.113' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.113.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| f5581ba376ab | Merge branch 'release-1.43.112' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.112.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.6% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 3557491c6c13 | Merge branch 'release-1.43.111' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.111.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.4% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 9b19947c3cfc | Merge branch 'release-1.43.110' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.110.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.4% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 1a2fc5c27d88 | Merge branch 'release-1.43.109' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.109.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.8% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 97c94267beac | Merge branch 'release-1.43.108' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.108.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 65340debb639 | Merge branch 'release-1.43.107' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.107.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| fac0859a5381 | Merge branch 'release-1.43.106' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.106.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.5% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 82c6dbe501e5 | Merge branch 'release-1.43.105' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.105.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.6% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| f2605d9b8bcc | Merge branch 'release-1.43.104' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.104.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.6% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 378d6705ec7c | Merge branch 'release-1.43.103' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.103.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.3% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 76d6266fbb63 | Merge branch 'release-1.43.102' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.102.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 931d5a231405 | Merge branch 'release-1.43.101' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.101.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 9506482f327a | Merge branch 'release-1.43.100' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.100.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 399bd00bf646 | Merge branch 'release-1.43.99' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.99.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.3% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 79f46cc4d591 | Merge branch 'release-1.43.98' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.98.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.3% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| fba1e41a696d | Merge branch 'release-1.43.97' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.97.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.1% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| bc6248938c18 | Merge branch 'release-1.43.96' into develop | version bump 3 (boto3/__init__.py, setup.cfg, setup.py); changelog 2 (.changes/1.43.96.json, CHANGELOG.rst) | no | 1,534 (46) 100.0% | 0 (0) 0% | 1,534 (46) 100.0% | 500 (7) 93.2% | 0 (0) 0% | 0 (0) 0% | 1,534 (52) 100.0% |
+| 238d6ecf8284 | Update PyPI package summary to add Boto3 (#4846) | CI/build config 1 (setup.py) | no | 1,534 (46) 100.0% | 0 (0) 0% | 0 (0) 0% | 0 (0) 0% | 0 (0) 0% | 0 (0) 0% | 0 (0) 0% |
 
-ValueRTS (proviso) selects nothing in S and F on the 14 version-bump pairs with a row: the only package code they change is `__version__` in boto3/__init__.py, and ValueRTS skips every module-level name that starts and ends with two underscores when it snapshots a module (`importstate.py` line 601), so a change to `__version__` is never a changed import-time value ([DUNDER_GAP.md](../DUNDER_GAP.md)). No test fails in S or F in any of these 14 pairs, so there is no failure to miss (they are all of boto3's 14 ok rows so far).
+ValueRTS (proviso) selects nothing in S and F on the 48 version-bump pairs with a row: the only package code they change is `__version__` in boto3/__init__.py, and ValueRTS skips every module-level name that starts and ends with two underscores when it snapshots a module (`importstate.py` line 601), so a change to `__version__` is never a changed import-time value ([DUNDER_GAP.md](../DUNDER_GAP.md)). No test fails in S or F in any of these 48 pairs, so there is no failure to miss.
 
 Of boto3's 50 pairs, 1 changes real source code (from the diffs alone).
 
@@ -232,10 +386,10 @@ Pairs with a row whose code does not change: in how many each tool selected at l
 
 | Pairs | Scenario | run_all | proviso | traditional | testmon | namerts | tdad | ekstap |
 |---|---|---|---|---|---|---|---|---|
-| no real source (14) | S | 14/14, 100.0% | 0/14, 0.0% | 14/14, 100.0% | 14/14, 93.2% | 0/14, 0.0% | 0/14, 0.0% | 14/14, 100.0% |
-| no real source (14) | F | 14/14, 100.0% | 0/14, 0.0% | 14/14, 100.0% | 14/14, 93.2% | 0/14, 0.0% | 0/14, 0.0% | 14/14, 100.0% |
+| no real source (49) | S | 49/49, 100.0% | 0/49, 0.0% | 48/49, 100.0% | 48/49, 93.2% | 0/49, 0.0% | 0/49, 0.0% | 48/49, 100.0% |
+| no real source (49) | F | 49/49, 100.0% | 0/49, 0.0% | 48/49, 100.0% | 48/49, 93.2% | 0/49, 0.0% | 0/49, 0.0% | 48/49, 100.0% |
 
-The rows' own count of changed source .py files (F changed_src_py) is above zero in 14 pairs where this rule finds no real source (8367ea93808b, 1ed03968e753, c810942ef93d, 52040c72bf13, a0eb97d2bd10, b0ef46593f83, ...; there boto3/__init__.py changes only its version line), and zero in 0 where it finds some.
+The rows' own count of changed source .py files (F changed_src_py) is above zero in 48 pairs where this rule finds no real source (8367ea93808b, 1ed03968e753, c810942ef93d, 52040c72bf13, a0eb97d2bd10, b0ef46593f83, ...; there boto3/__init__.py changes only its version line), and zero in 0 where it finds some.
 
 #### networkx
 
@@ -324,37 +478,37 @@ The rows' own count of changed source .py files (F changed_src_py) is above zero
 
 ### boto3
 
-Proviso: proviso-v2.5.1 (14 pairs).
+Proviso: proviso-v2.5.1 (50 pairs).
 
-Pairs: 14 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['2bdb613e47ffed87'].
+Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['2bdb613e47ffed87'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-#### Scenario S (behaviour change): 14 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+#### Scenario S (behaviour change): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.2 / 100.2*, 14 > 100% |
-| namerts (provisional) | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.2 / 0.2*, 0 > 100% |
-| proviso | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.1 / 0.1*, 0 > 100% |
-| run_all | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.0 / 0.0*, 0 > 100% |
-| testmon | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1037.0 | 32.5 | 93.2 | 84.8 | 0 | 93.4 / 93.4*, 0 > 100% |
-| traditional | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 14 | 100.0 / 100.0*†, 0 > 100% |
+| ekstap (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 2.0 | 0 | 100.2 / 98.2*, 49 > 100% |
+| namerts (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1534.0 | 0.0 | 0.0 | 99.7 | 0 | 0.2 / 2.1*, 0 > 100% |
+| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 1534.0 | 0.0 | 0.0 | 98.0 | 1 | 0.1 / 2.1*, 1 > 100% |
+| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1534.0 | 0.0 | 0.0 | 99.5 | 0 | 0.0 / 2.0*, 0 > 100% |
+| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1034.0 | 32.6 | 93.2 | 84.6 | 0 | 93.4 / 89.9*, 0 > 100% |
+| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 2.0 | 49 | 100.0 / 98.0*†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
-#### Scenario F (full commit): 14 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+#### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.2 / 100.2*, 14 > 100% |
-| namerts (provisional) | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.2 / 0.2*, 0 > 100% |
-| proviso | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.1 / 0.0*, 0 > 100% |
-| run_all | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1537.0 | 0.0 | 0.0 | 100.0 | 0 | 0.0 / 0.0*, 0 > 100% |
-| testmon | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 1037.0 | 32.5 | 93.2 | 84.8 | 0 | 93.4 / 93.4*, 0 > 100% |
-| traditional | 14 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/14 | 0.0 | 100.0 | 100.0 | 0.0 | 14 | 100.0 / 100.0*†, 0 > 100% |
+| ekstap (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 2.0 | 0 | 100.2 / 98.2*, 49 > 100% |
+| namerts (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1534.0 | 0.0 | 0.0 | 99.7 | 0 | 0.2 / 2.1*, 0 > 100% |
+| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 1534.0 | 0.0 | 0.0 | 98.0 | 1 | 0.1 / 2.1*, 1 > 100% |
+| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1534.0 | 0.0 | 0.0 | 99.5 | 0 | 0.0 / 2.0*, 0 > 100% |
+| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 1034.0 | 32.6 | 93.2 | 84.6 | 0 | 93.4 / 89.9*, 0 > 100% |
+| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 2.0 | 49 | 100.0 / 98.0*†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
@@ -362,7 +516,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 567.5 | 556.0 | 1.6 / 0.3 | 683.0 | 593.8 | 0.3 |
+| 548.8 | 512.3 | 1.4 / 0.3 | 653.8 | 560.4 | 0.3 |
 
 ### networkx
 
@@ -405,6 +559,90 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
 | 66.2 | 96.4 | 0.4 / 0.3 | 229.2 | 107.2 | 1.5 |
+
+### packaging
+
+Proviso: proviso-v2.5.1 (50 pairs).
+
+Pairs: 50 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['dafe89ec35beaf16'].
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+#### Scenario S (behaviour change): 50 pairs, 4 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 50 | 0/4 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 0.0 | 100.0 | 100.0 | 18.4 | 0 | 118.2 / 99.4*, 39 > 100% |
+| namerts (provisional) | 50 | 0/4 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 47/50 | 205.5 | 9.1 | 15.0 | 81.0 | 0 | 39.3 / 48.3*, 7 > 100% |
+| proviso | 50 | 0/4 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 47/50 | 1643.5 | 3.3 | 7.2 | 81.0 | 0 | 24.3 / 61.8*, 4 > 100% |
+| run_all | 50 | 0/4 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 50 | 4/4 | 29/29 | 4 / 29 | 4 / 29 | 4 / 29 | 17/50 | 33498.0 | 0.0 | 0.0 | 96.4 | 0 | 9.4 / 8.7*, 0 > 100% |
+| testmon | 50 | 1/4 | 2/29 | 1 / 2 | 0 / 0 | 0 / 0 | 48/50 | 2298.0 | 2.4 | 9.3 | 77.2 | 0 | 164.2 / 181.8*, 30 > 100% |
+| traditional | 50 | 0/4 | 0/29 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 56.8 | 63.0 | 42.4 | 25 | 63.0 / 53.1*†, 0 > 100% |
+
+*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
+
+#### Scenario F (full commit): 50 pairs, 0 break a test; flaky failures dropped 0, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 0.0 | 100.0 | 100.0 | 18.1 | 0 | 118.8 / 101.7*, 39 > 100% |
+| namerts (provisional) | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/50 | 412.0 | 9.1 | 15.0 | 80.3 | 0 | 42.5 / 52.5*, 8 > 100% |
+| proviso | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/50 | 1643.5 | 3.9 | 9.6 | 78.4 | 0 | 25.7 / 64.9*, 5 > 100% |
+| run_all | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 18/50 | 34049.0 | 0.1 | 0.2 | 93.6 | 0 | 11.0 / 14.3*, 0 > 100% |
+| testmon | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/50 | 2298.0 | 4.0 | 10.1 | 75.1 | 0 | 168.4 / 187.1*, 32 > 100% |
+| traditional | 50 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/50 | 0.0 | 100.0 | 100.0 | 40.2 | 25 | 100.0 / 55.1*†, 0 > 100% |
+
+*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
+
+#### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 36.2 | 108.6 | 1.1 / 1.0 | 291.0 | 46.7 | 1.8 |
+
+### urllib3
+
+Proviso: proviso-v2.5.1 (39 pairs).
+
+Pairs: 39 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['e15b5eb662255b94'].
+
+Recorder stalls (recwatch): 1; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+#### Scenario S (behaviour change): 39 pairs, 2 break a test; flaky failures dropped 8, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 38/39 | 0 | 100.0 | 100.0 | 17.9 | 0 | 105.8 / 87.7*, 30 > 100% |
+| namerts (provisional) | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 25/39 | 1 | 17.7 | 26.5 | 80.6 | 0 | 34.2 / 36.6*, 0 > 100% |
+| proviso | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 38/39 | 0 | 1.4 | 1.4 | 77.8 | 1 | 3.9 / 23.1*, 1 > 100% |
+| run_all | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 39/39 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 39 | 2/2 | 22/22 | 2 / 22 | 2 / 22 | 2 / 22 | 13/39 | 410 | 6.1 | 0.5 | 90.5 | 0 | 1.7 / 2.9*, 0 > 100% |
+| testmon | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 36/39 | 0 | 11.2 | 26.9 | 70.3 | 0 | 33.4 / 36.7*, 0 > 100% |
+| traditional | 39 | 0/2 | 0/22 | 0 / 0 | 0 / 0 | 0 / 0 | 39/39 | 0 | 18.4 | 49.7 | 55.2 | 13 | 49.7 / 45.4*†, 0 > 100% |
+
+*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
+
+#### Scenario F (full commit): 39 pairs, 0 break a test; flaky failures dropped 7, flaky at parent 0
+
+| Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Visible rule (pairs / tests) | Visible, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 38/39 | 0 | 100.0 | 100.0 | 15.1 | 0 | 106.4 / 90.5*, 29 > 100% |
+| namerts (provisional) | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 26/39 | 1 | 18.5 | 27.4 | 79.7 | 0 | 35.2 / 38.0*, 0 > 100% |
+| proviso | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 38/39 | 0 | 9.4 | 8.1 | 77.2 | 1 | 9.1 / 24.7*, 1 > 100% |
+| run_all | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 39/39 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 13/39 | 310 | 11.6 | 1.7 | 88.0 | 0 | 3.0 / 5.6*, 0 > 100% |
+| testmon | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 36/39 | 0 | 25.7 | 37.5 | 67.0 | 0 | 36.6 / 40.0*, 1 > 100% |
+| traditional | 39 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 39/39 | 0 | 29.0 | 50.7 | 54.5 | 13 | 50.7 / 46.7*†, 0 > 100% |
+
+*(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
+
+#### Overhead (seconds, median over ok pairs)
+
+| Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
+|---|---|---|---|---|---|
+| 48.7 | 31.7 | 0.1 / 0.1 | 52.9 | 910.9 | 0.7 |
 
 ### End-to-end column
 
