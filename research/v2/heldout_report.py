@@ -56,6 +56,16 @@ TOOLS = ["run_all", "proviso", "traditional", "testmon", "namerts", "tdad", "eks
 SELECTION = os.path.join(RES, "selection.json")
 CHANGES = os.path.join(RES, "commit_changes.json")
 CHANGE_PROJECTS = ["boto3", "networkx"]
+# (user, 2026-12-09) main scoring: the visible rule (missed_visible), the original rule (missed) beside it
+SCORING = ("**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or "
+           "collect counts as caught when the tool's own run of its selection shows the error; results/SCORING_VISIBLE.md); "
+           "the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown "
+           "beside it. An entry without `missed_visible` is scored by `missed`.")
+
+
+def _mv(e):
+    """missed under the visible rule; the original rule's list where the entry has no visible-rule field"""
+    return e["missed_visible"] if "missed_visible" in e else e.get("missed") or []
 KINDS = ["real source", "real source (docstrings/comments only)", "version bump", "changelog", "generated data",
          "tests", "docs", "CI/build config", "other"]
 
@@ -179,9 +189,9 @@ def _change_groups():
 
 def _pooled_table(E2E, rows, sc, sets, keep):
     lines = ["| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | "
-             "Median % tests | % time (median / mean) | Mean TestR | Full suite | "
+             "Original rule (pairs / tests) | Median % tests | % time (median / mean) | Mean TestR | Full suite | "
              "End-to-end % (median / mean, pairs > 100%) |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for label, ns in sets:
         have = [(n, r) for n in ns for r in rows[n] if sc in r and not r[sc].get("timeout") and keep(n, r)]
         tools = [t for t in TOOLS if any(t in r[sc].get("tools", {}) for _, r in have)]
@@ -196,8 +206,9 @@ def _pooled_table(E2E, rows, sc, sets, keep):
                    if E2E else "-")
             lines.append(
                 f"| {label} | {t} | {len({n for n, _ in rr})} | {len(rr)} | "
-                f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
-                f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                f"{sum(bool(_mv(g(r))) for r in bb)}/{len(bb)} | "
+                f"{sum(len(_mv(g(r))) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
+                f"{sum(bool(g(r)['missed']) for r in bb)} / {sum(len(g(r)['missed']) for r in bb)} | "
                 f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for _, r in rr)} | "
                 f"{_med(100 * g(r)['time_share'] for _, r in rr)} / "
                 f"{round(100 * statistics.mean(g(r)['time_share'] for _, r in rr), 1)} | "
@@ -220,7 +231,8 @@ def time_section(b1, names):
              "Per held-out project and scenario. Test time is the selected tests' own time in the plain run at the "
              "parent (row `test_s`); the share is that time over the full suite's time on the same commit (row "
              "`time_share`), so projects with short and long suites can be compared. Median and mean are over the "
-             "commits where the tool ran. A miss is a commit where a breaking test was not selected.", ""]
+             "commits where the tool ran. A miss is a commit where a failing test is missed under the visible rule (the "
+             "original rule beside it).", ""]
     for n in [x for x in ORDER if x in names] + [x for x in names if x not in ORDER]:
         rows = [r for r in b1.rows(n, any_version=True).values() if r.get("status") == "ok"]
         if not rows:
@@ -231,8 +243,8 @@ def time_section(b1, names):
             lines += [f"### {n}, scenario {sc} ({'behaviour change' if sc == 'S' else 'full commit'})", "",
                       f"{len(have)} commits, {len(brk)} breaking ({sum(len(r[sc]['failing']) for r in brk)} failing "
                       "tests).", "",
-                      "| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | "
-                      "% of full suite time (median / mean) |", "|---|---|---|---|---|---|"]
+                      "| Tool | Commits | Commits with a miss | Failing tests missed | Original rule (commits / tests) | "
+                      "Test time s (median / mean) | % of full suite time (median / mean) |", "|---|---|---|---|---|---|---|"]
             for t in TOOLS:
                 rr = [r for r in have if t in r[sc]["tools"] and "error" not in r[sc]["tools"][t]
                       and not r[sc]["tools"][t].get("did_not_run")]
@@ -242,9 +254,11 @@ def time_section(b1, names):
                 ts = [g(r)["test_s"] or 0 for r in rr]
                 sh = [100 * (g(r)["time_share"] or 0) for r in rr]
                 lines.append(
-                    f"| {TOOL_NAMES.get(t, t)} | {len(rr)} | {sum(bool(g(r)['missed']) for r in rr if r[sc]['failing'])} "
-                    f"| {sum(len(g(r)['missed']) for r in rr if r[sc]['failing'])}/"
+                    f"| {TOOL_NAMES.get(t, t)} | {len(rr)} | {sum(bool(_mv(g(r))) for r in rr if r[sc]['failing'])} "
+                    f"| {sum(len(_mv(g(r))) for r in rr if r[sc]['failing'])}/"
                     f"{sum(len(r[sc]['failing']) for r in rr if r[sc]['failing'])} | "
+                    f"{sum(bool(g(r)['missed']) for r in rr if r[sc]['failing'])} / "
+                    f"{sum(len(g(r)['missed']) for r in rr if r[sc]['failing'])} | "
                     f"{round(statistics.median(ts), 2)} / {round(statistics.mean(ts), 2)} | "
                     f"{round(statistics.median(sh), 1)} / {round(statistics.mean(sh), 1)} |")
             lines.append("")
@@ -564,9 +578,13 @@ def main():
             "report tables (`research/v2/b1.py report`). Every held-out row so far ran beside B1 sqlalchemy and B1 "
             "xarray (timing_note_beside), so its times, the end-to-end column included, are provisional.")
     open(os.path.join(OUT, "report.md"), "w").write(   # one folder deeper than HELDOUT_REPORT.md
-        f"{title}\n\n{lead}\n{body.rstrip().replace('](../DUNDER_GAP.md)', '](../../DUNDER_GAP.md)')}\n")
+        f"{title}\n\n{SCORING}\n\n{lead}\n{body.rstrip().replace('](../DUNDER_GAP.md)', '](../../DUNDER_GAP.md)')}\n")
     rep = open(REPORT).read()
     head = rep.split(RESULTS_MARK)[0].rstrip()
+    hl = [x for x in head.split("\n") if not x.startswith("**Scoring:**")]   # the rule line, once, after the title
+    while len(hl) > 2 and hl[1] == "" and hl[2] == "":
+        hl.pop(1)
+    head = "\n".join(hl[:1] + ["", SCORING] + hl[1:])
     shifted = body.replace("\n### ", "\n#### ").replace("\n## ", "\n### ")
     open(REPORT + ".new", "w").write(f"{head}\n\n{RESULTS_MARK}\n\n## Results so far\n\n{lead}\n{shifted.rstrip()}\n")
     os.replace(REPORT + ".new", REPORT)
