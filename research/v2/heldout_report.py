@@ -27,7 +27,11 @@ report itself needs no git:
 It reads the project's clone (<PROVISO_WORK>/heldout/<project>/repo) only through a bare repository of its own in a
 temporary folder whose objects/info/alternates points at the clone's object store, with GIT_NO_LAZY_FETCH=1: nothing
 is written to the clone (no checkout, status, fetch or gc), and a blob the partial clone lacks is reported missing,
-not fetched. The frozen list (selection.json) is read, not changed."""
+not fetched. The frozen list (selection.json) is read, not changed.
+
+(2026-12-09, user) Test time also as a share of the full suite per commit (median and mean), since the suites are
+short and seconds alone are hard to compare across projects: a per-project section (commits, breaking commits, commits
+with a miss per tool, test time in seconds and as a share), and the pooled tables' % time as median / mean."""
 from __future__ import annotations
 
 import ast
@@ -175,7 +179,8 @@ def _change_groups():
 
 def _pooled_table(E2E, rows, sc, sets, keep):
     lines = ["| Set | Tool | Projects | Pairs | Breaking pairs with a missed failure | Failing tests missed | "
-             "Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |",
+             "Median % tests | % time (median / mean) | Mean TestR | Full suite | "
+             "End-to-end % (median / mean, pairs > 100%) |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for label, ns in sets:
         have = [(n, r) for n in ns for r in rows[n] if sc in r and not r[sc].get("timeout") and keep(n, r)]
@@ -194,10 +199,56 @@ def _pooled_table(E2E, rows, sc, sets, keep):
                 f"{sum(bool(g(r)['missed']) for r in bb)}/{len(bb)} | "
                 f"{sum(len(g(r)['missed']) for r in bb)}/{sum(len(r[sc]['failing']) for r in bb)} | "
                 f"{_med(100 * g(r)['selected'] / max(1, r['universe']) for _, r in rr)} | "
-                f"{_med(100 * g(r)['time_share'] for _, r in rr)} | "
+                f"{_med(100 * g(r)['time_share'] for _, r in rr)} / "
+                f"{round(100 * statistics.mean(g(r)['time_share'] for _, r in rr), 1)} | "
                 f"{round(100 * statistics.mean(g(r)['testr'] for _, r in rr), 1)} | "
                 f"{sum(bool(g(r).get('full')) for _, r in rr)} | {e2e} |")
     return (lines if len(lines) > 2 else ["No pairs with a row in this set yet."]) + [""]
+
+
+# ---- per project: misses and test time, in seconds and as a share of the full suite (2026-12-09, user) -------------
+
+TOOL_NAMES = {"run_all": "run all", "proviso": "ValueRTS", "traditional": "traditional rule", "testmon": "testmon",
+              "namerts": "NameRTS", "ekstap": "EkstaP", "tdad": "TDAD"}
+
+
+def time_section(b1, names):
+    """Per project and scenario: commits, breaking commits, and per tool the commits with a missed failure and the
+    selected tests' time, in seconds and as a share of the full suite's time on the same commit (row time_share: the
+    selected tests' time over run_all's, in the plain run at the parent), each as median and mean over the commits."""
+    lines = ["## Per project: misses and test time, in seconds and as a share of the full suite", "",
+             "Per held-out project and scenario. Test time is the selected tests' own time in the plain run at the "
+             "parent (row `test_s`); the share is that time over the full suite's time on the same commit (row "
+             "`time_share`), so projects with short and long suites can be compared. Median and mean are over the "
+             "commits where the tool ran. A miss is a commit where a breaking test was not selected.", ""]
+    for n in [x for x in ORDER if x in names] + [x for x in names if x not in ORDER]:
+        rows = [r for r in b1.rows(n, any_version=True).values() if r.get("status") == "ok"]
+        if not rows:
+            continue
+        for sc in ("S", "F"):
+            have = [r for r in rows if sc in r and r[sc].get("tools") and not r[sc].get("timeout")]
+            brk = [r for r in have if r[sc]["failing"]]
+            lines += [f"### {n}, scenario {sc} ({'behaviour change' if sc == 'S' else 'full commit'})", "",
+                      f"{len(have)} commits, {len(brk)} breaking ({sum(len(r[sc]['failing']) for r in brk)} failing "
+                      "tests).", "",
+                      "| Tool | Commits | Commits with a miss | Failing tests missed | Test time s (median / mean) | "
+                      "% of full suite time (median / mean) |", "|---|---|---|---|---|---|"]
+            for t in TOOLS:
+                rr = [r for r in have if t in r[sc]["tools"] and "error" not in r[sc]["tools"][t]
+                      and not r[sc]["tools"][t].get("did_not_run")]
+                if not rr:
+                    continue
+                g = lambda r: r[sc]["tools"][t]
+                ts = [g(r)["test_s"] or 0 for r in rr]
+                sh = [100 * (g(r)["time_share"] or 0) for r in rr]
+                lines.append(
+                    f"| {TOOL_NAMES.get(t, t)} | {len(rr)} | {sum(bool(g(r)['missed']) for r in rr if r[sc]['failing'])} "
+                    f"| {sum(len(g(r)['missed']) for r in rr if r[sc]['failing'])}/"
+                    f"{sum(len(r[sc]['failing']) for r in rr if r[sc]['failing'])} | "
+                    f"{round(statistics.median(ts), 2)} / {round(statistics.mean(ts), 2)} | "
+                    f"{round(statistics.median(sh), 1)} / {round(statistics.mean(sh), 1)} |")
+            lines.append("")
+    return lines
 
 
 # ---- what the held-out commits change (2026-12-07, user) ----------------------------------------------------------
@@ -505,7 +556,8 @@ def main():
     if cut >= 0:   # keep the column's note, drop B1's adjustments section after it
         nxt = body.find("\n## ", cut + 5)
         body = body[:nxt] if nxt >= 0 else body
-    extra = "\n".join(outside_section(b1, names) + pooled_section(b1, names) + changes_section(b1, names))
+    extra = "\n".join(outside_section(b1, names) + pooled_section(b1, names) + time_section(b1, names)
+                      + changes_section(b1, names))
     body = "\n\n" + extra + body
     title = "# Held-out projects: per-tool results (B1 protocol, Proviso v2.5.1)"
     lead = ("Generated by `research/v2/heldout_report.py` from `results/heldout/b1/<project>/rows.w*.jsonl` with B1's "
