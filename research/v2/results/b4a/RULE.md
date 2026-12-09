@@ -321,3 +321,22 @@ classes, Extraction and addenda A1-A6 are unchanged.
   - `collect_failure: "files"` means some test files fail to collect.
   - Both are reported, and a case B3 has not run is "not known".
 - The shares are given over all cases and by how the session ended.
+
+### A6.1 amended, 2026-12-09 (before the store was listed): log artifacts removed population-wide
+Written 2026-12-09, at the user's request, before the listing ran and before any session or listing of the scan was
+seen. It replaces the bullet "Log artifacts removed" of A6.1. Nothing else in A6 changes.
+- **Log artifacts removed.** Every regressing patch of the population that is a SWE-bench log artifact is left out of
+  both groups, and counted. B3's 36 sampled cases are no longer the only ones removed.
+- **The test is the one used before** (`swe_install_edits.py population`, 2026-12-06, results/swe/
+  INSTALL_EDITS_POPULATION.md; per patch: results/swe/install_edits_sphinx.json, `artifact: true`). A patch is an
+  artifact when all three hold:
+  1. its recorded diff, as SWE-bench evaluated it, carries SWE-bench's own install-step hunk of sphinx's `tox.ini`
+     (the `-rA` line). Most such patches also carry the `setup.py` pin hunk, but that hunk is not required: only the
+     `tox.ini` hunk changes the test log.
+  2. under SWE-bench's apply chain, `-rA` is taken out of `tox.ini`, so the log holds no per-test results.
+  3. its broken tests fit a log with no results: every pass-to-pass test of each broken test's file failed, so the
+     "broken" tests are whole files whose results the log parser could not read.
+- **Scope.** The test was applied to all 1,649 sphinx regressing patches. The patch texts are local, each checked
+  against its sha256 in results/swe/sphinx_patches.json, so nothing more is downloaded for it. No other repository's
+  published install step changes the test log, so no other repository has this artifact.
+- **The population** is the 6,912 regressing patches less these artifacts. The scan uses that number.
