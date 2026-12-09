@@ -9,8 +9,9 @@ Scored as the reported tables score (SCORING_VISIBLE.md, the reports):
            An entry without `missed_visible` (a row not annotated yet) is scored by `missed`, the original rule, and
            counted in the file. testmon's entries are the stored rows as corrected in place on 2026-12-05 (the dropped
            -m option, the 5 re-recorded pytest instances; superseded.jsonl keeps the old rows).
-  B3       the row's `b3` summary, as results/b3/report.md (a tool whose own run crashed on a session-level collection
-           failure shows the error: not a miss).
+  B3       the visible rule, as results/b3/report.md (2026-12-09): a file-level failure from the tool's
+           `missed_visible` (visible.b3_missed_visible); a session-level one from the row's `b3` summary (a tool whose
+           own run crashed on the collection failure shows the error: not a miss).
 ValueRTS: the v2.5.1 result wherever there is one: the ValueRTS-only redo on v2.5.1 (valuerts-v2.5.1/rows.jsonl, same
 failing tests) where it exists, else the row's own entry when the row was written by v2.5.1; elsewhere the stored row's
 version, listed in the file (B1 sympy: v2.3; B1b: the instances without a redo row). The other tools: the stored rows.
@@ -19,10 +20,14 @@ every ok pair, the scenario not timed out; B3: reproduced cases of included inst
 A tool ran on an entry when its result has no `error` and no `did_not_run` (B3: when the row's `b3` summary has it).
 """
 import collections
+import sys as _sys
 import glob
 import json
 import os
 import re
+
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import visible as V  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -166,7 +171,8 @@ def b3_entries():
         for t in TOOLS:
             if t in s and "all_broken_selected" in s[t]:
                 e["ran"][t] = True
-                e["missed"][t] = not s[t]["all_broken_selected"]
+                mv = V.b3_missed_visible(r, t)   # (2026-12-09) the visible rule for file-level failures too
+                e["missed"][t] = bool(mv) if mv is not None else not s[t]["all_broken_selected"]
             else:
                 e["ran"][t] = False
                 e["why"][t] = reason(((r.get("A") or {}).get("tools") or {}).get(t))
@@ -263,8 +269,10 @@ def main():
          "(`valuerts-v2.5.1/rows.jsonl`, same failing tests as the stored row) where it exists, else the row's own entry "
          "when v2.5.1 wrote the row. Where neither exists the stored row's version is used and named under each table "
          "(B1 sympy: v2.3; B1b: 6 pytest instances without a redo row). The other tools: the stored rows.",
-         "- B3: the row's `b3` summary, as results/b3/report.md (a tool whose own run crashed on a session-level "
-         "collection failure shows the error: not a miss). Every counted B3 row was written by v2.5.1.",
+         "- B3: the **visible rule**, as results/b3/report.md: a file-level failure from the tool's `missed_visible` "
+         "(the row's stored `b3` summary was made by the original rule), a session-level one from the row's `b3` "
+         "summary (a tool whose own run crashed on a session-level collection failure shows the error: not a miss). "
+         "Every counted B3 row was written by v2.5.1.",
          "- B1 sphinx TDAD: 7 breaking pairs (S) whose TDAD entry was `OSError(28, 'No space left on device')` (the "
          "disk was full when they ran) were rerun static on 2026-12-07 18:46Z (tdad_disk_rerun.py; index at P, cap 50, "
          "no test run) and their rows updated (S and F); sympy's TDAD stays \"did not complete\". TDAD's index is built "
