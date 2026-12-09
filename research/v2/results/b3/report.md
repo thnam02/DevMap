@@ -1,12 +1,12 @@
 # B3: agent regressions (Proviso v2.5.1)
 
-Rows: 310 of 449 cases. ok 302; reproduced 249, of which counted (inclusion rule) 197; not reproduced 53 (of which the suite timed out after the patch: 1, user 2026-12-09); not runnable 5; skip 0; error 1; harness (not results) 2; killed for memory (not results) 0. Reproduced through a collection failure: session 22, files 10.
+Rows: 317 of 449 cases. ok 309; reproduced 255, of which counted (inclusion rule) 203; not reproduced 54 (of which the suite timed out after the patch: 1, user 2026-12-09); not runnable 5; skip 0; error 1; harness (not results) 2; killed for memory (not results) 0. Reproduced through a collection failure: session 23, files 10.
 
 Inclusion rule (B1b's, per instance): an instance with more than 10% of its tests failing at the base, or a universe under 5 s, is excluded from the counted results and kept in the data, marked (`inclusion`). *Session*: the whole session fails to collect after the patch, so every universe test counts as failing; any tool that runs one test shows those, so the counted cases are also given without them. Every tool table is given three ways: counted cases; counted cases without session-level collection failures; every reproduced case that ran.
 
 **sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests left out, of those collected, at the first instance of each version (results/b3/measure_sympy/noslow_check.json): 1.8 158 of 10,132; 1.9 182 of 10,540; 1.10 180 of 10,651; 1.11 181 of 10,820; 1.12 188 of 11,061; 1.13 193 of 11,165.
 
-**Every tool on the same cases** (user, 2026-12-08): the three tables below keep only the cases where every tool has a result. Left out, by the tool with no result there: counted namerts 8 (8 cases); counted without session failures namerts 5; all that ran namerts 9; ekstap 1 (9 cases). The per-tool table after them gives each tool on every case where it ran.
+**Every tool on the same cases** (user, 2026-12-08): the three tables below keep only the cases where every tool has a result. Left out, by the tool with no result there: counted namerts 8; tdad 6 (14 cases); counted without session failures namerts 5; tdad 5; all that ran namerts 9; ekstap 1; tdad 6 (15 cases). The per-tool table after them gives each tool on every case where it ran.
 
 ## Counted cases (inclusion rule)
 
@@ -58,30 +58,30 @@ Every reproduced case, included or not, every tool with a result. Cases: 240. Or
 
 ## Broken tests selected, per tool, three ways
 
-Each cell: every broken test selected / at least one selected / none selected (no failure seen by the agent), of the cases where the tool ran. *Counted*: 197 cases; *Counted, without session failures*: 182 cases; *All that ran*: 249 cases.
+Each cell: every broken test selected / at least one selected / none selected (no failure seen by the agent), of the cases where the tool ran. *Counted*: 203 cases; *Counted, without session failures*: 187 cases; *All that ran*: 255 cases.
 
 | Tool | Counted | Counted, without session failures | All that ran |
 |---|---|---|---|
-| run_all | 197 / 197 / 0 of 197 | 182 / 182 / 0 of 182 | 249 / 249 / 0 of 249 |
-| proviso | 181 / 197 / 0 of 197 | 166 / 182 / 0 of 182 | 232 / 249 / 0 of 249 |
-| traditional | 185 / 197 / 0 of 197 | 170 / 182 / 0 of 182 | 236 / 249 / 0 of 249 |
-| testmon | 174 / 195 / 2 of 197 | 159 / 180 / 2 of 182 | 218 / 244 / 5 of 249 |
-| namerts | 155 / 179 / 10 of 189 | 148 / 172 / 5 of 177 | 191 / 223 / 17 of 240 |
-| ekstap | 194 / 196 / 1 of 197 | 179 / 181 / 1 of 182 | 244 / 247 / 1 of 248 |
+| run_all | 203 / 203 / 0 of 203 | 187 / 187 / 0 of 187 | 255 / 255 / 0 of 255 |
+| proviso | 187 / 203 / 0 of 203 | 171 / 187 / 0 of 187 | 238 / 255 / 0 of 255 |
+| traditional | 191 / 203 / 0 of 203 | 175 / 187 / 0 of 187 | 242 / 255 / 0 of 255 |
+| testmon | 179 / 201 / 2 of 203 | 163 / 185 / 2 of 187 | 223 / 250 / 5 of 255 |
+| namerts | 160 / 185 / 10 of 195 | 152 / 177 / 5 of 182 | 196 / 229 / 17 of 246 |
+| ekstap | 199 / 202 / 1 of 203 | 183 / 186 / 1 of 187 | 249 / 253 / 1 of 254 |
 | tdad | 40 / 118 / 79 of 197 | 25 / 103 / 79 of 182 | 50 / 143 / 106 of 249 |
 
 ## Notes
 
 - **Collection failures, when counted.** A test file that fails to import or collect after the patch counts as failing (file level); when the whole session fails to collect, every universe test counts as failing. Either counts as caused by the patch only when (a) the same collection succeeds at the base in the same environment (the instance's base run) and (b) the patched tree's collection fails again on a second attempt (for the session, the full run's own retry; for files, `pytest --collect-only` of those files). If it passes on the second attempt the case is run again. A patched run with no outcomes that is not a collection failure is status harness, with its last 50 lines, and not a result.
-- **Session-level stage.** Of 22 session-level cases: conftest 21, start-up 1. *start-up*: pytest stopped on an exception raised by the patched code before collecting any test (the project under test is pytest itself, or a plugin it loads); counted as a session-level collection failure.
-- **Scoring in session-level cases.** Every universe test counts as failing. A tool shows the error when its own run does: it selected at least one test (that run fails to collect), or its own selection run crashed on the same error. testmon's selection run collects the patched tree, so it crashes there ('no collection output'): scored as its run showing the error (22 case(s)); its share of tests and time is not known there and is left out of the medians. A tool that selects nothing misses every test (NameRTS in these cases).
+- **Session-level stage.** Of 23 session-level cases: conftest 22, start-up 1. *start-up*: pytest stopped on an exception raised by the patched code before collecting any test (the project under test is pytest itself, or a plugin it loads); counted as a session-level collection failure.
+- **Scoring in session-level cases.** Every universe test counts as failing. A tool shows the error when its own run does: it selected at least one test (that run fails to collect), or its own selection run crashed on the same error. testmon's selection run collects the patched tree, so it crashes there ('no collection output'): scored as its run showing the error (23 case(s)); its share of tests and time is not known there and is left out of the medians. A tool that selects nothing misses every test (NameRTS in these cases).
 - **pylint-dev__pylint-4398::test/20240728_sweagent_gpt4o: a hang.** A pytest run did not end within the 1800 s limit in step 'reruns (confirm, 3 after the patch and 3 at the base)' (1853.3 s; the full run took 52.0 s). Recorded as status error and not retried (user, 2026-12-06); its instance is excluded by the inclusion rule anyway.
 - **sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro: harness** (patched run produced no outcomes): the patched run gave no outcomes and is not a collection failure: not counted as a result (user, 2026-12-06)
 - **sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet: harness** (patched run produced no outcomes): the patched run gave no outcomes and is not a collection failure: not counted as a result (user, 2026-12-06)
 
 ## Collection failures by repository and by agent submission
 
-Over every reproduced case (249); *counted* = of an instance included by the inclusion rule. Collection failures: 32 (session 22, files 10).
+Over every reproduced case (255); *counted* = of an instance included by the inclusion rule. Collection failures: 33 (session 23, files 10).
 
 | Repository | Reproduced | Session | Files | Collection failures, counted |
 |---|---|---|---|---|
@@ -91,29 +91,31 @@ Over every reproduced case (249); *counted* = of an instance included by the inc
 | pylint-dev__pylint | 27 | 5 | 0 | 3 |
 | pytest-dev__pytest | 8 | 3 | 0 | 3 |
 | sphinx-doc__sphinx | 82 | 0 | 2 | 2 |
+| sympy__sympy | 6 | 1 | 0 | 1 |
 
 | Agent submission | Reproduced | Session | Files | Cases (stage; counted) |
 |---|---|---|---|---|
 | test/20240728_sweagent_gpt4o | 32 | 6 | 3 | pallets__flask-4642 (conftest); mwaskom__seaborn-3276 (files, counted); pydata__xarray-6386 (conftest, counted); pydata__xarray-6394 (conftest, counted); pylint-dev__pylint-6412 (conftest); pydata__xarray-7150 (conftest, counted); pydata__xarray-6798 (conftest, counted); pydata__xarray-7112 (files, counted); sphinx-doc__sphinx-11544 (files, counted) |
-| test/20240820_honeycomb | 32 | 3 | 0 | pytest-dev__pytest-8428 (conftest, counted); pylint-dev__pylint-4339 (conftest, counted); pydata__xarray-7391 (conftest, counted) |
+| test/20240820_honeycomb | 33 | 3 | 0 | pytest-dev__pytest-8428 (conftest, counted); pylint-dev__pylint-4339 (conftest, counted); pydata__xarray-7391 (conftest, counted) |
 | verified/20250726_mini-v1.0.0_gemini-2.0-flash | 3 | 2 | 1 | pydata__xarray-6721 (conftest, counted); pydata__xarray-7233 (files, counted); pydata__xarray-7229 (conftest, counted) |
-| lite/20250515_codartai | 4 | 2 | 0 | pallets__flask-5063 (conftest); pytest-dev__pytest-11143 (start-up, counted) |
+| lite/20250515_codartai | 5 | 2 | 0 | pallets__flask-5063 (conftest); pytest-dev__pytest-11143 (start-up, counted) |
 | test/20250227_sweagent-claude-3-7-20250219 | 13 | 1 | 1 | pallets__flask-4575 (conftest); pydata__xarray-4939 (files) |
-| lite/20240725_opendevin_codeact_v1.8_claude35sonnet | 2 | 0 | 1 | sphinx-doc__sphinx-10451 (files, counted) |
+| lite/20240725_opendevin_codeact_v1.8_claude35sonnet | 3 | 0 | 1 | sphinx-doc__sphinx-10451 (files, counted) |
 | lite/20240808_RepoGraph_gpt4o | 1 | 1 | 0 | pallets__flask-4992 (conftest) |
 | lite/20241016_IBM-SWE-1.0 | 1 | 1 | 0 | pytest-dev__pytest-11148 (conftest, counted) |
 | lite/20250207_aegis_o3mini | 1 | 1 | 0 | pallets__flask-4045 (conftest) |
-| test/20240620_sweagent_claude3.5sonnet | 19 | 1 | 0 | pylint-dev__pylint-4492 (conftest, counted) |
+| test/20240620_sweagent_claude3.5sonnet | 20 | 1 | 0 | pylint-dev__pylint-4492 (conftest, counted) |
 | test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 | 7 | 1 | 0 | pylint-dev__pylint-6059 (conftest) |
 | test/20250131_amazon-q-developer-agent-20241202-dev | 16 | 0 | 1 | pydata__xarray-4819 (files) |
 | verified/20240820_epam-ai-run-gpt-4o | 1 | 1 | 0 | pydata__xarray-6938 (conftest, counted) |
 | verified/20241125_enginelabs | 3 | 0 | 1 | pydata__xarray-6938 (files, counted) |
 | verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct | 2 | 0 | 1 | mwaskom__seaborn-3187 (files, counted) |
 | verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | 3 | 1 | 0 | pydata__xarray-7393 (conftest, counted) |
+| verified/20250725_sweagent_devstral_small_2507 | 2 | 1 | 0 | sympy__sympy-20916 (conftest, counted) |
 | verified/20250726_mini-v1.0.0_gemini-2.5-flash | 2 | 1 | 0 | pylint-dev__pylint-4970 (conftest, counted) |
 | verified/20250807_mini-v1.7.0_gpt-oss-120b | 3 | 0 | 1 | pydata__xarray-4966 (files) |
 
-18 of 79 submissions with a reproduced case have a collection failure; the other 61 have none. The most from one submission is 9 (test/20240728_sweagent_gpt4o).
+19 of 79 submissions with a reproduced case have a collection failure; the other 60 have none. The most from one submission is 9 (test/20240728_sweagent_gpt4o).
 
 ## Not reproduced
 
@@ -123,6 +125,7 @@ Over every reproduced case (249); *counted* = of an instance included by the inc
 - the patch breaks no test here (1 failing test(s) are new, outside the universe): 1
 - the patch breaks no test here (1 failing test(s) were flaky): 1
 - the suite timed out after the patch: 1
+- the patch does not apply here: agent patch does not apply: error: git diff heade: 1
 
 Of those that break no test here: SWE-bench log artifact 36, other 15.
 
@@ -132,14 +135,14 @@ No replacement cases are drawn: the 449 stay as sampled. *Artifact*: breaks no t
 
 | repository | sampled | artifacts | not reproduced, other | not runnable | reproduced (included) | skip/error/harness/killed | not yet run | reproduced / sampled | share of sample | share of reproduced |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sympy__sympy | 140 | 0 | 1 | 0 | 0 (0) | 0 | 139 | 0.0% | 31.2% | 0.0% |
-| sphinx-doc__sphinx | 130 | 36 | 10 | 0 | 82 (82) | 2 | 0 | 63.1% | 29.0% | 32.9% |
-| pydata__xarray | 95 | 0 | 2 | 0 | 93 (74) | 0 | 0 | 97.9% | 21.2% | 37.3% |
-| pylint-dev__pylint | 34 | 0 | 1 | 5 | 27 (18) | 1 | 0 | 79.4% | 7.6% | 10.8% |
-| mwaskom__seaborn | 31 | 0 | 0 | 0 | 31 (15) | 0 | 0 | 100.0% | 6.9% | 12.4% |
-| pytest-dev__pytest | 10 | 0 | 2 | 0 | 8 (8) | 0 | 0 | 80.0% | 2.2% | 3.2% |
-| pallets__flask | 9 | 0 | 1 | 0 | 8 (0) | 0 | 0 | 88.9% | 2.0% | 3.2% |
-| **all** | 449 | 36 | 17 | 5 | 249 (197) | 3 | 139 | 55.5% | 100% | 100% |
+| sympy__sympy | 140 | 0 | 2 | 0 | 6 (6) | 0 | 132 | 4.3% | 31.2% | 2.4% |
+| sphinx-doc__sphinx | 130 | 36 | 10 | 0 | 82 (82) | 2 | 0 | 63.1% | 29.0% | 32.2% |
+| pydata__xarray | 95 | 0 | 2 | 0 | 93 (74) | 0 | 0 | 97.9% | 21.2% | 36.5% |
+| pylint-dev__pylint | 34 | 0 | 1 | 5 | 27 (18) | 1 | 0 | 79.4% | 7.6% | 10.6% |
+| mwaskom__seaborn | 31 | 0 | 0 | 0 | 31 (15) | 0 | 0 | 100.0% | 6.9% | 12.2% |
+| pytest-dev__pytest | 10 | 0 | 2 | 0 | 8 (8) | 0 | 0 | 80.0% | 2.2% | 3.1% |
+| pallets__flask | 9 | 0 | 1 | 0 | 8 (0) | 0 | 0 | 88.9% | 2.0% | 3.1% |
+| **all** | 449 | 36 | 18 | 5 | 255 (203) | 3 | 132 | 56.8% | 100% | 100% |
 
 ## Inclusion per repository
 
@@ -147,17 +150,17 @@ Cases that ran (rows, any status), reproduced, reproduced but excluded by the in
 
 | repository | sampled | ran | reproduced | excluded: >10% failing at base | excluded: universe < 5 s | counted | not yet run, instance predicted included | forecast counted (95% interval) |
 |---|---|---|---|---|---|---|---|---|
-| sympy__sympy | 140 | 1 | 0 | 0 | 0 | 0 | 0 | not forecast (139 cases with no base data yet) |
+| sympy__sympy | 140 | 8 | 6 | 0 | 0 | 6 | 0 | not forecast (132 cases with no base data yet) |
 | sphinx-doc__sphinx | 130 | 130 | 82 | 0 | 0 | 82 | 0 | 82 (82-82) |
 | pydata__xarray | 95 | 95 | 93 | 19 | 0 | 74 | 0 | 74 (74-74) |
 | pylint-dev__pylint | 34 | 34 | 27 | 9 | 0 | 18 | 0 | 18 (18-18) |
 | mwaskom__seaborn | 31 | 31 | 31 | 16 | 0 | 15 | 0 | 15 (15-15) |
 | pytest-dev__pytest | 10 | 10 | 8 | 0 | 0 | 8 | 0 | 8 (8-8) |
 | pallets__flask | 9 | 9 | 8 | 8 | 8 | 0 | 0 | 0 (0-0) |
-| **all** | 449 | 310 | 249 | 52 | 8 | 197 | 0 | 197 (197-197) without the 139 unforecast |
+| **all** | 449 | 317 | 255 | 52 | 8 | 203 | 0 | 197 (197-197) without the 132 unforecast |
 
-Reproduction rate so far: 249 of 310 cases that ran (80%, 95% interval 76-84%). **Caveat:** 310 cases from 128 instances of 7 repositories; cases of one instance share its environment and inclusion, so the effective sample is nearer the number of instances, and the interval above is too narrow. sympy (140 cases) has no base data yet: if every sympy case were included it would add about 112 (106-118); if none, 0. A plain check, counted per case so far times the whole sample: 0.64 x 449 = 285.
+Reproduction rate so far: 255 of 317 cases that ran (80%, 95% interval 76-84%). **Caveat:** 317 cases from 132 instances of 7 repositories; cases of one instance share its environment and inclusion, so the effective sample is nearer the number of instances, and the interval above is too narrow. sympy (140 cases) has no base data yet: if every sympy case were included it would add about 113 (106-118); if none, 0. A plain check, counted per case so far times the whole sample: 0.64 x 449 = 288.
 
 ## sympy (fixed-order subset)
 
-sympy cases run: 1 of 140 (1 of 53 instances), in the fixed order of SYMPY_ORDER.json (the sample's stored, seeded order). No time cut-off so far.
+sympy cases run: 8 of 140 (5 of 53 instances), in the fixed order of SYMPY_ORDER.json (the sample's stored, seeded order). No time cut-off so far.
