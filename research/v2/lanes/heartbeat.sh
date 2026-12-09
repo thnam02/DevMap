@@ -79,10 +79,14 @@ EOF
   elif [ -f $HOME/proviso-work/v2/overnight/b3.stopped ]; then b3lane="stopped (overnight/b3.stopped)"
   else b3lane="not running"; fi
   b3rows=$(python3 - <<'EOF'
-import json, os
-p = os.path.expanduser("~/proviso-dev/research/v2/results/b3/rows.w0.jsonl")
-rs = [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
-print(f"{len(rs)} of 449 (ok {sum(r.get('status') == 'ok' for r in rs)}, reproduced {sum(bool(r.get('reproduced')) for r in rs)})")
+import json, os, glob
+# (2026-12-09) every worker's rows (rows.w0 and rows.w1), and the sympy phase apart; the count was rows.w0 only
+rs = [json.loads(l) for p in sorted(glob.glob(os.path.expanduser("~/proviso-dev/research/v2/results/b3/rows.w*.jsonl")))
+      for l in open(p) if l.strip()]
+sy = [r for r in rs if r.get("instance", "").startswith("sympy__")]
+print(f"{len(rs)} of 449 (ok {sum(r.get('status') == 'ok' for r in rs)}, reproduced {sum(bool(r.get('reproduced')) for r in rs)}); "
+      f"sympy {len(sy)} of 140 (reproduced {sum(bool(r.get('reproduced')) for r in sy)}, "
+      f"suite timed out after the patch {sum(r.get('not_reproduced_why') == 'the suite timed out after the patch' for r in sy)})")
 EOF
 )
   waiting=$(cd $DEV/research/v2 && timeout 120 python3 stallcheck.py 2>/dev/null) || waiting="waiting: check failed"
