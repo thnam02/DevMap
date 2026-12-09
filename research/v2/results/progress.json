@@ -82,10 +82,10 @@
  {
   "benchmark": "B1",
   "item": "sqlalchemy",
-  "done": 43,
+  "done": 44,
   "total": 50,
   "status": "running (v2.5.1) (2 skip)",
-  "hours_left": 6.5
+  "hours_left": 5.6
  },
  {
   "benchmark": "B1",
