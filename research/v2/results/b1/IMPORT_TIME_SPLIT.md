@@ -8,9 +8,9 @@ Scoring: the visible rule; ValueRTS at v2.5.1 wherever there is a v2.5.1 result 
 
 | Benchmark | Changes | import-time only | both | function body only | docstring/formatting only | no package source file | undecided |
 |---|---|---|---|---|---|---|---|
-| B1 pairs | 595 | 114 (19.2%) | 250 (42.0%) | 192 (32.3%) | 11 (1.8%) | 28 (4.7%) | 0 (0.0%) |
+| B1 pairs | 598 | 115 (19.2%) | 250 (41.8%) | 194 (32.4%) | 11 (1.8%) | 28 (4.7%) | 0 (0.0%) |
 | B1b instances | 159 | 9 (5.7%) | 69 (43.4%) | 81 (50.9%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
-| B3 cases | 201 | 5 (2.5%) | 88 (43.8%) | 100 (49.8%) | 0 (0.0%) | 0 (0.0%) | 8 (4.0%) |
+| B3 cases | 203 | 6 (3.0%) | 89 (43.8%) | 100 (49.3%) | 0 (0.0%) | 0 (0.0%) | 8 (3.9%) |
 
 Undecided: B3 8: a package file does not parse after the change (new side). `pylint-4970 20250726_mini-v1.0.0_gemini-2.5-flash` (pylint/checkers/similar.py); `seaborn-3187 20250720_mini-v0.0.0-Llama-4-Scout-17B-I` (seaborn/_core/scales.py); `sphinx-10673 20241120_artemis_agent` (sphinx/directives/other.py); `xarray-6938 20240820_epam-ai-run-gpt-4o` (xarray/core/dataset.py); `xarray-7393 20250720_mini-v0.0.0-gpt-4o-2024-11-20` (xarray/core/dataset.py); `xarray-7233 20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/rolling.py); `xarray-7229 20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/computation.py); `sphinx-10451 20240725_opendevin_codeact_v1.8_claude35` (sphinx/ext/autodoc/__init__.py).
 
@@ -34,11 +34,11 @@ Over the changes with a class (undecided ones left out, counted). Breaking: at l
 | pylint | 50 | 26 (52.0%) | 0 | 10 | 2 | 5 (50.0%) | 1 (50.0%) |
 | seaborn | 50 | 28 (56.0%) | 0 | 9 | 2 | 8 (88.9%) | 1 (50.0%) |
 | sphinx | 50 | 45 (90.0%) | 0 | 16 | 0 | 16 (100.0%) | 0 |
-| sqlalchemy | 40 | 26 (65.0%) | 0 | 4 | 0 | 4 (100.0%) | 0 |
+| sqlalchemy | 43 | 27 (62.8%) | 0 | 4 | 0 | 4 (100.0%) | 0 |
 | sqlglot | 52 | 41 (78.8%) | 0 | 15 | 0 | 14 (93.3%) | 0 |
 | sympy | 50 | 27 (54.0%) | 0 | 17 | 7 | 12 (70.6%) | 3 (42.9%) |
 | xarray | 50 | 20 (40.0%) | 0 | 3 | 1 | 2 (66.7%) | 1 (100.0%) |
-| **pooled** | 595 | 364 (61.2%) | 0 | 114 | 18 | 91 (79.8%) | 10 (55.6%) |
+| **pooled** | 598 | 365 (61.0%) | 0 | 114 | 18 | 91 (79.8%) | 10 (55.6%) |
 
 ### B1b (counted instances; scenario R, the reversed fix)
 
@@ -57,12 +57,12 @@ Per group: changes, breaking changes, and per tool the breaking changes where it
 
 ### B1, scenario S (behaviour change)
 
-Common set: **508** of the 594 classified changes with the scenario (95 of 114 breaking ones).
+Common set: **511** of the 597 classified changes with the scenario (95 of 114 breaking ones).
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 309 | 77 | 3 | 0 | 11 | 19 | 7 | 65 | 20.6 | 100.0 | 43.7 | 51.5 | 100.0 | 0.9 |
-| **pooled** | no | 199 | 18 | 0 | 0 | 0 | 1 | 0 | 13 | 9.7 | 24.6 | 6.0 | 13.0 | 100.0 | 0.2 |
+| **pooled** | yes | 310 | 77 | 3 | 0 | 11 | 19 | 7 | 65 | 20.4 | 100.0 | 44.2 | 52.5 | 100.0 | 0.9 |
+| **pooled** | no | 201 | 18 | 0 | 0 | 0 | 1 | 0 | 13 | 9.9 | 27.1 | 6.0 | 13.2 | 100.0 | 0.2 |
 | dask | yes | 17 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 70.3 | 100.0 | 76.1 | 85.6 | 100.0 | 0.6 |
 | dask | no | 31 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 11.6 | 11.6 | 3.7 | 23.8 | 100.0 | 0.3 |
 | datasette | yes | 34 | 5 | 0 | 0 | 0 | 0 | 0 | 3 | 92.0 | 100.0 | 98.0 | 89.4 | 100.0 | 1.4 |
@@ -79,8 +79,8 @@ Common set: **508** of the 594 classified changes with the scenario (95 of 114 b
 | seaborn | no | 22 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 7.4 | 7.4 | 7.4 | 24.9 | 100.0 | 0.6 |
 | sphinx | yes | 28 | 16 | 3 | 0 | 4 | 3 | 0 | 11 | 20.4 | 100.0 | 18.4 | 62.3 | 100.0 | 1.7 |
 | sphinx | no | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| sqlalchemy | yes | 16 | 3 | 0 | 0 | 0 | 1 | 0 | 3 | 2.3 | 100.0 | 15.9 | 0.3 | 100.0 | 0.0 |
-| sqlalchemy | no | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.9 | 2.1 | 0.1 | 0.1 | 100.0 | 0.0 |
+| sqlalchemy | yes | 17 | 3 | 0 | 0 | 0 | 1 | 0 | 3 | 2.0 | 100.0 | 20.2 | 0.4 | 100.0 | 0.0 |
+| sqlalchemy | no | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.0 | 2.6 | 0.2 | 0.1 | 100.0 | 0.0 |
 | sqlglot | yes | 41 | 14 | 0 | 0 | 1 | 1 | 0 | 12 | 79.7 | 100.0 | 96.1 | 99.2 | 100.0 | 1.4 |
 | sqlglot | no | 11 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1.8 | 68.1 | 0.7 | 0.0 | 100.0 | 1.4 |
 | xarray | yes | 20 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 33.3 | 100.0 | 82.9 | 39.3 | 100.0 | 0.2 |
@@ -88,12 +88,12 @@ Common set: **508** of the 594 classified changes with the scenario (95 of 114 b
 
 ### B1, scenario F (full commit)
 
-Common set: **508** of the 594 classified changes with the scenario (11 of 18 breaking ones).
+Common set: **511** of the 597 classified changes with the scenario (11 of 18 breaking ones).
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 309 | 7 | 0 | 0 | 2 | 1 | 1 | 5 | 26.8 | 100.0 | 49.5 | 53.4 | 100.0 | 2.0 |
-| **pooled** | no | 199 | 4 | 0 | 0 | 0 | 2 | 2 | 3 | 14.4 | 29.6 | 13.1 | 23.8 | 100.0 | 2.0 |
+| **pooled** | yes | 310 | 7 | 0 | 0 | 2 | 1 | 1 | 5 | 26.7 | 100.0 | 49.6 | 53.5 | 100.0 | 2.0 |
+| **pooled** | no | 201 | 4 | 0 | 0 | 0 | 2 | 2 | 3 | 14.4 | 30.5 | 13.0 | 24.7 | 100.0 | 1.8 |
 | dask | yes | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 70.8 | 100.0 | 77.7 | 85.6 | 100.0 | 1.4 |
 | dask | no | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13.9 | 14.4 | 5.1 | 34.5 | 100.0 | 1.1 |
 | datasette | yes | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 92.1 | 100.0 | 98.6 | 90.5 | 100.0 | 2.8 |
@@ -110,8 +110,8 @@ Common set: **508** of the 594 classified changes with the scenario (11 of 18 br
 | seaborn | no | 22 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13.1 | 13.1 | 13.1 | 24.9 | 100.0 | 7.2 |
 | sphinx | yes | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20.5 | 100.0 | 18.4 | 62.3 | 100.0 | 3.0 |
 | sphinx | no | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 53.8 | 52.6 | 52.6 | 52.6 | 100.0 | 8.4 |
-| sqlalchemy | yes | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.9 | 100.0 | 32.0 | 1.7 | 100.0 | 0.4 |
-| sqlalchemy | no | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.9 | 2.1 | 0.1 | 0.1 | 100.0 | 0.0 |
+| sqlalchemy | yes | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.0 | 100.0 | 43.7 | 1.7 | 100.0 | 0.1 |
+| sqlalchemy | no | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.0 | 2.6 | 0.2 | 0.3 | 100.0 | 0.0 |
 | sqlglot | yes | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 80.3 | 100.0 | 97.6 | 99.2 | 100.0 | 2.6 |
 | sqlglot | no | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.2 | 69.1 | 2.4 | 2.3 | 100.0 | 2.4 |
 | xarray | yes | 20 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 34.0 | 100.0 | 85.0 | 50.0 | 100.0 | 2.1 |
@@ -134,7 +134,7 @@ Common set: **118** of the 159 classified changes with the scenario (110 of 150 
 | xarray | yes | 13 | 12 | 0 | 0 | 0 | 0 | 0 | 10 | 94.0 | 100.0 | 94.7 | 70.4 | 100.0 | 0.5 |
 | xarray | no | 21 | 20 | 0 | 0 | 0 | 0 | 0 | 15 | 3.9 | 10.4 | 3.9 | 24.5 | 100.0 | 1.3 |
 
-ValueRTS's result: B1 F own v2.5.1 188; B1 F redo 356; B1 F stored 50; B1 S own v2.5.1 188; B1 S redo 356; B1 S stored 50; B1b R redo 153; B1b R stored 6.
+ValueRTS's result: B1 F own v2.5.1 191; B1 F redo 356; B1 F stored 50; B1 S own v2.5.1 191; B1 S redo 356; B1 S stored 50; B1b R redo 153; B1b R stored 6.
 
 Entries scored by the original rule (no `missed_visible` yet): B1 F ValueRTS 7; B1 F TDAD 7; B1 F testmon 7; B1 F traditional rule 7; B1 S ValueRTS 7; B1 S TDAD 7; B1 S testmon 7; B1 S traditional rule 7.
 
@@ -181,28 +181,28 @@ A change is counted once in every kind it has. Per kind: changes, breaking chang
 | Kind | Changes | Breaking | ValueRTS | traditional rule | testmon | NameRTS | EkstaP | TDAD |
 |---|---|---|---|---|---|---|---|---|
 | module-level table or constant | 67 | 18 | 2 | 0 | 4 | 7 | 1 | 16 |
-| class attribute | 85 | 22 | 1 | 0 | 5 | 9 | 6 | 21 |
+| class attribute | 86 | 22 | 1 | 0 | 5 | 9 | 6 | 21 |
 | decorator or default | 62 | 28 | 1 | 0 | 2 | 3 | 0 | 23 |
 | signature | 80 | 35 | 2 | 0 | 3 | 4 | 0 | 29 |
 | import | 136 | 41 | 3 | 0 | 5 | 9 | 1 | 34 |
 | removed or added name | 175 | 63 | 3 | 0 | 8 | 12 | 0 | 53 |
 | other | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 2 |
 
-309 changes in the group; 144 have a single kind (module-level table or constant 20, class attribute 47, decorator or default 6, signature 7, import 19, removed or added name 44, other 1), the others several.
+310 changes in the group; 145 have a single kind (module-level table or constant 20, class attribute 48, decorator or default 6, signature 7, import 19, removed or added name 44, other 1), the others several.
 
 ### B1, scenario F
 
 | Kind | Changes | Breaking | ValueRTS | traditional rule | testmon | NameRTS | EkstaP | TDAD |
 |---|---|---|---|---|---|---|---|---|
 | module-level table or constant | 66 | 2 | 0 | 0 | 1 | 0 | 0 | 1 |
-| class attribute | 85 | 2 | 0 | 0 | 1 | 1 | 1 | 2 |
+| class attribute | 86 | 2 | 0 | 0 | 1 | 1 | 1 | 2 |
 | decorator or default | 62 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | signature | 80 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | import | 137 | 3 | 0 | 0 | 0 | 0 | 0 | 2 |
 | removed or added name | 176 | 4 | 0 | 0 | 1 | 0 | 0 | 2 |
 | other | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-309 changes in the group; 143 have a single kind (module-level table or constant 19, class attribute 47, decorator or default 6, signature 7, import 19, removed or added name 44, other 1), the others several.
+310 changes in the group; 144 have a single kind (module-level table or constant 19, class attribute 48, decorator or default 6, signature 7, import 19, removed or added name 44, other 1), the others several.
 
 ### B1b, scenario R
 
@@ -220,18 +220,18 @@ A change is counted once in every kind it has. Per kind: changes, breaking chang
 
 ## 6. Checks
 
-**A reader's sheet**: `IMPORT_TIME_SAMPLE.csv`, 20 changes drawn with seed 20261212 from the 754 classified B1 pairs and B1b instances, each with its class, its kinds and a diff excerpt of the compared files (B1b: the reversal, old = fixed). Classes in the sheet: function body only 8, both 7, import-time only 3, docstring/formatting only 1, no package source file 1.
+**A reader's sheet**: `IMPORT_TIME_SAMPLE.csv`, 20 changes drawn with seed 20261212 from the 757 classified B1 pairs and B1b instances, each with its class, its kinds and a diff excerpt of the compared files (B1b: the reversal, old = fixed). Classes in the sheet: both 7, function body only 6, import-time only 5, docstring/formatting only 1, no package source file 1.
 
 **ValueRTS's snapshot against the rule.** A change counts as "snapshot found a changed value" when its ValueRTS entry (as scored above: B1 scenario S, B1b R) has `import_state_changed` > 0.
 
 | Benchmark | Rule: touches import-time code | Changes | Snapshot found a changed value | Snapshot found none | No snapshot field in the entry |
 |---|---|---|---|---|---|
-| B1 | yes | 363 | 236 | 127 | 0 |
-| B1 | no | 231 | 3 | 228 | 0 |
+| B1 | yes | 364 | 236 | 128 | 0 |
+| B1 | no | 233 | 3 | 230 | 0 |
 | B1b | yes | 78 | 60 | 18 | 0 |
 | B1b | no | 81 | 0 | 81 | 0 |
 
-Of the 145 changes the rule calls import-time where the snapshot found no changed value, 107 have only kinds that need not change a module-level value (removed or added name, import, signature, decorator or default); their kinds, a change counted once per kind: import 65, removed or added name 64, signature 57, decorator or default 33, module-level table or constant 22, class attribute 17, other 1. For comparison, of the 296 where it found one, 146 have only those kinds.
+Of the 146 changes the rule calls import-time where the snapshot found no changed value, 107 have only kinds that need not change a module-level value (removed or added name, import, signature, decorator or default); their kinds, a change counted once per kind: import 65, removed or added name 64, signature 57, decorator or default 33, module-level table or constant 22, class attribute 18, other 1. For comparison, of the 296 where it found one, 146 have only those kinds.
 
 Changes the rule calls not import-time where the snapshot found a changed value (reported, not changed): B1 dask `500bdadfba82` (function body only, 2 values; dask/_expr.py, dask/_task_spec.py, dask/array/_array_expr/_rechunk.py ...); B1 sqlglot `a6698b765b00` (function body only, 17 values; sqlglot/dialects/dialect.py); B1 sympy `363f2937d49f` (function body only, 1 values; sympy/core/evalf.py). In each, only function bodies change by the syntax trees, so the snapshot's changed values come from values built from those functions (ValueRTS's own comparison; not examined further here).
 
@@ -239,7 +239,7 @@ Changes the rule calls not import-time where the snapshot found a changed value 
 
 Every counted case breaks a test (scenario A, reproduced). Misses from each row's `b3` summary (a tool misses when not every broken test is selected); share of time from its `pct_time`.
 
-Classes: import-time only 5, both 88, function body only 100, undecided 8.
+Classes: import-time only 6, both 89, function body only 100, undecided 8.
 
 | Project | Changes | Touch import-time code | Undecided | Breaking (A) | Breaking that touch import-time code (A) |
 |---|---|---|---|---|---|
@@ -247,34 +247,34 @@ Classes: import-time only 5, both 88, function body only 100, undecided 8.
 | pytest | 8 | 4 (50.0%) | 0 | 8 | 4 (50.0%) |
 | seaborn | 15 | 7 (50.0%) | 1 | 14 | 7 (50.0%) |
 | sphinx | 82 | 40 (50.0%) | 2 | 80 | 40 (50.0%) |
-| sympy | 4 | 2 (50.0%) | 0 | 4 | 2 (50.0%) |
+| sympy | 6 | 4 (66.7%) | 0 | 6 | 4 (66.7%) |
 | xarray | 74 | 28 (40.0%) | 4 | 70 | 28 (40.0%) |
-| **pooled** | 201 | 93 (48.2%) | 8 | 193 | 93 (48.2%) |
+| **pooled** | 203 | 95 (48.7%) | 8 | 195 | 95 (48.7%) |
 
-Common set: **181** of 193 classified cases.
+Common set: **181** of 195 classified cases.
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 87 | 87 | 7 | 3 | 8 | 18 | 1 | 70 | 87.8 | 100.0 | 84.7 | 86.4 | 100.0 | 3.0 |
-| **pooled** | no | 94 | 94 | 9 | 9 | 10 | 8 | 0 | 78 | 18.2 | 28.9 | 27.7 | 52.9 | 100.0 | 2.9 |
+| **pooled** | yes | 87 | 87 | 7 | 3 | 4 | 18 | 1 | 70 | 87.8 | 100.0 | 84.7 | 86.4 | 100.0 | 3.0 |
+| **pooled** | no | 94 | 94 | 9 | 9 | 9 | 8 | 0 | 78 | 18.2 | 28.9 | 27.7 | 52.9 | 100.0 | 2.9 |
 | pylint | yes | 12 | 12 | 0 | 0 | 2 | 5 | 1 | 9 | 100.0 | 100.0 | 81.3 | 93.4 | 100.0 | 0.1 |
 | pylint | no | 5 | 5 | 0 | 0 | 0 | 1 | 0 | 5 | 76.3 | 76.3 | 4.1 | 4.3 | 100.0 | 0.1 |
 | seaborn | yes | 7 | 7 | 0 | 0 | 1 | 0 | 0 | 7 | 4.3 | 100.0 | 4.3 | 4.4 | 99.2 | 0.0 |
 | seaborn | no | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 4.2 | 4.2 | 4.2 | 4.3 | 99.2 | 0.2 |
-| sphinx | yes | 40 | 40 | 7 | 3 | 1 | 12 | 0 | 33 | 48.5 | 100.0 | 94.9 | 86.4 | 100.0 | 6.6 |
+| sphinx | yes | 40 | 40 | 7 | 3 | 0 | 12 | 0 | 33 | 48.5 | 100.0 | 94.9 | 86.4 | 100.0 | 6.6 |
 | sphinx | no | 40 | 40 | 9 | 9 | 9 | 7 | 0 | 30 | 25.7 | 29.1 | 30.7 | 48.9 | 100.0 | 5.1 |
-| xarray | yes | 28 | 28 | 0 | 0 | 4 | 1 | 0 | 21 | 82.1 | 100.0 | 88.2 | 56.4 | 100.0 | 1.2 |
-| xarray | no | 42 | 42 | 0 | 0 | 1 | 0 | 0 | 36 | 9.6 | 23.6 | 17.8 | 93.9 | 100.0 | 2.3 |
+| xarray | yes | 28 | 28 | 0 | 0 | 1 | 1 | 0 | 21 | 82.1 | 100.0 | 88.2 | 56.4 | 100.0 | 1.2 |
+| xarray | no | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 36 | 9.6 | 23.6 | 17.8 | 93.9 | 100.0 | 2.3 |
 
 Kinds:
 
 | Kind | Changes | Breaking | ValueRTS | traditional rule | testmon | NameRTS | EkstaP | TDAD |
 |---|---|---|---|---|---|---|---|---|
-| module-level table or constant | 14 | 14 | 0 | 0 | 3 | 5 | 0 | 9 |
+| module-level table or constant | 14 | 14 | 0 | 0 | 2 | 5 | 0 | 9 |
 | class attribute | 14 | 14 | 3 | 0 | 0 | 4 | 0 | 13 |
-| decorator or default | 20 | 20 | 1 | 1 | 3 | 1 | 0 | 19 |
-| signature | 33 | 33 | 2 | 2 | 4 | 7 | 0 | 29 |
-| import | 40 | 40 | 1 | 0 | 4 | 10 | 0 | 30 |
+| decorator or default | 20 | 20 | 1 | 1 | 1 | 1 | 0 | 19 |
+| signature | 33 | 33 | 2 | 2 | 2 | 7 | 0 | 29 |
+| import | 40 | 40 | 1 | 0 | 2 | 10 | 0 | 30 |
 | removed or added name | 42 | 42 | 4 | 1 | 2 | 10 | 1 | 34 |
 | other | 3 | 3 | 1 | 0 | 1 | 1 | 0 | 3 |
 
