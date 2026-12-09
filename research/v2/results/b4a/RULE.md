@@ -208,3 +208,82 @@ The report gives the figures before and after it.
   not in the old sheet, leaving out the three worked examples of READERS.md. The rows are shuffled (seed 20261211).
 - **Unclear cases.** They are not in the new sheet: the old sheet held every unclear case of the first extraction.
   Any unclear case that was not in it is listed in the report.
+
+## Addendum A6, 2026-12-09: the population scan (written before the store was listed for it)
+Written 2026-12-09, at the user's request, before any listing, download or classification for the scan. The five
+classes, their order, Extraction 1-5 and addenda A1-A5 are unchanged and are applied as written by the same code
+(`b4a.py`'s extraction). The 165-session study (REPORT.md) is kept as it is, as the reproduced core.
+
+### A6.1 The population
+- **Regressing patches.** Every row of `results/swe/regressions.jsonl` on the 8 pure-Python repositories (sympy,
+  sphinx, xarray, pytest, requests, pylint, seaborn, flask) whose `p2p_failed_genuine` list is not empty: a patch that
+  broke, on SWE-bench's own PASS_TO_PASS list, a test that another patch of the same instance left passing. This is
+  the introduction's population (6,912 of 42,116 scanned patches). The 169 rows whose broken tests no other patch left
+  passing are counted and not classified.
+- **One case** is one row: a (split, submission, instance). A submission entered in several splits gives one case per
+  split, as in B3; the report also gives the counts with each (submission, instance) once.
+- **Broken tests (B)** are the row's `p2p_failed_genuine`, the tests on SWE-bench's own lists, not B3's full-suite
+  ground truth. The report says so.
+- **Log artifacts removed.** The B3 cases that B3 marked `not_reproduced_sub: "SWE-bench log artifact"` (the listed
+  broken tests do not fail when the patch is applied) are left out of both groups, and counted.
+
+### A6.2 Which cases publish a session
+- The store is the public `swe-bench-submissions` bucket, read over HTTPS without credentials. For each submission
+  its `trajs/` prefix is listed, under `<split>/<submission>/trajs/` and `bash-only/<submission>/trajs/`, for the 8
+  repositories' instances. A refused or failed listing is recorded and not retried another way.
+- A case **publishes a session** if any file under that prefix is named for its instance (the instance id followed by
+  `.`, or a directory named for it).
+- A case has a session **in a format this rule reads** if one of those files ends in `.traj` or `.traj.json` (the
+  Inputs of this rule). Only those are downloaded and classified; the others are counted by format.
+- **Download gate.** The total size of the files to download is summed from the listing first. If it is over 20 GB,
+  nothing is downloaded and the scan stops with a report.
+
+### A6.3 Agents and frameworks
+"Agent" is the submission, as in A4. "Framework" is read from the submission name by a fixed keyword table in the scan
+script; the same framework with different models or versions is one framework, and a name no keyword matches is its
+own framework. The table and every submission's framework are given in the step-1 report, before any session is
+parsed.
+
+### A6.4 The comparison group
+- **Candidates.** For a regressing case with a session in a readable format (instance I, submission S, framework F):
+  the patches for I by another submission of framework F, among the submissions of the population, that publish a
+  session in a readable format and broke no test on SWE-bench's lists.
+- **"Broke no test on SWE-bench's lists"** means: the submission's own `report.json` for I is in the store
+  (`<split>/<submission>/logs/<I>/report.json`, or the same under `bash-only/`), it says the patch applied, it has
+  `tests_status`, and its PASS_TO_PASS `failure` list is empty. A (submission, I) in `regressions.jsonl` (raw, any
+  broken test) is never a candidate. A candidate whose report cannot be read is skipped and counted.
+- **Draw.** The regressing cases are put in an order shuffled with seed 20261213. Each in turn gets one candidate
+  drawn at random with the same random stream from its candidates not drawn before; a candidate that fails the report
+  check is skipped and the next one drawn. A regressing case with no candidate left has no match and is counted.
+  Each comparison case is used once.
+- **Classes.** A comparison case has no broken tests, so it is classified by the same rule with B empty. Its classes
+  are then "no test after the last edit", **"ran a repository test after the last edit"**, and unclear.
+  - "Ran a repository test after the last edit" means at least one test command (Extraction 3) after E. This is the
+    union of the last three main classes: "tested, none of the broken tests", "ran a broken test and saw it fail" and
+    "ran a broken test, outcome not visible". As in the main rule, a runner on only the agent's own test files counts.
+  - "No repository test" is its complement among classified cases, i.e. "no test after the last edit".
+  - The report also gives the stricter reading of A2: no **project** test after E, where a runner on only the agent's
+    own test files does not count.
+- **The two-group comparison** classifies both groups by this collapsed rule, with B ignored, so that the same unclear
+  rules apply to both. The rules are: the session cannot be read, E cannot be located, or a later write has an
+  unreadable target with no test after it. The regressing group's five-class table (A6.5) keeps the full rule.
+
+### A6.5 What is reported
+- **Step 1.** Before anything is downloaded, the regressing cases and those that publish a session, per repository,
+  per agent and per framework, with the formats and the download size.
+- **Step 2.** For the regressing group: the five classes, the three counts of A2, and the classes by agent, framework
+  and repository. The unclear cases are reported as in A3.
+- **Step 3.** The rate of "no repository test" in each group, overall and per framework, each with a 95% Wilson score
+  interval, and the difference (regressing minus comparison) with a 95% Newcombe hybrid score interval. The cases are
+  treated as independent, so these intervals do not account for sessions of the same agent being alike; the report
+  says so, and also gives the rate per agent.
+- **Step 4.** The core's rates beside the scan's: the core's cases that are in the scan, the scan without them, and
+  the whole scan.
+
+### A6.6 A blind reader sample
+- 30 cases drawn from the scan's classified cases that are not in the core's 183: 15 from each group, with seed
+  20261214. The rows are shuffled with seed 20261215.
+- Each row shows the case id, the repository, the agent, the broken tests (empty for a comparison case), and the
+  session excerpt after E as in the existing sheet. It does not show the class or the group.
+- Each row has two label columns, one per reader, to be filled with one of the five class names.
+- The key is a separate file.
