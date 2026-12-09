@@ -70,12 +70,14 @@ def say(msg):
 
 
 def wait_gate(item):
-    """sidegate (side.hold, side.pause), then the quiet-machine window"""
+    """sidegate (side.hold, side.pause), then the quiet-machine window, then trend/PAUSE (user, 2026-12-09: written by
+    sqlapace.sh when a B1 sqlalchemy pair runs over 15% slower than the earlier median; removed when sqlalchemy ends)"""
     sidegate.gate(item)
     told = False
-    while os.path.exists(os.path.join(OV, "main.window")):
+    while os.path.exists(os.path.join(OV, "main.window")) or os.path.exists(os.path.join(T, "PAUSE")):
         if not told:
-            say(f"waiting: overnight/main.window exists (before {item})")
+            why = "overnight/main.window" if os.path.exists(os.path.join(OV, "main.window")) else "trend/PAUSE"
+            say(f"waiting: {why} exists (before {item})")
             told = True
         time.sleep(60)
         sidegate.gate(item)
