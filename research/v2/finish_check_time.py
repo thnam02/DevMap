@@ -580,7 +580,9 @@ def per_case_rules():
                         sel = selj.get("proviso")
                         sel = list(dep.tests) if sel is None else sel
                         tsel = set(selj.get("testmon") or [])
-                        u0, files = BC.diff_u0(BC.clone_for(repo), r["base_commit_tree"], BC.py_only(BC.patch_of(xs[inst], r["id"])))
+                        clone = os.path.join(W, "swe", "repos", repo)   # the full clone: worker trees may lack the base's objects
+                        clone = clone if os.path.isdir(clone) else BC.clone_for(repo)
+                        u0, files = BC.diff_u0(clone, r["base_commit_tree"], BC.py_only(BC.patch_of(xs[inst], r["id"])))
                         funcs, module_level = BC.changed_units(u0, files)
                         glob_funcs = {tuple(f) for f in (cov.get("__global__") or {}).get("funcs", [])}
                         fail = set(A.get("failing") or [])
