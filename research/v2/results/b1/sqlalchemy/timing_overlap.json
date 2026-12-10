@@ -1,0 +1,1522 @@
+{
+ "written": "2026-12-10T18:42:47Z",
+ "windows_multi_cpu": [
+  [
+   "2026-12-01T11:53:58Z",
+   "2026-12-01T11:59:28Z",
+   "xarray full plain run, no CPU limit (crash reproduction)"
+  ],
+  [
+   "2026-12-02T09:01:54Z",
+   "2026-12-02T09:05:39Z",
+   "xarray full plain run, 4 CPUs"
+  ],
+  [
+   "2026-12-02T09:06:40Z",
+   "2026-12-02T09:15:29Z",
+   "xarray test_backends.py x2 (4 CPUs) and the h5py-blocked try"
+  ],
+  [
+   "2026-12-02T09:17:40Z",
+   "2026-12-02T09:47:21Z",
+   "xarray test_backends.py arms, 9 runs (4 CPUs)"
+  ]
+ ],
+ "windows_one_cpu": [
+  [
+   "2026-12-02T08:27:06Z",
+   "2026-12-02T08:49:45Z",
+   "xarray full plain run, 1 CPU"
+  ],
+  [
+   "2026-12-02T08:50:52Z",
+   "2026-12-02T08:54:14Z",
+   "xarray two files alone x3 caps, 1 CPU"
+  ],
+  [
+   "2026-12-02T17:45:00Z",
+   "2026-12-02T18:06:14Z",
+   "held-out pre-check (install and collect-only), 1 CPU"
+  ]
+ ],
+ "windows_main_beside": [
+  [
+   "2026-12-03T06:06:10Z",
+   "2026-12-03T07:36:49Z",
+   "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5"
+  ],
+  [
+   "2026-12-03T07:36:49Z",
+   "2026-12-03T17:25:26Z",
+   "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5"
+  ],
+  [
+   "2026-12-05T05:57:10Z",
+   null,
+   "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)"
+  ],
+  [
+   "2026-12-05T12:52:57Z",
+   "2026-12-05T18:15:59Z",
+   "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-05T14:05:32Z",
+   "2026-12-05T14:48:33Z",
+   "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)"
+  ],
+  [
+   "2026-12-05T15:21:47Z",
+   "2026-12-05T16:23:00Z",
+   "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+  ],
+  [
+   "2026-12-05T16:50:24Z",
+   "2026-12-05T17:26:34Z",
+   "side jobs (user, 2026-12-05): testmon re-recording for B1b pytest's 5 rows (testmon_pytest_rerecord.py, 16:50-17:10:53Z: installs F into the pytest 8.0 SWE environment, records the pytest suite with --testmon, selects; used by no main job), then apply, visible.py annotate and B1b report regeneration at nice 19 (~17:11-17:12Z); then NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py, ~17:11-17:26:34Z, stopped by the user's pause during its first pair: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority"
+  ],
+  [
+   "2026-12-05T17:48:38Z",
+   "2026-12-05T18:15:59Z",
+   "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-05T17:49:35Z",
+   "2026-12-05T19:41:44Z",
+   "side jobs (user, 2026-12-05, resumed after the WSL restart): NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority (ended: its main process was killed for memory at the 2 GB cap after 27 of 46 pairs)"
+  ],
+  [
+   "2026-12-05T18:16:06Z",
+   "2026-12-05T23:48:15Z",
+   "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-05T18:55:00Z",
+   "2026-12-05T19:17:30Z",
+   "read-only analysis (user, overnight 2026-12-05/06, item 1): NameRTS/EkstaP verification against NameRTS's published results (namerts_verify.py over stored logs and rows; report regeneration), 1 process at nice 19, outside a unit; start time approximate (first run of the script), end at the last report commit"
+  ],
+  [
+   "2026-12-05T19:43:26Z",
+   "2026-12-05T20:29:42Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: pvlib with NameRTS's own blacklist (namerts_setting_rerun.py: set-up and selection per pair, tree nrset-w0)"
+  ],
+  [
+   "2026-12-05T20:29:42Z",
+   "2026-12-05T20:36:14Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 loguru (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T20:36:14Z",
+   "2026-12-05T20:41:22Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pvlib (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T20:41:22Z",
+   "2026-12-05T20:50:54Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 seaborn (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T20:50:54Z",
+   "2026-12-05T21:00:02Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sphinx (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T21:00:02Z",
+   "2026-12-05T21:32:19Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sympy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T21:32:19Z",
+   "2026-12-05T21:52:41Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 dask (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T21:52:41Z",
+   "2026-12-05T22:13:40Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 xarray (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:13:40Z",
+   "2026-12-05T22:18:46Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 datasette (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:18:46Z",
+   "2026-12-05T22:25:51Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pygments (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:25:51Z",
+   "2026-12-05T22:28:03Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlglot (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:28:03Z",
+   "2026-12-05T22:30:29Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlalchemy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:30:29Z",
+   "2026-12-05T22:30:29Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pylint (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+  ],
+  [
+   "2026-12-05T22:30:29Z",
+   "2026-12-05T22:34:12Z",
+   "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1b sphinx (namerts_isolation.py; the SWE sphinx environments are only read: no install)"
+  ],
+  [
+   "2026-12-06T02:17:06Z",
+   "2026-12-06T03:42:20Z",
+   "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-06T02:26:22Z",
+   "2026-12-06T02:26:22Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only namerts_verify.py why + report (user 2026-12-06: one line per S miss)"
+  ],
+  [
+   "2026-12-06T02:26:50Z",
+   "2026-12-06T02:26:51Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only namerts_verify.py why + report, second run (wording)"
+  ],
+  [
+   "2026-12-06T02:35:05Z",
+   "2026-12-06T02:35:08Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py trial on loguru"
+  ],
+  [
+   "2026-12-06T02:35:20Z",
+   "2026-12-06T02:37:38Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py over every stored row of B1, B1b and held-out (user 2026-12-06)"
+  ],
+  [
+   "2026-12-06T02:41:31Z",
+   "2026-12-06T02:44:19Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py, second run (colour codes, backfill trees, testmon tail check)"
+  ],
+  [
+   "2026-12-06T02:45:27Z",
+   "2026-12-06T02:48:43Z",
+   "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py, third run (backfill tree check, error lines, testmon stop point)"
+  ],
+  [
+   "2026-12-06T04:31:01Z",
+   "2026-12-06T17:24:06Z",
+   "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-06T04:43:48Z",
+   "2026-12-06T04:43:48Z",
+   "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB"
+  ],
+  [
+   "2026-12-06T04:44:14Z",
+   "2026-12-06T04:50:40Z",
+   "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB (stopped: rerun with NETNS2's address fix)"
+  ],
+  [
+   "2026-12-06T04:46:46Z",
+   "2026-12-06T04:50:53Z",
+   "side lane: urllib3 test_socks.py and test_no_ssl.py three times on the host, in NETNS and in NETNS2 (user 2026-12-06, namespace check); 1 CPU, nice 19"
+  ],
+  [
+   "2026-12-06T04:50:45Z",
+   "2026-12-06T05:26:02Z",
+   "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB"
+  ],
+  [
+   "2026-12-06T04:52:35Z",
+   "2026-12-06T05:01:31Z",
+   "B3 runner self-test on B1b pytest-11178 (b3_unit.sh b3-selftest, user 2026-12-06): 1 worker on CPUs 2,3, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T05:05:09Z",
+   "2026-12-06T05:51:32Z",
+   "B3 3-case measurement (b3_unit.sh b3-measure, user 2026-12-06): 1 worker on CPUs 3,8, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T05:28:09Z",
+   "2026-12-06T05:38:17Z",
+   "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2 (route narrowed to 240.0.0.0/4); 1 CPU, nice 19, MemoryMax 2 GB"
+  ],
+  [
+   "2026-12-06T05:59:43Z",
+   "2026-12-06T06:58:23Z",
+   "B3 3-case measurement 2 (b3_unit.sh b3-measure, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T08:09:44Z",
+   "2026-12-06T13:18:48Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,7, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T13:19:12Z",
+   "2026-12-06T14:57:55Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,6, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T14:58:22Z",
+   "2026-12-07T02:44:04Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,6, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-06T17:24:21Z",
+   "2026-12-07T16:35:59Z",
+   "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-07T02:44:20Z",
+   "2026-12-07T04:05:30Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-07T04:05:59Z",
+   "2026-12-07T10:55:08Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-07T10:55:14Z",
+   null,
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-07T15:41:03Z",
+   "2026-12-07T16:35:59Z",
+   "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-07T15:42:51Z",
+   "2026-12-08T01:29:28Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-07T16:59:35Z",
+   "2026-12-08T18:05:33Z",
+   "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-07T18:27:08Z",
+   "2026-12-08T01:46:29Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T01:47:22Z",
+   "2026-12-08T02:44:42Z",
+   "B3 sympy measurement (user 2026-12-08) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:45:40Z",
+   "2026-12-08T07:46:12Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:45:41Z",
+   "2026-12-08T07:46:13Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:46:13Z",
+   "2026-12-08T10:11:51Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:46:14Z",
+   "2026-12-08T07:47:39Z",
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:48:32Z",
+   "2026-12-08T07:49:04Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T07:49:05Z",
+   "2026-12-08T10:29:10Z",
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:11:52Z",
+   "2026-12-08T10:11:52Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:11:53Z",
+   "2026-12-08T10:11:53Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:11:54Z",
+   "2026-12-08T10:11:54Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:11:54Z",
+   "2026-12-08T10:11:54Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:41:30Z",
+   "2026-12-08T10:42:04Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T10:42:06Z",
+   "2026-12-08T12:06:42Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T12:50:04Z",
+   "2026-12-08T12:50:36Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T12:50:38Z",
+   "2026-12-08T14:38:40Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T16:33:07Z",
+   "2026-12-08T16:33:39Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T16:33:42Z",
+   "2026-12-09T12:06:43Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T20:07:26Z",
+   "2026-12-08T20:07:58Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T20:08:01Z",
+   "2026-12-09T18:48:23Z",
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-08T20:15:31Z",
+   "2026-12-08T20:15:36Z",
+   "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-08T20:16:29Z",
+   "2026-12-09T11:06:41Z",
+   "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+  ],
+  [
+   "2026-12-09T12:13:24Z",
+   "2026-12-09T12:13:59Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-09T12:14:02Z",
+   "2026-12-09T18:48:23Z",
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-09T19:45:01Z",
+   "2026-12-09T19:45:32Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-09T19:45:31Z",
+   "2026-12-09T19:46:02Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-09T19:45:33Z",
+   null,
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-09T19:46:03Z",
+   null,
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T10:47:15Z",
+   "2026-12-10T10:47:48Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T10:47:17Z",
+   "2026-12-10T10:47:50Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T10:47:49Z",
+   null,
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T10:47:49Z",
+   null,
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T15:15:31Z",
+   "2026-12-10T15:16:05Z",
+   "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T15:15:33Z",
+   "2026-12-10T15:16:07Z",
+   "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T15:16:06Z",
+   null,
+   "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ],
+  [
+   "2026-12-10T15:16:06Z",
+   null,
+   "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+  ]
+ ],
+ "pairs": [
+  {
+   "pair": "049ed1db162a",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T14:42:37Z",
+    "2026-12-08T17:55:07Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "0649a731b14f",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T05:19:47Z",
+    "2026-12-09T08:21:44Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "092caa5d1b80",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T09:15:07Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "0950f18cd301",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T22:21:38Z",
+    "2026-12-07T01:49:27Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,6, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "10f4d1e2d706",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T03:04:58Z",
+    "2026-12-05T22:30:24Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)",
+    "side jobs (user, 2026-12-05): testmon re-recording for B1b pytest's 5 rows (testmon_pytest_rerecord.py, 16:50-17:10:53Z: installs F into the pytest 8.0 SWE environment, records the pytest suite with --testmon, selects; used by no main job), then apply, visible.py annotate and B1b report regeneration at nice 19 (~17:11-17:12Z); then NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py, ~17:11-17:26:34Z, stopped by the user's pause during its first pair: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05, resumed after the WSL restart): NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority (ended: its main process was killed for memory at the 2 GB cap after 27 of 46 pairs)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "read-only analysis (user, overnight 2026-12-05/06, item 1): NameRTS/EkstaP verification against NameRTS's published results (namerts_verify.py over stored logs and rows; report regeneration), 1 process at nice 19, outside a unit; start time approximate (first run of the script), end at the last report commit",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: pvlib with NameRTS's own blacklist (namerts_setting_rerun.py: set-up and selection per pair, tree nrset-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 loguru (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pvlib (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 seaborn (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sphinx (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sympy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 dask (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 xarray (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 datasette (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pygments (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlglot (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlalchemy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+   ]
+  },
+  {
+   "pair": "1a0083657400",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T18:47:59Z",
+    "2026-12-06T22:21:37Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,6, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "1c1e43c0e522",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T14:09:25Z",
+    "2026-12-09T17:15:20Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "2f1c80e3cde1",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T12:48:03Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "35d6f4a44537",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T23:30:38Z",
+    "2026-12-09T02:18:44Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "36e47d3a2818",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T08:21:52Z",
+    "2026-12-09T11:16:39Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "3c5e31f76855",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T10:43:18Z",
+    "2026-12-10T13:29:49Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "3c689822e227",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T03:56:12Z",
+    "2026-12-10T06:40:37Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "3e4da2348053",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T08:39:12Z",
+    "2026-12-08T11:41:11Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "529fa3520bcc",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-07T05:56:32Z",
+    "2026-12-07T09:25:26Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "6721d16d5ff2",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T09:19:59Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "69e49c9c07e4",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T04:32:04Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "6dfabf42c6de",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T17:10:26Z",
+    "2026-12-10T18:41:12Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "6e52e0f409f7",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T02:18:52Z",
+    "2026-12-09T05:19:37Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "6f8998793074",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T22:29:01Z",
+    "2026-12-10T01:16:20Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "744da52d0432",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T12:29:08Z",
+    "2026-12-06T14:46:19Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,7, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,6, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "749086adb0cc",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T06:40:45Z",
+    "2026-12-10T09:24:08Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "7b95e267c867",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T19:48:39Z",
+    "2026-12-05T22:15:47Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: pvlib with NameRTS's own blacklist (namerts_setting_rerun.py: set-up and selection per pair, tree nrset-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 loguru (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pvlib (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 seaborn (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sphinx (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sympy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 dask (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 xarray (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 datasette (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)"
+   ]
+  },
+  {
+   "pair": "8301becbe64b",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T12:39:07Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "890d62f4337f",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T11:41:24Z",
+    "2026-12-08T14:42:26Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "8b3f58444cfc",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T09:24:26Z",
+    "2026-12-10T10:35:26Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "8b7ea7057608",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-07T19:45:03Z",
+    "2026-12-07T22:53:51Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "91c835abb27b.interrupted-20261205T1748Z",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-05T16:43:06Z",
+    "2026-12-05T16:58:18Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon re-recording for B1b pytest's 5 rows (testmon_pytest_rerecord.py, 16:50-17:10:53Z: installs F into the pytest 8.0 SWE environment, records the pytest suite with --testmon, selects; used by no main job), then apply, visible.py annotate and B1b report regeneration at nice 19 (~17:11-17:12Z); then NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py, ~17:11-17:26:34Z, stopped by the user's pause during its first pair: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority"
+   ]
+  },
+  {
+   "pair": "91c835abb27b",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T17:48:24Z",
+    "2026-12-05T19:48:11Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05, resumed after the WSL restart): NameRTS's dask rerun with its own registry keywords (namerts_setting_rerun.py: NameRTS's set-up, a full instrumented pytest run of dask's suite, and selection per pair, in its own tree nrset-w0), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority (ended: its main process was killed for memory at the 2 GB cap after 27 of 46 pairs)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "read-only analysis (user, overnight 2026-12-05/06, item 1): NameRTS/EkstaP verification against NameRTS's published results (namerts_verify.py over stored logs and rows; report regeneration), 1 process at nice 19, outside a unit; start time approximate (first run of the script), end at the last report commit",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: pvlib with NameRTS's own blacklist (namerts_setting_rerun.py: set-up and selection per pair, tree nrset-w0)"
+   ]
+  },
+  {
+   "pair": "93b3ac6aba15.interrupted-20261203T1731Z",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-03T16:10:32Z",
+    "2026-12-03T17:21:51Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5"
+   ]
+  },
+  {
+   "pair": "93b3ac6aba15",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T06:04:55Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "a38c6af9ca88",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T14:35:33Z",
+    "2026-12-05T16:32:28Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "a4ceb755ab60",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T06:06:00Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "a9956b1ab725",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T05:33:28Z",
+    "2026-12-08T08:39:03Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "ac3deaea1e2f",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T10:46:00Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "ad395ad4998d",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-07T09:25:34Z",
+    "2026-12-07T12:58:42Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "ae11d4307920",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T02:12:04Z",
+    "2026-12-08T05:33:18Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 sympy measurement (user 2026-12-08) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "b4e04dc28f8e.interrupted-20261207T1540Z",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-07T13:15:48Z",
+    "2026-12-07T13:30:18Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "b4e04dc28f8e",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-07T16:36:13Z",
+    "2026-12-07T19:44:51Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "b82b06649735",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-07T22:54:01Z",
+    "2026-12-08T02:11:30Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 sympy measurement (user 2026-12-08) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "baff8f671c24",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T15:11:35Z",
+    "2026-12-10T17:10:18Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "bc8982869d88",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-10T01:16:32Z",
+    "2026-12-10T03:56:03Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "beed51293294",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T11:16:46Z",
+    "2026-12-09T14:09:17Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "c106d6c487b1",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T07:35:17Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "ca87553c6aa3",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T10:57:13Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "cab7d900f624",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T07:39:14Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "cc5822a8e57c",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T10:12:09Z",
+    "2026-12-06T12:28:55Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,7, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "cf951a246eab",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-03T14:13:26Z",
+    "2026-12-05T16:11:21Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5",
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): testmon audit (testmon_audit.py) and dunder-gap scans (dunder_gap.py), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; also dunder-gap selection on stored maps (dunder_gap.py links, side units to 14:48:33Z) and short read-only checks run at nice 19 outside a unit (testmon_rowcfg.py git reads ~14:19Z; dunder_gap links dry runs with selection stubbed ~14:23-14:26Z)",
+    "side jobs (user, 2026-12-05): pylint PYLINTRC/MANAGER probe (pylint_rc_probe.py: snapshots and selection on stored maps, to 16:09:26Z) and testmon's B1b pylint -m rerun (testmon_pylint_m.py, 16:09-16:17Z: selection only from stored databases; reinstalled the pylint 2.8-2.11 SWE environments per pair, used by no main job), 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority; plus light foreground work at nice 19 (tm_envcheck.py ~16:00Z and ~16:12Z, visible.py annotate and report regeneration ~16:21-16:23Z)"
+   ]
+  },
+  {
+   "pair": "d1e074bd960d",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T07:52:36Z",
+    "2026-12-06T10:11:56Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 3,7, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "e8d9f495b637",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T17:55:21Z",
+    "2026-12-08T20:45:52Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "ebce1a5165cd",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-05T22:15:48Z",
+    "2026-12-06T00:41:14Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 datasette (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pygments (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlglot (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 sqlalchemy (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1 pylint (namerts_isolation.py: set-up in NameRTS's isolation mode, pytest -n 2 --dist=isolation, and selection; tree nriso-w0)",
+    "side jobs (user, 2026-12-05): NameRTS only, 1 CPU (any CPU), MemoryMax 2 GB, lowest CPU and I/O priority: isolation pilot, B1b sphinx (namerts_isolation.py; the SWE sphinx environments are only read: no install)"
+   ]
+  },
+  {
+   "pair": "f1693787ade6",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-08T20:46:04Z",
+    "2026-12-08T23:30:28Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "held-out lane: 1 to 3 workers by project on CPUs 6,7,8,10,11 (4 recording processes per map, MemoryMax 3.5 GB at 1 worker, 5 GB above) run beside other lanes (B1 sqlalchemy and xarray while they ran, then B3, NameRTS's isolation runs, side lanes): its times are not comparable with a project run alone"
+   ]
+  },
+  {
+   "pair": "f26a7c27ed04",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T00:41:14Z",
+    "2026-12-06T03:00:02Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only namerts_verify.py why + report (user 2026-12-06: one line per S miss)",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only namerts_verify.py why + report, second run (wording)",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py trial on loguru",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py over every stored row of B1, B1b and held-out (user 2026-12-06)",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py, second run (colour codes, backfill trees, testmon tail check)",
+    "side lane (sidejob.sh, 1 CPU, 2 GB): read-only tool_setup_audit.py, third run (backfill tree check, error lines, testmon stop point)"
+   ]
+  },
+  {
+   "pair": "f46ead8007f8",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T05:25:45Z",
+    "2026-12-06T07:52:36Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB",
+    "B3 3-case measurement (b3_unit.sh b3-measure, user 2026-12-06): 1 worker on CPUs 3,8, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2 (route narrowed to 240.0.0.0/4); 1 CPU, nice 19, MemoryMax 2 GB",
+    "B3 3-case measurement 2 (b3_unit.sh b3-measure, user 2026-12-06): 1 worker on CPUs 2,4, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "f981f2edcc29.interrupted-20261209T1942Z",
+   "row": false,
+   "status": null,
+   "span": [
+    "2026-12-09T17:28:41Z",
+    "2026-12-09T18:26:31Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "f981f2edcc29",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-09T19:43:01Z",
+    "2026-12-09T22:28:54Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 1800 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 1800 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 4G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 1 (suite limit 3600 s) (b3_unit.sh b3-w1, user 2026-12-06): 1 worker on CPUs 9, MemoryMax 10G, OOMScoreAdjust 800, nice 10",
+    "B3 lane worker 0 (suite limit 3600 s) (b3_unit.sh b3, user 2026-12-06): 1 worker on CPUs 10,11, MemoryMax 10G, OOMScoreAdjust 800, nice 10"
+   ]
+  },
+  {
+   "pair": "fe060eb8c4d4",
+   "row": true,
+   "status": "ok",
+   "span": [
+    "2026-12-06T03:00:05Z",
+    "2026-12-06T05:25:41Z"
+   ],
+   "multi_cpu": [],
+   "one_cpu": [],
+   "main_beside": [
+    "B1 xarray, 1 worker on CPU 9 (4 recording processes) beside B1 sqlalchemy, 1 worker on CPUs 0-5 (after the 12-05 WSL restarts)",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "held-out lane: 1 worker on CPUs 6,7,8,10,11 (4 recording processes, MemoryMax 3.5 GB) run beside B1 sqlalchemy (CPUs 0-5) and B1 xarray (CPU 9): its times are not comparable with a project run alone",
+    "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB",
+    "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB (stopped: rerun with NETNS2's address fix)",
+    "side lane: urllib3 test_socks.py and test_no_ssl.py three times on the host, in NETNS and in NETNS2 (user 2026-12-06, namespace check); 1 CPU, nice 19",
+    "side lane: netns_verify.py (user 2026-12-06), the probe's plain suites of urllib3, packaging, s3transfer, fsspec and boto3 in the held-out namespace NETNS2; 1 CPU, nice 19, MemoryMax 2 GB",
+    "B3 runner self-test on B1b pytest-11178 (b3_unit.sh b3-selftest, user 2026-12-06): 1 worker on CPUs 2,3, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10",
+    "B3 3-case measurement (b3_unit.sh b3-measure, user 2026-12-06): 1 worker on CPUs 3,8, MemoryMax 4 GB, OOMScoreAdjust 800, nice 10"
+   ]
+  }
+ ]
+}
