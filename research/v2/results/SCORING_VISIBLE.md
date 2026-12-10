@@ -1,6 +1,6 @@
 # Scoring: the original rule and the visible rule, every tool
 
-Written 2026-12-08 02:42Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
+Written 2026-12-10 18:41Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
 
 **(a) Original rule** (`rts.missed`): a failing test file (a file that fails to import or collect in the changed state) is caught when the tool's scored set, cut to the universe, holds a test of that file.
 
@@ -84,24 +84,24 @@ Each cell: breaking pairs with a missed failure / failing tests missed. Rows are
 | dask | NameRTS | 6 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | EkstaP | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | TDAD | 7 | 5 / 25 | 5 / 25 | 5 / 25 |
-| sqlalchemy | ValueRTS (the row's version) | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | traditional | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | testmon | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | NameRTS | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | EkstaP | 1 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sqlalchemy | TDAD | 2 | 2 / 4 | 2 / 4 | 2 / 4 |
+| sqlalchemy | ValueRTS (the row's version) | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | traditional | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | testmon | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | NameRTS | 4 | 1 / 13 | 1 / 13 | 1 / 13 |
+| sqlalchemy | EkstaP | 4 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sqlalchemy | TDAD | 5 | 5 / 19 | 5 / 19 | 5 / 19 |
 
 Total, B1 scenario S:
 
 | Tool | Breaking pairs | (a) original | (b) visible | (c) visible, order-dependent excluded |
 |---|---|---|---|---|
-| ValueRTS (the row's version) | 112 | 3 / 3 | 3 / 3 | 0 / 0 |
+| ValueRTS (the row's version) | 115 | 3 / 3 | 3 / 3 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 28 | 0 / 0 | 0 / 0 | 0 / 0 |
-| traditional | 112 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 112 | 23 / 49 | 12 / 12 | 8 / 8 |
-| NameRTS | 110 | 20 / 37 | 20 / 37 | 17 / 34 |
-| EkstaP | 111 | 7 / 8 | 7 / 8 | 7 / 8 |
-| TDAD | 95 | 78 / 1078 | 78 / 1078 | 77 / 1074 |
+| traditional | 115 | 0 / 0 | 0 / 0 | 0 / 0 |
+| testmon | 115 | 23 / 49 | 12 / 12 | 8 / 8 |
+| NameRTS | 113 | 21 / 50 | 21 / 50 | 18 / 47 |
+| EkstaP | 114 | 7 / 8 | 7 / 8 | 7 / 8 |
+| TDAD | 98 | 81 / 1093 | 81 / 1093 | 80 / 1089 |
 
 ### Scenario F
 
