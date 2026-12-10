@@ -101,6 +101,14 @@ def load():
             c["s"][t] = s
             c["all"][t] = bool(((r.get("b3") or {}).get(t) or {}).get("all_broken_selected"))
             c["all_orig"][t] = bool(((r.get("b3_orig") or r.get("b3") or {}).get(t) or {}).get("all_broken_selected"))
+        for t in ("proviso", "testmon"):   # (user, 2026-12-10) the check's two parts, where stored
+            v = ((r.get("A") or {}).get("tools") or {}).get(t)
+            if c["s"][t] is not None and t not in c["quiet"] and isinstance(v, dict):
+                sel = v.get("selection_cold_s") if t == "proviso" else v.get("selection_s")
+                c.setdefault("parts", {})[t] = {"sel_s": float(sel), "test_s": float(v["test_s"]),
+                                                "pct_tests": ((r.get("b3") or {}).get(t) or {}).get("pct_tests"),
+                                                "pct_time": ((r.get("b3") or {}).get(t) or {}).get("pct_time"),
+                                                "full": bool(v.get("full")), "reason": v.get("reason")}
         cases.append(c)
     setup = {}
     for r in rs:   # once per instance, from any of its rows: keeping each tool's data up to date at the base
@@ -228,6 +236,61 @@ def load_line(cases):
             "No time here was taken in a quiet window; the times are not comparable with runs on an idle machine.")
 
 
+def first_later(cases):
+    """(user, 2026-12-10) A1 for an instance's first case and for its later cases: ValueRTS's cold call pays its
+    per-base part in the first case only."""
+    f, l_ = [c for c in cases if c["first_of_instance"]], [c for c in cases if not c["first_of_instance"]]
+    L = ["", "## A1b. Minutes per check: an instance's first case and its later cases (all counted cases)", "",
+         f"Added 2026-12-10 (user), proposed in the first report: {len(f)} first cases, {len(l_)} later cases. "
+         "ValueRTS's cold call includes its per-base part only in the first case; the other tools' times have no "
+         "per-base part (their set-up at the base is section 0)."]
+    L += a1(f, "### First case of its instance")
+    L += a1(l_, "### Later cases of an instance")
+    return L
+
+
+def parts(cases, repos):
+    """(user, 2026-12-10) ValueRTS's and testmon's check in two parts per repository: selection and the selected
+    tests; median minutes of each, and the median per-case share of the check that is selection."""
+    L = ["", "## A4. The check in two parts: selection and the selected tests (per repository)", "",
+         "Per case: selection = ValueRTS's cold call (`selection_cold_s`) or testmon's selection run (`selection_s`); "
+         "selected tests = their call time (`test_s`). Cells: median minutes over the cases with a stored time; "
+         "*selection share* = the median over cases of selection / (selection + selected tests).", "",
+         "| Repository | Tool | Cases | Selection, median min | Selected tests, median min | Check, median min | "
+         "Selection share (median) |", "|---|---|---|---|---|---|---|"]
+    for repo in repos + ["**all**"]:
+        for t in ("proviso", "testmon"):
+            g = [c["parts"][t] for c in cases if (repo == "**all**" or c["repo"] == repo) and t in c.get("parts", {})]
+            if not g:
+                L.append(f"| {repo} | {NAME[t]} | 0 | | | | |")
+                continue
+            med = lambda xs: statistics.median(xs)  # noqa: E731
+            sh = [x["sel_s"] / (x["sel_s"] + x["test_s"]) for x in g if x["sel_s"] + x["test_s"] > 0]
+            L.append(f"| {repo} | {NAME[t]} | {len(g)} | {med([x['sel_s'] for x in g]) / 60:.2f} | "
+                     f"{med([x['test_s'] for x in g]) / 60:.2f} | {med([x['sel_s'] + x['test_s'] for x in g]) / 60:.2f} | "
+                     f"{100 * med(sh):.0f}% |" if sh else f"| {repo} | {NAME[t]} | {len(g)} | | | | |")
+    L += ["", "### What makes ValueRTS's check long, as measured (no tool change proposed)", ""]
+    for repo in ("sympy__sympy", "pylint-dev__pylint", "pytest-dev__pytest"):
+        g = [c["parts"]["proviso"] for c in cases if c["repo"] == repo and "proviso" in c.get("parts", {})]
+        if not g:
+            L.append(f"- **{repo}**: no case.")
+            continue
+        sel = statistics.median([x["sel_s"] for x in g]) / 60
+        tst = statistics.median([x["test_s"] for x in g]) / 60
+        sh = statistics.median([x["sel_s"] / (x["sel_s"] + x["test_s"]) for x in g if x["sel_s"] + x["test_s"] > 0])
+        pt = [x["pct_time"] for x in g if x["pct_time"] is not None]
+        pn = [x["pct_tests"] for x in g if x["pct_tests"] is not None]
+        full = [x for x in g if x["full"]]
+        why = collections.Counter(re.sub(r"\S+\.py", "<file>", (x["reason"] or "?"))[:70] for x in full)
+        main = "the selection call" if sh > 0.5 else "the selected tests"
+        L.append(f"- **{repo}** ({len(g)} cases): mostly {main}. Selection median {sel:.2f} min, selected tests "
+                 f"median {tst:.2f} min, selection {100 * sh:.0f}% of the check (median). It selects a median "
+                 f"{statistics.median(pn) if pn else 0:.1f}% of the tests and {statistics.median(pt) if pt else 0:.1f}% "
+                 f"of the test time; {len(full)} of {len(g)} answers are the full suite"
+                 + (" (" + "; ".join(f"{k}: {v}" for k, v in why.most_common(3)) + ")" if full else "") + ".")
+    return L
+
+
 def main():
     cases, setup, meta = load()
     every = [c for c in cases if all(c["s"][t] is not None for t, _ in TOOLS)]
@@ -295,6 +358,8 @@ def main():
         L += a2(go, f"### {repo}, each tool's own set (of {len(go)} counted)", True)
     # A3
     L += a3(every)
+    L += first_later(cases)
+    L += parts(cases, repos)
     L += ["", "## Notes", "",
           "- Session-level collection failures: ValueRTS's, NameRTS's, EkstaP's and traditional mode's test time is "
           "the selected tests' call time in the base's plain run, as END_TO_END counts it, although such a run stops "
