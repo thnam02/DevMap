@@ -529,6 +529,22 @@ def diag_fullsuite():
     return L
 
 
+def base_source(W, repo, r):
+    """(git dir, commit) holding the case's base sources: B3's base commit (base + reference tests, `base_commit_tree`)
+    in whichever worker tree has it; else SWE-bench's base commit in the full clone (the same package sources: B3's
+    base commit only adds the reference test files)."""
+    import subprocess
+    for t in sorted(glob.glob(os.path.join(W, f"b3-{repo}", "trees", "*"))):
+        if subprocess.run(["git", "-C", t, "cat-file", "-e", f"{r.get('base_commit_tree')}^{{commit}}"],
+                          capture_output=True).returncode == 0:
+            return t, r["base_commit_tree"]
+    for line in open(os.path.join(B3.RES, "swe", "instances.jsonl")):
+        x = json.loads(line)
+        if x["instance_id"] == r["instance"]:
+            return os.path.join(W, "swe", "repos", repo), x["base_commit"]
+    raise RuntimeError("no base source")
+
+
 def per_case_rules():
     """(user, 2026-12-10, A7) Report only, no tool change, no test or tool run. Per case, for the counted sympy and
     pytest cases where both ValueRTS and testmon have a time: each tool's tests selected and share of test time, every
@@ -580,9 +596,8 @@ def per_case_rules():
                         sel = selj.get("proviso")
                         sel = list(dep.tests) if sel is None else sel
                         tsel = set(selj.get("testmon") or [])
-                        clone = os.path.join(W, "swe", "repos", repo)   # the full clone: worker trees may lack the base's objects
-                        clone = clone if os.path.isdir(clone) else BC.clone_for(repo)
-                        u0, files = BC.diff_u0(clone, r["base_commit_tree"], BC.py_only(BC.patch_of(xs[inst], r["id"])))
+                        clone, basec = base_source(W, repo, r)
+                        u0, files = BC.diff_u0(clone, basec, BC.py_only(BC.patch_of(xs[inst], r["id"])))
                         funcs, module_level = BC.changed_units(u0, files)
                         glob_funcs = {tuple(f) for f in (cov.get("__global__") or {}).get("funcs", [])}
                         fail = set(A.get("failing") or [])
