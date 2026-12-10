@@ -379,6 +379,7 @@ def diag_fullsuite():
     if not pick:
         return L + ["", "No such case.", ""]
     tm_mod = None
+    summ = []
     for r in pick:
         A = r["A"]
         inst, split, sub = r["instance"], r["split"], r["submission"]
@@ -491,6 +492,8 @@ def diag_fullsuite():
             tm_line = (f"testmon selected {tmv.get('selected')} tests ({100 * (tmv.get('time_share') or 0):.1f}% of the "
                        f"test time) and **{'missed ' + str(len(m)) + ' of the ' + str(len(fail)) + ' broken tests' if m else 'holds every one of the ' + str(len(fail)) + ' broken tests'}**.")
         gb = sorted({n_ for g in gone.values() for n_ in g.values()})
+        summ.append({"sub": sub, "sess": sess, "via": len(via), "map_share": share(own | via),
+                     "tm_share": 100 * (tmv.get("time_share") or 0)})
         L += ["", f"### {inst} {split}/{sub}" + (" (session-level collection failure)" if sess else ""), "",
               f"- **Patch:** package files: " + ("; ".join(desc) if desc else "none") +
               (f". Outside the package (not imported by the tests): {', '.join(other)}" if other else "") +
@@ -506,13 +509,23 @@ def diag_fullsuite():
               + (": " + "; ".join(f"{k} {v}" for k, v in why.most_common()) if vt else "") + "."
               + (f" testmon also selected {len(tv)} tests the map does not link to the edited functions." if tv else ""),
               ]
-    L += ["", "**Reading.** testmon's blocks are one per function body plus one per file for everything outside function "
-          "bodies (testmon_why.py, TESTMON_WHY.md), so it does not compare finer blocks than ValueRTS's functions here. "
-          "Where it selects fewer tests, the line *Tests the map links and testmon left out* says why from testmon's own "
-          "record. A test linked only through a fixture ran the edited function in a fixture it uses (sympy's per-file "
-          "`file_clear_cache` or the session's), which ValueRTS's map credits to every test that uses the fixture, "
-          "while testmon's record holds what ran during each test's own set-up, call and teardown. That the tests "
-          "would also fail is not implied: the broken-test line says whether testmon missed any.", ""]
+    tot_fx = sum(x["via"] for x in summ)
+    nonsess = [x for x in summ if not x["sess"]]
+    L += ["", "**Reading, from the numbers above.** testmon's blocks are one per function body plus one per file for "
+          "everything outside function bodies (testmon_why.py, TESTMON_WHY.md): no finer than ValueRTS's functions."]
+    if nonsess:
+        L.append("- Where testmon's selection ran (" + "; ".join(
+            f"{x['sub']}: testmon {x['tm_share']:.1f}% of the test time, ValueRTS's map {x['map_share']:.1f}% before its "
+            f"full-suite rule" for x in nonsess) + "), both link almost the same tests to the edited function; the gap "
+            "to ValueRTS's 100% is its early full-suite rule (at least 90% of the test time reached), not a difference "
+            "in what the two tools link. The few dozen tests each links and the other does not go both ways "
+            "(listed per case): the two recordings differ on whether those tests ran the function. Which run-time "
+            "effect makes them differ is not visible in stored data.")
+    L.append(f"- Tests linked only through a fixture: {tot_fx} in these cases.")
+    if any(x["sess"] for x in summ):
+        L.append("- The session-level case has no testmon selection: its own run crashed on the collection error and "
+                 "is scored as showing it.")
+    L.append("")
     return L
 
 
