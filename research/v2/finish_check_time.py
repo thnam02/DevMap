@@ -529,6 +529,151 @@ def diag_fullsuite():
     return L
 
 
+def per_case_rules():
+    """(user, 2026-12-10, A7) Report only, no tool change, no test or tool run. Per case, for the counted sympy and
+    pytest cases where both ValueRTS and testmon have a time: each tool's tests selected and share of test time, every
+    broken test selected, and ValueRTS's stated reason. For each case where ValueRTS's share of test time is more than
+    5 times testmon's: ValueRTS's selection split by the rule that put each test in, as b3_cost.py splits it (the
+    frozen v2.5.1 helpers, read-only; the instance's saved map and the patch): reached by a changed function; else
+    always selected (the recorder could not see what ran); else the import-time value rule and the name rules after it
+    (class use, names in the test file), which stored data does not separate (when the row's import_state_changed is
+    0, no import-time value changed, so the name rules added them); and per rule the broken tests among the tests it
+    added that testmon did not select."""
+    import b3_cost as BC
+    I = BC.I
+    W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
+    rows = B3.rows()
+    for r in rows.values():
+        if r.get("b3"):
+            r["b3_orig"], r["b3"] = r["b3"], B3._vis_view(r)
+    xs = BC.sample()
+    L = ["", "## A7. sympy and pytest per case: what ValueRTS selects and why (added after the first numbers)", "",
+         "Added 2026-12-10 (user), report only: no tool change, no test or tool run. Counted cases where both ValueRTS "
+         "and testmon have a time. *Selected*: tests selected (the row's count); *% time*: share of test time (the row's "
+         "`pct_time`); *every broken*: visible rule (original rule). *ValueRTS's answer*: the row's stated reason for a "
+         "full-suite answer, otherwise the rule behind most of its selected time (below).", ""]
+    summary = {}
+    for repo in ("sympy__sympy", "pytest-dev__pytest"):
+        rs = [r for r in rows.values() if r["repo"] == repo and r.get("status") == "ok" and r.get("reproduced")
+              and (r.get("inclusion") or {}).get("included")]
+        rs = [r for r in rs if check_s(r, "proviso") is not None and check_s(r, "testmon") is not None]
+        if repo == "sympy__sympy":
+            order = [cid for x in json.load(open(os.path.join(B3.OUT, "SYMPY_ORDER.json")))["order"] for cid in x["cases"]]
+            rs.sort(key=lambda r: order.index(r["id"]) if r["id"] in order else 10 ** 6)
+        detail, by_inst = {}, collections.defaultdict(list)
+        for r in rs:
+            by_inst[r["instance"]].append(r)
+        for inst, cs in by_inst.items():
+            d = os.path.join(W, f"b3-{repo}", "b3", inst)
+            cov = json.load(open(os.path.join(d, "covmap.json")))
+            base = json.load(open(os.path.join(d, "base_outcomes.json")))
+            times = {k: (v[1] if isinstance(v, list) else 0.0) or 0.0 for k, v in base.items()}
+            dep = I._DepView(cov)
+            for r in cs:
+                A = r["A"]
+                vp, vt = A["tools"]["proviso"], A["tools"]["testmon"]
+                big = (vp.get("time_share") or 0) > 5 * (vt.get("time_share") or 0)
+                ent = {"big": big}
+                if big:
+                    try:
+                        selj = json.load(open(os.path.join(W, A["selections"]["file"])))
+                        sel = selj.get("proviso")
+                        sel = list(dep.tests) if sel is None else sel
+                        tsel = set(selj.get("testmon") or [])
+                        u0, files = BC.diff_u0(BC.clone_for(repo), r["base_commit_tree"], BC.py_only(BC.patch_of(xs[inst], r["id"])))
+                        funcs, module_level = BC.changed_units(u0, files)
+                        glob_funcs = {tuple(f) for f in (cov.get("__global__") or {}).get("funcs", [])}
+                        fail = set(A.get("failing") or [])
+                        cat = collections.defaultdict(list)
+                        for node in sel:
+                            if node not in dep.tests:
+                                k = "not in the map (tests of edited test files and the like)"
+                            elif dep.reaches(node, funcs, ("funcs", r["id"])):
+                                k = "changed functions"
+                            elif dep.always(node):
+                                k = "always selected"
+                            else:
+                                k = "import-time values and the name rules"
+                            cat[k].append(node)
+                        names = {}
+                        for f, ln in funcs:
+                            units, _ = I._units(f, files.get(f, ("", None))[0] or "")
+                            names[(f, ln)] = next((u[0] for u in units if u[1] == ln and u[3]), "?")
+                        tot = sum(times.get(n_, 0.0) for n_ in sel) or 1.0
+                        ent.update({
+                            "funcs": sorted(f"{f}:{names[(f, ln)]}" for f, ln in funcs),
+                            "module_level": sorted(module_level),
+                            "import_funcs": sorted(f"{a}:{names[(a, b)]}" for a, b in funcs & glob_funcs),
+                            "import_state_changed": vp.get("import_state_changed"),
+                            "rules": {k: {"n": len(v), "time": 100 * sum(times.get(n_, 0.0) for n_ in v) / tot,
+                                          "beyond_testmon": sum(1 for n_ in v if n_ not in tsel),
+                                          "broken_beyond_testmon": sorted(n_ for n_ in v if n_ in fail and n_ not in tsel)}
+                                      for k, v in cat.items()}})
+                    except Exception as e:  # noqa: BLE001
+                        ent["error"] = repr(e)[:200]
+                detail[r["id"]] = ent
+            del cov, dep
+        L += [f"### {repo} ({len(rs)} cases)", "",
+              "| Case | ValueRTS: selected / % time | testmon: selected / % time | Every broken: ValueRTS | Every broken: testmon | "
+              "ValueRTS's answer | ValueRTS's time > 5 × testmon's |", "|---|---|---|---|---|---|---|"]
+        for r in rs:
+            A, e = r["A"], detail[r["id"]]
+            vp, vt = A["tools"]["proviso"], A["tools"]["testmon"]
+            bv, bo = r["b3"], r["b3_orig"]
+            yn = lambda t: f"{'yes' if bv[t].get('all_broken_selected') else 'no'} ({'yes' if bo[t].get('all_broken_selected') else 'no'})"  # noqa: E731
+            if vp.get("full"):
+                ans = BC.full_rule(vp.get("reason"))
+            elif e.get("rules"):
+                k = max(e["rules"].items(), key=lambda kv: kv[1]["time"])[0]
+                ans = f"selection; most of its time from: {k}"
+            else:
+                ans = "selection (rule split computed only for the > 5 × cases)"
+            L.append(f"| {r['instance'].split('-')[-1]} {r['split']}/{r['submission'][:34]} | {vp.get('selected')} / "
+                     f"{100 * (vp.get('time_share') or 0):.1f} | {vt.get('selected')} / {100 * (vt.get('time_share') or 0):.1f} | "
+                     f"{yn('proviso')} | {yn('testmon')} | {ans} | {'yes' if e['big'] else 'no'} |")
+        L.append("")
+        for r in rs:
+            e = detail[r["id"]]
+            if not e["big"]:
+                continue
+            vp = r["A"]["tools"]["proviso"]
+            head = f"- **{r['instance'].split('-')[-1]} {r['split']}/{r['submission']}**"
+            if e.get("error"):
+                L.append(f"{head}: the split could not be computed ({e['error']}).")
+                continue
+            what = []
+            if vp.get("full"):
+                what.append(f"a full-suite answer ({BC.full_rule(vp.get('reason'))}: \"{vp.get('reason')}\")")
+            what.append(f"{len(e['funcs'])} changed function(s)" + (f" ({', '.join(x.split(':', 1)[1] for x in e['funcs'][:5])}"
+                                                                     f"{', ...' if len(e['funcs']) > 5 else ''})" if e["funcs"] else ""))
+            if e["module_level"]:
+                what.append("module-level code changed in " + ", ".join(f"`{m}`" for m in e["module_level"][:3]))
+            if e["import_funcs"]:
+                what.append("changed function(s) that run at import: " + ", ".join(x.split(":", 1)[1] for x in e["import_funcs"][:3]))
+            what.append(f"import-time values changed: {e['import_state_changed'] if e['import_state_changed'] is not None else 'not computed (full-suite answer before the snapshot)'}")
+            rl = []
+            for k, v in sorted(e["rules"].items(), key=lambda kv: -kv[1]["time"]):
+                lab = k
+                if k == "import-time values and the name rules" and e["import_state_changed"] == 0:
+                    lab = "the name rules (no import-time value changed)"
+                rl.append(f"{lab}: {v['n']} tests, {v['time']:.1f}% of its selected time, {v['beyond_testmon']} not selected "
+                          f"by testmon, of which broken: {len(v['broken_beyond_testmon'])}"
+                          + (f" ({', '.join(v['broken_beyond_testmon'][:3])})" if v["broken_beyond_testmon"] else ""))
+            anyb = sum(len(v["broken_beyond_testmon"]) for v in e["rules"].values())
+            L.append(f"{head}: the patch: " + "; ".join(what) + ". By rule: " + "; ".join(rl) + ". "
+                     + (f"**{anyb} broken test(s) among ValueRTS's extra tests that testmon left out.**" if anyb
+                        else "No broken test among ValueRTS's extra tests that testmon left out."))
+        summary[repo] = rs
+        L.append("")
+    sy = summary.get("sympy__sympy") or []
+    if sy:
+        mv = statistics.median(100 * (r["A"]["tools"]["proviso"].get("time_share") or 0) for r in sy)
+        mt = statistics.median(100 * (r["A"]["tools"]["testmon"].get("time_share") or 0) for r in sy)
+        L.append(f"**Over these {len(sy)} sympy cases** (the same cases for both): median share of test time ValueRTS "
+                 f"{mv:.1f}%, testmon {mt:.1f}%.")
+    return L + [""]
+
+
 def main():
     cases, setup, meta = load()
     every = [c for c in cases if all(c["s"][t] is not None for t, _ in TOOLS)]
@@ -600,6 +745,7 @@ def main():
     L += parts(cases, repos)
     L += side_by_side(cases)
     L += diag_fullsuite()
+    L += per_case_rules()
     L += ["", "## Notes", "",
           "- Session-level collection failures: ValueRTS's, NameRTS's, EkstaP's and traditional mode's test time is "
           "the selected tests' call time in the base's plain run, as END_TO_END counts it, although such a run stops "
@@ -607,8 +753,8 @@ def main():
           f"{sum(1 for c in cases if c['session'])} counted, {sum(1 for c in every if c['session'])} in the every-tool set.",
           f"- ValueRTS's cold call includes its per-base part only in an instance's first case ({sum(1 for c in cases if c['first_of_instance'])} "
           "counted cases); later cases at the same base find it built.",
-          "- Groupings and budgets of A1 to A3 were fixed before any number was produced. A1b, A4, A5 and A6 "
-          "were added after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 to A6 asked "
+          "- Groupings and budgets of A1 to A3 were fixed before any number was produced. A1b and A4 to A7 "
+          "were added after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 to A7 asked "
           "for); nothing else was added.",
           "- A1b compares different case mixes: an instance's first cases include a larger share of the slow "
           "repositories, so run-all's own times differ between the two groups too.", ""]
