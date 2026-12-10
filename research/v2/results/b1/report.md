@@ -2,7 +2,7 @@
 
 **Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or collect counts as caught when the tool's own run of its selection shows the error; results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown beside it. An entry without `missed_visible` is scored by `missed` and marked "not yet re-scored".
 
-**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 48; sqlglot map 52; sympy plain 50; xarray plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
+**Universe** (until every project is redone): "map" = tests in ValueRTS's map minus tests failing (or in files failing to collect) at P; "plain" = tests with an outcome in P's plain run, same filter (from sympy on; universe tests the map lacks count as selected by ValueRTS). Rows per project: dask plain 49; datasette map 52; loguru map 50; pvlib map 50; pygments map 52; pylint map 50; seaborn map 50; sphinx plain 50; sqlalchemy plain 49; sqlglot map 52; sympy plain 50; xarray plain 50. The ValueRTS-only redo re-scores every project on the plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
@@ -410,37 +410,37 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 ## sqlalchemy
 
-Proviso: proviso-v2.5.1 (48 pairs).
+Proviso: proviso-v2.5.1 (49 pairs).
 
-Pairs: 48 ok, 2 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
+Pairs: 49 ok, 2 skipped (do not build here), 0 errors. Environment hashes: ['83a6ccb73a54c1cd'].
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-### Scenario S (behaviour change): 47 pairs, 4 break a test; flaky failures dropped 6, flaky at parent 0
+### Scenario S (behaviour change): 48 pairs, 5 break a test; flaky failures dropped 6, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 32 (+15 tool did not run) | 0/3 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 31/32 | 0.0 | 100.0 | 100.0 | 6.2 | 0 | 100.3 / 94.1, 30 > 100% |
-| namerts (provisional) | 32 (+15 tool did not run) | 1/3 | 13/15 | 1 / 13 | 1 / 13 | 1 / 13 | 14/32 | 11850.5 | 5.9 | 0.3 | 80.5 | 0 | 2.7 / 31.7, 4 > 100% |
-| proviso | 47 | 0/4 | 0/18 | 0 / 0 | 0 / 0 | 0 / 0 | 43/47 | 10654 | 6.0 | 2.4 | 66.2 | 8 | 2.8 / 26.9, 8 > 100% |
-| run_all | 47 | 0/4 | 0/18 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 47 | 4/4 | 18/18 | 4 / 18 | 4 / 18 | 4 / 18 | 12/47 | 27577 | 0.1 | 0.0 | 99.6 | 0 | 1.3 / 6.7, 0 > 100% |
-| testmon | 47 | 0/4 | 0/18 | 0 / 0 | 0 / 0 | 0 / 0 | 40/47 | 13579 | 11.1 | 11.6 | 54.6 | 0 | 22.2 / 47.1, 10 > 100% |
-| traditional | 47 | 0/4 | 0/18 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 26.1 | 33 | 100.0 / 71.5†, 0 > 100% |
+| ekstap (provisional) | 33 (+15 tool did not run) | 0/4 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 32/33 | 0 | 100.0 | 100.0 | 6.0 | 0 | 100.3 / 94.3, 31 > 100% |
+| namerts (provisional) | 33 (+15 tool did not run) | 1/4 | 13/16 | 1 / 13 | 1 / 13 | 1 / 13 | 14/33 | 10204 | 6.5 | 0.4 | 78.6 | 0 | 2.7 / 33.8, 5 > 100% |
+| proviso | 48 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 44/48 | 10056.0 | 6.1 | 2.5 | 64.8 | 8 | 3.0 / 28.4, 9 > 100% |
+| run_all | 48 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 48 | 5/5 | 19/19 | 5 / 19 | 5 / 19 | 5 / 19 | 12/48 | 27535.5 | 0.1 | 0.0 | 99.6 | 0 | 1.3 / 6.5, 0 > 100% |
+| testmon | 48 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 41/48 | 10000.5 | 12.3 | 15.9 | 53.6 | 0 | 26.1 / 48.6, 11 > 100% |
+| traditional | 48 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 25.6 | 34 | 100.0 / 72.1†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
-### Scenario F (full commit): 47 pairs, 0 break a test; flaky failures dropped 2, flaky at parent 0
+### Scenario F (full commit): 48 pairs, 0 break a test; flaky failures dropped 2, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 32 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 31/32 | 0.0 | 100.0 | 100.0 | 9.3 | 0 | 100.3 / 91.1, 29 > 100% |
-| namerts (provisional) | 32 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/32 | 9622.5 | 5.9 | 1.2 | 79.3 | 0 | 3.1 / 32.2, 4 > 100% |
-| proviso | 47 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 44/47 | 9458 | 6.2 | 2.5 | 66.1 | 8 | 3.4 / 27.0, 8 > 100% |
-| run_all | 47 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 47 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/47 | 27371 | 0.5 | 0.0 | 99.1 | 0 | 1.5 / 9.0, 0 > 100% |
-| testmon | 47 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 40/47 | 6407 | 14.4 | 20.2 | 52.3 | 0 | 30.3 / 51.4, 12 > 100% |
-| traditional | 47 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 47/47 | 0 | 100.0 | 100.0 | 28.1 | 32 | 100.0 / 69.4†, 0 > 100% |
+| ekstap (provisional) | 33 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 32/33 | 0 | 100.0 | 100.0 | 9.0 | 0 | 100.3 / 91.3, 30 > 100% |
+| namerts (provisional) | 33 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/33 | 9041 | 6.5 | 1.7 | 77.5 | 0 | 3.2 / 34.2, 5 > 100% |
+| proviso | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/48 | 4729.0 | 6.3 | 2.7 | 64.7 | 8 | 3.7 / 28.6, 9 > 100% |
+| run_all | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 14/48 | 27323.5 | 0.5 | 0.0 | 99.0 | 0 | 1.5 / 8.8, 0 > 100% |
+| testmon | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 41/48 | 6373.5 | 16.5 | 25.0 | 51.3 | 0 | 38.4 / 52.8, 13 > 100% |
+| traditional | 48 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 48/48 | 0.0 | 100.0 | 100.0 | 27.6 | 33 | 100.0 / 70.1†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
@@ -448,7 +448,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1232.8 | 256.8 | 6.9 / 3.1 | 2482.4 | 1479.6 | 22.1 |
+| 1240.9 | 256.6 | 9.1 / 3.2 | 2483.0 | 1477.8 | 22.5 |
 
 ## sqlglot
 
