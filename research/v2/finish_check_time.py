@@ -367,7 +367,11 @@ def main():
           f"{sum(1 for c in cases if c['session'])} counted, {sum(1 for c in every if c['session'])} in the every-tool set.",
           f"- ValueRTS's cold call includes its per-base part only in an instance's first case ({sum(1 for c in cases if c['first_of_instance'])} "
           "counted cases); later cases at the same base find it built.",
-          "- Groupings and budgets were fixed before any number was produced; none was added after.", ""]
+          "- Groupings and budgets of A1 to A3 were fixed before any number was produced. A1b and A4 were added "
+          "after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 asked for); nothing else "
+          "was added.",
+          "- A1b compares different case mixes: an instance's first cases include a larger share of the slow "
+          "repositories, so run-all's own times differ between the two groups too.", ""]
     open(OUT_MD + ".new", "w").write("\n".join(L) + "\n")
     os.replace(OUT_MD + ".new", OUT_MD)
     json.dump({"meta": meta, "cases": cases, "setup": setup}, open(OUT_JSON + ".new", "w"))
