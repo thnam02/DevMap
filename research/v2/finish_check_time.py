@@ -101,6 +101,17 @@ def load():
             c["s"][t] = s
             c["all"][t] = bool(((r.get("b3") or {}).get(t) or {}).get("all_broken_selected"))
             c["all_orig"][t] = bool(((r.get("b3_orig") or r.get("b3") or {}).get(t) or {}).get("all_broken_selected"))
+        for t in ("proviso", "testmon"):   # (user, 2026-12-10, A5) side by side, no budget
+            v = ((r.get("A") or {}).get("tools") or {}).get(t)
+            v = v if isinstance(v, dict) else {}
+            bv, bo = ((r.get("b3") or {}).get(t) or {}), ((r.get("b3_orig") or r.get("b3") or {}).get(t) or {})
+            c.setdefault("detail", {})[t] = {
+                "has": t in (r.get("b3") or {}), "crashed": bool(v.get("run_shows_error")),
+                "all": bool(bv.get("all_broken_selected")), "all_orig": bool(bo.get("all_broken_selected")),
+                "none": bool(bv.get("none_broken_selected")), "none_orig": bool(bo.get("none_broken_selected")),
+                "pct_tests": bv.get("pct_tests"), "pct_time": bv.get("pct_time"),
+                "full": bool(v.get("full")) if t == "proviso" else (bv.get("pct_tests") is not None and bv.get("pct_tests") >= 100.0),
+                "reason": v.get("reason")}
         for t in ("proviso", "testmon"):   # (user, 2026-12-10) the check's two parts, where stored
             v = ((r.get("A") or {}).get("tools") or {}).get(t)
             if c["s"][t] is not None and t not in c["quiet"] and isinstance(v, dict):
@@ -291,6 +302,220 @@ def parts(cases, repos):
     return L
 
 
+def side_by_side(cases):
+    """(user, 2026-12-10, A5) sympy and pytest, counted cases, ValueRTS and testmon with no time budget."""
+    L = ["", "## A5. sympy and pytest: ValueRTS and testmon side by side, no time budget (added after the first numbers)", "",
+         "Added 2026-12-10 (user), after the first numbers. Counted cases; visible rule, original rule in brackets. "
+         "*None selected*: no broken test selected (no failure seen by the agent). Shares of tests and of test time: "
+         "medians over the cases where the share is known. *Full suite*: ValueRTS answered with the whole suite "
+         "(`full`); testmon selected every test of the universe.", "",
+         "| Repository | Tool | Cases | Every broken test selected | None selected | Median % of tests | "
+         "Median % of test time | Full-suite answers |", "|---|---|---|---|---|---|---|---|"]
+    notes = []
+    for repo in ("sympy__sympy", "pytest-dev__pytest"):
+        g = [c for c in cases if c["repo"] == repo]
+        for t in ("proviso", "testmon"):
+            d = [c["detail"][t] for c in g if c["detail"][t]["has"]]
+            n = len(d)
+            if not n:
+                L.append(f"| {repo} | {NAME[t]} | 0 | | | | | |")
+                continue
+            a, ao = sum(x["all"] for x in d), sum(x["all_orig"] for x in d)
+            z, zo = sum(x["none"] for x in d), sum(x["none_orig"] for x in d)
+            pt = [x["pct_tests"] for x in d if x["pct_tests"] is not None]
+            pm = [x["pct_time"] for x in d if x["pct_time"] is not None]
+            L.append(f"| {repo} | {NAME[t]} | {n} | {a} ({ao}) | {z} ({zo}) | "
+                     f"{statistics.median(pt):.1f}{'' if len(pt) == n else f' (n {len(pt)})'} | "
+                     f"{statistics.median(pm):.1f}{'' if len(pm) == n else f' (n {len(pm)})'} | {sum(x['full'] for x in d)} |")
+            if t == "testmon":
+                cr = [x for x in d if x["crashed"]]
+                if cr:
+                    notes.append(f"- **testmon's {len(cr)} crashed {repo} cases** (its own selection run crashed on the "
+                                 "session-level collection error): every broken test selected under the visible rule "
+                                 f"{sum(x['all'] for x in cr)} of {len(cr)}, under the original rule "
+                                 f"{sum(x['all_orig'] for x in cr)} of {len(cr)}; none selected {sum(x['none'] for x in cr)} "
+                                 f"({sum(x['none_orig'] for x in cr)}). Both rules score them the same way: the run shows "
+                                 "the error the agent must see (b3.summary: `run_shows_error`), so they count as caught; "
+                                 "the share of tests and of time is unknown there and left out of the medians, and they "
+                                 "are not counted as full-suite answers.")
+    return L + [""] + notes
+
+
+def diag_fullsuite():
+    """(user, 2026-12-10, A6) Report only, no tool change, no test or tool run: the sympy cases where ValueRTS answered
+    with the full suite because its edited functions reach >= 90% of the test time (impact.EARLY_FULL_SHARE), in
+    SYMPY_ORDER. Per case: what the patch changes (base vs patched source, by qualified name); the tests ValueRTS's map
+    links to the edited functions, directly or only through a fixture the test uses (impact.Dep.reaches); testmon's
+    selection (the stored A_selections.json) and its stored database (testmondata, read with testmon's own
+    fingerprint code, testmon.process_code, as testmon_why.py does), for the tests the map links and testmon left out."""
+    import ast
+    import sqlite3
+    import subprocess
+    import tempfile
+    W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
+    REPO = "sympy__sympy"
+    rows = B3.rows()
+    order = [cid for x in json.load(open(os.path.join(B3.OUT, "SYMPY_ORDER.json")))["order"] for cid in x["cases"]]
+    pick = []
+    for cid in order:
+        r = rows.get(cid)
+        if not r or r.get("status") != "ok" or not r.get("reproduced") or not (r.get("inclusion") or {}).get("included"):
+            continue
+        v = ((r.get("A") or {}).get("tools") or {}).get("proviso") or {}
+        if v.get("full") and str(v.get("reason") or "").startswith("your edited functions run in"):
+            pick.append(r)
+    base_commit = {}
+    for line in open(os.path.join(B3.RES, "swe", "instances.jsonl")):
+        x = json.loads(line)
+        base_commit[x["instance_id"]] = x["base_commit"]
+    L = ["", "## A6. Diagnosis: sympy's full-suite answers by share of test time (added after the first numbers)", "",
+         "Added 2026-12-10 (user), report only: no tool change, no test or tool run. The counted sympy cases where "
+         "ValueRTS answered with the whole suite because its edited functions run in at least 90% of the test time "
+         "(`EARLY_FULL_SHARE` = 0.9 in src/dc_engine/impact.py: the selection could only grow from there, so it skips "
+         f"the import-time snapshot and runs everything), in SYMPY_ORDER.json's order: {len(pick)} cases. Sources: the "
+         "agent patch as fetched (B3's patches folder), the base commit's source (the local sympy clone, `git show`), "
+         "ValueRTS's stored map (the instance's covmap.json), testmon's stored selection (A_selections.json) and "
+         "database (testmondata, read with testmon's own fingerprint code `testmon.process_code`, as testmon_why.py)."]
+    if not pick:
+        return L + ["", "No such case.", ""]
+    tm_mod = None
+    for r in pick:
+        A = r["A"]
+        inst, split, sub = r["instance"], r["split"], r["submission"]
+        sp = sorted(glob.glob(os.path.join(W, "swe", "envs", f"{REPO}__{r.get('version')}", "lib", "python3*", "site-packages")))
+        if sp and tm_mod is None:
+            sys.path.append(sp[-1])
+            import testmon.process_code as tm_mod  # noqa: F811
+        patch = open(os.path.join(W, "swe", "patches", split, sub, inst + ".diff"), errors="surrogateescape").read()
+        base = base_commit[inst]
+        clone = os.path.join(W, "swe", "repos", REPO)
+        files = sorted(set(re.findall(r"^\+\+\+ b/(\S+\.py)$", patch, re.M)) | set(re.findall(r"^--- a/(\S+\.py)$", patch, re.M)))
+        pkg = [f for f in files if f.startswith("sympy/") and "/tests/" not in f]
+        other = [f for f in files if f not in pkg]
+        tmp = tempfile.mkdtemp(prefix="fsdiag-")
+        subprocess.run(["git", "init", "-q", tmp], check=True)
+        before = {}
+        for f in pkg:
+            pr = subprocess.run(["git", "-C", clone, "show", f"{base}:{f}"], capture_output=True)
+            before[f] = pr.stdout.decode("utf-8", "surrogateescape") if pr.returncode == 0 else None
+            if before[f] is not None:
+                os.makedirs(os.path.dirname(os.path.join(tmp, f)), exist_ok=True)
+                open(os.path.join(tmp, f), "w", errors="surrogateescape").write(before[f])
+        inc = sum((["--include", f] for f in pkg), [])
+        ap = subprocess.run(["git", "-C", tmp, "apply", *inc, "-"], input=patch.encode("utf-8", "surrogateescape"),
+                            capture_output=True)
+        after = {f: (open(os.path.join(tmp, f), errors="surrogateescape").read() if os.path.exists(os.path.join(tmp, f)) else None)
+                 for f in pkg}
+
+        def funcs_of(src):
+            out = {}
+            try:
+                tree = ast.parse(src)
+            except SyntaxError:
+                return None
+
+            def walk(body, pre):
+                for n in body:
+                    if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        out[pre + n.name] = (n.lineno, ast.dump(n))
+                        walk(n.body, pre + n.name + ".")
+                    elif isinstance(n, ast.ClassDef):
+                        walk(n.body, pre + n.name + ".")
+            walk(tree.body, "")
+            return out
+        edited, desc = set(), []
+        for f in pkg:
+            fb, fa = funcs_of(before[f] or ""), (funcs_of(after[f]) if after[f] is not None else None)
+            if fa is None:
+                desc.append(f"`{f}`: the patched file does not parse")
+                fa = {}
+            ch = sorted(n for n in fb if n in fa and fb[n][1] != fa[n][1])
+            rm = sorted(n for n in fb if n not in fa)
+            ad = sorted(n for n in fa if n not in fb)
+            edited |= {(f, fb[n][0]) for n in ch + rm}
+            desc.append(f"`{f}`: {len(ch)} function(s) changed" + (f" ({', '.join(ch[:6])}{', ...' if len(ch) > 6 else ''})" if ch else "")
+                        + (f", {len(rm)} removed" + (f" ({', '.join(rm[:4])}{', ...' if len(rm) > 4 else ''})" if rm else "") if rm else "")
+                        + (f", {len(ad)} added" + (f" ({', '.join(ad[:4])}{', ...' if len(ad) > 4 else ''})" if ad else "") if ad else ""))
+        cm = json.load(open(os.path.join(W, f"b3-{REPO}", "b3", inst, "covmap.json")))
+        fx = {k: {tuple(x) for x in (v.get("funcs") or [])} for k, v in (cm.get("__fixtures__") or {}).items()}
+        tests = {k: v for k, v in cm.items() if not k.startswith("__")}
+        own = {k for k, v in tests.items() if {tuple(x) for x in v.get("funcs") or []} & edited}
+        via = {k for k, v in tests.items() if k not in own and any(edited & fx.get(x, set()) for x in v.get("fx") or [])}
+        tot = sum(v.get("time") or 0 for v in tests.values())
+        share = lambda ks: 100 * sum(tests[k].get("time") or 0 for k in ks) / tot if tot else 0  # noqa: E731
+        selp = os.path.join(W, f"b3-{REPO}", "b3", inst, f"{split}-{sub}", "A_selections.json")
+        tsel = set((json.load(open(selp)) if os.path.exists(selp) else {}).get("testmon") or []) & set(tests)
+        vt = (own | via) - tsel
+        # testmon's own record for the tests the map links and testmon left out
+        gone = {}
+        db = sqlite3.connect(f"file:{os.path.join(W, f'b3-{REPO}', 'b3', inst, 'testmondata')}?mode=ro", uri=True)
+        rec = collections.defaultdict(dict)
+        for name, fn, blob in db.execute(
+                "select te.test_name, fp.filename, fp.method_checksums from test_execution te join test_execution_file_fp x "
+                "on x.test_execution_id = te.id join file_fp fp on fp.id = x.fingerprint_id"):
+            if fn in pkg:
+                rec[name][fn] = set(tm_mod.blob_to_checksums(blob))
+        tm_tests = {name for (name,) in db.execute("select test_name from test_execution")}
+        for f in pkg:
+            if before[f] is None or after[f] is None:
+                continue
+            try:
+                mb, ma = tm_mod.Module(source_code=before[f]), tm_mod.Module(source_code=after[f])
+            except Exception:   # noqa: BLE001
+                continue
+            aft = set(ma.checksums)
+            names = [("<module>" if b_.name == "unknown" else b_.name) for b_ in mb.blocks]
+            cs = tm_mod.methods_to_checksums([b_.checksum for b_ in mb.blocks])
+            gone[f] = {c_: n_ for c_, n_ in zip(cs, names) if c_ not in aft}
+        why = collections.Counter()
+        for k in vt:
+            if k not in tm_tests:
+                why["not in testmon's database"] += 1
+            elif not any(f in rec[k] for f in gone):
+                why["its record holds none of the changed files"] += 1
+            elif any(rec[k].get(f, set()) & set(g) for f, g in gone.items()):
+                why["its record holds a changed block (testmon would select it)"] += 1
+            else:
+                why["its record holds the changed file but none of the changed blocks"] += 1
+        vt_via = len(vt & via)
+        tv = tsel - (own | via)
+        tmv = (A.get("tools") or {}).get("testmon") or {}
+        fail = A.get("failing") or []
+        sess = r.get("collect_failure") == "session"
+        if sess:
+            tm_line = ("testmon's own selection run crashed on the session-level collection error, so it has no "
+                       "selection; under both rules its run shows the error, "
+                       "so it counts as catching every broken test; its share of tests is unknown.")
+        else:
+            m = tmv.get("missed_visible", tmv.get("missed")) or []
+            tm_line = (f"testmon selected {tmv.get('selected')} tests ({100 * (tmv.get('time_share') or 0):.1f}% of the "
+                       f"test time) and **{'missed ' + str(len(m)) + ' of the ' + str(len(fail)) + ' broken tests' if m else 'holds every one of the ' + str(len(fail)) + ' broken tests'}**.")
+        gb = sorted({n_ for g in gone.values() for n_ in g.values()})
+        L += ["", f"### {inst} {split}/{sub}" + (" (session-level collection failure)" if sess else ""), "",
+              f"- **Patch:** package files: " + ("; ".join(desc) if desc else "none") +
+              (f". Outside the package (not imported by the tests): {', '.join(other)}" if other else "") +
+              (f". (git apply on the base copies: {ap.stderr.decode()[-120:].strip()})" if ap.returncode else "") + ".",
+              f"- **testmon's changed blocks** (base blocks whose checksum is gone after the patch): {len(gb)}"
+              + (f" ({', '.join(gb[:8])}{', ...' if len(gb) > 8 else ''})" if gb else "") + ".",
+              f"- **ValueRTS:** {(A['tools']['proviso'] or {}).get('reason')}; it ran all {(A['tools']['proviso'] or {}).get('selected')} "
+              f"tests. Its map links {len(own | via)} tests ({share(own | via):.1f}% of the map's test time) to the edited "
+              f"functions: {len(own)} ran one in the test itself ({share(own):.1f}%), {len(via)} only through a fixture "
+              f"they use ({share(via):.1f}%).",
+              f"- **testmon:** {tm_line}",
+              f"- **Tests the map links and testmon left out:** {len(vt)} ({vt_via} of them linked only through a fixture)"
+              + (": " + "; ".join(f"{k} {v}" for k, v in why.most_common()) if vt else "") + "."
+              + (f" testmon also selected {len(tv)} tests the map does not link to the edited functions." if tv else ""),
+              ]
+    L += ["", "**Reading.** testmon's blocks are one per function body plus one per file for everything outside function "
+          "bodies (testmon_why.py, TESTMON_WHY.md), so it does not compare finer blocks than ValueRTS's functions here. "
+          "Where it selects fewer tests, the line *Tests the map links and testmon left out* says why from testmon's own "
+          "record. A test linked only through a fixture ran the edited function in a fixture it uses (sympy's per-file "
+          "`file_clear_cache` or the session's), which ValueRTS's map credits to every test that uses the fixture, "
+          "while testmon's record holds what ran during each test's own set-up, call and teardown. That the tests "
+          "would also fail is not implied: the broken-test line says whether testmon missed any.", ""]
+    return L
+
+
 def main():
     cases, setup, meta = load()
     every = [c for c in cases if all(c["s"][t] is not None for t, _ in TOOLS)]
@@ -360,6 +585,8 @@ def main():
     L += a3(every)
     L += first_later(cases)
     L += parts(cases, repos)
+    L += side_by_side(cases)
+    L += diag_fullsuite()
     L += ["", "## Notes", "",
           "- Session-level collection failures: ValueRTS's, NameRTS's, EkstaP's and traditional mode's test time is "
           "the selected tests' call time in the base's plain run, as END_TO_END counts it, although such a run stops "
@@ -367,9 +594,9 @@ def main():
           f"{sum(1 for c in cases if c['session'])} counted, {sum(1 for c in every if c['session'])} in the every-tool set.",
           f"- ValueRTS's cold call includes its per-base part only in an instance's first case ({sum(1 for c in cases if c['first_of_instance'])} "
           "counted cases); later cases at the same base find it built.",
-          "- Groupings and budgets of A1 to A3 were fixed before any number was produced. A1b and A4 were added "
-          "after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 asked for); nothing else "
-          "was added.",
+          "- Groupings and budgets of A1 to A3 were fixed before any number was produced. A1b, A4, A5 and A6 "
+          "were added after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 to A6 asked "
+          "for); nothing else was added.",
           "- A1b compares different case mixes: an instance's first cases include a larger share of the slow "
           "repositories, so run-all's own times differ between the two groups too.", ""]
     open(OUT_MD + ".new", "w").write("\n".join(L) + "\n")
