@@ -194,7 +194,9 @@ Denominator: Verified patches whose FAIL_TO_PASS tests all pass (none in `failur
 
 ## 9. B3's measured regressions by the strength and date of the agent that made them
 
-**Cases.** The B3 report's case set as it stands: rows of status ok, reproduced, of included instances, with every tool's result (the report's first tool table), scored by the visible rule. B3 rows read at 2026-12-10T02:24:25Z from rows.w0.jsonl (last written 2026-12-09T23:01Z), rows.w1.jsonl (last written 2026-12-09T22:22Z): 327 rows of 449 sampled cases; 211 counted; 189 with every tool's result, used here. Left out for a tool without a result: 8 pytest-dev__pytest (no namerts result); 14 sympy__sympy (no tdad result). Sympy cases as far as they are done: 14 counted, 0 of them in this set.
+**Scoring:** the visible rule is the main scoring (`missed_visible`: a test file that fails to import or collect counts as caught when the tool's own run of its selection shows the error; in a session-level failure, when the tool selected at least one test or its own run crashed on the error; results/SCORING_VISIBLE.md); the original rule (`missed`: caught only when a test of that file in the universe is selected) is shown beside it as "Every broken test selected, original rule". An entry without `missed_visible` is scored by `missed`.
+
+**Cases.** The B3 report's case set as it stands: rows of status ok, reproduced, of included instances, with every tool's result (the report's first tool table), scored by the visible rule. B3 rows read at 2026-12-10T03:27:22Z from rows.w0.jsonl (last written 2026-12-10T03:12Z), rows.w1.jsonl (last written 2026-12-10T03:13Z): 330 rows of 449 sampled cases; 214 counted; 189 with every tool's result, used here. Left out for a tool without a result: 8 pytest-dev__pytest (no namerts result); 17 sympy__sympy (no tdad result). Sympy cases as far as they are done: 17 counted, 0 of them in this set.
 
 **Mapping.** Each case's split and submission are in its B3 row (from the sample). 189 of 189 cases map to a submission of the pinned list. 20 have no resolved rate. By split: Verified 75, Lite 11, full test 103. **The 114 non-Verified cases are placed by their submission's resolved rate on its own split** (Lite over 300, full test over 2,294), not on Verified, against Verified's quartile boundaries; rates on the full test split run lower than on Verified, so those cases sit lower than their agents would on Verified.
 
@@ -202,67 +204,90 @@ Denominator: Verified patches whose FAIL_TO_PASS tests all pass (none in `failur
 
 ### 9a. By strength (table 3's Verified quartile boundaries)
 
-| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | None selected | Median % test time | Notes |
-|---|---|---|---|---|---|---|---|
-| Q1 (weakest, 10.2–42.4%) | 141 | 32 / 9 / 100 | ValueRTS | 133 (94%) | 0 (0%) | 29.6 |  |
-| | | | testmon | 132 (94%) | 0 (0%) | 33.8 |  |
-| | | | NameRTS | 120 (85%) | 4 (3%) | 61.1 |  |
-| | | | EkstaP | 140 (99%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 135 (96%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 22 (16%) | 65 (46%) | 2.3 |  |
-| Q2 (second, 42.4–56.6%) | 23 | 18 / 2 / 3 | ValueRTS | 22 (96%) | 0 (0%) | 29.9 |  |
-| | | | testmon | 22 (96%) | 0 (0%) | 57.0 |  |
-| | | | NameRTS | 20 (87%) | 0 (0%) | 86.4 |  |
-| | | | EkstaP | 23 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 22 (96%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 7 (30%) | 8 (35%) | 3.4 |  |
-| Q3 (third, 57.0–70.4%) | 4 | 4 / 0 / 0 | ValueRTS | 2 (50%) | 0 (0%) | 28.2 | too small to read (under 20 cases) |
-| | | | testmon | 3 (75%) | 0 (0%) | 32.2 |  |
-| | | | NameRTS | 2 (50%) | 0 (0%) | 51.6 |  |
-| | | | EkstaP | 4 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 3 (75%) | 0 (0%) | 28.2 |  |
-| | | | TDAD | 0 (0%) | 1 (25%) | 10.2 |  |
-| Q4 (strongest, 70.4–79.2%) | 1 | 1 / 0 / 0 | ValueRTS | 1 (100%) | 0 (0%) | 74.4 | too small to read (under 20 cases) |
-| | | | testmon | 1 (100%) | 0 (0%) | 74.4 |  |
-| | | | NameRTS | 1 (100%) | 0 (0%) | 98.8 |  |
-| | | | EkstaP | 1 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 1 (100%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 0 (0%) | 1 (100%) | 0.4 |  |
-| no resolved rate | 20 | 20 / 0 / 0 | ValueRTS | 15 (75%) | 0 (0%) | 54.8 |  |
-| | | | testmon | 16 (80%) | 0 (0%) | 49.6 |  |
-| | | | NameRTS | 12 (60%) | 6 (30%) | 58.0 |  |
-| | | | EkstaP | 20 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 16 (80%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 8 (40%) | 1 (5%) | 3.6 |  |
+| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | Every broken test selected, original rule | None selected | Median % test time | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Q1 (weakest, 10.2–42.4%) | 141 | 32 / 9 / 100 | ValueRTS | 133 (94%) | 133 (94%) | 0 (0%) | 29.6 |  |
+| | | | testmon | 132 (94%) | 128 (91%) | 0 (0%) | 33.8 |  |
+| | | | NameRTS | 120 (85%) | 120 (85%) | 4 (3%) | 61.1 |  |
+| | | | EkstaP | 140 (99%) | 140 (99%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 135 (96%) | 135 (96%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 22 (16%) | 22 (16%) | 65 (46%) | 2.3 |  |
+| Q2 (second, 42.4–56.6%) | 23 | 18 / 2 / 3 | ValueRTS | 22 (96%) | 22 (96%) | 0 (0%) | 29.9 |  |
+| | | | testmon | 22 (96%) | 21 (91%) | 0 (0%) | 57.0 |  |
+| | | | NameRTS | 20 (87%) | 20 (87%) | 0 (0%) | 86.4 |  |
+| | | | EkstaP | 23 (100%) | 23 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 22 (96%) | 22 (96%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 7 (30%) | 7 (30%) | 8 (35%) | 3.4 |  |
+| Q3 (third, 57.0–70.4%) | 4 | 4 / 0 / 0 | ValueRTS | 2 (50%) | 2 (50%) | 0 (0%) | 28.2 | too small to read (under 20 cases) |
+| | | | testmon | 3 (75%) | 3 (75%) | 0 (0%) | 32.2 |  |
+| | | | NameRTS | 2 (50%) | 2 (50%) | 0 (0%) | 51.6 |  |
+| | | | EkstaP | 4 (100%) | 4 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 3 (75%) | 3 (75%) | 0 (0%) | 28.2 |  |
+| | | | TDAD | 0 (0%) | 0 (0%) | 1 (25%) | 10.2 |  |
+| Q4 (strongest, 70.4–79.2%) | 1 | 1 / 0 / 0 | ValueRTS | 1 (100%) | 1 (100%) | 0 (0%) | 74.4 | too small to read (under 20 cases) |
+| | | | testmon | 1 (100%) | 1 (100%) | 0 (0%) | 74.4 |  |
+| | | | NameRTS | 1 (100%) | 1 (100%) | 0 (0%) | 98.8 |  |
+| | | | EkstaP | 1 (100%) | 1 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 1 (100%) | 1 (100%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 0 (0%) | 0 (0%) | 1 (100%) | 0.4 |  |
+| no resolved rate | 20 | 20 / 0 / 0 | ValueRTS | 15 (75%) | 15 (75%) | 0 (0%) | 54.8 |  |
+| | | | testmon | 16 (80%) | 15 (75%) | 0 (0%) | 49.6 |  |
+| | | | NameRTS | 12 (60%) | 12 (60%) | 6 (30%) | 58.0 |  |
+| | | | EkstaP | 20 (100%) | 20 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 16 (80%) | 16 (80%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 8 (40%) | 8 (40%) | 1 (5%) | 3.6 |  |
 
 ### 9b. By half-year of submission date
 
-| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | None selected | Median % test time | Notes |
-|---|---|---|---|---|---|---|---|
-| 2024H1 | 11 | 0 / 0 / 11 | ValueRTS | 10 (91%) | 0 (0%) | 39.5 | too small to read (under 20 cases) |
-| | | | testmon | 11 (100%) | 0 (0%) | 47.6 |  |
-| | | | NameRTS | 7 (64%) | 0 (0%) | 87.0 |  |
-| | | | EkstaP | 11 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 11 (100%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 2 (18%) | 5 (45%) | 1.4 |  |
-| 2024H2 | 114 | 37 / 9 / 68 | ValueRTS | 108 (95%) | 0 (0%) | 31.0 |  |
-| | | | testmon | 107 (94%) | 0 (0%) | 44.1 |  |
-| | | | NameRTS | 98 (86%) | 4 (4%) | 68.5 |  |
-| | | | EkstaP | 113 (99%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 109 (96%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 18 (16%) | 48 (42%) | 2.5 |  |
-| 2025H1 | 37 | 15 / 1 / 21 | ValueRTS | 33 (89%) | 0 (0%) | 25.0 |  |
-| | | | testmon | 33 (89%) | 0 (0%) | 29.3 |  |
-| | | | NameRTS | 31 (84%) | 0 (0%) | 48.3 |  |
-| | | | EkstaP | 37 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 34 (92%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 9 (24%) | 16 (43%) | 4.7 |  |
-| 2025H2 | 27 | 23 / 1 / 3 | ValueRTS | 22 (81%) | 0 (0%) | 54.7 |  |
-| | | | testmon | 23 (85%) | 0 (0%) | 46.0 |  |
-| | | | NameRTS | 19 (70%) | 6 (22%) | 69.1 |  |
-| | | | EkstaP | 27 (100%) | 0 (0%) | 100.0 |  |
-| | | | traditional | 23 (85%) | 0 (0%) | 100.0 |  |
-| | | | TDAD | 8 (30%) | 7 (26%) | 3.4 |  |
+| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | Every broken test selected, original rule | None selected | Median % test time | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 2024H1 | 11 | 0 / 0 / 11 | ValueRTS | 10 (91%) | 10 (91%) | 0 (0%) | 39.5 | too small to read (under 20 cases) |
+| | | | testmon | 11 (100%) | 10 (91%) | 0 (0%) | 47.6 |  |
+| | | | NameRTS | 7 (64%) | 7 (64%) | 0 (0%) | 87.0 |  |
+| | | | EkstaP | 11 (100%) | 11 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 11 (100%) | 11 (100%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 2 (18%) | 2 (18%) | 5 (45%) | 1.4 |  |
+| 2024H2 | 114 | 37 / 9 / 68 | ValueRTS | 108 (95%) | 108 (95%) | 0 (0%) | 31.0 |  |
+| | | | testmon | 107 (94%) | 103 (90%) | 0 (0%) | 44.1 |  |
+| | | | NameRTS | 98 (86%) | 98 (86%) | 4 (4%) | 68.5 |  |
+| | | | EkstaP | 113 (99%) | 113 (99%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 109 (96%) | 109 (96%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 18 (16%) | 18 (16%) | 48 (42%) | 2.5 |  |
+| 2025H1 | 37 | 15 / 1 / 21 | ValueRTS | 33 (89%) | 33 (89%) | 0 (0%) | 25.0 |  |
+| | | | testmon | 33 (89%) | 33 (89%) | 0 (0%) | 29.3 |  |
+| | | | NameRTS | 31 (84%) | 31 (84%) | 0 (0%) | 48.3 |  |
+| | | | EkstaP | 37 (100%) | 37 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 34 (92%) | 34 (92%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 9 (24%) | 9 (24%) | 16 (43%) | 4.7 |  |
+| 2025H2 | 27 | 23 / 1 / 3 | ValueRTS | 22 (81%) | 22 (81%) | 0 (0%) | 54.7 |  |
+| | | | testmon | 23 (85%) | 22 (81%) | 0 (0%) | 46.0 |  |
+| | | | NameRTS | 19 (70%) | 19 (70%) | 6 (22%) | 69.1 |  |
+| | | | EkstaP | 27 (100%) | 27 (100%) | 0 (0%) | 100.0 |  |
+| | | | traditional | 23 (85%) | 23 (85%) | 0 (0%) | 100.0 |  |
+| | | | TDAD | 8 (30%) | 8 (30%) | 7 (26%) | 3.4 |  |
 
 **Too small to read (fewer than 20 cases):** by strength: Q3 (third, 57.0–70.4%), Q4 (strongest, 70.4–79.2%); by half-year: 2024H1.
+
+
+### 9c. Diagnostic, post hoc, added after seeing section 9
+
+**Post hoc, added after seeing section 9** (user, 2026-12-10): not one of the fixed groupings. For the 2025H2 group and the no-resolved-rate group of section 9, with 2024H2 as the comparison: cases per repository and, per repository, ValueRTS's and testmon's cases with every broken test selected (visible rule; original rule beside) and median % test time. The groups overlap (a case can be in 2025H2 and without a resolved rate).
+
+| Group | Repository | Cases | ValueRTS: every broken test selected | ValueRTS, original rule | ValueRTS: median % test time | testmon: every broken test selected | testmon, original rule | testmon: median % test time |
+|---|---|---|---|---|---|---|---|---|
+| 2025H2 | pydata__xarray | 11 | 11 (100%) | 11 (100%) | 74.4 | 11 (100%) | 10 (91%) | 64.6 |
+| 2025H2 | sphinx-doc__sphinx | 11 | 6 (55%) | 6 (55%) | 32.6 | 8 (73%) | 8 (73%) | 46.0 |
+| 2025H2 | mwaskom__seaborn | 3 | 3 (100%) | 3 (100%) | 4.3 | 2 (67%) | 2 (67%) | 2.9 |
+| 2025H2 | pylint-dev__pylint | 2 | 2 (100%) | 2 (100%) | 100.0 | 2 (100%) | 2 (100%) | 85.4 |
+| 2025H2 | **all** | 27 | 22 (81%) | 22 (81%) | 54.7 | 23 (85%) | 22 (81%) | 46.0 |
+| no resolved rate | pydata__xarray | 9 | 9 (100%) | 9 (100%) | 54.7 | 9 (100%) | 8 (89%) | 46.2 |
+| no resolved rate | sphinx-doc__sphinx | 8 | 3 (38%) | 3 (38%) | 51.1 | 5 (62%) | 5 (62%) | 68.7 |
+| no resolved rate | mwaskom__seaborn | 2 | 2 (100%) | 2 (100%) | 52.1 | 1 (50%) | 1 (50%) | 2.1 |
+| no resolved rate | pylint-dev__pylint | 1 | 1 (100%) | 1 (100%) | 100.0 | 1 (100%) | 1 (100%) | n/a |
+| no resolved rate | **all** | 20 | 15 (75%) | 15 (75%) | 54.8 | 16 (80%) | 15 (75%) | 49.6 |
+| 2024H2 (comparison) | pydata__xarray | 49 | 49 (100%) | 49 (100%) | 50.3 | 48 (98%) | 45 (92%) | 55.1 |
+| 2024H2 (comparison) | sphinx-doc__sphinx | 46 | 40 (87%) | 40 (87%) | 30.3 | 42 (91%) | 41 (89%) | 45.5 |
+| 2024H2 (comparison) | mwaskom__seaborn | 10 | 10 (100%) | 10 (100%) | 4.3 | 9 (90%) | 9 (90%) | 4.3 |
+| 2024H2 (comparison) | pylint-dev__pylint | 9 | 9 (100%) | 9 (100%) | 100.0 | 8 (89%) | 8 (89%) | 33.5 |
+| 2024H2 (comparison) | **all** | 114 | 108 (95%) | 108 (95%) | 31.0 | 107 (94%) | 103 (90%) | 44.1 |
 
