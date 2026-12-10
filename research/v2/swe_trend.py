@@ -783,7 +783,10 @@ def b3_cases():
     ok = [r for r in rs if r.get("status") == "ok"]
     rep = [r for r in ok if r.get("reproduced") and (r.get("inclusion") or {}).get("included")]
     every = [r for r in rep if all(t in (r.get("b3") or {}) for t in B3.TOOLS)]
-    return every, {"rows": len(rs), "counted": len(rep), "every": len(every), "read_at": read_at, "files": stamp}
+    gone = collections.Counter((r["repo"], ", ".join(t for t in B3.TOOLS if t not in (r.get("b3") or {})))
+                               for r in rep if r not in every)
+    return every, {"rows": len(rs), "counted": len(rep), "every": len(every), "read_at": read_at, "files": stamp,
+                   "gone": gone, "sympy_counted": sum(1 for r in rep if r["repo"] == "sympy__sympy")}
 
 
 def split_b(P):
@@ -846,7 +849,9 @@ def split_b(P):
          f"every tool's result (the report's first tool table), scored by the visible rule. B3 rows read at "
          f"{meta['read_at']} from {', '.join(f'{k} (last written {v})' for k, v in meta['files'].items())}: "
          f"{meta['rows']} rows of 449 sampled cases; {meta['counted']} counted; {meta['every']} with every tool's "
-         f"result, used here. Sympy cases as far as they are done: {sym} of them are in this set.", "",
+         f"result, used here. Left out for a tool without a result: "
+         + ("; ".join(f"{n} {repo} (no {t} result)" for (repo, t), n in sorted(meta["gone"].items())) or "none")
+         + f". Sympy cases as far as they are done: {meta['sympy_counted']} counted, {sym} of them in this set.", "",
          f"**Mapping.** Each case's split and submission are in its B3 row (from the sample). {mapped} of "
          f"{len(cases)} cases map to a submission of the pinned list"
          + (f"; {len(unmapped)} do not ({', '.join(unmapped)})" if unmapped else "") + f". {norr} have no resolved rate. "
