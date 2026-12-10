@@ -6,7 +6,7 @@
 
 **TDAD**: its selection is not deterministic at its cap of 50: indexing the same commit twice gave identical selections in 5 of 10 pair-scenarios (sqlglot, 5 pairs; results/b1/VALUERTS_ONLY_SELFTEST.md).
 
-**Suite limit**: 1800 s per suite run (the plain run at P, each scenario's runs, confirmation re-runs), for every project and tool version. A pair in which a suite run hits it is rerun once, whole, at 3600 s (research/v2/b1_limit_rerun.py); the new row replaces the old one and says so (`limit_rerun`: both limits, what hit the first one), the old row goes to the project's superseded.jsonl. The pair is neither recorded as an error nor dropped: whatever the rerun gives, a second timeout included, is its row. Pairs rerun so far: sqlalchemy 3 (8b3f58444c: scenario F's run, then ok, 3c5e31f768: the plain run at P, then ok, baff8f671c: the plain run at P, then ok). **sqlalchemy (user, 2026-12-07)**: from the pair after b4e04dc28f8e on, every suite run of every tool runs at 3600 s from the start, with the same outcome as the rule above (1800 s, then one whole rerun at 3600 s) but without the wasted first attempt; such a row says so (`suite_limit_s`: 3600) and is not rerun. The pairs whose run hit 1800 s before the change stay in the rerun queue. Rows run at 3600 s from the start so far: none yet.
+**Suite limit**: 1800 s per suite run (the plain run at P, each scenario's runs, confirmation re-runs), for every project and tool version. A pair in which a suite run hits it is rerun once, whole, at 3600 s (research/v2/b1_limit_rerun.py); the new row replaces the old one and says so (`limit_rerun`: both limits, what hit the first one), the old row goes to the project's superseded.jsonl. The pair is neither recorded as an error nor dropped: whatever the rerun gives, a second timeout included, is its row. Pairs rerun so far: sqlalchemy 4 (8b3f58444c: scenario F's run, then ok, 3c5e31f768: the plain run at P, then ok, baff8f671c: the plain run at P, then ok, 6dfabf42c6: scenario S's run, then ok). **sqlalchemy (user, 2026-12-07)**: from the pair after b4e04dc28f8e on, every suite run of every tool runs at 3600 s from the start, with the same outcome as the rule above (1800 s, then one whole rerun at 3600 s) but without the wasted first attempt; such a row says so (`suite_limit_s`: 3600) and is not rerun. The pairs whose run hit 1800 s before the change stay in the rerun queue. Rows run at 3600 s from the start so far: none yet.
 
 ## dask
 
@@ -416,17 +416,17 @@ Pairs: 52 ok, 0 skipped (do not build here), 0 errors. Environment hashes: ['83a
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
-### Scenario S (behaviour change): 51 pairs, 5 break a test; flaky failures dropped 6, flaky at parent 0
+### Scenario S (behaviour change): 52 pairs, 5 break a test; flaky failures dropped 6, flaky at parent 0
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 36 (+15 tool did not run) | 0/4 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 35/36 | 0.0 | 100.0 | 100.0 | 5.5 | 0 | 100.3 / 94.8, 34 > 100% |
-| namerts (provisional) | 36 (+15 tool did not run) | 1/4 | 13/16 | 1 / 13 | 1 / 13 | 1 / 13 | 15/36 | 11850.5 | 6.8 | 0.5 | 78.3 | 0 | 2.8 / 36.3, 5 > 100% |
-| proviso | 51 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 47/51 | 10654 | 6.2 | 2.5 | 64.1 | 9 | 3.2 / 29.0, 10 > 100% |
-| run_all | 51 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 51 | 5/5 | 19/19 | 5 / 19 | 5 / 19 | 5 / 19 | 13/51 | 27551 | 0.1 | 0.0 | 99.6 | 0 | 1.3 / 7.7, 0 > 100% |
-| testmon | 51 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 44/51 | 6422 | 14.1 | 27.6 | 51.3 | 0 | 37.6 / 51.6, 13 > 100% |
-| traditional | 51 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 51/51 | 0 | 100.0 | 100.0 | 24.1 | 37 | 100.0 / 73.7†, 0 > 100% |
+| ekstap (provisional) | 37 (+15 tool did not run) | 0/4 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 36/37 | 0 | 100.0 | 100.0 | 8.0 | 0 | 100.3 / 92.3, 34 > 100% |
+| namerts (provisional) | 37 (+15 tool did not run) | 1/4 | 13/16 | 1 / 13 | 1 / 13 | 1 / 13 | 16/37 | 10204 | 6.5 | 0.4 | 78.9 | 0 | 2.7 / 35.3, 5 > 100% |
+| proviso | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 48/52 | 10056.0 | 6.1 | 2.5 | 64.7 | 9 | 3.3 / 28.6, 10 > 100% |
+| run_all | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
+| tdad | 52 | 5/5 | 19/19 | 5 / 19 | 5 / 19 | 5 / 19 | 14/52 | 27522.5 | 0.1 | 0.0 | 99.6 | 0 | 1.3 / 7.6, 0 > 100% |
+| testmon | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 45/52 | 6395.5 | 16.3 | 28.5 | 50.3 | 0 | 39.9 / 53.0, 14 > 100% |
+| traditional | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 25.5 | 37 | 100.0 / 72.3†, 0 > 100% |
 
 *(provisional)*: NameRTS's or EkstaP's set-up for this project is not yet verified against NameRTS's published results (results/NAMERTS_VERIFICATION.md).
 
@@ -436,9 +436,9 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ekstap (provisional) | 37 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 36/37 | 0 | 100.0 | 100.0 | 8.0 | 0 | 100.3 / 92.3, 34 > 100% |
 | namerts (provisional) | 37 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 16/37 | 10204 | 6.5 | 1.7 | 77.9 | 0 | 3.2 / 35.8, 5 > 100% |
-| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 10056.0 | 6.3 | 2.7 | 64.6 | 9 | 3.7 / 28.7, 10 > 100% |
+| proviso | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 10056.0 | 6.3 | 2.7 | 64.6 | 9 | 3.7 / 28.6, 10 > 100% |
 | run_all | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
-| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 16/52 | 27408.5 | 0.5 | 0.0 | 99.1 | 0 | 1.5 / 9.7, 0 > 100% |
+| tdad | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 16/52 | 27408.5 | 0.5 | 0.0 | 99.1 | 0 | 1.4 / 9.7, 0 > 100% |
 | testmon | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 45/52 | 6373.5 | 21.2 | 29.5 | 50.1 | 0 | 43.8 / 54.5, 15 > 100% |
 | traditional | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 25.4 | 37 | 100.0 / 72.4†, 0 > 100% |
 
@@ -448,7 +448,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1256.1 | 253.4 | 11.4 / 3.1 | 2469.1 | 1454.9 | 21.8 |
+| 1256.1 | 252.6 | 11.8 / 3.2 | 2395.2 | 1439.5 | 21.8 |
 
 ## sqlglot
 
