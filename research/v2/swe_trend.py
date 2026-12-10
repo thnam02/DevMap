@@ -820,8 +820,9 @@ def split_b(P):
 
     def table(title, groups):
         L = ["", title, "",
-             "| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | None selected | "
-             "Median % test time | Notes |", "|---|---|---|---|---|---|---|---|"]
+             "| Group | Cases | Verified / Lite / full test | Tool | Every broken test selected | "
+             "Every broken test selected, original rule | None selected | Median % test time | Notes |",
+             "|---|---|---|---|---|---|---|---|---|"]
         tot = 0
         for lab in groups:
             g = [r for r in cases if r["_g"] == lab]
@@ -833,18 +834,22 @@ def split_b(P):
             for j, (t, tn) in enumerate(B3_TOOLS):
                 ss = [r["b3"][t] for r in g]
                 a = sum(1 for s_ in ss if s_.get("all_broken_selected"))
+                o = sum(1 for r in g if (r.get("b3_orig") or r["b3"])[t].get("all_broken_selected"))
                 z = sum(1 for s_ in ss if s_.get("none_broken_selected"))
                 tm = [s_.get("pct_time") for s_ in ss if s_.get("pct_time") is not None]
                 med = f"{statistics.median(tm):.1f}" if tm else "n/a"
                 head = (f"| {lab} | {len(g)} | {sp['verified']} / {sp['lite']} / {sp['test']} |" if j == 0 else "| | | |")
-                L.append(f"{head} {tn} | {a} ({100 * a / len(g):.0f}%) | {z} ({100 * z / len(g):.0f}%) | {med} | "
+                L.append(f"{head} {tn} | {a} ({100 * a / len(g):.0f}%) | {o} ({100 * o / len(g):.0f}%) | "
+                         f"{z} ({100 * z / len(g):.0f}%) | {med} | "
                          f"{note if j == 0 else ''} |")
         assert tot == len(cases), (tot, len(cases))
         return L
     for r in cases:
         r["_g"] = r["_q"]
     qgroups = qlab + ["no resolved rate", "no submission found"]
+    import b3 as B3
     L = ["", "## 9. B3's measured regressions by the strength and date of the agent that made them", "",
+         B3.SCORING_LINE, "",
          f"**Cases.** The B3 report's case set as it stands: rows of status ok, reproduced, of included instances, with "
          f"every tool's result (the report's first tool table), scored by the visible rule. B3 rows read at "
          f"{meta['read_at']} from {', '.join(f'{k} (last written {v})' for k, v in meta['files'].items())}: "
@@ -873,7 +878,43 @@ def split_b(P):
     small_h = sorted(g for g in {r["_half"] for r in cases} if sum(1 for r in cases if r["_half"] == g) < SMALL_B)
     L += ["", "**Too small to read (fewer than 20 cases):** by strength: " + (", ".join(small_q) or "none")
           + "; by half-year: " + (", ".join(small_h) or "none") + ".", ""]
+    L += diag_9c(cases)
     return L, meta
+
+
+def diag_9c(cases):
+    """(user, 2026-12-10) Post hoc, added after seeing section 9: for the 2025H2 group and the no-resolved-rate group,
+    with 2024H2 as the comparison, the cases per repository and per repository ValueRTS's and testmon's every broken
+    test selected (visible rule, original rule beside) and median % test time. No other grouping."""
+    import statistics
+    L = ["", "### 9c. Diagnostic, post hoc, added after seeing section 9", "",
+         "**Post hoc, added after seeing section 9** (user, 2026-12-10): not one of the fixed groupings. For the 2025H2 "
+         "group and the no-resolved-rate group of section 9, with 2024H2 as the comparison: cases per repository and, "
+         "per repository, ValueRTS's and testmon's cases with every broken test selected (visible rule; original rule "
+         "beside) and median % test time. The groups overlap (a case can be in 2025H2 and without a resolved rate).", "",
+         "| Group | Repository | Cases | ValueRTS: every broken test selected | ValueRTS, original rule | "
+         "ValueRTS: median % test time | testmon: every broken test selected | testmon, original rule | "
+         "testmon: median % test time |", "|---|---|---|---|---|---|---|---|---|"]
+
+    def cells(g, t):
+        n = len(g)
+        a = sum(1 for r in g if r["b3"][t].get("all_broken_selected"))
+        o = sum(1 for r in g if (r.get("b3_orig") or r["b3"])[t].get("all_broken_selected"))
+        tm = [r["b3"][t].get("pct_time") for r in g if r["b3"][t].get("pct_time") is not None]
+        return (f"{a} ({100 * a / n:.0f}%) | {o} ({100 * o / n:.0f}%) | "
+                f"{statistics.median(tm):.1f}" if tm else f"{a} ({100 * a / n:.0f}%) | {o} ({100 * o / n:.0f}%) | n/a")
+    for lab, g in (("2025H2", [r for r in cases if r["_half"] == "2025H2"]),
+                   ("no resolved rate", [r for r in cases if r["_q"] == "no resolved rate"]),
+                   ("2024H2 (comparison)", [r for r in cases if r["_half"] == "2024H2"])):
+        if not g:
+            L.append(f"| {lab} | - | 0 | | | | | | |")
+            continue
+        repos = collections.Counter(r["repo"] for r in g)
+        for repo, _ in sorted(repos.items(), key=lambda kv: (-kv[1], kv[0])):
+            gg = [r for r in g if r["repo"] == repo]
+            L.append(f"| {lab} | {repo} | {len(gg)} | {cells(gg, 'proviso')} | {cells(gg, 'testmon')} |")
+        L.append(f"| {lab} | **all** | {len(g)} | {cells(g, 'proviso')} | {cells(g, 'testmon')} |")
+    return L + [""]
 
 
 def splits():
