@@ -72,7 +72,7 @@
    "tools": {},
    "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
   },
-  "B1/datasette/a8e13cc489b4": {
+  "B1/datasette/a8e13cc489b4@20261211-tmp-on-disk": {
    "project": "datasette",
    "id": "a8e13cc489b41f2f9a5aa691f5eb1bedf99a0e0b",
    "rank": 0,
@@ -210,9 +210,10 @@
     "startup_collect_s": 2.74,
     "session_end_s": 1.66
    },
-   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
   },
-  "B1/datasette/c435a8003069": {
+  "B1/datasette/c435a8003069@20261211-tmp-on-disk": {
    "project": "datasette",
    "id": "c435a800306987ef1d034f84f685b826153b55a5",
    "rank": 1,
@@ -354,9 +355,10 @@
     "startup_collect_s": 2.55,
     "session_end_s": 1.67
    },
-   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
   },
-  "B1/datasette/95dc7f90701e": {
+  "B1/datasette/95dc7f90701e@20261211-tmp-on-disk": {
    "project": "datasette",
    "id": "95dc7f90701e56fc1ad10f818cead19bb3a1ca2f",
    "rank": 2,
@@ -498,7 +500,8 @@
     "startup_collect_s": 2.55,
     "session_end_s": 1.62
    },
-   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
   }
  }
 }
