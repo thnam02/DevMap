@@ -1,0 +1,37 @@
+{
+ "project": "sqlalchemy",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/bin/python",
+ "pairs": {
+  "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b": {
+   "rows_file": "sqlalchemy/rows.w0.jsonl",
+   "rank": 0,
+   "namerts": {
+    "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/b1_tool_rerun.py\", line 240, in run\n    o = one(tool, tree, p, c, d, row, cache, setting)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b1_tool_rerun.py\", line 115, in one\n    PL.nrinit(tree, cache)\n  File \"/home/thnam/proviso-dev/research/v2/pipeline.py\", line 551, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/thnam/proviso-dev/research/v2/pipeline.py\", line 533, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: CFG_EXCLUDED [\"test/orm/test_tstring_py314.py\", \"test/sql/test_tstrings_py314.py\"] {\"dirs\": [\"test\"], \"rc\": 5, \"probe_s\": 0.9, \"reached\": 348}\n\n"
+   }
+  }
+ },
+ "todo": [
+  "10f4d1e2d706",
+  "69e49c9c07e4",
+  "a4ceb755ab60",
+  "cab7d900f624",
+  "6721d16d5ff2",
+  "ca87553c6aa3",
+  "8301becbe64b",
+  "cf951a246eab",
+  "93b3ac6aba15",
+  "c106d6c487b1",
+  "092caa5d1b80",
+  "ac3deaea1e2f",
+  "2f1c80e3cde1",
+  "a38c6af9ca88",
+  "91c835abb27b"
+ ],
+ "check": {
+  "pair": "10f4d1e2d706",
+  "did_not_run": "tool did not run: its pytest run was interrupted at collection",
+  "error": null,
+  "reproduced": true,
+  "init_s": 113.0
+ }
+}
