@@ -46,3 +46,45 @@ sphinx, xarray, dask, sqlalchemy). The 13 Dec 00:00Z "latest" date in overnight/
 rule. **Reasons:** pvlib, pygments, loguru and pylint have no coverage map left (their pairs recorded errors in
 seconds); datasette's 3 pairs took 4.9 h, against 6-7 h planned for all of them; and the 18 Dec 00:00Z sympy cut-off
 takes priority over the end-to-end timing. `overnight/tcfix.e2e.hold` keeps tcfix_run.sh from running it.
+
+## 2026-12-11: the quiet window closed after dask's TOOL_COST (user decision)
+
+**TOOL_COST in this window.** On the quiet machine it covers sqlalchemy (08:26:12-09:50:57Z), xarray (09:50:59-10:07:59Z)
+and dask (10:08:02-11:12:49Z). xarray has no NameRTS memory number: NameRTS's set-up step (`nr_init`) failed there
+(rc 1); its other steps ran. sympy, datasette and sqlglot are deferred to the second quiet window, with the end-to-end
+timing.
+
+**Idle time.** dask's unit ended at 11:12:49Z. More than about 2 h of TOOL_COST was left (sympy, datasette, sqlglot), so
+`toolcost_main.sh` was stopped (SIGSTOP, 10:12:06Z) at that project boundary, to wait for the user. The machine was
+idle from 11:12:49Z until the window closed at 14:21:44Z (3 h 8 min 55 s), waiting for that decision. B3 stayed paused.
+
+**Close (times 11 Dec).**
+
+| Time | Event |
+|---|---|
+| 14:21:15Z | tcfix_run.sh and the stopped `toolcost_main.sh` ended (SIGKILL) at the boundary after dask; sympy's unit never started |
+| 14:21:16-14:21:40Z | dask's outputs committed by hand, as the script would have: `tool_cost.py write`, then `toolcost/dask.json` (9d66e87b) and `TOOL_COST.md` (ec2c973e), each on its own; pushed |
+| 14:21:43Z | `after_sqla4.sh` thawed (scope `tcfix-hold-aftersqla4`); it logged its old end-to-end child's exit (137, killed at 08:25:10Z) |
+| 14:21:44Z | window_close: `main.window` and `b3.pause` removed, frozen units thawed (mc-sqlalchemy, side-vo-v251-b1b, sqlarerun); `quiet.done` touched |
+| 14:21:45Z | `side.hold` removed (window_close runs with RELEASE=0 in this step); the side lanes go on |
+| 14:21:56Z | B3 worker 0 starts its next case (sympy-21596, nfactorial); worker 1 starts an instance set-up at 14:23:26Z (sympy-24909) |
+
+Nothing runs the end-to-end timing now: `quiet.done` exists, so `after_sqla4.sh` and a restarted queue skip the window's
+step 5 (TOOL_COST and end-to-end); tcfix_run.sh has ended; `heldout_b1.sh` (which also calls `e2e_main.sh`) is not
+running and the held-out lane is done. `toolcost_main.done` stays absent; the second window starts the deferred work by
+hand, after the user approves its plan.
+
+**tcfix_run.sh's log path.** It wrote its log to ~/proviso-logs/bin/resume.log (`L=$B/resume.log`, with B the bin
+directory), not ~/proviso-logs/resume.log. Fixed after it ended (lanes/tcfix_run.sh, own commit); its lines stay in
+bin/resume.log.
+
+## Deferrals under the standing instruction (user, 2026-12-11)
+
+For the rest of the sympy run, when a choice is between starting or continuing a timing or cost measurement and letting
+B3 sympy run, B3 sympy goes first and the measurement is deferred to the second quiet window. Each deferral is recorded
+here and reported to the user afterwards. The instruction does not cover changes to src, environments, the fixed order,
+scoring or any rule.
+
+| Time | Measurement | Deferred because |
+|---|---|---|
+| (none yet) | | |
