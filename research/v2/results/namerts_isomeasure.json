@@ -1,0 +1,152 @@
+{
+ "runs": {
+  "B1/loguru/n1": {
+   "project": "loguru",
+   "n": 1,
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "1"
+   },
+   "command": "xargs -a tests_to_run.txt pytest",
+   "stored_one_process_init_s": 63.0,
+   "init_s": 67.5,
+   "did_not_run": null,
+   "universe": 1446,
+   "S": {
+    "selected": 0,
+    "files": 0,
+    "time_share": 0.0,
+    "test_s": 0,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 419,
+    "files": 5,
+    "time_share": 0.4578,
+    "test_s": 28.25,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 650,
+   "anon_peak_mb": 233,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 70.4,
+   "at": "2026-12-11T14:43:17Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/n2": {
+   "project": "loguru",
+   "n": 2,
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 2 --dist=isolation",
+   "stored_one_process_init_s": 63.0,
+   "init_s": 81.9,
+   "did_not_run": null,
+   "universe": 1446,
+   "S": {
+    "selected": 0,
+    "files": 0,
+    "time_share": 0.0,
+    "test_s": 0,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 419,
+    "files": 5,
+    "time_share": 0.4578,
+    "test_s": 28.25,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 2685,
+   "anon_peak_mb": 2627,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 85.1,
+   "at": "2026-12-11T14:44:42Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/n4": {
+   "project": "loguru",
+   "n": 4,
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "4"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 4 --dist=isolation",
+   "stored_one_process_init_s": 63.0,
+   "init_s": 74.9,
+   "did_not_run": null,
+   "universe": 1446,
+   "S": {
+    "selected": 0,
+    "files": 0,
+    "time_share": 0.0,
+    "test_s": 0,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 419,
+    "files": 5,
+    "time_share": 0.4578,
+    "test_s": 28.25,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 2741,
+   "anon_peak_mb": 2679,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 77.8,
+   "at": "2026-12-11T14:46:00Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/n8": {
+   "project": "loguru",
+   "n": 8,
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 8 --dist=isolation",
+   "stored_one_process_init_s": 63.0,
+   "init_s": 71.4,
+   "did_not_run": null,
+   "universe": 1446,
+   "S": {
+    "selected": 0,
+    "files": 0,
+    "time_share": 0.0,
+    "test_s": 0,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 419,
+    "files": 5,
+    "time_share": 0.4578,
+    "test_s": 28.25,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 2753,
+   "anon_peak_mb": 2684,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 74.2,
+   "at": "2026-12-11T14:49:15Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  }
+ }
+}
