@@ -255,7 +255,10 @@ def measure(project, where):
     D = os.path.join(PL.WORK, "toolcost", c[:12])
     shutil.rmtree(D, ignore_errors=True)
     os.makedirs(D)
-    tmp = os.path.join("/tmp", f"proviso-tmp-toolcost-{project}")
+    # (2026-12-11, user) datasette on the main slice: tmpfs, as B1 ran it (per-test SQLite databases; fsync on WSL's
+    # virtual disk); its pages count against the unit, which on the main slice has no limit below the guard
+    tmp = os.path.join("/dev/shm" if project == "datasette" and "main slice" in str(where) else "/tmp",
+                       f"proviso-tmp-toolcost-{project}")
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     os.environ["TMPDIR"] = tmp
