@@ -71,9 +71,10 @@ def run(project, n=3):
                 out, rec["recorded"] = final, "exists (not recorded again)"
             else:
                 out = os.path.join(vd, "covmap.recording.json")
-                t = time.time()
+                t, tm = time.time(), time.monotonic()   # (2026-12-11, user) the monotonic clock beside the wall clock
                 b1.covmap_at(tree, out, p, workers)
                 rec["recorded"], rec["record_s"] = True, round(time.time() - t, 1)
+                rec["record_mono_s"] = round(time.monotonic() - tm, 1)
             cov = PL.jload(out)
             rt = VO._retree(set(u_new) | set(u_old), [tree])
             covr = VO._retree_map(cov, rt)
