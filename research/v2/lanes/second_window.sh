@@ -16,6 +16,10 @@
 #  5. end-to-end (e2e_main.sh, E2E_PROJECTS), smallest first: pygments pvlib loguru sqlglot datasette sphinx pylint
 #     seaborn xarray sqlalchemy dask, less the projects stopped at 3; datasette on tmpfs, xarray on one CPU.
 #  6. close: main.window, b3.pause, side.hold removed, frozen side units thawed, after_sqla4.sh thawed (B1b sympy next).
+#  (user, 2026-12-11) before 1, drive C: (WSL's virtual disk) must have 20 GB free; under that the window waits and
+#     says so (overnight.log, nightwatch.alerts) until 20 GB are free or the user's go (overnight/second_window.disk_go).
+#     At 6, side.hold and b3.pause stay if cdisk_watch.sh made them (overnight/cdisk.made); overnight/second_window.closed
+#     is touched (the after-window queues wait for it).
 # Each step's start and end go to overnight.log ("SECOND WINDOW") and overnight/second_window.json. Tmux secondwin.
 set -u
 W=$HOME/proviso-work/v2; OV=$W/overnight; DEV=$HOME/proviso-dev; V=$DEV/research/v2; RES=$V/results
@@ -78,7 +82,14 @@ if systemctl --user freeze $S 2>/dev/null; then log "after_sqla4.sh frozen in $S
 else say "STOP: could not freeze after_sqla4.sh ($S); nothing started"; echo "$(date -u +%FT%TZ) SECOND WINDOW: STOP, after_sqla4.sh not frozen" >> $A; exit 1; fi
 log "armed: waiting for B3 sympy to end (tmux b3, b3-w1, b3-w2 gone)"
 while tmux has-session -t =b3 2>/dev/null || tmux has-session -t =b3-w1 2>/dev/null || tmux has-session -t =b3-w2 2>/dev/null; do sleep 60; done
-say "B3 sympy has ended; the second quiet window opens (user, 2026-12-11)"
+say "B3 sympy has ended (user, 2026-12-11)"
+cfree() { df -B1 --output=avail /mnt/c | tail -1; }
+if [ $(cfree) -lt $((20 * 1073741824)) ]; then
+  m="C: free $(echo "scale=1; $(cfree)/1073741824" | bc) GB, under 20 GB: the window waits for 20 GB free or the user's go (overnight/second_window.disk_go)"
+  say "$m"; echo "$(date -u +%FT%TZ) SECOND WINDOW: $m" >> $A
+  until [ -e $OV/second_window.disk_go ] || [ $(cfree) -ge $((20 * 1073741824)) ]; do sleep 300; done
+fi
+say "the second quiet window opens: C: free $(echo "scale=1; $(cfree)/1073741824" | bc) GB"
 
 # 1.
 mark open start
@@ -150,8 +161,10 @@ mark e2e end "projects:$list"
 
 # 6.
 mark close start
-rm -f $OV/main.window $OV/b3.pause $OV/side.hold
+rm -f $OV/main.window
+for x in b3.pause side.hold; do grep -qx $x $OV/cdisk.made 2>/dev/null || rm -f $OV/$x; done   # cdisk_watch.sh's stay
 for u in $(sort -u $OV/second_window.frozen 2>/dev/null); do is_frozen $u && systemctl --user thaw $u && log "side unit $u thawed"; done
 systemctl --user thaw $S && log "after_sqla4.sh thawed: B1b sympy next"
 mark close end
+touch $OV/second_window.closed
 say "closed: maps (stopped:${stopped:- none}), TOOL_COST (sqlglot sympy datasette xarray), end-to-end ($list); B1b sympy and the side lanes go on"
