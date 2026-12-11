@@ -537,6 +537,7 @@ class _Phases:
 
     def __init__(self, I, IS):
         self.acc, self.depth, self.orig = collections.defaultdict(float), 0, []
+        self.acc_m, self.last_mono = collections.defaultdict(float), {}   # (2026-12-11, user) each duration also on the monotonic clock (*_mono_s), beside the wall-clock value, which is unchanged
         for mod, name, key in ((IS, "base_snapshot", "a_base_snapshot"), (IS, "import_funcs_of", "a_import_funcs"),
                                (I, "_head_cached", "a_base_analyses"), (IS, "snapshot", "b_snapshot"),
                                (IS, "keep_clean_snapshot", "b_snapshot")):
@@ -547,21 +548,29 @@ class _Phases:
     def _wrap(self, f, key):
         def w(*a, **k):
             self.depth += 1
-            t = time.time()
+            t, tm = time.time(), time.monotonic()
             try:
                 return f(*a, **k)
             finally:
                 self.depth -= 1
                 if self.depth == 0:
                     self.acc[key] += time.time() - t
+                    self.acc_m[key] += time.monotonic() - tm
         return w
 
-    def take(self, total):
+    def take(self, total, total_mono=None):
         d = {k: round(v, 3) for k, v in self.acc.items()}
         for k in ("a_base_snapshot", "a_import_funcs", "a_base_analyses", "b_snapshot"):
             d.setdefault(k, 0.0)
         d["c_rest"] = round(max(0.0, total - sum(d.values())), 3)
+        m = {k: round(v, 3) for k, v in self.acc_m.items()}
+        for k in ("a_base_snapshot", "a_import_funcs", "a_base_analyses", "b_snapshot"):
+            m.setdefault(k, 0.0)
+        if total_mono is not None:
+            m["c_rest"] = round(max(0.0, total_mono - sum(m.values())), 3)
+        self.last_mono = m
         self.acc.clear()
+        self.acc_m.clear()
         return d
 
     def close(self):
@@ -574,18 +583,21 @@ def _run(PL, tree, targets, out):
     e = PL.env(tree, [PL.PLUG])
     e["OUTCOMES_OUT"] = out
     e["E2E_PHASES_OUT"] = out + ".phases.json"
-    t0 = time.time()
+    t0, t0m = time.time(), time.monotonic()
     e["E2E_T0"] = repr(t0)
+    e["E2E_T0_MONO"] = repr(t0m)   # CLOCK_MONOTONIC is system-wide: comparable in the pytest process
     r = subprocess.run([PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", "-p", "e2e_phases",
                         *PL.PYTEST, *PL.CFG["pytest_args"], *(targets or PL.CFG["targets"])], cwd=tree, env=e,
                        capture_output=True, timeout=3600)
-    wall = time.time() - t0
+    wall, wall_m = time.time() - t0, time.monotonic() - t0m
     ph = PL.jload(e["E2E_PHASES_OUT"], {}) or {}
     oc = PL.jload(out, {}) or {}
     return {"rc": r.returncode, "wall_s": round(wall, 2), "tests": len(oc),
             "call_s": round(sum(t for _, t in oc.values()), 2),
             "fixture_s": ph.get("fixture_s"), "startup_collect_s": ph.get("startup_collect_s"),
-            "session_end_s": None if ph.get("session_end") is None else round(t0 + wall - ph["session_end"], 2)}
+            "session_end_s": None if ph.get("session_end") is None else round(t0 + wall - ph["session_end"], 2),
+            "wall_mono_s": round(wall_m, 2), "startup_collect_mono_s": ph.get("startup_collect_mono_s"),
+            "session_end_mono_s": None if ph.get("session_end_mono") is None else round(t0m + wall_m - ph["session_end_mono"], 2)}
 
 
 def _scored(PL, tree, raw, universe):
@@ -639,9 +651,9 @@ def measure(project, n=3):
             p, c = r["parent"], r["id"]
             d = os.path.join(PL.WORK, "b1", c[:12])
             mp = (r.get("valuerts_only") or {}).get("map")
-            t = time.time()
+            t, tm = time.time(), time.monotonic()
             cov = PL.jload(os.path.join(PL.BASE_WORK, mp) if mp and not native else os.path.join(d, "covmap.json"))
-            map_load = round(time.time() - t, 2)
+            map_load, map_load_m = round(time.time() - t, 2), round(time.monotonic() - tm, 2)
             base = PL.jload(os.path.join(d, "base_outcomes.json"))
             plain = {k: tt for k, (ok_, tt) in base.items()}
             tree = PL.make_tree("e2e", p)
@@ -654,14 +666,16 @@ def measure(project, n=3):
             universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def") or "plain")
             universe = set(universe)
             ph = _Phases(I, IS)
-            t = time.time()
+            t, tm = time.time(), time.monotonic()
             I.selection(tree, cov, PL.PY)
-            cold = time.time() - t
-            cold_parts = ph.take(cold)
-            t = time.time()
+            cold, cold_m = time.time() - t, time.monotonic() - tm
+            cold_parts = ph.take(cold, cold_m)
+            cold_parts_m = ph.last_mono
+            t, tm = time.time(), time.monotonic()
             sel, why = I.selection(tree, cov, PL.PY)
-            warm = time.time() - t
-            warm_parts = ph.take(warm)
+            warm, warm_m = time.time() - t, time.monotonic() - tm
+            warm_parts = ph.take(warm, warm_m)
+            warm_parts_m = ph.last_mono
             ph.close()
             ph = None
             per_base = sum(cold_parts[k] for k in ("a_base_snapshot", "a_import_funcs", "a_base_analyses")) \
@@ -670,7 +684,11 @@ def measure(project, n=3):
             rec["vr"] = {"cold_s": round(cold, 2), "warm_s": round(warm, 2), "cold_parts": cold_parts,
                          "warm_parts": warm_parts, "per_base_s": round(max(0.0, per_base), 2),
                          "per_change_s": round(cold - max(0.0, per_base), 2), "map_load_s": map_load,
-                         "reason": why.get("reason"), "import_state_changed": len(why.get("import_state_changed", []))}
+                         "reason": why.get("reason"), "import_state_changed": len(why.get("import_state_changed", [])),
+                         "cold_mono_s": round(cold_m, 2), "warm_mono_s": round(warm_m, 2), "map_load_mono_s": map_load_m,
+                         "cold_parts_mono": cold_parts_m, "warm_parts_mono": warm_parts_m,
+                         "per_change_mono_s": round(cold_m - max(0.0, sum(cold_parts_m[k] - warm_parts_m[k] for k in
+                                                     ("a_base_snapshot", "a_import_funcs", "a_base_analyses"))), 2)}
             rec["universe"], rec["universe_stored"], rec["universe_s_stored"] = len(universe), r.get("universe"), \
                 r.get("universe_s")
             ref = r["S"].get("selections") or {}
