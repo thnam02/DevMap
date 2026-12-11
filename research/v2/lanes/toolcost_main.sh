@@ -16,7 +16,10 @@ depsof() { case $1 in sqlglot|pygments|datasette|sqlalchemy) echo "" ;; *) echo 
 killed=$(python3 -c "
 import json,glob,os
 print(' '.join(os.path.basename(f)[:-5] for f in sorted(glob.glob('$RES/toolcost/*.json')) if f.count('.')==1 if json.load(open(f)).get('status')=='killed' or (json.load(open(f)).get('status')=='done' and 'side lane' in str(json.load(open(f)).get('where')) and any(isinstance(x,dict) and x.get('ok') is False and x.get('error') for x in json.load(open(f)).get('steps',{}).values()))))")
-list="sqlalchemy xarray dask sympy $killed"
+list="${TC_LIST:-sqlalchemy xarray dask sympy $killed}"   # (2026-12-11) the second quiet window passes its own list
+# (2026-12-11, user) xarray on one CPU, as B1 ran it (results/b1/XARRAY_SEGFAULT.md); the worktree runs this harness's tool_cost.py
+bindof() { [ "$1" = xarray ] && echo "/usr/bin/taskset -c 11"; }
+cmp -s $DEV/research/v2/tool_cost.py $WT/research/v2/tool_cost.py || cp $DEV/research/v2/tool_cost.py $WT/research/v2/tool_cost.py
 log "start: $list"
 # (2026-12-06, user) B1 sqlalchemy's NameRTS/EkstaP rerun (sqla_rerun.sh, CPUs 0-5) holds overnight/main_rerun.lock during
 # each tool run. TOOL_COST waits for the run in flight and holds the lock to its end, so nothing of that rerun runs beside it.
@@ -38,7 +41,7 @@ for p in $list; do
     -p WorkingDirectory=$WT -E PROVISO_WORK=$W -E NAMERTS_HOME=$W/NameRTS -E TDAD_SRC=$W/TDAD/tdad/src -E NAMERTS_WORKERS=1 \
     -E PROVISO_TAG=proviso-v2.5.1 -E PROVISO_WORKERS=4 -E B1_PAIR_WORKERS=1 -E RESCORE_RESULTS=$RES -E B1_OUT=$RES/b1 \
     -E SIDE_HOLD_EXEMPT=1 -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin $(depsof $p) \
-    $(pyof $p) research/v2/tool_cost.py measure $p --where "main slice (no limit below the guard)" > /dev/null
+    $(bindof $p) $(pyof $p) research/v2/tool_cost.py measure $p --where "main slice (no limit below the guard)" > /dev/null
   rc=$?
   st=$(python3 -c "import json,os;f='$RES/toolcost/$p.json';print(json.load(open(f)).get('status') if os.path.exists(f) else '-')")
   log "$p: unit exit $rc, status $st"
