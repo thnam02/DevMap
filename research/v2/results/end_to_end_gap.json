@@ -71,6 +71,434 @@
    "at": "2026-12-11T03:30:49Z",
    "tools": {},
    "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/datasette/a8e13cc489b4": {
+   "project": "datasette",
+   "id": "a8e13cc489b41f2f9a5aa691f5eb1bedf99a0e0b",
+   "rank": 0,
+   "at": "2026-12-11T03:30:51Z",
+   "tools": {
+    "proviso": {
+     "selected": 12,
+     "stored_selected": 12,
+     "run": {
+      "rc": 0,
+      "wall_s": 20.43,
+      "tests": 12,
+      "call_s": 5.61,
+      "fixture_s": 13.75,
+      "startup_collect_s": 0.84,
+      "session_end_s": 0.22
+     },
+     "sel_s": 0.23,
+     "real_pct": 1.0,
+     "callphase_pct": 8.6,
+     "real_pct_warm": 1.0,
+     "real_pct_incl_base": 1.1
+    },
+    "traditional": {
+     "selected": 12,
+     "stored_selected": 12,
+     "run": {
+      "rc": 0,
+      "wall_s": 20.43,
+      "tests": 12,
+      "call_s": 5.61,
+      "fixture_s": 13.75,
+      "startup_collect_s": 0.84,
+      "session_end_s": 0.22,
+      "reused": "same set as another tool"
+     },
+     "sel_s": 0.0,
+     "real_pct": 1.0,
+     "callphase_pct": 8.4
+    },
+    "testmon": {
+     "selected": 2597,
+     "stored_selected": 2597,
+     "run": {
+      "rc": 1,
+      "wall_s": 1968.82,
+      "tests": 2597,
+      "call_s": 1367.16,
+      "fixture_s": 596.5,
+      "startup_collect_s": 2.76,
+      "session_end_s": 1.51
+     },
+     "sel_s": 8.25,
+     "real_pct": 99.1,
+     "callphase_pct": 96.0
+    },
+    "namerts": {
+     "selected": 33,
+     "stored_selected": 33,
+     "run": {
+      "rc": 0,
+      "wall_s": 224.13,
+      "tests": 33,
+      "call_s": 3.14,
+      "fixture_s": 219.95,
+      "startup_collect_s": 0.73,
+      "session_end_s": 0.3
+     },
+     "sel_s": 2.91,
+     "real_pct": 11.4,
+     "callphase_pct": 5.4
+    },
+    "ekstap": {
+     "selected": 2844,
+     "stored_selected": 2844,
+     "run": {
+      "rc": 1,
+      "wall_s": 1995.14,
+      "tests": 2849,
+      "call_s": 1353.42,
+      "fixture_s": 636.35,
+      "startup_collect_s": 2.74,
+      "session_end_s": 1.66,
+      "reused": "universe run"
+     },
+     "sel_s": 1.68,
+     "real_pct": 100.1,
+     "callphase_pct": 101.2
+    },
+    "tdad": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 0.92,
+     "real_pct": 0.0,
+     "callphase_pct": 0.7
+    }
+   },
+   "vr": {
+    "cold_s": 1.75,
+    "warm_s": 0.16,
+    "cold_parts": {
+     "a_import_funcs": 1.524,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.223
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.009,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.147
+    },
+    "per_base_s": 1.52,
+    "per_change_s": 0.23,
+    "map_load_s": 0.24,
+    "reason": null,
+    "import_state_changed": 0
+   },
+   "universe": 2844,
+   "universe_stored": 2844,
+   "universe_s_stored": 138.99,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 1995.14,
+    "tests": 2849,
+    "call_s": 1353.42,
+    "fixture_s": 636.35,
+    "startup_collect_s": 2.74,
+    "session_end_s": 1.66
+   },
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
+  },
+  "B1/datasette/c435a8003069": {
+   "project": "datasette",
+   "id": "c435a800306987ef1d034f84f685b826153b55a5",
+   "rank": 1,
+   "at": "2026-12-11T04:41:02Z",
+   "tools": {
+    "proviso": {
+     "selected": 544,
+     "stored_selected": 544,
+     "run": {
+      "rc": 1,
+      "wall_s": 898.89,
+      "tests": 544,
+      "call_s": 628.38,
+      "fixture_s": 267.3,
+      "startup_collect_s": 2.2,
+      "session_end_s": 0.8
+     },
+     "sel_s": 1.99,
+     "real_pct": 52.9,
+     "callphase_pct": 54.3,
+     "real_pct_warm": 52.8,
+     "real_pct_incl_base": 53.2
+    },
+    "traditional": {
+     "selected": 2844,
+     "stored_selected": 2844,
+     "run": {
+      "rc": 1,
+      "wall_s": 1704.26,
+      "tests": 2849,
+      "call_s": 1165.35,
+      "fixture_s": 533.68,
+      "startup_collect_s": 2.55,
+      "session_end_s": 1.67,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 2829,
+     "stored_selected": 2829,
+     "run": {
+      "rc": 1,
+      "wall_s": 2034.72,
+      "tests": 2829,
+      "call_s": 1371.46,
+      "fixture_s": 657.66,
+      "startup_collect_s": 3.02,
+      "session_end_s": 1.59
+     },
+     "sel_s": 7.71,
+     "real_pct": 119.8,
+     "callphase_pct": 104.1
+    },
+    "namerts": {
+     "selected": 1636,
+     "stored_selected": 1636,
+     "run": {
+      "rc": 1,
+      "wall_s": 1643.25,
+      "tests": 1636,
+      "call_s": 1051.39,
+      "fixture_s": 588.08,
+      "startup_collect_s": 2.05,
+      "session_end_s": 1.2
+     },
+     "sel_s": 2.53,
+     "real_pct": 96.6,
+     "callphase_pct": 75.0
+    },
+    "ekstap": {
+     "selected": 2844,
+     "stored_selected": 2844,
+     "run": {
+      "rc": 1,
+      "wall_s": 1704.26,
+      "tests": 2849,
+      "call_s": 1165.35,
+      "fixture_s": 533.68,
+      "startup_collect_s": 2.55,
+      "session_end_s": 1.67,
+      "reused": "universe run"
+     },
+     "sel_s": 1.03,
+     "real_pct": 100.1,
+     "callphase_pct": 100.7
+    },
+    "tdad": {
+     "selected": 69,
+     "stored_selected": 69,
+     "run": {
+      "rc": 0,
+      "wall_s": 35.99,
+      "tests": 69,
+      "call_s": 34.73,
+      "fixture_s": 0.23,
+      "startup_collect_s": 0.76,
+      "session_end_s": 0.25
+     },
+     "sel_s": 0.7,
+     "real_pct": 2.2,
+     "callphase_pct": 2.5
+    }
+   },
+   "vr": {
+    "cold_s": 6.98,
+    "warm_s": 1.68,
+    "cold_parts": {
+     "a_import_funcs": 0.751,
+     "a_base_snapshot": 3.78,
+     "b_snapshot": 0.806,
+     "a_base_analyses": 0.481,
+     "c_rest": 1.159
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.01,
+     "a_base_snapshot": 0.01,
+     "b_snapshot": 0.805,
+     "a_base_analyses": 0.003,
+     "c_rest": 0.857
+    },
+    "per_base_s": 4.99,
+    "per_change_s": 1.99,
+    "map_load_s": 0.26,
+    "reason": null,
+    "import_state_changed": 4
+   },
+   "universe": 2844,
+   "universe_stored": 2844,
+   "universe_s_stored": 139.02,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 1704.26,
+    "tests": 2849,
+    "call_s": 1165.35,
+    "fixture_s": 533.68,
+    "startup_collect_s": 2.55,
+    "session_end_s": 1.67
+   },
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
+  },
+  "B1/datasette/95dc7f90701e": {
+   "project": "datasette",
+   "id": "95dc7f90701e56fc1ad10f818cead19bb3a1ca2f",
+   "rank": 2,
+   "at": "2026-12-11T06:26:28Z",
+   "tools": {
+    "proviso": {
+     "selected": 981,
+     "stored_selected": 981,
+     "run": {
+      "rc": 1,
+      "wall_s": 1760.44,
+      "tests": 981,
+      "call_s": 1171.76,
+      "fixture_s": 585.08,
+      "startup_collect_s": 2.33,
+      "session_end_s": 0.93
+     },
+     "sel_s": 1.76,
+     "real_pct": 102.8,
+     "callphase_pct": 71.6,
+     "real_pct_warm": 102.8,
+     "real_pct_incl_base": 103.1
+    },
+    "traditional": {
+     "selected": 2844,
+     "stored_selected": 2844,
+     "run": {
+      "rc": 1,
+      "wall_s": 1714.3,
+      "tests": 2849,
+      "call_s": 1178.1,
+      "fixture_s": 531.11,
+      "startup_collect_s": 2.55,
+      "session_end_s": 1.62,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 2840,
+     "stored_selected": 2840,
+     "run": {
+      "rc": 1,
+      "wall_s": 2045.95,
+      "tests": 2840,
+      "call_s": 1380.74,
+      "fixture_s": 659.75,
+      "startup_collect_s": 2.93,
+      "session_end_s": 1.61
+     },
+     "sel_s": 7.12,
+     "real_pct": 119.8,
+     "callphase_pct": 103.8
+    },
+    "namerts": {
+     "selected": 1785,
+     "stored_selected": 1785,
+     "run": {
+      "rc": 1,
+      "wall_s": 1563.92,
+      "tests": 1785,
+      "call_s": 995.05,
+      "fixture_s": 564.81,
+      "startup_collect_s": 2.1,
+      "session_end_s": 1.34
+     },
+     "sel_s": 2.43,
+     "real_pct": 91.4,
+     "callphase_pct": 75.0
+    },
+    "ekstap": {
+     "selected": 2844,
+     "stored_selected": 2844,
+     "run": {
+      "rc": 1,
+      "wall_s": 1714.3,
+      "tests": 2849,
+      "call_s": 1178.1,
+      "fixture_s": 531.11,
+      "startup_collect_s": 2.55,
+      "session_end_s": 1.62,
+      "reused": "universe run"
+     },
+     "sel_s": 1.24,
+     "real_pct": 100.1,
+     "callphase_pct": 100.9
+    },
+    "tdad": {
+     "selected": 69,
+     "stored_selected": 69,
+     "run": {
+      "rc": 0,
+      "wall_s": 25.49,
+      "tests": 69,
+      "call_s": 24.19,
+      "fixture_s": 0.23,
+      "startup_collect_s": 0.78,
+      "session_end_s": 0.28
+     },
+     "sel_s": 0.69,
+     "real_pct": 1.5,
+     "callphase_pct": 2.4
+    }
+   },
+   "vr": {
+    "cold_s": 6.77,
+    "warm_s": 1.78,
+    "cold_parts": {
+     "a_import_funcs": 0.737,
+     "a_base_snapshot": 3.801,
+     "b_snapshot": 0.786,
+     "a_base_analyses": 0.489,
+     "c_rest": 0.954
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.009,
+     "a_base_snapshot": 0.01,
+     "b_snapshot": 0.812,
+     "a_base_analyses": 0.003,
+     "c_rest": 0.949
+    },
+    "per_base_s": 5.0,
+    "per_change_s": 1.76,
+    "map_load_s": 0.26,
+    "reason": null,
+    "import_state_changed": 2
+   },
+   "universe": 2844,
+   "universe_stored": 2844,
+   "universe_s_stored": 139.06,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 1714.3,
+    "tests": 2849,
+    "call_s": 1178.1,
+    "fixture_s": 531.11,
+    "startup_collect_s": 2.55,
+    "session_end_s": 1.62
+   },
+   "window": "quiet-machine window of 2026-12-11 (opened 00:42:31Z): measured 03:30:51Z-08:25:07Z alone on the main slice (main.window, b3.pause and side.hold in place), before that window's TOOL_COST step (order reversed after the side.hold self-block; research/v2/lanes/HARNESS_NOTES.md)"
   }
  }
 }
