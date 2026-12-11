@@ -165,3 +165,39 @@ This changes the 1 Dec order for this job only.
   side job still yields to the ablation.
 - The ablation itself (xarray 50, sqlalchemy 52 and dask 1 pairs left) waits for the user. The intent is that it runs
   after B3 sympy.
+
+## 2026-12-11/12: drive C: low; the queues after B3 sympy (user decisions, 11 Dec)
+
+**Drive C:.** WSL's virtual disk (ext4.vhdx) lives on drive C:.
+- At 23:53Z C: had 2.5 GB free, and the virtual disk had grown from 339.4 to 344.7 GB since about 18:50Z.
+- The user is freeing space on the Windows side (target 40 GB or more). Until they confirm: the B4a download is held,
+  and nothing that writes more than about 1 GB starts.
+- cdisk_watch.sh (78a0d330, tmux cdiskwatch) reads C: every 5 min:
+  - under 6 GB: alert;
+  - under 4 GB: side.hold, plus b3.pause between cases;
+  - under 2 GB: other running units frozen, never killed;
+  - under 1 GB: B3's units frozen too.
+  It made side.hold and b3.pause at 23:53:55Z (2.52 GB free). Nothing is deleted; no WSL shutdown, no compaction.
+- second_window.sh (5a1a5de2, re-armed 23:55:32Z while still waiting for B3; after_sqla4 stayed frozen) now waits
+  for 20 GB free on C: before opening, or for the user's go. It keeps cdisk_watch.sh's holds and touches
+  second_window.closed.
+
+**MISS_CAUSES for sqlalchemy above the 2 GB side limit, once.**
+- It was killed at 2G on 11 Dec 18:48:44Z (2.09 GB) while loading a pair's ~800 MB coverage map.
+- It waits until B3 sympy has ended, then runs once with MemoryMax 6G at side priority under the memory guard. That
+  is above the 2 GB side limit for this one job, because it loads an 800 MB map.
+- after_window_side.sh (8ad802e9, tmux afterwin) runs it after the second window. abl251.pending is moved aside for
+  it and put back. miss_causes_run.sh's own 2G mc-sqlalchemy unit is frozen meanwhile and thawed after; when the
+  flag is finally removed, that unit will be killed at 2G again before writing anything.
+
+**v2.5.1 ablation.** xarray 50, sqlalchemy 52 and dask 1 pairs are left. It waits for B3 sympy to end, then runs in
+after_window_side.sh with lane251b.sh's settings plus CPUQuota 100% and no swap.
+
+**Sqlalchemy option (b).** NameRTS and EkstaP, ranks 0-14, one process at a time with the rule on.
+- b1_tool_rerun.py (0d37c180): mode "one process" when the pool is 1, and RERUN_TIMING_NOTE kept with each entry.
+- sqla_rerun1p.sh (40009a9d, tmux sqlarerun1p) starts after the second window closes, beside B1b sympy, under
+  MemoryMax 7G with no swap. The 11 Dec main process reached 4.18 GB, and one-process set-up peaks at 1.44 GB, about
+  5.7 GB in all.
+- A killed run is not a result and is run again, up to 4 times. Rows are rewritten only when all 15 pairs have both
+  tools. The new values are in tools_rerun.<tool>.init_s; the row-level namerts_init_s and ekstap_init_s keep the
+  as-is values.
