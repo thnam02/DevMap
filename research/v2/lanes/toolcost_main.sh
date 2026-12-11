@@ -30,12 +30,14 @@ for p in $list; do
   elif [ "$st" = "done side" ]; then   # a side-lane step that failed without a kill (e.g. datasette's plain run, 1,800 s timeout)
     mv $RES/toolcost/$p.json $RES/toolcost/$p.side-error.json
   fi
+  # (2026-12-11, user) SIDE_HOLD_EXEMPT=1: this unit is the quiet window's own step; the window's side.hold (which keeps
+  # every side lane held) stopped tool_cost.py at its first sidegate.gate from 00:50Z. side.pause (the memory guard) still applies.
   u=toolcost-$p; systemctl --user reset-failed $u 2>/dev/null
   systemd-run --user --wait --collect --unit=$u -p CPUQuota=1200% -p MemoryMax=24G -p Nice=10 -p OOMPolicy=continue \
     -p LimitNOFILE=65536 -p StandardOutput=append:$HOME/proviso-logs/toolcost.out -p StandardError=append:$HOME/proviso-logs/toolcost.out \
     -p WorkingDirectory=$WT -E PROVISO_WORK=$W -E NAMERTS_HOME=$W/NameRTS -E TDAD_SRC=$W/TDAD/tdad/src -E NAMERTS_WORKERS=1 \
     -E PROVISO_TAG=proviso-v2.5.1 -E PROVISO_WORKERS=4 -E B1_PAIR_WORKERS=1 -E RESCORE_RESULTS=$RES -E B1_OUT=$RES/b1 \
-    -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin $(depsof $p) \
+    -E SIDE_HOLD_EXEMPT=1 -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin $(depsof $p) \
     $(pyof $p) research/v2/tool_cost.py measure $p --where "main slice (no limit below the guard)" > /dev/null
   rc=$?
   st=$(python3 -c "import json,os;f='$RES/toolcost/$p.json';print(json.load(open(f)).get('status') if os.path.exists(f) else '-')")
