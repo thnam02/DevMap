@@ -2,7 +2,7 @@
 
 **Failing tests missed by ValueRTS v2.5.1 so far: 3**: b1 sphinx fdf5411c1c32 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`; b1 sphinx dcfaa98e8072 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`; b1 sphinx 1156555fcc63 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`
 
-Written 2026-12-11 00:41Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
+Written 2026-12-11 14:32Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
 
 End-to-end % = (selection time + test time of the selected tests) / test time of the universe, per pair; median / mean over the pairs, and how many exceed 100% (results/END_TO_END.md, research/v2/end_to_end.py). Test times are the call phase of each test in P's plain run; ValueRTS's selection time here is its warm call (END_TO_END.md also gives its cold call per change and with the per-base part). * some pairs' times were taken on the side slice or beside other timed work (provisional); † no selection time of its own (test time only); ‡ ValueRTS's selection time from the main-slice gap run (3 pairs); § from the main-slice TOOL_COST run (one pair).
 
@@ -305,24 +305,24 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
-| S | v2.5.1 (its own run) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.1 | 15.8 | 9 of 50 | 20.5 / 36.8, 9 > 100% |
-| F | v2.5.1 (its own run) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.9 | 26.3 | 10 of 50 | 27.6 / 40.8, 9 > 100% |
+| S | v2.5.1 (its own run) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.1 | 15.8 | 9 of 50 | 20.5 / 36.8*, 9 > 100% |
+| F | v2.5.1 (its own run) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.9 | 26.3 | 10 of 50 | 27.6 / 40.8*, 9 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
 | Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | Re-scored | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 | 100.0 / 64.3†, 0 > 100% |
-| S | testmon | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.1 | 18.3 | 0 of 50 | 50 of 50 | 21.6 / 39.6, 6 > 100% |
-| S | NameRTS | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 21.0 | 38.0 | 0 of 50 | 50 of 50 | 39.6 / 46.4, 10 > 100% |
-| S | EkstaP | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 47 of 50 | 50 of 50 | 101.0 / 94.9, 47 > 100% |
-| S | TDAD | 3 / 86 | 3 / 86 | 3 / 86 | 3 / 86 | 0.7 | 0.2 | 0 of 50 | 50 of 50 | 1.0 / 1.5, 0 > 100% |
+| S | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 | 100.0 / 64.3*†, 0 > 100% |
+| S | testmon | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.1 | 18.3 | 0 of 50 | 50 of 50 | 21.6 / 39.6*, 6 > 100% |
+| S | NameRTS | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 21.0 | 38.0 | 0 of 50 | 50 of 50 | 39.6 / 46.4*, 10 > 100% |
+| S | EkstaP | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 47 of 50 | 50 of 50 | 101.0 / 94.9*, 47 > 100% |
+| S | TDAD | 3 / 86 | 3 / 86 | 3 / 86 | 3 / 86 | 0.7 | 0.2 | 0 of 50 | 50 of 50 | 1.0 / 1.5*, 0 > 100% |
 | S | run all | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 | 100.0 / 100.0, 0 > 100% |
-| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 | 100.0 / 65.7†, 0 > 100% |
-| F | testmon | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.3 | 32.7 | 0 of 50 | 50 of 50 | 35.5 / 42.4, 9 > 100% |
-| F | NameRTS | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 21.7 | 38.8 | 0 of 50 | 50 of 50 | 40.8 / 49.2, 9 > 100% |
-| F | EkstaP | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 48 of 50 | 50 of 50 | 101.2 / 97.0, 48 > 100% |
-| F | TDAD | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 6.7 | 2.4 | 0 of 50 | 50 of 50 | 3.2 / 9.2, 0 > 100% |
+| F | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 31 of 50 | 50 of 50 | 100.0 / 65.7*†, 0 > 100% |
+| F | testmon | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.3 | 32.7 | 0 of 50 | 50 of 50 | 35.5 / 42.4*, 9 > 100% |
+| F | NameRTS | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 21.7 | 38.8 | 0 of 50 | 50 of 50 | 40.8 / 49.2*, 9 > 100% |
+| F | EkstaP | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 48 of 50 | 50 of 50 | 101.2 / 97.0*, 48 > 100% |
+| F | TDAD | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 6.7 | 2.4 | 0 of 50 | 50 of 50 | 3.2 / 9.2*, 0 > 100% |
 | F | run all | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 50 of 50 | 50 of 50 | 100.0 / 100.0, 0 > 100% |
 
 ## B1 dask (run in full on v2.5.1)
@@ -389,25 +389,25 @@ Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else t
 
 Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 
-264 rows on v2.5.1 (of 270 stored): 264 on a map recorded with v2.5.1.
+270 rows on v2.5.1 (of 270 stored): 270 on a map recorded with v2.5.1.
 
 **Failing tests missed by ValueRTS v2.5.1: 0**
 
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | R | v2.3.2 (stored universe) | 2 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 16.0 | 56.1 | 42 of 270 | 57.2 / 55.5*, 64 > 100% |
-| R | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 9.4 | 33.4 | 49 of 264 | 35.1 / 52.2*, 58 > 100% |
+| R | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 9.6 | 33.5 | 52 of 270 | 36.0 / 52.7*, 61 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
 | Scenario | Tool | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | Re-scored | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 137 of 264 | 264 of 264 | 100.0 / 63.7*†, 0 > 100% |
-| R | testmon | 17 / 26 | 17 / 26 | 3 / 4 | 3 / 4 | 24.9 | 41.1 | 0 of 262 | 138 of 264 | 61.1 / 70.9, 73 > 100% |
-| R | NameRTS | 45 / 1130 | 45 / 1130 | 45 / 1130 | 45 / 1130 | 30.6 | 38.1 | 6 of 263 | 0 of 264 | 70.3 / 86.2, 15 > 100% |
-| R | EkstaP | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 100.0 | 100.0 | 136 of 264 | 0 of 264 | 102.1 / 125.3*, 72 > 100% |
-| R | TDAD | 177 / 1841 | 177 / 1841 | 177 / 1841 | 177 / 1841 | 2.9 | 2.0 | 0 of 264 | 204 of 264 | 5.0 / 6.8*, 0 > 100% |
-| R | run all | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 264 of 264 | 264 of 264 | 100.0 / 100.0, 0 > 100% |
+| R | ValueRTS traditional mode (from the new map) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 140 of 270 | 270 of 270 | 100.0 / 64.0*†, 0 > 100% |
+| R | testmon | 18 / 27 | 18 / 27 | 4 / 5 | 4 / 5 | 25.1 | 41.3 | 0 of 268 | 138 of 270 | 61.2 / 70.6*, 75 > 100% |
+| R | NameRTS | 45 / 1130 | 45 / 1130 | 45 / 1130 | 45 / 1130 | 30.6 | 38.1 | 6 of 263 | 0 of 270 | 70.3 / 86.2, 15 > 100% |
+| R | EkstaP | 4 / 6 | 4 / 6 | 4 / 6 | 4 / 6 | 100.0 | 100.0 | 136 of 270 | 0 of 270 | 102.0 / 122.6*, 72 > 100% |
+| R | TDAD | 181 / 1847 | 181 / 1847 | 181 / 1847 | 181 / 1847 | 2.9 | 2.0 | 0 of 270 | 210 of 270 | 4.8 / 6.7*, 0 > 100% |
+| R | run all | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 | 270 of 270 | 270 of 270 | 100.0 / 100.0, 0 > 100% |
 
 Timing: side slice (1 CPU, nice 19, 2 GB) beside B1 sqlalchemy: record_s, secs and selection times are not used for overhead; side slice (nice 19, CPU weight 1) beside B1 on the main slice: record_s, secs and selection times are not used for overhead; side slice lane 2 (1 CPU, nice 19, 2 GB, 1 recording process) beside B1 sqlalchemy: record_s, secs and selection times are not used for overhead.
 
