@@ -14,7 +14,7 @@
 #    it finds e2e_main.done's step over, closes the window as planned and touches quiet.done.
 # After a restart of the machine resume_all.sh runs the queue afresh (TOOL_COST, then e2e); this script is not restarted.
 set -u
-B=$HOME/proviso-logs/bin; L=$B/resume.log; O=$B/overnight.log; OV=$HOME/proviso-work/v2/overnight
+B=$HOME/proviso-logs/bin; L=$HOME/proviso-logs/resume.log; O=$B/overnight.log; OV=$HOME/proviso-work/v2/overnight
 A=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service
 Q=1042; E=946575; S=tcfix-hold-aftersqla4.scope; QC=$OV/tcfix.quietcheck.txt
 log() { echo "$(date -u +%FT%TZ) tcfix: $*" >> $L; }
