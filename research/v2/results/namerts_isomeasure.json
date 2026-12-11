@@ -591,6 +591,62 @@
    "wall_s": 177.5,
    "at": "2026-12-11T15:22:57Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sympy/n1": {
+   "project": "sympy",
+   "n": 1,
+   "id": "d854b099d01c90b1a7bcafcdf92516acfa89cc43",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "1"
+   },
+   "command": "xargs -a tests_to_run.txt pytest",
+   "stored_one_process_init_s": 1282.7,
+   "init_s": 1446.0,
+   "did_not_run": null,
+   "universe": 13359,
+   "S": {
+    "selected": 13359,
+    "files": 610,
+    "time_share": 1.0,
+    "test_s": 1072.13,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 13359,
+    "files": 610,
+    "time_share": 1.0,
+    "test_s": 1072.13,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 3204,
+   "anon_peak_mb": 2709,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 1568.5,
+   "at": "2026-12-11T15:49:07Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sympy/n2": {
+   "project": "sympy",
+   "n": 2,
+   "id": "d854b099d01c90b1a7bcafcdf92516acfa89cc43",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 2 --dist=isolation",
+   "stored_one_process_init_s": 1282.7,
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 404, in measure\n    rec.update(summary(NS.one(tree, p, c, d, row, os.path.join(d, f\"nr-cache-isomeasure-{n}\"), setting)))\n                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/namerts_setting_rerun.py\", line 51, in one\n    PL.nrinit(tree, cache)\n    ~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/pipeline.py\", line 551, in nrinit\n    namerts(\"init\", tree, cache)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/pipeline.py\", line 533, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: CFG_EXCLUDED [\"sympy/plotting/pygletplot/tests/test_plotting.py\"] {\"dirs\": [\"sympy\"], \"rc\": 5, \"probe_s\": 2.6, \"reached\": 1506}\n\n",
+   "unit_peak_mb": 16384,
+   "anon_peak_mb": 16327,
+   "oom_kills": 1,
+   "complete": false,
+   "wall_s": 520.8,
+   "at": "2026-12-11T17:58:43Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
