@@ -88,3 +88,18 @@ scoring or any rule.
 | Time | Measurement | Deferred because |
 |---|---|---|
 | (none yet) | | |
+
+## 2026-12-11: correction, the four projects' v2.5.1 coverage maps were never recorded
+
+The section above says pvlib, pygments, loguru and pylint "have no coverage map left". That is wrong: nothing was
+removed. Their v2.5.1 redo rows (and sqlglot's) took the map from the v2.5 redo (`valuerts_only.py ... --map-from v2.5`,
+from vo251_all.sh and lane251.sh, 1-3 Dec; `valuerts_only.record_s` = "map from valuerts-v2.5" in pvlib 50/50, pygments
+52/52, loguru 50/50, sqlglot 52/52, pylint 43/50). With `--map-from` nothing is written to `valuerts-v2.5.1/`, which holds
+only S_/F_selections.json; the v2.5 maps are still in `valuerts-v2.5/covmap.json`. end_to_end.py reads only the v2.5.1
+path, so sqlglot would fail the same way. The recorder is the same in v2.5 and v2.5.1 (`git diff proviso-v2.5
+proviso-v2.5.1 -- src` changes only src/dc_engine/impact.py).
+
+Also found (read-only, 11 Dec): e2e_main.sh gives each unit `TMPDIR=/tmp/...` (the root ext4 disk), where B1 ran datasette
+with `TMPDIR=/dev/shm/...` (tmpfs) for its per-test SQLite databases. Datasette's 3 end-to-end pairs ran their universe at
+1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs; tool_cost.py's /tmp folder shows the same
+on the side lane (plain run at the 1,800 s timeout).
