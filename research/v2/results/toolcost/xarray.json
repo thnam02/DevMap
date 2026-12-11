@@ -1,5 +1,6 @@
 {
  "ended": "2026-12-11T10:07:58Z",
+ "note_plain_crash": "The plain step's pytest crashed (exit -11, SIGSEGV) after 85.4 s on both attempts and recorded no outcome (tests 0), though the step is marked ok: its memory number is not the plain suite's. NameRTS's set-up (nr_init) failed with rc 1 (its own test run recorded nothing). The unit had no CPU binding; B1 runs xarray on one CPU because netCDF4 under dask threads crashes with several CPUs (results/b1/XARRAY_SEGFAULT.md). Measured again on one CPU in the second quiet window (user, 2026-12-11).",
  "pair": "97fb90b2711c2a712faa189b9564857bb4930505",
  "parent": "60bc816cd1f946b7d6017c6a8801e50659413e54",
  "project": "xarray",
