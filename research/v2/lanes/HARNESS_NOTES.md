@@ -132,3 +132,36 @@ Results files marked:
   5. End-to-end, smallest first: pygments, pvlib, loguru, sqlglot, datasette, sphinx, pylint, seaborn, xarray, sqlalchemy, dask. A project stopped at step 3 is left out.
   6. Close.
 - Each step is logged to overnight.log and overnight/second_window.json.
+
+## 2026-12-11: time limits on the monotonic clock (read-only finding; nothing corrected)
+
+The 1,800 s and 3,600 s suite limits, and every `subprocess.run(timeout=...)` limit, are on the monotonic clock.
+WSL's monotonic clock (tsc) ran 0-8.6% fast against the NTP-disciplined wall clock, so the limits were about 0 to 8%
+shorter in real time. Four of the five B3 sympy suite timeouts ran 3,330-3,390 real seconds. By the user's decision
+(11 Dec), the limits and the clock source stay as they are for the rest of B3 sympy, B1b sympy and the second window;
+no environment or rule change.
+
+Backward wall-clock steps by day:
+
+| Day | Steps | Total | Largest |
+|---|---|---|---|
+| 9 Dec (from 03:44Z) | 478 | −338 s | −2.1 s |
+| 10 Dec | 2,697 | −4,155 s | −3.6 s |
+| 11 Dec (to 18:12Z) | 694 | −1,169 s | −3.6 s |
+
+There was one forward step of +0.74 s. The system journal starts on 9 Dec 03:44Z. The syslog shows corrections every
+hour from 27 Nov but cannot give their sizes, and has a gap from 3 Dec 17:31Z to 5 Dec 04:50Z.
+
+Details: results/CLOCK_LIMITS.md. From the second window on, durations are written on both clocks. Commits a0d7970d
+(end_to_end.py), fd91cb60 (plug/e2e_phases.py), 66f282be (tool_cost.py) and 464af803 (maps_v251.py) add `*_mono_s`
+fields beside the unchanged wall fields. b1.py and pipeline.py are untouched.
+
+## 2026-12-11: MISS_CAUSES for sqlalchemy before the v2.5.1 ablation (user decision)
+
+This changes the 1 Dec order for this job only.
+- mc_bypass.sh (a1443540, tmux mcbypass) moved overnight/abl251.pending aside at 18:46:11Z, while the mc-sqlalchemy
+  unit(s) run. The ablation lane left that flag at 3 Dec 07:28Z and has not run since.
+- The flag is put back when any other MISS_CAUSES unit starts, or after 10 min with no mc-sqlalchemy unit. Every other
+  side job still yields to the ablation.
+- The ablation itself (xarray 50, sqlalchemy 52 and dask 1 pairs left) waits for the user. The intent is that it runs
+  after B3 sympy.
