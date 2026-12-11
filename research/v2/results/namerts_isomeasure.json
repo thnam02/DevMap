@@ -295,6 +295,154 @@
    "wall_s": 65.8,
    "at": "2026-12-11T14:55:57Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/n1": {
+   "project": "seaborn",
+   "n": 1,
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "1"
+   },
+   "command": "xargs -a tests_to_run.txt pytest",
+   "stored_one_process_init_s": 354.1,
+   "init_s": 207.7,
+   "did_not_run": null,
+   "universe": 2238,
+   "S": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 1979,
+   "anon_peak_mb": 1746,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 212.0,
+   "at": "2026-12-11T14:59:32Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/n2": {
+   "project": "seaborn",
+   "n": 2,
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 2 --dist=isolation",
+   "stored_one_process_init_s": 354.1,
+   "init_s": 224.1,
+   "did_not_run": null,
+   "universe": 2238,
+   "S": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 6826,
+   "anon_peak_mb": 6717,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 228.9,
+   "at": "2026-12-11T15:03:21Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/n4": {
+   "project": "seaborn",
+   "n": 4,
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "4"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 4 --dist=isolation",
+   "stored_one_process_init_s": 354.1,
+   "init_s": 211.5,
+   "did_not_run": null,
+   "universe": 2238,
+   "S": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 6926,
+   "anon_peak_mb": 6809,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 216.3,
+   "at": "2026-12-11T15:06:57Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/n8": {
+   "project": "seaborn",
+   "n": 8,
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 8 --dist=isolation",
+   "stored_one_process_init_s": 354.1,
+   "init_s": 206.3,
+   "did_not_run": null,
+   "universe": 2238,
+   "S": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 1437,
+    "files": 11,
+    "time_share": 0.8127,
+    "test_s": 224.1,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 6965,
+   "anon_peak_mb": 6857,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 210.5,
+   "at": "2026-12-11T15:10:28Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
