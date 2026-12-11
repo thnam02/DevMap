@@ -322,7 +322,7 @@ def measure(project, where):
             pk.flush()
         except OSError:
             pk = None
-        t = time.time()
+        t, tm = time.time(), time.monotonic()   # (2026-12-11, user) the monotonic clock beside the wall clock
         pr = subprocess.Popen([PL.PY, os.path.abspath(__file__), "step", project, step, out],
                               stdout=open(os.path.join(D, f"step-{step}.log"), "w"), stderr=subprocess.STDOUT)
         rss = pss = big = nproc = anon = 0
@@ -342,7 +342,7 @@ def measure(project, where):
             except (OSError, ValueError):
                 pass
             pk.close()
-        res = {"rc": rc, "wall_s_not_used": round(time.time() - t, 1), "pss_sum_peak_mb": pss, "rss_sum_peak_mb": rss,
+        res = {"rc": rc, "wall_s_not_used": round(time.time() - t, 1), "wall_mono_s_not_used": round(time.monotonic() - tm, 1), "pss_sum_peak_mb": pss, "rss_sum_peak_mb": rss,
                "largest_sampled_mb": big, "processes_max": nproc, "unit_anon_peak_mb": anon,
                "unit_peak_with_cache_mb": cg_peak, "driver_anon_mb": base_anon}
         if os.path.exists(out):
