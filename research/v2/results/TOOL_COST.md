@@ -12,7 +12,7 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 
 | Project | Tests | Map MB | Plain run s / MB | ValueRTS set-up s / MB | ValueRTS sel. s (cold / warm) / MB | Sel. MB / map MB | testmon set-up s / MB | testmon sel. s / MB | NameRTS set-up s / MB | NameRTS sel. s / MB | EkstaP set-up s / MB | EkstaP sel. s / MB | TDAD index s / MB | TDAD sel. s / MB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| dask | – | – | 966 / not yet | 479 / not yet | 1.52 / 1.50 / not yet | – | 1,597.7 / not yet | 7.57 / not yet | 1,014.6 / not yet | 8.17 / not yet | 936.9 / not yet | 1.68 / not yet | 7.9 / not yet | 2.91 / not yet |
+| dask | 17,428 | 154.2 | 966 / 1,845 | 479 / 1,816 | 1.52 / 1.50 / 2,207 | 14.3 | 1,597.7 / 4,325 | 7.57 / 390 | 1,014.6 / 2,454 | 8.17 / 338 | 936.9 / 2,132 | 1.68 / 337 | 7.9 / 910 | 2.91 / 928 |
 | datasette | – | – | 119 / main slice: not yet | 78 / main slice: not yet | 5.89 / 1.25 / main slice: not yet | – | 47.1 / main slice: not yet | 5.50 / main slice: not yet | 123.2 / main slice: not yet | 2.08 / main slice: not yet | 118.5 / main slice: not yet | 1.12 / main slice: not yet | 1.7 / main slice: not yet | 0.67 / main slice: not yet |
 | loguru | 1,514 | 3.3 | 78 / 237 | 32 / 435 | 0.64 / 0.21 / 74 | 22.4 | 88.8 / 239 | 1.15 / 79 | 70.3 / 326 | 0.83 / 89 | 73.7 / 304 | 0.69 / 85 | 0.2 / 98 | 0.03 / 87 |
 | pvlib | 1,380 | 1.5 | 58 / 581 | 52 / 836 | 5.60 / 1.13 / 410 | 273.3 | 92.5 / 612 | 1.89 / 215 | 63.1 / 536 | 1.11 / 97 | 58.0 / 701 | 0.85 / 100 | 0.5 / 169 | 0.12 / 171 |
@@ -31,21 +31,23 @@ Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, 
 
 ### dask
 
-Rows: 50 ok, 8 left out of the medians (timing note); rows on 2.5.1. Memory: not measured yet.
+Rows: 50 ok, 8 left out of the medians (timing note); rows on 2.5.1. Memory: measured; pair 8639b6e7edbb (rank 0), main slice (no limit below the guard), Proviso proviso-v2.5.1, unit limit 24,576 MB.
+
+Tests (plain run at P): 17,428; ValueRTS map on disk: 154.2 MB; ValueRTS selection peak / map size: 14.3.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| plain run  | 965.50 (42) | not yet | – | – | – | – | – | – |  |
-| ValueRTS record | 478.65 (42) | not yet | – | – | – | – | – | – |  |
-| ValueRTS select | 1.52 (42) cold; 1.50 (42) warm | not yet | – | – | – | – | – | – |  |
-| testmon record | 1,597.65 (42) | not yet | – | – | – | – | – | – |  |
-| testmon select | 7.57 (42) | not yet | – | – | – | – | – | – |  |
-| NameRTS init | 1,014.60 (41) | not yet | – | – | – | – | – | – |  |
-| NameRTS select | 8.17 (41) | not yet | – | – | – | – | – | – |  |
-| EkstaP init | 936.90 (42) | not yet | – | – | – | – | – | – |  |
-| EkstaP select | 1.68 (42) | not yet | – | – | – | – | – | – |  |
-| TDAD index | 7.90 (42) | not yet | – | – | – | – | – | – |  |
-| TDAD select | 2.91 (42) | not yet | – | – | – | – | – | – |  |
+| plain run  | 965.50 (42) | 1,845 | 1,845 | 1,645 | 1,681 | 3,086 | 15 | 23 |  |
+| ValueRTS record | 478.65 (42) | 1,816 | 1,816 | 1,803 | 1,794 | 2,710 | 24 | 23 | 4 recording processes |
+| ValueRTS select | 1.52 (42) cold; 1.50 (42) warm | 2,207 | 2,207 | 1,385 | 2,088 | 3,098 | 5 | 23 | after the map's load 835 MB |
+| testmon record | 1,597.65 (42) | 4,325 | 4,325 | 2,901 | 3,600 | 5,027 | 15 | 23 |  |
+| testmon select | 7.57 (42) | 390 | 390 | 383 | 277 | 1,237 | 2 | 23 |  |
+| NameRTS init | 1,014.60 (41) | 2,454 | 2,454 | 1,656 | 2,042 | 3,878 | 17 | 23 |  |
+| NameRTS select | 8.17 (41) | 338 | 338 | 254 | 218 | 1,235 | 3 | 23 |  |
+| EkstaP init | 936.90 (42) | 2,132 | 2,132 | 1,653 | 2,484 | 3,687 | 17 | 23 |  |
+| EkstaP select | 1.68 (42) | 337 | 337 | 254 | 217 | 1,270 | 3 | 23 |  |
+| TDAD index | 7.90 (42) | 910 | 838 | 910 | 789 | 2,071 | 5 | 23 |  |
+| TDAD select | 2.91 (42) | 928 | 793 | 928 | 744 | 2,090 | 1 | 23 |  |
 
 ### datasette
 
