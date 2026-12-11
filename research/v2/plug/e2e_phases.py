@@ -12,6 +12,7 @@ _c = {}
 
 def pytest_collection_finish(session):
     _c["collected"] = time.time()
+    _c["collected_mono"] = time.monotonic()   # (2026-12-11, user) the monotonic clock beside the wall clock
 
 
 def pytest_runtest_logreport(report):
@@ -21,7 +22,10 @@ def pytest_runtest_logreport(report):
 
 def pytest_sessionfinish(session, exitstatus):
     t0 = float(os.environ.get("E2E_T0", "0") or 0)
+    t0m = float(os.environ.get("E2E_T0_MONO", "0") or 0)
     out = {"startup_collect_s": round(_c["collected"] - t0, 2) if t0 and "collected" in _c else None,
            "fixture_s": round(_t["setup"] + _t["teardown"], 2), "setup_s": round(_t["setup"], 2),
-           "teardown_s": round(_t["teardown"], 2), "call_s": round(_t["call"], 2), "session_end": time.time()}
+           "teardown_s": round(_t["teardown"], 2), "call_s": round(_t["call"], 2), "session_end": time.time(),
+           "startup_collect_mono_s": round(_c["collected_mono"] - t0m, 2) if t0m and "collected_mono" in _c else None,
+           "session_end_mono": time.monotonic()}
     json.dump(out, open(os.environ["E2E_PHASES_OUT"], "w"))
