@@ -11,6 +11,8 @@ NameRTS. Every other tool's numbers stay.
            pairs use NameRTS's own value for projects it never configured (NameBDP's default, 60) if it fits
            NRRERUN_BUDGET_MB (default 6144) with a 2x margin per worker, else the largest n >= 2 that does. Each entry
            states its n.
+           (2026-12-11, user) NRRERUN_POOL=1: one process, `xargs -a tests_to_run.txt pytest`, as B1's own runs after the
+           rule; the entry's mode says so. RERUN_TIMING_NOTE, when set, is kept with each tool's entry (timing_note).
   EkstaP:  as NameRTS's artifact runs it (evaluate_ekstazip: use_isolation=False), one process.
   Check (first pair): NameRTS as it ran (one process, the rule off) must reproduce the stored "did not run".
 
@@ -244,10 +246,14 @@ def run(project, tag):
                     o["memory_mb"] = {"largest_worker": sm.worker, "besides": sm.base}
                     if not res.get("calibration") and not os.environ.get("NRRERUN_POOL"):
                         res["calibration"] = {"pair": c[:12], "n": n, "worker_mb": sm.worker, "base_mb": sm.base}
-                    o["mode"] = {"mode": "isolation", "pool": n,
-                                 "command": f"xargs -a tests_to_run.txt pytest -n {n} --dist=isolation", "why": why}
+                    o["mode"] = ({"mode": "one process", "pool": 1, "command": "xargs -a tests_to_run.txt pytest",
+                                  "why": why} if n == 1 else
+                                 {"mode": "isolation", "pool": n,
+                                  "command": f"xargs -a tests_to_run.txt pytest -n {n} --dist=isolation", "why": why})
                 else:
                     o["mode"] = {"mode": "one process", "command": "xargs -a tests_to_run.txt pytest", "why": why}
+                if os.environ.get("RERUN_TIMING_NOTE"):
+                    o["timing_note"] = os.environ["RERUN_TIMING_NOTE"]
                 rec[tool] = o
             except Exception:  # noqa: BLE001
                 rec[tool] = {"error": traceback.format_exc()[-1500:]}
@@ -295,13 +301,16 @@ def apply(project, tag):
                     prev = r[sc]["tools"].get(tool) or {}
                     e = dict(o[sc]["entry"])
                     e["mode"] = o["mode"]
+                    if o.get("timing_note"):
+                        e["timing_note"] = o["timing_note"]
                     e["as_is"] = {k: prev.get(k) for k in ("selected", "files", "time_share", "test_s", "missed",
                                                            "missed_visible", "did_not_run") if k in prev}
                     new[sc]["tools"][tool] = e
                     vr = (o[sc].get("visible_rule") or {}).get("file_level", {}).get(tool)
                     if vr is not None:
                         new[sc].setdefault("visible_rule", {}).setdefault("file_level", {})[tool] = vr
-                done[tool] = {"init_s": o["init_s"], "config_excluded": o.get("config_excluded"), "mode": o["mode"]}
+                done[tool] = {"init_s": o["init_s"], "config_excluded": o.get("config_excluded"), "mode": o["mode"],
+                              **({"timing_note": o["timing_note"]} if o.get("timing_note") else {})}
             if not done:
                 lines.append(line if line.endswith("\n") else line + "\n")
                 continue
