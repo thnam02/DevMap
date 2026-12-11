@@ -1,0 +1,28 @@
+{
+ "pairs": {
+  "B1/pvlib/b4916e11dd9a": {
+   "project": "pvlib",
+   "id": "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02",
+   "rank": 0,
+   "at": "2026-12-11T03:30:42Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/pvlib/4b2580158725": {
+   "project": "pvlib",
+   "id": "4b25801587251e75f6d759adeba90e62df3ef732",
+   "rank": 1,
+   "at": "2026-12-11T03:30:43Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/pvlib/40a213b74174": {
+   "project": "pvlib",
+   "id": "40a213b7417400e6c974c17115636d1a0312dbfd",
+   "rank": 2,
+   "at": "2026-12-11T03:30:44Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  }
+ }
+}
