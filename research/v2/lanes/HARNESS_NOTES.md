@@ -33,3 +33,16 @@ needed no exemption.
 (00:50:01Z to 03:30:42Z) the window measured nothing; from 03:30:42Z to 08:25:10Z it ran the end-to-end timing
 (datasette's 3 pairs), so for those pairs the window's order was reversed (end-to-end before TOOL_COST). TOOL_COST
 measures memory only, so the order does not change its numbers. B3 was paused for the whole window (from 00:42Z).
+
+**Datasette's end-to-end pairs.** Its 3 pairs stay valid measurements. In `results/end_to_end_gap.json` each one carries
+a `window` field that names this window and its measuring times (commit c81218b8; that commit also first records the 3
+pairs, because e2e_main.sh was stopped before its own commit for datasette).
+
+## 2026-12-11: the end-to-end timing deferred to a second quiet window (user decision)
+
+The end-to-end timing does not run in this window. It waits for a second quiet window after B3 sympy ends. That window
+covers the projects not measured here: pvlib, pygments, loguru and pylint, and the rest of the list (sqlglot, seaborn,
+sphinx, xarray, dask, sqlalchemy). The 13 Dec 00:00Z "latest" date in overnight/quiet_window.at was a schedule, not a
+rule. **Reasons:** pvlib, pygments, loguru and pylint have no coverage map left (their pairs recorded errors in
+seconds); datasette's 3 pairs took 4.9 h, against 6-7 h planned for all of them; and the 18 Dec 00:00Z sympy cut-off
+takes priority over the end-to-end timing. `overnight/tcfix.e2e.hold` keeps tcfix_run.sh from running it.
