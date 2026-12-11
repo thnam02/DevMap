@@ -108,7 +108,10 @@ def gap_pairs(project=None):
             _GAPS["doc"] = json.load(open(GAP)).get("pairs", {})
         except (OSError, ValueError):
             _GAPS["doc"] = {}
-    return [r for k, r in sorted(_GAPS["doc"].items()) if not r.get("error") and (project is None or r["project"] == project)]
+    # (2026-12-11, user) an entry marked not_used (datasette's first 3 pairs: TMPDIR on the virtual disk, not tmpfs as in
+    # B1) stays in the file under its own key and is left out of every number
+    return [r for k, r in sorted(_GAPS["doc"].items()) if not r.get("error") and not r.get("not_used")
+            and (project is None or r["project"] == project)]
 
 
 def gap_vr(project):
