@@ -47,6 +47,30 @@
    "at": "2026-12-11T03:30:47Z",
    "tools": {},
    "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/loguru/940b7cfea0be": {
+   "project": "loguru",
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "at": "2026-12-11T03:30:49Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/loguru/dcf42d962567": {
+   "project": "loguru",
+   "id": "dcf42d962567723c0195bb8b2bb6fd764ecf41ae",
+   "rank": 1,
+   "at": "2026-12-11T03:30:49Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+  },
+  "B1/loguru/76355dd97ce6": {
+   "project": "loguru",
+   "id": "76355dd97ce620370b220b68a4b5ab8556d97da2",
+   "rank": 2,
+   "at": "2026-12-11T03:30:49Z",
+   "tools": {},
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
   }
  }
 }
