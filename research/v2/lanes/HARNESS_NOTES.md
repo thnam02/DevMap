@@ -87,7 +87,7 @@ scoring or any rule.
 
 | Time | Measurement | Deferred because |
 |---|---|---|
-| (none yet) | | |
+| 2026-12-11 18:13:55Z | NameRTS's isolation measurement (nriso_main.sh): the rest of step 1 (dask n=1 ran to its end; dask n=2-8, xarray, datasette, pygments, sqlglot, sqlalchemy), then its pilot and dask's keyword rerun | nrisom-sympy-2 (16 GB cap, 17:50-17:58Z) took MemAvailable to 6,137 MB beside B3's three workers and the 6 GB guard paused worker 2 at 17:57:34Z (lifted 18:01:30Z). Held by nriso_defer.sh at its own gate (main_rerun.lock), nothing killed; released when the second window opens, then it waits for the window by its gate |
 
 ## 2026-12-11: correction, the four projects' v2.5.1 coverage maps were never recorded
 
@@ -103,3 +103,32 @@ Also found (read-only, 11 Dec): e2e_main.sh gives each unit `TMPDIR=/tmp/...` (t
 with `TMPDIR=/dev/shm/...` (tmpfs) for its per-test SQLite databases. Datasette's 3 end-to-end pairs ran their universe at
 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs; tool_cost.py's /tmp folder shows the same
 on the side lane (plain run at the 1,800 s timeout).
+
+## 2026-12-11: harness changes for the second quiet window (user approval, 11 Dec)
+
+Each change has its own commit, made before the window opens.
+
+| Commit | File | Change |
+|---|---|---|
+| 5dc76fa6 | end_to_end.py | entries marked `not_used` stay in end_to_end_gap.json and are left out of every number |
+| 42e441cf | tool_cost.py | datasette's temporary files on tmpfs (/dev/shm) on the main slice, as B1 ran it |
+| d4a2dc9e | maps_v251.py (new) | records the v2.5.1 map of each end-to-end pair (3 per project) for pvlib, pygments, loguru, sqlglot and pylint, then compares ValueRTS's and traditional's selection in S and F with the stored v2.5.1 ones; any difference keeps the map as `covmap.v251-differs.json` and stops that project before the end-to-end step |
+| bf15d59a | lanes/e2e_main.sh | datasette's temporary files on tmpfs, xarray on one CPU (taskset -c 11), project list from E2E_PROJECTS |
+| 684c3420 | lanes/toolcost_main.sh | xarray on one CPU, project list from TC_LIST, the worktree gets this tool_cost.py |
+| 35f6a2ad | lanes/nriso_defer.sh (new) | holds NameRTS's isolation measurement at its gate (main_rerun.lock) until the second window (see deferrals) |
+| 4ca5ccf7 | lanes/second_window.sh (new) | the window itself (below) |
+
+Results files marked:
+- **50faddff** `end_to_end_gap.json`: datasette's first 3 pairs are kept under `<key>@20261211-tmp-on-disk` and marked `not_used`. The reason is that the temporary files were on the root disk, not tmpfs as in B1. The pairs are measured again in the window.
+- **2727284e** `toolcost/xarray.json`: `note_plain_crash`. The plain step crashed (SIGSEGV, 0 tests) although it is marked ok, NameRTS's set-up failed (rc 1), and the unit was not bound to one CPU.
+
+**second_window.sh**, armed 18:18:08Z in tmux secondwin:
+- From arming, after_sqla4.sh is frozen in scope tcfix-hold-aftersqla4 (its step 6 starts B1b sympy). It is thawed when the window closes.
+- Order once tmux b3, b3-w1 and b3-w2 are all gone:
+  1. Open the window: main.window, b3.pause and side.hold; side units frozen once idle; nriso.defer removed only after main.window exists.
+  2. Quiet check.
+  3. Maps with the selection check.
+  4. TOOL_COST: sqlglot, sympy, datasette, then xarray again on one CPU. The 11 Dec file is kept as `xarray.multicpu-crashed.json`.
+  5. End-to-end, smallest first: pygments, pvlib, loguru, sqlglot, datasette, sphinx, pylint, seaborn, xarray, sqlalchemy, dask. A project stopped at step 3 is left out.
+  6. Close.
+- Each step is logged to overnight.log and overnight/second_window.json.
