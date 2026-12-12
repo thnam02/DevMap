@@ -28,6 +28,7 @@ import tempfile
 import time
 import types
 import glob as _glob
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 BIG = 300 * 1000 * 1000
 XARGS = "bash -c 'xargs -a tests_to_run.txt pytest"
@@ -180,9 +181,10 @@ def main():
     paths = [l.strip() for l in open(loglist) if l.strip()]
     for k, f in enumerate(paths):
         try:
-            size = os.path.getsize(f)
+            size = nrlog.getsize(f)
         except OSError:
             continue
+        label, f = f, nrlog.materialize(f, work)   # a compressed log: a plain copy, one at a time
         os.symlink(f, link)
         try:
             trees = trees_in(f)
