@@ -10,14 +10,15 @@
 #               are listed in overnight/cdisk.frozen.
 #   back at 4 GB or more: the units it froze are thawed. Back at 6 GB or more: the flags it made are removed, unless the
 #               second quiet window is open (overnight/main.window), whose close removes them.
-# Nothing is deleted. Tmux cdiskwatch.
+# (2026-12-12) nrlog-compress (nrlog_sweep.sh) is never frozen: it frees space and waits by itself while C: would
+# fall under 1.5 GB. Nothing is deleted. Tmux cdiskwatch.
 OV=$HOME/proviso-work/v2/overnight; L=$HOME/proviso-logs/resume.log; O=$HOME/proviso-logs/overnight.log
 A=$HOME/proviso-logs/nightwatch.alerts; LOG=$HOME/proviso-logs/cdisk.log; GiB=1073741824
 say() { echo "$(date -u +%FT%TZ) C: DISK: $*" | tee -a $O $A >> $L; }
 units() {   # running services in the app slices that may be frozen; $1 = with-b3 or no-b3
   systemctl --user list-units --type=service --state=active --no-legend --plain | awk '{print $1}' | while read -r u; do
     s=$(systemctl --user show $u -p Slice --value)
-    case "$u" in proviso-resume.service|wsl-keepalive.service) continue ;; esac
+    case "$u" in proviso-resume.service|wsl-keepalive.service|nrlog-compress.service) continue ;; esac   # nrlog-compress frees space and keeps 1.5 GB itself
     case "$s" in app-side.slice|app.slice) ;; *) continue ;; esac
     if [[ "$u" =~ ^b3(-w[0-9]+)?\.service$ ]]; then [ "$1" = with-b3 ] && echo $u; else echo $u; fi
   done; }
