@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -58,11 +59,11 @@ def _literal(lines, i, start):
 
 
 def parse_log(f):
-    txt = open(f, errors="replace").read()
+    txt = nrlog.open(f, errors="replace").read()
     lines = txt.split("\n")
     m = re.search(r"_(\d+(?:\.\d+)?)\.log$", f)
     t = re.search(r"trees/(b1-(?:nr|ek)-w\d+)\b", txt)
-    out = {"file": os.path.basename(f), "born": float(m.group(1)) if m else os.path.getmtime(f),
+    out = {"file": os.path.basename(f), "born": float(m.group(1)) if m else nrlog.getmtime(f),
            "tree": t.group(1) if t else None, "pytest": bool(SUMMARY.search(txt)), "nr": None, "ek": None}
     for i, line in enumerate(lines):
         m = re.search(r"\[EkstaziP\] Tests to run: (\d+)/(\d+):\s*(.*)$", line)
@@ -86,7 +87,7 @@ def rows_by_worker(proj):
 
 def our_selections(proj):
     """{(commit, tool): {"S": [k, N, files], "F": [...]}} for the pairs whose logs match the row's counts."""
-    logs = [parse_log(f) for f in glob.glob(os.path.join(W, proj, "nr-logs", "NameBDP_trees", "*.log"))]
+    logs = [parse_log(f) for f in nrlog.glob(os.path.join(W, proj, "nr-logs", "NameBDP_trees", "*.log"))]
     sel, stats = {}, {}
     for tool, key, short in (("namerts", "nr", "nr"), ("ekstap", "ek", "ek")):
         matched = unmatched = 0
