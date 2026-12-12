@@ -11,9 +11,12 @@
 #   back at 4 GB or more: the units it froze are thawed. Back at 6 GB or more: the flags it made are removed, unless the
 #               second quiet window is open (overnight/main.window), whose close removes them.
 # (2026-12-12) nrlog-compress (nrlog_sweep.sh) is never frozen: it frees space and waits by itself while C: would
-# fall under 1.5 GB. Nothing is deleted. Tmux cdiskwatch.
+# fall under 1.5 GB. Each reading also logs pagefile.sys's
+# allocated size and the Claude app's VM disk size (user, 2026-12-12). Nothing is deleted. Tmux cdiskwatch.
 OV=$HOME/proviso-work/v2/overnight; L=$HOME/proviso-logs/resume.log; O=$HOME/proviso-logs/overnight.log
 A=$HOME/proviso-logs/nightwatch.alerts; LOG=$HOME/proviso-logs/cdisk.log; GiB=1073741824
+CVM=/mnt/c/Users/Admin/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/vm_bundles/claudevm.bundle/rootfs.vhdx   # its size only
+PS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe   # the page file's allocated size (read only)
 say() { echo "$(date -u +%FT%TZ) C: DISK: $*" | tee -a $O $A >> $L; }
 units() {   # running services in the app slices that may be frozen; $1 = with-b3 or no-b3
   systemctl --user list-units --type=service --state=active --no-legend --plain | awk '{print $1}' | while read -r u; do
@@ -26,7 +29,9 @@ frozen() { grep -q '^frozen 1' /sys/fs/cgroup$(systemctl --user show $1 -p Contr
 last6=0; last4=0; last2=0
 while true; do
   f=$(df -B1 --output=avail /mnt/c | tail -1); g=$(echo "scale=2; $f/$GiB" | bc); now=$(date +%s)
-  echo "$(date -u +%FT%TZ) C: free $g GB" >> $LOG
+  pf=$(timeout 60 $PS -NoProfile -Command '(Get-CimInstance Win32_PageFileUsage).AllocatedBaseSize' 2>/dev/null | tr -d '\r' | head -1)
+  vm=$(stat -c %s $CVM 2>/dev/null || echo 0)
+  echo "$(date -u +%FT%TZ) C: free $g GB; pagefile.sys ${pf:-?} MB allocated; Claude app VM disk $(echo "scale=2; $vm/$GiB" | bc) GB" >> $LOG
   if [ $f -lt $((2 * GiB)) ]; then
     which=no-b3; [ $f -lt $GiB ] && which=with-b3
     for u in $(units $which); do frozen $u && continue
