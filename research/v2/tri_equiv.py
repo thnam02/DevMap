@@ -196,11 +196,11 @@ def main():
                 res["logs_by_grep"] += 1
                 for t in tests:
                     o, fx = old_by_grep(f, t)
-                    res["big"].append({"log": f, "bytes": size, "tree": t, "old_by_grep": o, "facts": fx})
-                    cmp(f, t, o)
+                    res["big"].append({"log": label, "bytes": size, "tree": t, "old_by_grep": o, "facts": fx})
+                    cmp(label, t, o)
             else:
                 for t in tests:
-                    cmp(f, t, old_f(t, 0))
+                    cmp(label, t, old_f(t, 0))
         finally:
             os.remove(link)
         if k % 500 == 0:
