@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,9 +23,9 @@ W = PL.BASE_WORK
 
 def logs(repo):
     out = []
-    for f in glob.glob(f"{W}/b1b-{repo}/nr-logs/NameBDP_trees/*.log"):
+    for f in nrlog.glob(f"{W}/b1b-{repo}/nr-logs/NameBDP_trees/*.log"):
         start = float(re.search(r"_(\d+\.\d+)\.log$", f).group(1))
-        txt = open(f, errors="replace").read()
+        txt = nrlog.open(f, errors="replace").read()
         m = re.search(r"trees/b1-(nr|ek)-w(\d+)", txt)
         if not m or not re.search(r"\n=+ [^=\n]* in [\d.]+s", txt):
             continue
