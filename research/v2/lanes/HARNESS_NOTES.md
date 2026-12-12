@@ -261,3 +261,28 @@ deleted from Windows. The game was not running. Riot Client and Vanguard stay in
 - Before that, at 01:03:15Z, B3 worker 0 had stopped for good under B3's own rule: a sympy-24562 case went over its
   4 GB cap, with a kernel memory kill at 00:04:47Z, unrelated to the disk. Its claim on sympy-24562 is kept, so that
   instance's 2 remaining cases wait. Restarting worker 0 waits for the user.
+
+## 2026-12-12 01:16Z: B3 worker 0 restarted; B4a draw and download started (user decisions)
+
+- **Worker 0** was restarted by lanes/b3_w0_resume.sh (2bb874e1) under the usual unit, cap (10G, overnight/b3.memmax.sympy),
+  CPUs, guards and deadline.
+  - It runs sympy-24562's 2 remaining cases first (B3_ONLY): SWE-Exp_DeepSeek-V3, then mini-v1.0.0_gemini-2.5-pro. The
+    gemini case was cut by the memory kill, has no row, and runs again from the start (b3.py attempt 2).
+  - It then goes on in the fixed order (b3_run.sh 0).
+  - The stop records are kept as b3.memkill.b3.20261212T010315Z and b3.stopped.20261212T010315Z. b3.py and the rule are
+    unchanged.
+- **The stop.** It was the sympy-phase rule (user, 2026-12-08): a kernel memory kill inside B3's own unit during a case
+  stops that worker, with no retry, the cap not raised, and the claim kept. b3_run.sh then does not start the worker
+  again while b3.memkill.b3 exists.
+  - The kill was at 00:04:47Z, in the full run (ground truth) of the gemini case: python pid 11370, anon-rss
+    8,616,180 kB.
+  - The unit had been at its 10,240 MB cap since at least 00:03:05Z (memory.events max 6316, oom 1, oom_kill 1).
+  - The machine had 15.9 GB of 24 GB in use, so this was the unit's own cap, not machine pressure.
+  - The stop message says "4 GB cap"; the cap in force was 10G. The text is older than the cap file.
+- **B4a.** b4a_pop.py match and fetch were committed at 91388851 before any session was read, with seed 20261213.
+  lanes/b4a_pop_go.sh (2f8e6cfc) started at 01:20Z, after the compression pass passed 20 GB reusable (01:14:34Z).
+  - It runs on the side slice: CPU 5, idle CPU and IO scheduling, MemoryMax 2G, at the side gate, pausing for
+    main.window.
+  - The draw is committed alone, before the download starts.
+  - The download stops if over 20 GB (A6.2) or 10 GB, or after 4 h of downloading. It pauses while C: has under
+    20 GB free.
