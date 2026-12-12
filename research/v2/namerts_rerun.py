@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -28,7 +29,7 @@ import rescore_v232 as RS  # noqa: E402
 
 
 def parse_log(f):
-    txt = open(f, errors="replace").read()
+    txt = nrlog.open(f, errors="replace").read()
     summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
     if not summ:
         return None, txt
@@ -42,9 +43,9 @@ def run_log(tree, since):
     rule (modified after since - 5 s) also took the previous instance's log, finished within those 5 s, since every
     instance runs in the same tree."""
     cands = []
-    for f in glob.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
+    for f in nrlog.glob(os.path.join(PL.WORK, "nr-logs", "NameBDP_trees", "*.log")):
         m = re.search(r"_(\d+(?:\.\d+)?)\.log$", f)
-        born = float(m.group(1)) if m else os.path.getmtime(f)
+        born = float(m.group(1)) if m else nrlog.getmtime(f)
         if born >= since - 1:
             cands.append((born, f))
     for _, f in sorted(cands):
