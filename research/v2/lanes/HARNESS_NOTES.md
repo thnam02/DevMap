@@ -201,3 +201,53 @@ after_window_side.sh with lane251b.sh's settings plus CPUQuota 100% and no swap.
 - A killed run is not a result and is run again, up to 4 times. Rows are rewritten only when all 15 pairs have both
   tools. The new values are in tools_rerun.<tool>.init_s; the row-level namerts_init_s and ekstap_init_s keep the
   as-is values.
+
+## 2026-12-12: removed inside WSL (user-approved list), and NameRTS/EkstaP logs compressed
+
+**Removed at about 00:06Z (user, 12 Dec), 5.40 GB.** First checked that no process had a file open in them or used
+them as its working folder.
+
+| Path | Bytes |
+|---|---|
+| ~/proviso-work/v2/heldout/boto3/tmp | 2,284,314,624 |
+| ~/proviso-work/v2/heldout/setuptools/tmp | 769,400,832 |
+| ~/proviso-work/v2/heldout/anyio/tmp | 67,592,192 |
+| ~/proviso-work/v2/heldout/fsspec/tmp | 64,675,840 |
+| ~/proviso-work/v2/heldout/botocore/tmp | 23,519,232 |
+| ~/proviso-work/v2/heldout/aiobotocore/tmp | 11,522,048 |
+| /tmp/proviso-tmp-vo-b1b | 652,582,912 |
+| ~/.cache/puccinialin | 749,711,360 |
+| ~/.cache/pip/http-v2 | 695,291,904 |
+| ~/.cache/pylint | 172,486,656 |
+| /tmp/pytest-of-thnam | 148,443,136 |
+| ~/.pyxbld/temp.linux-x86_64-cpython-312 | 137,760,768 |
+| /tmp/proviso-tmp-e2e-datasette | 24,489,984 |
+
+The virtual disk is not sparse, so the files removed inside it return no space to C:. New writes inside WSL reuse
+that space before the disk file has to grow.
+
+**NameRTS/EkstaP logs compressed (user, 12 Dec).**
+- **Readers** go through nrlog.py (883dcfe5). Each reader was adapted in its own commit: namerts_verify.py (4fa2060d),
+  checks_1128.py (985fb31f), b1b_mark_rows.py (6afac45d), namerts_rerun.py (f0a0c9d7), tool_setup_audit.py
+  (26f9ca2e), and tri_equiv.py (6dcaf080, 6afd3ac5; it decompresses one log at a time to a temp copy, because it
+  runs b1.py's own function on the file).
+- b1.py, b3.py and pipeline.py are unchanged. They only read logs created during their own run, which are never old
+  enough to be compressed.
+- **Compressor:** nrlog_compress.py (3a9127d7), run by nrlog_sweep.sh (578d6054, tmux nrsweep) on the side slice at
+  idle CPU and IO.
+  - Each log is compressed with gzip -6, and the decompressed stream must have the same sha256 and size.
+  - Both are recorded in results/nrlog_manifest.jsonl, fsynced, before the plain file is removed.
+  - It skips any open file, and any log written in the last 2 h.
+- **Groups, in order:**
+  1. B1 pvlib, pygments, loguru, datasette, sqlglot, pylint, seaborn, sympy.
+  2. The six held-out projects.
+  3. B3's non-sympy repositories.
+  4. B3 sympy instances whose every case has a row and that are not in progress. A log is matched to its instance by
+     worker and time; when the match is unclear, the log is left.
+- **Left out:**
+  - B1 sqlalchemy: the option (b) rerun.
+  - B1 sphinx, xarray and dask: their limit reruns are queued.
+  - All of B1b: B1b sympy is queued.
+  - Any unclear B3 sympy log.
+- **After the first pass,** B3 sympy's newly finished instances are swept every 30 min.
+- cdisk_watch.sh (97723ce4) never freezes nrlog-compress, which keeps 1.5 GB free on C: by itself.
