@@ -19,6 +19,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -34,7 +35,7 @@ TM_MIN = 0.95
 
 def born(f):
     m = re.search(r"_(\d+(?:\.\d+)?)\.log$", f)
-    return float(m.group(1)) if m else os.path.getmtime(f)
+    return float(m.group(1)) if m else nrlog.getmtime(f)
 
 
 def sets():
@@ -68,14 +69,14 @@ _logs = {}
 
 def logs_of(work):
     if work not in _logs:
-        _logs[work] = sorted((born(f), f) for f in glob.glob(os.path.join(work, "nr-logs", "NameBDP_trees", "*.log")))
+        _logs[work] = sorted((born(f), f) for f in nrlog.glob(os.path.join(work, "nr-logs", "NameBDP_trees", "*.log")))
     return _logs[work]
 
 
 def scan(f, tree=None):
     """The set-up log's pytest runs: [{"line", "rc", "summary", "crash", "tree"}] (one per xargs run), or None if it
     has none (in a tree whose name matches the regex `tree`, when given)."""
-    out = subprocess.run(["grep", "-nE", PAT, f], capture_output=True, text=True, errors="replace").stdout
+    out = subprocess.run(nrlog.grep_argv(["-nE", PAT], f), capture_output=True, text=True, errors="replace").stdout
     runs, cur = [], None
     for line in out.splitlines():
         n, _, txt = line.partition(":")
@@ -130,7 +131,7 @@ def nr_ek(st, p, w, r, work, d, scs, tool):
         rec = os.path.join(work, f"{short}fix", f"{r['id']}.json")
         lg = (json.load(open(rec)).get("log") or {}) if os.path.exists(rec) else {}
         f = os.path.join(work, "nr-logs", "NameBDP_trees", lg.get("file", "")) if lg.get("file") else None
-        if f and os.path.exists(f):
+        if f and nrlog.exists(f):
             runs = scan(f)
             return {"status": verdict(runs), "log": os.path.basename(f), "source": "rerun (option a)", "runs": runs}
         return {"status": "log not found", "source": "rerun (option a)", "why": f"record {rec}: {lg}"}
