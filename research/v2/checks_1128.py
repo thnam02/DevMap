@@ -12,6 +12,7 @@ import json
 import os
 import re
 import statistics
+import nrlog   # (2026-12-12, user) stored logs may be gzip-compressed
 
 HOME = os.path.expanduser("~")
 RES = f"{HOME}/proviso-dev/research/v2/results"
@@ -31,9 +32,9 @@ def rows_b1b():
 def nr_logs(repo):
     """NameRTS's per-run logs: start time, tree, pytest summary, interrupted-at-collection, return codes."""
     out = []
-    for f in glob.glob(f"{W}/b1b-{repo}/nr-logs/NameBDP_trees/*.log"):
+    for f in nrlog.glob(f"{W}/b1b-{repo}/nr-logs/NameBDP_trees/*.log"):
         start = float(re.search(r"_(\d+\.\d+)\.log$", f).group(1))
-        txt = open(f, errors="replace").read()
+        txt = nrlog.open(f, errors="replace").read()
         m = re.search(r"trees/b1-nr-w(\d+)", txt)
         summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
         intr = re.search(r"Interrupted: (\d+) errors? during collection", txt)
@@ -176,9 +177,9 @@ def nr_logs_b1(project):
     """NameRTS/EkstaP per-run logs of a B1 project (both tools log into nr-logs; the tree says which: b1-nr-w<i> or
     b1-ek-w<i>)."""
     out = []
-    for f in glob.glob(f"{W}/{project}/nr-logs/NameBDP_trees/*.log"):
+    for f in nrlog.glob(f"{W}/{project}/nr-logs/NameBDP_trees/*.log"):
         start = float(re.search(r"_(\d+\.\d+)\.log$", f).group(1))
-        txt = open(f, errors="replace").read()
+        txt = nrlog.open(f, errors="replace").read()
         m = re.search(r"trees/b1-(nr|ekbf|ek)(?:-w(\d+))?", txt)
         summ = re.findall(r"\n=+ ([^=\n]*? in [\d.]+s(?: \([^)]*\))?) =+", txt)
         out.append({"start": start, "tool": {"nr": "namerts", "ek": "ekstap", "ekbf": "ekstap"}.get(m.group(1)) if m else None,
