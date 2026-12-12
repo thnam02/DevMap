@@ -251,3 +251,13 @@ that space before the disk file has to grow.
   - Any unclear B3 sympy log.
 - **After the first pass,** B3 sympy's newly finished instances are swept every 30 min.
 - cdisk_watch.sh (97723ce4) never freezes nrlog-compress, which keeps 1.5 GB free on C: by itself.
+
+## 2026-12-12 01:07Z: drive C: freed (user decision)
+
+At the user's request (12 Dec), the VALORANT install folder C:\Riot Games\VALORANT\live (33.13 GB) was permanently
+deleted from Windows. The game was not running. Riot Client and Vanguard stay installed.
+- C: went from 1.17 GB to 34.30 GB free.
+- At 01:10:20Z cdisk_watch.sh thawed mc-b1b-23, removed b3.pause and side.hold, and nrlog-compress went on.
+- Before that, at 01:03:15Z, B3 worker 0 had stopped for good under B3's own rule: a sympy-24562 case went over its
+  4 GB cap, with a kernel memory kill at 00:04:47Z, unrelated to the disk. Its claim on sympy-24562 is kept, so that
+  instance's 2 remaining cases wait. Restarting worker 0 waits for the user.
