@@ -286,3 +286,21 @@ deleted from Windows. The game was not running. Riot Client and Vanguard stay in
   - The draw is committed alone, before the download starts.
   - The download stops if over 20 GB (A6.2) or 10 GB, or after 4 h of downloading. It pauses while C: has under
     20 GB free.
+
+## 2026-12-13: FINISH_CHECK_TIME regenerated after the second window, each figure's clock stated (user)
+
+- **Asked:** after the second window closes, from stored data only, regenerate results/b3/FINISH_CHECK_TIME.md on the final B3 rows. Use wall-clock step times wherever a case stores them, and state each figure's clock. Where only pytest durations exist, keep the figure and mark it as up to 8% high. Keep the earlier file beside it.
+- **What the rows store** (checked in the frozen B3 code ~/devmap-v251-b3: b3.py, b1.py and pipeline.py time only with `time.time()`):
+  - wall clock (W): `selection_s`, `selection_cold_s`, `A.run_s`, `base_s`, `record_s`, `testmon_record_s`, `namerts_init_s`, `ekstap_init_s`, and the `steps` times;
+  - pytest's own per-test durations, on the monotonic clock (‡): `test_s` for each tool's selected tests and for run-all;
+  - shares within one run (R): `time_share`, `pct_time`.
+- **No case stores a wall-clock time for the selected tests,** so every check figure is W + ‡ (traditional and run-all: ‡), marked up to 8% high. Run-all's definition is unchanged (the call-phase sum); the plain run's wall time (`A.run_s`, W) stays beside it.
+- **Script first:**
+  - finish_check_time.py c6a67f43 adds a Clock column or line to every table and stops if a per-tool `*_s` field has no stated clock.
+  - A trial run into /tmp under the side rules succeeded on 13 Dec 12:41Z; its numbers were not read and were deleted.
+- **Runner:** lanes/fct_after_window.sh 0a13f15e (tmux fctwait, log ~/proviso-logs/fct_after_window.log).
+  1. Waits for overnight/second_window.closed and for no B3 session.
+  2. Waits up to 3 h for the rows to be committed by their own lane; if they are not, it alerts and goes on.
+  3. Commits the earlier file alone as FINISH_CHECK_TIME.2026-12-10.md, taken from its last commit.
+  4. Runs the script under the side rules (CPU 5, idle CPU and IO, MemoryMax 2G).
+  5. Commits FINISH_CHECK_TIME.md and then finish_check_time.json, one file per commit, and pushes. Alerts start with "FCT:".
