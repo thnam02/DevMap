@@ -837,6 +837,10 @@ def main():
           "for); nothing else was added.",
           "- A1b compares different case mixes: an instance's first cases include a larger share of the slow "
           "repositories, so run-all's own times differ between the two groups too.",
+          "- Run-all stays pytest-timed (‡), on the same basis as every tool's test part: the sum of the tests' call "
+          "phases. The plain run's wall-clock time (W) is beside it but not used as run-all's figure, because it "
+          "includes pytest start-up and collection, which the tools' figures leave out; run-all would read slower "
+          "than the tools for that reason alone (user, 2026-12-13).",
           "- Clocks (user, 2026-12-13): the clock columns and labels were added to the 2026-12-10 file's figures; "
           "no figure's definition changed. The earlier file is kept beside: "
           + (", ".join(sorted(os.path.basename(p) for p in glob.glob(os.path.join(B3.OUT, "FINISH_CHECK_TIME.*.md"))))
