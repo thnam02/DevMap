@@ -26,7 +26,20 @@ Groupings and budgets fixed before any number was produced (user, 2026-12-10): a
 budgets 1, 2, 5, 10, 20 minutes; the every-tool case set (every one of the six tools with a time) for the comparison,
 each tool's own full set beside it; A3 on the every-tool set.
 
+Clocks (user, 2026-12-13; results/CLOCK_LIMITS.md): every figure says which clock it comes from. Wall-clock times
+are used wherever a case stores them; where only pytest's own durations exist the figure is kept and marked up to 8%
+high. As stored by B3 (b3.py, b1.py, pipeline.py time only with time.time(); pytest times its phases with its own
+monotonic timer):
+  W  wall clock: the selection calls (`selection_s`, `selection_cold_s`), the plain run's wall time (`A.run_s`), the
+     set-up runs at the base (`base_s`, `record_s`, `testmon_record_s`, `namerts_init_s`, `ekstap_init_s`);
+  ‡  pytest's own per-test durations (monotonic clock, 0-8.6% fast in WSL): the selected tests' time (`test_s`) and
+     run-all's (`test_s`, the whole universe); no row stores a wall-clock time for these;
+  R  a share within one run (`time_share`, `pct_time`): no clock effect.
+The rows' per-tool time fields are checked on every row: any `*_s` field other than these stops the script, so no
+time field is used under an unstated clock.
+
   python research/v2/finish_check_time.py      # results/b3/FINISH_CHECK_TIME.md and finish_check_time.json
+  FCT_OUT_DIR=/tmp/x python research/v2/finish_check_time.py   # the same, written elsewhere (a trial run)
 """
 from __future__ import annotations
 
@@ -49,9 +62,19 @@ TOOLS = [("run_all", "run-all"), ("proviso", "ValueRTS"), ("testmon", "testmon")
 NAME = dict(TOOLS)
 BUDGETS_MIN = [1, 2, 5, 10, 20]
 EQUAL_WITHIN = 0.05
-OUT_MD = os.path.join(B3.OUT, "FINISH_CHECK_TIME.md")
-OUT_JSON = os.path.join(B3.OUT, "finish_check_time.json")
+_OUT = os.environ.get("FCT_OUT_DIR") or B3.OUT
+OUT_MD = os.path.join(_OUT, "FINISH_CHECK_TIME.md")
+OUT_JSON = os.path.join(_OUT, "finish_check_time.json")
 QUIET = os.path.join(B3.OUT, "finish_check_quiet.jsonl")
+# (user, 2026-12-13) the clock of each stored time (module docstring; results/CLOCK_LIMITS.md)
+TOOL_TIME_FIELDS = {"selection_s": "W", "selection_cold_s": "W", "test_s": "‡"}
+CLOCK = {"run_all": "‡", "traditional": "‡", "proviso": "W + ‡", "testmon": "W + ‡", "namerts": "W + ‡",
+         "ekstap": "W + ‡", "tdad": "W + ‡"}
+HIGH = "up to 8% high"
+CLOCK_KEY = ("**Clock key.** W: wall clock (the harness's `time.time()`, NTP-disciplined, within about ±3.6 s). "
+             f"‡: pytest's own per-test durations, on the monotonic clock, which ran 0-8.6% fast in WSL: {HIGH} "
+             "(results/CLOCK_LIMITS.md). W + ‡: a wall-clock selection plus pytest-timed tests; the figure is at most "
+             f"as high as its ‡ part makes it ({HIGH}). R: a share within one run, no clock effect.")
 
 
 def check_s(r, t):
@@ -74,6 +97,15 @@ def load():
     stamp = {os.path.basename(f): time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(os.path.getmtime(f))) for f in files}
     read_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     rs = list(B3.rows().values())
+    unknown = collections.Counter()   # (user, 2026-12-13) no time field under an unstated clock
+    for r in rs:
+        for t, v in (((r.get("A") or {}).get("tools") or {}).items()):
+            for k in (v if isinstance(v, dict) else {}):
+                if k.endswith("_s") and k not in TOOL_TIME_FIELDS:
+                    unknown[f"{t}.{k}"] += 1
+    if unknown:
+        raise SystemExit(f"finish_check_time: per-tool time fields with no stated clock: {dict(unknown)}; "
+                         "add each to TOOL_TIME_FIELDS with its clock first")
     for r in rs:
         if r.get("b3"):
             r["b3_orig"], r["b3"] = r["b3"], B3._vis_view(r)
@@ -140,31 +172,41 @@ def pct(xs, p):
     return xs[f] + (xs[min(f + 1, len(xs) - 1)] - xs[f]) * (k - f)
 
 
-def stats_row(label, xs_s, n_all):
+def stats_row(label, xs_s, n_all, clock=""):
     if not xs_s:
-        return f"| {label} | 0 of {n_all} | | | | | | |"
+        return f"| {label} | 0 of {n_all} | | | | | | | {clock} |"
     m = [x / 60 for x in xs_s]
     return (f"| {label} | {len(m)}{'' if len(m) == n_all else f' of {n_all}'} | {statistics.median(m):.2f} | "
-            f"{statistics.mean(m):.2f} | {pct(m, 25):.2f} | {pct(m, 75):.2f} | {pct(m, 90):.2f} | {max(m):.2f} |")
+            f"{statistics.mean(m):.2f} | {pct(m, 25):.2f} | {pct(m, 75):.2f} | {pct(m, 90):.2f} | {max(m):.2f} | {clock} |")
+
+
+def clock_of(t, cases):
+    """The clock cell of tool t over these cases (quiet-window replacements are named apart)."""
+    q = sum(1 for c in cases if t in c["quiet"])
+    base = CLOCK[t] + (f" ({HIGH})" if "‡" in CLOCK[t] else "")
+    return base + (f"; {q} quiet-window time(s), clock as their note says" if q else "")
 
 
 def a1(cases, title):
-    L = ["", title, "", "| Tool | Cases | Median | Mean | 25th | 75th | 90th | Max |", "|---|---|---|---|---|---|---|---|"]
+    L = ["", title, "", "| Tool | Cases | Median | Mean | 25th | 75th | 90th | Max | Clock |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for t, tn in TOOLS:
-        L.append(stats_row(tn + (" †" if t == "traditional" else ""), [c["s"][t] for c in cases if c["s"][t] is not None], len(cases)))
-    L.append(stats_row("run-all, wall time of the plain run (beside)", [c["run_wall_s"] for c in cases if c["run_wall_s"]], len(cases)))
+        L.append(stats_row(tn + (" †" if t == "traditional" else ""), [c["s"][t] for c in cases if c["s"][t] is not None],
+                           len(cases), clock_of(t, cases)))
+    L.append(stats_row("run-all, wall time of the plain run (beside)", [c["run_wall_s"] for c in cases if c["run_wall_s"]],
+                       len(cases), "W"))
     return L
 
 
 def a2(cases, title, own):
     """own: each tool over its own cases with a time; otherwise the cases given (the every-tool set)."""
     hdr = " | ".join(f"≤ {b} min" for b in BUDGETS_MIN)
-    L = ["", title, "", f"| Tool | Cases | {hdr} |", "|---|---|" + "---|" * len(BUDGETS_MIN)]
+    L = ["", title, "", f"| Tool | Cases | {hdr} | Clock |", "|---|---|" + "---|" * len(BUDGETS_MIN) + "---|"]
     for t, tn in TOOLS:
         g = [c for c in cases if c["s"][t] is not None] if own else cases
         n = len(g)
         if not n:
-            L.append(f"| {tn} | 0 |" + " |" * len(BUDGETS_MIN))
+            L.append(f"| {tn} | 0 |" + " |" * len(BUDGETS_MIN) + f" {clock_of(t, g)} |")
             continue
         cells = []
         for b in BUDGETS_MIN:
@@ -172,7 +214,7 @@ def a2(cases, title, own):
             ok = sum(1 for c in w if t == "run_all" or c["all"][t])
             oko = sum(1 for c in w if t == "run_all" or c["all_orig"][t])
             cells.append(f"{100 * len(w) / n:.0f}% / {100 * ok / n:.0f}% ({100 * oko / n:.0f}%)")
-        L.append(f"| {tn} | {n} | " + " | ".join(cells) + " |")
+        L.append(f"| {tn} | {n} | " + " | ".join(cells) + f" | {clock_of(t, g)} |")
     return L
 
 
@@ -212,7 +254,7 @@ def a3(cases):
          "time; *faster* / *slower*: below / above that. Wilcoxon signed-rank test, two-sided, on the differences "
          "(zero differences dropped; normal approximation with tie and continuity correction).", "",
          "| ValueRTS against | Cases | ValueRTS faster | Slower | Equal (within 5%) | Median difference, min (ValueRTS − other) | "
-         "Wilcoxon W+ / W− | z | p |", "|---|---|---|---|---|---|---|---|---|"]
+         "Wilcoxon W+ / W− | z | p | Clock |", "|---|---|---|---|---|---|---|---|---|---|"]
     for t in ("testmon", "run_all"):
         d, fa, sl, eq = [], 0, 0, 0
         for c in cases:
@@ -226,7 +268,8 @@ def a3(cases):
                 sl += 1
         n, wp, wm, z, p = wilcoxon(d)
         L.append(f"| {NAME[t]} | {len(cases)} | {fa} | {sl} | {eq} | {statistics.median(d) / 60:+.2f} | {wp:.0f} / {wm:.0f} | "
-                 f"{'n/a' if z is None else f'{z:.2f}'} | {'n/a' if p is None else ('< 0.0001' if p < 1e-4 else f'{p:.4f}')} |")
+                 f"{'n/a' if z is None else f'{z:.2f}'} | {'n/a' if p is None else ('< 0.0001' if p < 1e-4 else f'{p:.4f}')} | "
+                 f"ValueRTS {CLOCK['proviso']} against {NAME[t]} {CLOCK[t]}: both sides' ‡ parts {HIGH} |")
     return L
 
 
@@ -267,8 +310,10 @@ def parts(cases, repos):
          "Per case: selection = ValueRTS's cold call (`selection_cold_s`) or testmon's selection run (`selection_s`); "
          "selected tests = their call time (`test_s`). Cells: median minutes over the cases with a stored time; "
          "*selection share* = the median over cases of selection / (selection + selected tests).", "",
-         "| Repository | Tool | Cases | Selection, median min | Selected tests, median min | Check, median min | "
-         "Selection share (median) |", "|---|---|---|---|---|---|---|"]
+         f"Clocks: selection W; selected tests ‡ ({HIGH}); check W + ‡; the selection share is W over W + ‡, so it "
+         "may read low, by up to 8% of its value.", "",
+         "| Repository | Tool | Cases | Selection, median min (W) | Selected tests, median min (‡) | Check, median min (W + ‡) | "
+         "Selection share (median; W over W + ‡) |", "|---|---|---|---|---|---|---|"]
     for repo in repos + ["**all**"]:
         for t in ("proviso", "testmon"):
             g = [c["parts"][t] for c in cases if (repo == "**all**" or c["repo"] == repo) and t in c.get("parts", {})]
@@ -294,10 +339,11 @@ def parts(cases, repos):
         full = [x for x in g if x["full"]]
         why = collections.Counter(re.sub(r"\S+\.py", "<file>", (x["reason"] or "?"))[:70] for x in full)
         main = "the selection call" if sh > 0.5 else "the selected tests"
-        L.append(f"- **{repo}** ({len(g)} cases): mostly {main}. Selection median {sel:.2f} min, selected tests "
-                 f"median {tst:.2f} min, selection {100 * sh:.0f}% of the check (median). It selects a median "
+        L.append(f"- **{repo}** ({len(g)} cases): mostly {main}. Selection median {sel:.2f} min (W), selected tests "
+                 f"median {tst:.2f} min (‡, {HIGH}), selection {100 * sh:.0f}% of the check (median; W over W + ‡). "
+                 f"It selects a median "
                  f"{statistics.median(pn) if pn else 0:.1f}% of the tests and {statistics.median(pt) if pt else 0:.1f}% "
-                 f"of the test time; {len(full)} of {len(g)} answers are the full suite"
+                 f"of the test time (R); {len(full)} of {len(g)} answers are the full suite"
                  + (" (" + "; ".join(f"{k}: {v}" for k, v in why.most_common(3)) + ")" if full else "") + ".")
     return L
 
@@ -309,8 +355,9 @@ def side_by_side(cases):
          "*None selected*: no broken test selected (no failure seen by the agent). Shares of tests and of test time: "
          "medians over the cases where the share is known. *Full suite*: ValueRTS answered with the whole suite "
          "(`full`); testmon selected every test of the universe.", "",
+         "Clock: none in this table: counts, and shares of test time within one run (R).", "",
          "| Repository | Tool | Cases | Every broken test selected | None selected | Median % of tests | "
-         "Median % of test time | Full-suite answers |", "|---|---|---|---|---|---|---|---|"]
+         "Median % of test time (R) | Full-suite answers |", "|---|---|---|---|---|---|---|---|"]
     notes = []
     for repo in ("sympy__sympy", "pytest-dev__pytest"):
         g = [c for c in cases if c["repo"] == repo]
@@ -375,7 +422,8 @@ def diag_fullsuite():
          f"the import-time snapshot and runs everything), in SYMPY_ORDER.json's order: {len(pick)} cases. Sources: the "
          "agent patch as fetched (B3's patches folder), the base commit's source (the local sympy clone, `git show`), "
          "ValueRTS's stored map (the instance's covmap.json), testmon's stored selection (A_selections.json) and "
-         "database (testmondata, read with testmon's own fingerprint code `testmon.process_code`, as testmon_why.py)."]
+         "database (testmondata, read with testmon's own fingerprint code `testmon.process_code`, as testmon_why.py).",
+         "", "Clock: none in this section: test counts, and shares of test time within one run (R)."]
     if not pick:
         return L + ["", "No such case.", ""]
     tm_mod = None
@@ -631,8 +679,10 @@ def per_case_rules():
                 detail[r["id"]] = ent
             del cov, dep
         L += [f"### {repo} ({len(rs)} cases)", "",
-              "| Case | ValueRTS: selected / % time | testmon: selected / % time | Every broken: ValueRTS | Every broken: testmon | "
-              "ValueRTS's answer | ValueRTS's time > 5 × testmon's |", "|---|---|---|---|---|---|---|"]
+              "Clock: none in this table: counts, and shares of test time within one run (R); the > 5 × test compares "
+              "the two shares.", "",
+              "| Case | ValueRTS: selected / % time (R) | testmon: selected / % time (R) | Every broken: ValueRTS | Every broken: testmon | "
+              "ValueRTS's answer | ValueRTS's share > 5 × testmon's (R) |", "|---|---|---|---|---|---|---|"]
         for r in rs:
             A, e = r["A"], detail[r["id"]]
             vp, vt = A["tools"]["proviso"], A["tools"]["testmon"]
@@ -673,7 +723,7 @@ def per_case_rules():
                 lab = k
                 if k == "import-time values and the name rules" and e["import_state_changed"] == 0:
                     lab = "the name rules (no import-time value changed)"
-                rl.append(f"{lab}: {v['n']} tests, {v['time']:.1f}% of its selected time, {v['beyond_testmon']} not selected "
+                rl.append(f"{lab}: {v['n']} tests, {v['time']:.1f}% of its selected time (R), {v['beyond_testmon']} not selected "
                           f"by testmon, of which broken: {len(v['broken_beyond_testmon'])}"
                           + (f" ({', '.join(v['broken_beyond_testmon'][:3])})" if v["broken_beyond_testmon"] else ""))
             anyb = sum(len(v["broken_beyond_testmon"]) for v in e["rules"].values())
@@ -720,6 +770,16 @@ def main():
          "= the sum of each selected test's call phase in the base's plain run (pytest start-up, collection and fixture "
          "set-up/teardown left out); run-all = the plain full-suite run counted the same way (every universe test). "
          "A1 also gives the plain run's wall time after the patch beside it.", "",
+         "**Clocks** (user, 2026-12-13; results/CLOCK_LIMITS.md). Every figure says which clock it comes from. "
+         "Wall-clock times are used wherever a case stores them: the selection calls (`selection_s`, "
+         "`selection_cold_s`), the plain run's wall time (`A.run_s`) and the set-up runs at the base (section 0) are "
+         "timed by the harness on the wall clock. No row stores a wall-clock time for the selected tests or for "
+         "run-all's counted tests: those are pytest's own per-test durations, kept and marked ‡ "
+         f"({HIGH}). The rows' per-tool time fields were checked on all {meta['rows']} rows: only "
+         + ", ".join(f"`{k}` ({v})" for k, v in TOOL_TIME_FIELDS.items()) + ". A share of test time within one run "
+         "(R) has no clock effect. Since the ‡ part can only be high, a share of cases within a time budget (A2) can "
+         "only be low.", "",
+         CLOCK_KEY, "",
          load_line(cases), "",
          ("**Quiet-window measurements:** " + (f"{meta['quiet']} replace stored times (marked)." if meta["quiet"]
                                               else "none yet; when one replaces a number, this file is regenerated.")), "",
@@ -732,6 +792,8 @@ def main():
     L += ["## 0. Not in the check: keeping the tool's data up to date, per instance (minutes, median over instances)", "",
           "Once per base: ValueRTS's map recording, testmon's recording, NameRTS's and EkstaP's set-up runs; the base's "
           "plain run beside. From the B3 rows of every ok case (one per instance), the same machine load.", "",
+          "Clock: W, every column (the harness's wall-clock timing around each run: `record_s`, `testmon_record_s`, "
+          "`namerts_init_s`, `ekstap_init_s`, `base_s`).", "",
           "| Repository | Instances | ValueRTS recording | testmon recording | NameRTS set-up | EkstaP set-up | Plain run at the base |",
           "|---|---|---|---|---|---|---|"]
     for repo in repos + ["**all**"]:
@@ -774,7 +836,11 @@ def main():
           "were added after the first numbers (user, 2026-12-10: A1b proposed in the first report, A4 to A7 asked "
           "for); nothing else was added.",
           "- A1b compares different case mixes: an instance's first cases include a larger share of the slow "
-          "repositories, so run-all's own times differ between the two groups too.", ""]
+          "repositories, so run-all's own times differ between the two groups too.",
+          "- Clocks (user, 2026-12-13): the clock columns and labels were added to the 2026-12-10 file's figures; "
+          "no figure's definition changed. The earlier file is kept beside: "
+          + (", ".join(sorted(os.path.basename(p) for p in glob.glob(os.path.join(B3.OUT, "FINISH_CHECK_TIME.*.md"))))
+             or "none found") + ".", ""]
     open(OUT_MD + ".new", "w").write("\n".join(L) + "\n")
     os.replace(OUT_MD + ".new", OUT_MD)
     json.dump({"meta": meta, "cases": cases, "setup": setup}, open(OUT_JSON + ".new", "w"))
