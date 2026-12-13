@@ -304,3 +304,4 @@ deleted from Windows. The game was not running. Riot Client and Vanguard stay in
   3. Commits the earlier file alone as FINISH_CHECK_TIME.2026-12-10.md, taken from its last commit.
   4. Runs the script under the side rules (CPU 5, idle CPU and IO, MemoryMax 2G).
   5. Commits FINISH_CHECK_TIME.md and then finish_check_time.json, one file per commit, and pushes. Alerts start with "FCT:".
+- 2026-12-13, user: run-all stays pytest-timed (‡), on the same basis as the tools' test parts, with the plain run's wall time (W) beside it. The file's notes say why: the wall time includes start-up and collection, which the tools' figures leave out (finish_check_time.py 7c81c3d1).
