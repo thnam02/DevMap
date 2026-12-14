@@ -1,13 +1,13 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-03 07:02Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-14 12:22Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
 - **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the same state: the changed functions (file: qualified name) and the changed import-time values (module: name), and whether it caught the missed test by the row's own score (`rts.missed`, the rule every report uses: a test file that fails to import or collect counts as caught when any of its universe tests is selected; results/b1/FILE_LEVEL_SCORING.md).
 - Several missed tests with the same message are shown once, with their names.
 
-B1 pairs: 30 (73 missed tests); B1b instances: 30 (1094 missed tests).
+B1 pairs: 30 (73 missed tests); B1b instances: 34 (1100 missed tests).
 
 ## B1, scenario S
 
@@ -21734,6 +21734,34 @@ E   ImportError: cannot import name 'IS_PYPY' from 'pylint.constants' (/home/thn
 
 #### pylint-dev__, included
 
+Missed: testmon 1.
+ValueRTS v2.3: 1152 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
+Changed functions: `pylint/checkers/misc.py:ByIdManagedMessagesChecker.process_module`, `pylint/checkers/misc.py:ByIdManagedMessagesChecker.process_module`, `pylint/checkers/misc.py:ByIdManagedMessagesChecker.process_module`, `pylint/lint/pylinter.py:PyLinter.__init__`, `pylint/lint/pylinter.py:line 1523`, `pylint/lint/pylinter.py:line 1534`, `pylint/lint/pylinter.py:line 1557`, `pylint/lint/pylinter.py:line 1608`, `pylint/lint/pylinter.py:line 1625`, `pylint/lint/pylinter.py:line 1638`, `pylint/lint/pylinter.py:line 1657`.
+Changed import-time values: `pylint.checkers.misc:ByIdManagedMessagesChecker._clear_by_id_managed_msgs`, `pylint.checkers.misc:ByIdManagedMessagesChecker._get_by_id_managed_msgs`, `pylint.checkers.misc:List`, `pylint.checkers.misc:ManagedMessage`, `pylint.config:PYLINTRC`, `pylint.lint.pylinter:MANAGER`, `pylint.lint.pylinter:MSG_TYPES_LONG`, `pylint.lint.pylinter:ManagedMessage`, `pylint.lint.pylinter:PyLinter.__mro__`, `pylint.lint.pylinter:PyLinter._message_symbol`, `pylint.lint.pylinter:PyLinter._register_by_id_managed_msg`, `pylint.lint.pylinter:PyLinter._set_msg_status`, `pylint.lint.pylinter:PyLinter._set_one_msg_status`, `pylint.lint.pylinter:PyLinter.disable`, `pylint.lint.pylinter:PyLinter.disable_next`, `pylint.lint.pylinter:PyLinter.enable`, `pylint.typing:ManagedMessage`, `pylint.typing:ManagedMessage.__getnewargs__`, `pylint.typing:ManagedMessage.__match_args__`, `pylint.typing:ManagedMessage.__mro__`, `pylint.typing:ManagedMessage.__new__`, `pylint.typing:ManagedMessage.__orig_bases__`, `pylint.typing:ManagedMessage.__repr__`, `pylint.typing:ManagedMessage.__slots__`, `pylint.typing:ManagedMessage._asdict`, `pylint.typing:ManagedMessage._field_defaults`, `pylint.typing:ManagedMessage._fields`, `pylint.typing:ManagedMessage._make`, `pylint.typing:ManagedMessage._replace`, `pylint.typing:ManagedMessage.is_disabled` and 5 more.
+New source files: `pylint/message/message_handler_mix_in.py`.
+
+- `tests/test_regr.py::test_pylint_config_attr` (testmon)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`tests/test_regr.py`)
+  ```
+  AssertionError: assert ['OptionsMana...Checker', ...] == ['OptionsMana...roviderMixIn']
+  At index 2 diff: 'MessagesHandlerMixIn' != 'ReportsHandlerMixIn'
+  Left contains one more item: 'OptionsProviderMixIn'
+  Use -v to get more diff
+def test_pylint_config_attr() -> None:
+        mod = astroid.MANAGER.ast_from_module_name("pylint.lint.pylinter")
+        pylinter = mod["PyLinter"]
+        expect = [
+            "OptionsManagerMixIn",
+            "object",
+            "ReportsHandlerMixIn",
+            "BaseTokenChecker",
+            "BaseChecker",
+            "OptionsProviderMixIn",
+        ]
+  ```
+
+#### pylint-dev__, included
+
 Missed: EkstaP 1.
 ValueRTS v2.3: 1163 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
 Changed functions: `pylint/extensions/docparams.py:DocstringParameterChecker.check_arguments_in_docstring`.
@@ -21872,6 +21900,89 @@ E   ImportError: cannot import name 'JSON2Reporter' from 'pylint.reporters.json_
 =========================== short test summary info ============================
 ERROR tests/reporters/unittest_json_reporter.py
 no tests collected, 1 error in 0.03s
+  ```
+
+### pytest-dev__pytest
+
+#### pytest-dev__, included
+
+Missed: testmon 1, EkstaP 1.
+ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
+Changed functions: none.
+Changed import-time values: none.
+
+- `testing/acceptance_test.py::test_doctest_and_normal_imports_with_importlib` (testmon/EkstaP)
+  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/acceptance_test.py`)
+  ```
+  (no message)
+  ```
+  - collection error (`--collect-only`):
+  ```
+  Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 148, in _get_module_details
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
+    from _pytest._version import version
+ModuleNotFoundError: No module named '_pytest._version'
+  ```
+
+#### pytest-dev__, included
+
+Missed: EkstaP 1.
+ValueRTS v2.3: 196 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
+Changed functions: `src/_pytest/python_api.py:ApproxMapping._repr_compare`.
+Changed import-time values: none.
+
+- `testing/python/approx.py::TestApprox::test_error_messages_native_dtypes` (EkstaP)
+  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/python/approx.py`)
+  ```
+  (no message)
+  ```
+  - collection error (`--collect-only`):
+  ```
+  Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 148, in _get_module_details
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
+    from _pytest._version import version
+ModuleNotFoundError: No module named '_pytest._version'
+  ```
+
+#### pytest-dev__, included
+
+Missed: EkstaP 3.
+ValueRTS v2.3: the full suite (your edited functions run in 100% of the test time); by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 3 of the 3 missed tests.
+Changed functions: none.
+Changed import-time values: none.
+
+- `testing/deprecated_test.py::test_fixture_disallow_marks_on_fixtures` (EkstaP), `testing/deprecated_test.py::test_fixture_disallow_on_marked_functions` (EkstaP), `testing/deprecated_test.py::test_fixture_disallowed_between_marks` (EkstaP)
+  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/deprecated_test.py`)
+  ```
+  (no message)
+  ```
+  - collection error (`--collect-only`):
+  ```
+  Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 148, in _get_module_details
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
+    from _pytest._version import version
+ModuleNotFoundError: No module named '_pytest._version'
   ```
 
 ### sphinx-doc__sphinx
