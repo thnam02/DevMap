@@ -1,6 +1,6 @@
 {
  "id": "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
- "checked_at": "2026-12-14T16:40:56Z",
+ "checked_at": "2026-12-14T16:42:42Z",
  "env_lock": {
   "env": "sympy__sympy__1.8",
   "lock_wait_s": 0.0,
@@ -10,7 +10,7 @@
  "files_failing_in_full_run": 105,
  "after_fix": {
   "raised": null,
-  "summary": "no tests collected, 105 errors in 16.24s",
+  "summary": "no tests collected, 105 errors in 15.22s",
   "still_failing": 105,
   "collected_now": 0,
   "still_failing_files": [
@@ -227,7 +227,7 @@
    "sympy/utilities/tests/test_pickling.py": "E   AttributeError: 'Float' object has no attribute 'is_boolean'. Did you mean: 'is_Boolean'?",
    "sympy/utilities/tests/test_wester.py": "E   AttributeError: 'Float' object has no attribute 'is_boolean'. Did you mean: 'is_Boolean'?"
   },
-  "secs": 18.0
+  "secs": 16.3
  },
  "before_fix": {
   "exit": 1,
