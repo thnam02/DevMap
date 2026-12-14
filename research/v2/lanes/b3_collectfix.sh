@@ -1,0 +1,151 @@
+#!/bin/bash
+# b3_collectfix.sh (user, 2026-12-14): after B3's last case, fix b3.collect_text, selftest it, and rerun the B3 sympy
+# cases its bug made status "harness" (b3_collectfix.py select), before the second window, which stays held (frozen:
+# overnight/second_window.held_scope) until this ends. Tmux b3collectfix; log ~/proviso-logs/b3_collectfix.log; alerts
+# "B3 COLLECTFIX: ..." in nightwatch.alerts.
+#  0. Waits for B3's normal end: overnight/b3.done and no tmux b3, b3-w1, b3-w2. B3 ending otherwise: alert, waits.
+#  1. The fix, two commits of b3.py, nothing else in it (mkfix.py replaces collect_text only, asserting its old text):
+#     the plugin folder on the collect-only check's path; then the check raises when pytest ends before collecting.
+#  2. Selftest (b3_collect_check.py, a unit like B3's: CPUs 10,11, MemoryMax of the sympy phase): the collect-only check
+#     alone on the fastest hit case and on one counted non-sympy file-level case, with the fail-loud test. Gate: sympy
+#     collects after the fix (a pytest collection summary, nothing raised) and the old call ends on the noslow error;
+#     non-sympy gives the same files before and after; both fail-loud tests raise. Else: alert, stop.
+#  3. Fit: now + 14 h (the estimate at stored times + 60%, 3 workers) must be before 2026-12-18T00:00Z. Else: alert, stop.
+#  4. The hit rows to results/b3/superseded.jsonl (each verbatim, "superseded" added), off rows.w*.jsonl.
+#  5. The reruns: workers 0, 1, 2 (units b3, b3-w1, b3-w2, b3_unit.sh: their CPUs, MemoryMax of the sympy phase, 3600 s
+#     limit, B3_DEADLINE, guards), B3_ONLY = the hit ids: b3.py's fixed order, env locks, noslow and every other rule.
+#  6. Rows committed (one file per commit), report.md regenerated (b3.py report), verify; all ids with a new row: the
+#     second window is thawed. Otherwise: alert, the hold stays for the user.
+set -u
+W=$HOME/proviso-work/v2; OV=$W/overnight; B=$HOME/proviso-logs; DEV=$HOME/proviso-dev; WT=$HOME/devmap-v251-b3
+V=$DEV/research/v2; R=research/v2/results/b3; CF=$B/bin/collectfix; LOG=$B/b3_collectfix.log; A=$B/nightwatch.alerts
+G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
+DEADLINE=2026-12-18T00:00:00Z; FIT_S=$((14 * 3600))
+SYMPY_CASE="sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B"
+OTHER_CASE="sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet"
+export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
+say() { echo "$(date -u +%FT%TZ) $*" >> $LOG; echo "$(date -u +%FT%TZ) B3 COLLECTFIX: $*" >> $B/overnight.log; }
+alert() { say "$*"; echo "$(date -u +%FT%TZ) B3 COLLECTFIX: $*" >> $A; }
+gc() { cd $DEV; git add -- "$1"; git diff --cached --quiet -- "$1" && return 0
+       for k in 1 2 3 4 5 6; do $G commit -q -m "$2" -- "$1" && return 0; sleep 20; done; return 1; }
+push() { cd $DEV; GIT_TERMINAL_PROMPT=0 git push -q origin eval-pc >/dev/null 2>&1 || say "push failed: kept local"; }
+sess() { tmux has-session -t =b3 2>/dev/null || tmux has-session -t =b3-w1 2>/dev/null || tmux has-session -t =b3-w2 2>/dev/null; }
+exec 9>$OV/b3_collectfix.lock; flock -n 9 || { say "already running"; exit 0; }
+
+# 0.
+say "armed: waiting for B3's normal end (overnight/b3.done, no tmux b3, b3-w1, b3-w2)"
+told=0
+while true; do
+  if ! sess; then
+    [ -f $OV/b3.done ] && break
+    [ $told = 0 ] && { sleep 1800; sess || [ -f $OV/b3.done ] || { alert "B3's workers are gone but overnight/b3.done is missing (stopped, not ended): nothing done; waiting for the user or b3.done"; told=1; }; }
+  fi
+  sleep 120
+done
+say "B3 has ended (b3.done $(date -u -r $OV/b3.done +%FT%TZ))"
+
+# 1.
+cd $V
+python3 $CF/mkfix.py b3.py $CF/b3.fix1.py $CF/b3.fix2.py >> $LOG 2>&1 || { alert "STOP: b3.py's collect_text is not the expected text; no fix applied"; exit 3; }
+cp $CF/b3.fix1.py b3.py.new && mv b3.py.new b3.py
+gc research/v2/b3.py "b3.py: collect_text puts the plugin folder on its path, as every test run has it (sympy's -p noslow stopped its collect-only run at start-up; user, 2026-12-14)" \
+  || { alert "STOP: commit of the first b3.py fix failed"; exit 3; }
+F1=$(git log -1 --format=%h -- research/v2/b3.py)
+cp $CF/b3.fix2.py b3.py.new && mv b3.py.new b3.py
+gc research/v2/b3.py "b3.py: collect_text raises when pytest ends before collecting, so a start-up error is never read as collected (user, 2026-12-14)" \
+  || { alert "STOP: commit of the second b3.py fix failed"; exit 3; }
+F2=$(git log -1 --format=%h -- research/v2/b3.py)
+push
+rsync -a --exclude results/ --exclude __pycache__/ $V/ $WT/research/v2/
+cmp -s $V/b3.py $WT/research/v2/b3.py || { alert "STOP: B3's tree did not take the fixed b3.py"; exit 3; }
+alert "b3.py fixed: $F1 (plugin folder on the collect-only check's path), $F2 (the check raises when pytest ends before collecting)"
+
+# 2.
+CAP=$(cat $OV/b3.memmax.sympy)
+systemctl --user reset-failed b3-collectcheck 2>/dev/null
+systemd-run --user --wait --collect --quiet --unit=b3-collectcheck --slice=app.slice -p MemoryMax=$CAP -p MemorySwapMax=0 \
+  -p CPUQuota=200% -p Nice=10 -p OOMScoreAdjust=800 -p WorkingDirectory=$WT \
+  -p StandardOutput=append:$LOG -p StandardError=append:$LOG \
+  -E "PROVISO_WORK=$W" -E "RESCORE_RESULTS=$V/results" -E "B3_OUT=$V/results/b3" -E PROVISO_TEST_TIMEOUT=3600 \
+  -E NAMERTS_WORKERS=1 -E NAMERTS_HOME=$W/NameRTS -E NAMERTS_DEPS=$W/nr-deps-3.12 -E TDAD_SRC=$W/TDAD/tdad/src \
+  -E PROVISO_TAG=proviso-v2.5.1 -E HOME=$HOME -E PATH=$PATH \
+  /usr/bin/taskset -c $(head -1 $OV/b3.cpus.b3) $W/../venv/bin/python -u research/v2/b3_collect_check.py "$SYMPY_CASE" "$OTHER_CASE" --loud
+rc=$?
+gate=$(python3 - "$V/results/b3/collect_check" "$SYMPY_CASE" "$OTHER_CASE" <<'PY'
+import json, os, re, sys
+d, s, o = sys.argv[1:]
+f = lambda c: json.load(open(os.path.join(d, re.sub(r"[^A-Za-z0-9_.-]+", "_", c) + ".json")))
+try:
+    a, b = f(s), f(o)
+except (OSError, ValueError) as e:
+    print("FAIL no selftest output: " + str(e)); sys.exit()
+bad = []
+if a["after_fix"].get("raised") or not a["after_fix"].get("summary"):
+    bad.append("sympy: the fixed check did not collect")
+if 'noslow' not in a["before_fix"].get("last_line", ""):
+    bad.append("sympy: the old call did not end on the noslow error")
+if not b.get("same_answer"):
+    bad.append("non-sympy: answers differ before and after the fix")
+for x, n in ((a, "sympy"), (b, "non-sympy")):
+    if not str(x.get("fail_loud", "")).startswith("raised"):
+        bad.append(n + ": fail-loud test did not raise")
+print(("FAIL " + "; ".join(bad)) if bad else "OK")
+PY
+)
+for c in "$SYMPY_CASE" "$OTHER_CASE"; do
+  j=$R/collect_check/$(echo "$c" | sed 's/[^A-Za-z0-9_.-]\+/_/g').json
+  [ -f $DEV/$j ] && gc $j "collect_check/$(basename $j): the collect-only check alone on $c, before and after the collect_text fix (b3_collect_check.py; user, 2026-12-14)"
+done
+push
+alert "selftest (exit $rc): $gate; $(grep -E '^(sympy|sphinx)' $LOG | tail -2 | cut -c1-600 | paste -sd'|')"
+case "$gate" in OK) ;; *) alert "STOP: the selftest gate failed; no rerun; the second window stays held"; exit 3;; esac
+
+# 3.
+now=$(date +%s); dl=$(date -d $DEADLINE +%s)
+if [ $((now + FIT_S)) -ge $dl ]; then alert "STOP: the reruns would not fit before $DEADLINE (now + 14 h); nothing moved; waiting for the user"; exit 3; fi
+
+# 4.
+IDS=$OV/collectfix.ids
+python3 $V/b3_collectfix.py select > $IDS.new 2>> $LOG && mv $IDS.new $IDS
+N=$(grep -c . $IDS)
+[ "$N" -gt 0 ] || { alert "no hit rows found: nothing to rerun"; exit 3; }
+python3 $V/b3_collectfix.py move $IDS "run again after the collect_text fix ($F1, $F2): its second-attempt collect-only run ended at start-up on the noslow plugin import error and the files were read as collected (user, 2026-12-14)" >> $LOG 2>&1 \
+  || { alert "STOP: moving the rows failed (see $LOG); check results/b3 by hand"; exit 3; }
+gc $R/superseded.jsonl "B3 superseded.jsonl: $N sympy rows hit by the collect-only check bug, kept verbatim before their rerun (user, 2026-12-14)"
+for f in $DEV/$R/rows.w*.jsonl; do
+  gc $R/$(basename $f) "B3 $(basename $f): the sympy rows hit by the collect-only check bug moved to superseded.jsonl before their rerun (user, 2026-12-14)"
+done
+push
+alert "$N rows superseded; reruns start: $(paste -sd' ' $IDS | cut -c1-900)"
+
+# 5.
+ONLY=$(paste -sd, $IDS)
+for spec in "b3 0" "b3-w1 1" "b3-w2 2"; do
+  set -- $spec
+  rm -f $OV/b3.rundone.w$2 $OV/collectfix.rc.w$2
+  ( B3_ONLY=$ONLY B3_DEADLINE=$DEADLINE B3_MEMMAX=$CAP PROVISO_TEST_TIMEOUT=3600 B3_LAST_RESULT="collectfix rerun" \
+      bash $B/bin/b3_unit.sh $1 "B3 lane worker $2 (suite limit 3600 s; reruns after the collect_text fix)" run $2
+    echo $? > $OV/collectfix.rc.w$2 ) &
+  sleep 30
+done
+wait
+say "reruns ended: exits $(cat $OV/collectfix.rc.w0 $OV/collectfix.rc.w1 $OV/collectfix.rc.w2 2>/dev/null | paste -sd' ')"
+
+# 6.
+for f in $DEV/$R/rows.w*.jsonl $DEV/$R/killed.jsonl; do
+  gc $R/$(basename $f) "B3 $(basename $f): reruns of the sympy cases hit by the collect-only check bug (user, 2026-12-14)"
+done
+cd $WT && RESCORE_RESULTS=$V/results B3_OUT=$V/results/b3 PROVISO_WORK=$W $W/../venv/bin/python research/v2/b3.py report >> $LOG 2>&1 \
+  && gc $R/report.md "B3 report.md: regenerated after the reruns of the sympy cases hit by the collect-only check bug (user, 2026-12-14)"
+push
+python3 $V/b3_collectfix.py verify $IDS > $OV/collectfix.verify.txt 2>&1; vrc=$?
+cat $OV/collectfix.verify.txt >> $LOG
+if [ $vrc = 0 ] && ! ls $OV/b3.memkill.b3 $OV/b3.memkill.b3-w1 $OV/b3.memkill.b3-w2 >/dev/null 2>&1; then
+  SC=$(cat $OV/second_window.held_scope)
+  if systemctl --user thaw "$SC"; then
+    alert "done: $(tail -1 $OV/collectfix.verify.txt); the second window is released (thawed $SC)"
+  else alert "done: $(tail -1 $OV/collectfix.verify.txt); THAW FAILED for $SC: the second window is still held"; fi
+else
+  alert "reruns ended but not every case has a row or a worker stopped ($(tail -1 $OV/collectfix.verify.txt)); the second window stays held; waiting for the user"
+  exit 3
+fi
