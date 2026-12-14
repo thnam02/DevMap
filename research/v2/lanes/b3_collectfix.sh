@@ -54,24 +54,35 @@ while true; do
 done
 say "B3 has ended (b3.done $(date -u -r $OV/b3.done +%FT%TZ))"
 
-# 1.
-cd $V
-python3 $CF/mkfix.py b3.py $CF/b3.fix1.py $CF/b3.fix2.py >> $LOG 2>&1 || { alert "STOP: b3.py's collect_text is not the expected text; no fix applied"; exit 3; }
-cp $CF/b3.fix1.py b3.py.new && mv b3.py.new b3.py
-gc research/v2/b3.py "b3.py: collect_text puts the plugin folder on its path, as every test run has it (sympy's -p noslow stopped its collect-only run at start-up; user, 2026-12-14)" \
-  || { alert "STOP: commit of the first b3.py fix failed"; exit 3; }
-F1=$(git log -1 --format=%h -- research/v2/b3.py)
-cp $CF/b3.fix2.py b3.py.new && mv b3.py.new b3.py
-gc research/v2/b3.py "b3.py: collect_text raises when pytest ends before collecting, so a start-up error is never read as collected (user, 2026-12-14)" \
-  || { alert "STOP: commit of the second b3.py fix failed"; exit 3; }
-F2=$(git log -1 --format=%h -- research/v2/b3.py)
-python3 $CF/mkfix3.py $CF/b3.fix2.py /tmp/b3.fix3.check.py && cmp -s /tmp/b3.fix3.check.py $CF/b3.fix3.py && cmp -s b3.py $CF/b3.fix2.py \
-  || { alert "STOP: the prepared collect_stage change does not follow from the committed b3.py; not applied"; exit 3; }
-cp $CF/b3.fix3.py b3.py.new && mv b3.py.new b3.py
-gc research/v2/b3.py "b3.py: collect_stage knows a start-up traceback by its frame lines when the kept 50 lines start below its header (sphinx-9602, sphinx-10757; user, 2026-12-14)" \
-  || { alert "STOP: commit of the collect_stage change failed"; exit 3; }
-F3=$(git log -1 --format=%h -- research/v2/b3.py)
-cmp -s b3.py $CF/b3.fix3.py || { alert "STOP: the committed b3.py is not the file the stage selftest ran on"; exit 3; }
+# 1. (2026-12-14 16:38Z: the first run committed fix 1 only, then wrote fixes 2 and 3 to a stray ~/proviso-dev/b3.py
+#    because gc left the shell in $DEV and the copies used a relative path; every path here is absolute, each commit is
+#    checked to have changed b3.py, and the step goes on from whichever fix b3.py already holds.)
+BP=$V/b3.py
+state() { local h; h=$(sha256sum $BP | cut -c1-64)
+  for k in 3 2 1; do [ "$h" = "$(sha256sum $CF/b3.fix$k.py | cut -c1-64)" ] && { echo $k; return; }; done
+  [ "$h" = "$(cat $CF/base.sha256)" ] && { echo 0; return; }; echo x; }
+fixcommit() {   # fixcommit K MESSAGE: b3.py from fix K-1 to fix K, one commit that changes b3.py
+  local before; before=$(git -C $DEV log -1 --format=%H -- research/v2/b3.py)
+  cp $CF/b3.fix$1.py $BP.new && mv $BP.new $BP
+  gc research/v2/b3.py "$2" || return 1
+  [ "$(git -C $DEV log -1 --format=%H -- research/v2/b3.py)" != "$before" ] && git -C $DEV diff --quiet HEAD -- research/v2/b3.py
+}
+python3 $CF/mkfix3.py $CF/b3.fix2.py /tmp/b3.fix3.check.py && cmp -s /tmp/b3.fix3.check.py $CF/b3.fix3.py \
+  || { alert "STOP: the prepared collect_stage change does not follow from fix 2; nothing applied"; exit 3; }
+S0=$(state)
+case $S0 in
+  0) python3 $CF/mkfix.py $BP $CF/b3.fix1.py $CF/b3.fix2.py >> $LOG 2>&1 || { alert "STOP: b3.py's collect_text is not the expected text; no fix applied"; exit 3; } ;;
+  1|2|3) say "b3.py already holds fix $S0" ;;
+  *) alert "STOP: b3.py is neither the base nor one of the prepared fixes; nothing applied"; exit 3 ;;
+esac
+[ $S0 -lt 1 ] && { fixcommit 1 "b3.py: collect_text puts the plugin folder on its path, as every test run has it (sympy's -p noslow stopped its collect-only run at start-up; user, 2026-12-14)" || { alert "STOP: the first b3.py fix did not commit"; exit 3; }; }
+F1=$(git -C $DEV log --format=%h -1 --grep='collect_text puts the plugin folder' -- research/v2/b3.py)
+[ $S0 -lt 2 ] && { fixcommit 2 "b3.py: collect_text raises when pytest ends before collecting, so a start-up error is never read as collected (user, 2026-12-14)" || { alert "STOP: the second b3.py fix did not commit"; exit 3; }; }
+F2=$(git -C $DEV log --format=%h -1 --grep='collect_text raises when pytest ends' -- research/v2/b3.py)
+[ $S0 -lt 3 ] && { fixcommit 3 "b3.py: collect_stage knows a start-up traceback by its frame lines when the kept 50 lines start below its header (sphinx-9602, sphinx-10757; user, 2026-12-14)" || { alert "STOP: the collect_stage change did not commit"; exit 3; }; }
+F3=$(git -C $DEV log --format=%h -1 --grep='collect_stage knows a start-up traceback' -- research/v2/b3.py)
+[ "$(state)" = 3 ] || { alert "STOP: the committed b3.py is not the file the stage selftest ran on"; exit 3; }
+[ -n "$F1" ] && [ -n "$F2" ] && [ -n "$F3" ] && [ "$F1" != "$F2" ] && [ "$F2" != "$F3" ] || { alert "STOP: the three b3.py commits are not all there ($F1 $F2 $F3)"; exit 3; }
 push
 rsync -a --exclude results/ --exclude __pycache__/ $V/ $WT/research/v2/
 cmp -s $V/b3.py $WT/research/v2/b3.py || { alert "STOP: B3's tree did not take the fixed b3.py"; exit 3; }
