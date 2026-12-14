@@ -733,9 +733,12 @@ def collect_check(root, changed, lines, py=None):
 
 
 def collect_text(tree, files):
-    """pytest's collection of the given test files in the patched tree (its errors with their tracebacks)."""
+    """pytest's collection of the given test files in the patched tree (its errors with their tracebacks). (user,
+    2026-12-14) With the plugin folder on its path, as every test run has it: without it sympy's `-p noslow` (noslow.py,
+    2026-12-08) stopped pytest at start-up and the files were read as collected."""
     r = subprocess.run([PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "--collect-only", "-q",
-                        *PL.CFG["pytest_args"], *files], cwd=tree, env=PL.env(tree), capture_output=True, timeout=900)
+                        *PL.CFG["pytest_args"], *files], cwd=tree, env=PL.env(tree, [PL.PLUG]), capture_output=True,
+                       timeout=900)
     return ((r.stdout or b"") + (r.stderr or b"")).decode(errors="replace").splitlines()
 
 
