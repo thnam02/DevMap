@@ -136,6 +136,7 @@ def main():
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a:
         sys.exit(__doc__)
+    B3.STEPS = B3.STEPS or B3.Steps()   # b3.run() sets this up (instrument); base_tree times its install step with it
     for cid in a:
         check(cid, 0, "--loud" in sys.argv)
 
