@@ -54,6 +54,8 @@ def _verdict(fail, outcomes):
     """fail: failing entries of this file in the scenario; outcomes: the file alone at the parent."""
     if outcomes is None:
         return {t: "timeout alone" for t in fail}
+    if not outcomes:   # (user, 2026-12-14) the file alone gave no outcomes (e.g. stopped at start-up twice): an error,
+        return {t: "error: no outcomes alone" for t in fail}   # never "passes alone" or "not run alone"
     out = {}
     for t in fail:
         if "::" not in t:   # a whole-file entry (collection error in the scenario)
@@ -377,9 +379,9 @@ def write():
             tools = sorted(miss.get((x["kind"], x["project"], x["pair"]), {}).get(t, []))
             pair = x["pair"] if x["kind"] == "b3" else x["pair"][:12]
             L.append(f"| {x['kind']} | {x['project']} | {pair} | `{t}` | {', '.join(tools) or 'none'} |")
-    other = [(x, t, v) for x in recs for t, v in x["alone"].items() if v in ("timeout alone", "not run alone")]
+    other = [(x, t, v) for x in recs for t, v in x["alone"].items() if v in ("timeout alone", "not run alone", "error: no outcomes alone")]
     if other:
-        L += ["", "Not decided (the file alone timed out, or the test was not run alone): " +
+        L += ["", "Not decided (the file alone timed out, gave no outcomes, or the test was not run alone): " +
               "; ".join(f"{x['project']} {x['pair'][:12]} `{t}` ({v})" for x, t, v in other[:60]), ""]
     open(os.path.join(RES, "ORDER_DEPENDENT.md"), "w").write("\n".join(L) + "\n")
     print(LIST, sum(len(v) for p in od.values() for q in p.values() for v in q.values()), "order-dependent tests")
