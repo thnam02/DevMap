@@ -1,0 +1,79 @@
+{
+ "id": "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+ "checked_at": "2026-12-14T16:42:59Z",
+ "env_lock": {
+  "env": "sphinx-doc__sphinx__5.1",
+  "lock_wait_s": 0.0,
+  "busy_wait_s": 0.0
+ },
+ "worker_tree": "w0",
+ "files_failing_in_full_run": 15,
+ "after_fix": {
+  "raised": null,
+  "summary": "no tests collected, 15 errors in 1.45s",
+  "still_failing": 15,
+  "collected_now": 0,
+  "still_failing_files": [
+   "tests/test_ext_autodoc.py",
+   "tests/test_ext_autodoc_autoattribute.py",
+   "tests/test_ext_autodoc_autoclass.py",
+   "tests/test_ext_autodoc_autodata.py",
+   "tests/test_ext_autodoc_autofunction.py",
+   "tests/test_ext_autodoc_automodule.py",
+   "tests/test_ext_autodoc_autoproperty.py",
+   "tests/test_ext_autodoc_configs.py",
+   "tests/test_ext_autodoc_events.py",
+   "tests/test_ext_autodoc_mock.py",
+   "tests/test_ext_autodoc_preserve_defaults.py",
+   "tests/test_ext_autodoc_private_members.py",
+   "tests/test_ext_autosummary.py",
+   "tests/test_templating.py",
+   "tests/test_util_typing.py"
+  ],
+  "first_error": {
+   "tests/test_ext_autodoc.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_autoattribute.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_autoclass.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_autodata.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_autofunction.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_automodule.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_autoproperty.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_configs.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_events.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_mock.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_preserve_defaults.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autodoc_private_members.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_ext_autosummary.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_templating.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267",
+   "tests/test_util_typing.py": "E     File \"/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w0/sphinx/ext/autodoc/__init__.py\", line 1267"
+  },
+  "secs": 1.8
+ },
+ "before_fix": {
+  "exit": 2,
+  "summary": "no tests collected, 15 errors in 1.40s",
+  "still_failing": 15,
+  "read_as_collected": 0,
+  "still_failing_files": [
+   "tests/test_ext_autodoc.py",
+   "tests/test_ext_autodoc_autoattribute.py",
+   "tests/test_ext_autodoc_autoclass.py",
+   "tests/test_ext_autodoc_autodata.py",
+   "tests/test_ext_autodoc_autofunction.py",
+   "tests/test_ext_autodoc_automodule.py",
+   "tests/test_ext_autodoc_autoproperty.py",
+   "tests/test_ext_autodoc_configs.py",
+   "tests/test_ext_autodoc_events.py",
+   "tests/test_ext_autodoc_mock.py",
+   "tests/test_ext_autodoc_preserve_defaults.py",
+   "tests/test_ext_autodoc_private_members.py",
+   "tests/test_ext_autosummary.py",
+   "tests/test_templating.py",
+   "tests/test_util_typing.py"
+  ],
+  "last_line": "no tests collected, 15 errors in 1.40s",
+  "secs": 1.7
+ },
+ "same_answer": true,
+ "fail_loud": "raised: collect-only check: pytest ended before collecting (exit 1): ImportError: Error importing plugin \"b3_collect_check_no_such_plugin\": No module named 'b3_collect_check_no_such_plugin'"
+}
