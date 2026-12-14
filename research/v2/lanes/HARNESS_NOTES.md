@@ -333,3 +333,29 @@ deleted from Windows. The game was not running. Riot Client and Vanguard stay in
 **Estimate:** about 9 h with three workers at the stored times, 14 h at stored times + 60%. Each instance's set-up is about 1 h (plain run + map), since its tool set-ups are reused.
 
 **Details:** results/b3/COLLECT_CHECK_FIX.md.
+
+## 2026-12-14 (later): every noslow row, the two sphinx start-up rows, orderdep, miss_causes (user)
+
+**User's decisions:**
+- Every row that ended on the noslow plugin error is rerun (16 at 10:00Z: the 15 plus sympy-21379 SuperCoder2.0). The plan, selftest and estimate are approved.
+- The two sphinx rows reverse the 2026-12-06 harness status for these two rows only, because its reason was wrong: the patch stops pytest at start-up, and the start-up test missed it.
+  - sphinx-9602 mini-gemini-2.5-pro: SyntaxError.
+  - sphinx-10757 sweagent-claude3.5: circular import.
+
+**Sphinx fix:**
+- b3.py's `collect_stage` also recognises a traceback by its `File "...", line N` frame lines when the 50 lines kept start below the header. This is a third b3.py commit, applied by lanes/b3_collectfix.sh (ce226cc9) after B3's last case.
+- Selftest: collect_stage_check.py 15df4c19; result b9408cd5. Of 40 stored outputs, 2 change (the sphinx rows); the counted start-up case pytest-11143 codartai is the same.
+- Worker 0 reruns the two rows first, as the non-sympy phase ran them (1,800 s, 4G), then joins the sympy reruns.
+
+**orderdep.py (ff713946):** a file run alone that gives no outcomes now gets the verdict "error: no outcomes alone", not "passes alone". ORDER_DEPENDENT.md lists it under "Not decided". No stored record is affected, and no orderdep job was running.
+
+**miss_causes.py (prepared, not applied):**
+- The fix: the plugin folder on `_pytest`'s path, and a raise when pytest ends before collecting. It is in ~/proviso-logs/bin/collectfix/miss_causes.fix.py, with base sha in miss_causes.base.sha256.
+- It is applied after the reruns. Then the 3 B1 sympy records (4a092029634b, 8fcd3ac17435, d5d4d8e4ddf2 in sympy/misscause) move to superseded and are regenerated, followed by MISS_CAUSES.md.
+- B1b has no sympy rows yet, so miss_causes has not run on any B1b sympy row.
+- miss_causes_run.sh's side turn yields to the v2.5.1 ablation (overnight/abl251.pending), so under the existing order the regeneration waits for the ablation.
+
+**Estimate:**
+- B3: 7 sympy cases left at 10:00Z; it ends about 14:00–17:00Z.
+- Reruns, 3 workers: about 9 h at stored times, 14.2 h at stored times + 60%, including about 15 min for the two sphinx cases on worker 0.
+- Done by about 15 Dec 08:00Z at the latest. The job's fit check is now + 15 h before 18 Dec 00:00Z.
