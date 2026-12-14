@@ -735,11 +735,20 @@ def collect_check(root, changed, lines, py=None):
 def collect_text(tree, files):
     """pytest's collection of the given test files in the patched tree (its errors with their tracebacks). (user,
     2026-12-14) With the plugin folder on its path, as every test run has it: without it sympy's `-p noslow` (noslow.py,
-    2026-12-08) stopped pytest at start-up and the files were read as collected."""
+    2026-12-08) stopped pytest at start-up and the files were read as collected. (user, 2026-12-14) A run that ends
+    before collecting (no collection summary, or exit 3 or 4: a start-up, plugin, usage or internal error) raises, so it
+    is never read as "collected"; the case's row is then status "error" with the reason."""
     r = subprocess.run([PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "--collect-only", "-q",
                         *PL.CFG["pytest_args"], *files], cwd=tree, env=PL.env(tree, [PL.PLUG]), capture_output=True,
                        timeout=900)
-    return ((r.stdout or b"") + (r.stderr or b"")).decode(errors="replace").splitlines()
+    lines = ((r.stdout or b"") + (r.stderr or b"")).decode(errors="replace").splitlines()
+    text = "\n".join(lines)
+    if r.returncode not in (0, 1, 2, 5) or not re.search(
+            r"\b(no tests|\d+ tests?) collected\b|\b\d+ errors? in [\d.]+s\b|errors? during collection", text):
+        last = next((l_.strip() for l_ in reversed(lines) if l_.strip()), "(no output)")
+        log(f"collect-only check: pytest ended before collecting (exit {r.returncode}): {last[:200]}")
+        raise RuntimeError(f"collect-only check: pytest ended before collecting (exit {r.returncode}): {last[:300]}")
+    return lines
 
 
 def session_visible(A):
