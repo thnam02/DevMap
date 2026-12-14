@@ -19,8 +19,13 @@
 #  5. Worker 0 first reruns the start-up rows as the non-sympy phase ran them (1800 s limit, MemoryMax 4G, no
 #     deadline), then joins the sympy reruns. The reruns: workers 0, 1, 2 (units b3, b3-w1, b3-w2, b3_unit.sh: their CPUs, MemoryMax of the sympy phase, 3600 s
 #     limit, B3_DEADLINE, guards), B3_ONLY = the hit ids: b3.py's fixed order, env locks, noslow and every other rule.
-#  6. Rows committed (one file per commit), report.md regenerated (b3.py report), verify; all ids with a new row: the
-#     second window is thawed. Otherwise: alert, the hold stays for the user.
+#  6. Rows committed (one file per commit), report.md regenerated (b3.py report), verify. Not every id with a new row:
+#     alert, the hold stays for the user.
+#  7. (user, 2026-12-14) MISS_CAUSES, before the v2.5.1 ablation (mc_side.sh): miss_causes.py's _pytest fix (plugin
+#     folder on its path; raises when pytest ends before collecting), one commit, also into the v2.5 and v2.5.1
+#     checkouts' copies; the 3 B1 sympy records hit by the noslow error to sympy/misscause/superseded.jsonl; then
+#     regenerated (unit mc-sympy as miss_causes_run.sh runs it: side slice, 2G) and MISS_CAUSES.md written and committed.
+#     The second window waits for this at most 45 min, then is thawed; the rest goes on at side priority.
 set -u
 W=$HOME/proviso-work/v2; OV=$W/overnight; B=$HOME/proviso-logs; DEV=$HOME/proviso-dev; WT=$HOME/devmap-v251-b3
 V=$DEV/research/v2; R=research/v2/results/b3; CF=$B/bin/collectfix; LOG=$B/b3_collectfix.log; A=$B/nightwatch.alerts
@@ -170,12 +175,76 @@ push
 cat $IDS $IDS2 > $OV/collectfix.all.ids
 python3 $V/b3_collectfix.py verify $OV/collectfix.all.ids > $OV/collectfix.verify.txt 2>&1; vrc=$?
 cat $OV/collectfix.verify.txt >> $LOG
-if [ $vrc = 0 ] && ! ls $OV/b3.memkill.b3 $OV/b3.memkill.b3-w1 $OV/b3.memkill.b3-w2 >/dev/null 2>&1; then
-  SC=$(cat $OV/second_window.held_scope)
-  if systemctl --user thaw "$SC"; then
-    alert "done: $(tail -1 $OV/collectfix.verify.txt); the second window is released (thawed $SC)"
-  else alert "done: $(tail -1 $OV/collectfix.verify.txt); THAW FAILED for $SC: the second window is still held"; fi
-else
+if [ $vrc != 0 ] || ls $OV/b3.memkill.b3 $OV/b3.memkill.b3-w1 $OV/b3.memkill.b3-w2 >/dev/null 2>&1; then
   alert "reruns ended but not every case has a row or a worker stopped ($(tail -1 $OV/collectfix.verify.txt)); the second window stays held; waiting for the user"
   exit 3
 fi
+alert "reruns checked: $(tail -1 $OV/collectfix.verify.txt)"
+
+# 7.
+MC=$W/sympy/misscause; MLOG=$B/misscause.log; NB=$W/nrbench-venvs; SQ=$W/../venv/bin/python
+MCIDS="4a092029634b 8fcd3ac17435 d5d4d8e4ddf2"
+mc_finish() {   # after unit mc-sympy: check the 3 records, write MISS_CAUSES.md, commit
+  while systemctl --user is-active -q mc-sympy; do sleep 30; done
+  local bad=""
+  for k in $MCIDS; do
+    [ -s $MC/$k.json ] || { bad="$bad $k:missing"; continue; }
+    grep -q 'Error importing plugin' $MC/$k.json && bad="$bad $k:plugin-error"
+  done
+  (cd $V && PROVISO_WORK=$W $SQ miss_causes.py write >> $MLOG 2>&1)
+  gc research/v2/results/b1/MISS_CAUSES.md "MISS_CAUSES.md: the 3 B1 sympy records regenerated after the miss_causes.py plugin-path fix (user, 2026-12-14)"
+  push
+  local got; got=$(for k in $MCIDS; do [ -s $MC/$k.json ] && python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(sys.argv[2], {f: v['failed_to_collect'] for f, v in d['rerun']['files'].items()}, {t: v['rerun'] for t, v in d['rerun']['tests'].items()})" $MC/$k.json $k; done | paste -sd'|')
+  if [ -z "$bad" ]; then alert "MISS_CAUSES: the 3 B1 sympy records regenerated, MISS_CAUSES.md committed: $got"
+  else alert "MISS_CAUSES: regeneration not complete ($bad); MISS_CAUSES.md written from what exists: $got"; fi
+}
+if [ "$(sha256sum $V/miss_causes.py | cut -c1-64)" != "$(cat $CF/miss_causes.base.sha256)" ]; then
+  alert "MISS_CAUSES: miss_causes.py changed since the fix was prepared: fix not applied, records not touched; waiting for the user"
+  MCJOB=""
+else
+  cp $CF/miss_causes.fix.py $V/miss_causes.py.new && mv $V/miss_causes.py.new $V/miss_causes.py
+  gc research/v2/miss_causes.py "miss_causes.py: _pytest puts the plugin folder on its path and raises when pytest ends before collecting (sympy's -p noslow was read as files failing to collect; user, 2026-12-14)" \
+    || { alert "STOP: commit of the miss_causes.py fix failed"; exit 3; }
+  push
+  for d in $HOME/devmap-tag-v2.5 $HOME/devmap-v251-6de5486; do
+    m=$d/research/v2/miss_causes.py
+    if python3 $CF/mcfix.py $m $m.new && python3 -m py_compile $m.new; then mv $m.new $m; say "miss_causes.py fix copied into $d"
+    else rm -f $m.new; alert "MISS_CAUSES: the fix does not apply to $m: that checkout keeps the old _pytest (no B1b sympy row may be run there until fixed)"; fi
+  done
+  python3 - "$MC" "$MCIDS" <<'PY' >> $LOG 2>&1 || alert "MISS_CAUSES: superseding the 3 records failed"
+import json, os, sys, time
+d, ids = sys.argv[1], sys.argv[2].split()
+stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+why = ("superseded " + stamp + ": its file reruns stopped at start-up on the noslow plugin import error (miss_causes.py "
+       "ran pytest without the plugin folder on its path) and were read as files failing to collect; regenerated after "
+       "the fix (user, 2026-12-14)")
+with open(os.path.join(d, "superseded.jsonl"), "a") as fh:
+    for k in ids:
+        p = os.path.join(d, k + ".json")
+        r = json.load(open(p))
+        fh.write(json.dumps({"superseded": why, "file": k + ".json", **r}) + "\n")
+    fh.flush(); os.fsync(fh.fileno())
+for k in ids:
+    os.remove(os.path.join(d, k + ".json"))
+print("superseded", ids)
+PY
+  systemctl --user reset-failed mc-sympy 2>/dev/null
+  if systemd-run --user --collect --quiet --unit=mc-sympy --slice=app-side.slice -p Nice=19 -p CPUWeight=1 -p IOWeight=1 \
+       -p OOMScoreAdjust=900 -p LimitNOFILE=65536 -p MemoryMax=2G -p MemorySwapMax=0 -p CPUQuota=100% \
+       -p StandardOutput=append:$MLOG -p StandardError=append:$MLOG -p WorkingDirectory=$DEV \
+       -E PROVISO_WORK=$W -E RESCORE_RESULTS=$V/results -E B1_OUT=$V/results/b1 -E HOME=$HOME \
+       -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin -E NAMERTS_DEPS=$W/nr-deps-3.13 \
+       $NB/sympy/bin/python research/v2/miss_causes.py run b1 sympy; then
+    say "MISS_CAUSES: unit mc-sympy started (the 3 B1 sympy records)"
+  elif systemctl --user is-active -q mc-sympy; then say "MISS_CAUSES: miss_causes_run.sh's own mc-sympy runs: it regenerates the records"
+  else alert "MISS_CAUSES: unit mc-sympy did not start; the loop (miss_causes_run.sh) regenerates the records at its next turn"; fi
+  mc_finish & MCJOB=$!
+  for k in $(seq 1 90); do kill -0 $MCJOB 2>/dev/null || break; sleep 30; done
+  kill -0 $MCJOB 2>/dev/null && say "MISS_CAUSES: still running after 45 min: the second window is released; it goes on at side priority"
+fi
+
+SC=$(cat $OV/second_window.held_scope)
+if systemctl --user thaw "$SC"; then
+  alert "done: $(tail -1 $OV/collectfix.verify.txt); the second window is released (thawed $SC)"
+else alert "done: $(tail -1 $OV/collectfix.verify.txt); THAW FAILED for $SC: the second window is still held"; fi
+[ -n "$MCJOB" ] && wait $MCJOB
