@@ -305,3 +305,31 @@ deleted from Windows. The game was not running. Riot Client and Vanguard stay in
   4. Runs the script under the side rules (CPU 5, idle CPU and IO, MemoryMax 2G).
   5. Commits FINISH_CHECK_TIME.md and then finish_check_time.json, one file per commit, and pushes. Alerts start with "FCT:".
 - 2026-12-13, user: run-all stays pytest-timed (‡), on the same basis as the tools' test parts, with the plain run's wall time (W) beside it. The file's notes say why: the wall time includes start-up and collection, which the tools' figures leave out (finish_check_time.py 7c81c3d1).
+
+## 2026-12-14: B3's collect-only check read a start-up error as "collected" (sympy); fix and reruns (user)
+
+**The bug.** `b3.collect_text`, the causal rule's second attempt for file-level collection failures, ran pytest with sympy's `-p noslow` (from 2026-12-08) but without research/v2/plug on its path. pytest stopped at start-up with `ImportError: Error importing plugin "noslow"`, so every failing file was read as collected. Every such sympy case became status "harness", "collection failure transient twice", and was not counted.
+- 15 rows are hit: the 14 reported first and sympy-22098 honeycomb.
+- The suite timeouts are a separate path; no case is both.
+
+**User's decision (14 Dec):**
+- fix the bug after B3's last case;
+- selftest the check;
+- rerun the hit cases as ordinary B3 cases under every existing rule, with the old rows kept as superseded;
+- everything finishes before 18 Dec 00:00Z;
+- the second window is held until then. If the reruns and the window compete, B3 goes first.
+
+**Hold.** At 2026-12-14 ~04:40Z second_window.sh, waiting in its B3 loop, was frozen (systemd freeze of its tmux scope, recorded in overnight/second_window.held_scope). The freeze was verified: the cgroup is frozen and the loop's sleep pid does not change. lanes/b3_collectfix.sh thaws it when the reruns are done.
+
+**Job:** lanes/b3_collectfix.sh 8dae1c58, in tmux b3collectfix; log ~/proviso-logs/b3_collectfix.log; alerts start with "B3 COLLECTFIX:". It uses b3_collect_check.py 4fe1b821 and b3_collectfix.py d3676c45. In order:
+1. Waits for b3.done.
+2. Makes two b3.py commits, changing `collect_text` only: the plugin folder on its path, then a raise when pytest ends before collecting.
+3. Runs the selftest with a gate: sympy-20801 MCTS-Refine-7B and sphinx-10451 opendevin, plus the fail-loud test.
+4. Checks the fit: now + 14 h must be before the deadline.
+5. Supersedes the hit rows.
+6. Reruns them on workers 0, 1 and 2 with B3_ONLY.
+7. Commits the rows, regenerates report.md, verifies every case has a new row, then thaws the second window.
+
+**Estimate:** about 9 h with three workers at the stored times, 14 h at stored times + 60%. Each instance's set-up is about 1 h (plain run + map), since its tool set-ups are reused.
+
+**Details:** results/b3/COLLECT_CHECK_FIX.md.
