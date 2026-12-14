@@ -6,13 +6,18 @@
 #  0. Waits for B3's normal end: overnight/b3.done and no tmux b3, b3-w1, b3-w2. B3 ending otherwise: alert, waits.
 #  1. The fix, two commits of b3.py, nothing else in it (mkfix.py replaces collect_text only, asserting its old text):
 #     the plugin folder on the collect-only check's path; then the check raises when pytest ends before collecting.
+#     (user, 2026-12-14) A third commit: collect_stage knows a traceback by its frame lines when the kept last 50 lines
+#     start below its "Traceback" header (b3.fix3.py, the file collect_stage_check.py was run on: results/b3/
+#     collect_stage_check.json, 2 of 40 stored outputs change, the 2 sphinx rows; a counted start-up case the same).
 #  2. Selftest (b3_collect_check.py, a unit like B3's: CPUs 10,11, MemoryMax of the sympy phase): the collect-only check
 #     alone on the fastest hit case and on one counted non-sympy file-level case, with the fail-loud test. Gate: sympy
 #     collects after the fix (a pytest collection summary, nothing raised) and the old call ends on the noslow error;
 #     non-sympy gives the same files before and after; both fail-loud tests raise. Else: alert, stop.
 #  3. Fit: now + 14 h (the estimate at stored times + 60%, 3 workers) must be before 2026-12-18T00:00Z. Else: alert, stop.
-#  4. The hit rows to results/b3/superseded.jsonl (each verbatim, "superseded" added), off rows.w*.jsonl.
-#  5. The reruns: workers 0, 1, 2 (units b3, b3-w1, b3-w2, b3_unit.sh: their CPUs, MemoryMax of the sympy phase, 3600 s
+#  4. The hit rows to results/b3/superseded.jsonl (each verbatim, "superseded" added), off rows.w*.jsonl; then the
+#     start-up rows (b3_collectfix.py select-startup: sphinx-9602 mini-gemini-2.5-pro, sphinx-10757 sweagent-claude3.5).
+#  5. Worker 0 first reruns the start-up rows as the non-sympy phase ran them (1800 s limit, MemoryMax 4G, no
+#     deadline), then joins the sympy reruns. The reruns: workers 0, 1, 2 (units b3, b3-w1, b3-w2, b3_unit.sh: their CPUs, MemoryMax of the sympy phase, 3600 s
 #     limit, B3_DEADLINE, guards), B3_ONLY = the hit ids: b3.py's fixed order, env locks, noslow and every other rule.
 #  6. Rows committed (one file per commit), report.md regenerated (b3.py report), verify; all ids with a new row: the
 #     second window is thawed. Otherwise: alert, the hold stays for the user.
@@ -20,7 +25,7 @@ set -u
 W=$HOME/proviso-work/v2; OV=$W/overnight; B=$HOME/proviso-logs; DEV=$HOME/proviso-dev; WT=$HOME/devmap-v251-b3
 V=$DEV/research/v2; R=research/v2/results/b3; CF=$B/bin/collectfix; LOG=$B/b3_collectfix.log; A=$B/nightwatch.alerts
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
-DEADLINE=2026-12-18T00:00:00Z; FIT_S=$((14 * 3600))
+DEADLINE=2026-12-18T00:00:00Z; FIT_S=$((15 * 3600))
 SYMPY_CASE="sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B"
 OTHER_CASE="sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet"
 export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
@@ -55,10 +60,17 @@ cp $CF/b3.fix2.py b3.py.new && mv b3.py.new b3.py
 gc research/v2/b3.py "b3.py: collect_text raises when pytest ends before collecting, so a start-up error is never read as collected (user, 2026-12-14)" \
   || { alert "STOP: commit of the second b3.py fix failed"; exit 3; }
 F2=$(git log -1 --format=%h -- research/v2/b3.py)
+python3 $CF/mkfix3.py $CF/b3.fix2.py /tmp/b3.fix3.check.py && cmp -s /tmp/b3.fix3.check.py $CF/b3.fix3.py && cmp -s b3.py $CF/b3.fix2.py \
+  || { alert "STOP: the prepared collect_stage change does not follow from the committed b3.py; not applied"; exit 3; }
+cp $CF/b3.fix3.py b3.py.new && mv b3.py.new b3.py
+gc research/v2/b3.py "b3.py: collect_stage knows a start-up traceback by its frame lines when the kept 50 lines start below its header (sphinx-9602, sphinx-10757; user, 2026-12-14)" \
+  || { alert "STOP: commit of the collect_stage change failed"; exit 3; }
+F3=$(git log -1 --format=%h -- research/v2/b3.py)
+cmp -s b3.py $CF/b3.fix3.py || { alert "STOP: the committed b3.py is not the file the stage selftest ran on"; exit 3; }
 push
 rsync -a --exclude results/ --exclude __pycache__/ $V/ $WT/research/v2/
 cmp -s $V/b3.py $WT/research/v2/b3.py || { alert "STOP: B3's tree did not take the fixed b3.py"; exit 3; }
-alert "b3.py fixed: $F1 (plugin folder on the collect-only check's path), $F2 (the check raises when pytest ends before collecting)"
+alert "b3.py fixed: $F1 (plugin folder on the collect-only check's path), $F2 (the check raises when pytest ends before collecting), $F3 (collect_stage: a start-up traceback known by its frame lines)"
 
 # 2.
 CAP=$(cat $OV/b3.memmax.sympy)
@@ -115,21 +127,38 @@ gc $R/superseded.jsonl "B3 superseded.jsonl: $N sympy rows hit by the collect-on
 for f in $DEV/$R/rows.w*.jsonl; do
   gc $R/$(basename $f) "B3 $(basename $f): the sympy rows hit by the collect-only check bug moved to superseded.jsonl before their rerun (user, 2026-12-14)"
 done
+IDS2=$OV/collectfix.startup.ids
+python3 $V/b3_collectfix.py select-startup > $IDS2.new 2>> $LOG && mv $IDS2.new $IDS2
+N2=$(grep -c . $IDS2)
+if [ "$N2" -gt 0 ]; then
+  python3 $V/b3_collectfix.py move $IDS2 "run again after the collect_stage change ($F3): the patched run stopped pytest at start-up with a traceback whose header fell outside the 50 lines kept, so it was read as not a collection failure; this reverses the 2026-12-06 harness status for this row only (user, 2026-12-14)" startup >> $LOG 2>&1 \
+    || { alert "STOP: moving the start-up rows failed (see $LOG); check results/b3 by hand"; exit 3; }
+  gc $R/superseded.jsonl "B3 superseded.jsonl: $N2 sphinx rows whose patch-caused start-up error collect_stage missed, kept verbatim before their rerun (user, 2026-12-14)"
+  for f in $DEV/$R/rows.w*.jsonl; do
+    gc $R/$(basename $f) "B3 $(basename $f): the sphinx rows whose start-up error collect_stage missed moved to superseded.jsonl before their rerun (user, 2026-12-14)"
+  done
+fi
 push
-alert "$N rows superseded; reruns start: $(paste -sd' ' $IDS | cut -c1-900)"
+alert "$N noslow rows and $N2 start-up rows superseded; reruns start: $(cat $IDS $IDS2 | paste -sd' ' | cut -c1-1100)"
 
 # 5.
 ONLY=$(paste -sd, $IDS)
+ONLY2=$(paste -sd, $IDS2)
 for spec in "b3 0" "b3-w1 1" "b3-w2 2"; do
   set -- $spec
-  rm -f $OV/b3.rundone.w$2 $OV/collectfix.rc.w$2
-  ( B3_ONLY=$ONLY B3_DEADLINE=$DEADLINE B3_MEMMAX=$CAP PROVISO_TEST_TIMEOUT=3600 B3_LAST_RESULT="collectfix rerun" \
+  rm -f $OV/collectfix.rc.w$2 $OV/collectfix.rc1800.w$2   # b3.rundone.w<N> stays: night watch reads it as the normal end
+  ( if [ $2 = 0 ] && [ -n "$ONLY2" ]; then
+      B3_ONLY=$ONLY2 B3_MEMMAX=4G PROVISO_TEST_TIMEOUT=1800 B3_LAST_RESULT="collectfix rerun" \
+        bash $B/bin/b3_unit.sh $1 "B3 lane worker $2 (suite limit 1800 s; reruns after the collect_stage change)" run $2
+      echo $? > $OV/collectfix.rc1800.w$2
+    fi
+    B3_ONLY=$ONLY B3_DEADLINE=$DEADLINE B3_MEMMAX=$CAP PROVISO_TEST_TIMEOUT=3600 B3_LAST_RESULT="collectfix rerun" \
       bash $B/bin/b3_unit.sh $1 "B3 lane worker $2 (suite limit 3600 s; reruns after the collect_text fix)" run $2
     echo $? > $OV/collectfix.rc.w$2 ) &
   sleep 30
 done
 wait
-say "reruns ended: exits $(cat $OV/collectfix.rc.w0 $OV/collectfix.rc.w1 $OV/collectfix.rc.w2 2>/dev/null | paste -sd' ')"
+say "reruns ended: exits $(cat $OV/collectfix.rc1800.w0 $OV/collectfix.rc.w0 $OV/collectfix.rc.w1 $OV/collectfix.rc.w2 2>/dev/null | paste -sd' ')"
 
 # 6.
 for f in $DEV/$R/rows.w*.jsonl $DEV/$R/killed.jsonl; do
@@ -138,7 +167,8 @@ done
 cd $WT && RESCORE_RESULTS=$V/results B3_OUT=$V/results/b3 PROVISO_WORK=$W $W/../venv/bin/python research/v2/b3.py report >> $LOG 2>&1 \
   && gc $R/report.md "B3 report.md: regenerated after the reruns of the sympy cases hit by the collect-only check bug (user, 2026-12-14)"
 push
-python3 $V/b3_collectfix.py verify $IDS > $OV/collectfix.verify.txt 2>&1; vrc=$?
+cat $IDS $IDS2 > $OV/collectfix.all.ids
+python3 $V/b3_collectfix.py verify $OV/collectfix.all.ids > $OV/collectfix.verify.txt 2>&1; vrc=$?
 cat $OV/collectfix.verify.txt >> $LOG
 if [ $vrc = 0 ] && ! ls $OV/b3.memkill.b3 $OV/b3.memkill.b3-w1 $OV/b3.memkill.b3-w2 >/dev/null 2>&1; then
   SC=$(cat $OV/second_window.held_scope)
