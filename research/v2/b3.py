@@ -675,7 +675,9 @@ def collect_stage(rc, tail):
         return "conftest"
     if re.search(r"ERROR collecting|errors? during collection|Interrupted: \d+ errors?", text):
         return "collection"
-    if "Traceback (most recent call last)" in text and \
+    # (user, 2026-12-14) a traceback is known by its header or, when the kept last 50 lines start below the header,
+    # by its frame lines (  File "...", line N)
+    if ("Traceback (most recent call last)" in text or re.search(r'(?m)^\s*File "[^"]+", line \d+', text)) and \
             re.match(r"[A-Za-z_][\w.]*(Error|Exception|Warning)\b", lines[-1].strip()):
         return "start-up"
     return None
