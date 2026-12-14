@@ -51,7 +51,7 @@ def summary_line(lines):
 def check(cid, i, loud):
     iid = cid.split("::")[0]
     repo = iid.rsplit("-", 1)[0]
-    limit = int(os.environ.get("PROVISO_TEST_TIMEOUT", str(B3.DEFAULT_LIMIT)))
+    limit = B3.SUITE_LIMIT.get(repo, B3.DEFAULT_LIMIT)   # the case's own phase (sympy 3600 s, the rest 1800 s)
     B3.META = B3.P.load_instances()
     found = [(x, c) for x, cs in B3.cases(limit) for c in cs if c["id"] == cid]
     if not found:
