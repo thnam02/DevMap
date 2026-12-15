@@ -1,6 +1,6 @@
 # End-to-end time: selection plus the selected tests, against the universe (user, 2026-12-06)
 
-Written 2026-12-06T03:40:48Z by `research/v2/end_to_end.py report` from the stored rows; data: `results/end_to_end.json`; gap run: `results/end_to_end_gap.json`.
+Written 2026-12-15T13:12:05Z by `research/v2/end_to_end.py report` from the stored rows; data: `results/end_to_end.json`; gap run: `results/end_to_end_gap.json`.
 
 ## 1. What is computed
 
@@ -31,8 +31,8 @@ Per tool and per pair-scenario: **(selection_s + test_s) / universe_s**, in % (1
 - **Provisional (\*)**: a pair whose time was taken on the side slice or beside other timed work (timing_unusable, timing_note, timing_note_beside).
   - In a redo row, ValueRTS's own times come from the redo row; every other tool's come from the stored row it was re-scored from.
   - **The 7 projects whose v2.5.1 selection times came from the side lane**: datasette, loguru, pvlib, pygments, pylint, seaborn, sqlglot. Their ValueRTS selection times are replaced:
-    - loguru, pvlib, pygments, pylint, seaborn (user, 2026-12-06): by the gap run's main-slice measurement, the median of its 3 pairs, for each of the three ways, applied to every pair (‡, "3 pairs"). So far: loguru: not measured yet; pvlib: not measured yet; pygments: not measured yet; pylint: not measured yet; seaborn: not measured yet.
-    - datasette, sqlglot: cold incl. base only, by the main-slice TOOL_COST run (one cold call on one pair, its wall time including the step's process start and map load; §). So far: datasette: none; sqlglot: none. Their warm and per-change cells stay provisional.
+    - loguru, pvlib, pygments, pylint, seaborn (user, 2026-12-06): by the gap run's main-slice measurement, the median of its 3 pairs, for each of the three ways, applied to every pair (‡, "3 pairs"). So far: loguru: warm 0.19 s, per change 0.21 s, incl. base 0.23 s (3 pairs); pvlib: warm 0.08 s, per change 0.08 s, incl. base 0.95 s (3 pairs); pygments: warm 2.8 s, per change 2.8 s, incl. base 11.12 s (3 pairs); pylint: warm 0.85 s, per change 1.03 s, incl. base 5.43 s (3 pairs); seaborn: warm 2.08 s, per change 2.24 s, incl. base 9.45 s (3 pairs).
+    - datasette, sqlglot: cold incl. base only, by the main-slice TOOL_COST run (one cold call on one pair, its wall time including the step's process start and map load; §). So far: datasette: 0.5 s (a8e13cc489b4); sqlglot: 15.6 s (7f1cf60c8848). Their warm and per-change cells stay provisional.
     - Until replaced, the cells are provisional.
 
 ## 1a. B1
@@ -41,39 +41,39 @@ Per tool and per pair-scenario: **(selection_s + test_s) / universe_s**, in % (1
 
 | Project | Rows | ValueRTS, warm | ValueRTS, cold per change | ValueRTS, cold incl. base | ValueRTS traditional mode | testmon | NameRTS | EkstaP | TDAD | run all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pvlib | 50 | 3.6 / 11.8* (2) | 3.6 / 11.8* (2) | 19.9 / 21.7* (2) | 100.0 / 63.1† (0) | 5.7 / 22.3 (0) | 2.9 / 10.9 (1) | 101.7 / 93.8 (46) | 1.0 / 3.3 (0) | 100.0 / 100.0 (0) |
-| pygments | 52 | 27.2 / 33.5* (3) | 27.2 / 33.5* (3) | 144.7 / 141.0* (46) | 100.0 / 90.0† (0) | 20.5 / 21.0 (0) | 13.9 / 14.2 (0) | 10.0 / 12.3 (0) | 0.9 / 1.8 (0) | 100.0 / 100.0 (0) |
-| loguru | 50 | 16.8 / 39.6* (10) | 16.8 / 39.6* (10) | 18.0 / 40.3* (10) | 100.0 / 76.9† (0) | 83.0 / 57.9 (6) | 15.9 / 43.4 (6) | 96.2 / 73.1 (19) | 0.1 / 1.0 (0) | 100.0 / 100.0 (0) |
-| datasette | 52 | 65.0 / 59.8* (13) | 64.9 / 59.8* (13) | 68.9 / 64.5* (20) | 100.0 / 76.8† (0) | 100.6 / 100.1 (28) | 80.4 / 66.8 (1) | 101.4 / 99.4 (51) | 2.1 / 2.3 (0) | 100.0 / 100.0 (0) |
-| sqlglot | 52 | 73.9 / 59.3* (15) | 73.9 / 59.3* (15) | 99.0 / 77.3* (25) | 100.0 / 86.4† (0) | 50.7 / 56.4 (22) | 106.7 / 75.0 (31) | 102.6 / 99.0 (50) | 3.8 / 12.1 (0) | 100.0 / 100.0 (0) |
-| pylint | 50 | 19.7 / 37.9* (6) | 19.7 / 37.9* (6) | 24.5 / 42.2* (6) | 100.0 / 66.3† (0) | 41.2 / 40.0 (0) | 93.7 / 67.0 (11) | 101.5 / 93.6 (46) | 16.4 / 12.2 (0) | 100.0 / 100.0 (0) |
-| seaborn | 50 | 12.5 / 30.0* (3) | 12.5 / 29.9* (3) | 14.3 / 32.3* (3) | 100.0 / 64.5† (0) | 27.6 / 35.7 (0) | 30.8 / 39.9 (0) | 100.3 / 80.7 (36) | 0.6 / 2.9 (0) | 100.0 / 100.0 (0) |
-| sympy (stored rows, no v2.5.1 yet; not pooled) | 50 | 5.7 / 24.7* (5) | 5.7 / 24.7* (5) | 8.7 / 26.3* (5) | 100.0 / 74.7† (0) | 6.2 / 22.6 (0) | 54.7 / 51.8 (9) | 100.5 / 98.5 (49) | - | 100.0 / 100.0 (0) |
-| sphinx | 50 | 24.6 / 42.4* (6) | 24.6 / 42.4* (6) | 47.1 / 58.6* (10) | 100.0 / 90.5† (0) | 21.5 / 38.8 (5) | 68.1 / 73.4 (18) | 102.0 / 94.1 (46) | 2.8 / 2.5 (0) | 100.0 / 100.0 (0) |
-| xarray | 24 | 32.6 / 41.4 (4) | 32.6 / 41.3 (4) | 39.5 / 45.1 (6) | 100.0 / 75.4† (0) | 39.3 / 45.4 (3) | 63.2 / 57.0 (7) | 100.4 / 96.5 (23) | 1.0 / 1.9 (0) | 100.0 / 100.0 (0) |
-| dask | 49 | 23.5 / 42.6* (11) | 23.5 / 42.6* (11) | 23.5 / 43.8* (13) | 100.0 / 61.9*† (0) | 14.6 / 45.3* (7) | 72.6 / 57.2* (14) | 100.2 / 100.2* (49) | 0.9 / 1.9* (0) | 100.0 / 100.0 (0) |
-| sqlalchemy | 18 | 4.1 / 28.3 (3) | 4.1 / 28.3 (3) | 4.7 / 28.9 (3) | 100.0 / 74.5† (0) | 62.8 / 59.8 (5) | 2.7 / 29.5 (0) | 100.4 / 100.4 (3) | 1.3 / 8.1 (0) | 100.0 / 100.0 (0) |
-| **pooled** | 497 | 24.9 / 39.4* (76) | 24.9 / 39.4* (76) | 40.3 / 56.8* (144) | 100.0 / 75.3*† (0) | 27.8 / 47.0* (76) | 44.8 / 50.0* (89) | 101.0 / 83.5* (369) | 1.4 / 4.6* (0) | 100.0 / 100.0 (0) |
+| pvlib | 50 | 0.4 / 9.4‡ (2) | 0.4 / 9.4‡ (2) | 2.3 / 11.2‡ (2) | 100.0 / 63.1† (0) | 5.7 / 22.3 (0) | 2.9 / 10.9 (1) | 101.7 / 93.8 (46) | 1.0 / 3.3 (0) | 100.0 / 100.0 (0) |
+| pygments | 52 | 24.6 / 31.9‡ (3) | 24.6 / 31.9‡ (3) | 90.5 / 95.5‡ (16) | 100.0 / 90.0† (0) | 20.5 / 21.0 (0) | 13.9 / 14.2 (0) | 10.0 / 12.3 (0) | 0.9 / 1.8 (0) | 100.0 / 100.0 (0) |
+| loguru | 50 | 16.4 / 39.4‡ (10) | 16.4 / 39.4‡ (10) | 16.5 / 39.4‡ (10) | 100.0 / 76.9† (0) | 83.0 / 57.9 (6) | 15.9 / 43.4 (6) | 96.2 / 73.1 (19) | 0.1 / 1.0 (0) | 100.0 / 100.0 (0) |
+| datasette | 52 | 65.0 / 59.8* (13) | 64.9 / 59.8* (13) | 64.2 / 58.7§ (8) | 100.0 / 76.8† (0) | 100.6 / 100.1 (28) | 80.4 / 66.8 (1) | 101.4 / 99.4 (51) | 2.1 / 2.3 (0) | 100.0 / 100.0 (0) |
+| sqlglot | 52 | 73.9 / 59.3* (15) | 73.9 / 59.3* (15) | 102.4 / 84.1§ (27) | 100.0 / 86.4† (0) | 50.7 / 56.4 (22) | 106.7 / 75.0 (31) | 102.6 / 99.0 (50) | 3.8 / 12.1 (0) | 100.0 / 100.0 (0) |
+| pylint | 50 | 20.2 / 38.1‡ (6) | 20.4 / 38.3‡ (6) | 24.5 / 42.7‡ (6) | 100.0 / 66.3† (0) | 41.2 / 40.0 (0) | 93.7 / 67.0 (11) | 101.5 / 93.6 (46) | 16.4 / 12.2 (0) | 100.0 / 100.0 (0) |
+| seaborn | 50 | 12.9 / 30.2‡ (3) | 12.9 / 30.3‡ (3) | 15.7 / 33.1‡ (3) | 100.0 / 64.5† (0) | 27.6 / 35.7 (0) | 30.8 / 39.9 (0) | 100.3 / 80.7 (36) | 0.6 / 2.9 (0) | 100.0 / 100.0 (0) |
+| sympy (stored rows, no v2.5.1 yet; not pooled) | 50 | 5.7 / 24.7* (5) | 5.7 / 24.7* (5) | 8.7 / 26.5§ (5) | 100.0 / 74.7† (0) | 6.2 / 22.6 (0) | 54.7 / 51.8 (9) | 100.5 / 98.5 (49) | - | 100.0 / 100.0 (0) |
+| sphinx | 50 | 24.6 / 42.4* (6) | 24.6 / 42.4* (6) | 47.1 / 58.6* (10) | 100.0 / 90.5† (0) | 21.5 / 38.8 (5) | 68.1 / 73.4 (18) | 102.0 / 94.1 (46) | 2.7 / 2.5 (0) | 100.0 / 100.0 (0) |
+| xarray | 50 | 20.5 / 36.8* (9) | 20.5 / 36.8* (9) | 23.8 / 39.8* (11) | 100.0 / 64.3*† (0) | 21.6 / 39.6* (6) | 39.6 / 46.4* (10) | 101.0 / 94.9* (47) | 1.0 / 1.5* (0) | 100.0 / 100.0 (0) |
+| dask | 50 | 25.0 / 42.3* (11) | 25.0 / 42.3* (11) | 26.7 / 43.6* (13) | 100.0 / 62.7*† (0) | 21.6 / 43.5* (5) | 68.6 / 57.1* (14) | 100.2 / 100.2* (50) | 0.9 / 1.9* (0) | 100.0 / 100.0 (0) |
+| sqlalchemy | 52 | 3.3 / 28.6* (10) | 3.3 / 28.6* (10) | 3.7 / 29.1* (10) | 100.0 / 72.3*† (0) | 39.9 / 53.0* (14) | 2.7 / 35.3* (5) | 100.3 / 92.3* (34) | 1.3 / 7.6* (0) | 100.0 / 100.0 (0) |
+| **pooled** | 558 | 23.1 / 38.1*‡ (88) | 23.1 / 38.2*‡ (88) | 36.6 / 49.0*‡§ (116) | 100.0 / 74.1*† (0) | 27.4 / 46.4* (86) | 39.2 / 48.5* (97) | 100.9 / 84.5* (425) | 1.3 / 4.6* (0) | 100.0 / 100.0 (0) |
 
 ### B1, scenario F
 
 | Project | Rows | ValueRTS, warm | ValueRTS, cold per change | ValueRTS, cold incl. base | ValueRTS traditional mode | testmon | NameRTS | EkstaP | TDAD | run all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pvlib | 50 | 4.8 / 13.2* (2) | 5.2 / 13.5* (2) | 20.5 / 23.4* (2) | 100.0 / 63.2† (0) | 8.9 / 25.2 (0) | 4.5 / 12.6 (1) | 102.0 / 94.1 (46) | 2.0 / 4.2 (0) | 100.0 / 100.0 (0) |
-| pygments | 52 | 28.5 / 38.3* (7) | 30.1 / 39.4* (7) | 147.4 / 146.9* (46) | 100.0 / 90.0† (0) | 19.2 / 21.2 (0) | 14.1 / 14.5 (0) | 10.3 / 12.0 (0) | 0.9 / 1.6 (0) | 100.0 / 100.0 (0) |
-| loguru | 50 | 36.7 / 46.7* (12) | 36.7 / 46.7* (12) | 38.0 / 47.5* (12) | 100.0 / 80.7† (0) | 87.9 / 70.4 (13) | 44.0 / 48.6 (7) | 96.4 / 88.8 (24) | 0.4 / 6.7 (0) | 100.0 / 100.0 (0) |
-| datasette | 52 | 77.6 / 62.3* (14) | 77.8 / 62.4* (15) | 80.6 / 67.1* (21) | 100.0 / 78.9† (0) | 102.0 / 100.4 (31) | 81.3 / 67.2 (1) | 101.4 / 101.5 (52) | 3.8 / 5.6 (0) | 100.0 / 100.0 (0) |
-| sqlglot | 52 | 76.3 / 61.1* (15) | 76.6 / 61.4* (15) | 100.4 / 79.5* (27) | 100.0 / 86.9† (0) | 75.6 / 58.7 (24) | 106.6 / 76.2 (31) | 102.7 / 99.2 (50) | 5.1 / 16.0 (0) | 100.0 / 100.0 (0) |
-| pylint | 50 | 49.4 / 46.9* (6) | 49.5 / 47.0* (6) | 49.5 / 51.3* (6) | 100.0 / 66.4† (0) | 45.7 / 41.4 (1) | 93.1 / 68.1 (10) | 101.5 / 95.5 (47) | 17.8 / 13.2 (0) | 100.0 / 100.0 (0) |
-| seaborn | 50 | 25.8 / 34.6* (4) | 25.8 / 34.6* (4) | 28.3 / 36.9* (4) | 100.0 / 65.8† (0) | 30.9 / 39.2 (2) | 31.4 / 41.1 (1) | 100.4 / 81.1 (36) | 13.9 / 18.9 (0) | 100.0 / 100.0 (0) |
-| sympy (stored rows, no v2.5.1 yet; not pooled) | 50 | 5.7 / 25.0* (5) | 5.9 / 25.1* (5) | 8.9 / 26.7* (5) | 100.0 / 74.8† (0) | 6.4 / 22.9 (0) | 55.0 / 51.9 (9) | 100.5 / 100.5 (50) | - | 100.0 / 100.0 (0) |
-| sphinx | 50 | 24.9 / 44.9* (7) | 25.1 / 45.1* (7) | 48.5 / 61.4* (11) | 100.0 / 92.9† (0) | 22.0 / 41.9 (7) | 69.0 / 76.1 (19) | 102.1 / 100.1 (49) | 4.2 / 4.3 (0) | 100.0 / 100.0 (0) |
-| xarray | 24 | 33.0 / 43.3 (3) | 33.4 / 43.4 (4) | 40.3 / 47.1 (6) | 100.0 / 76.9† (0) | 39.6 / 47.6 (4) | 63.2 / 58.5 (6) | 100.4 / 96.5 (23) | 3.0 / 8.9 (0) | 100.0 / 100.0 (0) |
-| dask | 49 | 28.7 / 44.2* (11) | 28.7 / 44.2* (11) | 31.3 / 45.5* (13) | 100.0 / 63.4*† (0) | 49.6 / 49.2* (8) | 72.7 / 58.4* (14) | 100.2 / 100.2* (49) | 1.6 / 4.5* (0) | 100.0 / 100.0 (0) |
-| sqlalchemy | 18 | 4.0 / 28.3 (3) | 4.4 / 28.4 (3) | 4.7 / 29.0 (3) | 100.0 / 74.6† (0) | 64.0 / 60.7 (5) | 3.0 / 29.6 (0) | 100.4 / 100.5 (3) | 1.6 / 8.8 (0) | 100.0 / 100.0 (0) |
-| **pooled** | 497 | 28.5 / 43.1* (84) | 29.2 / 43.4* (86) | 46.1 / 60.7* (151) | 100.0 / 76.5*† (0) | 36.8 / 50.2* (95) | 47.5 / 51.6* (90) | 101.0 / 86.2* (379) | 2.8 / 8.6* (0) | 100.0 / 100.0 (0) |
+| pvlib | 50 | 1.2 / 10.9‡ (2) | 1.2 / 10.9‡ (2) | 3.2 / 12.6‡ (2) | 100.0 / 63.2† (0) | 8.9 / 25.2 (0) | 4.5 / 12.6 (1) | 102.0 / 94.1 (46) | 2.0 / 4.2 (0) | 100.0 / 100.0 (0) |
+| pygments | 52 | 24.9 / 39.7‡ (7) | 24.9 / 39.7‡ (7) | 90.8 / 103.3‡ (18) | 100.0 / 90.0† (0) | 19.2 / 21.2 (0) | 14.1 / 14.5 (0) | 10.3 / 12.0 (0) | 0.9 / 1.6 (0) | 100.0 / 100.0 (0) |
+| loguru | 50 | 36.6 / 46.4‡ (12) | 36.6 / 46.5‡ (12) | 36.6 / 46.5‡ (12) | 100.0 / 80.7† (0) | 87.9 / 70.4 (13) | 44.0 / 48.6 (7) | 96.4 / 88.8 (24) | 0.4 / 6.7 (0) | 100.0 / 100.0 (0) |
+| datasette | 52 | 77.6 / 62.3* (14) | 77.8 / 62.4* (15) | 77.1 / 61.2§ (11) | 100.0 / 78.9† (0) | 102.0 / 100.4 (31) | 81.3 / 67.2 (1) | 101.4 / 101.5 (52) | 3.8 / 5.6 (0) | 100.0 / 100.0 (0) |
+| sqlglot | 52 | 76.3 / 61.1* (15) | 76.6 / 61.4* (15) | 104.0 / 86.0§ (28) | 100.0 / 86.9† (0) | 75.6 / 58.7 (24) | 106.6 / 76.2 (31) | 102.7 / 99.2 (50) | 5.1 / 16.0 (0) | 100.0 / 100.0 (0) |
+| pylint | 50 | 50.2 / 47.2‡ (6) | 50.4 / 47.4‡ (6) | 55.2 / 51.7‡ (6) | 100.0 / 66.4† (0) | 45.7 / 41.4 (1) | 93.1 / 68.1 (10) | 101.5 / 95.5 (47) | 17.8 / 13.2 (0) | 100.0 / 100.0 (0) |
+| seaborn | 50 | 25.9 / 34.9‡ (3) | 26.0 / 35.0‡ (3) | 28.7 / 37.7‡ (4) | 100.0 / 65.8† (0) | 30.9 / 39.2 (2) | 31.4 / 41.1 (1) | 100.4 / 81.1 (36) | 13.9 / 18.9 (0) | 100.0 / 100.0 (0) |
+| sympy (stored rows, no v2.5.1 yet; not pooled) | 50 | 5.7 / 25.0* (5) | 5.9 / 25.1* (5) | 8.9 / 26.8§ (5) | 100.0 / 74.8† (0) | 6.4 / 22.9 (0) | 55.0 / 51.9 (9) | 100.5 / 100.5 (50) | - | 100.0 / 100.0 (0) |
+| sphinx | 50 | 24.9 / 44.9* (7) | 25.1 / 45.1* (7) | 48.5 / 61.4* (11) | 100.0 / 92.9† (0) | 22.0 / 41.9 (7) | 69.0 / 76.1 (19) | 102.1 / 100.1 (49) | 4.3 / 4.3 (0) | 100.0 / 100.0 (0) |
+| xarray | 50 | 27.6 / 40.8* (9) | 27.5 / 40.8* (10) | 31.3 / 43.8* (12) | 100.0 / 65.7*† (0) | 35.5 / 42.4* (9) | 40.8 / 49.2* (9) | 101.2 / 97.0* (48) | 3.2 / 9.2* (0) | 100.0 / 100.0 (0) |
+| dask | 50 | 28.2 / 43.9* (11) | 28.3 / 43.9* (11) | 31.1 / 45.2* (13) | 100.0 / 64.2*† (0) | 32.3 / 47.3* (6) | 68.8 / 58.3* (14) | 100.2 / 100.2* (50) | 1.5 / 4.5* (0) | 100.0 / 100.0 (0) |
+| sqlalchemy | 52 | 3.7 / 28.6* (10) | 3.8 / 28.7* (10) | 3.8 / 29.2* (10) | 100.0 / 72.4*† (0) | 43.8 / 54.5* (15) | 3.2 / 35.8* (5) | 100.3 / 92.3* (34) | 1.4 / 9.7* (0) | 100.0 / 100.0 (0) |
+| **pooled** | 558 | 25.9 / 42.0*‡ (96) | 25.9 / 42.1*‡ (98) | 41.4 / 52.8*‡§ (127) | 100.0 / 75.3*† (0) | 35.0 / 49.5* (108) | 43.4 / 50.1* (98) | 101.0 / 87.1* (436) | 2.8 / 8.7* (0) | 100.0 / 100.0 (0) |
 
-Pairs over 100% (pooled): S ValueRTS, warm 76 of 497; S ValueRTS, cold per change 76 of 497; S ValueRTS, cold incl. base 144 of 497; S ValueRTS traditional mode 0 of 497; S testmon 76 of 497; S NameRTS 89 of 481; S EkstaP 369 of 482; S TDAD 0 of 470; F ValueRTS, warm 84 of 497; F ValueRTS, cold per change 86 of 497; F ValueRTS, cold incl. base 151 of 497; F ValueRTS traditional mode 0 of 497; F testmon 95 of 497; F NameRTS 90 of 481; F EkstaP 379 of 482; F TDAD 0 of 470.
+Pairs over 100% (pooled): S ValueRTS, warm 88 of 558; S ValueRTS, cold per change 88 of 558; S ValueRTS, cold incl. base 116 of 558; S ValueRTS traditional mode 0 of 558; S testmon 86 of 558; S NameRTS 97 of 542; S EkstaP 425 of 543; S TDAD 0 of 538; F ValueRTS, warm 96 of 558; F ValueRTS, cold per change 98 of 558; F ValueRTS, cold incl. base 127 of 558; F ValueRTS traditional mode 0 of 558; F testmon 108 of 558; F NameRTS 98 of 542; F EkstaP 436 of 543; F TDAD 0 of 538.
 
 ## 1b. B1b
 
@@ -85,11 +85,11 @@ Pairs over 100% (pooled): S ValueRTS, warm 76 of 497; S ValueRTS, cold per chang
 | pallets__flask | 10 | 140.3 / 156.6* (5) | 140.3 / 156.6* (5) | 397.1 / 570.0* (5) | 87.9 / 85.0† (0) | 282.4 / 313.3 (9) | 259.2 / 355.9 (10) | 313.8 / 368.4 (10) | 15.3 / 14.4 (0) | 100.0 / 100.0 (0) |
 | pydata__xarray | 107 | 19.1 / 40.3* (23) | 19.1 / 40.2* (23) | 63.2 / 67.5* (43) | 100.0 / 58.3† (0) | 66.8 / 70.0 (37) | - | - | 6.1 / 8.5 (0) | 100.0 / 100.0 (0) |
 | pylint-dev__pylint | 40 | 104.3 / 91.2* (27) | 104.3 / 91.2* (27) | 221.1 / 171.6* (28) | 100.0 / 87.1† (0) | 84.4 / 61.0 (2) | 96.4 / 76.5 (2) | 102.6 / 103.1 (10) | 2.1 / 2.8 (0) | 100.0 / 100.0 (0) |
-| pytest-dev__pytest | 1 | 100.3 / 100.3* (1) | 100.3 / 100.3* (1) | 100.3 / 100.3* (1) | 100.0 / 100.0*† (0) | - | - | 82.0 / 82.0* (0) | 2.5 / 2.5* (0) | 100.0 / 100.0 (0) |
+| pytest-dev__pytest | 7 | 100.3 / 78.5* (4) | 100.3 / 78.5* (4) | 100.3 / 78.5* (4) | 100.0 / 78.1*† (0) | 68.1 / 56.6* (2) | - | 81.8 / 81.8* (0) | 1.9 / 2.1* (0) | 100.0 / 100.0 (0) |
 | sphinx-doc__sphinx | 85 | 36.7 / 47.0* (2) | 36.7 / 46.9* (2) | 58.1 / 61.2* (15) | 95.9 / 67.1† (0) | 53.2 / 62.6 (25) | 70.8 / 61.2 (3) | 102.3 / 102.4 (47) | 6.5 / 7.0 (0) | 100.0 / 100.0 (0) |
-| **pooled** | 264 | 35.1 / 52.2* (58) | 35.1 / 52.1* (58) | 70.8 / 95.7* (92) | 100.0 / 63.7*† (0) | 61.1 / 70.9 (73) | 70.3 / 86.2 (15) | 102.1 / 125.3* (72) | 5.0 / 6.8* (0) | 100.0 / 100.0 (0) |
+| **pooled** | 270 | 36.0 / 52.7* (61) | 36.0 / 52.6* (61) | 72.1 / 95.2* (95) | 100.0 / 64.0*† (0) | 61.2 / 70.6* (75) | 70.3 / 86.2 (15) | 102.0 / 122.6* (72) | 4.8 / 6.7* (0) | 100.0 / 100.0 (0) |
 
-Pairs over 100% (pooled): R ValueRTS, warm 58 of 264; R ValueRTS, cold per change 58 of 264; R ValueRTS, cold incl. base 92 of 264; R ValueRTS traditional mode 0 of 264; R testmon 73 of 262; R NameRTS 15 of 88; R EkstaP 72 of 89; R TDAD 0 of 264.
+Pairs over 100% (pooled): R ValueRTS, warm 61 of 270; R ValueRTS, cold per change 61 of 270; R ValueRTS, cold incl. base 95 of 270; R ValueRTS traditional mode 0 of 270; R testmon 75 of 268; R NameRTS 15 of 88; R EkstaP 72 of 95; R TDAD 0 of 270.
 
 ## 1c. held-out
 
@@ -97,17 +97,27 @@ Pairs over 100% (pooled): R ValueRTS, warm 58 of 264; R ValueRTS, cold per chang
 
 | Project | Rows | ValueRTS, warm | ValueRTS, cold per change | ValueRTS, cold incl. base | ValueRTS traditional mode | testmon | NameRTS | EkstaP | TDAD | run all |
 |---|---|---|---|---|---|---|---|---|---|---|
+| boto3 | 50 | 0.1 / 2.1* (1) | 0.1 / 2.1* (1) | 0.3 / 2.2* (1) | 100.0 / 98.0*† (0) | 93.4 / 89.9* (0) | 0.2 / 2.1* (0) | 100.2 / 98.2* (49) | 0.0 / 2.0* (0) | 100.0 / 100.0 (0) |
+| fsspec | 50 | 6.9 / 14.4* (0) | 6.7 / 14.3* (0) | 6.7 / 17.8* (0) | 6.3 / 32.9*† (0) | 3.4 / 11.4* (1) | 20.3 / 20.6* (0) | 101.7 / 84.2* (40) | 1.7 / 5.7* (0) | 100.0 / 100.0 (0) |
 | networkx | 50 | 0.7 / 4.2* (0) | 0.6 / 4.2* (0) | 0.9 / 6.7* (0) | 0.0 / 22.5*† (0) | 3.0 / 8.5* (2) | 5.4 / 7.4* (1) | 4.1 / 25.5* (11) | 0.3 / 1.0* (0) | 100.0 / 100.0 (0) |
-| **pooled** | 50 | 0.7 / 4.2* (0) | 0.6 / 4.2* (0) | 0.9 / 6.7* (0) | 0.0 / 22.5*† (0) | 3.0 / 8.5* (2) | 5.4 / 7.4* (1) | 4.1 / 25.5* (11) | 0.3 / 1.0* (0) | 100.0 / 100.0 (0) |
+| packaging | 50 | 24.3 / 61.8* (4) | 21.2 / 60.0* (4) | 29.6 / 72.2* (4) | 63.0 / 53.1*† (0) | 164.2 / 181.8* (30) | 39.3 / 48.3* (7) | 118.2 / 99.4* (39) | 9.4 / 8.7* (0) | 100.0 / 100.0 (0) |
+| s3transfer | 50 | 8.2 / 18.5* (1) | 8.2 / 18.5* (1) | 12.5 / 21.7* (1) | 100.0 / 78.1*† (0) | 1.8 / 18.1* (0) | 3.5 / 16.2* (0) | 102.8 / 82.8* (40) | 0.7 / 5.2* (0) | 100.0 / 100.0 (0) |
+| urllib3 | 50 | 2.2 / 22.1* (1) | 2.2 / 22.1* (1) | 4.3 / 23.1* (1) | 54.8 / 51.2*† (0) | 31.8 / 35.9* (0) | 34.0 / 35.7* (0) | 105.8 / 89.2* (38) | 1.9 / 3.2* (0) | 100.0 / 100.0 (0) |
+| **pooled** | 300 | 6.2 / 20.5* (7) | 6.0 / 20.2* (7) | 6.2 / 24.0* (7) | 100.0 / 56.0*† (0) | 17.8 / 57.6* (33) | 6.8 / 21.7* (8) | 101.8 / 79.8* (217) | 1.4 / 4.3* (0) | 100.0 / 100.0 (0) |
 
 ### held-out, scenario F
 
 | Project | Rows | ValueRTS, warm | ValueRTS, cold per change | ValueRTS, cold incl. base | ValueRTS traditional mode | testmon | NameRTS | EkstaP | TDAD | run all |
 |---|---|---|---|---|---|---|---|---|---|---|
+| boto3 | 50 | 0.1 / 2.1* (1) | 0.1 / 2.1* (1) | 0.3 / 2.3* (1) | 100.0 / 98.0*† (0) | 93.4 / 89.9* (0) | 0.2 / 2.1* (0) | 100.2 / 98.2* (49) | 0.0 / 2.0* (0) | 100.0 / 100.0 (0) |
+| fsspec | 50 | 8.9 / 16.9* (0) | 9.6 / 17.1* (0) | 15.9 / 20.6* (0) | 16.3 / 34.9*† (0) | 4.8 / 13.3* (1) | 19.5 / 21.2* (0) | 102.1 / 88.4* (42) | 3.9 / 7.8* (0) | 100.0 / 100.0 (0) |
 | networkx | 50 | 0.9 / 6.5* (1) | 0.8 / 6.7* (1) | 1.1 / 9.2* (1) | 0.0 / 24.7*† (0) | 3.0 / 10.8* (3) | 5.6 / 8.2* (1) | 4.7 / 28.0* (12) | 0.3 / 1.5* (0) | 100.0 / 100.0 (0) |
-| **pooled** | 50 | 0.9 / 6.5* (1) | 0.8 / 6.7* (1) | 1.1 / 9.2* (1) | 0.0 / 24.7*† (0) | 3.0 / 10.8* (3) | 5.6 / 8.2* (1) | 4.7 / 28.0* (12) | 0.3 / 1.5* (0) | 100.0 / 100.0 (0) |
+| packaging | 50 | 25.7 / 64.9* (5) | 28.8 / 66.5* (5) | 38.5 / 78.6* (6) | 100.0 / 55.1*† (0) | 168.4 / 187.1* (32) | 42.5 / 52.5* (8) | 118.8 / 101.7* (39) | 11.0 / 14.3* (0) | 100.0 / 100.0 (0) |
+| s3transfer | 50 | 9.9 / 20.2* (2) | 10.0 / 20.4* (2) | 13.0 / 23.6* (2) | 100.0 / 78.5*† (0) | 1.8 / 19.6* (1) | 3.5 / 16.8* (0) | 102.7 / 83.4* (40) | 0.7 / 9.1* (0) | 100.0 / 100.0 (0) |
+| urllib3 | 50 | 8.1 / 23.4* (1) | 8.0 / 23.3* (1) | 8.0 / 24.3* (1) | 55.3 / 52.2*† (0) | 33.6 / 38.3* (1) | 34.4 / 36.9* (0) | 106.4 / 91.7* (38) | 2.8 / 5.6* (0) | 100.0 / 100.0 (0) |
+| **pooled** | 300 | 6.9 / 22.3* (10) | 7.1 / 22.7* (10) | 7.5 / 26.4* (11) | 100.0 / 57.2*† (0) | 19.8 / 59.8* (38) | 7.4 / 22.9* (9) | 102.1 / 81.9* (220) | 1.8 / 6.7* (0) | 100.0 / 100.0 (0) |
 
-Pairs over 100% (pooled): S ValueRTS, warm 0 of 50; S ValueRTS, cold per change 0 of 50; S ValueRTS, cold incl. base 0 of 50; S ValueRTS traditional mode 0 of 50; S testmon 2 of 50; S NameRTS 1 of 50; S EkstaP 11 of 50; S TDAD 0 of 50; F ValueRTS, warm 1 of 50; F ValueRTS, cold per change 1 of 50; F ValueRTS, cold incl. base 1 of 50; F ValueRTS traditional mode 0 of 50; F testmon 3 of 50; F NameRTS 1 of 50; F EkstaP 12 of 50; F TDAD 0 of 50.
+Pairs over 100% (pooled): S ValueRTS, warm 7 of 300; S ValueRTS, cold per change 7 of 300; S ValueRTS, cold incl. base 7 of 300; S ValueRTS traditional mode 0 of 300; S testmon 33 of 300; S NameRTS 8 of 300; S EkstaP 217 of 299; S TDAD 0 of 300; F ValueRTS, warm 10 of 300; F ValueRTS, cold per change 10 of 300; F ValueRTS, cold incl. base 11 of 300; F ValueRTS traditional mode 0 of 300; F testmon 38 of 300; F NameRTS 9 of 300; F EkstaP 220 of 299; F TDAD 0 of 300.
 
 ## 2. ValueRTS's cold selection, split into its parts
 
@@ -143,20 +153,39 @@ Per-base part = cold - warm in the first scenario (S; B1b: R). F's cold - warm i
 | B1 | seaborn (side: 50 of 50 rows) | 6.19 | 1.22 | **5.0** | 1.08 | 1.19 | 0.01 |
 | B1 | sympy (side: 2 of 50 rows) | 17.03 | 4.57 | **13.06** | 4.68 | 4.58 | 0.02 |
 | B1 | sphinx (side: 28 of 50 rows) | 14.02 | 2.01 | **10.85** | 2.28 | 2.06 | 0.03 |
-| B1 | xarray | 22.66 | 2.11 | **20.8** | 2.02 | 2.24 | 0.02 |
-| B1 | dask | 1.56 | 1.54 | **0.04** | 2.07 | 2.0 | 0.03 |
-| B1 | sqlalchemy | 9.12 | 2.92 | **4.67** | 3.18 | 3.1 | 0.1 |
+| B1 | xarray (side: 18 of 50 rows) | 2.95 | 1.94 | **0.37** | 1.79 | 2.2 | 0.02 |
+| B1 | dask | 1.69 | 1.73 | **0.04** | 2.09 | 2.12 | 0.04 |
+| B1 | sqlalchemy (side: 21 of 52 rows) | 11.77 | 3.15 | **1.45** | 3.29 | 3.22 | 0.1 |
 | B1b | mwaskom__seaborn (side: 21 of 21 rows) (R) | 0.21 | 0.24 | **0.0** | - | - | - |
 | B1b | pallets__flask (side: 10 of 10 rows) (R) | 1.03 | 0.17 | **0.79** | - | - | - |
 | B1b | pydata__xarray (side: 107 of 107 rows) (R) | 1.01 | 0.99 | **0.03** | - | - | - |
 | B1b | pylint-dev__pylint (side: 40 of 40 rows) (R) | 43.31 | 1.89 | **41.36** | - | - | - |
-| B1b | pytest-dev__pytest (side: 1 of 1 rows) (R) | 0.4 | 0.39 | **0.01** | - | - | - |
+| B1b | pytest-dev__pytest (side: 7 of 7 rows) (R) | 0.4 | 0.39 | **0.0** | - | - | - |
 | B1b | sphinx-doc__sphinx (side: 85 of 85 rows) (R) | 0.55 | 0.61 | **0.21** | - | - | - |
+| held-out | boto3 (side: 28 of 50 rows) | 1.39 | 0.29 | **1.09** | 0.34 | 0.29 | 0.04 |
+| held-out | fsspec | 0.19 | 0.23 | **0.0** | 0.26 | 0.24 | 0.06 |
 | held-out | networkx | 0.42 | 0.31 | **0.12** | 0.34 | 0.39 | -0.02 |
+| held-out | packaging | 1.06 | 0.97 | **0.39** | 1.14 | 0.99 | 0.15 |
+| held-out | s3transfer | 1.69 | 0.47 | **1.19** | 0.54 | 0.49 | 0.05 |
+| held-out | urllib3 | 0.16 | 0.19 | **0.0** | 0.17 | 0.17 | 0.0 |
 
 ### From the gap run (main slice, scenario S): medians over each project's measured pairs, seconds
 
-Not measured yet (queued: `e2e_main.sh`).
+| Project | Pairs | Map load | Cold call | (a) base snapshot | (a) import pass | (a) base analyses | (b) changed snapshot | (c) rest | Warm call | warm (b) | warm (c) | Cold per change = cold - (a) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pvlib | 3 | 0.01 | 0.95 | 0.0 | 0.86 | 0.0 | 0.0 | 0.06 | 0.08 | 0.0 | 0.06 | 0.08 |
+| pygments | 3 | 0.04 | 11.12 | 7.02 | 0.0 | 1.32 | 0.86 | 1.93 | 2.8 | 0.86 | 1.92 | 2.8 |
+| loguru | 3 | 0.02 | 0.23 | 0.0 | 0.1 | 0.0 | 0.0 | 0.21 | 0.19 | 0.0 | 0.19 | 0.21 |
+| datasette | 3 | 0.26 | 6.94 | 3.86 | 0.76 | 0.48 | 0.81 | 0.97 | 1.74 | 0.81 | 0.88 | 1.8 |
+| sqlglot | 3 | 0.08 | 11.29 | 6.69 | 0.54 | 2.06 | 0.84 | 1.64 | 2.49 | 0.84 | 1.63 | 2.48 |
+| pylint | 3 | 0.31 | 5.43 | 3.02 | 0.35 | 1.06 | 0.37 | 0.64 | 0.85 | 0.37 | 0.45 | 1.03 |
+| seaborn | 3 | 0.07 | 9.45 | 5.59 | 1.12 | 0.37 | 1.16 | 1.06 | 2.08 | 1.16 | 0.9 | 2.24 |
+| sphinx | 3 | 0.67 | 1.65 | 0.0 | 0.0 | 0.0 | 0.0 | 0.99 | 1.46 | 0.0 | 0.83 | 1.65 |
+| xarray | 3 | 2.01 | 2.45 | 0.0 | 0.78 | 0.0 | 0.0 | 2.3 | 1.52 | 0.0 | 1.52 | 2.3 |
+| dask | 3 | 1.75 | 26.39 | 16.03 | 1.8 | 3.55 | 1.91 | 2.94 | 4.33 | 1.96 | 2.32 | 4.94 |
+| sqlalchemy | 3 | 7.45 | 13.69 | 9.38 | 0.85 | 0.0 | 1.14 | 4.5 | 2.53 | 1.14 | 2.52 | 4.51 |
+
+(b) includes keeping the clean snapshot; (c) is the call's time outside (a) and (b). In the warm call the base analyses are only read from `.dc-engine` (their time is in its (c)).
 
 ## 3. ValueRTS three ways: see the three ValueRTS columns of section 1
 
@@ -164,5 +193,23 @@ Warm, cold per change and cold incl. base are the first three columns of each ta
 
 ## 4. Real wall time against the call-phase ratio (gap run)
 
-Not measured yet: queued on the main slice (`~/proviso-logs/bin/e2e_main.sh`, after NameRTS's isolation work in the held-out step), 3 pairs per B1 project with v2.5.1 rows (sympy has none yet). It runs pytest on the whole suite and on each tool's selected tests, each timed from process start to exit.
+Scenario S, main slice. Real % = (selection time + wall time of pytest on the tool's selected tests, process start to exit) / wall time of pytest on the whole suite. Call-phase % = the stored ratio of section 1 for the same pairs. Medians over each project's measured pairs. ValueRTS's selection time: its cold call per change as measured; the other tools': their stored selection_s.
+
+| Project | Pairs | Whole suite: wall s | of which start-up + collection | set-up + teardown | call | ValueRTS, warm: real % / call-phase % | ValueRTS traditional mode: real % / call-phase % | testmon: real % / call-phase % | NameRTS: real % / call-phase % | EkstaP: real % / call-phase % | TDAD: real % / call-phase % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| pvlib | 3 | 35.24 | 1.29 | 2.41 | 30.35 | 3.7 / 0.4 | 3.4 / 0.2 | 9.4 / 5.0 | 6.3 / 3.2 | 102.2 / 101.7 | 3.5 / 0.3 |
+| pygments | 3 | 11.43 | 1.45 | 0.8 | 7.24 | 49.8 / 23.7 | 100.0 / 100.0 | 113.6 / 15.2 | 16.7 / 15.1 | 15.7 / 10.1 | 5.8 / 0.8 |
+| loguru | 3 | 70.82 | 0.65 | 0.54 | 67.78 | 5.6 / 6.5 | 100.0 / 100.0 | 80.4 / 95.8 | 1.7 / 1.4 | 79.8 / 94.9 | 0.6 / 0.1 |
+| datasette | 3 | 120.78 | 2.63 | 56.47 | 59.26 | 39.1 / 54.3 | 100.0 / 100.0 | 105.6 / 103.8 | 57.8 / 75.0 | 101.0 / 100.9 | 2.4 / 2.4 |
+| sqlglot | 3 | 58.87 | 1.14 | 1.39 | 55.34 | 57.4 / 84.2 | 100.0 / 100.0 | 103.3 / 71.2 | 73.0 / 105.7 | 103.4 / 105.0 | 42.9 / 64.7 |
+| pylint | 3 | 86.93 | 1.22 | 13.07 | 60.82 | 22.0 / 26.4 | 100.0 / 100.0 | 21.3 / 18.2 | 6.4 / 95.4 | 4.9 / 101.7 | 4.1 / 4.3 |
+| seaborn | 3 | 176.18 | 2.28 | 3.14 | 158.31 | 62.2 / 69.3 | 100.0 / 100.0 | 71.9 / 80.8 | 75.2 / 81.8 | 100.6 / 100.3 | 1.7 / 0.7 |
+| sphinx | 3 | 86.19 | 2.36 | 25.42 | 56.13 | 100.5 / 100.7 | 100.0 / 100.0 | 94.3 / 100.3 | 55.3 / 65.1 | 101.4 / 102.2 | 24.8 / - |
+| xarray | 3 | 449.18 | 7.21 | 117.4 | 312.44 | 28.9 / 31.9 | 100.0 / 100.0 | 86.3 / 95.9 | 100.9 / 100.7 | 100.3 / 100.4 | 1.7 / 1.0 |
+| dask | 3 | 732.36 | 6.43 | 77.22 | 590.95 | 59.3 / 70.3 | 100.0 / 100.0 | 90.8 / 98.0 | 79.6 / 84.6 | 100.2 / 100.2 | 1.1 / 0.5 |
+| sqlalchemy | 3 | 914.71 | 28.62 | 85.13 | 783.63 | 0.6 / 2.7 | 100.0 / 100.0 | 2.9 / 3.1 | 2.0 / - | 100.3 / - | 1.3 / 1.4 |
+
+ValueRTS three ways on the same pairs (real %, medians): dask: warm 59.2, per change 59.3, incl. base 62.2; datasette: warm 38.9, per change 39.1, incl. base 43.3; loguru: warm 5.5, per change 5.6, incl. base 6.5; pvlib: warm 3.7, per change 3.7, incl. base 6.2; pygments: warm 49.4, per change 49.8, incl. base 122.6; pylint: warm 21.7, per change 22.0, incl. base 22.4; seaborn: warm 62.1, per change 62.2, incl. base 66.3; sphinx: warm 100.2, per change 100.5, incl. base 100.5; sqlalchemy: warm 0.4, per change 0.6, incl. base 1.6; sqlglot: warm 57.4, per change 57.4, incl. base 72.1; xarray: warm 28.5, per change 28.9, incl. base 33.8.
+
+testmon: its selection_s is a `pytest --co --testmon` run (start-up and collection). Used as intended, testmon selects and runs in one pytest process, so that start-up and collection are paid once, not twice as here.
 
