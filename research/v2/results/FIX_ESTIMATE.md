@@ -294,7 +294,7 @@ Wall time:
 |---|---|---|
 | Second window | closed; its follow-ups done (FINISH_CHECK_TIME be82e1eb, MISS_CAUSES 80616429) | — |
 | B1 sympy ValueRTS-only redo (main slice) | 18 of 50 pairs | about 12-16 05:00Z |
-| sqlalchemy tool rerun (`sqlarerun1p`) | 4 pairs in 4 h (about 1 h each: NameRTS and EkstaP set-up) | about 12-17 19:00Z if it runs all 52 pairs |
+| sqlalchemy tool rerun (`sqlarerun1p`, ranks 0–14: 15 pairs) | 5 of 15 by 19:17Z, about 1 h each (NameRTS and EkstaP set-up) | about 12-16 05:30Z |
 | RQ2 ablation | done except sqlalchemy (unit killed at its 6 GB cap) | waits for a decision |
 | NameRTS isolation (`nrisom-xarray-1`) | waiting for 18 GB free | after the sympy redo or the sqlalchemy rerun frees memory |
 | **B1b sympy (v2.5.1, 25 instances)** | **did not run.** All 3 workers crashed at start on 12-15 13:12Z in `b1.skip_alarm` (`PL.WORK` is None: the path is reached only without `B1B_IDS`, which every earlier v2.5.1 B1b run set). The queue marked it done with 0 rows. | needs a harness fix, then about 10 h on the main slice |
@@ -302,9 +302,9 @@ Wall time:
 **Selection-only round.** Say the new version is tagged at T0.
 - The side-slice reruns can start at once, beside the sympy redo and the sqlalchemy rerun, and end about T0 + 10 h.
 - sympy selections go on the main slice once the sympy redo ends (from about 12-16 05:00Z): about 2.5 h.
-- sqlalchemy waits for the sqlalchemy rerun to end (about 12-17 19:00Z): +1 h. Then the reports: +2 h.
-- With T0 = 12-16 12:00Z, the round ends about **12-17 22:00Z**, and sqlalchemy sets that end. Without waiting for
-  sqlalchemy (reported as not rerun), it ends about 12-17 00:00Z.
+- sqlalchemy waits for the sqlalchemy rerun to end (about 12-16 05:30Z) and a quiet window: about 1 h. Then the
+  reports: +2 h.
+- With T0 = 12-16 12:00Z, the round ends about **12-17 00:00Z**, set by the side-slice reruns.
 - B1b sympy is better run once, on the new version, than on v2.5.1 and then again.
 - If the ablation is redone, add 12–15 h of side time, overlapping the above.
 
@@ -315,8 +315,8 @@ Wall time:
   - B1 sphinx: 50 pairs, 1.4 h;
   - B1b sphinx: 85 instances, 2.2 h;
   - B3 sphinx: 56 instances, about 1.3 h at 84 s per row.
-  - That is **≈ 5 h of recording on the main slice**. It can start after the sympy redo, so the round's end stays set
-    by sqlalchemy, if the recording fits before it. Recording with fresh builds will be slower than these stored
+  - That is **≈ 5 h of recording on the main slice**. It can start after the sympy redo, so it adds about 5 h on the main
+    slice beside the side-slice reruns. Recording with fresh builds will be slower than these stored
     times, by an amount not measured.
 - **Row 4 as a recorder fix** (sympy's cache cleared before each test) would mean recording every sympy map again:
   - B1: 50 maps, 9–17 h at v2.5.1 and v2.3 recording times;
