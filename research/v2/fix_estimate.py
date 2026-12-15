@@ -189,27 +189,35 @@ class Map:
     and its fixtures'), in recording order."""
 
     def __init__(self, path):
-        cov = json.load(open(path))
-        fx = cov.get("__fixtures__") or {}
-        fxf = {k: {tuple(x) for x in (v.get("funcs") or [])} for k, v in fx.items()}
-        self.order = [t for t in cov if not t.startswith("__")]
-        self.funcs, self.own = {}, {}
-        for t in self.order:
-            own = {tuple(x) for x in (cov[t].get("funcs") or [])}
-            allf = set(own)
-            for k in cov[t].get("fx") or []:
-                allf |= fxf.get(k, set())
-            self.own[t] = frozenset(own)
-            self.funcs[t] = frozenset(allf)
-        del cov
+        # (2026-12-16) the loaded map is queried as it is: a second per-test copy of its records passed 2 GB on sympy
+        self.cov = json.load(open(path))
+        self.fx = self.cov.get("__fixtures__") or {}
+        self.order = [t for t in self.cov if not t.startswith("__")]
         self.pos = {t: i for i, t in enumerate(self.order)}
 
+    def own_of(self, t):
+        e = self.cov.get(t)
+        return None if e is None or t.startswith("__") else {tuple(x) for x in (e.get("funcs") or [])}
+
+    def all_of(self, t):
+        e = self.cov.get(t)
+        if e is None or t.startswith("__"):
+            return None
+        out = {tuple(x) for x in (e.get("funcs") or [])}
+        for k in e.get("fx") or []:
+            out |= {tuple(x) for x in ((self.fx.get(k) or {}).get("funcs") or [])}
+        return out
+
     def ran_file(self, files):
-        return {t for t, fs in self.funcs.items() if any(f in files for f, _ in fs)}
+        fxhit = {k for k, v in self.fx.items() if any(x[0] in files for x in (v.get("funcs") or []))}
+        return {t for t in self.order if any(x[0] in files for x in (self.cov[t].get("funcs") or []))
+                or fxhit.intersection(self.cov[t].get("fx") or [])}
 
     def holders(self, keys, own_only=False):
-        d = self.own if own_only else self.funcs
-        return {t for t, fs in d.items() if fs & keys}
+        fxhit = set() if own_only else {k for k, v in self.fx.items()
+                                        if any(tuple(x) in keys for x in (v.get("funcs") or []))}
+        return {t for t in self.order if any(tuple(x) in keys for x in (self.cov[t].get("funcs") or []))
+                or fxhit.intersection(self.cov[t].get("fx") or [])}
 
 
 def universe(cov_tests, base, how):
@@ -458,7 +466,9 @@ def _b3_sympy_rows():
     return [r for r in rows if r["repo"] == "sympy__sympy" and r.get("status") == "ok" and r.get("reproduced")]
 
 
-def testmon_records(db):
+def testmon_records(db, gone):
+    """{test: {file: its recorded checksums that the change removes}} for every file the test's record holds, and
+    the tests' recording order. Only the changed blocks' checksums are kept (memory)."""
     import testmon_why as TW
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     rec = collections.defaultdict(dict)
@@ -466,7 +476,8 @@ def testmon_records(db):
     for tid, name, fn, blob in con.execute(
             "select te.id, te.test_name, fp.filename, fp.method_checksums from test_execution te join "
             "test_execution_file_fp x on x.test_execution_id = te.id join file_fp fp on fp.id = x.fingerprint_id"):
-        rec[name][fn] = set(TW.blob_to_checksums(blob))
+        g = gone.get(fn)
+        rec[name][fn] = (set(TW.blob_to_checksums(blob)) & set(g)) if g else set()
         order[name] = tid
     con.close()
     return rec, order
@@ -524,7 +535,7 @@ def sympy():
             per = []
             for t in mv[tool]:
                 tb = t.split("[", 1)[0]
-                e_own, e_any = mp.own.get(tb), mp.funcs.get(tb)
+                e_own, e_any = mp.own_of(tb), mp.all_of(tb)
                 tf = t.split("::", 1)[0]
                 if "::" not in t:
                     cause = "test file fails to import or collect (a file-level id)"
@@ -562,8 +573,8 @@ def sympy():
 def _testmon_case(r, missed, sel, base_txt, after, files, mp, kset):
     import b3_missdiag as MD
     db = os.path.join(W, "b3-sympy__sympy", "b3", r["instance"], "testmondata")
-    rec, order = testmon_records(db)
     gone = {f: gone_blocks(base_txt[f], after[f]) for f in files if not f.startswith("reproduce")}
+    rec, order = testmon_records(db, gone)
     tsel = set(sel.get("testmon") or []) | set(sel.get("testmon_always_added") or [])
     M = r["A"]["tools"]["testmon"]
     st = M.get("status") or {}
@@ -588,7 +599,7 @@ def _testmon_case(r, missed, sel, base_txt, after, files, mp, kset):
                 earlier = [h for h in holders if h.split("::", 1)[0] == tf and order.get(h, 0) < order.get(t, order.get(tb, 0))]
                 cause = ("not linked: an earlier test of the same file ran the changed code in the recording (cache)"
                          if earlier else "not linked: no test of its file ran the changed code before it")
-        e = mp.funcs.get(tb)
+        e = mp.all_of(tb)
         per.append({"test": t, "cause": cause, "in_testmon_db": fps is not None,
                     "testmon_files_recorded": len(fps or {}),
                     "valuerts_record_links": bool(e is not None and e & kset),
