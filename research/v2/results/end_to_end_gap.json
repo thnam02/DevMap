@@ -4,25 +4,542 @@
    "project": "pvlib",
    "id": "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02",
    "rank": 0,
-   "at": "2026-12-11T03:30:42Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:31:20Z",
+   "tools": {
+    "proviso": {
+     "selected": 143,
+     "stored_selected": 143,
+     "run": {
+      "rc": 1,
+      "wall_s": 2.58,
+      "tests": 143,
+      "call_s": 1.24,
+      "fixture_s": 0.1,
+      "startup_collect_s": 0.89,
+      "session_end_s": 0.32,
+      "wall_mono_s": 2.58,
+      "startup_collect_mono_s": 0.89,
+      "session_end_mono_s": 0.32
+     },
+     "sel_s": 1.53,
+     "real_pct": 11.3,
+     "callphase_pct": 7.7,
+     "real_pct_warm": 10.7,
+     "real_pct_incl_base": 25.0
+    },
+    "traditional": {
+     "selected": 1375,
+     "stored_selected": 1375,
+     "run": {
+      "rc": 1,
+      "wall_s": 36.49,
+      "tests": 1380,
+      "call_s": 31.17,
+      "fixture_s": 2.41,
+      "startup_collect_s": 1.73,
+      "session_end_s": 0.79,
+      "wall_mono_s": 36.49,
+      "startup_collect_mono_s": 1.73,
+      "session_end_mono_s": 0.79,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 158,
+     "stored_selected": 158,
+     "run": {
+      "rc": 1,
+      "wall_s": 2.57,
+      "tests": 158,
+      "call_s": 1.22,
+      "fixture_s": 0.1,
+      "startup_collect_s": 0.89,
+      "session_end_s": 0.32,
+      "wall_mono_s": 2.57,
+      "startup_collect_mono_s": 0.89,
+      "session_end_mono_s": 0.32
+     },
+     "sel_s": 1.69,
+     "real_pct": 11.7,
+     "callphase_pct": 8.1
+    },
+    "namerts": {
+     "selected": 159,
+     "stored_selected": 159,
+     "run": {
+      "rc": 1,
+      "wall_s": 2.57,
+      "tests": 159,
+      "call_s": 1.23,
+      "fixture_s": 0.1,
+      "startup_collect_s": 0.89,
+      "session_end_s": 0.32,
+      "wall_mono_s": 2.57,
+      "startup_collect_mono_s": 0.89,
+      "session_end_mono_s": 0.32
+     },
+     "sel_s": 1.04,
+     "real_pct": 9.9,
+     "callphase_pct": 6.6
+    },
+    "ekstap": {
+     "selected": 1375,
+     "stored_selected": 1375,
+     "run": {
+      "rc": 1,
+      "wall_s": 36.49,
+      "tests": 1380,
+      "call_s": 31.17,
+      "fixture_s": 2.41,
+      "startup_collect_s": 1.73,
+      "session_end_s": 0.79,
+      "wall_mono_s": 36.49,
+      "startup_collect_mono_s": 1.73,
+      "session_end_mono_s": 0.79,
+      "reused": "universe run"
+     },
+     "sel_s": 0.75,
+     "real_pct": 102.1,
+     "callphase_pct": 101.7
+    },
+    "tdad": {
+     "selected": 81,
+     "stored_selected": 81,
+     "run": {
+      "rc": 1,
+      "wall_s": 1.98,
+      "tests": 81,
+      "call_s": 0.7,
+      "fixture_s": 0.07,
+      "startup_collect_s": 0.88,
+      "session_end_s": 0.31,
+      "wall_mono_s": 1.98,
+      "startup_collect_mono_s": 0.88,
+      "session_end_mono_s": 0.31
+     },
+     "sel_s": 0.12,
+     "real_pct": 5.8,
+     "callphase_pct": 2.7
+    }
+   },
+   "vr": {
+    "cold_s": 6.54,
+    "warm_s": 1.32,
+    "cold_parts": {
+     "a_import_funcs": 0.863,
+     "a_base_snapshot": 3.881,
+     "b_snapshot": 0.802,
+     "a_base_analyses": 0.307,
+     "c_rest": 0.692
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.017,
+     "b_snapshot": 0.741,
+     "a_base_analyses": 0.002,
+     "c_rest": 0.542
+    },
+    "per_base_s": 5.01,
+    "per_change_s": 1.53,
+    "map_load_s": 0.01,
+    "reason": null,
+    "import_state_changed": 1,
+    "cold_mono_s": 6.54,
+    "warm_mono_s": 1.32,
+    "map_load_mono_s": 0.01,
+    "cold_parts_mono": {
+     "a_import_funcs": 0.863,
+     "a_base_snapshot": 3.881,
+     "b_snapshot": 0.802,
+     "a_base_analyses": 0.307,
+     "c_rest": 0.692
+    },
+    "warm_parts_mono": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.017,
+     "b_snapshot": 0.741,
+     "a_base_analyses": 0.002,
+     "c_rest": 0.542
+    },
+    "per_change_mono_s": 1.53
+   },
+   "universe": 1375,
+   "universe_stored": 1375,
+   "universe_s_stored": 44.87,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 36.49,
+    "tests": 1380,
+    "call_s": 31.17,
+    "fixture_s": 2.41,
+    "startup_collect_s": 1.73,
+    "session_end_s": 0.79,
+    "wall_mono_s": 36.49,
+    "startup_collect_mono_s": 1.73,
+    "session_end_mono_s": 0.79
+   }
   },
   "B1/pvlib/4b2580158725": {
    "project": "pvlib",
    "id": "4b25801587251e75f6d759adeba90e62df3ef732",
    "rank": 1,
-   "at": "2026-12-11T03:30:43Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:32:14Z",
+   "tools": {
+    "proviso": {
+     "selected": 5,
+     "stored_selected": 5,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.13,
+      "tests": 5,
+      "call_s": 0.01,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.8,
+      "session_end_s": 0.31,
+      "wall_mono_s": 1.13,
+      "startup_collect_mono_s": 0.8,
+      "session_end_mono_s": 0.31
+     },
+     "sel_s": 0.06,
+     "real_pct": 3.4,
+     "callphase_pct": 0.2,
+     "real_pct_warm": 3.3,
+     "real_pct_incl_base": 5.7
+    },
+    "traditional": {
+     "selected": 5,
+     "stored_selected": 5,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.13,
+      "tests": 5,
+      "call_s": 0.01,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.8,
+      "session_end_s": 0.31,
+      "wall_mono_s": 1.13,
+      "startup_collect_mono_s": 0.8,
+      "session_end_mono_s": 0.31,
+      "reused": "same set as another tool"
+     },
+     "sel_s": 0.0,
+     "real_pct": 3.2,
+     "callphase_pct": 0.0
+    },
+    "testmon": {
+     "selected": 13,
+     "stored_selected": 13,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.1,
+      "tests": 13,
+      "call_s": 0.01,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.79,
+      "session_end_s": 0.29,
+      "wall_mono_s": 1.1,
+      "startup_collect_mono_s": 0.79,
+      "session_end_mono_s": 0.29
+     },
+     "sel_s": 2.22,
+     "real_pct": 9.4,
+     "callphase_pct": 5.0
+    },
+    "namerts": {
+     "selected": 13,
+     "stored_selected": 13,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.1,
+      "tests": 13,
+      "call_s": 0.01,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.79,
+      "session_end_s": 0.29,
+      "wall_mono_s": 1.1,
+      "startup_collect_mono_s": 0.79,
+      "session_end_mono_s": 0.29,
+      "reused": "same set as another tool"
+     },
+     "sel_s": 1.11,
+     "real_pct": 6.3,
+     "callphase_pct": 2.5
+    },
+    "ekstap": {
+     "selected": 1372,
+     "stored_selected": 1372,
+     "run": {
+      "rc": 1,
+      "wall_s": 35.24,
+      "tests": 1377,
+      "call_s": 30.35,
+      "fixture_s": 2.36,
+      "startup_collect_s": 1.29,
+      "session_end_s": 0.83,
+      "wall_mono_s": 35.24,
+      "startup_collect_mono_s": 1.29,
+      "session_end_mono_s": 0.83,
+      "reused": "universe run"
+     },
+     "sel_s": 0.76,
+     "real_pct": 102.2,
+     "callphase_pct": 101.7
+    },
+    "tdad": {
+     "selected": 4,
+     "stored_selected": 4,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.09,
+      "tests": 4,
+      "call_s": 0.0,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.79,
+      "session_end_s": 0.29,
+      "wall_mono_s": 1.09,
+      "startup_collect_mono_s": 0.79,
+      "session_end_mono_s": 0.29
+     },
+     "sel_s": 0.11,
+     "real_pct": 3.4,
+     "callphase_pct": 0.2
+    }
+   },
+   "vr": {
+    "cold_s": 0.87,
+    "warm_s": 0.05,
+    "cold_parts": {
+     "a_import_funcs": 0.832,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.039
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.037
+    },
+    "per_base_s": 0.81,
+    "per_change_s": 0.06,
+    "map_load_s": 0.01,
+    "reason": null,
+    "import_state_changed": 0,
+    "cold_mono_s": 0.87,
+    "warm_mono_s": 0.05,
+    "map_load_mono_s": 0.01,
+    "cold_parts_mono": {
+     "a_import_funcs": 0.832,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.039
+    },
+    "warm_parts_mono": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.037
+    },
+    "per_change_mono_s": 0.06
+   },
+   "universe": 1372,
+   "universe_stored": 1372,
+   "universe_s_stored": 44.63,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 35.24,
+    "tests": 1377,
+    "call_s": 30.35,
+    "fixture_s": 2.36,
+    "startup_collect_s": 1.29,
+    "session_end_s": 0.83,
+    "wall_mono_s": 35.24,
+    "startup_collect_mono_s": 1.29,
+    "session_end_mono_s": 0.83
+   }
   },
   "B1/pvlib/40a213b74174": {
    "project": "pvlib",
    "id": "40a213b7417400e6c974c17115636d1a0312dbfd",
    "rank": 2,
-   "at": "2026-12-11T03:30:44Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ~~~~~~~~~~^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:32:54Z",
+   "tools": {
+    "proviso": {
+     "selected": 1,
+     "stored_selected": 1,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.21,
+      "tests": 1,
+      "call_s": 0.06,
+      "fixture_s": 0.01,
+      "startup_collect_s": 0.85,
+      "session_end_s": 0.3,
+      "wall_mono_s": 1.21,
+      "startup_collect_mono_s": 0.85,
+      "session_end_mono_s": 0.3
+     },
+     "sel_s": 0.08,
+     "real_pct": 3.7,
+     "callphase_pct": 0.4,
+     "real_pct_warm": 3.7,
+     "real_pct_incl_base": 6.2
+    },
+    "traditional": {
+     "selected": 1,
+     "stored_selected": 1,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.21,
+      "tests": 1,
+      "call_s": 0.06,
+      "fixture_s": 0.01,
+      "startup_collect_s": 0.85,
+      "session_end_s": 0.3,
+      "wall_mono_s": 1.21,
+      "startup_collect_mono_s": 0.85,
+      "session_end_mono_s": 0.3,
+      "reused": "same set as another tool"
+     },
+     "sel_s": 0.0,
+     "real_pct": 3.4,
+     "callphase_pct": 0.2
+    },
+    "testmon": {
+     "selected": 1,
+     "stored_selected": 1,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.21,
+      "tests": 1,
+      "call_s": 0.06,
+      "fixture_s": 0.01,
+      "startup_collect_s": 0.85,
+      "session_end_s": 0.3,
+      "wall_mono_s": 1.21,
+      "startup_collect_mono_s": 0.85,
+      "session_end_mono_s": 0.3,
+      "reused": "same set as another tool"
+     },
+     "sel_s": 1.84,
+     "real_pct": 8.7,
+     "callphase_pct": 4.3
+    },
+    "namerts": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 1.45,
+     "real_pct": 4.1,
+     "callphase_pct": 3.2
+    },
+    "ekstap": {
+     "selected": 1374,
+     "stored_selected": 1374,
+     "run": {
+      "rc": 1,
+      "wall_s": 35.11,
+      "tests": 1379,
+      "call_s": 30.17,
+      "fixture_s": 2.48,
+      "startup_collect_s": 1.29,
+      "session_end_s": 0.77,
+      "wall_mono_s": 35.11,
+      "startup_collect_mono_s": 1.29,
+      "session_end_mono_s": 0.77,
+      "reused": "universe run"
+     },
+     "sel_s": 0.84,
+     "real_pct": 102.4,
+     "callphase_pct": 101.9
+    },
+    "tdad": {
+     "selected": 8,
+     "stored_selected": 8,
+     "run": {
+      "rc": 0,
+      "wall_s": 1.12,
+      "tests": 8,
+      "call_s": 0.02,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.82,
+      "session_end_s": 0.28,
+      "wall_mono_s": 1.12,
+      "startup_collect_mono_s": 0.82,
+      "session_end_mono_s": 0.28
+     },
+     "sel_s": 0.12,
+     "real_pct": 3.5,
+     "callphase_pct": 0.3
+    }
+   },
+   "vr": {
+    "cold_s": 0.95,
+    "warm_s": 0.08,
+    "cold_parts": {
+     "a_import_funcs": 0.885,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.061
+    },
+    "warm_parts": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.057
+    },
+    "per_base_s": 0.87,
+    "per_change_s": 0.08,
+    "map_load_s": 0.01,
+    "reason": null,
+    "import_state_changed": 0,
+    "cold_mono_s": 0.95,
+    "warm_mono_s": 0.08,
+    "map_load_mono_s": 0.01,
+    "cold_parts_mono": {
+     "a_import_funcs": 0.885,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.061
+    },
+    "warm_parts_mono": {
+     "a_import_funcs": 0.018,
+     "a_base_snapshot": 0.0,
+     "a_base_analyses": 0.0,
+     "b_snapshot": 0.0,
+     "c_rest": 0.057
+    },
+    "per_change_mono_s": 0.08
+   },
+   "universe": 1374,
+   "universe_stored": 1374,
+   "universe_s_stored": 45.16,
+   "universe_run": {
+    "rc": 1,
+    "wall_s": 35.11,
+    "tests": 1379,
+    "call_s": 30.17,
+    "fixture_s": 2.48,
+    "startup_collect_s": 1.29,
+    "session_end_s": 0.77,
+    "wall_mono_s": 35.11,
+    "startup_collect_mono_s": 1.29,
+    "session_end_mono_s": 0.77
+   }
   },
   "B1/pygments/a43b45dcf081": {
    "project": "pygments",
