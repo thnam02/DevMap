@@ -239,7 +239,10 @@ def within(sel, U):
 
 
 def caught(m, S, S_base, S_files):
-    if m in S or m.split("[", 1)[0] in S_base:
+    """The visible rule (visible.py, visible/2026-12-03) for a ValueRTS-family selection: a test id is caught only when
+    selected itself; a file-level id (a test file that fails to import or collect) when any test of the file is
+    selected. (2026-12-16: a selected parameter variant no longer counts for another; S_base is unused.)"""
+    if m in S:
         return True
     return "::" not in m and m in S_files
 
