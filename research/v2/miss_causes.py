@@ -116,12 +116,19 @@ def valuerts(tree, cov):
 def _pytest(tree, args, xml=None, timeout=1800):
     cmd = [PL.PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "-q", "--continue-on-collection-errors",
            *PL.CFG.get("pytest_args", [])] + ([f"--junitxml={xml}", "-o", "junit_family=xunit2"] if xml else []) + args
-    try:
-        r = subprocess.run(cmd, cwd=tree, env=PL.env(tree), capture_output=True, text=True, timeout=timeout,
+    try:   # (user, 2026-12-14) the plugin folder on the path, as every test run has it (sympy's -p noslow)
+        r = subprocess.run(cmd, cwd=tree, env=PL.env(tree, [PL.PLUG]), capture_output=True, text=True, timeout=timeout,
                            preexec_fn=PL._limit_memory if PL.mem_limit_gb() > 0 else None)
-        return r.returncode, (r.stdout or "") + (r.stderr or "")
     except subprocess.TimeoutExpired:
         return None, f"timed out after {timeout} s"
+    text = (r.stdout or "") + (r.stderr or "")
+    # (user, 2026-12-14) pytest that ends before collecting (a start-up, plugin, usage or internal error) raises: it is
+    # never read as a file that fails to collect or a test not in the report. pytest's last line says "... in N.NNs".
+    if r.returncode in (3, 4) or not re.search(
+            r"(no tests ran|collected|passed|failed|errors?|skipped|deselected|xfailed|xpassed|warnings?)[^\n]* in [\d.]+s", text):
+        last = next((l_.strip() for l_ in reversed(text.splitlines()) if l_.strip()), "(no output)")
+        raise RuntimeError(f"pytest ended before collecting (exit {r.returncode}): {last[:300]}")
+    return r.returncode, text
 
 
 def _junit(path):
