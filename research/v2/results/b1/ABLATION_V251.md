@@ -1,6 +1,6 @@
 # RQ2 ablation on v2.5.1 (proviso-v2.5.1, frozen)
 
-Written 2026-12-02 21:57Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
+Written 2026-12-15 17:19Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
 
 For sphinx, xarray, dask and sqlalchemy (run in full on v2.5.1) the `volatile off` row against `all on` is the comparison that shows what the run-varying mechanism does on real commits.
 
@@ -169,7 +169,7 @@ Volatile off against all on: 0 of 100 scenario-pairs select differently.
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-Not run yet (no v2.5.1 rows yet).
+Not run yet (11 v2.5.1 rows).
 
 ## sphinx
 
@@ -198,13 +198,30 @@ Volatile off against all on: 82 of 100 scenario-pairs select differently (median
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-Not run yet (no v2.5.1 rows yet).
+50 of 50 pairs; maps: the pair's own map (run in full on v2.5.1) 50. All on reproduces the row's ValueRTS selection in 100 of 100 scenario-pairs.
+
+| Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) | Missed, order-dependent tests excluded |
+|---|---|---|---|---|---|---|---|
+| all on | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+| import-time snapshot | 12.3 | 33.7 | 13.9 | 33.8 | 9 / 10 | 0 / 0 | 0 / 0 |
+| per-test file records | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+| name index (callers, bindings) | 10.7 | 31.3 | 13.4 | 32.1 | 13 / 14 | 0 / 0 | 0 / 0 |
+| fallbacks (config, data, syntax, new files) | 9.6 | 23.5 | 13.0 | 31.1 | 10 / 11 | 0 / 0 | 0 / 0 |
+| fixture attribution (map emulated) | 4.5 | 13.3 | 11.4 | 21.0 | 5 / 6 | 0 / 0 | 0 / 0 |
+| traditional rule (PROVISO_MODE=traditional) | 100.0 | 100.0 | 100.0 | 100.0 | 31 / 31 | 0 / 0 | 0 / 0 |
+| test-side imports (v2.5) | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+| class names a test names (v2.5) | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+| test helper's own names (v2.5.1) | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+| run-varying values (v2.5) | 11.0 | 33.4 | 13.2 | 33.9 | 9 / 10 | 0 / 0 | 0 / 0 |
+| docstrings made at import (v2.5) | 8.1 | 15.8 | 12.9 | 26.3 | 9 / 10 | 0 / 0 | 0 / 0 |
+
+Volatile off against all on: 43 of 100 scenario-pairs select differently (median +141 tests where they differ).
 
 ## dask
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-49 of 49 pairs; maps: the pair's own map (run in full on v2.5.1) 49. All on reproduces the row's ValueRTS selection in 98 of 98 scenario-pairs.
+49 of 50 pairs; maps: the pair's own map (run in full on v2.5.1) 49. All on reproduces the row's ValueRTS selection in 98 of 98 scenario-pairs.
 
 | Variant (off) | S % tests | S % time | F % tests | F % time | Full suite (S / F) | Missed (pairs / tests) | Missed, order-dependent tests excluded |
 |---|---|---|---|---|---|---|---|
@@ -227,7 +244,7 @@ Volatile off against all on: 34 of 98 scenario-pairs select differently (median 
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-Not run yet (no v2.5.1 rows yet).
+Not run yet (52 v2.5.1 rows).
 
 ## Worker recording (mprecord): not switchable offline
 
