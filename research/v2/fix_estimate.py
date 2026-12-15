@@ -118,6 +118,9 @@ def apply_patch(before, patch):
                 os.makedirs(os.path.dirname(os.path.join(tmp, f)) or tmp, exist_ok=True)
                 with open(os.path.join(tmp, f), "w", errors="surrogateescape") as fh:
                     fh.write(txt)
+        # as b3.apply_forward: a patch without a final newline gets one (git apply reads it as corrupt otherwise)
+        if not patch.endswith("\n"):
+            patch += "\n"
         ap = subprocess.run(["git", "-C", tmp, "apply", "--include=*.py", "--include=**/*.py", "-"],
                             input=patch.encode(), capture_output=True)
         if ap.returncode:
@@ -516,7 +519,12 @@ def sympy():
         _, agent = MD.agent_patch(r, x, c, lambda p_: MD.git_show(r, p_))
         files = [f for f in patch_py_files(agent)]
         base_txt = {f: MD.git_show(r, f) for f in files}
-        after = apply_patch(base_txt, agent)
+        try:
+            after = apply_patch(base_txt, agent)
+        except RuntimeError as e:  # recorded, not guessed
+            out.setdefault("not_diagnosed", []).append({"id": r["id"], "why": str(e)[:300],
+                                                        "tools": sorted(t for t, v in mv.items() if v)})
+            continue
         keys = {}
         kind_of = {}
         for f in files:
