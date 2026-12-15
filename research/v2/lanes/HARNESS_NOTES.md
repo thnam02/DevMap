@@ -411,3 +411,18 @@ The second window waits at most 45 min for this, then is thawed.
 - Per the user's rule ("if it would need more than 2 GB, leave it waiting"), mc-sympy is listed in overnight/mc_side.over2g. mc_side.sh (cfc3bab3) does not release it, so miss_causes_run.sh's mc-sympy waits for the ablation as before. While it waits, the loop's later steps (B1b) wait behind it.
 
 **Not yet decided by the user:** the 3 B1b pytest records written 2026-12-14 12:22Z (pytest-11148, 11178, 8428) stopped at start-up in miss_causes' own tree (`_pytest._version` missing; b1b.keep_generated is not applied there). They are in MISS_CAUSES.md 0fee5448 and later.
+
+## 2026-12-15: mc_side released a unit that needs 6 GB; FCT commit step; the two MISS_CAUSES jobs wait for the user
+
+**mc_side released mc-sqlalchemy by mistake.** From 2026-12-14 14:18Z, mc_side.sh released miss_causes_run.sh's 2G mc-sqlalchemy unit 9 times. It was killed at 2 GB each time; it loads an ~800 MB map, which is known since 11 Dec to need 6 GB.
+- Each kill was inside its own cgroup and lost only its own work.
+- None happened while the second window was measuring: the 06:23Z run was held at sidegate by side.hold until 13:12Z.
+- The pair it kept trying (f1693787ad, v2.5.1) was written at 13:17Z by after_window_side.sh's one-off 6G run (MISS_CAUSES.md 140e919d).
+- Fix: at 16:30Z mc-sqlalchemy was added to overnight/mc_side.over2g, so it waits for the ablation as before.
+
+**FINISH_CHECK_TIME after the window.** fct_after_window.sh stopped at 13:18Z: its commit helper had no `git add`, so the kept earlier file (new) could not commit. Fixed in 1e9a8d2f; restarted 16:33Z in tmux fctwait.
+
+**The two MISS_CAUSES jobs approved 2026-12-15** (the 2 B1 sympy records at 4 GB; the 3 B1b pytest records with pytest's generated _version.py) were to run after the window and before the v2.5.1 ablation.
+- The ablation started at 13:17:18Z, 5 minutes after the window closed, before the approval.
+- It holds side.lock for a whole project: xarray, then sqlalchemy, then dask.
+- So neither job has run; the order is for the user to choose.
