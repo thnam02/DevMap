@@ -393,3 +393,21 @@ On 11 Dec (mc_bypass.sh) this was done for sqlalchemy only; it is now general.
 4. MISS_CAUSES.md is written and committed.
 
 The second window waits at most 45 min for this, then is thawed.
+
+## 2026-12-15: B3 reruns done; MISS_CAUSES sympy over 2 GB
+
+**B3 reruns:** all 18 have new rows, each ok and reproduced (05:02Z); report.md 5814c1dc; outcome in results/b3/COLLECT_CHECK_FIX.md 31799af8.
+- B3 is now 443 ok, 0 harness, 374 reproduced (before: 425 / 18 / 356).
+- The second window was released at 05:09:17Z.
+- Before the reruns, the job's first run (2026-12-14 16:38Z) stopped at the selftest gate on two of its own bugs, with no row touched:
+  - Fixes 2 and 3 went to a stray ~/proviso-dev/b3.py: a relative path after gc's cd. Since removed; step 1 now uses absolute paths and checks each commit (b217372d).
+  - The selftest lacked b3's step timer and looked cases up under the run's limit (c9d60b5c, cf7541aa).
+- The three b3.py commits are a39b3fbc, c8a67076 and 73b6cd53.
+
+**MISS_CAUSES:** miss_causes.py fix 320d8374, also copied into the v2.5 and v2.5.1 checkouts. The 3 B1 sympy records were superseded.
+- Unit mc-sympy, at the 2 GB side limit, wrote 4a092029634b, now a real ImportError in test_qs.py at the pair's changed state.
+- It was then killed by the OOM killer at 2 GB (05:08:38Z) before 8fcd3ac17435 and d5d4d8e4ddf2.
+- MISS_CAUSES.md 40db2e02 has 28 B1 pairs.
+- Per the user's rule ("if it would need more than 2 GB, leave it waiting"), mc-sympy is listed in overnight/mc_side.over2g. mc_side.sh (cfc3bab3) does not release it, so miss_causes_run.sh's mc-sympy waits for the ablation as before. While it waits, the loop's later steps (B1b) wait behind it.
+
+**Not yet decided by the user:** the 3 B1b pytest records written 2026-12-14 12:22Z (pytest-11148, 11178, 8428) stopped at start-up in miss_causes' own tree (`_pytest._version` missing; b1b.keep_generated is not applied there). They are in MISS_CAUSES.md 0fee5448 and later.
