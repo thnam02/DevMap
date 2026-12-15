@@ -686,7 +686,12 @@ def summary():
                "recomputed_equals_stored": sum(1 for x in sim if x["recomputed"]["selected"] == x["stored"]["selected"]
                                                and x["recomputed"]["universe"] == x["stored"]["universe"]),
                "incomplete_before": sum(1 for x in cnt if x["before"]["incomplete"]), "rules": {}}
-        for rule in ("R2", "R4", "R6", "all"):
+        for x in cnt:
+            # (2026-12-16) the selection-only round without the sphinx rule: R2 and R4 together. R6 applies to sphinx rows
+            # only and R4 to sympy rows only, so it is R2 on a sphinx row and the union of the rules elsewhere.
+            if "all" in x:
+                x["no_R6"] = x["R2"] if "R6" in x else x["all"]
+        for rule in ("R2", "R4", "R6", "no_R6", "all"):
             on = [x for x in cnt if rule in x]
             if not on:
                 continue
