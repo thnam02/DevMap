@@ -446,3 +446,9 @@ The second window waits at most 45 min for this, then is thawed.
 - Version: the one part that varies is taken from what testmon recorded in each instance's B1b run (testmondata, table environment: pytest 8.0.dev47+g9bd491bca, 8.0.dev83+g9fccea1b7, 8.0.dev6+gea9b53366). It is checked against `git describe` of that commit; the job raises if they differ.
 - The old records are kept in swe/misscause/superseded.jsonl, with their files in superseded-files/.
 - A start-up error still raises in miss_causes._pytest (320d8374). mc_gap.sh then sets the record aside, alerts and stops, without regenerating MISS_CAUSES.md.
+
+**Outcome (2026-12-15 17:20Z).**
+- mc-sympy got the side lock when the ablation's xarray part ended, and wrote B1 sympy 8fcd3ac17435 at 4G at 17:20:32Z. mc_gap.sh came next and redid the 3 B1b pytest records (17:20:49 to 17:20:55Z). Then the ablation's sqlalchemy part took the lock.
+- mc_gap.sh set aside pytest-11178 and stopped without regenerating, because of a false positive in its own check. The check looked for the text `_pytest._version` anywhere in the record, and it matched a test id in ValueRTS's selection, `testing/test_meta.py::test_no_warnings[_pytest._version]`.
+- The record itself is sound: no error, the version file was placed (8.0.0.dev83+g9fccea1b7), its file collected, and the missed test failed on its assertion. It was put back by hand after that check.
+- MISS_CAUSES.md was then regenerated: 80616429, "B1 pairs: 31": the 30 earlier pairs and the sqlalchemy pair of the 11 Dec one-off run.
