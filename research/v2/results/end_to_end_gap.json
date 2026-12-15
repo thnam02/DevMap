@@ -28,25 +28,512 @@
    "project": "pygments",
    "id": "a43b45dcf081b6010c6ab4428f149f7f6d2499c4",
    "rank": 0,
-   "at": "2026-12-11T03:30:46Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:28:45Z",
+   "tools": {
+    "proviso": {
+     "selected": 3,
+     "stored_selected": 3,
+     "run": {
+      "rc": 1,
+      "wall_s": 0.45,
+      "tests": 6,
+      "call_s": 0.01,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.32,
+      "session_end_s": 0.11,
+      "wall_mono_s": 0.45,
+      "startup_collect_mono_s": 0.32,
+      "session_end_mono_s": 0.11
+     },
+     "sel_s": 1.2,
+     "real_pct": 13.7,
+     "callphase_pct": 9.7,
+     "real_pct_warm": 11.6,
+     "real_pct_incl_base": 71.0
+    },
+    "traditional": {
+     "selected": 5339,
+     "stored_selected": 5339,
+     "run": {
+      "rc": 0,
+      "wall_s": 12.03,
+      "tests": 5339,
+      "call_s": 7.35,
+      "fixture_s": 0.79,
+      "startup_collect_s": 2.08,
+      "session_end_s": 0.52,
+      "wall_mono_s": 12.03,
+      "startup_collect_mono_s": 2.08,
+      "session_end_mono_s": 0.52,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 5339,
+     "stored_selected": 65,
+     "run": {
+      "rc": 0,
+      "wall_s": 12.03,
+      "tests": 5339,
+      "call_s": 7.35,
+      "fixture_s": 0.79,
+      "startup_collect_s": 2.08,
+      "session_end_s": 0.52,
+      "wall_mono_s": 12.03,
+      "startup_collect_mono_s": 2.08,
+      "session_end_mono_s": 0.52,
+      "reused": "universe run"
+     },
+     "sel_s": 0.32,
+     "real_pct": 102.7,
+     "callphase_pct": 7.3
+    },
+    "namerts": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 2.01,
+     "real_pct": 16.7,
+     "callphase_pct": 16.3
+    },
+    "ekstap": {
+     "selected": 3831,
+     "stored_selected": 3831,
+     "run": {
+      "rc": 0,
+      "wall_s": 7.28,
+      "tests": 3831,
+      "call_s": 3.98,
+      "fixture_s": 0.64,
+      "startup_collect_s": 1.54,
+      "session_end_s": 0.4,
+      "wall_mono_s": 7.28,
+      "startup_collect_mono_s": 1.54,
+      "session_end_mono_s": 0.4
+     },
+     "sel_s": 1.22,
+     "real_pct": 70.7,
+     "callphase_pct": 42.3
+    },
+    "tdad": {
+     "selected": 2496,
+     "stored_selected": 2496,
+     "run": {
+      "rc": 0,
+      "wall_s": 4.94,
+      "tests": 2496,
+      "call_s": 2.58,
+      "fixture_s": 0.39,
+      "startup_collect_s": 1.17,
+      "session_end_s": 0.32,
+      "wall_mono_s": 4.94,
+      "startup_collect_mono_s": 1.17,
+      "session_end_mono_s": 0.32
+     },
+     "sel_s": 0.08,
+     "real_pct": 41.7,
+     "callphase_pct": 14.2
+    }
+   },
+   "vr": {
+    "cold_s": 8.09,
+    "warm_s": 0.95,
+    "cold_parts": {
+     "a_base_snapshot": 6.897,
+     "b_snapshot": 1.133,
+     "a_import_funcs": 0.0,
+     "a_base_analyses": 0.0,
+     "c_rest": 0.059
+    },
+    "warm_parts": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.878,
+     "a_import_funcs": 0.0,
+     "a_base_analyses": 0.0,
+     "c_rest": 0.055
+    },
+    "per_base_s": 6.88,
+    "per_change_s": 1.2,
+    "map_load_s": 0.05,
+    "reason": null,
+    "import_state_changed": 0,
+    "cold_mono_s": 8.09,
+    "warm_mono_s": 0.95,
+    "map_load_mono_s": 0.05,
+    "cold_parts_mono": {
+     "a_base_snapshot": 6.897,
+     "b_snapshot": 1.133,
+     "a_import_funcs": 0.0,
+     "a_base_analyses": 0.0,
+     "c_rest": 0.059
+    },
+    "warm_parts_mono": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.878,
+     "a_import_funcs": 0.0,
+     "a_base_analyses": 0.0,
+     "c_rest": 0.055
+    },
+    "per_change_mono_s": 1.2
+   },
+   "universe": 5339,
+   "universe_stored": 5339,
+   "universe_s_stored": 12.32,
+   "universe_run": {
+    "rc": 0,
+    "wall_s": 12.03,
+    "tests": 5339,
+    "call_s": 7.35,
+    "fixture_s": 0.79,
+    "startup_collect_s": 2.08,
+    "session_end_s": 0.52,
+    "wall_mono_s": 12.03,
+    "startup_collect_mono_s": 2.08,
+    "session_end_mono_s": 0.52
+   }
   },
   "B1/pygments/d8f14cb39502": {
    "project": "pygments",
    "id": "d8f14cb395026abb288db38839f57499cba695e0",
    "rank": 1,
-   "at": "2026-12-11T03:30:47Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:29:39Z",
+   "tools": {
+    "proviso": {
+     "selected": 7,
+     "stored_selected": 7,
+     "run": {
+      "rc": 1,
+      "wall_s": 2.78,
+      "tests": 10,
+      "call_s": 1.89,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.64,
+      "session_end_s": 0.25,
+      "wall_mono_s": 2.78,
+      "startup_collect_mono_s": 0.64,
+      "session_end_mono_s": 0.25
+     },
+     "sel_s": 2.9,
+     "real_pct": 50.3,
+     "callphase_pct": 24.5,
+     "real_pct_warm": 49.4,
+     "real_pct_incl_base": 124.1
+    },
+    "traditional": {
+     "selected": 5339,
+     "stored_selected": 5339,
+     "run": {
+      "rc": 0,
+      "wall_s": 11.29,
+      "tests": 5339,
+      "call_s": 7.23,
+      "fixture_s": 0.8,
+      "startup_collect_s": 1.43,
+      "session_end_s": 0.52,
+      "wall_mono_s": 11.29,
+      "startup_collect_mono_s": 1.43,
+      "session_end_mono_s": 0.52,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 5339,
+     "stored_selected": 33,
+     "run": {
+      "rc": 0,
+      "wall_s": 11.29,
+      "tests": 5339,
+      "call_s": 7.23,
+      "fixture_s": 0.8,
+      "startup_collect_s": 1.43,
+      "session_end_s": 0.52,
+      "wall_mono_s": 11.29,
+      "startup_collect_mono_s": 1.43,
+      "session_end_mono_s": 0.52,
+      "reused": "universe run"
+     },
+     "sel_s": 1.53,
+     "real_pct": 113.6,
+     "callphase_pct": 15.2
+    },
+    "namerts": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 1.89,
+     "real_pct": 16.7,
+     "callphase_pct": 15.1
+    },
+    "ekstap": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 1.26,
+     "real_pct": 11.2,
+     "callphase_pct": 10.0
+    },
+    "tdad": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 0.07,
+     "real_pct": 0.6,
+     "callphase_pct": 0.6
+    }
+   },
+   "vr": {
+    "cold_s": 11.23,
+    "warm_s": 2.8,
+    "cold_parts": {
+     "a_base_snapshot": 7.028,
+     "b_snapshot": 0.864,
+     "a_base_analyses": 1.319,
+     "a_import_funcs": 0.0,
+     "c_rest": 2.015
+    },
+    "warm_parts": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.86,
+     "a_base_analyses": 0.008,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.916
+    },
+    "per_base_s": 8.33,
+    "per_change_s": 2.9,
+    "map_load_s": 0.04,
+    "reason": null,
+    "import_state_changed": 1,
+    "cold_mono_s": 11.23,
+    "warm_mono_s": 2.8,
+    "map_load_mono_s": 0.04,
+    "cold_parts_mono": {
+     "a_base_snapshot": 7.028,
+     "b_snapshot": 0.864,
+     "a_base_analyses": 1.319,
+     "a_import_funcs": 0.0,
+     "c_rest": 2.015
+    },
+    "warm_parts_mono": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.86,
+     "a_base_analyses": 0.008,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.916
+    },
+    "per_change_mono_s": 2.9
+   },
+   "universe": 5339,
+   "universe_stored": 5339,
+   "universe_s_stored": 12.55,
+   "universe_run": {
+    "rc": 0,
+    "wall_s": 11.29,
+    "tests": 5339,
+    "call_s": 7.23,
+    "fixture_s": 0.8,
+    "startup_collect_s": 1.43,
+    "session_end_s": 0.52,
+    "wall_mono_s": 11.29,
+    "startup_collect_mono_s": 1.43,
+    "session_end_mono_s": 0.52
+   }
   },
   "B1/pygments/19c581704c46": {
    "project": "pygments",
    "id": "19c581704c466cde59fd1a49e04c3424449110f3",
    "rank": 2,
-   "at": "2026-12-11T03:30:47Z",
-   "tools": {},
-   "error": "Traceback (most recent call last):\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/end_to_end.py\", line 651, in measure\n    universe, _ = b1.universe_at(cov, base, PL.failing(base), r.get(\"universe_def\") or \"plain\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/b1.py\", line 684, in universe_at\n    return u, sorted(u - set(I.tests_of(cov)))\n                             ^^^^^^^^^^^^^^^\n  File \"/home/thnam/devmap-v251-6de5486/src/dc_engine/impact.py\", line 230, in tests_of\n    return {n: v for n, v in covmap.items() if not n.startswith(\"__\")}\n                             ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'items'\n"
+   "at": "2026-12-15T08:30:28Z",
+   "tools": {
+    "proviso": {
+     "selected": 8,
+     "stored_selected": 8,
+     "run": {
+      "rc": 1,
+      "wall_s": 2.89,
+      "tests": 11,
+      "call_s": 1.99,
+      "fixture_s": 0.0,
+      "startup_collect_s": 0.66,
+      "session_end_s": 0.24,
+      "wall_mono_s": 2.89,
+      "startup_collect_mono_s": 0.66,
+      "session_end_mono_s": 0.24
+     },
+     "sel_s": 2.8,
+     "real_pct": 49.8,
+     "callphase_pct": 23.7,
+     "real_pct_warm": 49.8,
+     "real_pct_incl_base": 122.6
+    },
+    "traditional": {
+     "selected": 5339,
+     "stored_selected": 5339,
+     "run": {
+      "rc": 0,
+      "wall_s": 11.43,
+      "tests": 5339,
+      "call_s": 7.24,
+      "fixture_s": 0.82,
+      "startup_collect_s": 1.45,
+      "session_end_s": 0.61,
+      "wall_mono_s": 11.43,
+      "startup_collect_mono_s": 1.45,
+      "session_end_mono_s": 0.61,
+      "reused": "universe run"
+     },
+     "sel_s": 0.0,
+     "real_pct": 100.0,
+     "callphase_pct": 100.0
+    },
+    "testmon": {
+     "selected": 5339,
+     "stored_selected": 64,
+     "run": {
+      "rc": 0,
+      "wall_s": 11.43,
+      "tests": 5339,
+      "call_s": 7.24,
+      "fixture_s": 0.82,
+      "startup_collect_s": 1.45,
+      "session_end_s": 0.61,
+      "wall_mono_s": 11.43,
+      "startup_collect_mono_s": 1.45,
+      "session_end_mono_s": 0.61,
+      "reused": "universe run"
+     },
+     "sel_s": 2.11,
+     "real_pct": 118.5,
+     "callphase_pct": 21.2
+    },
+    "namerts": {
+     "selected": 0,
+     "stored_selected": 0,
+     "run": {
+      "wall_s": 0.0,
+      "tests": 0,
+      "empty": true
+     },
+     "sel_s": 1.77,
+     "real_pct": 15.5,
+     "callphase_pct": 14.3
+    },
+    "ekstap": {
+     "selected": 178,
+     "stored_selected": 178,
+     "run": {
+      "rc": 0,
+      "wall_s": 0.57,
+      "tests": 178,
+      "call_s": 0.04,
+      "fixture_s": 0.07,
+      "startup_collect_s": 0.3,
+      "session_end_s": 0.13,
+      "wall_mono_s": 0.57,
+      "startup_collect_mono_s": 0.3,
+      "session_end_mono_s": 0.13
+     },
+     "sel_s": 1.23,
+     "real_pct": 15.7,
+     "callphase_pct": 10.1
+    },
+    "tdad": {
+     "selected": 191,
+     "stored_selected": 191,
+     "run": {
+      "rc": 0,
+      "wall_s": 0.61,
+      "tests": 191,
+      "call_s": 0.06,
+      "fixture_s": 0.06,
+      "startup_collect_s": 0.32,
+      "session_end_s": 0.13,
+      "wall_mono_s": 0.61,
+      "startup_collect_mono_s": 0.32,
+      "session_end_mono_s": 0.13
+     },
+     "sel_s": 0.05,
+     "real_pct": 5.8,
+     "callphase_pct": 0.8
+    }
+   },
+   "vr": {
+    "cold_s": 11.12,
+    "warm_s": 2.8,
+    "cold_parts": {
+     "a_base_snapshot": 7.023,
+     "b_snapshot": 0.849,
+     "a_base_analyses": 1.322,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.926
+    },
+    "warm_parts": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.847,
+     "a_base_analyses": 0.008,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.934
+    },
+    "per_base_s": 8.32,
+    "per_change_s": 2.8,
+    "map_load_s": 0.04,
+    "reason": null,
+    "import_state_changed": 1,
+    "cold_mono_s": 11.12,
+    "warm_mono_s": 2.8,
+    "map_load_mono_s": 0.04,
+    "cold_parts_mono": {
+     "a_base_snapshot": 7.023,
+     "b_snapshot": 0.849,
+     "a_base_analyses": 1.322,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.926
+    },
+    "warm_parts_mono": {
+     "a_base_snapshot": 0.013,
+     "b_snapshot": 0.847,
+     "a_base_analyses": 0.008,
+     "a_import_funcs": 0.0,
+     "c_rest": 1.934
+    },
+    "per_change_mono_s": 2.8
+   },
+   "universe": 5339,
+   "universe_stored": 5339,
+   "universe_s_stored": 12.38,
+   "universe_run": {
+    "rc": 0,
+    "wall_s": 11.43,
+    "tests": 5339,
+    "call_s": 7.24,
+    "fixture_s": 0.82,
+    "startup_collect_s": 1.45,
+    "session_end_s": 0.61,
+    "wall_mono_s": 11.43,
+    "startup_collect_mono_s": 1.45,
+    "session_end_mono_s": 0.61
+   }
   },
   "B1/loguru/940b7cfea0be": {
    "project": "loguru",
