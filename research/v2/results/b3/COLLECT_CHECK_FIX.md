@@ -111,4 +111,8 @@ TDAD ran on only 2 of the 18 cases.
 
 **MISS_CAUSES (user, 2026-12-14):**
 - The same missing plugin path in miss_causes.py is fixed (320d8374) and copied into the v2.5 and v2.5.1 checkouts.
-- The 3 B1 sympy records it had read as "file fails to collect" were moved to sympy/misscause/superseded.jsonl and regenerated before the v2.5.1 ablation.
+- The 3 B1 sympy records it had read as "file fails to collect" were moved to sympy/misscause/superseded.jsonl. Their regeneration (unit mc-sympy, 2026-12-15 05:02Z) wrote only one of them:
+  - **4a092029634b:** now a real collection failure. At that pair's changed state, test_qs.py imports `_initialize_first_polynomial`, which the change removed from sympy.ntheory.qs.
+  - **8fcd3ac17435, d5d4d8e4ddf2:** not regenerated. The unit was killed at its 2 GB limit (05:08:38Z, peak 2.0 GB) as the second record started.
+- The job then committed MISS_CAUSES.md (40db2e02) from the records that exist: 28 B1 pairs instead of 30, with the two pairs left out rather than shown with their wrong cause.
+- Because the run does not fit the 2 GB side limit, it waits for the v2.5.1 ablation, as before (mc_side.sh cfc3bab3, overnight/mc_side.over2g), until the user decides.
