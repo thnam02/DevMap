@@ -723,6 +723,82 @@
    "wall_s": 3851.3,
    "at": "2026-12-15T14:18:13Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/xarray/n1": {
+   "project": "xarray",
+   "n": 1,
+   "id": "97fb90b2711c2a712faa189b9564857bb4930505",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "1"
+   },
+   "command": "xargs -a tests_to_run.txt pytest",
+   "stored_one_process_init_s": 549.1,
+   "init_s": 921.2,
+   "did_not_run": null,
+   "universe": 20837,
+   "S": {
+    "selected": 20824,
+    "files": 64,
+    "time_share": 0.9999,
+    "test_s": 351.4,
+    "missed": [],
+    "missed_visible": []
+   },
+   "F": {
+    "selected": 20824,
+    "files": 64,
+    "time_share": 0.9999,
+    "test_s": 351.4,
+    "missed": [],
+    "missed_visible": []
+   },
+   "unit_peak_mb": 2569,
+   "anon_peak_mb": 1986,
+   "oom_kills": 0,
+   "complete": true,
+   "wall_s": 965.6,
+   "at": "2026-12-15T19:33:47Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/xarray/n2": {
+   "project": "xarray",
+   "n": 2,
+   "id": "97fb90b2711c2a712faa189b9564857bb4930505",
+   "rank": 0,
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "command": "xargs -a tests_to_run.txt pytest -n 2 --dist=isolation",
+   "stored_one_process_init_s": 549.1,
+   "init_s": 444.0,
+   "did_not_run": "did not run (killed for memory): pytest-xdist: terminated by signal 9; the kernel killed 1 process(es) in this unit's memory limit during the run (first: python, pid 18065)",
+   "universe": 20837,
+   "S": {
+    "selected": 20775,
+    "files": 62,
+    "time_share": 0.9999,
+    "test_s": 351.39,
+    "missed": [],
+    "missed_visible": [],
+    "did_not_run": "did not run (killed for memory): pytest-xdist: terminated by signal 9; the kernel killed 1 process(es) in this unit's memory limit during the run (first: python, pid 18065)"
+   },
+   "F": {
+    "selected": 20775,
+    "files": 62,
+    "time_share": 0.9999,
+    "test_s": 351.39,
+    "missed": [],
+    "missed_visible": [],
+    "did_not_run": "did not run (killed for memory): pytest-xdist: terminated by signal 9; the kernel killed 1 process(es) in this unit's memory limit during the run (first: python, pid 18065)"
+   },
+   "unit_peak_mb": 16384,
+   "anon_peak_mb": 16234,
+   "oom_kills": 1,
+   "complete": false,
+   "wall_s": 483.9,
+   "at": "2026-12-15T21:02:37Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
