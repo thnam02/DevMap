@@ -342,9 +342,16 @@ def _b1like(bench, project, rows, base_dir, trees):
 def whatif_b1(bench):
     out = []
     if bench == "b1":
-        projs = sorted(os.path.basename(os.path.dirname(os.path.dirname(p)))
-                       for p in glob.glob(os.path.join(RES, "b1", "*", "valuerts-v2.5.1", "rows.jsonl")))
-        src = lambda p: [os.path.join(RES, "b1", p, "valuerts-v2.5.1", "rows.jsonl")]
+        # v2.5.1 rows: the ValueRTS-only redo's (valuerts-v2.5.1/rows.jsonl) where the project ran on v2.3, else the
+        # project's own rows (dask, sphinx, sqlalchemy, xarray ran on v2.5.1)
+        projs = sorted(p for p in os.listdir(os.path.join(RES, "b1")) if glob.glob(os.path.join(RES, "b1", p, "rows.w*.jsonl")))
+
+        def src(p):
+            vo = os.path.join(RES, "b1", p, "valuerts-v2.5.1", "rows.jsonl")
+            if os.path.exists(vo):
+                return [vo]
+            main = glob.glob(os.path.join(RES, "b1", p, "rows.w*.jsonl"))
+            return main if all(str(json.loads(l).get("format", "")).endswith("/2.5.1") for f in main for l in open(f)) else []
     else:
         projs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(RES, "heldout", "b1", "*")) if os.path.isdir(p))
         src = lambda p: glob.glob(os.path.join(RES, "heldout", "b1", p, "rows.w*.jsonl"))
