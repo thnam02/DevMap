@@ -1,0 +1,649 @@
+"""fix_estimate.py (user, 2026-12-16): the numbers behind results/FIX_ESTIMATE.md, to decide whether a fix round is worth
+it. Read-only: stored rows, maps, selections, testmon databases and git objects. No test or tool run, nothing stored
+changed, the tool not touched (frozen at v2.5.1). Run as a side job (side slice, CPU 5, idle scheduling, MemoryMax 2G),
+pausing at the memory guard (sidegate) between items.
+
+  fix_estimate.py sympy            Part 1: B3 sympy, ValueRTS's / traditional's / testmon's incomplete cases
+                                   -> results/fix_estimate/sympy_diag.json
+  fix_estimate.py whatif BENCH     Part 3: what three selection-only rules would have done, simulated on the stored
+                                   maps and selections; BENCH = b1 | heldout | b1b | b3
+                                   -> results/fix_estimate/whatif_<bench>.json
+  fix_estimate.py cost             Part 4: stored selection times per benchmark -> results/fix_estimate/cost.json
+
+Simulated rules (each adds tests to ValueRTS's stored selection; none removes any, so no case can become incomplete):
+  R2  a changed package file whose change is not only inside function bodies (signature, function or method added or
+      removed, class attribute, module fails on later import, other: testmon_why.kinds_of_change) adds every test
+      whose recording ran code of that file (its own record or its fixtures'). Upper bound of the proposed rule: the
+      condition "cannot be tied to a compared value" is not applied (it needs the tool), so this adds at least as many
+      tests as the rule would.
+  R4  (sympy only) a test file in which any test's recording ran a changed function adds all its tests (sympy's cache
+      is cleared once per test file: a later test of the file can reuse a result and not run the function).
+  R6  (sphinx only) a selected test adds every test that builds in the same shared directory (shared_result key,
+      else test root: b3_missdiag.group_of).
+Changed functions: base functions (decorator line to end, as the map records them) that overlap a changed line of the
+base file (difflib). Universe and test times: the scenario's plain run, as the rows (b1.universe_at); each row's
+recomputed universe and selection size are checked against the stored ones.
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import difflib
+import glob
+import json
+import os
+import random
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+os.environ.setdefault("PROVISO_WORK", os.path.expanduser("~/proviso-work/v2"))
+W = os.environ["PROVISO_WORK"]
+RES = os.path.join(HERE, "results")
+OUT = os.path.join(RES, "fix_estimate")
+MAX_MAP = 400 * 1024 * 1024   # a larger map (sqlalchemy, ~0.8 GB) needs ~5 GB to load: over the 2 GB side limit
+SEED = 20261216
+
+
+def gate(what):
+    try:
+        import sidegate
+        sidegate.gate(f"fix_estimate {what}")
+    except ImportError:
+        pass
+
+
+def jload(p, d=None):
+    try:
+        with open(p) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return d
+
+
+def jdump(obj, p):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w") as fh:
+        json.dump(obj, fh, indent=1, sort_keys=True)
+    os.replace(p + ".tmp", p)
+
+
+def rows_of(paths):
+    out = []
+    for p in sorted(paths):
+        for l in open(p):
+            r = json.loads(l)
+            if "superseded" not in r:
+                out.append(r)
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- git and source
+
+_GIT = {}
+
+
+def git_text(trees, rev, path):
+    k = (tuple(trees), rev, path)
+    if k not in _GIT:
+        _GIT[k] = None
+        for t in trees:
+            p = subprocess.run(["git", "-C", t, "show", f"{rev}:{path}"], capture_output=True)
+            if p.returncode == 0:
+                _GIT[k] = p.stdout.decode("utf-8", errors="surrogateescape")
+                break
+    return _GIT[k]
+
+
+def git_changed(trees, a, b):
+    for t in trees:
+        p = subprocess.run(["git", "-C", t, "diff", "--name-only", a, b], capture_output=True, text=True)
+        if p.returncode == 0:
+            return [l for l in p.stdout.splitlines() if l]
+    return None
+
+
+def apply_patch(before, patch):
+    """{path: text after} for the patch applied to the given base texts (git apply in a scratch directory)."""
+    tmp = tempfile.mkdtemp(prefix="fixest-")
+    try:
+        subprocess.run(["git", "init", "-q", tmp], check=True)
+        for f, txt in before.items():
+            if txt is not None:
+                os.makedirs(os.path.dirname(os.path.join(tmp, f)) or tmp, exist_ok=True)
+                with open(os.path.join(tmp, f), "w", errors="surrogateescape") as fh:
+                    fh.write(txt)
+        ap = subprocess.run(["git", "-C", tmp, "apply", "--include=*.py", "--include=**/*.py", "-"],
+                            input=patch.encode(), capture_output=True)
+        if ap.returncode:
+            raise RuntimeError("git apply: " + ap.stderr.decode()[-300:])
+        out = {}
+        for f in before:
+            p = os.path.join(tmp, f)
+            out[f] = open(p, errors="surrogateescape").read() if os.path.exists(p) else None
+        return out
+    finally:
+        subprocess.run(["rm", "-rf", tmp])
+
+
+def patch_py_files(patch):
+    return sorted(set(re.findall(r"^\+\+\+ b/(\S+\.py)$", patch, re.M)) | set(re.findall(r"^--- a/(\S+\.py)$", patch, re.M)))
+
+
+def func_spans(text):
+    """[(first line incl. decorators, end line, qualified name)] of every function in the source."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+    spans = []
+
+    def walk(node, prefix):
+        for n in ast.iter_child_nodes(node):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                q = prefix + n.name
+                if not isinstance(n, ast.ClassDef):
+                    spans.append((min([n.lineno] + [d.lineno for d in n.decorator_list]), n.end_lineno, q))
+                walk(n, q + ".")
+    walk(tree, "")
+    return spans
+
+
+def changed_funcs(path, before, after):
+    """{(path, first line): qualified name} of base functions with a changed line (innermost function only)."""
+    if before is None or after is None:
+        return {}
+    a, b = before.splitlines(), after.splitlines()
+    lines = set()
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        lines |= set(range(i1 + 1, i2 + 1)) if i2 > i1 else {max(1, i1), i1 + 1}
+    spans = func_spans(before)
+    out = {}
+    for ln in lines:
+        hit = [s for s in spans if s[0] <= ln <= s[1]]
+        if hit:
+            s = min(hit, key=lambda s: s[1] - s[0])
+            out[(path, s[0])] = s[2]
+    return out
+
+
+def kinds(before, after):
+    import testmon_why as TW
+    try:
+        return TW.kinds_of_change(before, after)
+    except SyntaxError:
+        return {"other"}, ["unparsable"]
+
+
+# ----------------------------------------------------------------------------------------------- maps
+
+class Map:
+    """The parts of a stored map the rules need: per test, the files and functions its recording ran (its own record
+    and its fixtures'), in recording order."""
+
+    def __init__(self, path):
+        cov = json.load(open(path))
+        fx = cov.get("__fixtures__") or {}
+        fxf = {k: {tuple(x) for x in (v.get("funcs") or [])} for k, v in fx.items()}
+        self.order = [t for t in cov if not t.startswith("__")]
+        self.funcs, self.own = {}, {}
+        for t in self.order:
+            own = {tuple(x) for x in (cov[t].get("funcs") or [])}
+            allf = set(own)
+            for k in cov[t].get("fx") or []:
+                allf |= fxf.get(k, set())
+            self.own[t] = frozenset(own)
+            self.funcs[t] = frozenset(allf)
+        del cov
+        self.pos = {t: i for i, t in enumerate(self.order)}
+
+    def ran_file(self, files):
+        return {t for t, fs in self.funcs.items() if any(f in files for f, _ in fs)}
+
+    def holders(self, keys, own_only=False):
+        d = self.own if own_only else self.funcs
+        return {t for t, fs in d.items() if fs & keys}
+
+
+def universe(cov_tests, base, how):
+    import pipeline as PL
+    fail = PL.failing(base)
+    if how == "map":
+        return set(PL.universe_of({t: {} for t in cov_tests}, fail))
+    ok = PL.ok_filter(fail)
+    return {n for n in base if ok(n)}
+
+
+def within(sel, U):
+    import pipeline as PL
+    return set(U) if sel is None else PL.within(sel, U)
+
+
+def caught(m, S, S_base, S_files):
+    if m in S or m.split("[", 1)[0] in S_base:
+        return True
+    return "::" not in m and m in S_files
+
+
+def share(S, U, T, totT):
+    return len(S) / max(1, len(U)), sum(T.get(n, 0) for n in S) / max(1e-9, totT)
+
+
+# ----------------------------------------------------------------------------------------------- what-if per row
+
+def whatif_row(bench, project, rid, scen, row, mp, U, T, raw_sel, before_after, repo_kind, marks=None):
+    """One scenario row: incomplete before / after each rule, shares before / after."""
+    tools = row[scen]["tools"]
+    P = tools.get("proviso") or {}
+    missed = list(P.get("missed_visible") or [])
+    S0 = within(raw_sel, U)
+    totT = sum(T.get(n, 0) for n in U)
+    # R2: files changed outside function bodies
+    f2, kind_of = set(), {}
+    keys = {}
+    for f, (b, a) in before_after.items():
+        k, _ = kinds(b, a)
+        kind_of[f] = sorted(k)
+        if k - {"function body"} and b is not None:
+            f2.add(f)
+        keys.update(changed_funcs(f, b, a))
+    add = {"R2": (mp.ran_file(f2) & U) if f2 else set()}
+    # R4: sympy, the whole test file of any test that ran a changed function
+    if repo_kind == "sympy" and keys:
+        hold = mp.holders(set(keys))
+        files = {t.split("::", 1)[0] for t in hold}
+        add["R4"] = {n for n in U if n.split("::", 1)[0] in files}
+    # R6: sphinx, every test in the shared build directory of a selected test
+    if repo_kind == "sphinx" and marks is not None:
+        import b3_missdiag as MD
+        groups = {MD.group_of(marks, t) for t in S0} - {None}
+        add["R6"] = {n for n in U if MD.group_of(marks, n) in groups} if groups else set()
+    add["all"] = set().union(*add.values()) if add else set()
+    out = {"bench": bench, "project": project, "id": rid, "scenario": scen,
+           "stored": {"selected": P.get("selected"), "time_share": P.get("time_share"), "universe": row.get("universe"),
+                      "missed_visible": len(missed), "full": P.get("full")},
+           "recomputed": {"universe": len(U), "selected": len(S0)},
+           "changed_py": {f: kind_of[f] for f in sorted(kind_of)}, "r2_files": sorted(f2),
+           "changed_functions": len(keys)}
+    s0 = share(S0, U, T, totT)
+    out["before"] = {"tests": round(s0[0], 4), "time": round(s0[1], 4), "incomplete": bool(missed)}
+    for name, a in add.items():
+        S = S0 | a
+        Sb = {s.split("[", 1)[0] for s in S}
+        Sf = {s.split("::", 1)[0] for s in S}
+        left = [m for m in missed if not caught(m, S, Sb, Sf)]
+        sh = share(S, U, T, totT)
+        out[name] = {"added": len(S) - len(S0), "tests": round(sh[0], 4), "time": round(sh[1], 4),
+                     "incomplete": bool(left), "missed_left": len(left)}
+    return out
+
+
+def _b1like(bench, project, rows, base_dir, trees):
+    import b1
+    import pipeline as PL
+    res = []
+    for r in rows:
+        if r.get("status") != "ok":
+            continue
+        for scen in ("S", "F"):
+            s = r.get(scen)
+            if not isinstance(s, dict) or "tools" not in s or "proviso" not in s["tools"]:
+                continue
+            sf = os.path.join(W, (s.get("selections") or {}).get("file") or "-")
+            d = os.path.dirname(sf)
+            cp = os.path.join(d, "covmap.json")
+            if not os.path.exists(cp):
+                cp = os.path.join(base_dir, r["id"][:12], "covmap.json")
+            item = {"bench": bench, "project": project, "id": r["id"], "scenario": scen}
+            if not os.path.exists(cp) or not os.path.exists(sf):
+                res.append({**item, "not_simulated": "stored map or selection file missing"})
+                continue
+            if os.path.getsize(cp) > MAX_MAP:
+                res.append({**item, "not_simulated": f"map {os.path.getsize(cp) >> 20} MB: over the 2 GB side limit to load"})
+                continue
+            gate(f"{project} {r['id'][:10]} {scen}")
+            base = jload(os.path.join(base_dir, r["id"][:12], "base_outcomes.json"), {})
+            p, c = r["parent"], r["id"]
+            ch = git_changed(trees, p, c) or []
+            src = [f for f in ch if f.endswith(".py") and not b1.I._is_test_path(f)]
+            ba = {f: (git_text(trees, p, f), git_text(trees, c, f)) for f in src}
+            mp = Map(cp)
+            U = universe(mp.order, base, r.get("universe_def") or "plain")
+            T = {n: v[1] for n, v in base.items()}
+            raw = jload(sf, {}).get("proviso")
+            marks = None
+            if project == "sphinx":
+                import b3_missdiag as MD
+                marks = {}
+                for f in sorted({t.split("::", 1)[0] for t in U}):
+                    txt = git_text(trees, p, f)
+                    if txt:
+                        marks.update(MD.sphinx_marks(txt, f))
+            res.append(whatif_row(bench, project, r["id"], scen, r, mp, U, T, raw, ba, project, marks))
+            del mp
+    return res
+
+
+def whatif_b1(bench):
+    out = []
+    if bench == "b1":
+        projs = sorted(os.path.basename(os.path.dirname(os.path.dirname(p)))
+                       for p in glob.glob(os.path.join(RES, "b1", "*", "valuerts-v2.5.1", "rows.jsonl")))
+        src = lambda p: [os.path.join(RES, "b1", p, "valuerts-v2.5.1", "rows.jsonl")]
+    else:
+        projs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(RES, "heldout", "b1", "*")) if os.path.isdir(p))
+        src = lambda p: glob.glob(os.path.join(RES, "heldout", "b1", p, "rows.w*.jsonl"))
+    for p in projs:
+        rows = rows_of(src(p))
+        trees = sorted(glob.glob(os.path.join(W, p, "trees", "*")))
+        out += _b1like(bench, p, rows, os.path.join(W, p, "b1"), trees)
+        print(time.strftime("%H:%M:%S"), bench, p, len(rows), "rows", flush=True)
+    return out
+
+
+def whatif_b1b():
+    import swe_probe as SP
+    meta = SP.load_instances()
+    rows = rows_of([os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")])
+    out = []
+    for r in rows:
+        if r.get("status") != "ok" or not isinstance(r.get("R"), dict) or "tools" not in r["R"]:
+            continue
+        repo, i = r["repo"], r["id"]
+        sf = os.path.join(W, (r["R"].get("selections") or {}).get("file") or "-")
+        d = os.path.dirname(sf)
+        idir = os.path.join(W, f"b1b-{repo}", "b1b", i)
+        cp = os.path.join(d, "covmap.json")
+        item = {"bench": "b1b", "project": repo, "id": i, "scenario": "R",
+                "counted": bool((r.get("inclusion") or {}).get("included"))}
+        if not (os.path.exists(cp) and os.path.exists(sf)):
+            out.append({**item, "not_simulated": "stored map or selection file missing"})
+            continue
+        if os.path.getsize(cp) > MAX_MAP:
+            out.append({**item, "not_simulated": f"map {os.path.getsize(cp) >> 20} MB: over the 2 GB side limit"})
+            continue
+        gate(f"b1b {i}")
+        trees = sorted(glob.glob(os.path.join(W, f"b1b-{repo}", "trees", "*")))
+        x = meta[i]
+        files = [f for f in patch_py_files(x["patch"])]
+        base_txt = {f: git_text(trees, x["base_commit"], f) for f in files}
+        try:
+            fixed = apply_patch(base_txt, x["patch"])
+        except RuntimeError as e:
+            out.append({**item, "not_simulated": str(e)[:200]})
+            continue
+        import b1
+        ba = {f: (fixed[f], base_txt[f]) for f in files if not b1.I._is_test_path(f)}   # R: the fix reversed
+        base = jload(os.path.join(idir, "base_outcomes.json"), {})
+        mp = Map(cp)
+        U = universe(mp.order, base, r.get("universe_def") or "plain")
+        T = {n: v[1] for n, v in base.items()}
+        raw = jload(sf, {}).get("proviso")
+        kind = "sympy" if repo.startswith("sympy") else "sphinx" if repo.startswith("sphinx") else ""
+        marks = None
+        if kind == "sphinx":
+            import b3_missdiag as MD
+            marks = {}
+            for f in sorted({t.split("::", 1)[0] for t in U}):
+                txt = fixed.get(f) if f in fixed else git_text(trees, x["base_commit"], f)
+                if txt:
+                    marks.update(MD.sphinx_marks(txt, f))
+        o = whatif_row("b1b", repo, i, "R", r, mp, U, T, raw, ba, kind, marks)
+        o["counted"] = item["counted"]
+        out.append(o)
+        del mp
+    return out
+
+
+def whatif_b3():
+    import b3_missdiag as MD
+    rows = rows_of(glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")))
+    by_inst = collections.defaultdict(list)
+    for r in rows:
+        if r.get("status") == "ok" and isinstance(r.get("A"), dict) and "tools" in r["A"]:
+            by_inst[(r["repo"], r["instance"])].append(r)
+    out = []
+    for (repo, inst), rs in sorted(by_inst.items()):
+        idir = os.path.join(W, f"b3-{repo}", "b3", inst)
+        cp = os.path.join(idir, "covmap.json")
+        if not os.path.exists(cp) or os.path.getsize(cp) > MAX_MAP:
+            out += [{"bench": "b3", "project": repo, "id": r["id"], "scenario": "A",
+                     "not_simulated": "stored map missing or over the side limit"} for r in rs]
+            continue
+        gate(f"b3 {inst}")
+        mp = Map(cp)
+        base = jload(os.path.join(idir, "base_outcomes.json"), {})
+        T = {n: v[1] for n, v in base.items()}
+        kind = "sympy" if repo.startswith("sympy") else "sphinx" if repo.startswith("sphinx") else ""
+        for r in rs:
+            item = {"bench": "b3", "project": repo, "id": r["id"], "scenario": "A",
+                    "counted": bool(r.get("reproduced")) and bool((r.get("inclusion") or {}).get("included", True))}
+            try:
+                x, c = MD.case_of(r["id"])
+                _, agent = MD.agent_patch(r, x, c, lambda p_: MD.git_show(r, p_))
+                files = patch_py_files(agent)
+                base_txt = {f: MD.git_show(r, f) for f in files}
+                after = apply_patch(base_txt, agent)
+            except Exception as e:  # noqa: BLE001
+                out.append({**item, "not_simulated": repr(e)[:200]})
+                continue
+            import b1
+            ba = {f: (base_txt[f], after[f]) for f in files if not b1.I._is_test_path(f)}
+            U = universe(mp.order, base, r.get("universe_def") or "plain")
+            U -= {n for n in U if n.split("::", 1)[0] in set(r.get("tools_excluded_files") or [])}
+            sf = os.path.join(MD.case_dir(r), "A_selections.json")
+            raw = jload(sf, {}).get("proviso")
+            marks = None
+            if kind == "sphinx":
+                marks = MD.marks_for(repo, r["base_commit_tree"], sorted(U))
+            o = whatif_row("b3", repo, r["id"], "A", r, mp, U, T, raw, ba, kind, marks)
+            o["counted"] = item["counted"]
+            out.append(o)
+        del mp
+        print(time.strftime("%H:%M:%S"), "b3", inst, len(rs), flush=True)
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- Part 1: sympy
+
+def _b3_sympy_rows():
+    rows = rows_of(glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")))
+    return [r for r in rows if r["repo"] == "sympy__sympy" and r.get("status") == "ok" and r.get("reproduced")]
+
+
+def testmon_records(db):
+    import testmon_why as TW
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    rec = collections.defaultdict(dict)
+    order = {}
+    for tid, name, fn, blob in con.execute(
+            "select te.id, te.test_name, fp.filename, fp.method_checksums from test_execution te join "
+            "test_execution_file_fp x on x.test_execution_id = te.id join file_fp fp on fp.id = x.fingerprint_id"):
+        rec[name][fn] = set(TW.blob_to_checksums(blob))
+        order[name] = tid
+    con.close()
+    return rec, order
+
+
+def gone_blocks(before, after):
+    import testmon_why as TW
+    if before is None or after is None:
+        return {}
+    mb, ma = TW.Module(source_code=before), TW.Module(source_code=after)
+    names = [("<module>" if blk.name == "unknown" else blk.name) for blk in mb.blocks]
+    cs = TW.methods_to_checksums([blk.checksum for blk in mb.blocks])
+    aft = set(ma.checksums)
+    return {c: n for c, n in zip(cs, names) if c not in aft}
+
+
+def sympy():
+    import b3_missdiag as MD
+    rows = _b3_sympy_rows()
+    out = {"counted_cases": len(rows), "valuerts": [], "traditional": [], "testmon": []}
+    inst_cache = {}
+    for r in rows:
+        A = r["A"]["tools"]
+        mv = {t: list((A.get(t) or {}).get("missed_visible") or []) for t in ("proviso", "traditional", "testmon")}
+        if not any(mv.values()):
+            continue
+        gate(f"sympy {r['id'][:40]}")
+        x, c = MD.case_of(r["id"])
+        _, agent = MD.agent_patch(r, x, c, lambda p_: MD.git_show(r, p_))
+        files = [f for f in patch_py_files(agent)]
+        base_txt = {f: MD.git_show(r, f) for f in files}
+        after = apply_patch(base_txt, agent)
+        keys = {}
+        kind_of = {}
+        for f in files:
+            keys.update(changed_funcs(f, base_txt[f], after[f]))
+            kind_of[f] = sorted(kinds(base_txt[f], after[f])[0]) if not f.startswith("reproduce") else ["outside the package"]
+        idir = os.path.dirname(MD.case_dir(r))
+        if r["instance"] not in inst_cache:
+            inst_cache.clear()
+            inst_cache[r["instance"]] = Map(os.path.join(idir, "covmap.json"))
+        mp = inst_cache[r["instance"]]
+        kset = set(keys)
+        hold_own = mp.holders(kset, own_only=True)
+        hold_any = mp.holders(kset)
+        sel = jload(os.path.join(MD.case_dir(r), "A_selections.json"), {})
+        case = {"case": r["id"], "patch_files": files, "kinds": kind_of,
+                "changed_functions": [f"{p}:{l} {q}" for (p, l), q in sorted(keys.items())],
+                "holders": len(hold_any), "broken": len(r["A"].get("failing") or []),
+                "selected": {t: (A.get(t) or {}).get("selected") for t in ("proviso", "traditional", "testmon")},
+                "universe": r.get("universe")}
+        for tool in ("proviso", "traditional"):
+            if not mv[tool]:
+                continue
+            per = []
+            for t in mv[tool]:
+                tb = t.split("[", 1)[0]
+                e_own, e_any = mp.own.get(tb), mp.funcs.get(tb)
+                tf = t.split("::", 1)[0]
+                if "::" not in t:
+                    cause = "test file fails to import or collect (a file-level id)"
+                elif e_own is None:
+                    cause = "no record in the saved map"
+                elif e_own & kset:
+                    cause = "its own record has a changed function"
+                elif e_any & kset:
+                    cause = "a changed function is in its fixtures' records only (test-module import or fixture)"
+                else:
+                    earlier = sorted((h for h in hold_any if h.split("::", 1)[0] == tf and mp.pos[h] < mp.pos.get(tb, 1 << 30)),
+                                     key=mp.pos.get)
+                    ran_file = any(f in set(files) for f, _ in e_any)
+                    if earlier:
+                        cause = "cache: an earlier test of the same file ran the changed function in the recording"
+                    else:
+                        cause = "not linked; no earlier test of its file ran the changed function"
+                    cause += "; it ran other code of the changed file" if ran_file else "; it ran no code of the changed file"
+                (af, an), (bf, bn) = MD.reruns(MD.case_dir(r), t)
+                per.append({"test": t, "cause": cause,
+                            "earlier_holder": (earlier[0] if "::" in t and e_own is not None and not (e_any & kset) and earlier else None),
+                            "fails_after_patch": f"{af} of {an} reruns", "fails_at_base": f"{bf} of {bn} reruns"})
+            out["valuerts" if tool == "proviso" else "traditional"].append({**case, "missed": len(per), "tests": per,
+                "cause_counts": dict(collections.Counter(p["cause"] for p in per)),
+                "same_tests_as_other": sorted(set(mv["proviso"]) & set(mv["traditional"]))})
+        if mv["testmon"]:
+            out["testmon"].append(_testmon_case(r, mv["testmon"], sel, base_txt, after, files, mp, kset))
+    rnd = random.Random(SEED)
+    ids = sorted(c["case"] for c in out["testmon"])
+    out["testmon_sample"] = {"rule": f"random.Random({SEED}).sample(sorted case ids, 5)", "cases": rnd.sample(ids, min(5, len(ids)))}
+    jdump(out, os.path.join(OUT, "sympy_diag.json"))
+    print("sympy:", {k: len(v) for k, v in out.items() if isinstance(v, list)})
+
+
+def _testmon_case(r, missed, sel, base_txt, after, files, mp, kset):
+    import b3_missdiag as MD
+    db = os.path.join(W, "b3-sympy__sympy", "b3", r["instance"], "testmondata")
+    rec, order = testmon_records(db)
+    gone = {f: gone_blocks(base_txt[f], after[f]) for f in files if not f.startswith("reproduce")}
+    tsel = set(sel.get("testmon") or []) | set(sel.get("testmon_always_added") or [])
+    M = r["A"]["tools"]["testmon"]
+    st = M.get("status") or {}
+    crashed = (st.get("select") is False or st.get("collect") is False or "error" in str(M.get("error", "")))
+    holders = {n for n, fps in rec.items() if any(f in fps and fps[f] & set(g) for f, g in gone.items())}
+    per = []
+    for t in missed:
+        tb = t.split("[", 1)[0]
+        fps = rec.get(t) or rec.get(tb)
+        if crashed:
+            cause = "own run crashed and showed no error"
+        elif fps is None:
+            cause = "no record for the test in testmon's database"
+        else:
+            hit = sorted({f"{g[c]}@{f}" for f, g in gone.items() if f in fps for c in fps[f] & set(g)})
+            if hit:
+                cause = "its record links a changed block, but testmon's selection left it out"
+            elif tb.endswith("test_code_quality.py::test_files"):
+                cause = "not linked: the test reads source files as text and runs none of their code"
+            else:
+                tf = tb.split("::", 1)[0]
+                earlier = [h for h in holders if h.split("::", 1)[0] == tf and order.get(h, 0) < order.get(t, order.get(tb, 0))]
+                cause = ("not linked: an earlier test of the same file ran the changed code in the recording (cache)"
+                         if earlier else "not linked: no test of its file ran the changed code before it")
+        e = mp.funcs.get(tb)
+        per.append({"test": t, "cause": cause, "in_testmon_db": fps is not None,
+                    "testmon_files_recorded": len(fps or {}),
+                    "valuerts_record_links": bool(e is not None and e & kset),
+                    "selected_by_valuerts": t in set(jload(os.path.join(MD.case_dir(r), "A_selections.json"), {}).get("proviso") or [])})
+    return {"case": r["id"], "missed": len(per), "testmon_selected": M.get("selected"), "status": st,
+            "collect_errors": M.get("collect_errors"), "db_tests": len(rec), "universe": r.get("universe"),
+            "changed_blocks": {f: sorted(set(g.values())) for f, g in gone.items()},
+            "cause_counts": dict(collections.Counter(p["cause"] for p in per)), "tests": per,
+            "in_selection_not_db": len(tsel - set(rec))}
+
+
+# ----------------------------------------------------------------------------------------------- Part 4: cost
+
+def cost():
+    """Stored selection times (ValueRTS, warm and cold) per benchmark: the machine time a selection-only rerun needs."""
+    out = {}
+    srcs = {"b1": glob.glob(os.path.join(RES, "b1", "*", "valuerts-v2.5.1", "rows.jsonl")),
+            "heldout": glob.glob(os.path.join(RES, "heldout", "b1", "*", "rows.w*.jsonl")),
+            "b1b": [os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")],
+            "b3": glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl"))}
+    for b, paths in srcs.items():
+        per = collections.defaultdict(lambda: {"rows": 0, "scenarios": 0, "selection_s": 0.0, "selection_cold_s": 0.0})
+        for p in paths:
+            for r in rows_of([p]):
+                if r.get("status") != "ok":
+                    continue
+                proj = r.get("repo") or p.split("/results/")[1].split("/")[-3 if b == "b1" else -2]
+                per[proj]["rows"] += 1
+                for scen in ("S", "F", "R", "A"):
+                    s = r.get(scen)
+                    if isinstance(s, dict) and "proviso" in (s.get("tools") or {}):
+                        P = s["tools"]["proviso"]
+                        per[proj]["scenarios"] += 1
+                        per[proj]["selection_s"] += float(P.get("selection_s") or 0)
+                        per[proj]["selection_cold_s"] += float(P.get("selection_cold_s") or 0)
+        out[b] = {k: {kk: (round(vv, 1) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in per.items()}
+    jdump(out, os.path.join(OUT, "cost.json"))
+    print(json.dumps({b: {"rows": sum(v["rows"] for v in d.values()), "cold_h": round(sum(v["selection_cold_s"] for v in d.values()) / 3600, 1)}
+                      for b, d in out.items()}))
+
+
+def main():
+    a = sys.argv[1:]
+    if a[:1] == ["sympy"]:
+        sympy()
+    elif a[:1] == ["whatif"] and len(a) == 2:
+        res = {"b1": lambda: whatif_b1("b1"), "heldout": lambda: whatif_b1("heldout"), "b1b": whatif_b1b, "b3": whatif_b3}[a[1]]()
+        jdump({"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bench": a[1], "rows": res},
+              os.path.join(OUT, f"whatif_{a[1]}.json"))
+        print(a[1], len(res), "rows")
+    elif a[:1] == ["cost"]:
+        cost()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
