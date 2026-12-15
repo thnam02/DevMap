@@ -35,6 +35,7 @@ import os
 import random
 import re
 import sqlite3
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -631,7 +632,16 @@ def _testmon_case(r, missed, sel, base_txt, after, files, mp, kset):
 def cost():
     """Stored selection times (ValueRTS, warm and cold) per benchmark: the machine time a selection-only rerun needs."""
     out = {}
-    srcs = {"b1": glob.glob(os.path.join(RES, "b1", "*", "valuerts-v2.5.1", "rows.jsonl")),
+    # B1: the same v2.5.1 rows as whatif_b1 (the redo's, else the project's own v2.5.1 rows)
+    b1src = []
+    for p_ in sorted(os.listdir(os.path.join(RES, "b1"))):
+        vo = os.path.join(RES, "b1", p_, "valuerts-v2.5.1", "rows.jsonl")
+        main = glob.glob(os.path.join(RES, "b1", p_, "rows.w*.jsonl"))
+        if os.path.exists(vo):
+            b1src.append(vo)
+        elif main and all(str(json.loads(l).get("format", "")).endswith("/2.5.1") for f in main for l in open(f)):
+            b1src += main
+    srcs = {"b1": b1src,
             "heldout": glob.glob(os.path.join(RES, "heldout", "b1", "*", "rows.w*.jsonl")),
             "b1b": [os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")],
             "b3": glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl"))}
@@ -641,7 +651,7 @@ def cost():
             for r in rows_of([p]):
                 if r.get("status") != "ok":
                     continue
-                proj = r.get("repo") or p.split("/results/")[1].split("/")[-3 if b == "b1" else -2]
+                proj = r.get("repo") or p.split("/results/")[1].split("/")[1 if b == "b1" else 2]
                 per[proj]["rows"] += 1
                 for scen in ("S", "F", "R", "A"):
                     s = r.get(scen)
@@ -656,6 +666,54 @@ def cost():
                       for b, d in out.items()}))
 
 
+def summary():
+    """Per benchmark and rule, over the simulated rows (all simulations): rows, incomplete before, made complete, made
+    incomplete, mean share of tests and of test time before and after; per project for the union of the rules."""
+    out = {}
+    for b in ("b1", "heldout", "b1b", "b3"):
+        d = jload(os.path.join(OUT, f"whatif_{b}.json"))
+        if not d:
+            continue
+        rs = d["rows"]
+        sim = [x for x in rs if "not_simulated" not in x]
+        cnt = [x for x in sim if x.get("counted", True)]
+        res = {"rows": len(rs), "not_simulated": collections.Counter(f"{x['project']}: {x['not_simulated'][:70]}"
+                                                                      for x in rs if "not_simulated" in x),
+               "simulated": len(sim), "counted": len(cnt),
+               "recomputed_equals_stored": sum(1 for x in sim if x["recomputed"]["selected"] == x["stored"]["selected"]
+                                               and x["recomputed"]["universe"] == x["stored"]["universe"]),
+               "incomplete_before": sum(1 for x in cnt if x["before"]["incomplete"]), "rules": {}}
+        for rule in ("R2", "R4", "R6", "all"):
+            on = [x for x in cnt if rule in x]
+            if not on:
+                continue
+            m = lambda xs, k: round(statistics.mean(xs), 4) if xs else None
+            res["rules"][rule] = {
+                "rows": len(on), "rows_with_tests_added": sum(1 for x in on if x[rule]["added"]),
+                "incomplete_before": sum(1 for x in on if x["before"]["incomplete"]),
+                "made_complete": sum(1 for x in on if x["before"]["incomplete"] and not x[rule]["incomplete"]),
+                "made_incomplete": sum(1 for x in on if not x["before"]["incomplete"] and x[rule]["incomplete"]),
+                "missed_left": sum(x[rule]["missed_left"] for x in on),
+                "missed_before": sum(x["stored"]["missed_visible"] for x in on),
+                "tests_before": m([x["before"]["tests"] for x in on], 0), "tests_after": m([x[rule]["tests"] for x in on], 0),
+                "time_before": m([x["before"]["time"] for x in on], 0), "time_after": m([x[rule]["time"] for x in on], 0),
+                "time_median_before": round(statistics.median(x["before"]["time"] for x in on), 4),
+                "time_median_after": round(statistics.median(x[rule]["time"] for x in on), 4)}
+        per = collections.defaultdict(list)
+        for x in cnt:
+            per[x["project"]].append(x)
+        res["per_project_all"] = {p_: {"rows": len(xs), "incomplete_before": sum(1 for x in xs if x["before"]["incomplete"]),
+                                       "incomplete_after": sum(1 for x in xs if x["all"]["incomplete"]),
+                                       "time_before": round(statistics.mean(x["before"]["time"] for x in xs), 4),
+                                       "time_after": round(statistics.mean(x["all"]["time"] for x in xs), 4),
+                                       "tests_before": round(statistics.mean(x["before"]["tests"] for x in xs), 4),
+                                       "tests_after": round(statistics.mean(x["all"]["tests"] for x in xs), 4)}
+                                  for p_, xs in sorted(per.items())}
+        out[b] = res
+    jdump(out, os.path.join(OUT, "summary.json"))
+    print(json.dumps({b: {k: v for k, v in r.items() if k in ("rows", "simulated", "incomplete_before")} for b, r in out.items()}))
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["sympy"]:
@@ -667,6 +725,8 @@ def main():
         print(a[1], len(res), "rows")
     elif a[:1] == ["cost"]:
         cost()
+    elif a[:1] == ["summary"]:
+        summary()
     else:
         sys.exit(__doc__)
 
