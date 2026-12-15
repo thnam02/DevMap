@@ -1,6 +1,6 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-15 17:20Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-15 17:22Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
@@ -21937,23 +21937,23 @@ Changed functions: none.
 Changed import-time values: none.
 
 - `testing/acceptance_test.py::test_doctest_and_normal_imports_with_importlib` (testmon/EkstaP)
-  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/acceptance_test.py`)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`testing/acceptance_test.py`)
   ```
-  (no message)
-  ```
-  - collection error (`--collect-only`):
-  ```
-  Traceback (most recent call last):
-  File "<frozen runpy>", line 189, in _run_module_as_main
-  File "<frozen runpy>", line 148, in _get_module_details
-  File "<frozen runpy>", line 112, in _get_module_details
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
-    from _pytest.assertion import rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
-    from _pytest._version import version
-ModuleNotFoundError: No module named '_pytest._version'
+  Failed: nomatch: '*1 passed*'
+    and: '============================= test session starts =============================='
+    and: 'platform linux -- Python 3.12.16, pytest-8.0.0.dev47+g9bd491bca, pluggy-1.3.0'
+    and: 'rootdir: /tmp/pytest-of-thnam/pytest-112/test_doctest_and_normal_imports_with_importlib0'
+    and: 'configfile: tox.ini'
+    and: 'collected 1 item'
+    and: ''
+    and: 'tests/test_commands.py F                                                 [100%]'
+    and: ''
+    and: '=================================== FAILURES ==================================='
+    and: '____________________________ TestCommands.test_boo _____________________________'
+    and: ''
+    and: 'self = <tests.test_commands.TestCommands object at 0x7449c74dd100>'
+    and: ''
+    and: '    def test_boo(self):'
   ```
 
 #### pytest-dev__, included
@@ -21964,23 +21964,23 @@ Changed functions: `src/_pytest/python_api.py:ApproxMapping._repr_compare`.
 Changed import-time values: none.
 
 - `testing/python/approx.py::TestApprox::test_error_messages_native_dtypes` (EkstaP)
-  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/python/approx.py`)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`testing/python/approx.py`)
   ```
-  (no message)
-  ```
-  - collection error (`--collect-only`):
-  ```
-  Traceback (most recent call last):
-  File "<frozen runpy>", line 189, in _run_module_as_main
-  File "<frozen runpy>", line 148, in _get_module_details
-  File "<frozen runpy>", line 112, in _get_module_details
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
-    from _pytest.assertion import rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
-    from _pytest._version import version
-ModuleNotFoundError: No module named '_pytest._version'
+  AssertionError: Regex message length doesn't match obtained.
+  Obtained:
+    (pytest_assertion plugin: representation of details failed: /home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/python_api.py:269: TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'.
+     Probably an object has a faulty __repr__.)
+  
+  Expected regex:
+    comparison failed. Mismatched elements: 2 / 3:
+    Max absolute difference: -inf
+    Max relative difference: -inf
+    Index \| Obtained\s+\| Expected\s+
+    a     \| [+-]?([0-9]*[.])?[0-9]+\s* \| None
+    b     \| None\s+\| [+-]?([0-9]*[.])?[0-9]+\s* ± [+-]?([0-9]*[.])?[0-9]+\s*
+  
+  
+assert 2 == 6
   ```
 
 #### pytest-dev__, included
@@ -21990,24 +21990,53 @@ ValueRTS v2.3: the full suite (your edited functions run in 100% of the test tim
 Changed functions: none.
 Changed import-time values: none.
 
-- `testing/deprecated_test.py::test_fixture_disallow_marks_on_fixtures` (EkstaP), `testing/deprecated_test.py::test_fixture_disallow_on_marked_functions` (EkstaP), `testing/deprecated_test.py::test_fixture_disallowed_between_marks` (EkstaP)
-  - recorded R: fail, fixed: pass; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`testing/deprecated_test.py`)
+- `testing/deprecated_test.py::test_fixture_disallow_marks_on_fixtures` (EkstaP)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`testing/deprecated_test.py`)
   ```
-  (no message)
+  Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+The list of emitted warnings is: [].
+def test_fixture_disallow_marks_on_fixtures():
+        """Test that applying a mark to a fixture warns (#3364)."""
+>       with pytest.warns(
+            pytest.PytestRemovedIn8Warning,
+            match=r"Marks applied to fixtures have no effect",
+        ) as record:
+E       Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+E       The list of emitted warnings is: [].
+
+testing/deprecated_test.py:305: Failed
   ```
-  - collection error (`--collect-only`):
+- `testing/deprecated_test.py::test_fixture_disallow_on_marked_functions` (EkstaP)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`testing/deprecated_test.py`)
   ```
-  Traceback (most recent call last):
-  File "<frozen runpy>", line 189, in _run_module_as_main
-  File "<frozen runpy>", line 148, in _get_module_details
-  File "<frozen runpy>", line 112, in _get_module_details
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/pytest/__init__.py", line 6, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/__init__.py", line 9, in <module>
-    from _pytest.assertion import rewrite
-  File "/home/thnam/proviso-work/v2/b1b-pytest-dev__pytest/trees/mc/src/_pytest/assertion/rewrite.py", line 33, in <module>
-    from _pytest._version import version
-ModuleNotFoundError: No module named '_pytest._version'
+  Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+The list of emitted warnings is: [].
+def test_fixture_disallow_on_marked_functions():
+        """Test that applying @pytest.fixture to a marked function warns (#3364)."""
+>       with pytest.warns(
+            pytest.PytestRemovedIn8Warning,
+            match=r"Marks applied to fixtures have no effect",
+        ) as record:
+E       Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+E       The list of emitted warnings is: [].
+
+testing/deprecated_test.py:286: Failed
+  ```
+- `testing/deprecated_test.py::test_fixture_disallowed_between_marks` (EkstaP)
+  - recorded R: fail, fixed: pass; rerun: failure; whole file failed to import or collect: no (`testing/deprecated_test.py`)
+  ```
+  Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+The list of emitted warnings is: [].
+def test_fixture_disallowed_between_marks():
+        """Test that applying a mark to a fixture warns (#3364)."""
+>       with pytest.warns(
+            pytest.PytestRemovedIn8Warning,
+            match=r"Marks applied to fixtures have no effect",
+        ) as record:
+E       Failed: DID NOT WARN. No warnings of type (<class 'pytest.PytestRemovedIn8Warning'>,) were emitted.
+E       The list of emitted warnings is: [].
+
+testing/deprecated_test.py:321: Failed
   ```
 
 ### sphinx-doc__sphinx
