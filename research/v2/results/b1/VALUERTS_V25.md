@@ -2,7 +2,7 @@
 
 **Failing tests missed by ValueRTS v2.5.1 so far: 3**: b1 sphinx fdf5411c1c32 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`; b1 sphinx dcfaa98e8072 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`; b1 sphinx 1156555fcc63 S `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`
 
-Written 2026-12-11 14:34Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
+Written 2026-12-15 13:12Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test.
 
 End-to-end % = (selection time + test time of the selected tests) / test time of the universe, per pair; median / mean over the pairs, and how many exceed 100% (results/END_TO_END.md, research/v2/end_to_end.py). Test times are the call phase of each test in P's plain run; ValueRTS's selection time here is its warm call (END_TO_END.md also gives its cold call per change and with the per-base part). * some pairs' times were taken on the side slice or beside other timed work (provisional); † no selection time of its own (test time only); ‡ ValueRTS's selection time from the main-slice gap run (3 pairs); § from the main-slice TOOL_COST run (one pair).
 
@@ -19,9 +19,9 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.7 | 0.3 | 2 of 50 | 2.8 / 11.7, 2 > 100% |
-| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.3 | 2 of 50 | 3.6 / 11.8*, 2 > 100% |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.3 | 2 of 50 | 0.4 / 9.4‡, 2 > 100% |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1.4 | 0.9 | 2 of 50 | 4.0 / 13.5, 2 > 100% |
-| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1.7 | 1.0 | 2 of 50 | 4.8 / 13.2*, 2 > 100% |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1.7 | 1.0 | 2 of 50 | 1.2 / 10.9‡, 2 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
@@ -53,9 +53,9 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.3 | 1.9 | 1 of 52 | 1.9 / 10.4†, 0 > 100% |
-| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.3 | 1.9 | 1 of 52 | 27.2 / 33.5*, 3 > 100% |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.3 | 1.9 | 1 of 52 | 24.6 / 31.9‡, 3 > 100% |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.5 | 2.2 | 6 of 52 | 2.2 / 18.2†, 0 > 100% |
-| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.5 | 2.2 | 6 of 52 | 28.5 / 38.3*, 7 > 100% |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.5 | 2.2 | 6 of 52 | 24.9 / 39.7‡, 7 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
@@ -87,9 +87,9 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.2 | 30.0 | 10 of 50 | 30.0 / 45.2†, 0 > 100% |
-| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.3 | 16.2 | 10 of 50 | 16.8 / 39.6*, 10 > 100% |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.3 | 16.2 | 10 of 50 | 16.4 / 39.4‡, 10 > 100% |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 15.3 | 43.0 | 12 of 50 | 43.0 / 52.2†, 0 > 100% |
-| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 14.0 | 36.3 | 12 of 50 | 36.7 / 46.7*, 12 > 100% |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 14.0 | 36.3 | 12 of 50 | 36.6 / 46.4‡, 12 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
@@ -189,9 +189,9 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.2 | 28.8 | 5 of 50 | 29.5 / 45.8, 6 > 100% |
-| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.4 | 19.4 | 5 of 50 | 19.7 / 37.9*, 6 > 100% |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8.4 | 19.4 | 5 of 50 | 20.2 / 38.1‡, 6 > 100% |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 40.6 | 51.3 | 5 of 50 | 51.4 / 54.8, 6 > 100% |
-| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 38.7 | 49.3 | 5 of 50 | 49.4 / 46.9*, 6 > 100% |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 38.7 | 49.3 | 5 of 50 | 50.2 / 47.2‡, 6 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
@@ -223,9 +223,9 @@ Recorder stalls (recwatch): 0. Pairs marked recorder stalled: 0.
 | Scenario | ValueRTS | Pairs with a miss / tests missed | Same, order-dependent tests excluded | Visible rule | Visible, order-dependent excluded | Median % tests | Median % time | Full suite | End-to-end % |
 |---|---|---|---|---|---|---|---|---|---|
 | S | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.2 | 12.1 | 3 of 50 | 12.5 / 30.0, 3 > 100% |
-| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.2 | 12.1 | 3 of 50 | 12.5 / 30.0*, 3 > 100% |
+| S | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 10.2 | 12.1 | 3 of 50 | 12.9 / 30.2‡, 3 > 100% |
 | F | v2.3.2 (stored universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 25.8 | 25.1 | 3 of 50 | 26.1 / 34.6, 4 > 100% |
-| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 25.8 | 25.1 | 3 of 50 | 25.8 / 34.6*, 4 > 100% |
+| F | v2.5.1 (plain-run universe) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 25.8 | 25.1 | 3 of 50 | 25.9 / 34.9‡, 3 > 100% |
 
 Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):
 
