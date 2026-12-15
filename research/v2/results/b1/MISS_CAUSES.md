@@ -1,13 +1,13 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-15 05:08Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-15 13:17Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
 - **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the same state: the changed functions (file: qualified name) and the changed import-time values (module: name), and whether it caught the missed test by the row's own score (`rts.missed`, the rule every report uses: a test file that fails to import or collect counts as caught when any of its universe tests is selected; results/b1/FILE_LEVEL_SCORING.md).
 - Several missed tests with the same message are shown once, with their names.
 
-B1 pairs: 28 (71 missed tests); B1b instances: 34 (1100 missed tests).
+B1 pairs: 30 (85 missed tests); B1b instances: 34 (1100 missed tests).
 
 ## B1, scenario S
 
@@ -1080,6 +1080,35 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 modname = 'fish_licence.halibut', try_reload = False
   ```
 
+### sqlalchemy
+
+#### f1693787ade6 (parent 35d6f4a445)
+
+Missed: NameRTS 13.
+ValueRTS v2.5.1: 429 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 13 of the 13 missed tests.
+Changed functions: `lib/sqlalchemy/orm/relationships.py:_JoinCondition`, `lib/sqlalchemy/orm/strategies.py:_SelectInLoader.__init__`.
+Changed import-time values: none.
+
+- `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_bidirectional` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_false_no_secondary` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_composite_pk` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_inherited_subclass` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_parent_with_inheritance` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_superclass_relationship_from_subclass` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_only_on_unique_non_pk` (NameRTS), `test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_only_on_unique_non_pk_to_subclass` (NameRTS) and 5 more
+  - recorded S: fail, P: pass; rerun: failure; whole file failed to import or collect: no (`test/orm/test_relationships.py`)
+  ```
+  AttributeError: '_JoinCondition' object has no attribute 'secondary_covers_parent_primary_key'
+Traceback (most recent call last):
+  File "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/lib/python3.12/site-packages/_pytest/runner.py", line 361, in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+  File "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/lib/python3.12/site-packages/_pytest/runner.py", line 250, in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+  ```
+
 ### sqlglot
 
 #### 5cc5ef046e82 (parent db3931c8ba)
@@ -1184,6 +1213,37 @@ E   ImportError: cannot import name '_initialize_first_polynomial' from 'sympy.n
 =========================== short test summary info ============================
 ERROR sympy/ntheory/tests/test_qs.py
 no tests collected, 1 error in 0.10s
+  ```
+
+#### d5d4d8e4ddf2 (parent c9ae67e421)
+
+Missed: testmon 1.
+ValueRTS v2.3: 11 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
+Changed functions: `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:_generate_polynomial`, `sympy/ntheory/qs.py:qs_factor`.
+Changed import-time values: `sympy.ntheory.qs:_initialize_first_polynomial`, `sympy.ntheory.qs:_initialize_ith_poly`.
+
+- `sympy/ntheory/tests/test_qs.py` (testmon)
+  - recorded S: fail, P: no outcome; rerun: not in the rerun's report; whole file failed to import or collect: **yes** (`sympy/ntheory/tests/test_qs.py`)
+  ```
+  (no message)
+  ```
+  - collection error (`--collect-only`):
+  ```
+  ==================================== ERRORS ====================================
+_______________ ERROR collecting sympy/ntheory/tests/test_qs.py ________________
+ImportError while importing test module '/home/thnam/proviso-work/v2/sympy/trees/mc/sympy/ntheory/tests/test_qs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/ntheory/tests/test_qs.py:6: in <module>
+    from sympy.ntheory.qs import SievePolynomial, _generate_factor_base, \
+E   ImportError: cannot import name '_initialize_first_polynomial' from 'sympy.ntheory.qs' (/home/thnam/proviso-work/v2/sympy/trees/mc/sympy/ntheory/qs.py)
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+ERROR sympy/ntheory/tests/test_qs.py
+no tests collected, 1 error in 0.09s
   ```
 
 ## B1b, scenario R
