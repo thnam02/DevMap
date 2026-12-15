@@ -22,7 +22,7 @@ Set-up = recording, index or initial run at P; selection in S. Time: median seco
 | sphinx | 2,329 | 49.2 | 105 / 184 | 67 / 526 | 11.95 / 2.04 / 665 | 13.5 | 218.4 / 594 | 1.77 / 103 | 129.8 / 444 | 4.29 / 145 | 110.4 / 393 | 1.42 / 103 | 2.5 / 305 | 0.70 / 309 |
 | sqlalchemy | 28,007 | 767.6 | 1,256 / 694 | 253 / 6,517 | 11.77 / 3.15 / 4,183 | 5.4 | 2,395.2 / 5,600 | 115.78 / 280 | 1,439.5 / 1,444 | 24.75 / 256 | 1,348.1 / 1,326 | 3.74 / 137 | 21.8 / 3,618 | 12.79 / 3,726 |
 | sqlglot | 1,324 | 12.3 | 75 / 2,252 | 114 / 4,161 | 5.96 / 1.48 / 425 | 34.6 | 161.1 / 2,174 | 2.18 / 148 | 87.2 / 2,301 | 5.70 / 163 | 69.9 / 2,264 | 1.40 / 118 | 2.4 / 458 | 1.23 / 492 |
-| sympy | – | – | 1,144 / not yet | 1,119 / not yet | 17.03 / 4.58 / not yet | – | 3,294.7 / not yet | 33.69 / not yet | 1,433.8 / not yet | 64.38 / not yet | 1,104.3 / not yet | 5.73 / not yet | – / not yet | – / not yet |
+| sympy | 13,361 | 179.9 | 1,144 / 1,405 | 1,119 / 2,022 | 17.03 / 4.58 / 2,969 | 16.5 | 3,294.7 / 3,148 | 33.69 / 600 | 1,433.8 / 2,677 | 64.38 / 332 | 1,104.3 / 2,555 | 5.73 / 249 | – / not run | – / not run |
 | xarray | – | – | 543 / not yet | 951 / not yet | 2.95 / 1.94 / not yet | – | 845.3 / not yet | 11.28 / not yet | 628.8 / not yet | 5.72 / not yet | 583.5 / not yet | 4.29 / not yet | 10.9 / not yet | 2.91 / not yet |
 
 Main-slice list (after B1 sqlalchemy and xarray end): sqlalchemy, xarray, dask, sympy, datasette.
@@ -233,21 +233,23 @@ Tests (plain run at P): 1,324; ValueRTS map on disk: 12.3 MB; ValueRTS selection
 
 ### sympy
 
-Rows: 50 ok, 2 left out of the medians (timing note); rows on 2.3. Memory: not measured yet.
+Rows: 50 ok, 2 left out of the medians (timing note); rows on 2.3. Memory: measured; pair d854b099d01c (rank 0), main slice (no limit below the guard), Proviso proviso-v2.5.1, unit limit 24,576 MB.
+
+Tests (plain run at P): 13,361; ValueRTS map on disk: 179.9 MB; ValueRTS selection peak / map size: 16.5.
 
 | Tool step | Time median s (n) | Peak MB | PSS sum MB | Largest process MB | Unit anon MB | Unit with cache MB | Processes | Harness MB | Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| plain run  | 1,143.65 (48) | not yet | – | – | – | – | – | – |  |
-| ValueRTS record | 1,118.90 (48) | not yet | – | – | – | – | – | – |  |
-| ValueRTS select | 17.03 (48) cold; 4.58 (48) warm | not yet | – | – | – | – | – | – |  |
-| testmon record | 3,294.70 (48) | not yet | – | – | – | – | – | – |  |
-| testmon select | 33.69 (48) | not yet | – | – | – | – | – | – |  |
-| NameRTS init | 1,433.75 (48) | not yet | – | – | – | – | – | – |  |
-| NameRTS select | 64.38 (48) | not yet | – | – | – | – | – | – |  |
-| EkstaP init | 1,104.35 (48) | not yet | – | – | – | – | – | – |  |
-| EkstaP select | 5.73 (48) | not yet | – | – | – | – | – | – |  |
-| TDAD index | – (0) | not yet | – | – | – | – | – | – |  |
-| TDAD select | – (0) | not yet | – | – | – | – | – | – |  |
+| plain run  | 1,143.65 (48) | 1,405 | 1,405 | 1,395 | 1,397 | 1,721 | 3 | 23 |  |
+| ValueRTS record | 1,118.90 (48) | 2,022 | 1,905 | 2,022 | 1,901 | 2,534 | 7 | 23 | 4 recording processes |
+| ValueRTS select | 17.03 (48) cold; 4.58 (48) warm | 2,969 | 2,969 | 2,644 | 2,960 | 3,697 | 5 | 23 | after the map's load 932 MB |
+| testmon record | 3,294.70 (48) | 3,148 | 3,148 | 3,139 | 3,138 | 3,718 | 3 | 23 |  |
+| testmon select | 33.69 (48) | 600 | 561 | 600 | 553 | 1,221 | 2 | 23 |  |
+| NameRTS init | 1,433.75 (48) | 2,677 | 2,677 | 1,524 | 2,650 | 3,677 | 7 | 23 |  |
+| NameRTS select | 64.38 (48) | 332 | 326 | 332 | 302 | 1,275 | 3 | 23 |  |
+| EkstaP init | 1,104.35 (48) | 2,555 | 2,555 | 1,535 | 2,529 | 3,700 | 7 | 23 |  |
+| EkstaP select | 5.73 (48) | 249 | 168 | 249 | 144 | 1,294 | 3 | 23 |  |
+| TDAD index | – (0) | not run | – | – | – | – | – | – | not run, as in B1: did not complete: TDAD's test linking ran out of memory (over 23 GB) |
+| TDAD select | – (0) | not run | – | – | – | – | – | – | not run, as in B1: did not complete: TDAD's test linking ran out of memory (over 23 GB) |
 
 ### xarray
 
