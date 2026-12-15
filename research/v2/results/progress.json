@@ -122,7 +122,7 @@
  {
   "benchmark": "RQ2",
   "item": "ablation on v2.5.1 from the v2.5.1 maps",
-  "done": 473,
+  "done": 482,
   "total": 600,
   "status": "running xarray",
   "hours_left": null
@@ -186,10 +186,10 @@
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1)",
   "item": "sympy",
-  "done": 4,
+  "done": 6,
   "total": 50,
   "status": "running (main slice, after B1 sphinx xarray dask sqlalchemy)",
-  "hours_left": 12.6
+  "hours_left": 12.1
  },
  {
   "benchmark": "Phase 2: ValueRTS-only redo on v2.5.1 (B1b)",
