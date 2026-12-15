@@ -1,0 +1,196 @@
+{
+ "b1": {
+  "dask": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 954.1,
+   "selection_s": 434.6
+  },
+  "datasette": {
+   "rows": 52,
+   "scenarios": 104,
+   "selection_cold_s": 368.8,
+   "selection_s": 153.3
+  },
+  "loguru": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 64.9,
+   "selection_s": 35.3
+  },
+  "pvlib": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 387.0,
+   "selection_s": 127.3
+  },
+  "pygments": {
+   "rows": 52,
+   "scenarios": 104,
+   "selection_cold_s": 1040.4,
+   "selection_s": 294.3
+  },
+  "pylint": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 282.6,
+   "selection_s": 58.5
+  },
+  "seaborn": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 442.0,
+   "selection_s": 138.9
+  },
+  "sphinx": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 763.0,
+   "selection_s": 241.7
+  },
+  "sqlalchemy": {
+   "rows": 52,
+   "scenarios": 104,
+   "selection_cold_s": 1212.1,
+   "selection_s": 850.9
+  },
+  "sqlglot": {
+   "rows": 52,
+   "scenarios": 104,
+   "selection_cold_s": 750.3,
+   "selection_s": 229.9
+  },
+  "sympy": {
+   "rows": 16,
+   "scenarios": 32,
+   "selection_cold_s": 1202.2,
+   "selection_s": 260.4
+  },
+  "xarray": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 1026.7,
+   "selection_s": 443.5
+  }
+ },
+ "b1b": {
+  "mwaskom__seaborn": {
+   "rows": 21,
+   "scenarios": 21,
+   "selection_cold_s": 42.9,
+   "selection_s": 6.3
+  },
+  "pallets__flask": {
+   "rows": 10,
+   "scenarios": 10,
+   "selection_cold_s": 14.1,
+   "selection_s": 2.4
+  },
+  "pydata__xarray": {
+   "rows": 107,
+   "scenarios": 107,
+   "selection_cold_s": 954.0,
+   "selection_s": 229.4
+  },
+  "pylint-dev__pylint": {
+   "rows": 40,
+   "scenarios": 40,
+   "selection_cold_s": 1215.8,
+   "selection_s": 59.5
+  },
+  "pytest-dev__pytest": {
+   "rows": 7,
+   "scenarios": 7,
+   "selection_cold_s": 2.8,
+   "selection_s": 2.8
+  },
+  "sphinx-doc__sphinx": {
+   "rows": 85,
+   "scenarios": 85,
+   "selection_cold_s": 751.6,
+   "selection_s": 75.4
+  }
+ },
+ "b3": {
+  "mwaskom__seaborn": {
+   "rows": 31,
+   "scenarios": 31,
+   "selection_cold_s": 110.2,
+   "selection_s": 21.5
+  },
+  "pallets__flask": {
+   "rows": 9,
+   "scenarios": 8,
+   "selection_cold_s": 6.3,
+   "selection_s": 1.5
+  },
+  "pydata__xarray": {
+   "rows": 95,
+   "scenarios": 94,
+   "selection_cold_s": 588.7,
+   "selection_s": 167.8
+  },
+  "pylint-dev__pylint": {
+   "rows": 28,
+   "scenarios": 28,
+   "selection_cold_s": 419.7,
+   "selection_s": 39.3
+  },
+  "pytest-dev__pytest": {
+   "rows": 10,
+   "scenarios": 8,
+   "selection_cold_s": 9.8,
+   "selection_s": 4.3
+  },
+  "sphinx-doc__sphinx": {
+   "rows": 130,
+   "scenarios": 125,
+   "selection_cold_s": 653.7,
+   "selection_s": 122.4
+  },
+  "sympy__sympy": {
+   "rows": 140,
+   "scenarios": 125,
+   "selection_cold_s": 5664.7,
+   "selection_s": 922.6
+  }
+ },
+ "heldout": {
+  "boto3": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 84.5,
+   "selection_s": 28.5
+  },
+  "fsspec": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 94.9,
+   "selection_s": 41.1
+  },
+  "networkx": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 158.0,
+   "selection_s": 90.8
+  },
+  "packaging": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 316.4,
+   "selection_s": 281.1
+  },
+  "s3transfer": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 91.7,
+   "selection_s": 40.0
+  },
+  "urllib3": {
+   "rows": 50,
+   "scenarios": 100,
+   "selection_cold_s": 28.4,
+   "selection_s": 19.9
+  }
+ }
+}
