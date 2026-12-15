@@ -1,6 +1,6 @@
 # B3: the collect-only check bug (sympy), the missed start-up tracebacks (sphinx), and their fixes
 
-Written 2026-12-14 by hand, from the stored B3 rows and the harness code. This file is updated when the reruns end.
+Written 2026-12-14 by hand, from the stored B3 rows and the harness code. Updated 2026-12-15 with the outcome.
 
 **What happened.** B3 counts a test file that fails to import or collect after the agent's patch as a regression only under the causal rule (user, 2026-12-06): the file collects at the base, and it fails again on a second attempt, a `pytest --collect-only` run of those files on the patched tree (`b3.collect_text`). If the second attempt collects the files, the failure is called transient and the case runs again; transient twice, the case gets status "harness" and is not counted.
 
@@ -74,4 +74,41 @@ In both, the patch stops pytest at start-up, which the existing rule counts as a
 
 ## Outcome
 
-(to be filled in when the reruns end)
+Scoring: the visible rule (missed_visible) is the main scoring, with the original rule (missed) beside it.
+
+Figures are from research/v2/collectfix_outcome.py (2c3e464d) on the rows after the reruns, which ended 2026-12-15 05:02Z.
+
+**Selftest** (2026-12-14 16:43Z):
+- **sympy-20801 MCTS-Refine-7B:** after the fix, all 105 files still fail to collect. Before the fix, the call ended on the noslow import error and read all 105 as collected.
+- **sphinx-10451 opendevin (counted control):** 15 files fail to collect before and after the fix, the same answer.
+- **Fail-loud test:** both raised.
+
+**Reruns:** 18 of 18 have a new row.
+- All 18 are status ok and reproduced.
+- The 16 sympy cases are file-level collection failures; the 2 sphinx cases are session-level collection failures (start-up).
+- Every worker exited 0.
+
+| | before the reruns | after |
+|---|---|---|
+| sympy: ok / harness / reproduced | 124 / 16 / 107 | 140 / 0 / 123 |
+| sympy: reproduced through a file-level collection failure | 0 | 16 |
+| sphinx: ok / harness / reproduced | 128 / 2 / 82 | 130 / 0 / 84 |
+| B3 (449 cases): ok / harness / reproduced | 425 / 18 / 356 | 443 / 0 / 374 |
+
+**Tools on the 18 rerun cases** (cases with at least one missed failing test):
+
+| Tool | visible rule (main) | original rule |
+|---|---|---|
+| ValueRTS (proviso) | 4 of 18 | 4 of 18 |
+| testmon | 15 of 18 | 16 of 18 |
+| NameRTS | 4 of 18 | 5 of 18 |
+| EkstaP | 0 of 18 | 0 of 18 |
+| traditional | 0 of 18 | 0 of 18 |
+| run-all | 0 of 18 | 0 of 18 |
+| TDAD | 0 of 2 | 2 of 2 |
+
+TDAD ran on only 2 of the 18 cases.
+
+**MISS_CAUSES (user, 2026-12-14):**
+- The same missing plugin path in miss_causes.py is fixed (320d8374) and copied into the v2.5 and v2.5.1 checkouts.
+- The 3 B1 sympy records it had read as "file fails to collect" were moved to sympy/misscause/superseded.jsonl and regenerated before the v2.5.1 ablation.
