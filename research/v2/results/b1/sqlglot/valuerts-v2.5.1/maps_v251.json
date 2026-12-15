@@ -1,0 +1,142 @@
+{
+ "project": "sqlglot",
+ "tag": "v2.5.1",
+ "proviso": "proviso-v2.5.1",
+ "workers": 4,
+ "at": "2026-12-15T05:21:22Z",
+ "pairs": {
+  "7f1cf60c884868a295f76dfd42745b931dd9cfbb": {
+   "rank": 0,
+   "parent": "1b7cd178775e500427664be053daefa7609f6758",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 87.0,
+   "record_mono_s": 87.0,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 141,
+      "stored_selected": 141,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 143,
+      "stored_selected": 143,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "sqlglot/b1/7f1cf60c8848/valuerts-v2.5.1/covmap.json"
+  },
+  "f2b81bfb2d2cf5b14b01be5211e022b23b6bec19": {
+   "rank": 1,
+   "parent": "e78a4127128b23dc471080b3b739b12523d82c1e",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 91.4,
+   "record_mono_s": 91.4,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 308,
+      "stored_selected": 308,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 308,
+      "stored_selected": 308,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "sqlglot/b1/f2b81bfb2d2c/valuerts-v2.5.1/covmap.json"
+  },
+  "022bb41fc5f9b35ab303a5989edd1f9544ec11bb": {
+   "rank": 2,
+   "parent": "aa64321744bcb38828146b33ead1c0529dd64652",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 89.5,
+   "record_mono_s": 89.5,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 193,
+      "stored_selected": 193,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 194,
+      "stored_selected": 194,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "sqlglot/b1/022bb41fc5f9/valuerts-v2.5.1/covmap.json"
+  }
+ },
+ "verdict": "all equal"
+}
