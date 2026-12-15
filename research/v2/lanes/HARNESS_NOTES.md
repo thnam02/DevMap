@@ -426,3 +426,23 @@ The second window waits at most 45 min for this, then is thawed.
 - The ablation started at 13:17:18Z, 5 minutes after the window closed, before the approval.
 - It holds side.lock for a whole project: xarray, then sqlalchemy, then dask.
 - So neither job has run; the order is for the user to choose.
+
+## 2026-12-15: one-off exception, B1 sympy MISS_CAUSES at 4 GB; B1b pytest records redone (user)
+
+**Exception to the 2 GB side limit, this one job only, as on 11 Dec (sqlalchemy at 6G).** B1 sympy's MISS_CAUSES pair 8fcd3ac17435 runs once with MemoryMax 4G, at side priority under the memory guard.
+- Reason: miss_causes_run.sh's mc-sympy was killed at its 2 GB limit (05:08Z).
+- d5d4d8e4ddf2, the other record named, was already written at 2 GB at 13:12:45Z, in the five minutes between the window closing and the ablation starting. So only 8fcd3ac17435 is run.
+- Not retried if killed.
+
+**Timing.** The user asked for the two jobs after the second window and before the v2.5.1 ablation. The ablation had already started (xarray, 13:17:18Z) when the message came, so they run in the gap between its xarray and sqlalchemy parts (lanes/mc_gap.sh cc71b08f):
+- mc-sympy, the loop's own waiting unit, has its limit raised to 4G (`set-property --runtime`). abl251.pending is moved aside only until it has queued for the side lock behind xarray's part.
+- mc_gap.sh queues next. Linux queues exclusive flock waiters in order, so the ablation's sqlalchemy part, which asks later, goes after both.
+- The B1b redo runs through mc_held_turn.py (a2cfe7de) while mc_gap.sh holds the lock: the memory guard's pause is kept, the lock is checked before each instance, and it refuses to run without the lock.
+- Afterwards the loop's later B1b steps go on as before.
+
+**B1b pytest records (3, of 2026-12-14 12:22Z: 11148, 11178, 8428).** miss_causes.py b7257400 writes pytest's generated src/_pytest/_version.py into its tree "mc", as B1b's trees have it (b1.KEEP_ON_CLEAN). How the content was checked:
+- B1b kept no copy for these instances.
+- Template: all 11 version files in B1b's pytest trees (written 2026-11-28 to 12-11, the span of these runs) are byte-identical to one vcs-versioning template filled with their own version.
+- Version: the one part that varies is taken from what testmon recorded in each instance's B1b run (testmondata, table environment: pytest 8.0.dev47+g9bd491bca, 8.0.dev83+g9fccea1b7, 8.0.dev6+gea9b53366). It is checked against `git describe` of that commit; the job raises if they differ.
+- The old records are kept in swe/misscause/superseded.jsonl, with their files in superseded-files/.
+- A start-up error still raises in miss_causes._pytest (320d8374). mc_gap.sh then sets the record aside, alerts and stops, without regenerating MISS_CAUSES.md.
