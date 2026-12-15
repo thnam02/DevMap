@@ -1,13 +1,13 @@
 # Why NameRTS, testmon and EkstaP missed failing tests
 
-Written 2026-12-15 13:17Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
+Written 2026-12-15 17:20Z by `research/v2/miss_causes.py write`. B1: every finished project's pairs where one of the three missed a failing test in scenario S (the behaviour change); B1b: every instance where one of them ran and missed (scenario R, the reversed fix). Read-only for the rows.
 
 - **Failure message**: the rows' runs keep no message (`--tb=no`), so the missed tests' files were run again at the pair's changed state, in a tree of their own, with the project's interpreter and pytest options; the first 15 lines of pytest's failure or error text. The rerun's outcome is shown beside the recorded one; where they differ, the message is from the rerun.
 - **File failed to import or collect**: `pytest --collect-only` on that test file alone, at the same state.
 - **ValueRTS**: the version that wrote the row (v2.3.2 for these rows), selection on the row's stored map at the same state: the changed functions (file: qualified name) and the changed import-time values (module: name), and whether it caught the missed test by the row's own score (`rts.missed`, the rule every report uses: a test file that fails to import or collect counts as caught when any of its universe tests is selected; results/b1/FILE_LEVEL_SCORING.md).
 - Several missed tests with the same message are shown once, with their names.
 
-B1 pairs: 30 (85 missed tests); B1b instances: 34 (1100 missed tests).
+B1 pairs: 31 (86 missed tests); B1b instances: 34 (1100 missed tests).
 
 ## B1, scenario S
 
@@ -1213,6 +1213,33 @@ E   ImportError: cannot import name '_initialize_first_polynomial' from 'sympy.n
 =========================== short test summary info ============================
 ERROR sympy/ntheory/tests/test_qs.py
 no tests collected, 1 error in 0.10s
+  ```
+
+#### 8fcd3ac17435 (parent 93dae60ec5)
+
+Missed: NameRTS 1, testmon 1.
+ValueRTS v2.3: 20 selected; by the row's score (`rts.missed`: a test file that fails to import or collect counts as caught when any of its universe tests is selected) it caught 1 of the 1 missed tests.
+Changed functions: `sympy/physics/units/util.py:convert_to`.
+Changed import-time values: none.
+
+- `sympy/testing/tests/test_code_quality.py::test_files` (NameRTS/testmon)
+  - recorded S: fail, P: pass; rerun: failure; whole file failed to import or collect: no (`sympy/testing/tests/test_code_quality.py`)
+  ```
+  AssertionError: File contains trailing whitespace: /home/thnam/proviso-work/v2/sympy/trees/mc/sympy/physics/units/util.py, line 120.
+assert False
+def test_files():
+        """
+        This test tests all files in SymPy and checks that:
+          o no lines contains a trailing whitespace
+          o no lines end with \r\n
+          o no line uses tabs instead of spaces
+          o that the file ends with a single newline
+          o there are no general or string exceptions
+          o there are no old style raise statements
+          o name of arg-less test suite functions start with _ or test_
+          o no duplicate function names that start with test_
+          o no assignments to self variable in class methods
+          o no lines contain ".func is" except in the test suite
   ```
 
 #### d5d4d8e4ddf2 (parent c9ae67e421)
