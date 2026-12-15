@@ -9,7 +9,8 @@ DEV=$HOME/proviso-dev; R=$DEV/research/v2/results/b3; OV=$HOME/proviso-work/v2/o
 A=$HOME/proviso-logs/nightwatch.alerts; LOG=$HOME/proviso-logs/fct_after_window.log
 say() { echo "$(date -u +%FT%TZ) $*" >> $LOG; }
 alert() { echo "$(date -u +%FT%TZ) FCT: $*" >> $A; say "$*"; }
-gc() { cd $DEV; for i in 1 2 3 4 5 6; do git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com commit -q -m "$2" -- "$1" && return 0; sleep 20; done; return 1; }
+gc() { cd $DEV; git add -- "$1" || return 1; git diff --cached --quiet -- "$1" && return 0   # (2026-12-15) a new file needs git add first
+      for i in 1 2 3 4 5 6; do git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com commit -q -m "$2" -- "$1" && return 0; sleep 20; done; return 1; }
 push() { cd $DEV; git push -q origin eval-pc >/dev/null 2>&1 || say "push failed: kept local"; }
 side_wait() { while [ -e $OV/side.hold ] || [ -e $OV/side.pause ]; do sleep 60; done; }
 exec 9>$OV/fct_after_window.lock; flock -n 9 || { say "already running"; exit 0; }
@@ -33,7 +34,7 @@ alert "window closed; regenerating FINISH_CHECK_TIME.md on the final B3 rows (fi
 EC=$(git log -1 --format=%h -- research/v2/results/b3/FINISH_CHECK_TIME.md)
 ED=$(git log -1 --format=%cd --date=format-local:%Y-%m-%d -- research/v2/results/b3/FINISH_CHECK_TIME.md)
 K=research/v2/results/b3/FINISH_CHECK_TIME.$ED.md
-if [ ! -e $DEV/$K ]; then
+if ! git -C $DEV ls-files --error-unmatch $K >/dev/null 2>&1; then   # (2026-12-15) also when an earlier try wrote it but did not commit it
   git show $EC:research/v2/results/b3/FINISH_CHECK_TIME.md > $DEV/$K.tmp && mv $DEV/$K.tmp $DEV/$K
   gc $K "FINISH_CHECK_TIME.$ED.md: the earlier file ($EC) kept beside before its regeneration on the final B3 rows (user, 2026-12-13)" \
     || { alert "commit of the kept file failed: stopped"; exit 3; }
