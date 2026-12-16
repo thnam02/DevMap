@@ -2476,6 +2476,398 @@
    "wall_s": 190.0,
    "at": "2026-12-16T10:25:55Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-10353": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "version": "5.0",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 95.1,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "as_is_check": {
+    "init_s": 135.7,
+    "did_not_run": null,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 142.9,
+    "did_not_run": null,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 292.9,
+   "at": "2026-12-16T10:30:51Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-10551": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "version": "5.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 108.7,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 141.4,
+    "did_not_run": null,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 148.0,
+   "at": "2026-12-16T10:33:19Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11502": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 172.1,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 151.0,
+    "did_not_run": null,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.6,
+   "at": "2026-12-16T10:35:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11503": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 174.6,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 149.5,
+    "did_not_run": null,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 155.3,
+   "at": "2026-12-16T10:38:31Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11544": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 155.1,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 150.5,
+    "did_not_run": null,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.5,
+   "at": "2026-12-16T10:41:07Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-9658": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "version": "4.3",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1660,
+    "R": {
+     "selected": 867,
+     "files": 25,
+     "time_share": 0.474,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 129.1,
+    "did_not_run": null,
+    "universe": 1660,
+    "R": {
+     "selected": 877,
+     "files": 27,
+     "time_share": 0.4869,
+     "test_s": 29.2,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 135.0,
+   "at": "2026-12-16T10:43:22Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-9987": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "version": "4.4",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 151.0,
+    "did_not_run": null,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.4,
+   "at": "2026-12-16T10:45:58Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
