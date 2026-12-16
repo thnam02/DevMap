@@ -531,91 +531,6 @@ def _helper_names(path: str) -> set[str]:
     return {n for n in names if n not in bound or n in kept}
 
 
-def _fix(name: str) -> bool:
-    """(v2.6) whether fix `name` (F1, F2, ...) is on: PROVISO_FIX lists the fixes on, comma-separated. With none on,
-    the selection is v2.5.1's."""
-    return name in {x.strip().upper() for x in os.environ.get("PROVISO_FIX", "").split(",") if x.strip()}
-
-
-def _own_binding(root: str, f: str, name: str) -> bool:
-    """(v2.6, F5) whether test-side file f binds `name` itself (a def, a class, an assignment at its top level) and
-    does not import it."""
-    try:
-        tree = ast.parse(_read(root, f))
-    except (SyntaxError, ValueError, OSError):
-        return False
-    own = imported = False
-    for n in tree.body:
-        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == name:
-            own = True
-        elif isinstance(n, (ast.Assign, ast.AnnAssign)):
-            ts = n.targets if isinstance(n, ast.Assign) else [n.target]
-            own |= any(isinstance(t, ast.Name) and t.id == name for t in ts)
-        elif isinstance(n, (ast.Import, ast.ImportFrom)):
-            imported |= any((a.asname or a.name).split(".")[0] == name or a.name == "*" for a in n.names)
-    return own and not imported
-
-
-def _import_is_foreign(root: str, f: str, level: int, mod: str, name: str, pkg_tops: set[str]) -> bool:
-    """(v2.6, F5) True only when `from <mod> import <name>` in test-side file f surely binds something other than the
-    package's value of that name: a module outside the package and outside the repository (a library), or a test-side
-    module that defines the name itself. Anything else (the package, a module of the repository that is neither, a
-    module that cannot be found) is unsure: False."""
-    parts = [x for x in mod.split(".") if x]
-    if level:
-        base = f.split("/")[:-1]
-        base = base[:len(base) - (level - 1)] if level > 1 else base
-        cands = ["/".join(base + parts)]
-    else:
-        if parts and parts[0] in pkg_tops:
-            return False
-        cands = ["/".join(parts)]
-    for c in cands:
-        for p in (c + ".py", c + "/__init__.py"):
-            if os.path.isfile(os.path.join(root, p)):
-                return _is_test_path(p) and _own_binding(root, p, name)
-    if level:
-        return False
-    # not a file of the repository: a library (or a package installed apart); the package's own modules are in pkg_tops
-    return bool(parts) and not os.path.isdir(os.path.join(root, parts[0]))
-
-
-def _foreign_names(root: str, f: str, pkg_tops: set[str]) -> set[str]:
-    """(v2.6, F5) Names test-side file f takes only from somewhere other than the package (_import_is_foreign): such a
-    name is not a read of the package's value of the same name (datasette: a `cli` that is not datasette.cli:cli). A
-    name the file also reaches another way (an attribute, a string, its own binding, a plain import), or any name in a
-    file with a star import, is kept: unsure."""
-    try:
-        tree = ast.parse(_read(root, f))
-    except (SyntaxError, ValueError, OSError):
-        return set()
-    imported: dict[str, bool] = {}
-    other: set[str] = set()
-    for sub in ast.walk(tree):
-        if isinstance(sub, ast.ImportFrom):
-            for a in sub.names:
-                if a.name == "*":
-                    return set()
-                fo = _import_is_foreign(root, f, sub.level, sub.module or "", a.name, pkg_tops)
-                for n in {a.name, a.asname or a.name}:
-                    imported[n] = imported.get(n, True) and fo
-        elif isinstance(sub, ast.Import):
-            other.update((a.asname or a.name).split(".")[0] for a in sub.names)
-        elif isinstance(sub, ast.Attribute):
-            other.add(sub.attr)
-        elif isinstance(sub, ast.Constant) and isinstance(sub.value, str):
-            other.add(sub.value)
-        elif isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            other.add(sub.name)
-        elif isinstance(sub, ast.Name) and not isinstance(sub.ctx, ast.Load):
-            other.add(sub.id)
-        elif isinstance(sub, ast.arg):
-            other.add(sub.arg)
-        elif isinstance(sub, (ast.Global, ast.Nonlocal)):
-            other.update(sub.names)
-    return {n for n, fo in imported.items() if fo and n not in other}
-
-
 def _test_side_imports(root: str, tfile: str) -> list[str]:
     """(v2.5) Test-side files whose module-level code runs when `tfile` is collected, besides its own: the test
     modules and test helpers it imports, theirs in turn (four levels), and the conftest.py and package __init__.py
@@ -1201,7 +1116,6 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
     test_attrs_cls: dict[str, set[str]] = {}
     test_file_names: dict[str, set[str]] = {}
     own_names: dict[str, set[str]] = {}   # (v2.5) of the test-side files a test file imports
-    pkg_tops: set[str] | None = None   # (v2.6, F5) the package's top-level module names, when first needed
     if read_names:
         idx = _name_index(root, sorted(map_files(covmap)))
         by_name: dict[str, set[tuple[str, int]]] = {}
@@ -1286,18 +1200,10 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
             tfile = node.split("::", 1)[0]
             if tfile not in test_file_names:
                 names_all = set(_file_names(os.path.join(root, tfile)))
-                if _fix("F5"):   # (v2.6) a name taken from outside the package is not the package's
-                    if pkg_tops is None:
-                        pf = _layout_prefix(map_files(covmap))
-                        pkg_tops = {(_module_of(f, pf) or "").split(".")[0] for f in map_files(covmap)
-                                    if not _is_test_path(f)} - {""}
-                    names_all -= _foreign_names(root, tfile, pkg_tops)
                 if not _off("testimports"):
                     for g in _test_side_imports(root, tfile):
                         if g not in own_names:
                             own_names[g] = _helper_names(os.path.join(root, g))
-                            if _fix("F5"):
-                                own_names[g] = own_names[g] - _foreign_names(root, g, pkg_tops)
                         names_all |= own_names[g]
                 test_file_names[tfile] = names_all
             names_here = test_file_names[tfile]
@@ -1309,21 +1215,6 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
             if names_here & test_attrs_any or any(names_here & test_attrs_cls[c]
                                                   for c in (used & test_attrs_cls.keys()) | named):
                 sel.append(node)
-    if _fix("F2") and funcs:
-        # (v2.6, F2) order in file: a test can reuse a result an earlier test of its file computed (sympy's cache is
-        # cleared once per test file), so it no longer runs the changed function and its record does not show it. The
-        # recorder runs each test file in an interpreter of its own and the map keeps that run's order, so after the
-        # first test of a file whose record holds a changed function, the later tests of the file are selected too.
-        first: dict[str, int] = {}
-        order = list(dep.tests)
-        for i, node in enumerate(order):
-            f = node.split("::", 1)[0]
-            if f not in first and dep.reaches(node, funcs, "funcs"):
-                first[f] = i
-        have = set(sel)
-        later = [n for i, n in enumerate(order) if i > first.get(n.split("::", 1)[0], len(order)) and n not in have]
-        sel += later
-        why["order_in_file"] = {"files": len(first), "tests_added": len(later)}
     # tests the agent added or edited always run
     touched_tests = [l[3:].strip() for l in status.splitlines() if _is_test_path(l[3:].strip())]
     # test modules, and data files that are tests themselves (a test id in the map starts with the file)
