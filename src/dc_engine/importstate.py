@@ -684,6 +684,29 @@ def _off(part: str) -> bool:
     return part in {x.strip() for x in os.environ.get("PROVISO_OFF", "").split(",") if x.strip()}
 
 
+def _fix(name: str) -> bool:
+    """(v2.6) whether fix `name` (F1, F2, ...) is on: PROVISO_FIX lists the fixes on, comma-separated. With none on,
+    the selection is v2.5.1's."""
+    return name in {x.strip().upper() for x in os.environ.get("PROVISO_FIX", "").split(",") if x.strip()}
+
+
+def _top_files(root: str, rev: str) -> list[str]:
+    """(v2.6, F1) the repository's top-level files at rev (not directories): the configuration files a package can
+    read at import (pylint reads its pylintrc and pyproject.toml), exported with the package directories."""
+    ls = subprocess.run(["git", "-C", root, "ls-tree", rev], capture_output=True, text=True)
+    out = []
+    for line in ls.stdout.splitlines():
+        meta, _, name = line.partition("\t")
+        if name and meta.split()[1:2] == ["blob"]:
+            out.append(name)
+    return sorted(out)
+
+
+def _export_paths(root: str, rev: str, tops: list[str]) -> list[str]:
+    """The paths a base export takes: the package directories, and with F1 the repository's top-level files too."""
+    return sorted(set(tops) | set(_top_files(root, rev))) if _fix("F1") else tops
+
+
 # ---- (v2.5) run-varying values: which parts of a value differ between imports of the same code -------------------
 # A tree (written by the snapshot process) is one of
 #   ["s", tag, text]            a leaf: a string, a number, an object known by name or repr
@@ -856,7 +879,8 @@ def _git_sample_dir(root: str, tops: list[str], rev: str) -> tuple[str, str] | N
         return None
     tmp = tempfile.mkdtemp(prefix="dc-git-")
     ok = run("clone", "-q", "--shared", "--no-checkout", top, tmp).returncode == 0 \
-        and run("-C", tmp, "sparse-checkout", "set", "--no-cone", *[f"/{prefix}{t}/" for t in tops]).returncode == 0 \
+        and run("-C", tmp, "sparse-checkout", "set", "--no-cone", *[f"/{prefix}{t}/" for t in tops],
+                *([f"/{prefix}{f}" for f in _top_files(root, rev)] if _fix("F1") else [])).returncode == 0 \
         and run("-C", tmp, "checkout", "-q", "--detach", sha).returncode == 0
     if not ok:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -869,14 +893,14 @@ def base_snapshot(root: str, files: list[str], python: str, cache_path: str, rev
     differs between the first snapshot and any of the extra samples (other heap shifts, other export locations, run
     in parallel) are recorded as order-unstable: diff() compares them without order."""
     tops = sorted({f.split("/", 1)[0] for f in files})
-    head = cache_key(root, tops, python, files, rev)
+    head = cache_key(root, tops, python, files, rev) + ("+F1" if _fix("F1") else "")
     try:
         cached = json.load(open(cache_path))
         if cached.get("head") == head and cached.get("format") == BASE_FORMAT:
             return cached["snapshot"]
     except (OSError, ValueError, KeyError):
         pass
-    arch = subprocess.run(["git", "-C", root, "archive", rev, *tops], capture_output=True)
+    arch = subprocess.run(["git", "-C", root, "archive", rev, *_export_paths(root, rev, tops)], capture_output=True)
     if arch.returncode != 0:
         return None
     # three export locations with different path lengths (the location shapes what is allocated at import)
@@ -1001,7 +1025,7 @@ def import_funcs_of(root: str, files: list[str], python: str, cache_path: str, r
     """Functions of the HEAD commit that run while its package is imported (an import-only pass: no fingerprints),
     cached per commit. Used when only function bodies changed, to tell whether an edited function runs at import."""
     tops = sorted({f.split("/", 1)[0] for f in files})
-    head = cache_key(root, tops, python, files, rev)
+    head = cache_key(root, tops, python, files, rev) + ("+F1" if _fix("F1") else "")
     try:
         cached = json.load(open(cache_path))
         if cached.get("head") == head and cached.get("format") == FORMAT:
@@ -1010,7 +1034,7 @@ def import_funcs_of(root: str, files: list[str], python: str, cache_path: str, r
         pass
     tmp = tempfile.mkdtemp(prefix="dc-base-")
     try:
-        arch = subprocess.run(["git", "-C", root, "archive", rev, *tops], capture_output=True)
+        arch = subprocess.run(["git", "-C", root, "archive", rev, *_export_paths(root, rev, tops)], capture_output=True)
         if arch.returncode != 0:
             return None
         subprocess.run(["tar", "-x", "-C", tmp], input=arch.stdout, capture_output=True)
