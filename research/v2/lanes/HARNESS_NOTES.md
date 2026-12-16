@@ -506,3 +506,13 @@ The second window waits at most 45 min for this, then is thawed.
   written). sqla_rerun1p.sh resumes from tools_rerun_cfgx1p.json. slot_1216.sh had started no item and waits for it.
 - proviso-resume.service and wsl-keepalive.service are disabled so WSL stays down. To resume: re-enable both,
   run resume_all.sh, then restart tmux sqlarerun1p (sqla_rerun1p.sh) and slot1216 (slot_1216.sh) by hand.
+
+## 2026-12-16 05:01Z: resumed by the user ("resume the work")
+- Git was checked in all four checkouts: clean, with no empty objects.
+- proviso-resume and wsl-keepalive were re-enabled, then `resume_all.sh now` ran.
+- Started by hand: sqlarerun1p, slot1216, nrsweep, mcside, cdiskwatch. nrisomain came back through resume_all.
+- Not restarted: mcgap (its one-off jobs ended 12-15 17:20Z), visend (done 12-10), b3memwatch (B3 done).
+- sqla_rerun1p.sh holds at its own start gate, C: >= 20 GB free (C: has 12 GB). On 11 Dec it passed this gate at
+  start and kept running below it. slot_1216.sh waits for it, so items 1-3 (memory measurement, sqlalchemy ablation,
+  B1b sympy) wait too. Left for the user to decide.
+- The v2.6 round resumed: Track A rerun from the start; tool suite runs (all off, F5, F2, F4) on the side slice.
