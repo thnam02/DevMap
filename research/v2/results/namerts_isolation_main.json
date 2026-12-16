@@ -1128,6 +1128,341 @@
    "wall_s": 214.2,
    "at": "2026-12-16T07:52:08Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/342b30e1de39": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "342b30e1de39074496f870803e7aceeab580be98",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sphinx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 107.7,
+    "universe": 2315,
+    "S": {
+     "selected": 727,
+     "files": 16,
+     "time_share": 0.5805,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 733,
+     "files": 17,
+     "time_share": 0.5806,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 139.1,
+    "did_not_run": null,
+    "universe": 2315,
+    "S": {
+     "selected": 727,
+     "files": 16,
+     "time_share": 0.5805,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 733,
+     "files": 17,
+     "time_share": 0.5806,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 182.8,
+    "did_not_run": null,
+    "universe": 2315,
+    "S": {
+     "selected": 753,
+     "files": 21,
+     "time_share": 0.6116,
+     "test_s": 33.69,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 759,
+     "files": 22,
+     "time_share": 0.6117,
+     "test_s": 33.69,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 352.1,
+   "at": "2026-12-16T09:41:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/f265d50a14e9": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "f265d50a14e90435a66f8ff1b793fc211b8263be",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sphinx/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 107.6,
+    "universe": 2318,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 179.3,
+    "did_not_run": null,
+    "universe": 2318,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 187.0,
+   "at": "2026-12-16T09:45:02Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/dcfaa98e8072": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "dcfaa98e80727418b3f5ad631ecdf82507180584",
+   "rank": 22,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 117.2,
+    "universe": 2330,
+    "S": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6203,
+     "test_s": 43.13,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6203,
+     "test_s": 43.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 184.4,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6463,
+     "test_s": 44.94,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6463,
+     "test_s": 44.94,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 198.3,
+   "at": "2026-12-16T09:48:21Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/1156555fcc63": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "1156555fcc63a065424ee5718ea037884745943a",
+   "rank": 26,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 106.5,
+    "universe": 2330,
+    "S": {
+     "selected": 1866,
+     "files": 96,
+     "time_share": 0.957,
+     "test_s": 58.03,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 1866,
+     "files": 96,
+     "time_share": 0.957,
+     "test_s": 58.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 178.9,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 1881,
+     "files": 98,
+     "time_share": 0.9712,
+     "test_s": 58.89,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 1881,
+     "files": 98,
+     "time_share": 0.9712,
+     "test_s": 58.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 192.5,
+   "at": "2026-12-16T09:51:33Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/fdf5411c1c32": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "fdf5411c1c329c8242eef939dfc639e03f1ba42c",
+   "rank": 33,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 128.4,
+    "universe": 2330,
+    "S": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6079,
+     "test_s": 42.09,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6079,
+     "test_s": 42.09,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.3,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6323,
+     "test_s": 43.79,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6323,
+     "test_s": 43.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 190.3,
+   "at": "2026-12-16T09:54:43Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
