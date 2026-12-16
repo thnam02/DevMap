@@ -9,6 +9,10 @@ pausing at the memory guard (sidegate) between items.
                                    maps and selections; BENCH = b1 | heldout | b1b | b3
                                    -> results/fix_estimate/whatif_<bench>.json
   fix_estimate.py cost             Part 4: stored selection times per benchmark -> results/fix_estimate/cost.json
+  fix_estimate.py whatif26 BENCH   (v2.6 round, Track A, user 2026-12-16) the narrow rules F2 and F4 as written in
+                                   results/V26_ROUND.md, beside R2 and R4; BENCH = b1 | b1b | b3 (held-out is not used)
+                                   -> results/fix_estimate/whatif26_<bench>.json
+  fix_estimate.py summary26        -> results/fix_estimate/summary26.json
 
 Simulated rules (each adds tests to ValueRTS's stored selection; none removes any, so no case can become incomplete):
   R2  a changed package file whose change is not only inside function bodies (signature, function or method added or
@@ -223,6 +227,123 @@ class Map:
         return {t for t in self.order if any(tuple(x) in keys for x in (self.cov[t].get("funcs") or []))
                 or fxhit.intersection(self.cov[t].get("fx") or [])}
 
+    def ran_class(self, path, spans, names):
+        """(v2.6 Track A) tests whose record (own or a fixture's) ran code of a class: a recorded function of `path`
+        whose first line lies in one of the classes' base spans, or the class itself in the record's `classes`."""
+        def hit(e):
+            if any(x[0] == path and any(a <= x[1] <= b for a, b in spans) for x in (e.get("funcs") or [])):
+                return True
+            return any(k in names for k in (e.get("classes") or []))
+        fxhit = {k for k, v in self.fx.items() if hit(v)}
+        return {t for t in self.order if hit(self.cov[t]) or fxhit.intersection(self.cov[t].get("fx") or [])}
+
+
+# ----------------------------------------------------------------------------------------------- v2.6 round, Track A
+
+V26 = False   # set by `whatif26`: whatif_row adds the narrow rules F2, F4 and F2F4 (results/V26_ROUND.md)
+
+
+def _spans(text):
+    """{qualified name: (first line incl. decorators, end line)} of every function and class of the base source."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return {}
+    out = {}
+
+    def walk(node, prefix):
+        for n in ast.iter_child_nodes(node):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                q = prefix + n.name
+                out[q] = (min([n.lineno] + [d.lineno for d in n.decorator_list]), n.end_lineno)
+                walk(n, q + ".")
+    walk(tree, "")
+    return out
+
+
+def f4_targets(path, before, after, mp):
+    """F4 as written (user 2026-12-16), one changed package file: (tests added, what targeted them).
+    A changed signature counts as a change to that function (the tests whose record ran it). A method added or removed,
+    or a class attribute changed (also: a class's bases or decorators changed, a nested class added, a class removed),
+    selects the tests whose record ran code of that class. Only when no narrower target exists (module-level statements
+    changed, a top-level function or class added) the tests that ran code of the file. A top-level function removed is a
+    change to that function. A change inside a function (its body, or a def or class nested in it) is today's
+    function-body rule: nothing added. A file that does not parse is left to today's behaviour (full suite)."""
+    import testmon_why as TW
+    if before is None:
+        return set(), ["new file: no test ran it"]
+    if after is None:
+        return mp.ran_file({path}), ["file removed: tests that ran the file"]
+    try:
+        fb, cb, sb, _, _ = TW.outline(before)
+        fa, ca, sa, _, _ = TW.outline(after)
+    except SyntaxError:
+        return set(), ["does not parse: today's behaviour"]
+    sp = _spans(before)
+    funcs, classes, file_level, why = set(), set(), False, []
+
+    def parent(q):
+        return q.rsplit(".", 1)[0] if "." in q else None
+
+    for q in sorted(set(fb) | set(fa)):
+        par = parent(q)
+        if par and (par in fb or par in fa):
+            continue   # nested in a function: that function's body
+        if q in fb and q in fa:
+            if fb[q][0] != fa[q][0]:
+                funcs.add(q)
+                why.append("signature " + q)
+        elif par and par in cb:
+            classes.add(par)
+            why.append(("method removed " if q in fb else "method added ") + q)
+        elif q in fb:
+            funcs.add(q)
+            why.append("function removed " + q)
+        elif par is None:
+            file_level = True
+            why.append("function added " + q)
+    for c in sorted(set(cb) | set(ca)):
+        par = parent(c)
+        if par and (par in fb or par in fa):
+            continue
+        if c in cb and c in ca:
+            if cb[c] != ca[c]:
+                classes.add(c)
+                why.append("class attributes, bases or decorators " + c)
+        elif c in cb:
+            classes.add(c)
+            why.append("class removed " + c)
+        elif par and par in cb:
+            classes.add(par)
+            why.append("nested class added " + c)
+        else:
+            file_level = True
+            why.append("class added " + c)
+    if sorted(sb) != sorted(sa):
+        file_level = True
+        why.append("module-level statements")
+    out = set()
+    if funcs:
+        out |= mp.holders({(path, sp[q][0]) for q in funcs if q in sp})
+    if classes:
+        out |= mp.ran_class(path, [sp[c] for c in classes if c in sp], {f"{path}:{c}" for c in classes})
+    if file_level:
+        out |= mp.ran_file({path})
+    return out, why
+
+
+def f2_add(mp, keys):
+    """F2 as written (user 2026-12-16): in each test file, the tests that come later in recording order than the first
+    test whose record (own or a fixture's) holds a changed function. The map keeps one interpreter's run order per file
+    (record.py runs each test file in its own interpreter)."""
+    if not keys:
+        return set()
+    first = {}
+    for t in mp.holders(set(keys)):
+        f = t.split("::", 1)[0]
+        first[f] = min(first.get(f, 10 ** 9), mp.pos[t])
+    return {t for t in mp.order if t.split("::", 1)[0] in first and mp.pos[t] > first[t.split("::", 1)[0]]}
+
 
 def universe(cov_tests, base, how):
     import pipeline as PL
@@ -281,12 +402,23 @@ def whatif_row(bench, project, rid, scen, row, mp, U, T, raw_sel, before_after, 
         groups = {MD.group_of(marks, t) for t in S0} - {None}
         add["R6"] = {n for n in U if MD.group_of(marks, n) in groups} if groups else set()
     add["all"] = set().union(*add.values()) if add else set()
+    f4_why = {}
+    if V26:   # (v2.6 Track A) the narrow rules as written, every project
+        add["F2"] = f2_add(mp, keys) & U
+        f4 = set()
+        for f, (b, a) in before_after.items():
+            got, f4_why[f] = f4_targets(f, b, a, mp)
+            f4 |= got
+        add["F4"] = f4 & U
+        add["F2F4"] = add["F2"] | add["F4"]
     out = {"bench": bench, "project": project, "id": rid, "scenario": scen,
            "stored": {"selected": P.get("selected"), "time_share": P.get("time_share"), "universe": row.get("universe"),
                       "missed_visible": len(missed), "full": P.get("full")},
            "recomputed": {"universe": len(U), "selected": len(S0)},
            "changed_py": {f: kind_of[f] for f in sorted(kind_of)}, "r2_files": sorted(f2),
            "changed_functions": len(keys)}
+    if V26:
+        out["f4_targets"] = {f: w[:20] for f, w in f4_why.items() if w}
     s0 = share(S0, U, T, totT)
     out["before"] = {"tests": round(s0[0], 4), "time": round(s0[1], 4), "incomplete": bool(missed)}
     for name, a in add.items():
@@ -722,8 +854,77 @@ def summary():
     print(json.dumps({b: {k: v for k, v in r.items() if k in ("rows", "simulated", "incomplete_before")} for b, r in out.items()}))
 
 
+def summary26():
+    """(v2.6 Track A) Per benchmark (b1, b1b, b3) and rule (F2, F4, F2F4; R2 and R4 beside): rows, incomplete before,
+    made complete, made incomplete, mean and median share of tests and time before and after, per project; and the
+    cases the broad rule completes that the narrow one does not (R2 vs F4, R4 vs F2, R2|R4 vs F2F4)."""
+    out = {}
+    for b in ("b1", "b1b", "b3"):
+        d = jload(os.path.join(OUT, f"whatif26_{b}.json"))
+        if not d:
+            continue
+        rs = d["rows"]
+        sim = [x for x in rs if "not_simulated" not in x]
+        cnt = [x for x in sim if x.get("counted", True)]
+        for x in cnt:
+            x["R2R4"] = {**x["R2"], "incomplete": x["R2"]["incomplete"] and x.get("R4", x["R2"])["incomplete"]}
+        res = {"rows": len(rs), "not_simulated": collections.Counter(f"{x['project']}: {x['not_simulated'][:70]}"
+                                                                      for x in rs if "not_simulated" in x),
+               "simulated": len(sim), "counted": len(cnt),
+               "incomplete_before": sum(1 for x in cnt if x["before"]["incomplete"]), "rules": {}, "per_project": {},
+               "broad_not_narrow": {}}
+        m = lambda xs: round(statistics.mean(xs), 4) if xs else None
+        md = lambda xs: round(statistics.median(xs), 4) if xs else None
+        for rule in ("F2", "F4", "F2F4", "R2", "R4"):
+            on = [x for x in cnt if rule in x]
+            if not on:
+                continue
+            res["rules"][rule] = {
+                "rows": len(on), "rows_with_tests_added": sum(1 for x in on if x[rule]["added"]),
+                "incomplete_before": sum(1 for x in on if x["before"]["incomplete"]),
+                "made_complete": sum(1 for x in on if x["before"]["incomplete"] and not x[rule]["incomplete"]),
+                "made_incomplete": sum(1 for x in on if not x["before"]["incomplete"] and x[rule]["incomplete"]),
+                "tests_before": m([x["before"]["tests"] for x in on]), "tests_after": m([x[rule]["tests"] for x in on]),
+                "time_before": m([x["before"]["time"] for x in on]), "time_after": m([x[rule]["time"] for x in on]),
+                "time_median_before": md([x["before"]["time"] for x in on]),
+                "time_median_after": md([x[rule]["time"] for x in on])}
+            per = collections.defaultdict(list)
+            for x in on:
+                per[x["project"]].append(x)
+            res["per_project"][rule] = {
+                p_: {"rows": len(xs), "incomplete_before": sum(1 for x in xs if x["before"]["incomplete"]),
+                     "incomplete_after": sum(1 for x in xs if x[rule]["incomplete"]),
+                     "tests_before": m([x["before"]["tests"] for x in xs]), "tests_after": m([x[rule]["tests"] for x in xs]),
+                     "time_before": m([x["before"]["time"] for x in xs]), "time_after": m([x[rule]["time"] for x in xs])}
+                for p_, xs in sorted(per.items())}
+        for broad, narrow in (("R2", "F4"), ("R4", "F2"), ("R2R4", "F2F4")):
+            res["broad_not_narrow"][f"{broad} not {narrow}"] = [
+                f"{x['project']} {x['id']} {x['scenario']}" for x in cnt
+                if broad in x and narrow in x and x["before"]["incomplete"] and not x[broad]["incomplete"]
+                and x[narrow]["incomplete"]]
+        res["narrow_not_broad"] = [f"{x['project']} {x['id']} {x['scenario']}" for x in cnt
+                                   if x["before"]["incomplete"] and not x["F2F4"]["incomplete"] and x["R2R4"]["incomplete"]]
+        out[b] = res
+    jdump(out, os.path.join(OUT, "summary26.json"))
+    print(json.dumps({b: {"simulated": r["simulated"], "incomplete_before": r["incomplete_before"],
+                          "made_complete": {k: v["made_complete"] for k, v in r["rules"].items()},
+                          "time": {k: (v["time_before"], v["time_after"]) for k, v in r["rules"].items()}}
+                      for b, r in out.items()}))
+
+
 def main():
+    global V26
     a = sys.argv[1:]
+    if a[:1] == ["whatif26"] and len(a) == 2:
+        V26 = True
+        res = {"b1": lambda: whatif_b1("b1"), "b1b": whatif_b1b, "b3": whatif_b3}[a[1]]()
+        jdump({"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bench": a[1], "rows": res},
+              os.path.join(OUT, f"whatif26_{a[1]}.json"))
+        print(a[1], len(res), "rows")
+        return
+    if a[:1] == ["summary26"]:
+        summary26()
+        return
     if a[:1] == ["sympy"]:
         sympy()
     elif a[:1] == ["whatif"] and len(a) == 2:
