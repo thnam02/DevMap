@@ -1600,6 +1600,617 @@
    "wall_s": 220.5,
    "at": "2026-12-16T10:04:17Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/a43b45dcf081": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "a43b45dcf081b6010c6ab4428f149f7f6d2499c4",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 14.5,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 26.8,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.3,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 77.4,
+   "at": "2026-12-16T10:05:37Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/d8f14cb39502": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "d8f14cb395026abb288db38839f57499cba695e0",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 14.7,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 37.5,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 44.3,
+   "at": "2026-12-16T10:06:21Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/6a62df1d1fc7": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+   "rank": 5,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 38.1,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 44.8,
+   "at": "2026-12-16T10:07:06Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/7a45519e886f": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+   "rank": 15,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 17.7,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 35.6,
+    "did_not_run": null,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.4,
+   "at": "2026-12-16T10:07:48Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/9c436b34ccaf": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+   "rank": 23,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.4,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 35.8,
+    "did_not_run": null,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.8,
+   "at": "2026-12-16T10:08:31Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/7c1961504980": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+   "rank": 33,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 21.3,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 37.8,
+    "did_not_run": null,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 45.2,
+   "at": "2026-12-16T10:09:16Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/c97c0b54f58d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d496e34f4b37eb9d0c482e79e21b3",
+   "rank": 35,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.6,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.9,
+   "at": "2026-12-16T10:09:59Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/dab45b6e440a": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+   "rank": 39,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 18.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.4,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.9,
+   "at": "2026-12-16T10:10:42Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/ba6c1d6d6c15": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c",
+   "rank": 42,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 22.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 38.9,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 46.3,
+   "at": "2026-12-16T10:11:29Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
