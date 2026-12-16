@@ -497,3 +497,12 @@ The second window waits at most 45 min for this, then is thawed.
 **Fixes, schedule and gate:** results/V26_ROUND.md.
 
 **Order.** Benchmark jobs go first on the main slice. No tag before the user answers the gate.
+
+## 2026-12-16 ~03:12Z: run paused by the user ("Pause and save everything and stop wsl"; then "Don't wait, shut it down now")
+- The v2.6 round was paused. F1 is committed on v26-round (1422eb22). F3, F5, F2 and F4 are uncommitted in ~/devmap-v26
+  and are also saved in ~/proviso-logs/v26-wip-20261216/. Track A was stopped partway and is rerun whole.
+- The sympy ValueRTS-only redo on v2.5.1 finished all 50 pairs (queue/vo251-sympy.done).
+- The sqlalchemy tool rerun (cfgx1p) was cut by the shutdown in pair 13's EkstaP step (NameRTS for pair 13 is
+  written). sqla_rerun1p.sh resumes from tools_rerun_cfgx1p.json. slot_1216.sh had started no item and waits for it.
+- proviso-resume.service and wsl-keepalive.service are disabled so WSL stays down. To resume: re-enable both,
+  run resume_all.sh, then restart tmux sqlarerun1p (sqla_rerun1p.sh) and slot1216 (slot_1216.sh) by hand.
