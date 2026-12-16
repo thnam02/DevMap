@@ -66,3 +66,57 @@ main slice, the benchmark job goes first.
 ## Status
 
 - 2026-12-16: decision recorded. No code written yet.
+
+## Decisions after Track A (user, 2026-12-16)
+
+- **Default set: F1, F3, F5 and F6.** F6 is in because its condition is met: ValueRTS's own selection peak on
+  sqlalchemy is 3,836–4,540 MB PSS, above 4 GB on 6 of 10 selections (VALUERTS_MEMORY.md, 6f291835). Each fix is
+  measured alone against the ship rule.
+- **F2 (order-in-file) is an optional mode**, implemented behind its switch and off by default. It does not ship in the
+  default set: the simulation puts it far over the +3 pp limit, and the limit is not changed. Every benchmark reports
+  two configurations, "default" and "default + order-in-file", so Track E runs selection twice. F2n is not used.
+- **F4 is dropped in both forms and not implemented.**
+  - Simulation (FIX_ESTIMATE.md Part 5, 52d58cdf), change in mean share of test time:
+
+    | Form | B1 | B1b | B3 | B3 cases completed (of 24) |
+    |---|---|---|---|---|
+    | F4 as written | +6.6 pp | +3.1 pp | +2.1 pp | 1 |
+    | F4n (no file target for module-level statements) | +3.4 pp | +1.1 pp | +0.5 pp | 1 |
+
+  - **Reason:** it completes 1 case, and both forms are over the +3 pp limit alone on B1.
+  - The code written before the decision is kept outside the repository and was never committed
+    (~/proviso-logs/v26-wip-20261216/impact_f4_dropped.patch).
+- **F3 and install-generated values, option (a).**
+  - A module-level dunder is compared unless its value comes from a module file that git does not track (an
+    install-generated file such as _version.py).
+  - **Detection.** Before each snapshot the tool lists the tree's untracked .py files with
+    `git ls-files --others -- '*.py'` (ignored files included; an export has none). In the snapshot process, a dunder
+    is skipped when its value is the very object one of those modules holds, as in
+    `from ._version import version as __version__`. None, booleans and numbers are never matched. A dunder skipped on
+    either side is compared on neither.
+  - Every dunder skipped this way on the benchmarks is listed in the gate report.
+- **The suite rule.** The suite must pass with every switch off. With a fix on, the only failures allowed are
+  exact-selection tests that the fix is meant to change. Each is listed and updated with its reason in that fix's
+  commit. Any other failure blocks the fix.
+- **The sqlalchemy ablation** runs after B1b sympy ends.
+- **The gate:** one table, one row per fix and a separate row for the F2 mode. **No tag before the user answers.**
+
+## Status (2026-12-16 ~08:40Z)
+
+- **Committed on v26-round:**
+  - F1 1422eb22.
+  - F5 7403035c.
+  - F2 097906fd. Its 14 exact-selection tests were updated in c8d2dbde: with the switch on they expect F2's later
+    tests of the same file. They are in test_impact (4), test_incremental (4), test_v22_agent (5) and
+    test_v23_files (1).
+  - F3 868585d0, with the untracked-file rule.
+  - F6: below.
+- **Suite:** passes with every switch off, and with each of F1, F2, F3 and F5 on.
+- **Track C:**
+  - Scripts: research/v2/v26_eval.py (b9094a7e, b76f97b4, 8a925510) and v26_write.py (3de8b063).
+  - The side slice runs every project except sympy, sqlalchemy and dask, which wait for the main slice. dask is tried
+    on the side slice last.
+- **F6 committed: 72496f9b.** The full suite passes with every switch off and with each of F1, F2, F3, F5 and F6 on: 382
+  passed each (~/proviso-logs/v26-tests.log, 08:23-08:39Z).
+- **Pilot.** A loguru pilot on uncommitted code gave the stored selection on 56 of 56 scenario rows with every switch
+  off. Its records are kept apart in v26eval-pilot-20261216 and not reported. Track C starts from the committed code.
