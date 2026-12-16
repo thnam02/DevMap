@@ -332,3 +332,38 @@ switch off (PROVISO_FIX="") and then with the default set (PROVISO_FIX unset). O
 - Whatever the result, every failure message is read. If any failure is not the timing assertion, stop and tell
   the user.
 - Nothing else changes.
+
+## Timing test: 3-arm rerun (2026-12-16 17:21:14Z to 17:44:59Z) and the outcome
+
+Script lanes/flaky200.sh c9a2830c (committed before the run), unit v26flaky2, side slice (CPU 5, idle CPU and IO
+priority, nice 19, MemoryMax 2G). 200 rounds; the arm order rotated each round. Every worktree was clean
+(dirty=0): ~/devmap-v26d at cff3f9e9 for off and default, a fresh worktree ~/devmap-v251-flaky of proviso-v2.5.1
+(6de5486a) for the base rate. Log: ~/proviso-logs/v26-flaky200.log; full output of each failure:
+~/proviso-logs/v26-flaky200/<round>-<arm>.txt.
+
+| Arm | Runs | Failures |
+|---|---|---|
+| Every switch off (PROVISO_FIX="") | 200 | 1 (round 176) |
+| Default set (PROVISO_FIX unset) | 200 | 3 (rounds 5, 46, 144) |
+| proviso-v2.5.1 tag (base rate) | 200 | 1 (round 158) |
+| First run, every switch off | 50 | 0 |
+| First run, default set | 50 | 2 (rounds 17, 22) |
+
+- **Rule (fixed before the run):** Fisher's exact test, two-sided, default 3/200 against off 1/200: **p = 0.623**,
+  not below 0.05.
+  - For information only (not the rule): first and second runs pooled, default 5/250 against off 1/250, p = 0.216.
+- **Failure messages:** all five are the same assertion; with the times removed the five outputs are byte-identical.
+  - `tests/test_record_speed.py:103: self.assertTrue(m["tests/test_slow.py::test_slow"].get("unrecorded"))`
+    gives `AssertionError: None is not true`.
+  - So test_slow (sleeps 0.5 s) was recorded although the file timeout was 0.3 s. There is no other error, so no
+    failure is something other than the timing assertion.
+  - The first run's two failures kept only pytest's summary line ("1 failed").
+- **Why the recorder code cannot differ between the settings:**
+  - The round changed only src/dc_engine/impact.py and importstate.py, the only src files that read PROVISO_FIX.
+  - src/dc_engine/record.py and tests/test_record_speed.py are identical at proviso-v2.5.1 and cff3f9e9.
+  - record.py imports neither changed module, and the test exercises only the recorder.
+  - The untouched v2.5.1 tag fails the same way (1 of 200).
+- **Recorded:** the recorder's fork-server timeout test is a timing-dependent test that predates the round.
+- **The incremental-update test** passed 50 of 50 with each setting in the first run. Its one failure was in a full
+  suite run with PROVISO_FIX unset, then it passed 4 of 4 alone and in two full reruns. It is recorded as
+  intermittent and predating the round on the user's first rule (same rates, 0 and 0).
