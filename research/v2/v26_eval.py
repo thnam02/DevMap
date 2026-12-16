@@ -82,6 +82,19 @@ def work_out():
     return os.path.join(PL.BASE_WORK, "v26eval")
 
 
+def b1_python(name):
+    """(2026-12-16) The interpreter the project's B1 rows ran with (b1run.sh): the import-time snapshot imports the
+    project in it. sqlglot, pygments and datasette: the shared venv; every other project: its own nrbench venv."""
+    import pipeline as PL
+    if name in ("sqlglot", "pygments", "datasette"):
+        py = os.path.expanduser("~/proviso-work/venv/bin/python")
+    else:
+        py = os.path.join(PL.BASE_WORK, "nrbench-venvs", name, "bin", "python")
+    if not os.path.exists(py):
+        raise RuntimeError(f"{name}: no B1 interpreter at {py}")
+    return py
+
+
 def jl(p, d=None):
     try:
         return json.load(open(p))
@@ -257,9 +270,10 @@ def select_b1(name):
     import pipeline as PL
     from dc_engine import impact as I
     b1.use(name)
+    PL.PY = b1_python(name)   # not this process's interpreter (venv-v26): the project's, as its B1 rows ran
     rows = sorted(A.v251_rows(name).values(), key=lambda r: r.get("rank", 0))
     tree = None
-    print(time.strftime("%H:%M:%S"), "b1", name, len(rows), "rows", flush=True)
+    print(time.strftime("%H:%M:%S"), "b1", name, len(rows), "rows, interpreter", PL.PY, flush=True)
     for k, r in enumerate(rows):
         scens = A._scs(r)
         f = os.path.join(work_out(), "b1", name, f"{r['id'][:12]}.json")
@@ -268,7 +282,7 @@ def select_b1(name):
         gate(f"v26eval b1 {name} {r['id'][:10]}")
         p, c = r["parent"], r["id"]
         mp, kind = A.map_of(PL.WORK, name, r)
-        res = {"id": c, "parent": p, "map": os.path.relpath(mp, PL.BASE_WORK), "map_kind": kind,
+        res = {"id": c, "parent": p, "map": os.path.relpath(mp, PL.BASE_WORK), "map_kind": kind, "python": PL.PY,
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         base = PL.jload(os.path.join(PL.WORK, "b1", c[:12], "base_outcomes.json")) or {}
         plain = {n: tt for n, (ok_, tt) in base.items()}
@@ -327,7 +341,7 @@ def select_b1b(repo=None):
         B.configure(r["repo"], envs[(r["repo"], r["version"])])
         sf = os.path.join(PL.BASE_WORK, (r["R"].get("selections") or {}).get("file") or "-")
         mp = os.path.join(os.path.dirname(sf), "covmap.json")
-        res = {"id": r["id"], "repo": r["repo"], "map": os.path.relpath(mp, PL.BASE_WORK),
+        res = {"id": r["id"], "repo": r["repo"], "map": os.path.relpath(mp, PL.BASE_WORK), "python": PL.PY,
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         tree = os.path.join(PL.WORK, "trees", "v26")
         try:
@@ -395,7 +409,8 @@ def select_b3(repo=None):
         B3.configure(r["repo"], x["version"], envs[(r["repo"], x["version"])])
         mp = os.path.join(PL.WORK, "b3", r["instance"], "covmap.json")
         res = {"id": r["id"], "repo": r["repo"], "instance": r["instance"],
-               "map": os.path.relpath(mp, PL.BASE_WORK), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+               "map": os.path.relpath(mp, PL.BASE_WORK), "python": PL.PY,
+               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         tree = os.path.join(PL.WORK, "trees", "v26")
         fc = r["base_commit_tree"]
         try:
