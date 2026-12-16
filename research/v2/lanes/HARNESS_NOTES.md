@@ -452,3 +452,26 @@ The second window waits at most 45 min for this, then is thawed.
 - mc_gap.sh set aside pytest-11178 and stopped without regenerating, because of a false positive in its own check. The check looked for the text `_pytest._version` anywhere in the record, and it matched a test id in ValueRTS's selection, `testing/test_meta.py::test_no_warnings[_pytest._version]`.
 - The record itself is sound: no error, the version file was placed (8.0.0.dev83+g9fccea1b7), its file collected, and the missed test failed on its assertion. It was put back by hand after that check.
 - MISS_CAUSES.md was then regenerated: 80616429, "B1 pairs: 31": the 30 earlier pairs and the sqlalchemy pair of the 11 Dec one-off run.
+
+## 2026-12-16: ValueRTS memory, the ablation's sqlalchemy part (one-off 14G), B1b sympy v2.5.1 (user)
+
+**Job:** slot_1216.sh (lanes/), tmux slot1216, alerts "SLOT 1216:". It waits until the sqlalchemy tool rerun (sqla_rerun1p.done) and the sympy ValueRTS-only redo (queue/vo251-sympy.done) have ended, then waits for a quiet slot: MemAvailable at least 14,336 MB and no main.window. NameRTS isolation keeps its own memory gate. Then, one after the other:
+
+1. **ValueRTS's own selection memory** (valuerts_memory.py a9b884c7, committed before its numbers).
+   - It runs from the worktree at proviso-v2.5.1, in unit vrmem: main slice, MemoryMax 14G, no swap.
+   - Pairs: 5 B1 sqlalchemy pairs drawn by `random.Random(20261216)`, under a rule fixed in the script before the run (ranks 4, 13, 28, 35, 48 of 52 eligible).
+   - Each scenario (S, F) runs in a fresh, cold process: it loads the stored map and makes one selection call. The process tree is sampled every 0.2 s (RSS and PSS), split at the end of the map load.
+   - A plain json.load of each map is measured the same way.
+   - A selection that differs from the stored v2.5.1 one stops the job (exit 3) and waits for the user; so does a kill.
+   - Checked first on one sphinx pair (side slice, 2G, output to /tmp): both selections equal.
+2. **The ablation's sqlalchemy part, once.**
+   - abl251.py, unit abl251x-sqlalchemy, the same settings as after_window_side.sh with two changes: MemoryMax 14G and CPUQuota 100% (one CPU).
+   - This is a **one-off exception (user 2026-12-16)**: the 6G run was killed on 2026-12-15 at 17:23Z, after 1 of 52 pairs.
+   - A kill is reported, not retried; the table then says sqlalchemy is not in the ablation.
+   - Its timings carry VO_TIMING_NOTE.
+3. **B1b sympy v2.5.1** (25 instances, main slice, capped.sh, 3 workers, suite limit 3600 s).
+   - The 12-15 run crashed at start-up: in b1.skip_alarm, PL.WORK was None before a worker's first instance. It wrote 0 rows and was marked done anyway. Fixed in b1b.py 3442bb1d.
+   - The v2.5.1 worktree's own harness copy (~/devmap-v251-6de5486/research/v2, copied 12-05) predates noslow and the environment lock. So B1b sympy runs from a worktree of its own, ~/devmap-v251-b1b: at proviso-v2.5.1, src untouched, research/v2 rsynced from eval-pc at start as b3_unit.sh does for B3, and results/ linked to eval-pc's.
+   - b1b_run_v25.sh takes the worktree from B1B_WT.
+   - b1v251_queue.sh now marks B1b sympy done only when rows were written; otherwise it alerts.
+   - The old marker queue/b1b-sympy25.done stays, with b1b-sympy25.done.reason beside it. The new run marks queue/b1b-sympy25.v251.done.
