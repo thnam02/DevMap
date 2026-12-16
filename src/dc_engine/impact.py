@@ -70,10 +70,89 @@ def _git(root: str, *args: str) -> str:
 
 def _asset(root: str, name: str) -> Any:
     try:
+        if name == "covmap.json":
+            return load_map(os.path.join(root, STATE_DIR, name))
         with open(os.path.join(root, STATE_DIR, name), encoding="utf-8") as fh:
             return json.load(fh)
     except (OSError, ValueError):
         return None
+
+
+def load_map(path: str) -> Any:
+    """The coverage map at `path` (raises OSError / ValueError like json.load).
+    (v2.6, F6) With the switch on, the map is read one top-level entry at a time into a compact form that is equal to
+    json.load's result: every string, every integer and every [file, line] pair is one shared object, however many
+    records hold it. json.load builds a new string, integer and list for each of the millions of [file, line] entries
+    of a large map (sqlalchemy: about 3.5 GB from a 0.77 GB file). Nothing in selection changes a record in place."""
+    if not _fix("F6"):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    try:
+        return _compact_entries(text)
+    except IndexError as e:   # the text ended inside the top-level object
+        raise ValueError(f"truncated map: {e}") from None
+
+
+def _compact_entries(text: str) -> Any:
+    dec = json.JSONDecoder()
+    ws = re.compile(r"[ \t\n\r]*")
+    strs: dict = {}
+    ints: dict = {}
+    pairs: dict = {}
+
+    def pair(f, line):
+        d = pairs.get(f)
+        if d is None:
+            d = pairs[f] = {}
+        p = d.get(line)
+        if p is None:
+            p = d[line] = [strs.setdefault(f, f), ints.setdefault(line, line)]
+        return p
+
+    def compact(v):
+        t = type(v)
+        if t is str:
+            return strs.setdefault(v, v)
+        if t is list:
+            if v and all(type(x) is list and len(x) == 2 and type(x[0]) is str and type(x[1]) is int for x in v):
+                return [pair(x[0], x[1]) for x in v]
+            return [compact(x) for x in v]
+        if t is dict:
+            return {strs.setdefault(k, k): compact(x) for k, x in v.items()}
+        if t is int:
+            return ints.setdefault(v, v)
+        return v
+
+    i = ws.match(text, 0).end()
+    if text[i] != "{":
+        return compact(json.loads(text))
+    out: dict = {}
+    i = ws.match(text, i + 1).end()
+    if text[i] == "}":
+        if text[ws.match(text, i + 1).end():]:
+            raise ValueError("extra data after the map")
+        return out
+    while True:
+        if text[i] != '"':
+            raise ValueError(f"expected a key at {i}")
+        k, i = dec.raw_decode(text, i)
+        i = ws.match(text, i).end()
+        if text[i] != ":":
+            raise ValueError(f"expected ':' at {i}")
+        v, i = dec.raw_decode(text, ws.match(text, i + 1).end())
+        out[strs.setdefault(k, k)] = compact(v)
+        i = ws.match(text, i).end()
+        if text[i] == ",":
+            i = ws.match(text, i + 1).end()
+            continue
+        if text[i] == "}":
+            break
+        raise ValueError(f"expected ',' or '}}' at {i}")
+    if text[ws.match(text, i + 1).end():]:
+        raise ValueError("extra data after the map")
+    return out
 
 
 def _units(path: str, src: str) -> tuple[list[tuple[str, int, int, bool]], list[tuple[int, int, str]]]:
