@@ -732,10 +732,34 @@ def _off(part: str) -> bool:
     return part in {x.strip() for x in os.environ.get("PROVISO_OFF", "").split(",") if x.strip()}
 
 
+DEFAULT_FIXES = ("F1", "F3", "F5", "F6")   # (v2.6.0) on unless PROVISO_FIX says otherwise; F2 is opt-in
+
+
+def _fixes_on() -> set:
+    """(v2.6.0) the fixes that are on. PROVISO_FIX unset: the default set, DEFAULT_FIXES. PROVISO_FIX set: its
+    comma-separated items read in order, starting from none on: "default" turns the default set on, "none" turns all
+    off, "Fn" turns fix n on, "-Fn" turns it off. So "" or "none" gives v2.5.1's selection, "default,F2" the default
+    set with order-in-file, "F1" F1 alone, "default,-F6" the default set without F6."""
+    value = os.environ.get("PROVISO_FIX")
+    if value is None:
+        return set(DEFAULT_FIXES)
+    on: set = set()
+    for item in value.split(","):
+        item = item.strip().upper()
+        if item == "DEFAULT":
+            on |= set(DEFAULT_FIXES)
+        elif item == "NONE":
+            on = set()
+        elif item.startswith("-"):
+            on.discard(item[1:].strip())
+        elif item:
+            on.add(item)
+    return on
+
+
 def _fix(name: str) -> bool:
-    """(v2.6) whether fix `name` (F1, F2, ...) is on: PROVISO_FIX lists the fixes on, comma-separated. With none on,
-    the selection is v2.5.1's."""
-    return name in {x.strip().upper() for x in os.environ.get("PROVISO_FIX", "").split(",") if x.strip()}
+    """(v2.6) whether fix `name` (F1, F2, ...) is on (see _fixes_on)."""
+    return name in _fixes_on()
 
 
 def _top_files(root: str, rev: str) -> list[str]:
