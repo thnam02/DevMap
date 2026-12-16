@@ -65,6 +65,18 @@ B1_DEV = ["pvlib", "pygments", "loguru", "datasette", "sqlglot", "pylint", "seab
           "dask", "sqlalchemy"]
 
 
+def src_state():
+    """The checkout's commit and whether its src/ has uncommitted changes (recorded with every item)."""
+    import subprocess
+    top = os.path.dirname(os.path.dirname(HERE))
+    head = subprocess.run(["git", "-C", top, "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", top, "status", "--porcelain", "--", "src"], capture_output=True, text=True).stdout
+    return {"src_head": head, "src_dirty": bool(dirty.strip())}
+
+
+SRC_STATE = None
+
+
 def work_out():
     import pipeline as PL
     return os.path.join(PL.BASE_WORK, "v26eval")
@@ -213,6 +225,10 @@ def select_all(tree, map_path, caches, python, score_of):
 
 
 def _write(path, res):
+    global SRC_STATE
+    if SRC_STATE is None:
+        SRC_STATE = src_state()
+    res.update(SRC_STATE)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     json.dump(res, open(tmp, "w"))
