@@ -1,0 +1,463 @@
+{
+ "pool": "8",
+ "pairs": {
+  "B1/loguru/940b7cfea0be": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 63.0,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 66.1,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.9,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 139.2,
+   "at": "2026-12-16T07:21:48Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/dcf42d962567": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567723c0195bb8b2bb6fd764ecf41ae",
+   "rank": 1,
+   "groups": [
+    "visible-rule miss",
+    "first 2 ok pairs"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 63.5,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 68.5,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.7,
+   "at": "2026-12-16T07:22:58Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/9311c763bb35": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb3528f87c3c5a13a25ec7387f2cc545",
+   "rank": 4,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 62.0,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.0,
+    "did_not_run": null,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-16T07:24:10Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/a068c14ba6a5": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5cdfb239b60e89e72262494ff653f",
+   "rank": 22,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 71.1,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 74.1,
+    "did_not_run": null,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 75.9,
+   "at": "2026-12-16T07:25:26Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  }
+ }
+}
