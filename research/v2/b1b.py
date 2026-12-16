@@ -512,6 +512,10 @@ def worker(i: int, n: int, want: int, repos):
             continue
         repo, version = key
         for x in groups[key]:
+            # (2026-12-16) skip_alarm keeps its stop file in PL.WORK, which configure() sets to this repository's work
+            # folder only at the first instance; before it PL.WORK was None (B1b sympy v2.5.1 crashed at start-up)
+            PL.WORK = os.path.join(PL.BASE_WORK, f"b1b-{repo}")
+            os.makedirs(PL.WORK, exist_ok=True)
             # (B1B_IDS: a rerun of chosen instances is not a project's first pairs; the alarm does not apply)
             if not only and b1.skip_alarm(repo, sorted(glob.glob(os.path.join(OUT, "rows.w*.jsonl"))), "B1b",
                                           key=lambda r, repo=repo: r.get("repo") == repo):
