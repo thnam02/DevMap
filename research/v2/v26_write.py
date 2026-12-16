@@ -1,0 +1,201 @@
+"""v26_write.py (user, 2026-12-16): the v2.6 gate table (results/V26_GATE.md, results/v26/gate.json) from Track C's
+records (<PROVISO_WORK>/v26eval, written by v26_eval.py). Reads only; nothing is rerun.
+
+Per benchmark and configuration, against "off" measured in the same run (which the identity check ties to the stored
+v2.5.1 entry):
+  completed        cases incomplete with off (a visible failure missed) and complete with the configuration
+  made incomplete  cases complete with off and incomplete with the configuration
+  time share       mean and median over the scenario rows, off and the configuration
+B1's mean over its scenario rows (every development project measured so far, pooled) is ship rule (b)'s measure:
+alone a fix may add at most 3 percentage points, the version (default) at most 5. Rule (a): no case made incomplete
+on any benchmark. F6 is exempt from (b) and must leave every selection as it is. F2 is an optional mode, off by
+default (user 2026-12-16): its row is reported against the same rule and does not ship in the default set.
+Counted rows: B1 every v2.5.1 scenario row; B1b the counted instances (inclusion.included); B3 the sample
+(results/v26/b3_sample.json)."""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import os
+import statistics
+import time
+
+import v26_eval as V
+
+RES = V.RES
+OUT_MD = os.path.join(RES, "V26_GATE.md")
+OUT_JSON = os.path.join(V.OUTR, "gate.json")
+FIX_ROWS = ["F1", "F3", "F5", "F6", "default", "F2", "default+F2"]
+LIMIT = {"F1": 3.0, "F3": 3.0, "F5": 3.0, "F6": None, "F2": 3.0, "default": 5.0, "default+F2": 5.0}
+WHAT = {"F1": "pylint base copy (top-level files)", "F3": "dunder names compared (untracked-file values skipped)",
+        "F5": "name collision in test-side imports", "F6": "compact map loader", "F2": "order-in-file mode (optional)",
+        "default": "the default set F1+F3+F5+F6", "default+F2": "the default set + F2's mode"}
+
+
+def items():
+    """(bench, project, item id, scenario, {config: rec}) for every measured scenario."""
+    w = V.work_out()
+    counted_b1b = {r["id"]: bool((r.get("inclusion") or {}).get("included")) for r in V.b1b_rows()}
+    for f in sorted(glob.glob(os.path.join(w, "b1", "*", "*.json"))):
+        x = V.jl(f) or {}
+        for sc in ("S", "F"):
+            if isinstance(x.get(sc), dict) and "off" in x[sc]:
+                yield "b1", f.split(os.sep)[-2], x.get("id"), sc, x[sc], x
+    for f in sorted(glob.glob(os.path.join(w, "b1b", "*.json"))):
+        x = V.jl(f) or {}
+        if isinstance(x.get("R"), dict) and counted_b1b.get(x.get("id")):
+            yield "b1b", x.get("repo"), x.get("id"), "R", x["R"], x
+    smp = V.jl(os.path.join(V.OUTR, "b3_sample.json")) or {}
+    want = set(smp.get("incomplete", [])) | set(smp.get("complete_sample", []))
+    for f in sorted(glob.glob(os.path.join(w, "b3", "*.json"))):
+        x = V.jl(f) or {}
+        if isinstance(x.get("A"), dict) and x.get("id") in want:
+            yield "b3", x.get("repo"), x.get("id"), "A", x["A"], x
+
+
+def pct(v):
+    return f"{100 * v:.1f}"
+
+
+def write():
+    data = collections.defaultdict(list)   # bench -> [(project, id, sc, recs, item)]
+    for b, p, i, sc, recs, x in items():
+        data[b].append((p, i, sc, recs, x))
+    gate = {"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "benches": {}}
+    L = ["# v2.6 gate table (Track C, real code)", "",
+         f"Written {gate['written']} by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, "
+         "on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is "
+         "complete when no confirmed failure is missed by the visible rule.", ""]
+    # ---------------------------------------------------------------- identity check
+    L += ["## Identity check: every switch off gives the stored v2.5.1 selection", ""]
+    heads = collections.Counter()
+    for b in ("b1", "b1b", "b3"):
+        rows = data.get(b, [])
+        chk = [r[3]["off"].get("check") or {} for r in rows if "check" in r[3].get("off", {})]
+        bad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {}).get("raw_equal")]
+        mvbad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {})
+                 .get("missed_visible_equal")]
+        for r in rows:
+            heads[(r[4].get("src_head"), r[4].get("src_dirty"))] += 1
+        gate["benches"].setdefault(b, {})["identity"] = {"rows": len(rows), "raw_equal": sum(1 for c in chk if c.get(
+            "raw_equal")), "missed_visible_equal": sum(1 for c in chk if c.get("missed_visible_equal")),
+            "raw_differs": bad[:50], "missed_visible_differs": mvbad[:50]}
+        g = gate["benches"][b]["identity"]
+        L.append(f"- **{b.upper()}:** {g['raw_equal']} of {g['rows']} scenario rows give the stored selection exactly; "
+                 f"{g['missed_visible_equal']} of {g['rows']} give the stored visible misses."
+                 + (f" Differ: {', '.join(f'{p} {i[:10]} {s}' for p, i, s in bad[:10])}." if bad else ""))
+    L += ["", "Source commits measured: " + ", ".join(f"{h}{' (uncommitted src)' if d else ''}: {n} rows"
+                                                     for (h, d), n in sorted(heads.items(), key=str)), ""]
+    # ---------------------------------------------------------------- per configuration
+    table = {}
+    for c in FIX_ROWS:
+        row = {}
+        for b in ("b1", "b1b", "b3"):
+            rs = [r for r in data.get(b, []) if "score" in (r[3].get(c) or {}) and "score" in (r[3].get("off") or {})]
+            if not rs:
+                continue
+            off = [r[3]["off"]["score"] for r in rs]
+            on = [r[3][c]["score"] for r in rs]
+            comp = sum(1 for o, n in zip(off, on) if o["missed_visible"] and not n["missed_visible"])
+            brk = [(r[0], r[1][:12], r[2]) for r, o, n in zip(rs, off, on) if not o["missed_visible"] and n["missed_visible"]]
+            same = sum(1 for r in rs if r[3][c].get("raw") == r[3]["off"].get("raw"))
+            tb, ta = [o["time_share"] for o in off], [n["time_share"] for n in on]
+            per = {}
+            for p in sorted({r[0] for r in rs}):
+                ix = [k for k, r in enumerate(rs) if r[0] == p]
+                per[p] = {"rows": len(ix), "before": statistics.mean(tb[k] for k in ix),
+                          "after": statistics.mean(ta[k] for k in ix),
+                          "completed": sum(1 for k in ix if off[k]["missed_visible"] and not on[k]["missed_visible"]),
+                          "incomplete_before": sum(1 for k in ix if off[k]["missed_visible"])}
+            row[b] = {"rows": len(rs), "incomplete_before": sum(1 for o in off if o["missed_visible"]),
+                      "completed": comp, "made_incomplete": len(brk), "made_incomplete_cases": brk[:30],
+                      "same_selection": same, "mean_before": statistics.mean(tb), "mean_after": statistics.mean(ta),
+                      "median_before": statistics.median(tb), "median_after": statistics.median(ta), "per_project": per}
+        table[c] = row
+    gate["table"] = table
+    L += ["## Gate table", "",
+          "Time share: mean (median) share of test time per scenario row, off → configuration. pp: change of the mean.",
+          "Ship rule: (a) no case made incomplete on any benchmark; (b) B1 mean change at most +3 pp alone (+5 pp for "
+          "the default set). F6 is exempt from (b) and must leave every selection unchanged.", "",
+          "| Row | What | B1 time share | B1b time share | B3 time share | Completed (B1 / B1b / B3) | Made incomplete "
+          "| Rule (a) | Rule (b) | Ship by the rule |", "|---|---|---|---|---|---|---|---|---|---|"]
+
+    def cell(x):
+        if not x:
+            return "not measured"
+        d = 100 * (x["mean_after"] - x["mean_before"])
+        return (f"{pct(x['mean_before'])} → {pct(x['mean_after'])} ({d:+.1f} pp); median {pct(x['median_before'])} → "
+                f"{pct(x['median_after'])}; {x['rows']} rows")
+    for c in FIX_ROWS:
+        row = table[c]
+        b1 = row.get("b1")
+        made = sum(v["made_incomplete"] for v in row.values())
+        ra = made == 0
+        d = 100 * (b1["mean_after"] - b1["mean_before"]) if b1 else None
+        if c == "F6":
+            same = all(v["same_selection"] == v["rows"] for v in row.values())
+            rb = "exempt; " + ("every selection unchanged" if same else "**a selection changed**")
+            ship = ra and same
+        else:
+            rb = "not measured" if d is None else f"{d:+.1f} pp {'≤' if d <= LIMIT[c] else '>'} {LIMIT[c]:g}"
+            ship = ra and d is not None and d <= LIMIT[c]
+        if c in ("F2", "default+F2"):
+            ship_txt = ("within the rule" if ship else "over the rule") + "; optional mode, off by default (user)"
+        else:
+            ship_txt = "**ship**" if ship else "**not by the rule**"
+        L.append(f"| {c} | {WHAT[c]} | {cell(b1)} | {cell(row.get('b1b'))} | {cell(row.get('b3'))} | "
+                 f"{' / '.join(str(row[b]['completed']) + ' of ' + str(row[b]['incomplete_before']) if b in row else '–' for b in ('b1', 'b1b', 'b3'))} | "
+                 f"{made} | {'yes' if ra else '**no**'} | {rb} | {ship_txt} |")
+        table[c]["_ship"] = {"rule_a": ra, "b1_pp": d, "ship_by_rule": ship}
+    # ---------------------------------------------------------------- per project (B1)
+    L += ["", "## B1 per development project (mean time share change, pp; cases completed)", "",
+          "| Project | Rows | Off mean | " + " | ".join(FIX_ROWS) + " |", "|---|---|---|" + "---|" * len(FIX_ROWS)]
+    projs = sorted({p for r in table.values() for p in ((r.get("b1") or {}).get("per_project") or {})})
+    for p in projs:
+        base = (table["F1"].get("b1") or {}).get("per_project", {}).get(p) or {}
+        cells = []
+        for c in FIX_ROWS:
+            v = ((table[c].get("b1") or {}).get("per_project") or {}).get(p)
+            cells.append("–" if not v else f"{100 * (v['after'] - v['before']):+.1f}" +
+                         (f" ({v['completed']}/{v['incomplete_before']})" if v["incomplete_before"] else ""))
+        L.append(f"| {p} | {base.get('rows', '')} | {pct(base['before']) if base else ''} | " + " | ".join(cells) + " |")
+    # ---------------------------------------------------------------- made incomplete
+    brk = [(c, b, x) for c in FIX_ROWS for b, v in table[c].items() if not b.startswith("_")
+           for x in v["made_incomplete_cases"]]
+    if brk:
+        L += ["", "## Cases made incomplete", ""] + [f"- {c}, {b}: {p} {i} {s}" for c, b, (p, i, s) in brk]
+    # ---------------------------------------------------------------- F3's skipped dunders
+    skipped = collections.defaultdict(set)
+    compared = collections.Counter()
+    for b in ("b1", "b1b", "b3"):
+        for p, i, sc, recs, x in data.get(b, []):
+            for c in ("F3", "default", "default+F2"):
+                for k, src in ((recs.get(c) or {}).get("dunders_untracked") or {}).items():
+                    skipped[(b, p, k, src)].add(f"{i[:12]} {sc}")
+                for k in (recs.get(c) or {}).get("dunder_keys") or []:
+                    if c == "F3":
+                        compared[(b, p, k)] += 1
+    L += ["", "## F3: dunders not compared because their value comes from a file git does not track", "",
+          "How it is detected: before each snapshot the tool lists the tree's untracked .py files "
+          "(`git ls-files --others -- '*.py'`, ignored files included; an export has none). In the snapshot process, "
+          "a module-level dunder is skipped when its value is the very object that one of those modules holds "
+          "(`from ._version import version as __version__`). None, booleans and numbers are never matched. The skip "
+          "applies to both sides of the comparison.", ""]
+    if skipped:
+        L += ["| Benchmark | Project | Dunder | Untracked file | Scenario rows |", "|---|---|---|---|---|"]
+        for (b, p, k, src), ids in sorted(skipped.items()):
+            L.append(f"| {b} | {p} | `{k}` | {src} | {len(ids)} |")
+    else:
+        L.append("None on the rows measured so far.")
+    L += ["", "Dunders that F3 compared and found changed (scenario rows):", ""]
+    L += [f"- {b} {p}: `{k}` in {n} rows" for (b, p, k), n in sorted(compared.items())] or ["- none"]
+    # ---------------------------------------------------------------- F6 load times
+    ls = [(r[0], (r[3].get("F6") or {}).get("load_s")) for b in data for r in data[b] if (r[3].get("F6") or {}).get("load_s")]
+    if ls:
+        L += ["", f"F6's map load: median {statistics.median(v for _, v in ls):.2f} s, max {max(v for _, v in ls):.2f} s "
+                  f"({len(ls)} loads; the memory is measured separately on sqlalchemy)."]
+    os.makedirs(V.OUTR, exist_ok=True)
+    json.dump(gate, open(OUT_JSON, "w"), indent=1, default=str)
+    open(OUT_MD, "w").write("\n".join(L) + "\n")
+    print("written", OUT_MD)
