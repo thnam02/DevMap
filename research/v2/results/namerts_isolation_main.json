@@ -1463,6 +1463,143 @@
    "wall_s": 190.3,
    "at": "2026-12-16T09:54:43Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/datasette/a8e13cc489b4": {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "a8e13cc489b41f2f9a5aa691f5eb1bedf99a0e0b",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "datasette/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 257.7,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 187.2,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 152.0,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 350.1,
+   "at": "2026-12-16T10:00:36Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/datasette/c435a8003069": {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "c435a800306987ef1d034f84f685b826153b55a5",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "datasette/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 256.7,
+    "universe": 2844,
+    "S": {
+     "selected": 1636,
+     "files": 27,
+     "time_share": 0.7316,
+     "test_s": 101.7,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1636,
+     "files": 27,
+     "time_share": 0.7316,
+     "test_s": 101.7,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 212.0,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 1640,
+     "files": 28,
+     "time_share": 0.7327,
+     "test_s": 101.85,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1640,
+     "files": 28,
+     "time_share": 0.7327,
+     "test_s": 101.85,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 220.5,
+   "at": "2026-12-16T10:04:17Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
