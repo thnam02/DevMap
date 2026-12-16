@@ -209,3 +209,60 @@ main slice, the benchmark job goes first.
     (test_record_speed). No recorder code reads the switches; only impact.py and importstate.py do.
   - That test alone, rerun: 3 of 3 passed with the set + F2, and 3 of 3 with every switch off.
   - The full suite with the set + F2, rerun: 382 passed.
+
+## Decisions of 2026-12-16 ~12:30Z, and what was done
+
+User:
+1. **Default set in v2.6.0.** It is on unless switched off. F2 (order-in-file) is opt-in. This is one small commit
+   with its own test, before the tag. The per-fix switches stay.
+2. **F6 goes into the default set** (its condition is met: highest peak 4,540 MB, above 4,096 MB), provided Track C
+   shows identical selections on every item and its memory and time are reported before and after. It stays exempt
+   from the +3 pp rule.
+3. **The held-out pair seen early:** nothing is chosen, changed or investigated because of it before the tag,
+   including which fix caused it. The ship rule runs on the development projects only. The gate table adds, per
+   fix, the 5 development pairs with the largest increase in tests selected, with the tool's reason for each.
+4. **Schedule.** B1b sympy can go to two workers at an instance boundary, with the freed memory used for Track C's
+   sympy and sqlalchemy items, one at a time, under the memory guard. That is done only if it brings the final gate
+   table at least 12 h earlier; the estimate comes first. The sqlalchemy ablation goes last, after the fix round's
+   main-slice work.
+5. The gate table states, per benchmark, how many rows the every-switch-off check covered and that all matched.
+
+Done:
+- **The default set (1).** Commit cff3f9e9 on branch v26-default (worktree ~/devmap-v26d), cut from v26-round
+  72496f9b.
+  - The switch is read the same way in impact.py and importstate.py:
+    - PROVISO_FIX unset: F1, F3, F5 and F6 are on.
+    - Set: its items are read in order, starting from none on. "default" adds the set, "none" clears it, "Fn"
+      adds a fix and "-Fn" removes one.
+    - So "" or "none" gives v2.5.1's selection, and "default,F2" gives the set with order-in-file.
+  - Its test is tests/test_v26_default_set.py.
+  - **Why a branch of its own.** Track C runs from ~/devmap-v26 and re-reads importstate.py for every snapshot, so
+    the change is not put there while Track C runs. v26-round is fast-forwarded to it once Track C's runs on
+    ~/devmap-v26 end, before the tag.
+  - **Track C's numbers do not depend on it.** Every configuration sets PROVISO_FIX explicitly, and "" means none
+    before and after the change.
+  - **Suite** (~/proviso-logs/v26-tests.log, 12:36-12:57Z): unset 385 passed (3 runs), "" 385 passed and
+    "default,F2" 385 passed.
+    - One earlier unset run had 1 failure: test_incremental UpdateTest
+      test_matches_a_fresh_recording_and_keeps_unaffected_files.
+    - That test alone passed 4 of 4 (unset, "default", and the set listed explicitly).
+    - The two full reruns unset passed. It is intermittent, like the recorder timing test before.
+- **The gate additions (3, 5), committed before numbers:**
+  - v26_explain.py dd7fe343: the pick rule is fixed in the script. It selects the chosen pairs again to keep the
+    tool's own reason: the full-suite reason, or its impact report, plus order-in-file and the import-time values
+    that change only with the fix. Each must equal Track C's selection.
+  - v26_write.py 6fdb6a82: the identity check as a table per benchmark, and F6's two conditions.
+  - Tested in a scratch folder on 2 pvlib picks; both matched Track C's selection.
+- **F6 before and after (2), committed before numbers:** v26_f6mem.py 2d7fe823. It uses valuerts_memory.py's 5
+  pairs, with every switch off and F6, in fresh processes, alternating which goes first. It is a main-slice item
+  (the off process peaks near 4.5 GB).
+- **Schedule estimate (4).** B1b's workers have fixed sympy version groups: worker 1 has 10 instances left, worker 0
+  has 7 and worker 2 has 5. At 3.3-3.9 h an instance, B1b ends about 17 Dec 21:00Z with 3 workers. Two workers
+  need a restart that splits the groups 10/9, and B1b then ends about 18 Dec 01:30Z. The final table also needs
+  Track C on B1b sympy's instances, so it cannot come before B1b ends.
+  - A, as now: final about 18 Dec 17:00Z.
+  - B, two workers: about 18 Dec 02:30Z (~14.5 h earlier).
+  - C, 3 workers, with Track C's main-slice items starting when worker 2 finishes its groups (~17 Dec 03:40Z): about
+    17 Dec 22:00Z (~19 h earlier).
+  - Sent to the user; nothing changed on B1b until they answer. Nothing starts the ablation after B1b
+    (slot_1216.sh ends with B1b).
