@@ -15,7 +15,7 @@ Items:
   b1   the B1 development projects' v2.5.1 rows (abl251.v251_rows: the ValueRTS-only redo rows, or the project's own
        rows where it ran in full on v2.5.1), scenarios S and F, on the map abl251.map_of names; universe and missing
        tests as abl251 (b1.universe_at with the row's universe_def).
-  b1b  results/b1b/valuerts-v2.5.1/rows.jsonl, scenario R, the map beside the stored R selection; the tree is the map's
+  b1b  results/b1b/valuerts-v2.5.1/rows.jsonl (counted instances only), scenario R, the map beside the stored R selection; the tree is the map's
        fixed commit (rescore_v232._fetch_commit) with the fix's source part reversed (b1b.reverse).
   b3   the sample (`b3sample`): every counted B3 case whose stored ValueRTS entry misses a visible failure (24), plus
        60 counted complete cases drawn with random.Random(20261216) from the sorted ids. The tree is the stored base
@@ -315,7 +315,9 @@ def select_b1b(repo=None):
     import rescore_v232 as RS
     import swe_probe as P
     meta, envs = P.load_instances(), B.envs_ok()
-    rows = sorted((r for r in b1b_rows() if repo is None or r["repo"] == repo), key=lambda r: (r["repo"], r["id"]))
+    # only the counted instances (inclusion.included): the gate table reads no other
+    rows = sorted((r for r in b1b_rows() if (repo is None or r["repo"] == repo)
+                   and (r.get("inclusion") or {}).get("included")), key=lambda r: (r["repo"], r["id"]))
     for k, r in enumerate(rows):
         f = os.path.join(work_out(), "b1b", f"{r['id']}.json")
         if _complete(f, ["R"]):
