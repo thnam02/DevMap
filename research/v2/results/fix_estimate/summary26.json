@@ -1,0 +1,1112 @@
+{
+ "b1": {
+  "broad_not_narrow": {
+   "R2 not F4": [],
+   "R2R4 not F2F4": [],
+   "R4 not F2": []
+  },
+  "counted": 1112,
+  "incomplete_before": 3,
+  "narrow_not_broad": [],
+  "not_simulated": {
+   "sqlalchemy: map 718 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 721 MB: over the 2 GB side limit to load": 4,
+   "sqlalchemy: map 722 MB: over the 2 GB side limit to load": 6,
+   "sqlalchemy: map 725 MB: over the 2 GB side limit to load": 4,
+   "sqlalchemy: map 726 MB: over the 2 GB side limit to load": 4,
+   "sqlalchemy: map 754 MB: over the 2 GB side limit to load": 4,
+   "sqlalchemy: map 756 MB: over the 2 GB side limit to load": 18,
+   "sqlalchemy: map 758 MB: over the 2 GB side limit to load": 10,
+   "sqlalchemy: map 759 MB: over the 2 GB side limit to load": 8,
+   "sqlalchemy: map 760 MB: over the 2 GB side limit to load": 6,
+   "sqlalchemy: map 761 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 762 MB: over the 2 GB side limit to load": 6,
+   "sqlalchemy: map 763 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 764 MB: over the 2 GB side limit to load": 16,
+   "sqlalchemy: map 765 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 766 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 767 MB: over the 2 GB side limit to load": 2,
+   "sqlalchemy: map 768 MB: over the 2 GB side limit to load": 4,
+   "sqlalchemy: map 769 MB: over the 2 GB side limit to load": 2
+  },
+  "per_project": {
+   "F2": {
+    "dask": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.5001,
+     "tests_before": 0.3447,
+     "time_after": 0.4819,
+     "time_before": 0.3641
+    },
+    "datasette": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.5341,
+     "tests_before": 0.4261,
+     "time_after": 0.7041,
+     "time_before": 0.5936
+    },
+    "loguru": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.5033,
+     "tests_before": 0.3489,
+     "time_after": 0.5721,
+     "time_before": 0.4264
+    },
+    "pvlib": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.1477,
+     "tests_before": 0.1008,
+     "time_after": 0.116,
+     "time_before": 0.1001
+    },
+    "pygments": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.1312,
+     "tests_before": 0.1189,
+     "time_after": 0.1497,
+     "time_before": 0.1442
+    },
+    "pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4287,
+     "tests_before": 0.3025,
+     "time_after": 0.5419,
+     "time_before": 0.413
+    },
+    "seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3352,
+     "tests_before": 0.2641,
+     "time_after": 0.4097,
+     "time_before": 0.3175
+    },
+    "sphinx": {
+     "incomplete_after": 3,
+     "incomplete_before": 3,
+     "rows": 100,
+     "tests_after": 0.4087,
+     "tests_before": 0.2834,
+     "time_after": 0.6681,
+     "time_before": 0.399
+    },
+    "sqlglot": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.5411,
+     "tests_before": 0.4034,
+     "time_after": 0.6213,
+     "time_before": 0.5603
+    },
+    "sympy": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.2612,
+     "tests_before": 0.1332,
+     "time_after": 0.3835,
+     "time_before": 0.2441
+    },
+    "xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3958,
+     "tests_before": 0.3047,
+     "time_after": 0.4529,
+     "time_before": 0.3776
+    }
+   },
+   "F2F4": {
+    "dask": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.5407,
+     "tests_before": 0.3447,
+     "time_after": 0.5193,
+     "time_before": 0.3641
+    },
+    "datasette": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.5846,
+     "tests_before": 0.4261,
+     "time_after": 0.7399,
+     "time_before": 0.5936
+    },
+    "loguru": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.5848,
+     "tests_before": 0.3489,
+     "time_after": 0.6537,
+     "time_before": 0.4264
+    },
+    "pvlib": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.1675,
+     "tests_before": 0.1008,
+     "time_after": 0.185,
+     "time_before": 0.1001
+    },
+    "pygments": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.1429,
+     "tests_before": 0.1189,
+     "time_after": 0.189,
+     "time_before": 0.1442
+    },
+    "pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4847,
+     "tests_before": 0.3025,
+     "time_after": 0.6104,
+     "time_before": 0.413
+    },
+    "seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3645,
+     "tests_before": 0.2641,
+     "time_after": 0.4394,
+     "time_before": 0.3175
+    },
+    "sphinx": {
+     "incomplete_after": 3,
+     "incomplete_before": 3,
+     "rows": 100,
+     "tests_after": 0.4464,
+     "tests_before": 0.2834,
+     "time_after": 0.7011,
+     "time_before": 0.399
+    },
+    "sqlglot": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.6115,
+     "tests_before": 0.4034,
+     "time_after": 0.7047,
+     "time_before": 0.5603
+    },
+    "sympy": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.2776,
+     "tests_before": 0.1332,
+     "time_after": 0.3957,
+     "time_before": 0.2441
+    },
+    "xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4332,
+     "tests_before": 0.3047,
+     "time_after": 0.4844,
+     "time_before": 0.3776
+    }
+   },
+   "F4": {
+    "dask": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4497,
+     "tests_before": 0.3447,
+     "time_after": 0.453,
+     "time_before": 0.3641
+    },
+    "datasette": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.5014,
+     "tests_before": 0.4261,
+     "time_after": 0.6557,
+     "time_before": 0.5936
+    },
+    "loguru": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4447,
+     "tests_before": 0.3489,
+     "time_after": 0.5249,
+     "time_before": 0.4264
+    },
+    "pvlib": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.1328,
+     "tests_before": 0.1008,
+     "time_after": 0.1713,
+     "time_before": 0.1001
+    },
+    "pygments": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.1307,
+     "tests_before": 0.1189,
+     "time_after": 0.1836,
+     "time_before": 0.1442
+    },
+    "pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3777,
+     "tests_before": 0.3025,
+     "time_after": 0.5004,
+     "time_before": 0.413
+    },
+    "seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3127,
+     "tests_before": 0.2641,
+     "time_after": 0.3675,
+     "time_before": 0.3175
+    },
+    "sphinx": {
+     "incomplete_after": 3,
+     "incomplete_before": 3,
+     "rows": 100,
+     "tests_after": 0.3493,
+     "tests_before": 0.2834,
+     "time_after": 0.4698,
+     "time_before": 0.399
+    },
+    "sqlglot": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.5268,
+     "tests_before": 0.4034,
+     "time_after": 0.6597,
+     "time_before": 0.5603
+    },
+    "sympy": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.1538,
+     "tests_before": 0.1332,
+     "time_after": 0.265,
+     "time_before": 0.2441
+    },
+    "xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3509,
+     "tests_before": 0.3047,
+     "time_after": 0.4122,
+     "time_before": 0.3776
+    }
+   },
+   "R2": {
+    "dask": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.4692,
+     "tests_before": 0.3447,
+     "time_after": 0.4716,
+     "time_before": 0.3641
+    },
+    "datasette": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.507,
+     "tests_before": 0.4261,
+     "time_after": 0.6571,
+     "time_before": 0.5936
+    },
+    "loguru": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.489,
+     "tests_before": 0.3489,
+     "time_after": 0.5743,
+     "time_before": 0.4264
+    },
+    "pvlib": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.1559,
+     "tests_before": 0.1008,
+     "time_after": 0.2056,
+     "time_before": 0.1001
+    },
+    "pygments": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.1334,
+     "tests_before": 0.1189,
+     "time_after": 0.1853,
+     "time_before": 0.1442
+    },
+    "pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3851,
+     "tests_before": 0.3025,
+     "time_after": 0.5105,
+     "time_before": 0.413
+    },
+    "seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3195,
+     "tests_before": 0.2641,
+     "time_after": 0.3766,
+     "time_before": 0.3175
+    },
+    "sphinx": {
+     "incomplete_after": 3,
+     "incomplete_before": 3,
+     "rows": 100,
+     "tests_after": 0.3752,
+     "tests_before": 0.2834,
+     "time_after": 0.5066,
+     "time_before": 0.399
+    },
+    "sqlglot": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 104,
+     "tests_after": 0.526,
+     "tests_before": 0.4034,
+     "time_after": 0.6612,
+     "time_before": 0.5603
+    },
+    "sympy": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.154,
+     "tests_before": 0.1332,
+     "time_after": 0.2656,
+     "time_before": 0.2441
+    },
+    "xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 100,
+     "tests_after": 0.3724,
+     "tests_before": 0.3047,
+     "time_after": 0.4371,
+     "time_before": 0.3776
+    }
+   },
+   "R4": {
+    "sympy": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 98,
+     "tests_after": 0.3211,
+     "tests_before": 0.1359,
+     "time_after": 0.437,
+     "time_before": 0.2491
+    }
+   }
+  },
+  "rows": 1216,
+  "rules": {
+   "F2": {
+    "incomplete_before": 3,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 1112,
+    "rows_with_tests_added": 686,
+    "tests_after": 0.3809,
+    "tests_before": 0.276,
+    "time_after": 0.4641,
+    "time_before": 0.359,
+    "time_median_after": 0.4644,
+    "time_median_before": 0.1879
+   },
+   "F2F4": {
+    "incomplete_before": 3,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 1112,
+    "rows_with_tests_added": 829,
+    "tests_after": 0.4219,
+    "tests_before": 0.276,
+    "time_after": 0.5115,
+    "time_before": 0.359,
+    "time_median_after": 0.5565,
+    "time_median_before": 0.1879
+   },
+   "F4": {
+    "incomplete_before": 3,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 1112,
+    "rows_with_tests_added": 440,
+    "tests_after": 0.3397,
+    "tests_before": 0.276,
+    "time_after": 0.4247,
+    "time_before": 0.359,
+    "time_median_after": 0.2534,
+    "time_median_before": 0.1879
+   },
+   "R2": {
+    "incomplete_before": 3,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 1112,
+    "rows_with_tests_added": 500,
+    "tests_after": 0.3537,
+    "tests_before": 0.276,
+    "time_after": 0.4417,
+    "time_before": 0.359,
+    "time_median_after": 0.2859,
+    "time_median_before": 0.1879
+   },
+   "R4": {
+    "incomplete_before": 0,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 98,
+    "rows_with_tests_added": 80,
+    "tests_after": 0.3211,
+    "tests_before": 0.1359,
+    "time_after": 0.437,
+    "time_before": 0.2491,
+    "time_median_after": 0.3597,
+    "time_median_before": 0.0438
+   }
+  },
+  "simulated": 1112
+ },
+ "b1b": {
+  "broad_not_narrow": {
+   "R2 not F4": [],
+   "R2R4 not F2F4": [],
+   "R4 not F2": []
+  },
+  "counted": 159,
+  "incomplete_before": 0,
+  "narrow_not_broad": [],
+  "not_simulated": {},
+  "per_project": {
+   "F2": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 9,
+     "tests_after": 0.1981,
+     "tests_before": 0.1436,
+     "time_after": 0.2303,
+     "time_before": 0.1375
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 37,
+     "tests_after": 0.3981,
+     "tests_before": 0.31,
+     "time_after": 0.4782,
+     "time_before": 0.3662
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 21,
+     "tests_after": 0.8039,
+     "tests_before": 0.7693,
+     "time_after": 0.9085,
+     "time_before": 0.8534
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 7,
+     "tests_after": 0.6863,
+     "tests_before": 0.6636,
+     "time_after": 0.7862,
+     "time_before": 0.782
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 85,
+     "tests_after": 0.4284,
+     "tests_before": 0.2136,
+     "time_after": 0.5746,
+     "time_before": 0.4542
+    }
+   },
+   "F2F4": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 9,
+     "tests_after": 0.1981,
+     "tests_before": 0.1436,
+     "time_after": 0.2303,
+     "time_before": 0.1375
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 37,
+     "tests_after": 0.4433,
+     "tests_before": 0.31,
+     "time_after": 0.5154,
+     "time_before": 0.3662
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 21,
+     "tests_after": 0.8121,
+     "tests_before": 0.7693,
+     "time_after": 0.9092,
+     "time_before": 0.8534
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 7,
+     "tests_after": 0.6863,
+     "tests_before": 0.6636,
+     "time_after": 0.7862,
+     "time_before": 0.782
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 85,
+     "tests_after": 0.4713,
+     "tests_before": 0.2136,
+     "time_after": 0.6022,
+     "time_before": 0.4542
+    }
+   },
+   "F4": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 9,
+     "tests_after": 0.1436,
+     "tests_before": 0.1436,
+     "time_after": 0.1375,
+     "time_before": 0.1375
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 37,
+     "tests_after": 0.3637,
+     "tests_before": 0.31,
+     "time_after": 0.409,
+     "time_before": 0.3662
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 21,
+     "tests_after": 0.7777,
+     "tests_before": 0.7693,
+     "time_after": 0.8541,
+     "time_before": 0.8534
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 7,
+     "tests_after": 0.6636,
+     "tests_before": 0.6636,
+     "time_after": 0.782,
+     "time_before": 0.782
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 85,
+     "tests_after": 0.2845,
+     "tests_before": 0.2136,
+     "time_after": 0.4943,
+     "time_before": 0.4542
+    }
+   },
+   "R2": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 9,
+     "tests_after": 0.1436,
+     "tests_before": 0.1436,
+     "time_after": 0.1375,
+     "time_before": 0.1375
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 37,
+     "tests_after": 0.4222,
+     "tests_before": 0.31,
+     "time_after": 0.4712,
+     "time_before": 0.3662
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 21,
+     "tests_after": 0.793,
+     "tests_before": 0.7693,
+     "time_after": 0.877,
+     "time_before": 0.8534
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 7,
+     "tests_after": 0.6636,
+     "tests_before": 0.6636,
+     "time_after": 0.782,
+     "time_before": 0.782
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 85,
+     "tests_after": 0.3584,
+     "tests_before": 0.2136,
+     "time_after": 0.5485,
+     "time_before": 0.4542
+    }
+   }
+  },
+  "rows": 270,
+  "rules": {
+   "F2": {
+    "incomplete_before": 0,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 159,
+    "rows_with_tests_added": 122,
+    "tests_after": 0.4692,
+    "tests_before": 0.3253,
+    "time_after": 0.5861,
+    "time_before": 0.4829,
+    "time_median_after": 0.599,
+    "time_median_before": 0.3414
+   },
+   "F2F4": {
+    "incomplete_before": 0,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 159,
+    "rows_with_tests_added": 125,
+    "tests_after": 0.5038,
+    "tests_before": 0.3253,
+    "time_after": 0.6096,
+    "time_before": 0.4829,
+    "time_median_after": 0.6172,
+    "time_median_before": 0.3414
+   },
+   "F4": {
+    "incomplete_before": 0,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 159,
+    "rows_with_tests_added": 35,
+    "tests_after": 0.3768,
+    "tests_before": 0.3253,
+    "time_after": 0.5144,
+    "time_before": 0.4829,
+    "time_median_after": 0.4168,
+    "time_median_before": 0.3414
+   },
+   "R2": {
+    "incomplete_before": 0,
+    "made_complete": 0,
+    "made_incomplete": 0,
+    "rows": 159,
+    "rows_with_tests_added": 52,
+    "tests_after": 0.4319,
+    "tests_before": 0.3253,
+    "time_after": 0.5609,
+    "time_before": 0.4829,
+    "time_median_after": 0.5534,
+    "time_median_before": 0.3414
+   }
+  },
+  "simulated": 270
+ },
+ "b3": {
+  "broad_not_narrow": {
+   "R2 not F4": [
+    "sphinx-doc__sphinx sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 A",
+    "sphinx-doc__sphinx sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b A",
+    "sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet A",
+    "sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 A",
+    "sphinx-doc__sphinx sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5 A",
+    "sphinx-doc__sphinx sphinx-doc__sphinx-9902::test/20240820_honeycomb A",
+    "sympy__sympy sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet A",
+    "sympy__sympy sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022 A"
+   ],
+   "R2R4 not F2F4": [
+    "sphinx-doc__sphinx sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b A"
+   ],
+   "R4 not F2": []
+  },
+  "counted": 322,
+  "incomplete_before": 24,
+  "narrow_not_broad": [
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10323::verified/20250112_ugaiforge A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10449::verified/20241120_artemis_agent A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20250410_cortexa A",
+   "sphinx-doc__sphinx sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16 A"
+  ],
+  "not_simulated": {},
+  "per_project": {
+   "F2": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 15,
+     "tests_after": 0.2525,
+     "tests_before": 0.2242,
+     "time_after": 0.1833,
+     "time_before": 0.1738
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 74,
+     "tests_after": 0.489,
+     "tests_before": 0.3426,
+     "time_after": 0.5997,
+     "time_before": 0.4459
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 18,
+     "tests_after": 0.882,
+     "tests_before": 0.8608,
+     "time_after": 0.9303,
+     "time_before": 0.8888
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 8,
+     "tests_after": 0.6731,
+     "tests_before": 0.5323,
+     "time_after": 0.7503,
+     "time_before": 0.6473
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 4,
+     "incomplete_before": 16,
+     "rows": 84,
+     "tests_after": 0.5083,
+     "tests_before": 0.3038,
+     "time_after": 0.6251,
+     "time_before": 0.4971
+    },
+    "sympy__sympy": {
+     "incomplete_after": 1,
+     "incomplete_before": 8,
+     "rows": 123,
+     "tests_after": 0.3848,
+     "tests_before": 0.3029,
+     "time_after": 0.4464,
+     "time_before": 0.3822
+    }
+   },
+   "F2F4": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 15,
+     "tests_after": 0.2577,
+     "tests_before": 0.2242,
+     "time_after": 0.1833,
+     "time_before": 0.1738
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 74,
+     "tests_after": 0.5148,
+     "tests_before": 0.3426,
+     "time_after": 0.6192,
+     "time_before": 0.4459
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 18,
+     "tests_after": 0.882,
+     "tests_before": 0.8608,
+     "time_after": 0.9303,
+     "time_before": 0.8888
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 8,
+     "tests_after": 0.6731,
+     "tests_before": 0.5323,
+     "time_after": 0.7503,
+     "time_before": 0.6473
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 3,
+     "incomplete_before": 16,
+     "rows": 84,
+     "tests_after": 0.5385,
+     "tests_before": 0.3038,
+     "time_after": 0.6504,
+     "time_before": 0.4971
+    },
+    "sympy__sympy": {
+     "incomplete_after": 1,
+     "incomplete_before": 8,
+     "rows": 123,
+     "tests_after": 0.3908,
+     "tests_before": 0.3029,
+     "time_after": 0.4569,
+     "time_before": 0.3822
+    }
+   },
+   "F4": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 15,
+     "tests_after": 0.2384,
+     "tests_before": 0.2242,
+     "time_after": 0.1738,
+     "time_before": 0.1738
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 74,
+     "tests_after": 0.3816,
+     "tests_before": 0.3426,
+     "time_after": 0.4784,
+     "time_before": 0.4459
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 18,
+     "tests_after": 0.8608,
+     "tests_before": 0.8608,
+     "time_after": 0.8888,
+     "time_before": 0.8888
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 8,
+     "tests_after": 0.5324,
+     "tests_before": 0.5323,
+     "time_after": 0.6473,
+     "time_before": 0.6473
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 15,
+     "incomplete_before": 16,
+     "rows": 84,
+     "tests_after": 0.3484,
+     "tests_before": 0.3038,
+     "time_after": 0.5269,
+     "time_before": 0.4971
+    },
+    "sympy__sympy": {
+     "incomplete_after": 8,
+     "incomplete_before": 8,
+     "rows": 123,
+     "tests_after": 0.313,
+     "tests_before": 0.3029,
+     "time_after": 0.3967,
+     "time_before": 0.3822
+    }
+   },
+   "R2": {
+    "mwaskom__seaborn": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 15,
+     "tests_after": 0.2394,
+     "tests_before": 0.2242,
+     "time_after": 0.174,
+     "time_before": 0.1738
+    },
+    "pydata__xarray": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 74,
+     "tests_after": 0.4168,
+     "tests_before": 0.3426,
+     "time_after": 0.5134,
+     "time_before": 0.4459
+    },
+    "pylint-dev__pylint": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 18,
+     "tests_after": 0.8608,
+     "tests_before": 0.8608,
+     "time_after": 0.8888,
+     "time_before": 0.8888
+    },
+    "pytest-dev__pytest": {
+     "incomplete_after": 0,
+     "incomplete_before": 0,
+     "rows": 8,
+     "tests_after": 0.5489,
+     "tests_before": 0.5323,
+     "time_after": 0.6726,
+     "time_before": 0.6473
+    },
+    "sphinx-doc__sphinx": {
+     "incomplete_after": 9,
+     "incomplete_before": 16,
+     "rows": 84,
+     "tests_after": 0.4079,
+     "tests_before": 0.3038,
+     "time_after": 0.5715,
+     "time_before": 0.4971
+    },
+    "sympy__sympy": {
+     "incomplete_after": 6,
+     "incomplete_before": 8,
+     "rows": 123,
+     "tests_after": 0.3221,
+     "tests_before": 0.3029,
+     "time_after": 0.4145,
+     "time_before": 0.3822
+    }
+   },
+   "R4": {
+    "sympy__sympy": {
+     "incomplete_after": 1,
+     "incomplete_before": 8,
+     "rows": 116,
+     "tests_after": 0.4089,
+     "tests_before": 0.2806,
+     "time_after": 0.4535,
+     "time_before": 0.3619
+    }
+   }
+  },
+  "rows": 419,
+  "rules": {
+   "F2": {
+    "incomplete_before": 24,
+    "made_complete": 19,
+    "made_incomplete": 0,
+    "rows": 322,
+    "rows_with_tests_added": 236,
+    "tests_after": 0.4698,
+    "tests_before": 0.3455,
+    "time_after": 0.5506,
+    "time_before": 0.452,
+    "time_median_after": 0.5892,
+    "time_median_before": 0.2746
+   },
+   "F2F4": {
+    "incomplete_before": 24,
+    "made_complete": 20,
+    "made_incomplete": 0,
+    "rows": 322,
+    "rows_with_tests_added": 238,
+    "tests_after": 0.4861,
+    "tests_before": 0.3455,
+    "time_after": 0.5657,
+    "time_before": 0.452,
+    "time_median_after": 0.6244,
+    "time_median_before": 0.2746
+   },
+   "F4": {
+    "incomplete_before": 24,
+    "made_complete": 1,
+    "made_incomplete": 0,
+    "rows": 322,
+    "rows_with_tests_added": 60,
+    "tests_after": 0.3706,
+    "tests_before": 0.3455,
+    "time_after": 0.4728,
+    "time_before": 0.452,
+    "time_median_after": 0.3266,
+    "time_median_before": 0.2746
+   },
+   "R2": {
+    "incomplete_before": 24,
+    "made_complete": 9,
+    "made_incomplete": 0,
+    "rows": 322,
+    "rows_with_tests_added": 84,
+    "tests_after": 0.3981,
+    "tests_before": 0.3455,
+    "time_after": 0.4999,
+    "time_before": 0.452,
+    "time_median_after": 0.4131,
+    "time_median_before": 0.2746
+   },
+   "R4": {
+    "incomplete_before": 8,
+    "made_complete": 7,
+    "made_incomplete": 0,
+    "rows": 116,
+    "rows_with_tests_added": 87,
+    "tests_after": 0.4089,
+    "tests_before": 0.2806,
+    "time_after": 0.4535,
+    "time_before": 0.3619,
+    "time_median_after": 0.2233,
+    "time_median_before": 0.0339
+   }
+  },
+  "simulated": 419
+ }
+}
