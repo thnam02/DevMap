@@ -20,6 +20,9 @@ cfree() { df -B1 --output=avail /mnt/c | tail -1; }
 [ -f $OV/sqla_rerun1p.done ] && { log "already done"; exit 0; }
 log "waiting for the second window to close (overnight/second_window.closed)"
 until [ -f $OV/second_window.closed ]; do sleep 300; done
+# (user, 2026-12-16 05:05Z: "start the sqlalchemy rerun now") the 20 GB C: start gate is waived while
+# overnight/sqla_rerun1p.cgate_waived exists (C: had 12 GB; cdisk_watch.sh still freezes app.slice under 2 GB)
+[ -f $OV/sqla_rerun1p.cgate_waived ] && log "C: start gate waived by the user ($(( $(cfree) / 1073741824 )) GB free)" || \
 until [ $(cfree) -ge $((20 * 1073741824)) ]; do sleep 300; done
 complete() {
   python3 - $RES/b1/sqlalchemy/tools_rerun_$TAG.json <<'PY'
