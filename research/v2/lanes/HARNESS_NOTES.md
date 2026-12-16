@@ -526,3 +526,18 @@ The second window waits at most 45 min for this, then is thawed.
   written by hand.
 - **Item 2, B1b sympy (25 instances, v2.5.1).** Started 06:14Z as planned, in ~/devmap-v251-b1b.
 - **Item 3 has not run.** Its quiet slot was taken by B1b; when it runs is left to the user.
+
+## 2026-12-16 11:25-11:30Z: v2.6 Track C stopped and restarted after a harness fix
+- **Found by the identity check.** With every switch off, 28 of pvlib's 100 scenario rows differed from the stored
+  v2.5.1 selection (all smaller; 2 lost a visible catch). Cause: v26_eval.py ran B1's import-time snapshot in its own
+  interpreter (venv-v26), which cannot import pvlib's dependencies, so no import-time change was found. With
+  pvlib's own interpreter the v2.6 src, all switches off, gives the stored selection on the pairs checked (441 = 441,
+  29 = 29).
+- **Fixes, before any rerun:** fe4f780c (B1 selects in the project's interpreter, as b1run.sh ran it; every record
+  names its interpreter) and d89f7eb3 (B1b's tree built as the v2.5.1 redo built it: test folder, pytest's
+  _version.py).
+- **Stopped:** only the queue script (v26queue.sh, pid 1234741) at 11:25Z; its pygments unit ran on to its last pair
+  (11:27Z). Nothing killed mid-pair.
+- **Kept apart, not reported:** the pvlib and pygments records made before the fix, moved to
+  <PROVISO_WORK>/v26eval-wrongpy-20261216/b1 (README there). Both projects are measured again.
+- **Restarted** 11:29Z as lanes/v26queue2.sh (4a37b132), tmux v26queue, same order from pvlib.
