@@ -261,7 +261,7 @@ def _spans(text):
     return out
 
 
-def f4_targets(path, before, after, mp):
+def f4_targets(path, before, after, mp, narrow=False):
     """F4 as written (user 2026-12-16), one changed package file: (tests added, what targeted them).
     A changed signature counts as a change to that function (the tests whose record ran it). A method added or removed,
     or a class attribute changed (also: a class's bases or decorators changed, a nested class added, a class removed),
@@ -320,8 +320,10 @@ def f4_targets(path, before, after, mp):
             file_level = True
             why.append("class added " + c)
     if sorted(sb) != sorted(sa):
-        file_level = True
-        why.append("module-level statements")
+        # F4n (Track A adjustment, 2026-12-16): a changed module-level statement has a narrower target, the readers of
+        # the values it changes (the import-time comparison, already in the stored selection): no file target
+        file_level = file_level or not narrow
+        why.append("module-level statements" + (" (F4n: readers only)" if narrow else ""))
     out = set()
     if funcs:
         out |= mp.holders({(path, sp[q][0]) for q in funcs if q in sp})
@@ -343,6 +345,15 @@ def f2_add(mp, keys):
         f = t.split("::", 1)[0]
         first[f] = min(first.get(f, 10 ** 9), mp.pos[t])
     return {t for t in mp.order if t.split("::", 1)[0] in first and mp.pos[t] > first[t.split("::", 1)[0]]}
+
+
+def f2n_add(mp, keys):
+    """F2n (Track A adjustment, 2026-12-16): F2's later tests of the file, only those whose record (own or a fixture's)
+    holds code of a module that holds a changed function: a test that took a cached result still ran the cached entry
+    point of that module, so a later test that ran none of its code cannot have reused the changed function's result."""
+    later = f2_add(mp, keys)
+    files = {k[0] for k in keys}
+    return {t for t in later if any(x[0] in files for x in (mp.all_of(t) or ()))}
 
 
 def universe(cov_tests, base, how):
@@ -411,6 +422,13 @@ def whatif_row(bench, project, rid, scen, row, mp, U, T, raw_sel, before_after, 
             f4 |= got
         add["F4"] = f4 & U
         add["F2F4"] = add["F2"] | add["F4"]
+        # the adjusted variants (F2n, F4n) beside the rules as written
+        add["F2n"] = f2n_add(mp, keys) & U
+        f4n = set()
+        for f, (b, a) in before_after.items():
+            f4n |= f4_targets(f, b, a, mp, narrow=True)[0]
+        add["F4n"] = f4n & U
+        add["F2nF4n"] = add["F2n"] | add["F4n"]
     out = {"bench": bench, "project": project, "id": rid, "scenario": scen,
            "stored": {"selected": P.get("selected"), "time_share": P.get("time_share"), "universe": row.get("universe"),
                       "missed_visible": len(missed), "full": P.get("full")},
@@ -875,7 +893,7 @@ def summary26():
                "broad_not_narrow": {}}
         m = lambda xs: round(statistics.mean(xs), 4) if xs else None
         md = lambda xs: round(statistics.median(xs), 4) if xs else None
-        for rule in ("F2", "F4", "F2F4", "R2", "R4"):
+        for rule in ("F2", "F4", "F2F4", "F2n", "F4n", "F2nF4n", "R2", "R4"):
             on = [x for x in cnt if rule in x]
             if not on:
                 continue
