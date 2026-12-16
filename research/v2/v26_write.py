@@ -150,8 +150,20 @@ def write(preliminary=False):
         if bad or mvbad:
             id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} differs: " + ", ".join(f"{p} {i[:10]} {s}" for p, i, s in (bad or mvbad)[:10]))
     L += [""] + id_rows
-    L += ["", "Source commits measured: " + ", ".join(f"{h}{' (uncommitted src)' if d else ''}: {n} rows"
-                                                     for (h, d), n in sorted(heads.items(), key=str)), ""]
+    # (user, 2026-12-16) which commit each Track C number came from: per benchmark and project, the src commit of
+    # the checkout each record was made in (v26_eval.py records it with every item)
+    per_src = collections.defaultdict(collections.Counter)
+    for b in ("b1", "b1b", "b3"):
+        for p, i, sc, recs, x in data.get(b, []):
+            per_src[(b, p)][(x.get("src_head") or "unrecorded") + (" (uncommitted src)" if x.get("src_dirty") else "")] += 1
+    gate["src_commits"] = {f"{b} {p}": dict(c) for (b, p), c in per_src.items()}
+    L += ["", "### Which commit each number came from", "",
+          "The v26 src commit of the checkout each Track C record was made in (scenario rows):", "",
+          "| Benchmark | Project | Commit (rows) |", "|---|---|---|"]
+    for (b, p), c in sorted(per_src.items()):
+        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {p} | "
+                 + ", ".join(f"{h} ({n})" for h, n in sorted(c.items())) + " |")
+    L.append("")
     # ---------------------------------------------------------------- per configuration
     table = {}
     for c in FIX_ROWS:
@@ -273,7 +285,8 @@ def write(preliminary=False):
         L.append("Before and after on sqlalchemy (`v26_f6mem.py`): not measured yet; it runs on the main slice with "
                  "Track C's sqlalchemy item.")
     else:
-        L += [f"Before and after on sqlalchemy (`v26_f6mem.py`, {f6.get('src_head')}, status {f6.get('status')}): "
+        L += [f"Before and after on sqlalchemy (`v26_f6mem.py`, src commit {f6.get('src_head')}"
+              f"{' (uncommitted src)' if f6.get('src_dirty') else ''}, status {f6.get('status')}): "
               "per pair and scenario, one fresh process each, a cold selection; off = PROVISO_FIX=\"\" (json.load), "
               "F6 = PROVISO_FIX=F6 (the compact loader). PSS and RSS are summed over the process tree, sampled every "
               "0.2 s; MB is MiB.", "",
@@ -337,7 +350,8 @@ def write(preliminary=False):
                     why += f"; added over off: {add}"
                 same = acc.get("equal_track_c")
                 L.append(f"- {p['project']} {p['id'][:12]} {p['scenario']}: {p['off_selected']} → {p['selected']} "
-                         f"(+{p['increase']}). {why}" + ("" if same in (None, True) else " (**not the same as Track C**)"))
+                         f"(+{p['increase']}). {why}" + ("" if same in (None, True) else " (**not the same as Track C**)")
+                         + (f" [explained at src {e.get('src_head')}]" if e and e.get("src_head") else ""))
                 out.append({**p, "reason": why, "same_as_track_c": same})
             gate["largest_increases"][c] = out
     os.makedirs(V.OUTR, exist_ok=True)
