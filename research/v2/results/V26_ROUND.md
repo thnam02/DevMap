@@ -266,3 +266,39 @@ Done:
     17 Dec 22:00Z (~19 h earlier).
   - Sent to the user; nothing changed on B1b until they answer. Nothing starts the ablation after B1b
     (slot_1216.sh ends with B1b).
+
+## Decisions of 2026-12-16 ~13:45Z, and what was done
+
+User:
+- **Option C.** B1b sympy stays at three workers. Track C's sympy and sqlalchemy items start when worker 2 finishes
+  its last group, in the memory it frees. There is no restart of B1b. A Track C item pauses first if memory gets
+  tight, never B1b. The ablation stays last.
+- **The default-on change** stays on v26-default until Track C no longer reads ~/devmap-v26, then it is merged
+  before the tag. The gate table says which commit each Track C number came from.
+- **The two intermittent tests** (the recorder's fork-server timeout test, the incremental-update test) are run 50
+  times with every switch off and 50 times with the default set before the tag.
+  - Same failure rates: they are recorded as flaky tests that predate the round.
+  - Different rates: stop and tell the user.
+- The preliminary table goes out when the side queue ends. The final one goes out when sympy, sqlalchemy and B1b
+  sympy are in.
+
+Done:
+- **Main-slice launcher:** lanes/v26c_main.sh ae9e042a, in tmux v26c, from 13:55Z.
+  - It waits for B1b's `--worker 2` process to exit; B1b is not touched.
+  - Then, one at a time: B1 sympy, B1 sqlalchemy, F6 before and after (v26_f6mem.py), B3 sympy.
+  - After the side queue: B1b sympy, again every 30 min while B1b runs and once after it ends. Then the explain
+    pick and run, then the final v26_write.py.
+- **Memory guard:**
+  - An item starts only with MemAvailable >= 7,500 MB.
+  - While it runs, its unit is frozen below 2,500 MB (a GUARD EVENT line) and thawed at 4,500 MB.
+  - Units have OOMScoreAdjust=1000, so the kernel takes a Track C item first.
+  - MemoryMax 6G, CPUQuota 100%, Nice 19, CPUWeight 1, idle IO.
+  - Freezing a user unit was tested (systemd 255): the unit stays active and does not advance until thawed.
+- **Preliminary-table launcher:** lanes/v26c_after_side.sh cdc4cf3e, in tmux v26after. When v26queue2 logs "side
+  done", it runs the explain pick, explains the side-slice projects and writes the preliminary table, on the side
+  slice.
+- **Commits per number:** v26_write.py d0d8d643 has a table of the src commit per benchmark and project.
+  v26_explain.py 045633e5 records its src commit.
+- **Flaky-test runs** started 13:4xZ (unit v26flaky, side slice, ~/devmap-v26d at cff3f9e9).
+  - Each test runs with PROVISO_FIX="" and unset, alternating, 50 rounds.
+  - Log: ~/proviso-logs/v26-flaky.log; script: ~/proviso-logs/bin/flaky50.sh.
