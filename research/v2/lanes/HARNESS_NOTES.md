@@ -516,3 +516,13 @@ The second window waits at most 45 min for this, then is thawed.
   start and kept running below it. slot_1216.sh waits for it, so items 1-3 (memory measurement, sqlalchemy ablation,
   B1b sympy) wait too. Left for the user to decide.
 - The v2.6 round resumed: Track A rerun from the start; tool suite runs (all off, F5, F2, F4) on the side slice.
+
+## 2026-12-16 06:07-06:25Z: slot 1216
+- **sqlalchemy tool rerun.** Done 06:07Z: all 15 pairs, rows re-scored and committed. The slot then started.
+- **Item 1, ValueRTS memory.** Exit 0 with no kill line, and 10 of 10 selections equal the stored ones. Report:
+  results/VALUERTS_MEMORY.md 6f291835.
+- **A bug in slot_1216.sh.** Its commit helper looped with `for k in ...`, which overwrote the kill count, so item 1
+  was logged as "killed" and item 3 (the sqlalchemy ablation) was skipped. Fixed in 92866529. vrmem.done was
+  written by hand.
+- **Item 2, B1b sympy (25 instances, v2.5.1).** Started 06:14Z as planned, in ~/devmap-v251-b1b.
+- **Item 3 has not run.** Its quiet slot was taken by B1b; when it runs is left to the user.
