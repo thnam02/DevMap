@@ -120,3 +120,86 @@ main slice, the benchmark job goes first.
   passed each (~/proviso-logs/v26-tests.log, 08:23-08:39Z).
 - **Pilot.** A loguru pilot on uncommitted code gave the stored selection on 56 of 56 scenario rows with every switch
   off. Its records are kept apart in v26eval-pilot-20261216 and not reported. Track C starts from the committed code.
+
+## Decisions of 2026-12-16 ~11:00Z (user)
+
+- **Track C's sympy and sqlalchemy items** (B1 sympy, B1 sqlalchemy, B3's 37 sympy cases) run after B1b sympy and
+  the sqlalchemy ablation. Benchmark jobs go first, and no measurement is worth risking a memory kill on B1b.
+- **Preliminary gate table** when the side queue ends: the development projects without sympy and sqlalchemy, B1b
+  and the non-sympy B3 sample, marked preliminary, with the ship rule applied to that part
+  (`v26_write.py --preliminary`: results/V26_GATE_PRELIMINARY.md, results/v26/gate_preliminary.json; it lists what is
+  not measured yet).
+- **Final gate table** when sympy and sqlalchemy are in (`v26_write.py` refuses to write it before every counted row
+  is measured). The user confirms the set on the final table only; nothing is tagged before that.
+- **F6** goes into the default set only if the memory measurement shows ValueRTS's own selection peak above 4 GB on
+  sqlalchemy; until then it is measured as a separate switch (its own row). The measurement (VALUERTS_MEMORY.md,
+  6f291835, v2.5.1): 3,836 to 4,540 MB PSS, above 4,096 MB on 6 of 10 cold selections; VmHWM 3,904 to 4,317 MB, above
+  on 6 of 10. F6 changes no selection, so the default set's numbers are the same with or without it.
+- **Track E is prepared before the tag** (scripts, row layout, report generator), committed before any numbers.
+
+## Track C: harness fix (2026-12-16 11:25Z)
+
+- The identity check found it: with every switch off, 28 of pvlib's 100 scenario rows differed from the stored
+  v2.5.1 selection. B1's import-time snapshot ran in venv-v26's interpreter, which cannot import pvlib's
+  dependencies. With the project's interpreter (b1run.sh's) the v2.6 src, all switches off, gives the stored selection.
+- Fixed in fe4f780c (B1 in the project's interpreter; each record names it) and d89f7eb3 (B1b's tree as the v2.5.1
+  redo built it). The pvlib and pygments records made before are kept apart (v26eval-wrongpy-20261216) and not
+  reported. The side queue restarted at 11:29Z from pvlib (lanes/v26queue2.sh, 4a37b132).
+
+## Track E, prepared (2026-12-16)
+
+- **What it does.** Right after the tag, ValueRTS's selection and scoring are redone on every benchmark from the stored
+  recordings (maps, base outcomes, confirmed failures). No test is run and nothing is recorded again. Each item gets
+  three selections in one tree:
+  - `check`: every switch off. It must give the stored v2.5.1 entry: raw selection, selected, files, time, missed
+    tests, visible misses and SafeR counts. The result is kept in the row (`rerun.check`).
+  - `v2.6.0`: the default set as released.
+  - `v2.6.0+order`: the default set with F2's order-in-file mode.
+- **Rows** are written beside the v2.5.1 rows, one file per configuration:
+  - `rerun-v2.6.0/rows.jsonl` and `rerun-v2.6.0-orderinfile/rows.jsonl`,
+  - under results/b1/<project>/, results/heldout/b1/<project>/, results/b1b/ and results/b3/.
+- **Row layout.** Each row is the v2.5.1 row with only ValueRTS's entry replaced:
+  - B3 also gets its `b3` summary for ValueRTS.
+  - The ablation and old-version entries are dropped.
+  - `format` ends in /2.6.0, and `proviso` names the tag and its switches.
+  - `rerun` gives the source row, the map, the interpreter and the check.
+  - Raw selections go to side files.
+  - The folders are not named valuerts-*, because existing scripts read valuerts-*/rows.jsonl as rows of a
+    ValueRTS-only redo.
+- **Which rows.** Every v2.5.1 row with status ok and a ValueRTS entry, whatever its inclusion:
+  - B1: abl251.v251_rows.
+  - Held-out: all six projects. Each selects in the network namespace its rows ran in, with its generated files.
+  - B1b: the redo rows plus the rows run in full on v2.5.1 (sympy).
+  - B3: reproduced cases.
+  - Reports count rows as the v2.5.1 reports do.
+- **The switches** for each configuration come from results/v26/release.json, written at the tag
+  (`v26_rerun.py release`). Every run first checks that:
+  - the tag's commit is the worktree's HEAD;
+  - src/ is clean;
+  - dc_engine comes from that worktree.
+- **Order.**
+  - Side slice, lanes/v26e_queue.sh: B1 without sympy, sqlalchemy and dask; held-out; B1b and B3 without sympy; then
+    dask.
+  - Main slice, lanes/v26e_main.sh, when the benchmark jobs there are done: B1 sympy, B1 sqlalchemy, B3 sympy, B1b
+    sympy. Then the report.
+- **Report.** results/V26_RESULTS.md (`v26_report.py`) has three columns per benchmark: v2.5.1, v2.6.0 and
+  v2.6.0 + order-in-file. Every column covers the same rows.
+  - Per project: the rows with a visible miss and the missed tests, with the original rule beside; the mean and
+    median share of test time; full-suite selections.
+  - Also: the check counts and F3's skipped dunders.
+  - The other reports (import-time split, cost, misses) are regenerated with both versions in Track F.
+- **Committed before any numbers:** v26_rerun.py 2ff2230d, v26_report.py f095424e, lanes/v26e.sh 65c39797,
+  lanes/v26e_queue.sh 70c9e66d, lanes/v26e_main.sh a8b6488a (and v26_write.py's preliminary mode 13d61528).
+- **Dry run (test mode, scratch output, test release from the current v26-round head, not reported).** The all-off
+  check gave the stored v2.5.1 entry on 16 of 16 scenario rows:
+  - pvlib, 3 pairs, including the 2 that differed before the interpreter fix;
+  - pylint, 1 pair (its map's ids renamed as the redo did);
+  - held-out urllib3 and boto3, 1 pair each, inside their network namespaces;
+  - B1b pytest, flask and xarray;
+  - B3, 1 xarray case.
+- **Disclosed: held-out seen early.** The dry run also made the v2.6 selections on those 2 held-out pairs, and its
+  log shows them: on boto3 the default set selects 1,626 tests where every switch off selects 52. Held-out is not to
+  be looked at before the tag. Nothing was chosen or changed because of it. The scratch records are not reported.
+  Track E's held-out run after the tag is the one that counts.
+- **Open for Track D: how the tag turns the default set on.** Today a fix is on only when PROVISO_FIX lists it.
+  Track E does not depend on the answer: it takes each configuration's switches from release.json.
