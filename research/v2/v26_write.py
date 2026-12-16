@@ -11,7 +11,14 @@ alone a fix may add at most 3 percentage points, the version (default) at most 5
 on any benchmark. F6 is exempt from (b) and must leave every selection as it is. F2 is an optional mode, off by
 default (user 2026-12-16): its row is reported against the same rule and does not ship in the default set.
 Counted rows: B1 every v2.5.1 scenario row; B1b the counted instances (inclusion.included); B3 the sample
-(results/v26/b3_sample.json)."""
+(results/v26/b3_sample.json).
+
+Preliminary table (user, 2026-12-16): `v26_write.py --preliminary` writes results/V26_GATE_PRELIMINARY.md and
+results/v26/gate_preliminary.json from whatever is measured, marked preliminary, with the ship rule applied to the
+measured part and the parts not yet measured listed. The final table (`v26_write.py`, results/V26_GATE.md) is written
+only when every counted row of every benchmark is measured; the user confirms the set on the final table only.
+
+  v26_write.py [--preliminary]"""
 from __future__ import annotations
 
 import collections
@@ -19,6 +26,7 @@ import glob
 import json
 import os
 import statistics
+import sys
 import time
 
 import v26_eval as V
@@ -58,15 +66,63 @@ def pct(v):
     return f"{100 * v:.1f}"
 
 
-def write():
+def coverage(data):
+    """{bench: {project: [measured scenario rows, counted scenario rows]}}: measured = every configuration scored."""
+    import abl251 as A
+    names = ["off"] + FIX_ROWS
+    meas = collections.Counter()
+    for b, rows in data.items():
+        for p, i, sc, recs, x in rows:
+            if all("score" in (recs.get(c) or {}) for c in names):
+                meas[(b, p)] += 1
+    want = collections.Counter()
+    for p in V.B1_DEV:
+        for r in A.v251_rows(p).values():
+            want[("b1", p)] += len(A._scs(r))
+    for r in V.b1b_rows():
+        if (r.get("inclusion") or {}).get("included"):
+            want[("b1b", r["repo"])] += 1
+    smp = V.jl(os.path.join(V.OUTR, "b3_sample.json")) or {}
+    ids = set(smp.get("incomplete", [])) | set(smp.get("complete_sample", []))
+    for r in V.b3_rows():
+        if r["id"] in ids:
+            want[("b3", r["repo"])] += 1
+    out = collections.defaultdict(dict)
+    for (b, p), n in want.items():
+        out[b][p] = [meas.get((b, p), 0), n]
+    return out
+
+
+def write(preliminary=False):
     data = collections.defaultdict(list)   # bench -> [(project, id, sc, recs, item)]
     for b, p, i, sc, recs, x in items():
         data[b].append((p, i, sc, recs, x))
-    gate = {"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "benches": {}}
-    L = ["# v2.6 gate table (Track C, real code)", "",
-         f"Written {gate['written']} by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, "
-         "on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is "
-         "complete when no confirmed failure is missed by the visible rule.", ""]
+    cov = coverage(data)
+    missing = {b: {p: v for p, v in ps.items() if v[0] < v[1]} for b, ps in cov.items()}
+    missing = {b: ps for b, ps in missing.items() if ps}
+    if missing and not preliminary:
+        sys.exit("v26_write: not every counted row is measured; the final table waits (use --preliminary): "
+                 + json.dumps(missing))
+    out_md = OUT_MD.replace(".md", "_PRELIMINARY.md") if preliminary else OUT_MD
+    out_json = OUT_JSON.replace(".json", "_preliminary.json") if preliminary else OUT_JSON
+    gate = {"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "preliminary": preliminary,
+            "coverage": cov, "benches": {}}
+    L = ["# v2.6 gate table (Track C, real code)" + (": PRELIMINARY" if preliminary else ""), ""]
+    if preliminary:
+        L += ["**PRELIMINARY. This table covers only what is measured so far; the ship rule below is applied to that "
+              "part alone.** The final table follows when every counted row is in; the set is confirmed on the final "
+              "table only, and nothing is tagged before that.", "",
+              "Not measured yet (measured of counted scenario rows):", ""]
+        for b in ("b1", "b1b", "b3"):
+            for p, (m, n) in sorted((missing.get(b) or {}).items()):
+                L.append(f"- {b.upper()} {p}: {m} of {n}")
+        L.append("")
+    L += [f"Written {gate['written']} by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, "
+          "on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is "
+          "complete when no confirmed failure is missed by the visible rule.", "",
+          "Measured (scenario rows with every configuration scored, of counted): " + "; ".join(
+              f"{b.upper()} {sum(v[0] for v in cov[b].values())} of {sum(v[1] for v in cov[b].values())}"
+              for b in ("b1", "b1b", "b3") if b in cov) + ".", ""]
     # ---------------------------------------------------------------- identity check
     L += ["## Identity check: every switch off gives the stored v2.5.1 selection", ""]
     heads = collections.Counter()
@@ -195,7 +251,18 @@ def write():
     if ls:
         L += ["", f"F6's map load: median {statistics.median(v for _, v in ls):.2f} s, max {max(v for _, v in ls):.2f} s "
                   f"({len(ls)} loads; the memory is measured separately on sqlalchemy)."]
+    L += ["", "F6 and the default set (user, 2026-12-16): F6 is in the default set only if ValueRTS's own selection peak "
+              "on sqlalchemy is above 4 GB. VALUERTS_MEMORY.md (6f291835, v2.5.1, 10 cold selections on 5 pairs): "
+              "3,836 to 4,540 MB PSS, 6 of 10 above 4,096 MB; VmHWM 3,904 to 4,317 MB, 6 of 10 above. F6 leaves every "
+              "selection as it is (its row above), so the default set's numbers are the same with or without it."]
     os.makedirs(V.OUTR, exist_ok=True)
-    json.dump(gate, open(OUT_JSON, "w"), indent=1, default=str)
-    open(OUT_MD, "w").write("\n".join(L) + "\n")
-    print("written", OUT_MD)
+    json.dump(gate, open(out_json + ".new", "w"), indent=1, default=str)
+    os.replace(out_json + ".new", out_json)
+    open(out_md + ".new", "w").write("\n".join(L) + "\n")
+    os.replace(out_md + ".new", out_md)
+    print("written", out_md)
+
+
+if __name__ == "__main__":
+    import sys as _sys
+    write(preliminary="--preliminary" in _sys.argv[1:])
