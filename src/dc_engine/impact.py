@@ -864,8 +864,11 @@ def _import_state_effect(root: str, covmap: dict, python: str, changed_files: se
     gained = {c for c in (_key_class(k, prefix) for k in reachable) if c}
     gained |= {c for c in (_key_class(k.rsplit(".", 1)[0] + ".x", prefix) for k in rebased) if c}
     gained |= {c.replace("/__init__.py:", ".py:") for c in gained}
-    return names, gained, {"import_state_changed": d["changed"][:200], "import_state_n": len(d["changed"]),
-                           "import_state_covered": d.get("covered", [])[:200]}
+    info = {"import_state_changed": d["changed"][:200], "import_state_n": len(d["changed"]),
+            "import_state_covered": d.get("covered", [])[:200]}
+    if d.get("dunder_untracked"):
+        info["dunders_untracked"] = d["dunder_untracked"]   # (v2.6, F3) not compared: taken from an untracked file
+    return names, gained, info
 
 
 # (v2.2) the commit the change is measured from: the one the coverage map was recorded at (its "__base__" entry),

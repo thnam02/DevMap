@@ -500,6 +500,22 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
     # A computed docstring of a module-level function or a class attribute gets a key of its own
     # ("pkg.mod:Cls.method.__doc__"): what reads it is code that reads docstrings, not every user of the method.
     DYNDOC = os.environ.get("DC_DYNDOC", "1") != "0"
+    # (v2.6, F3) module-level dunder names are compared too (__version__, __all__, __doc__, ...), except the ones that
+    # describe where and how the module was loaded
+    DUNDERS = os.environ.get("DC_DUNDERS") == "1"
+    DUNDER_SKIP = {"__file__", "__cached__", "__loader__", "__spec__", "__builtins__", "__path__"}
+    # A dunder whose value comes from a module file git does not track (an install-generated _version.py) is not
+    # compared: whether that file exists depends on how the tree was installed, not on the change. "Comes from" is
+    # object identity: the value is the very object one of those modules holds under some name (`from ._version
+    # import version as __version__`). None, booleans and numbers are left out of the match (shared objects). The
+    # untracked files are the parent's `git ls-files --others` of the tree (DC_UNTRACKED); an export has none.
+    untracked_files: set = set()
+    if DUNDERS and os.environ.get("DC_UNTRACKED"):
+        try:
+            untracked_files = {os.path.realpath(os.path.join(base_dir, f)) for f in json.load(open(os.environ["DC_UNTRACKED"]))}
+        except (OSError, ValueError):
+            untracked_files = set()
+    dunder_untracked: dict = {}
     src_text: dict = {}
     doc_apart: set = set()
 
@@ -596,9 +612,23 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
         f = os.path.realpath(f)
         return f.startswith(base_dir + os.sep) and f not in wanted
 
+    from_untracked: dict = {}
+    if untracked_files:
+        for um in list(sys.modules.values()):
+            uf = getattr(um, "__file__", None)
+            if not isinstance(uf, str) or os.path.realpath(uf) not in untracked_files:
+                continue
+            rel = os.path.relpath(os.path.realpath(uf), base_dir)
+            for uv in list(vars(um).values()):
+                if uv is None or isinstance(uv, (bool, int, float, complex)):
+                    continue
+                from_untracked.setdefault(id(uv), rel)
     for name, m in mods.items():
         for k, v in list(vars(m).items()):
-            if k.startswith("__") and k.endswith("__"):
+            if k.startswith("__") and k.endswith("__") and (not DUNDERS or k in DUNDER_SKIP):
+                continue
+            if DUNDERS and k.startswith("__") and k.endswith("__") and id(v) in from_untracked:
+                dunder_untracked[f"{name}:{k}"] = from_untracked[id(v)]
                 continue
             if generated_module(v):
                 continue
@@ -608,6 +638,8 @@ def _snapshot_main(tree: str, files_path: str, out_path: str) -> None:
             if isinstance(v, type) and v.__module__ == name and v.__qualname__ == k:
                 do_class(name, v, k)
     res = {"state": out, "overrides": sorted(overrides), "errors": errors, "import_funcs": sorted(import_funcs)}
+    if dunder_untracked:
+        res["dunder_untracked"] = dunder_untracked
     if tree_keys:
         res["trees"] = trees
         res["tree_errors"] = tree_errors
@@ -636,6 +668,12 @@ def snapshot(tree: str, files: list[str], python: str, heap_pad: int = 0, import
                "DC_VALUE_BUDGET": os.environ.get("DC_VALUE_BUDGET", "200000")}
         if _off("dyndoc"):
             env["DC_DYNDOC"] = "0"
+        if _fix("F3"):
+            env["DC_DUNDERS"] = "1"
+            untracked = _untracked_py(tree)
+            if untracked:
+                json.dump(untracked, open(files_path + ".untracked", "w"))
+                env["DC_UNTRACKED"] = files_path + ".untracked"
         if clock_shift:
             env["DC_CLOCK_SHIFT"] = str(clock_shift)
         if tree_keys:
@@ -649,9 +687,19 @@ def snapshot(tree: str, files: list[str], python: str, heap_pad: int = 0, import
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return None
     finally:
-        for p in (files_path, out_path, files_path + ".keys"):
+        for p in (files_path, out_path, files_path + ".keys", files_path + ".untracked"):
             if os.path.exists(p):
                 os.remove(p)
+
+
+def _untracked_py(tree: str) -> list[str]:
+    """(v2.6, F3) .py files in `tree` that git does not track (ignored ones included: generated version files are
+    usually ignored). Empty when `tree` is not a git work tree (an export)."""
+    r = subprocess.run(["git", "-C", tree, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if r.returncode or os.path.realpath(r.stdout.strip()) != os.path.realpath(tree):
+        return []
+    r = subprocess.run(["git", "-C", tree, "ls-files", "-z", "--others", "--", "*.py"], capture_output=True, text=True)
+    return sorted(f for f in r.stdout.split("\0") if f) if r.returncode == 0 else []
 
 
 def cache_key(root: str, tops: list[str], python: str, files: list[str] | None = None, rev: str = "HEAD") -> str:
@@ -700,6 +748,12 @@ def _top_files(root: str, rev: str) -> list[str]:
         if name and meta.split()[1:2] == ["blob"]:
             out.append(name)
     return sorted(out)
+
+
+def _snapshot_fixes() -> str:
+    """(v2.6) the fixes that change a snapshot, appended to a cached base snapshot's key: one taken with other fixes on
+    is not reused. Empty with none on (v2.5.1's key)."""
+    return "".join(f"+{n}" for n in ("F1", "F3") if _fix(n))
 
 
 def _export_paths(root: str, rev: str, tops: list[str]) -> list[str]:
@@ -893,7 +947,7 @@ def base_snapshot(root: str, files: list[str], python: str, cache_path: str, rev
     differs between the first snapshot and any of the extra samples (other heap shifts, other export locations, run
     in parallel) are recorded as order-unstable: diff() compares them without order."""
     tops = sorted({f.split("/", 1)[0] for f in files})
-    head = cache_key(root, tops, python, files, rev) + ("+F1" if _fix("F1") else "")
+    head = cache_key(root, tops, python, files, rev) + _snapshot_fixes()
     try:
         cached = json.load(open(cache_path))
         if cached.get("head") == head and cached.get("format") == BASE_FORMAT:
@@ -1025,7 +1079,7 @@ def import_funcs_of(root: str, files: list[str], python: str, cache_path: str, r
     """Functions of the HEAD commit that run while its package is imported (an import-only pass: no fingerprints),
     cached per commit. Used when only function bodies changed, to tell whether an edited function runs at import."""
     tops = sorted({f.split("/", 1)[0] for f in files})
-    head = cache_key(root, tops, python, files, rev) + ("+F1" if _fix("F1") else "")
+    head = cache_key(root, tops, python, files, rev) + _snapshot_fixes()
     try:
         cached = json.load(open(cache_path))
         if cached.get("head") == head and cached.get("format") == FORMAT:
@@ -1067,6 +1121,11 @@ def diff(base: dict, cur: dict, ignore_added: set[str] = frozenset()) -> dict[st
     added_class_attrs: the new class-attribute keys (their classes may dispatch to them by computed name).
     errors: modules that import at base but not now."""
     b, c = base["state"], cur["state"]
+    # (v2.6, F3) a dunder taken from an untracked module on either side is compared on neither
+    du = {**(base.get("dunder_untracked") or {}), **(cur.get("dunder_untracked") or {})}
+    if du:
+        b = {k: v for k, v in b.items() if k not in du}
+        c = {k: v for k, v in c.items() if k not in du}
     unstable = set(base.get("unstable", []))
     changed = sorted(k for k in b if b[k] == UNKNOWN or c.get(k) == UNKNOWN
                      or not _same(b[k], c.get(k), k in unstable))
@@ -1083,8 +1142,11 @@ def diff(base: dict, cur: dict, ignore_added: set[str] = frozenset()) -> dict[st
     added_class = [k for k in added if "." in k.split(":", 1)[1]]
     added_mod = [k for k in added if "." not in k.split(":", 1)[1] and k.split(":", 1)[1] not in ignore_added]
     errors = sorted(set(cur.get("errors", {})) - set(base.get("errors", {})))
-    return {"changed": changed + added_mod + added_class, "added_class_attrs": added_class, "errors": errors,
-            "covered": covered}
+    res = {"changed": changed + added_mod + added_class, "added_class_attrs": added_class, "errors": errors,
+           "covered": covered}
+    if du:
+        res["dunder_untracked"] = du
+    return res
 
 
 if __name__ == "__main__":
