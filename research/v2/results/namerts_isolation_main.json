@@ -2211,6 +2211,271 @@
    "wall_s": 46.3,
    "at": "2026-12-16T10:11:29Z",
    "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/7f1cf60c8848": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "7f1cf60c884868a295f76dfd42745b931dd9cfbb",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sqlglot/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 68.8,
+    "universe": 1321,
+    "S": {
+     "selected": 662,
+     "files": 12,
+     "time_share": 0.9232,
+     "test_s": 36.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 680,
+     "files": 13,
+     "time_share": 0.9248,
+     "test_s": 36.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 112.9,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 662,
+     "files": 12,
+     "time_share": 0.9232,
+     "test_s": 36.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 680,
+     "files": 13,
+     "time_share": 0.9248,
+     "test_s": 36.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 138.7,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 1208,
+     "files": 35,
+     "time_share": 0.995,
+     "test_s": 39.44,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1208,
+     "files": 35,
+     "time_share": 0.995,
+     "test_s": 39.44,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 296.0,
+   "at": "2026-12-16T10:16:27Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/f2b81bfb2d2c": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f2b81bfb2d2cf5b14b01be5211e022b23b6bec19",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sqlglot/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 68.4,
+    "universe": 1321,
+    "S": {
+     "selected": 1076,
+     "files": 28,
+     "time_share": 0.9833,
+     "test_s": 38.13,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1076,
+     "files": 28,
+     "time_share": 0.9833,
+     "test_s": 38.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 146.3,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 1005,
+     "files": 27,
+     "time_share": 0.976,
+     "test_s": 37.84,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1005,
+     "files": 27,
+     "time_share": 0.976,
+     "test_s": 37.84,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 172.0,
+   "at": "2026-12-16T10:19:19Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/f5dd70bff7eb": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7ebce048d6bdd3f782328104c6c119d",
+   "rank": 8,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sqlglot/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 88.1,
+    "universe": 1314,
+    "S": {
+     "selected": 845,
+     "files": 19,
+     "time_share": 0.9474,
+     "test_s": 52.32,
+     "missed": [
+      "tests/test_build.py::TestBuild::test_build"
+     ],
+     "missed_visible": [
+      "tests/test_build.py::TestBuild::test_build"
+     ]
+    },
+    "F": {
+     "selected": 846,
+     "files": 20,
+     "time_share": 0.9493,
+     "test_s": 52.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 173.0,
+    "did_not_run": null,
+    "universe": 1314,
+    "S": {
+     "selected": 1201,
+     "files": 35,
+     "time_share": 0.9955,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1201,
+     "files": 35,
+     "time_share": 0.9955,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 206.0,
+   "at": "2026-12-16T10:22:45Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/cb5d8da1bac8": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "cb5d8da1bac8eafb2b64618ff205dddbe53664f7",
+   "rank": 52,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sqlglot/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 75.1,
+    "universe": 1293,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ],
+     "missed_visible": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ]
+    },
+    "F": {
+     "selected": 101,
+     "files": 1,
+     "time_share": 0.0247,
+     "test_s": 0.82,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 162.5,
+    "did_not_run": null,
+    "universe": 1293,
+    "S": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0094,
+     "test_s": 0.31,
+     "missed": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ],
+     "missed_visible": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ]
+    },
+    "F": {
+     "selected": 148,
+     "files": 2,
+     "time_share": 0.0341,
+     "test_s": 1.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 190.0,
+   "at": "2026-12-16T10:25:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
   }
  }
 }
