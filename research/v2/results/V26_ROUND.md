@@ -203,3 +203,9 @@ main slice, the benchmark job goes first.
   Track E's held-out run after the tag is the one that counts.
 - **Open for Track D: how the tag turns the default set on.** Today a fix is on only when PROVISO_FIX lists it.
   Track E does not depend on the answer: it takes each configuration's switches from release.json.
+- **Suite with the sets together** (~/proviso-logs/v26-tests.log, 11:37-11:51Z, head 72496f9b, clean):
+  - The default set F1,F3,F5,F6: 382 passed.
+  - The default set + F2, first run: 381 passed and 1 failed, the recorder's fork-server timeout test
+    (test_record_speed). No recorder code reads the switches; only impact.py and importstate.py do.
+  - That test alone, rerun: 3 of 3 passed with the set + F2, and 3 of 3 with every switch off.
+  - The full suite with the set + F2, rerun: 382 passed.
