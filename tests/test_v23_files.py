@@ -213,7 +213,10 @@ class FileRecords(unittest.TestCase):
         p = os.path.join(self.root, "pkg/core.py")
         src = open(p).read()
         open(p, "w").write(src.replace("fh.write('report')", "fh.write('REPORT!')"))
-        self.assertEqual(self.sel()[0], ["test_b", "test_writes_only"])
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too
+        # (test_defaults, test_glob, test_os_open come after the test that runs the edited function)
+        self.assertEqual(self.sel()[0], ["test_b", "test_defaults", "test_glob", "test_os_open", "test_writes_only"]
+                         if I._fix("F2") else ["test_b", "test_writes_only"])
 
     def test_switch_off_restores_v221(self):
         self.write("pkg/data/b.txt", "BETA\n")

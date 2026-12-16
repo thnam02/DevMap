@@ -17,6 +17,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 from dc_engine import impact as I  # noqa: E402
 from dc_engine import record as REC  # noqa: E402
 
+
+def _double():
+    """The selection for an edit of double(). (v2.6, F2) with the order-in-file switch on, test_triple comes after
+    test_double in the same file and is selected too."""
+    return ["test_double", "test_triple"] if I._fix("F2") else ["test_double"]
+
 CORE = '''import json, os
 
 def limit():
@@ -84,9 +90,9 @@ class AgentBehaviour(unittest.TestCase):
 
     def test_committed_edit_still_selects(self):
         self.edit("pkg/core.py", "2 * x", "3 * x")
-        self.assertEqual(self.sel()[0], ["test_double"])
+        self.assertEqual(self.sel()[0], _double())
         self.git("commit", "-qam", "agent commit")
-        self.assertEqual(self.sel()[0], ["test_double"])
+        self.assertEqual(self.sel()[0], _double())
         self.edit("pkg/core.py", "def triple(x):\n    return 3 * x", "def triple(x):\n    return 4 * x")  # uncommitted
         self.assertEqual(self.sel()[0], ["test_double", "test_triple"])
 
@@ -115,7 +121,7 @@ class AgentBehaviour(unittest.TestCase):
         self.git("checkout", "-q", "-b", "amended")
         self.git("commit", "-q", "--amend", "-m", "same code, new commit")
         self.edit("pkg/core.py", "2 * x", "3 * x")
-        self.assertEqual(self.sel()[0], ["test_double"])
+        self.assertEqual(self.sel()[0], _double())
         self.git("checkout", "-qf", "BASE")
         self.git("branch", "-qD", "amended")
 
@@ -193,7 +199,7 @@ class BrokenSyntax(AgentBehaviour):
 
     def test_valid_edit_is_unaffected(self):
         self.edit("pkg/core.py", "2 * x", "3 * x")
-        self.assertEqual(self.sel()[0], ["test_double"])
+        self.assertEqual(self.sel()[0], _double())
 
     def test_switch_off_restores_v22(self):
         self.edit("pkg/core.py", "    return 2 * x", "    return 2 * x\n          y = (")

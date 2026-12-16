@@ -65,6 +65,10 @@ class LineMapTest(unittest.TestCase):
         self.assertEqual(INC._move([["p.py", 1], ["q.py", 7]], maps, {"p.py"}), ([["p.py", 3], ["q.py", 7]], True))
         self.assertEqual(INC._move([["p.py", 2]], maps, {"p.py"})[1], False)
 
+# (v2.6, F2) every test of test_lazy.py, which F2 selects when the file's first test holds the changed function
+LAZY_ALL = ["tests/test_lazy.py::test_a_second", "tests/test_lazy.py::test_p1", "tests/test_lazy.py::test_p2",
+            "tests/test_lazy.py::test_p3", "tests/test_lazy.py::test_z_first"]
+
 
 class UpdateTest(unittest.TestCase):
     def setUp(self):
@@ -100,7 +104,9 @@ class UpdateTest(unittest.TestCase):
         self.assertIn("tests/test_new.py::test_k", new)
         self.assertNotIn("tests/test_gone.py::test_g", new)
         # test_a and test_b ran nothing that changed: kept, with f's key moved from line 1 to line 6
-        self.assertEqual(inc["rerecorded_files"], 1, inc)
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too:
+        # test_many.py's tests after test_m1 are selected, so that file is re-recorded as well
+        self.assertEqual(inc["rerecorded_files"], 2 if I._fix("F2") else 1, inc)
         self.assertIn(["pkg/a.py", 6], new["tests/test_a.py::test_f"]["funcs"])
         self.assertEqual(new["__base__"]["commit"], git(self.root, "rev-parse", "HEAD").strip())
 
@@ -148,13 +154,17 @@ class UpdateTest(unittest.TestCase):
         self.commit({"pkg/a.py": BASE["pkg/a.py"].replace("x * 2", "x + x")})
         selected, _ = I.selection(self.root, self.map0, sys.executable)
         self.assertIn("tests/test_many.py::test_m1", selected)
-        self.assertNotIn("tests/test_many.py::test_m2", selected)
+        f2 = I._fix("F2")
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too
+        # (test_m2-test_m4): the whole file is selected and re-recorded, so no test is re-recorded alone
+        (self.assertIn if f2 else self.assertNotIn)("tests/test_many.py::test_m2", selected)
         new = INC.update(self.map0, self.root, "pkg", os.path.join(self.root, ".map1.json"), selected, sys.executable,
                          workers=2)
         inc = new["__incremental__"]
-        self.assertGreaterEqual(inc["rerecorded_tests_alone"], 1, inc)
-        for n in ("test_m2", "test_m3", "test_m4"):
-            self.assertEqual(new[f"tests/test_many.py::{n}"], self.map0[f"tests/test_many.py::{n}"])
+        if not f2:
+            self.assertGreaterEqual(inc["rerecorded_tests_alone"], 1, inc)
+            for n in ("test_m2", "test_m3", "test_m4"):
+                self.assertEqual(new[f"tests/test_many.py::{n}"], self.map0[f"tests/test_many.py::{n}"])
         fresh = REC.record(self.root, "pkg", os.path.join(self.root, ".fresh.json"), sys.executable, workers=2)
         d = INC.compare(new, fresh)
         self.assertEqual((d["only_in_a"], d["only_in_b"], d["differ"]), (0, 0, 0), d)
@@ -165,11 +175,15 @@ class UpdateTest(unittest.TestCase):
         self.assertIn(["pkg/lazy.py", 4], self.map0["tests/test_lazy.py::test_z_first"]["funcs"])
         self.commit({"pkg/lazy.py": BASE["pkg/lazy.py"].replace("return 2", "return 1 + 1")})
         selected, _ = I.selection(self.root, self.map0, sys.executable)
-        self.assertEqual(sorted(n for n in selected if "test_lazy" in n),
+        f2 = I._fix("F2")
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too
+        # (all of test_lazy.py after test_z_first): the whole file is re-recorded, none alone
+        self.assertEqual(sorted(n for n in selected if "test_lazy" in n), LAZY_ALL if f2 else
                          ["tests/test_lazy.py::test_a_second", "tests/test_lazy.py::test_z_first"])
         new = INC.update(self.map0, self.root, "pkg", os.path.join(self.root, ".map1.json"), selected, sys.executable,
                          workers=2)
-        self.assertGreaterEqual(new["__incremental__"]["rerecorded_tests_alone"], 2, new["__incremental__"])
+        if not f2:
+            self.assertGreaterEqual(new["__incremental__"]["rerecorded_tests_alone"], 2, new["__incremental__"])
         fresh = REC.record(self.root, "pkg", os.path.join(self.root, ".fresh.json"), sys.executable, workers=2)
         d = INC.compare(new, fresh)
         self.assertEqual(d["missing_in_a"], 0, d)
@@ -179,17 +193,22 @@ class UpdateTest(unittest.TestCase):
         # the map. other() changes next: both lazy tests are re-recorded and must still run in file order.
         self.commit({"pkg/lazy.py": BASE["pkg/lazy.py"].replace("    return 0", "    return 1 - 1")})
         sel1, _ = I.selection(self.root, self.map0, sys.executable)
-        self.assertEqual([n for n in sel1 if "test_lazy" in n], ["tests/test_lazy.py::test_z_first"])
+        f2 = I._fix("F2")
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too
+        # (test_z_first is the file's first test, so all of test_lazy.py): the whole file is re-recorded, none alone
+        self.assertEqual(sorted(n for n in sel1 if "test_lazy" in n), LAZY_ALL if f2 else
+                         ["tests/test_lazy.py::test_z_first"])
         map1 = INC.update(self.map0, self.root, "pkg", os.path.join(self.root, ".map1.json"), sel1, sys.executable,
                           workers=2)
         self.commit({"pkg/lazy.py": BASE["pkg/lazy.py"].replace("    return 0", "    return 1 - 1")
                      .replace("return 2", "return 1 + 1")})
         sel2, _ = I.selection(self.root, map1, sys.executable)
-        self.assertEqual(sorted(n for n in sel2 if "test_lazy" in n),
+        self.assertEqual(sorted(n for n in sel2 if "test_lazy" in n), LAZY_ALL if f2 else
                          ["tests/test_lazy.py::test_a_second", "tests/test_lazy.py::test_z_first"])
         map2 = INC.update(map1, self.root, "pkg", os.path.join(self.root, ".map2.json"), sel2, sys.executable,
                           workers=2)
-        self.assertGreaterEqual(map2["__incremental__"]["rerecorded_tests_alone"], 2, map2["__incremental__"])
+        if not f2:
+            self.assertGreaterEqual(map2["__incremental__"]["rerecorded_tests_alone"], 2, map2["__incremental__"])
         self.assertIn(["pkg/lazy.py", 4], map2["tests/test_lazy.py::test_z_first"]["funcs"])
         fresh = REC.record(self.root, "pkg", os.path.join(self.root, ".fresh.json"), sys.executable, workers=2)
         self.assertEqual(INC.compare(map2, fresh)["missing_in_a"], 0)

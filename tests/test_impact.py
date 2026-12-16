@@ -105,7 +105,9 @@ class Selection(unittest.TestCase):
 
     def test_function_edit_selects_its_tests(self):
         self.edit("return w * h", "return w + h")
-        self.assertEqual(self.sel()[0], ["t::area"])
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too
+        self.assertEqual(self.sel()[0], ["t::area", "t::helper", "t::label", "t::sub_label"] if I._fix("F2")
+                         else ["t::area"])
 
     # v2.1: edits that line numbers alone misplace (found on SWE-bench agent patches)
     def test_lines_appended_after_a_blank_line_credit_the_method_above(self):
@@ -397,7 +399,8 @@ class Runner(unittest.TestCase):
         src = open(p).read()
         open(p, "w").write(src.replace("w * h", "w + h"))
         text = I.run_selected(self.root, sys.executable, ["pkg"])
-        self.assertIn("Ran 2 of the 3 tests in pkg", text)  # test_area (affected) + test_unknown (no record)
+        # test_area (affected) + test_unknown (no record); (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too (test_label)
+        self.assertIn(f"Ran {3 if I._fix('F2') else 2} of the 3 tests in pkg", text)
         self.assertIn("1 of them because Proviso has no coverage record", text)
         self.assertIn("NEW failures (1)", text)
         self.assertIn("pkg/tests/test_calc.py::test_area", text)
@@ -489,7 +492,8 @@ class TestSupportCode(unittest.TestCase):
         p = os.path.join(self.root, "pkg", "testing", "helpers.py")
         open(p, "w").write(open(p).read().replace("LINTER = object()", "LINTER = object()\nEXTRA = 2"))
         sel, why = I.selection(self.root, self.cov, sys.executable)
-        self.assertEqual(sel, ["tests/test_a.py::test_x"])
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too (test_y)
+        self.assertEqual(sel, ["tests/test_a.py::test_x"] + (["tests/test_a.py::test_y"] if I._fix("F2") else []))
         self.assertNotIn("reason", why)
 
 
@@ -505,7 +509,9 @@ class TestSupportCode(unittest.TestCase):
         self.cov["tests/test_b.py::test_t"] = {"funcs": [["pkg/__init__.py", 1]]}
         open(p, "w").write(open(p).read().replace("TIMEOUT = 5", "TIMEOUT = 0"))
         sel, why = I.selection(self.root, self.cov, sys.executable)
-        self.assertEqual(sorted(sel), ["tests/test_a.py::test_x", "tests/test_b.py::test_t"])
+        # (v2.6, F2) with the order-in-file switch on, the tests that come after it in the same file are selected too (test_y)
+        self.assertEqual(sorted(sel), ["tests/test_a.py::test_x"] + (["tests/test_a.py::test_y"] if I._fix("F2") else [])
+                         + ["tests/test_b.py::test_t"])
 
     def test_changed_top_names(self):
         old = "import os\nX = 1\nY = 2\n\ndef f():\n    return X\n\ndef g():\n    return os.sep\n"
