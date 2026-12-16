@@ -141,7 +141,7 @@ def run(only=None):
             caches = V.Caches(tree)
             res = {"project": name, "id": c_id, "parent": p, "scenario": sc, "map": os.path.relpath(mp, PL.BASE_WORK),
                    "map_kind": kind, "python": PL.PY, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                   "configs": {}}
+                   "configs": {}, **V.src_state()}
             cov = PL.jload(mp)
             raws = {}
             for name_c in need:
