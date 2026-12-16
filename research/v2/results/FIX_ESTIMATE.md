@@ -323,3 +323,59 @@ Wall time:
   - B3: 53 instances, about 39 h at the stored mean of 2,674 s;
   - **≈ 50–56 h**, which does not fit beside the queue this week. R4 (selection) gives 7 of the 8 sympy cases without
     it.
+
+## Part 5. v2.6 Track A: F2 and F4 as written, and two narrower variants (SIMULATION, 2026-12-16)
+
+**This is a simulation, not the real code.** It uses `fix_estimate.py whatif26` / `summary26`: F2 and F4 as written
+are from 1fe4eaca, and the variants F2n and F4n were added in 8b396a47. Outputs: results/fix_estimate/whatif26_{b1,b1b,b3}.json
+and summary26.json (as written: 8d9fe883, 13938fc6, 30232444, 8140dd01; with the variants: 1694946f, f9a600b0,
+9b39c61b, 38e19d96). The method is Part 3's: each rule's tests are added to the stored v2.5.1 selection, and the row is
+scored again by the visible rule. Held-out projects are not used (V26_ROUND.md).
+
+**Rows simulated:**
+- B1: 1,112 rows from 11 projects. sympy now has all 50 pairs. sqlalchemy's rows are not simulated: its maps are too
+  large for the 2 GB side limit.
+- B1b: 159 counted rows.
+- B3: 322 counted rows, 24 of them incomplete before.
+
+**The rules:**
+- **F2 as written.** In each test file, the tests after the first test whose record holds a changed function.
+- **F2n.** F2's tests, but only those whose record holds code of a module that holds a changed function.
+- **F4 as written.** A changed signature or a removed function: the function's holders. A method added or removed, a
+  class attribute, bases or decorators changed, or a class removed: the tests that ran the class's code. Module-level
+  statements, or a top-level function or class added: the tests that ran the file's code.
+- **F4n.** F4 without the file target for changed module-level statements. Those are left to the readers that the
+  import-time comparison finds, which are already in the stored selection.
+
+Shares are the mean share of test time per row, before → after, with the change in percentage points (pp). Ship rule
+(b) allows at most +3 pp alone on the B1 development projects, and +5 pp for the version as a whole.
+
+| Rule | B1 time share | B1b time share | B3 time share | B3 cases completed (of 24) | Complete cases made incomplete |
+|---|---|---|---|---|---|
+| F2 | 35.9 → 46.4 (+10.5) | 48.3 → 58.6 (+10.3) | 45.2 → 55.1 (+9.9) | 19 (sphinx 12, sympy 7) | 0 |
+| F2n | 35.9 → 42.1 (+6.2) | 48.3 → 54.9 (+6.7) | 45.2 → 51.1 (+5.9) | 14 (sphinx 12, sympy 2) | 0 |
+| F4 | 35.9 → 42.5 (+6.6) | 48.3 → 51.4 (+3.1) | 45.2 → 47.3 (+2.1) | 1 | 0 |
+| F4n | 35.9 → 39.3 (+3.4) | 48.3 → 49.4 (+1.1) | 45.2 → 45.7 (+0.5) | 1 | 0 |
+| F2 + F4 | 35.9 → 51.1 (+15.2) | 48.3 → 61.0 (+12.7) | 45.2 → 56.6 (+11.4) | 20 | 0 |
+| F2n + F4n | 35.9 → 44.7 (+8.8) | 48.3 → 55.9 (+7.6) | 45.2 → 51.5 (+6.3) | 15 | 0 |
+
+Medians on B1, in the same order: 18.8 → 46.4, 25.0, 25.3, 20.6, 55.6 and 29.5.
+
+**Per B1 project (pp):**
+- **F2:** dask +11.8, datasette +11.0, loguru +14.6, pvlib +1.6, pygments +0.6, pylint +12.9, seaborn +9.2,
+  sphinx +26.9, sqlglot +6.1, sympy +13.9, xarray +7.5.
+- **F2n:** dask +10.3, datasette +6.2, loguru +13.7, pvlib +1.4, pygments +0.1, pylint +10.0, seaborn +6.0,
+  sphinx +4.3, sqlglot +4.1, sympy +4.9, xarray +7.1.
+- **F4:** dask +8.9, datasette +6.2, loguru +9.9, pvlib +7.1, pygments +3.9, pylint +8.7, seaborn +5.0, sphinx +7.1,
+  sqlglot +9.9, sympy +2.1, xarray +3.5.
+- **F4n:** dask +3.8, datasette +2.2, loguru +7.8, pvlib +2.8, pygments +3.6, pylint +2.2, seaborn +2.4, sphinx +1.4,
+  sqlglot +9.9, sympy +0.2, xarray +1.5.
+
+**What it shows:**
+- **No variant meets rule (b)'s 3 pp alone on B1.** F4n is the closest at +3.4 pp; F2n is +6.2 pp.
+- **F2 completes cases in two projects.** 12 sphinx cases (tests sharing a build folder) and 7 sympy cases (the cache).
+- **F2n keeps the sphinx cases but loses 5 of the 7 sympy cases.** In sympy, the later test that took a cached result
+  does not run code of the changed module.
+- **F4 and F4n each complete 1 B3 case.**
+- **No rule makes a complete case incomplete.** These rules only add tests.
+- **The real code may differ.** Track C measures the real code.
