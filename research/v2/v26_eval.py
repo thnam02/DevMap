@@ -349,6 +349,10 @@ def select_b1b(repo=None):
             fc = RS._fetch_commit(tree, P.repo_clone(r["repo"]), want)
             if not fc:
                 raise RuntimeError(f"the map's fixed commit {want[:10]} is in no B1b worker tree")
+            import valuerts_only as VO   # the tree as the v2.5.1 redo built it: test folder, install-written files
+            VO._b1b_targets(tree)
+            res["install_files"] = VO._b1b_install_files(tree, r["repo"], fc)
+            B.keep_generated(tree)
             B.reverse(tree, fc, B.source_part(x["patch"]))
             base = PL.jload(os.path.join(os.path.dirname(mp), "base_outcomes.json")) or \
                 PL.jload(os.path.join(PL.WORK, "b1b", r["id"], "base_outcomes.json")) or {}
