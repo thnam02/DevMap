@@ -475,3 +475,25 @@ The second window waits at most 45 min for this, then is thawed.
    - b1b_run_v25.sh takes the worktree from B1B_WT.
    - b1v251_queue.sh now marks B1b sympy done only when rows were written; otherwise it alerts.
    - The old marker queue/b1b-sympy25.done stays, with b1b-sympy25.done.reason beside it. The new run marks queue/b1b-sympy25.v251.done.
+
+## 2026-12-16: v2.6 fix round decided (user)
+
+**Decision.** One fix round. The freeze at v2.5.1 is lifted for this round only. v2.5.1 and all its results stay untouched as the frozen version, and the paper reports both versions.
+
+**Rules.**
+- A new branch and a separate worktree with its own install. Nothing that running jobs use changes, and running jobs keep going.
+- One commit per fix, each behind its own switch and with a test that reproduces its case.
+- With all switches off, the code must reproduce the v2.5.1 selection exactly on the stored pairs checked, and the tool's test suite must pass.
+- No recorder change: selection side only.
+- Held-out projects are not used to develop or choose fixes; they run once, after the tag.
+- One tag, proviso-v2.6.0, then frozen again.
+
+**Ship rule (fixed before any code).**
+- (a) No complete case becomes incomplete.
+- (b) Alone, a fix raises the B1 development projects' mean share of test time by at most 3 points.
+- The version as a whole may raise it by at most 5 points.
+- A fix that fails (b) is reported and left out. The user decides borderline cases, and the thresholds are not adjusted.
+
+**Fixes, schedule and gate:** results/V26_ROUND.md.
+
+**Order.** Benchmark jobs go first on the main slice. No tag before the user answers the gate.
