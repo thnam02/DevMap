@@ -1309,6 +1309,21 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
             if names_here & test_attrs_any or any(names_here & test_attrs_cls[c]
                                                   for c in (used & test_attrs_cls.keys()) | named):
                 sel.append(node)
+    if _fix("F2") and funcs:
+        # (v2.6, F2) order in file: a test can reuse a result an earlier test of its file computed (sympy's cache is
+        # cleared once per test file), so it no longer runs the changed function and its record does not show it. The
+        # recorder runs each test file in an interpreter of its own and the map keeps that run's order, so after the
+        # first test of a file whose record holds a changed function, the later tests of the file are selected too.
+        first: dict[str, int] = {}
+        order = list(dep.tests)
+        for i, node in enumerate(order):
+            f = node.split("::", 1)[0]
+            if f not in first and dep.reaches(node, funcs, "funcs"):
+                first[f] = i
+        have = set(sel)
+        later = [n for i, n in enumerate(order) if i > first.get(n.split("::", 1)[0], len(order)) and n not in have]
+        sel += later
+        why["order_in_file"] = {"files": len(first), "tests_added": len(later)}
     # tests the agent added or edited always run
     touched_tests = [l[3:].strip() for l in status.splitlines() if _is_test_path(l[3:].strip())]
     # test modules, and data files that are tests themselves (a test id in the map starts with the file)
