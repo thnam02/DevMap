@@ -299,6 +299,36 @@ Done:
   slice.
 - **Commits per number:** v26_write.py d0d8d643 has a table of the src commit per benchmark and project.
   v26_explain.py 045633e5 records its src commit.
-- **Flaky-test runs** started 13:4xZ (unit v26flaky, side slice, ~/devmap-v26d at cff3f9e9).
+- **Flaky-test runs** started 13:52:33Z (unit v26flaky, side slice, ~/devmap-v26d at cff3f9e9).
   - Each test runs with PROVISO_FIX="" and unset, alternating, 50 rounds.
   - Log: ~/proviso-logs/v26-flaky.log; script: ~/proviso-logs/bin/flaky50.sh.
+
+## Flaky-test runs: first counts (2026-12-16 13:52:33Z to 14:08:37Z)
+
+Code: ~/devmap-v26d at cff3f9e9, clean (`dirty=0`). Side slice. 50 rounds; in each round each test ran with every
+switch off (PROVISO_FIX="") and then with the default set (PROVISO_FIX unset). Only pytest's summary line was kept.
+
+| Test | Every switch off | Default set |
+|---|---|---|
+| Recorder timing test (test_record_speed.py::RecordSpeedTest::test_fork_server_handles_timeouts_like_subprocesses) | 0 of 50 | 2 of 50 (rounds 17 and 22, "1 failed") |
+| Incremental-update test (test_incremental.py::UpdateTest::test_matches_a_fresh_recording_and_keeps_unaffected_files) | 0 of 50 | 0 of 50 |
+
+- The rates differ (2 against 0), so per the rule nothing was recorded as flaky and the user was told.
+- The round changed only src/dc_engine/impact.py and importstate.py. src/dc_engine/record.py and
+  tests/test_record_speed.py are identical at proviso-v2.5.1 and cff3f9e9, and record.py imports neither changed
+  module.
+- The timing test sets a 0.3 s file timeout against a test that sleeps 0.5 s.
+
+## Decision of 2026-12-16 ~17:20Z (user): the timing test again, with a base rate
+
+- The timing test only, three arms, interleaved, on the side slice, keeping the full output of every failure:
+  - 200 runs with every switch off (PROVISO_FIX="") on cff3f9e9;
+  - 200 runs with the default set (PROVISO_FIX unset) on cff3f9e9;
+  - 200 runs on the untouched proviso-v2.5.1 tag (base rate).
+- Decision rule, fixed before the runs: Fisher's exact test, two-sided, default set against every switch off.
+  - p < 0.05: stop and tell the user; a cause is looked for before any tag.
+  - Otherwise: record it as a timing-dependent test that predates the round, with all counts (the 2 of 50 against
+    0 of 50 included), the failure messages, and why the recorder code cannot differ between the settings.
+- Whatever the result, every failure message is read. If any failure is not the timing assertion, stop and tell
+  the user.
+- Nothing else changes.
