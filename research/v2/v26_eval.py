@@ -1,0 +1,369 @@
+"""v26_eval.py (user, 2026-12-16): Track C of the v2.6 fix round (results/V26_ROUND.md). Each fix alone, the default
+set and the default set with F2's order-in-file mode, measured with the real code (the v26-round checkout's src) on
+the stored maps, selection only: no test is run, no environment is touched (no install, no sync).
+
+Configurations (PROVISO_FIX):
+  off         ""                    must give the stored v2.5.1 selection exactly (the identity check)
+  F1 F3 F5    one fix alone
+  F6          one fix alone (the compact map loader: the map is read with impact.load_map under F6)
+  F2          F2's order-in-file mode alone (optional mode, off by default; user 2026-12-16)
+  default     F1,F3,F5,F6           the set that ships (user 2026-12-16)
+  default+F2  F1,F3,F5,F6,F2        the second configuration reported beside it
+F4 is dropped (user 2026-12-16) and not measured.
+
+Items:
+  b1   the B1 development projects' v2.5.1 rows (abl251.v251_rows: the ValueRTS-only redo rows, or the project's own
+       rows where it ran in full on v2.5.1), scenarios S and F, on the map abl251.map_of names; universe and missing
+       tests as abl251 (b1.universe_at with the row's universe_def).
+  b1b  results/b1b/valuerts-v2.5.1/rows.jsonl, scenario R, the map beside the stored R selection; the tree is the map's
+       fixed commit (rescore_v232._fetch_commit) with the fix's source part reversed (b1b.reverse).
+  b3   the sample (`b3sample`): every counted B3 case whose stored ValueRTS entry misses a visible failure (24), plus
+       60 counted complete cases drawn with random.Random(20261216) from the sorted ids. The tree is the stored base
+       commit (base_commit_tree, from the B3 worker trees' object stores) with the agent patch as B3 applied it
+       (b3_missdiag.agent_patch, b3.apply_forward); universe plain.
+
+Per item and configuration one I.selection call in the same tree; each configuration keeps its own import-time cache
+files (the base snapshot cache holds one key at a time), so a snapshot taken for one configuration is never reused by
+another with other snapshot fixes. Raw selections (before the cut to the universe) are stored, with the time and the
+fix-specific parts of `why` (F2: order_in_file; F3: dunders_untracked and the dunder keys that changed).
+
+  v26_eval.py b3sample                  -> results/v26/b3_sample.json
+  v26_eval.py select b1 PROJECT         -> <PROVISO_WORK>/v26eval/b1/<project>/<id12>.json
+  v26_eval.py select b1b [REPO]         -> <PROVISO_WORK>/v26eval/b1b/<instance>.json
+  v26_eval.py select b3 [REPO]          -> <PROVISO_WORK>/v26eval/b3/<case id>.json
+  v26_eval.py write                     -> results/V26_GATE.md and results/v26/gate.json
+Run from the v26 worktree (~/devmap-v26/research/v2), whose src is the v26-round branch."""
+from __future__ import annotations
+
+import contextlib
+import glob
+import json
+import os
+import random
+import re
+import shutil
+import statistics
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
+OUTR = os.path.join(RES, "v26")
+SEED = 20261216
+CONFIGS = [("off", ""), ("F5", "F5"), ("F2", "F2"), ("F1", "F1"), ("F3", "F3"),
+           ("F6", "F6"), ("default", "F1,F3,F5,F6"), ("default+F2", "F1,F3,F5,F6,F2")]
+SNAPKEY = {"off": "", "F5": "", "F2": "", "F6": "", "F1": "F1", "F3": "F3", "default": "F1F3", "default+F2": "F1F3"}
+CACHE_FILES = ("importstate_base.json", "import_funcs.json")
+B1_DEV = ["pvlib", "pygments", "loguru", "datasette", "sqlglot", "pylint", "seaborn", "sympy", "sphinx", "xarray",
+          "dask", "sqlalchemy"]
+
+
+def work_out():
+    import pipeline as PL
+    return os.path.join(PL.BASE_WORK, "v26eval")
+
+
+def jl(p, d=None):
+    try:
+        return json.load(open(p))
+    except (OSError, ValueError):
+        return d
+
+
+def rows_of(paths):
+    out = {}
+    for p in paths:
+        for line in (open(p) if os.path.exists(p) else []):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            out[r["id"]] = r
+    return list(out.values())
+
+
+@contextlib.contextmanager
+def fixes(value):
+    old = os.environ.get("PROVISO_FIX")
+    os.environ["PROVISO_FIX"] = value
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("PROVISO_FIX", None)
+        else:
+            os.environ["PROVISO_FIX"] = old
+
+
+class Caches:
+    """Each snapshot key's cache files, swapped into the tree's state folder before a configuration runs."""
+
+    def __init__(self, tree):
+        from dc_engine import impact as I
+        self.state = os.path.join(tree, I.STATE_DIR)
+        self.keep = os.path.join(os.path.dirname(tree), "." + os.path.basename(tree) + "-v26caches")
+        self.cur = None
+
+    def use(self, key):
+        if key == self.cur:
+            return
+        if self.cur is not None:
+            self._save(self.cur)
+        os.makedirs(self.state, exist_ok=True)
+        for f in CACHE_FILES:
+            src = os.path.join(self.keep, key or "none", f)
+            dst = os.path.join(self.state, f)
+            if os.path.exists(src):
+                shutil.copyfile(src, dst)
+            elif os.path.exists(dst):
+                os.remove(dst)
+        self.cur = key
+
+    def _save(self, key):
+        d = os.path.join(self.keep, key or "none")
+        os.makedirs(d, exist_ok=True)
+        for f in CACHE_FILES:
+            if os.path.exists(os.path.join(self.state, f)):
+                shutil.copyfile(os.path.join(self.state, f), os.path.join(d, f))
+
+    def done(self):
+        if self.cur is not None:
+            self._save(self.cur)
+        self.cur = None
+
+
+def select_all(tree, map_path, caches, python):
+    """{config: {raw, n_raw, reason, secs, ...}} for one changed tree."""
+    import pipeline as PL
+    from dc_engine import impact as I
+    out = {}
+    cov = PL.jload(map_path)
+    for name, fx in CONFIGS:
+        if name == "F6":
+            del cov   # the plain map out of memory before the compact one is read
+            with fixes("F6"):
+                t = time.time()
+                cov = I.load_map(map_path)
+                load_s = round(time.time() - t, 2)
+        caches.use(SNAPKEY[name])
+        with fixes(fx):
+            t = time.time()
+            try:
+                sel, why = I.selection(tree, cov, python)
+            except Exception as e:  # noqa: BLE001
+                out[name] = {"error": repr(e)[:300]}
+                continue
+            secs = round(time.time() - t, 2)
+        keys = why.get("import_state_changed") or []
+        rec = {"raw": None if sel is None else sorted(sel), "n_raw": None if sel is None else len(sel),
+               "reason": why.get("reason"), "secs": secs,
+               "dunder_keys": [k for k in keys if re.search(r":__\w+__$", k)][:50]}
+        if name == "F6":
+            rec["load_s"] = load_s
+        for k in ("order_in_file", "dunders_untracked"):
+            if k in why:
+                rec[k] = why[k]
+        out[name] = rec
+    caches.done()
+    return out
+
+
+def _write(path, res):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    json.dump(res, open(tmp, "w"))
+    os.replace(tmp, path)
+
+
+def _complete(path, scens):
+    x = jl(path)
+    return bool(x) and "error" not in x and all(sc in x and all(c in x[sc] for c, _ in CONFIGS) for sc in scens)
+
+
+def gate(item):
+    try:
+        import sidegate
+        sidegate.gate(item)
+    except ImportError:
+        pass
+
+
+# --------------------------------------------------------------------------------------------------- B1
+
+def select_b1(name):
+    import abl251 as A
+    import b1
+    import pipeline as PL
+    from dc_engine import impact as I
+    b1.use(name)
+    rows = sorted(A.v251_rows(name).values(), key=lambda r: r.get("rank", 0))
+    tree = None
+    print(time.strftime("%H:%M:%S"), "b1", name, len(rows), "rows", flush=True)
+    for k, r in enumerate(rows):
+        scens = A._scs(r)
+        f = os.path.join(work_out(), "b1", name, f"{r['id'][:12]}.json")
+        if not scens or _complete(f, scens):
+            continue
+        gate(f"v26eval b1 {name} {r['id'][:10]}")
+        p, c = r["parent"], r["id"]
+        mp, kind = A.map_of(PL.WORK, name, r)
+        res = {"id": c, "parent": p, "map": os.path.relpath(mp, PL.BASE_WORK), "map_kind": kind,
+               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        tree = PL.make_tree("v26", p)
+        b1.use_targets(tree)
+        caches = Caches(tree)
+        for sc in scens:
+            b1.to_parent(tree, p)
+            try:
+                if sc == "S":
+                    b1.apply_source(tree, p, c)
+                    edited = []
+                else:
+                    b1.apply_full(tree, p, c)
+                    edited = [g for _, g in b1._changed(tree, p, c) if I._is_test_path(g) and g.endswith(".py")]
+                res[sc] = {**select_all(tree, mp, caches, PL.PY), "edited_test_files": edited}
+            except Exception as e:  # noqa: BLE001
+                res[sc] = {"error": repr(e)[:300]}
+        b1.to_parent(tree, p)
+        res["secs"] = round(sum(x.get("secs", 0) for sc in scens for x in res[sc].values() if isinstance(x, dict)), 1)
+        _write(f, res)
+        print(time.strftime("%H:%M:%S"), "b1", name, f"[{k + 1}/{len(rows)}] {c[:10]}",
+              {sc: {n: (v.get("n_raw") if "error" not in v else "ERR") for n, v in res[sc].items()
+                    if isinstance(v, dict)} for sc in scens}, f"{res['secs']} s", flush=True)
+    if tree:
+        PL.reset(tree)
+
+
+# --------------------------------------------------------------------------------------------------- B1b
+
+def b1b_rows():
+    return [r for r in rows_of([os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")])
+            if r.get("status") == "ok" and isinstance(r.get("R"), dict) and "tools" in r["R"]]
+
+
+def select_b1b(repo=None):
+    import b1
+    import b1b as B
+    import pipeline as PL
+    import rescore_v232 as RS
+    import swe_probe as P
+    meta, envs = P.load_instances(), B.envs_ok()
+    rows = sorted((r for r in b1b_rows() if repo is None or r["repo"] == repo), key=lambda r: (r["repo"], r["id"]))
+    for k, r in enumerate(rows):
+        f = os.path.join(work_out(), "b1b", f"{r['id']}.json")
+        if _complete(f, ["R"]):
+            continue
+        gate(f"v26eval b1b {r['id']}")
+        x = meta[r["id"]]
+        B.configure(r["repo"], envs[(r["repo"], r["version"])])
+        sf = os.path.join(PL.BASE_WORK, (r["R"].get("selections") or {}).get("file") or "-")
+        mp = os.path.join(os.path.dirname(sf), "covmap.json")
+        res = {"id": r["id"], "repo": r["repo"], "map": os.path.relpath(mp, PL.BASE_WORK),
+               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        tree = os.path.join(PL.WORK, "trees", "v26")
+        try:
+            want = ((jl(mp) or {}).get("__base__") or {}).get("commit", "")
+            fc = RS._fetch_commit(tree, P.repo_clone(r["repo"]), want)
+            if not fc:
+                raise RuntimeError(f"the map's fixed commit {want[:10]} is in no B1b worker tree")
+            B.reverse(tree, fc, B.source_part(x["patch"]))
+            res["R"] = select_all(tree, mp, Caches(tree), PL.PY)
+            b1.to_parent(tree, fc)
+        except Exception as e:  # noqa: BLE001
+            res["error"] = repr(e)[:300]
+        _write(f, res)
+        print(time.strftime("%H:%M:%S"), "b1b", f"[{k + 1}/{len(rows)}] {r['id']}", res.get("error") or
+              {n: v.get("n_raw") for n, v in res["R"].items()}, flush=True)
+
+
+# --------------------------------------------------------------------------------------------------- B3
+
+def b3_rows():
+    return [r for r in rows_of(glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")))
+            if r.get("status") == "ok" and isinstance(r.get("A"), dict) and "tools" in r["A"]
+            and bool(r.get("reproduced")) and bool((r.get("inclusion") or {}).get("included", True))]
+
+
+def b3sample():
+    rows = b3_rows()
+    inc = sorted(r["id"] for r in rows if (r["A"]["tools"].get("proviso") or {}).get("missed_visible"))
+    comp = sorted(r["id"] for r in rows if "proviso" in r["A"]["tools"]
+                  and not r["A"]["tools"]["proviso"].get("missed_visible"))
+    pick = sorted(random.Random(SEED).sample(comp, 60))
+    out = {"rule": f"counted B3 cases (status ok, reproduced, included); incomplete: ValueRTS's stored entry misses a "
+                   f"visible failure; complete: random.Random({SEED}).sample(sorted complete ids, 60)",
+           "incomplete": inc, "complete_sample": pick, "counted": len(rows), "complete_all": len(comp)}
+    os.makedirs(OUTR, exist_ok=True)
+    json.dump(out, open(os.path.join(OUTR, "b3_sample.json"), "w"), indent=1)
+    print(len(inc), "incomplete,", len(pick), "of", len(comp), "complete")
+
+
+def select_b3(repo=None):
+    import b1
+    import b1b
+    import b3 as B3
+    import b3_missdiag as MD
+    import pipeline as PL
+    smp = jl(os.path.join(OUTR, "b3_sample.json"))
+    want = set(smp["incomplete"]) | set(smp["complete_sample"])
+    rows = sorted((r for r in b3_rows() if r["id"] in want and (repo is None or r["repo"] == repo)),
+                  key=lambda r: (r["repo"], r["instance"], r["id"]))
+    envs = b1b.envs_ok()
+    for k, r in enumerate(rows):
+        f = os.path.join(work_out(), "b3", re.sub(r"[^A-Za-z0-9_.-]+", "_", r["id"]) + ".json")
+        if _complete(f, ["A"]):
+            continue
+        gate(f"v26eval b3 {r['id'][:40]}")
+        x, c = MD.case_of(r["id"])
+        B3.configure(r["repo"], x["version"], envs[(r["repo"], x["version"])])
+        mp = os.path.join(PL.WORK, "b3", r["instance"], "covmap.json")
+        res = {"id": r["id"], "repo": r["repo"], "instance": r["instance"],
+               "map": os.path.relpath(mp, PL.BASE_WORK), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        tree = os.path.join(PL.WORK, "trees", "v26")
+        fc = r["base_commit_tree"]
+        try:
+            import rescore_v232 as RS
+            # the B3 worker trees' object stores as alternates (as rescore_v232 does for B1b's)
+            got = RS._fetch_commit(tree, PL.REPOS[PL.REPO]["url"], fc)
+            if not got:
+                raise RuntimeError(f"base commit {fc[:10]} is in no B3 worker tree")
+
+            def base_text(p_):
+                p_ = os.path.join(tree, p_)
+                return open(p_, errors="surrogateescape").read() if os.path.isfile(p_) else None
+            _, agent = MD.agent_patch(r, x, c, base_text)
+            res["applied"] = B3.apply_forward(tree, agent)
+            res["A"] = select_all(tree, mp, Caches(tree), PL.PY)
+        except Exception as e:  # noqa: BLE001
+            res["error"] = repr(e)[:300]
+        finally:
+            b1.to_parent(tree, fc)
+        _write(f, res)
+        print(time.strftime("%H:%M:%S"), "b3", f"[{k + 1}/{len(rows)}] {r['id'][:60]}", res.get("error") or
+              {n: v.get("n_raw") for n, v in res["A"].items()}, flush=True)
+
+
+# --------------------------------------------------------------------------------------------------- write
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    if a[0] == "b3sample":
+        b3sample()
+    elif a[0] == "select" and a[1] == "b1":
+        select_b1(a[2])
+    elif a[0] == "select" and a[1] == "b1b":
+        select_b1b(a[2] if len(a) > 2 else None)
+    elif a[0] == "select" and a[1] == "b3":
+        select_b3(a[2] if len(a) > 2 else None)
+    elif a[0] == "write":
+        import v26_write
+        v26_write.write()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
