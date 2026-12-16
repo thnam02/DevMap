@@ -22,6 +22,12 @@ Items:
        commit (base_commit_tree, from the B3 worker trees' object stores) with the agent patch as B3 applied it
        (b3_missdiag.agent_patch, b3.apply_forward); universe plain.
 
+Scoring (in the same process, while the map is loaded): the selection cut to the universe, plus the universe tests
+the map lacks, plus the tests of edited test files (b1.score), gives the share of test time (plain run times at the
+parent); a confirmed failure is missed by the visible rule (visible.py) unless the test itself is selected, or, for a
+file-level entry (no "::"), unless some raw selected test id is of that file (the full suite catches everything). For
+"off" the selection, time share and visible misses are checked against the stored v2.5.1 entry.
+
 Per item and configuration one I.selection call in the same tree; each configuration keeps its own import-time cache
 files (the base snapshot cache holds one key at a time), so a snapshot taken for one configuration is never reused by
 another with other snapshot fixes. Raw selections (before the cut to the universe) are stored, with the time and the
@@ -133,12 +139,46 @@ class Caches:
         self.cur = None
 
 
-def select_all(tree, map_path, caches, python):
-    """{config: {raw, n_raw, reason, secs, ...}} for one changed tree."""
+class Score:
+    """The scenario's universe, times, confirmed failures and edited test files, and the stored v2.5.1 entry."""
+
+    def __init__(self, universe, missing, plain, truth, edited_files, stored_raw, stored_entry):
+        self.U, self.missing, self.plain = set(universe), set(missing or ()), plain
+        self.truth = list(truth or [])
+        self.edited = {n for n in self.U if n.split("::", 1)[0] in set(edited_files or ())}
+        self.tot = sum(plain.get(n, 0) for n in self.U) or 1e-9
+        self.stored_raw, self.stored = stored_raw, stored_entry or {}
+
+    def __call__(self, raw):
+        import pipeline as PL
+        S = (set(self.U) if raw is None else set(PL.within(raw, self.U))) | self.missing | self.edited
+        files = None if raw is None else {t.split("::", 1)[0] for t in raw} | {t.split("::", 1)[0] for t in S}
+        mv = [m for m in self.truth if not (raw is None or m in S or ("::" not in m and m in files))]
+        return {"selected": len(S), "time_share": round(sum(self.plain.get(n, 0) for n in S) / self.tot, 4),
+                "missed_visible": mv}
+
+    def check(self, raw, sc):
+        st = self.stored
+        return {"raw_equal": (None if raw is None else sorted(raw)) == (None if self.stored_raw is None else
+                                                                        sorted(self.stored_raw)),
+                "selected": [sc["selected"], st.get("selected")],
+                "time_share": [sc["time_share"], st.get("time_share")],
+                "missed_visible_equal": sorted(sc["missed_visible"]) == sorted(st.get("missed_visible") or [])}
+
+
+def stored_raw(rel):
+    import pipeline as PL
+    x = jl(os.path.join(PL.BASE_WORK, rel or "-"))
+    return (x or {}).get("proviso", "missing") if x is not None else "missing"
+
+
+def select_all(tree, map_path, caches, python, score_of):
+    """{config: {raw, n_raw, reason, secs, score, ...}} for one changed tree. score_of(cov) -> Score."""
     import pipeline as PL
     from dc_engine import impact as I
     out = {}
     cov = PL.jload(map_path)
+    score = score_of(cov)
     for name, fx in CONFIGS:
         if name == "F6":
             del cov   # the plain map out of memory before the compact one is read
@@ -161,6 +201,9 @@ def select_all(tree, map_path, caches, python):
                "dunder_keys": [k for k in keys if re.search(r":__\w+__$", k)][:50]}
         if name == "F6":
             rec["load_s"] = load_s
+        rec["score"] = score(rec["raw"])
+        if name == "off":
+            rec["check"] = score.check(rec["raw"], rec["score"])
         for k in ("order_in_file", "dunders_untracked"):
             if k in why:
                 rec[k] = why[k]
@@ -178,7 +221,8 @@ def _write(path, res):
 
 def _complete(path, scens):
     x = jl(path)
-    return bool(x) and "error" not in x and all(sc in x and all(c in x[sc] for c, _ in CONFIGS) for sc in scens)
+    return bool(x) and "error" not in x and all(sc in x and all("score" in (x[sc].get(c) or {}) for c, _ in CONFIGS)
+                                                for sc in scens)
 
 
 def gate(item):
@@ -210,6 +254,8 @@ def select_b1(name):
         mp, kind = A.map_of(PL.WORK, name, r)
         res = {"id": c, "parent": p, "map": os.path.relpath(mp, PL.BASE_WORK), "map_kind": kind,
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        base = PL.jload(os.path.join(PL.WORK, "b1", c[:12], "base_outcomes.json")) or {}
+        plain = {n: tt for n, (ok_, tt) in base.items()}
         tree = PL.make_tree("v26", p)
         b1.use_targets(tree)
         caches = Caches(tree)
@@ -222,7 +268,11 @@ def select_b1(name):
                 else:
                     b1.apply_full(tree, p, c)
                     edited = [g for _, g in b1._changed(tree, p, c) if I._is_test_path(g) and g.endswith(".py")]
-                res[sc] = {**select_all(tree, mp, caches, PL.PY), "edited_test_files": edited}
+                def score_of(cov, sc=sc, edited=edited):
+                    U, missing = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def", "map"))
+                    return Score(U, missing, plain, r[sc].get("failing"), edited,
+                                 stored_raw((r[sc].get("selections") or {}).get("file")), r[sc]["tools"]["proviso"])
+                res[sc] = {**select_all(tree, mp, caches, PL.PY, score_of), "edited_test_files": edited}
             except Exception as e:  # noqa: BLE001
                 res[sc] = {"error": repr(e)[:300]}
         b1.to_parent(tree, p)
@@ -268,7 +318,15 @@ def select_b1b(repo=None):
             if not fc:
                 raise RuntimeError(f"the map's fixed commit {want[:10]} is in no B1b worker tree")
             B.reverse(tree, fc, B.source_part(x["patch"]))
-            res["R"] = select_all(tree, mp, Caches(tree), PL.PY)
+            base = PL.jload(os.path.join(os.path.dirname(mp), "base_outcomes.json")) or \
+                PL.jload(os.path.join(PL.WORK, "b1b", r["id"], "base_outcomes.json")) or {}
+            plain = {n: tt for n, (ok_, tt) in base.items()}
+
+            def score_of(cov):
+                U, missing = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def") or "plain")
+                return Score(U, missing, plain, r["R"].get("failing"), [], stored_raw(
+                    (r["R"].get("selections") or {}).get("file")), r["R"]["tools"]["proviso"])
+            res["R"] = select_all(tree, mp, Caches(tree), PL.PY, score_of)
             b1.to_parent(tree, fc)
         except Exception as e:  # noqa: BLE001
             res["error"] = repr(e)[:300]
@@ -334,7 +392,16 @@ def select_b3(repo=None):
                 return open(p_, errors="surrogateescape").read() if os.path.isfile(p_) else None
             _, agent = MD.agent_patch(r, x, c, base_text)
             res["applied"] = B3.apply_forward(tree, agent)
-            res["A"] = select_all(tree, mp, Caches(tree), PL.PY)
+            base = PL.jload(os.path.join(PL.WORK, "b3", r["instance"], "base_outcomes.json")) or {}
+            plain = {n: tt for n, (ok_, tt) in base.items()}
+            edited = [g for g in B3._paths(agent) if b1.I._is_test_path(g) and g.endswith(".py")]
+            sel_file = os.path.relpath(os.path.join(MD.case_dir(r), "A_selections.json"), PL.BASE_WORK)
+
+            def score_of(cov):
+                U, missing = b1.universe_at(cov, base, PL.failing(base), r.get("universe_def") or "plain")
+                return Score(U, missing, plain, r["A"].get("failing"), edited, stored_raw(sel_file),
+                             r["A"]["tools"]["proviso"])
+            res["A"] = select_all(tree, mp, Caches(tree), PL.PY, score_of)
         except Exception as e:  # noqa: BLE001
             res["error"] = repr(e)[:300]
         finally:
