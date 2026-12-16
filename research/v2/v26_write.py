@@ -124,7 +124,12 @@ def write(preliminary=False):
               f"{b.upper()} {sum(v[0] for v in cov[b].values())} of {sum(v[1] for v in cov[b].values())}"
               for b in ("b1", "b1b", "b3") if b in cov) + ".", ""]
     # ---------------------------------------------------------------- identity check
-    L += ["## Identity check: every switch off gives the stored v2.5.1 selection", ""]
+    L += ["## Identity check: every switch off gives the stored v2.5.1 selection", "",
+          "Every measured scenario row is checked (PROVISO_FIX=\"\", the v26 code): its raw selection against the "
+          "stored v2.5.1 one, and its visible misses against the stored entry's. Records made before the Track C "
+          "interpreter fix (pvlib and pygments, kept apart in v26eval-wrongpy-20261216) are not read.", "",
+          "| Benchmark | Rows checked | Selection equal | Visible misses equal | All matched |", "|---|---|---|---|---|"]
+    id_rows = []
     heads = collections.Counter()
     for b in ("b1", "b1b", "b3"):
         rows = data.get(b, [])
@@ -138,9 +143,13 @@ def write(preliminary=False):
             "raw_equal")), "missed_visible_equal": sum(1 for c in chk if c.get("missed_visible_equal")),
             "raw_differs": bad[:50], "missed_visible_differs": mvbad[:50]}
         g = gate["benches"][b]["identity"]
-        L.append(f"- **{b.upper()}:** {g['raw_equal']} of {g['rows']} scenario rows give the stored selection exactly; "
-                 f"{g['missed_visible_equal']} of {g['rows']} give the stored visible misses."
-                 + (f" Differ: {', '.join(f'{p} {i[:10]} {s}' for p, i, s in bad[:10])}." if bad else ""))
+        allm = g["rows"] > 0 and g["raw_equal"] == g["rows"] and g["missed_visible_equal"] == g["rows"]
+        g["all_matched"] = allm
+        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {g['rows']} | {g['raw_equal']} | {g['missed_visible_equal']} | "
+                 + ("yes" if allm else ("no rows yet" if not g["rows"] else "**no**")) + " |")
+        if bad or mvbad:
+            id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} differs: " + ", ".join(f"{p} {i[:10]} {s}" for p, i, s in (bad or mvbad)[:10]))
+    L += [""] + id_rows
     L += ["", "Source commits measured: " + ", ".join(f"{h}{' (uncommitted src)' if d else ''}: {n} rows"
                                                      for (h, d), n in sorted(heads.items(), key=str)), ""]
     # ---------------------------------------------------------------- per configuration
@@ -251,10 +260,86 @@ def write(preliminary=False):
     if ls:
         L += ["", f"F6's map load: median {statistics.median(v for _, v in ls):.2f} s, max {max(v for _, v in ls):.2f} s "
                   f"({len(ls)} loads; the memory is measured separately on sqlalchemy)."]
-    L += ["", "F6 and the default set (user, 2026-12-16): F6 is in the default set only if ValueRTS's own selection peak "
-              "on sqlalchemy is above 4 GB. VALUERTS_MEMORY.md (6f291835, v2.5.1, 10 cold selections on 5 pairs): "
-              "3,836 to 4,540 MB PSS, 6 of 10 above 4,096 MB; VmHWM 3,904 to 4,317 MB, 6 of 10 above. F6 leaves every "
-              "selection as it is (its row above), so the default set's numbers are the same with or without it."]
+    L += ["", "## F6: in the default set, on two conditions", "",
+          "User, 2026-12-16: the memory condition is met (VALUERTS_MEMORY.md, 6f291835: ValueRTS's own peak on "
+          "sqlalchemy 3,836 to 4,540 MB PSS over 10 cold v2.5.1 selections, 6 of 10 above 4,096 MB). F6 goes into "
+          "the default set provided (1) its selection equals off's on every Track C row (the F6 row of the gate "
+          "table: " + ("every selection unchanged" if all(v["same_selection"] == v["rows"] for k, v in table["F6"].items()
+                                                         if not k.startswith("_")) else "**a selection changed**")
+          + ") and (2) its memory and time are reported before and after (below). It stays exempt from the +3 pp "
+          "rule, since it selects nothing.", ""]
+    f6 = V.jl(os.path.join(RES, "valuerts_memory", "sqlalchemy-f6.json"))
+    if not f6 or not f6.get("results"):
+        L.append("Before and after on sqlalchemy (`v26_f6mem.py`): not measured yet; it runs on the main slice with "
+                 "Track C's sqlalchemy item.")
+    else:
+        L += [f"Before and after on sqlalchemy (`v26_f6mem.py`, {f6.get('src_head')}, status {f6.get('status')}): "
+              "per pair and scenario, one fresh process each, a cold selection; off = PROVISO_FIX=\"\" (json.load), "
+              "F6 = PROVISO_FIX=F6 (the compact loader). PSS and RSS are summed over the process tree, sampled every "
+              "0.2 s; MB is MiB.", "",
+              "| Pair | Sc | Map MB | Load s off → F6 | Select s off → F6 | Peak PSS MB off → F6 | VmHWM MB off → F6 "
+              "| Same selection |", "|---|---|---|---|---|---|---|---|"]
+        agg = collections.defaultdict(list)
+        for c, rec in f6["results"].items():
+            for sc, cf in rec.get("scenarios", {}).items():
+                o, n = cf.get("off") or {}, cf.get("F6") or {}
+                po = max(o.get("load_pss_sum_peak_mb") or 0, o.get("rest_pss_sum_peak_mb") or 0)
+                pn = max(n.get("load_pss_sum_peak_mb") or 0, n.get("rest_pss_sum_peak_mb") or 0)
+                for k, a, b in (("load", o.get("load_s"), n.get("load_s")), ("select", o.get("select_s"), n.get("select_s")),
+                                ("pss", po, pn), ("hwm", o.get("vmhwm_end_mb"), n.get("vmhwm_end_mb"))):
+                    if a is not None and b is not None:
+                        agg[k].append((a, b))
+                L.append(f"| {c[:12]} | {sc} | {rec.get('map_mb')} | {o.get('load_s')} → {n.get('load_s')} | "
+                         f"{o.get('select_s')} → {n.get('select_s')} | {po} → {pn} | {o.get('vmhwm_end_mb')} → "
+                         f"{n.get('vmhwm_end_mb')} | {'yes' if o.get('equal') and n.get('equal') else '**no**'} |")
+        L.append("")
+        for k, label in (("pss", "peak PSS MB"), ("hwm", "VmHWM MB"), ("load", "map load s"), ("select", "selection s")):
+            if agg[k]:
+                L.append(f"- {label}: median {statistics.median(a for a, _ in agg[k]):,.1f} → "
+                         f"{statistics.median(b for _, b in agg[k]):,.1f}; max {max(a for a, _ in agg[k]):,.1f} → "
+                         f"{max(b for _, b in agg[k]):,.1f} ({len(agg[k])} selections)")
+    # ---------------------------------------------------------------- largest increases (development pairs)
+    L += ["", "## Per fix: the 5 development pairs with the largest increase in tests selected", "",
+          "From `v26_explain.py` (its pick rule is fixed in the script: B1 development projects only, the increase "
+          "over off in selected tests, the larger of the pair's scenarios). The reason is the tool's own: its "
+          "full-suite reason when it runs everything, otherwise its impact report (edited functions, import-time "
+          "values that changed, the tests that depend on it) and the order-in-file count. Each pair is selected "
+          "again for this; \"same as Track C\" says whether that gave Track C's selection.", ""]
+    import v26_explain as X
+    ex = V.jl(os.path.join(X.out_dir(), "picks.json"))
+    if not ex:
+        L.append("Not picked yet (`v26_explain.py pick` runs when Track C's records are in).")
+    else:
+        L.append(f"Picked {ex.get('written')} from the records then measured; pairs with any increase: "
+                 + ", ".join(f"{c} {n}" for c, n in ex.get("pairs_with_an_increase", {}).items()) + ".")
+        gate["largest_increases"] = {}
+        for c in FIX_ROWS:
+            ps = ex["picks"].get(c) or []
+            L += ["", f"**{c}** ({WHAT[c]})" + ("" if ps else ": no development pair selects more tests than off.")]
+            out = []
+            for p in ps:
+                e = V.jl(os.path.join(X.out_dir(), p["project"], f"{p['id'][:12]}-{p['scenario']}.json"))
+                acc = ((e or {}).get("configs") or {}).get(c) or {}
+                why = acc.get("reason") or "; ".join(x.strip(" -") for x in (acc.get("impact_report") or [])[1:]) or (
+                    "not explained yet" if not acc else "(no report)")
+                if acc.get("order_in_file"):
+                    why += f"; order in file: {acc['order_in_file'].get('tests_added')} tests added in " \
+                           f"{acc['order_in_file'].get('files')} files"
+                if acc.get("import_keys_added_vs_off"):
+                    why += "; import-time values changed only with the fix: " + ", ".join(
+                        f"`{k}`" for k in acc["import_keys_added_vs_off"][:6]) + (
+                        f" (+{len(acc['import_keys_added_vs_off']) - 6})" if len(acc["import_keys_added_vs_off"]) > 6 else "")
+                add = acc.get("added_vs_off")
+                if isinstance(add, dict) and add.get("tests"):
+                    why += f"; added over off: {add['tests']} tests in {add['files']} files (" + ", ".join(
+                        f"{f} {n}" for f, n in add.get("top_files", [])[:3]) + ")"
+                elif add:
+                    why += f"; added over off: {add}"
+                same = acc.get("equal_track_c")
+                L.append(f"- {p['project']} {p['id'][:12]} {p['scenario']}: {p['off_selected']} → {p['selected']} "
+                         f"(+{p['increase']}). {why}" + ("" if same in (None, True) else " (**not the same as Track C**)"))
+                out.append({**p, "reason": why, "same_as_track_c": same})
+            gate["largest_increases"][c] = out
     os.makedirs(V.OUTR, exist_ok=True)
     json.dump(gate, open(out_json + ".new", "w"), indent=1, default=str)
     os.replace(out_json + ".new", out_json)
