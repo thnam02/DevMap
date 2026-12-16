@@ -20,7 +20,7 @@ L=$HOME/proviso-logs/resume.log; O=$HOME/proviso-logs/overnight.log; A=$HOME/pro
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 log() { echo "$(date -u +%FT%TZ) slot_1216: $*" >> $L; }
 say() { echo "$(date -u +%FT%TZ) SLOT 1216: $*" | tee -a $A >> $O; log "$*"; }
-c() { cd $DEV && git add -- "$1" 2>/dev/null && { git diff --cached --quiet -- "$1" || for k in 1 2 3 4 5; do $G commit -q -m "$2" -- "$1" && break; sleep 15; done; }; }
+c() { cd $DEV && git add -- "$1" 2>/dev/null && { git diff --cached --quiet -- "$1" || for i in 1 2 3 4 5; do $G commit -q -m "$2" -- "$1" && break; sleep 15; done; }; }   # (12-16) i, not k: k is the kill count
 push() { cd $DEV && GIT_TERMINAL_PROMPT=0 git push -q origin eval-pc 2>/dev/null || log "push failed (heartbeat retries)"; }
 killed() { journalctl --user -u $1 --since "$2" --no-pager 2>/dev/null | grep -cE 'oom-kill|code=killed|OOM killer'; }
 mavail() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo; }
