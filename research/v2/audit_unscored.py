@@ -59,9 +59,8 @@ def pair_dir(bench, project, r):
     return os.path.join(W, project, "b1", r["id"][:12])
 
 
-def main():
-    out_p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "audit", "unscored.json")
-    p3 = A.jload(os.path.join(RES, "audit", "part3.json"))
+def entries():
+    """Every counted entry (audit part 3's walk), with its reason for not being re-scorable (None if it is)."""
     ents = []
 
     def walk(bench, project, r, scn, sc, included=True, b3sum=None, session=False):
@@ -113,6 +112,19 @@ def main():
             continue
         walk("B3", r["repo"], r, "A", r.get("A") or {}, b3sum=r.get("b3") or {}, session=r.get("collect_failure") == "session")
 
+    return ents
+
+
+def has_miss(x):
+    """A miss under either rule (the visible rule or the original), as the 59-entry list counts it."""
+    return bool(x["miss_visible"] or x["miss"])
+
+
+def main():
+    out_p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "audit", "unscored.json")
+    p3 = A.jload(os.path.join(RES, "audit", "part3.json"))
+    ents = entries()
+
     # check against part 3 (rows written after it ran are shown apart)
     mine = collections.Counter((x["bench"], x["tool"], "not re-scored: " + x["why"]) for x in ents if x["why"] and not x["late"])
     theirs = collections.Counter({(c["bench"], c["tool"], c["outcome"]): c["n"] for c in (p3 or {}).get("counts", [])
@@ -152,9 +164,16 @@ def main():
             g["inputs_kept"] += 1
             g["selection_s"] += m["selection_s"] or 0
             g["pairs"].add((m["bench"], m["project"], m["id"]))
+    # (user, 2026-12-17, decision 3b) the same entries split by whether the counted entry has a miss
+    split = collections.defaultdict(lambda: [0, 0])
+    for x in ents:
+        if x["why"]:
+            split[(x["bench"], x["project"], x["tool"])][0 if has_miss(x) else 1] += 1
     out = {"check": check,
            "by_bench_project_tool": [{"bench": b, "project": p, "tool": t, "reason": w, "n": n}
                                      for (b, p, t, w), n in sorted(by_bpt.items())],
+           "by_bench_project_tool_miss": [{"bench": b, "project": p, "tool": t, "with_miss": v[0], "without_miss": v[1]}
+                                          for (b, p, t), v in sorted(split.items())],
            "counted_breaking": [{"bench": k[0], "tool": k[1], "key": k[2], "pairs": v["pairs"],
                                  "pairs_rescorable": v["pairs_rescorable"], "pairs_not": v["pairs"] - v["pairs_rescorable"],
                                  "units": len(v["units"]), "units_with_any_not_rescorable": len(v["units_not"])}
