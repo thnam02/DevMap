@@ -541,3 +541,28 @@ The second window waits at most 45 min for this, then is thawed.
 - **Kept apart, not reported:** the pvlib and pygments records made before the fix, moved to
   <PROVISO_WORK>/v26eval-wrongpy-20261216/b1 (README there). Both projects are measured again.
 - **Restarted** 11:29Z as lanes/v26queue2.sh (4a37b132), tmux v26queue, same order from pvlib.
+
+## 2026-12-16/17: C: ran out of space; disk guard froze B1b sympy for 5 h 49 min
+
+- Cause: each B1b sympy instance writes a ~1.6 GB NameBDP_trees log (ten so far, 16.8 GB, under
+  ~/proviso-work/v2/b1b-sympy__sympy/nr-logs/). ext4 writes to blocks the virtual disk had never used, so
+  ext4.vhdx on C: grew (352.6 GB), and C: fell from 6.48 GB free (19:57Z) to 1.38 GB (20:35Z).
+- cdisk_watch.sh (rules of 2026-12-11), unchanged, did all of this:
+  - 20:11:47Z, under 4 GB: it set side.hold and b3.pause.
+  - 20:35:27Z, under 2 GB: it froze b1b-v251, nrisok-dask and v26eval-select-b1-sphinx. They were paused,
+    not killed.
+- The user was told at 20:10Z and 20:39Z. Nothing was deleted on Windows until the user asked.
+- 2026-12-17 ~02:23Z, at the user's instruction ("delete valorant", then "Delete 34gb"):
+  - Riot's uninstaller (RiotClientServices.exe --uninstall-product=valorant) opened a Riot Client window
+    that waits for a click, and the session could not click it.
+  - So C:\Riot Games\VALORANT (33.1 GB) was deleted directly. Riot Vanguard and the Riot Client were left
+    installed. C: went to 36.6 GB free.
+- 02:24:48Z: the guard thawed all three units and removed side.hold and b3.pause.
+- B1b sympy (v2.5.1): each worker was mid-instance at the freeze. Rows were last written at w0 18:28Z,
+  w1 17:40Z and w2 17:35Z.
+  - Those three instances include 5 h 49 min frozen in their wall times.
+  - A suite run in progress at the freeze passed its monotonic 3,600 s limit and times out.
+  - Their ids are reported when their rows land. Whether they are rerun is the user's decision; nothing is
+    superseded.
+- Not handled yet: the B1b sympy NameBDP logs are outside nrlog_sweep.sh's scope. About 15 instances remain,
+    at ~1.6 GB each.
