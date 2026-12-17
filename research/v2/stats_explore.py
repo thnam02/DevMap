@@ -488,9 +488,28 @@ def write():
         L.append(f"| {SA.NAME[tool]} | {v['pairs_with_a_skip']} | {v['tests_skipped']:,} | "
                  + "; ".join(f"{k}: {n:,} ({v['pairs_by_class'].get(k, 0)})" for k, n in v["tests_by_class"].items())
                  + " | " + ("; ".join(f"{k}: {n}" for k, n in v["failing_skipped_by_class"].items()) or "none") + " |")
+    ex = collections.Counter()
+    for c in b1_cases():
+        for sc in ("S", "F"):
+            v = SA._entry(c, sc, "proviso")
+            if not v:
+                continue
+            ex["all"] += 1
+            se, sf = v.get("skipped_exec") or 0, v.get("skipped_func") or 0
+            ex["exec"] += se > 0
+            ex["exec_only"] += se > 0 and sf == 0
+            ex["missed"] += bool(v.get("missed"))
+    L += ["", f"The strict execution reference (b1.affected \"exec\": the traditional rule's file-level set, every test that "
+          f"ran any code of a changed file) counts a skip in {ex['exec']} of {ex['all']} ValueRTS pair-scenarios; in "
+          f"{ex['exec_only']} of them every skipped test ran only other functions of the changed files (skipped_func = 0), "
+          "so the skip is of a test that never ran the changed code. The other skips are the SafeR skips above. ValueRTS "
+          f"missed a confirmed failing test in {ex['missed']} pair-scenarios (the A1 figures)."]
     L += ["", "Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also "
           "skips; \"changed lines not reached\" for testmon is read from its own block fingerprints (the test's recorded "
-          "blocks of each changed file are all still in the new file)."]
+          "blocks of each changed file are all still in the new file). testmon's \"other\" (144 tests, 3 pairs) are tests that ran a "
+          "changed function whose code did change and whose recorded blocks do not all survive in the new file: its stored "
+          "database does not say why testmon left them out (the database at the pair is the one after the run, so its "
+          "fingerprints may not be the ones it selected with)."]
     p = os.path.join(OUT, "STATS.md")
     txt = open(p).read().split("<!-- exploratory follow-ups -->")[0].rstrip() + "\n\n"
     open(p + ".new", "w").write(txt + "\n".join(L) + "\n")
