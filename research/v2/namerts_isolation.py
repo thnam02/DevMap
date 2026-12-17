@@ -28,6 +28,18 @@ NRISO_OUT / NRISO_MD naming its own result files. Before it, a measurement of th
   python namerts_isolation.py measure-report      (-> results/NAMERTS_ISOMEASURE.md)
   python namerts_isolation.py chosen-n PROJECT    (the pool for the pilot: the largest measured N whose set-up ran to
                                                    the end with no kill for memory; 0 if none)
+(user, 2026-12-17) The full rerun (lanes/nriso_full.sh), NRISO_FULL=1: every pair or instance where NameRTS's stored
+entry ran, not only the pilot's; the pool is NameRTS's own n where it fits 16 GB (fit-n); the full selected sets are
+stored (selected_files, every scenario) and an error's full text is kept. Stored rows are not replaced: the one-process
+rows stay, and the report sets both side by side.
+  python namerts_isolation.py fit-n PROJECT       (NameRTS's own n, capped by NAMERTS_ISOMEASURE.md's fit rule; 0 when
+                                                   fewer than two isolated set-ups completed in the measurement)
+  python namerts_isolation.py b1b                 (NRISO_REPOS: the B1b repos to run, comma-separated)
+  python namerts_isolation.py b3 REPO             (B3: every stored ok case of REPO where NameRTS ran; per instance the
+                                                   SWE environment is copied and the base tree installed into the copy,
+                                                   as b3_testmon_rerun.py; NameRTS's set-up at the base in its own tree,
+                                                   each case's patch applied there and selected, scored against the
+                                                   stored row's failing tests, universe and times)
 """
 import glob
 import json
@@ -51,6 +63,7 @@ MD = os.environ.get("NRISO_MD") or os.path.join(RES, "NAMERTS_ISOLATION.md")
 MEAS = os.path.join(RES, "namerts_isomeasure.json")
 MEAS_MD = os.path.join(RES, "NAMERTS_ISOMEASURE.md")
 POOL = os.environ.get("NRISO_POOL", "2")
+FULL = os.environ.get("NRISO_FULL") == "1"
 KEEP = ("selected", "files", "time_share", "test_s", "missed", "missed_visible", "did_not_run")
 
 
@@ -86,6 +99,11 @@ def _rank(r):
 def b1_pairs(project):
     rows = [(f, r) for f, r in NS._rows(project)]
     out = {}
+    if FULL:   # (user, 2026-12-17) every pair where NameRTS's stored entry ran (an interrupted run is redone too)
+        for f, r in rows:
+            if any(_nr(r, sc) for sc in ("S", "F")):
+                out.setdefault(r["id"], [f, r, []])[2].append("full rerun")
+        return sorted(out.values(), key=lambda x: _rank(x[1]))
     for f, r in rows:
         # a miss counts only where NameRTS's run was scored (an interrupted run is never counted, as in the reports)
         if any((_nr(r, sc) or {}).get("missed_visible") and not _nr(r, sc).get("did_not_run") for sc in ("S", "F")):
@@ -99,11 +117,13 @@ def b1_pairs(project):
 
 def summary(o):
     s = {"init_s": o.get("init_s"), "did_not_run": o.get("did_not_run"), "universe": o.get("universe")}
-    for sc in ("S", "F", "R"):
+    for sc in ("S", "F", "R", "A"):
         if sc in o:
             e = o[sc]["entry"]
             s[sc] = {k: e.get(k) for k in KEEP if k in e}
             s[sc]["missed_visible"] = e.get("missed_visible")
+            if FULL and "selected_files" in o[sc]:   # (user, 2026-12-17) the full selected set (NameRTS selects files)
+                s[sc]["selected_files"] = o[sc]["selected_files"]
     return s
 
 
@@ -145,7 +165,7 @@ def run_b1(project):
                                                     base_setting))
             rec["isolated"] = summary(NS.one(tree, p, c, d, row, os.path.join(d, "nr-cache-iso"), rec["setting"]))
         except Exception:  # noqa: BLE001
-            rec["error"] = traceback.format_exc()[-1500:]
+            rec["error"] = traceback.format_exc() if FULL else traceback.format_exc()[-1500:]
         first = False
         k1 = oom_kills()
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
@@ -204,7 +224,8 @@ def b1b_one(B, P, r, x, setting, cache_sub, excl):
         e = b1.score({"namerts": sel}, {"namerts": extra}, universe, plain, truth, {})["namerts"]
         fake = {"tools": {"namerts": e}}
         visible.annotate_sc(fake, lambda t_: {"namerts": sorted(got)})
-        return {"init_s": init_s, "did_not_run": dnr, "universe": len(universe), "R": {"entry": e}}
+        return {"init_s": init_s, "did_not_run": dnr, "universe": len(universe),
+                "R": {"entry": e, "selected_files": sorted(got)}}
     finally:
         for k, v in keep.items():
             if v is None:
@@ -214,6 +235,10 @@ def b1b_one(B, P, r, x, setting, cache_sub, excl):
 
 
 def b1b_ids(rows):
+    if FULL:   # (user, 2026-12-17) every counted instance where NameRTS's stored entry exists, in NRISO_REPOS
+        repos = set(filter(None, os.environ.get("NRISO_REPOS", "").split(",")))
+        return sorted(i for i, r in rows.items() if r.get("status") == "ok" and (r.get("inclusion") or {}).get("included")
+                      and _nr(r, "R") and (not repos or r.get("repo") in repos))
     return sorted(i for i, r in rows.items() if r.get("status") == "ok" and (r.get("inclusion") or {}).get("included")
                   and (_nr(r, "R") or {}).get("missed_visible") and not (_nr(r, "R") or {}).get("did_not_run"))
 
@@ -235,7 +260,7 @@ def run_b1b():
         rr = e0.get("rerun") if isinstance(e0.get("rerun"), dict) else {}
         excl = rr.get("excluded_files") or []
         rec = {"bench": "B1b", "project": r["repo"], "id": i, "version": r.get("version"),
-               "groups": ["visible-rule miss"], "setting": {"NAMERTS_WORKERS": POOL}, "excluded_files": excl,
+               "groups": ["full rerun" if FULL else "visible-rule miss"], "setting": {"NAMERTS_WORKERS": POOL}, "excluded_files": excl,
                "before": {"init_s": rr.get("init_s") if rr else r.get("namerts_init_s"), "universe": r.get("universe"),
                           "R": {k: e0.get(k) for k in KEEP if k in e0}}}
         k0, t0 = oom_kills(), time.time()
@@ -245,7 +270,7 @@ def run_b1b():
                 rec["as_is_check"] = summary(b1b_one(B, P, r, meta[i], {}, "nr-cache-isocheck", excl))
             rec["isolated"] = summary(b1b_one(B, P, r, meta[i], {"NAMERTS_WORKERS": POOL}, "nr-cache-iso", excl))
         except Exception:  # noqa: BLE001
-            rec["error"] = traceback.format_exc()[-1500:]
+            rec["error"] = traceback.format_exc() if FULL else traceback.format_exc()[-1500:]
         first = False
         k1 = oom_kills()
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
@@ -260,6 +285,175 @@ def run_b1b():
               ((rec["before"]["R"]).get("selected"), (iso.get("R") or {}).get("selected"),
                len(rec["before"]["R"].get("missed_visible") or []), len((iso.get("R") or {}).get("missed_visible") or [])),
               "init", rec["before"]["init_s"], "->", iso.get("init_s"), "oom", rec["oom_kills"], flush=True)
+
+
+def run_b3(repo):
+    """(user, 2026-12-17) B3, NameRTS isolated (NRISO_POOL), every stored ok case of `repo` where NameRTS's entry ran.
+    Per instance: a copy of its SWE environment (b3_testmon_rerun.env_copy, suffix .nriso; the live one is only read),
+    the base tree installed into the copy (b3.base_tree, worker tree 8) and checked against the stored base commit,
+    the stored base outcomes, map and universe (checked against the row), NAMERTS_EXCLUDE from the base outcomes as
+    b3.setup_instance sets it, NameRTS's set-up at the base in its own tree (b1-nr-w8); then per case the patch as
+    b3.run_case_once strips it, applied to NameRTS's tree and selected, scored with b1.score against the stored row's
+    failing tests, visible.annotate_new, b3.session_visible for a session failure, b3.summary. The first instance is
+    also set up in one process (as stored) as the reproduction check."""
+    import re
+    import b1b
+    import b3
+    import b3_testmon_rerun as TM
+    import swe_eval as E
+    import swe_install_edits as IE
+    import swe_probe as P
+    TM.COPIES = os.path.join(TM.W, "swe", "envcopies")
+    stored = TM.stored_rows()
+    meta, envs = P.load_instances(), b1b.envs_ok()
+    res = load()
+    first = True
+    for x, cs in b3.cases():
+        if x["repo"] != repo:
+            continue
+        cs = [c for c in cs if c["id"] in stored and stored[c["id"]][1].get("status") == "ok"
+              and isinstance(((stored[c["id"]][1].get("A") or {}).get("tools") or {}).get("namerts"), dict)
+              and "selected" in stored[c["id"]][1]["A"]["tools"]["namerts"]]
+        todo = [c for c in cs if f"B3/{c['id']}" not in res["pairs"] or "error" in res["pairs"][f"B3/{c['id']}"]]
+        if not todo:
+            first = False
+            continue
+        inst = x["instance"]
+        old0 = stored[cs[0]["id"]][1]
+        k0, t0 = oom_kills(), time.time()
+        head = {"bench": "B3", "project": repo, "instance": inst, "groups": ["full rerun"],
+                "setting": {"NAMERTS_WORKERS": POOL}}
+        try:
+            src_py = envs[(x["repo"], x["version"])]
+            dst = os.path.join(TM.COPIES, os.path.basename(os.path.dirname(os.path.dirname(src_py))) + ".nriso")
+            swe_envlock_copy(TM, src_py, dst)
+            py = os.path.join(dst, "bin", "python")
+            b3.configure(x["repo"], x["version"], py)
+            m = meta[inst]
+            tree, f, _inst = b3.base_tree(m, 8)
+            if f != old0.get("base_commit_tree"):
+                raise RuntimeError(f"base tree commit {f} differs from the stored {old0.get('base_commit_tree')}")
+            if not any(os.path.exists(os.path.join(tree, t_)) for t_ in PL.CFG["targets"]):
+                alt = os.path.join(PL.CFG["pkg"], "tests")
+                if os.path.isdir(os.path.join(tree, alt)):
+                    PL.CFG["targets"], PL.CFG["test_dirs"] = [alt], alt
+            d_old = os.path.join(PL.WORK, "b3", inst)
+            base = {k: tuple(v) for k, v in PL.jload(os.path.join(d_old, "base_outcomes.json")).items()}
+            cov = PL.jload(os.path.join(d_old, "covmap.json"))
+            universe, missing = b1.universe_at(cov, base, PL.failing(base), "plain")
+            universe = set(universe)
+            if len(universe) != old0.get("universe"):
+                raise RuntimeError(f"universe {len(universe)} differs from the stored {old0.get('universe')}")
+            plain = {k: tt for k, (ok_, tt) in base.items()}
+            excl = sorted(n for n, (ok_, _) in base.items() if "::" not in n and not ok_)
+            if excl:
+                os.environ["NAMERTS_EXCLUDE"] = ",".join(excl)
+            else:
+                os.environ.pop("NAMERTS_EXCLUDE", None)
+            nr_tree = b1b.side_tree(tree, f)("b1-nr-w8")
+            d = os.path.join(PL.WORK, "b3nriso", inst)
+            os.makedirs(d, exist_ok=True)
+
+            def init(setting, sub):
+                keep = {k: os.environ.get(k) for k in setting}
+                os.environ.update(setting)
+                try:
+                    cache = os.path.join(d, sub)
+                    import shutil
+                    shutil.rmtree(cache, ignore_errors=True)
+                    t = time.time()
+                    PL.nrinit(nr_tree, cache)
+                    return cache, round(time.time() - t, 1), b1.tool_run_interrupted(nr_tree, t)
+                finally:
+                    for k, v in keep.items():
+                        os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+            runs = []
+            if first:
+                runs.append(("as_is_check", {}, "nr-cache-isocheck"))
+            runs.append(("isolated", {"NAMERTS_WORKERS": POOL}, "nr-cache-iso"))
+            per = {c["id"]: {} for c in todo}
+            for label, setting, sub in runs:
+                cache, init_s, dnr = init(setting, sub)
+                tp_files = set(re.findall(r"(?m)^diff --git a/\S+ b/(\S+)", m.get("test_patch") or ""))
+                for c in todo:
+                    fn, old = stored[c["id"]]
+                    agent, _ = E.without_files(b3.patch_text(c), tp_files)
+
+                    def base_text(p_):
+                        p_ = os.path.join(nr_tree, p_)
+                        return open(p_, errors="surrogateescape").read() if os.path.isfile(p_) else None
+                    agent, _ = IE.strip(agent, inst.rsplit("-", 1)[0], m.get("version") or "", base_text)
+                    b3.apply_forward(nr_tree, agent)
+                    try:
+                        t = time.time()
+                        got = PL.namerts("select", nr_tree, cache)
+                        secs = round(time.time() - t, 1)
+                    finally:
+                        b1.to_parent(nr_tree, f)
+                    sel = {n for n in universe if n.split("::", 1)[0] in set(got)}
+                    extra = {"selection_s": secs, "files": len(set(got))}
+                    if dnr:
+                        extra["did_not_run"] = dnr
+                    oldA = old["A"]
+                    e = b1.score({"namerts": sel}, {"namerts": extra}, universe, plain, oldA.get("failing") or [], {},
+                                 oldA.get("edited_test_files") or [])["namerts"]
+                    A = {k: v for k, v in oldA.items() if k not in ("tools", "visible_rule", "selections")}
+                    A["tools"] = {"namerts": e}
+                    visible.annotate_new(A, {"namerts": sorted(got)})
+                    if old.get("collect_failure") == "session":
+                        b3.session_visible(A)
+                    per[c["id"]][label] = {"init_s": init_s, "did_not_run": dnr, "universe": len(universe),
+                                           "A": {"entry": A["tools"]["namerts"], "selected_files": sorted(got)},
+                                           "b3": b3.summary(A, old["universe_s"], old["universe"]).get("namerts"),
+                                           "visible_rule": A.get("visible_rule")}
+            for c in todo:
+                fn, old = stored[c["id"]]
+                e0 = old["A"]["tools"]["namerts"]
+                rec = {**head, "id": c["id"], "rows_file": fn, "env_copy": os.path.relpath(dst, TM.W),
+                       "excluded_files": excl,
+                       "before": {"init_s": old.get("namerts_init_s"), "universe": old.get("universe"),
+                                  "A": {k: e0.get(k) for k in KEEP if k in e0},
+                                  "b3": (old.get("b3") or {}).get("namerts")}}
+                for label in per[c["id"]]:
+                    rec[label] = summary(per[c["id"]][label])
+                    rec[label]["b3"] = per[c["id"]][label]["b3"]
+                res["pairs"][f"B3/{c['id']}"] = rec
+        except Exception:  # noqa: BLE001
+            err = traceback.format_exc()
+            for c in todo:
+                res["pairs"][f"B3/{c['id']}"] = {**head, "id": c["id"], "error": err}
+        first = False
+        k1 = oom_kills()
+        for c in todo:
+            r_ = res["pairs"][f"B3/{c['id']}"]
+            r_["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
+            r_["wall_s_instance"] = round(time.time() - t0, 1)
+            r_["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            if os.environ.get("NRISO_TIMING_NOTE"):
+                r_["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
+        save(res)
+        print(time.strftime("%H:%M:%S"), "B3", inst, len(todo), "cases",
+              [((res["pairs"][f"B3/{c['id']}"].get("before") or {}).get("A", {}).get("selected"),
+                ((res["pairs"][f"B3/{c['id']}"].get("isolated") or {}).get("A") or {}).get("selected"))
+               for c in todo], "oom", res["pairs"][f"B3/{todo[0]['id']}"].get("oom_kills"),
+              (res["pairs"][f"B3/{todo[0]['id']}"].get("error") or "")[-300:], flush=True)
+
+
+def swe_envlock_copy(TM, src_py, dst):
+    """The environment copied under its lock (no process running from it), as b3_testmon_rerun.env_copy."""
+    import shutil
+    import subprocess
+    import swe_envlock
+    import b3
+    src = os.path.dirname(os.path.dirname(src_py))
+    swe_envlock.hold(src_py, wait_busy=True, log=b3.log)
+    try:
+        if os.path.exists(dst):
+            shutil.rmtree(dst)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        subprocess.run(["cp", "-a", src, dst], check=True)
+    finally:
+        swe_envlock.release()
 
 
 def _pct(x):
@@ -297,7 +491,7 @@ def report():
     changed, done = [], 0
     for key, rec in res["pairs"].items():
         iso, bef, chk = rec.get("isolated") or {}, rec.get("before") or {}, rec.get("as_is_check") or {}
-        for sc in ("S", "F", "R"):
+        for sc in ("S", "F", "R", "A"):
             if sc not in bef:
                 continue
             b, a = bef.get(sc) or {}, iso.get(sc) or {}
@@ -344,7 +538,7 @@ def _medians(res):
     acc = {}
     for rec in res["pairs"].values():
         bef, iso = rec.get("before") or {}, rec.get("isolated") or {}
-        for sc in ("S", "F", "R"):
+        for sc in ("S", "F", "R", "A"):
             b, a = bef.get(sc), iso.get(sc)
             if b and a and b.get("time_share") is not None and a.get("time_share") is not None:
                 acc.setdefault((rec["bench"], sc), []).append((b, a, bef.get("universe"), iso.get("universe")))
@@ -372,7 +566,9 @@ def measure(project, n):
     the set-up ran to the end (b1.tool_run_interrupted, which also names a kill for memory)."""
     b1.use(project)
     res = PL.jload(MEAS) or {"runs": {}}
-    key = f"B1/{project}/n{n}"
+    # (user, 2026-12-17) NRISO_MEAS_SUFFIX: a second measurement beside the first (the xarray memory check before the
+    # full rerun), kept under its own key; fit_n and the report read every complete run
+    key = f"B1/{project}/n{n}" + os.environ.get("NRISO_MEAS_SUFFIX", "")
     if key in res["runs"] and "error" not in res["runs"][key]:
         print(key, "already measured", flush=True)
         return
@@ -434,6 +630,21 @@ def chosen_n(project):
     return max(ok) if ok else 0
 
 
+def fit_n(project, cap_mb=16384):
+    """(user, 2026-12-17) NameRTS's own n for the project (60 where it has none), capped by the measurement's fit rule
+    (measure_report: the anon peak's rise per pre-started worker, 2x margin, under cap_mb); 0 when fewer than two
+    isolated set-ups completed (no isolated run fits, as for sympy, dask, xarray and sqlalchemy at n = 2)."""
+    runs = (PL.jload(MEAS) or {}).get("runs", {})
+    iso = sorted((r for r in runs.values() if r["project"] == project and r["n"] > 1 and r.get("complete")
+                  and r.get("anon_peak_mb")), key=lambda r: r["n"])
+    if len(iso) < 2:
+        return 0
+    a, b = iso[0], iso[-1]
+    per = max(1.0, (b["anon_peak_mb"] - a["anon_peak_mb"]) / (b["n"] - a["n"]))
+    base = max(0.0, a["anon_peak_mb"] - per * a["n"])
+    return max(0, min(OWN_N.get(project, 60), int((cap_mb - base) // (2 * per))))
+
+
 def measure_report(cap_mb=16384):
     runs = (PL.jload(MEAS) or {}).get("runs", {})
     projs = sorted({r["project"] for r in runs.values()})
@@ -489,5 +700,9 @@ if __name__ == "__main__":
         measure_report()
     elif a[0] == "chosen-n":
         print(chosen_n(a[1]))
+    elif a[0] == "fit-n":
+        print(fit_n(a[1]))
+    elif a[0] == "b3":
+        run_b3(a[1])
     else:
         report()
