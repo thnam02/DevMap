@@ -1796,3 +1796,67 @@ Regeneration from stored inputs, without running tests (selection time stored pl
 5. Pair 9f2d9046a29c (dask, NameRTS, stored one-process run): a harness validity check only, nothing about ValueRTS
    chosen or changed. All counted entries with 0 selected and a clean exit: `audit/zero_selections.json` (aafee63f,
    script `audit_zero_selections.py` f41deda8; held-out left out).
+
+## testmon package lists (user, 2026-12-17, decisions 1 and the follow-up on the 16 rows)
+
+**Check** (audit_testmon_env.py 0b91edc4, results/audit/testmon_env.json b1f317a3): every stored testmon row, its
+database's package list against the environment when its selection ran (testmon's own function in the row's
+interpreter; the row's environment hash, else install times). Counted rows: B1 1,216, held-out 600, B1 redo 523,
+B1b redo 138 the same; B1b 10 and B3 6 differ, all in the project's own version entry. pygments and sqlglot: the
+stored rows are the same exactly (their hash equals the venv without httpx 0.29 and httpcore 1.0, installed 2026-11-28
+01:54, after their selections on 11-27); only later reruns, none counted, saw the changed list. No other tool (NameRTS,
+EkstaP, TDAD, ValueRTS) stores or compares a package list; ValueRTS leaves out files under site-packages.
+
+**B1b pytest 8428, 11143, 11148, 11160, 11217: closed.** The counted testmon entries are the 2026-12-05 re-record's
+(testmon_pytest_rerecord.py): each live row carries `testmon_rescored` and the original rows (every test selected) are
+in b1b/superseded.jsonl; the redo rows keep the same numbers. Each re-recorded database (`testmondata.rerecorded`)
+holds exactly the row's pytest version (e.g. 8428: `pytest 8.0.dev6+g4888491e8` = installed `8.0.0.dev6+g4888491e8`).
+The check read the original `testmondata` beside it. Correction to the check's note: for these five the reference is
+the re-recorded database, and they are the same.
+
+**B1b xarray 4879, 7147, 7203, 7347, 7400: closed, stale metadata.** The row's version label (`env_deps.excluded`)
+was backfilled on 2026-11-28 by b1b_env_deps_rows.py from the environment as it was then ("backfilled" note in each
+row), not read at the run. The runs imported each row's own checkout: the harness puts the tree on PYTHONPATH ahead of
+site-packages (pipeline.env; the editable finder is appended after it); ValueRTS's map records xarray only by
+tree-relative paths (0 absolute xarray paths in each map, while other libraries appear as absolute site-packages
+paths, e.g. dateutil); testmon's database tracks xarray/core/*.py by tree-relative path (testmon tracks only files
+under its root); NameRTS's and EkstaP's caches have no site-packages xarray. The reference failing tests match the
+instance: every FAIL_TO_PASS test fails at R and is resolved (1/1 for four, 16/16 for 7400), none fails at the fixed
+version. testmon selected 90 to 4,319 of about 11,800 tests, so its package check did not fire. What changed the
+environment: each B1b instance installs its own fixed tree (editable) into the shared SWE environment; the label read
+on 11-28 was the install current then (another instance's); which instance is not recorded. Both environments now
+point at B3's tree w1 (installed 2026-12-07).
+
+**B3 xarray-6744, 4 cases: rerun queued.** Stored log: testmon's status message for these cases is empty
+("testmon: "), so the stored data does not show whether the package check fired. The selections fit it: the case at
+04:05 selected 26 tests; the four from 04:22 on selected every test (11,666 of 11,666), with the database recorded at
+03:44 under another xarray install (+gc6b7fc454 against +g416eccfb5). So the environment changed between 04:05 and
+04:22; by what is not established (B3 held the environment's lock).
+
+**B3 sphinx-9602 and sphinx-10757: rerun queued.** Counted for testmon today as caught: the patch breaks the session
+(collect_failure "session"), testmon's selection run crashed on that collection error (`run_shows_error`), and B3's
+session rule counts a run that shows the error as catching it (all broken selected), with no cost figures. The
+database is from 2026-12-07, the rows from the 12-14 rerun (Sphinx's dev version carries the install date).
+
+**Rerun** (b3_testmon_rerun.py 6870973a, lanes/b3tm_after.sh ea489f07, tmux b3tm): after Track C's end and the main
+rerun lock; each instance's SWE environment copied under its lock, the copy alone installed into; database recorded
+and selection made in the copy, package check before selecting; ground truth, universe and times the stored row's.
+Both rows kept: the old one in b3/superseded.jsonl, the new one counted (`testmon_rescored`).
+
+**Guard** (pipeline.py 22a1eea7): testmon_select runs testmon's own package-list function in the selection's
+environment first and compares it with the database's; the result goes into the row with testmon's status, and a
+mismatch is an error "testmon not valid: package list differs from its database" instead of a selection.
+
+## Decisions, 2026-12-17 (third message): regeneration
+
+- Testmon entries recorded before the venv change: regenerated with a copy of the venv without httpx and httpcore,
+  for the runner only; each database's list is confirmed equal with testmon's own function first, else the entry is
+  listed as not regenerable with the reason.
+- B1b testmon: on a copy of the SWE environment with the instance installed there; no live environment changes.
+- B1b NameRTS crash: one instance diagnosed on a copy after the fix-round queues; full error text stored from now on.
+- **The 72 entries the redo reproduced exactly count as checked** (results/audit/regen_prior.json: 31 with a miss,
+  41 without).
+- **The 60 ValueRTS v2.3 entries of the sample are dropped from the targets: "not checked, version not used in the
+  paper".**
+- ValueRTS v2.5.1, all 295 entries (results/audit/regen_v251.json), on the side slice after the fix-round queues; the
+  57 whose map must be recorded again are marked separately (a fresh run, not a replay).
