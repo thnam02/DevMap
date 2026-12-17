@@ -420,8 +420,8 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 37 (+15 tool did not run) | 0/4 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 36/37 | 0 | 100.0 | 100.0 | 8.0 | 0 | 100.3 / 92.3*, 34 > 100% |
-| namerts (provisional) | 37 (+15 tool did not run) | 1/4 | 13/16 | 1 / 13 | 1 / 13 | 1 / 13 | 16/37 | 10204 | 6.5 | 0.4 | 78.9 | 0 | 2.7 / 35.3*, 5 > 100% |
+| ekstap (provisional) | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 7.4 | 0 | 100.3 / 94.2*, 48 > 100% |
+| namerts (provisional) | 51 (+1 tool did not run) | 1/5 | 13/19 | 1 / 13 | 1 / 13 | 1 / 13 | 22/51 | 9896 | 6.4 | 0.7 | 78.4 | 0 | 3.3 / 37.4*, 5 > 100% |
 | proviso | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 48/52 | 10056.0 | 6.1 | 2.5 | 64.7 | 9 | 3.3 / 28.6*, 10 > 100% |
 | run_all | 52 | 0/5 | 0/19 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 52 | 5/5 | 19/19 | 5 / 19 | 5 / 19 | 5 / 19 | 14/52 | 27522.5 | 0.1 | 0.0 | 99.6 | 0 | 1.3 / 7.6*, 0 > 100% |
@@ -434,8 +434,8 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Tool | Pairs | Breaking pairs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (pairs / tests) | Original rule (pairs / tests) | Original, order-dependent excluded | SafeR (func, files) | Skipped exec tests (median) | Median % tests | Median % time | Mean TestR | Full suite | End-to-end % (median / mean, pairs > 100%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 37 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 36/37 | 0 | 100.0 | 100.0 | 8.0 | 0 | 100.3 / 92.3*, 34 > 100% |
-| namerts (provisional) | 37 (+15 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 16/37 | 10204 | 6.5 | 1.7 | 77.9 | 0 | 3.2 / 35.8*, 5 > 100% |
+| ekstap (provisional) | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 50/52 | 0.0 | 100.0 | 100.0 | 7.4 | 0 | 100.4 / 94.2*, 48 > 100% |
+| namerts (provisional) | 51 (+1 tool did not run) | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 23/51 | 9896 | 6.4 | 1.7 | 77.6 | 0 | 4.0 / 37.7*, 5 > 100% |
 | proviso | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 49/52 | 10056.0 | 6.3 | 2.7 | 64.6 | 9 | 3.7 / 28.6*, 10 > 100% |
 | run_all | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 52/52 | 0.0 | 100.0 | 100.0 | 0.0 | 0 | 100.0 / 100.0, 0 > 100% |
 | tdad | 52 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | 16/52 | 27408.5 | 0.5 | 0.0 | 99.1 | 0 | 1.4 / 9.7*, 0 > 100% |
@@ -448,7 +448,7 @@ Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose rec
 
 | Plain suite at P | Proviso recording | Proviso selection (cold / warm) | testmon recording | NameRTS init | TDAD index |
 |---|---|---|---|---|---|
-| 1256.1 | 252.6 | 11.8 / 3.2 | 2395.2 | 1439.5 | 21.8 |
+| 1256.1 | 252.6 | 11.8 / 3.2 | 2395.2 | 1308.8 | 21.8 |
 
 ## sqlglot
 
