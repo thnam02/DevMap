@@ -600,6 +600,18 @@ def report():
                   "so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit "
                   "(superseded.jsonl), not counted as errors.", ""]
     lines += [noslow.header_line(os.path.dirname(OUT)), ""]   # (user, 2026-12-08) sympy without its slow-marked tests
+    # (user, 2026-12-17) instances the disk freeze of 2026-12-16 ran through: selections counted, timings in no time figure
+    try:
+        frz_ids = set(json.load(open(os.path.join(os.path.dirname(OUT), "disk_freeze_20261216.json")))
+                      ["b1b_sympy_v251_in_flight"])
+    except (OSError, ValueError, KeyError):
+        frz_ids = set()
+    frz_here = sorted(frz_ids & {r["id"] for r in rs})
+    if frz_here:
+        lines += [f"**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): {', '.join(frz_here)} ran through the "
+                  "freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its "
+                  "numbers), so each is run again after B1b ends, both rows kept. Their other tools' selections are "
+                  "counted as stored; their timings are in no time figure (Median % time).", ""]
 
     def tool_table(xs_all, label):
         out = [f"{label}", "",
@@ -620,17 +632,26 @@ def report():
                        f"{sum(bool(g(r)['missed']) for r in brk)} / {sum(len(g(r)['missed']) for r in brk)} | "
                        f"{_od_b1b(brk, t)} | "
                        f"{b1._med(100 * g(r)['selected'] / max(1, r['universe']) for r in xs)} | "
-                       f"{b1._med(100 * g(r)['time_share'] for r in xs)} |")
+                       f"{b1._med(100 * g(r)['time_share'] for r in xs if r['id'] not in frz_ids)} |")
         return out + ["", "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits "
                       "(results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.", ""]
 
     for repo, rr in sorted(by.items()):
         ok = [r for r in rr if r.get("status") == "ok" and "tools" in r.get("R", {})]
         inc = [r for r in ok if (r.get("inclusion") or inclusion(r))["included"]]
+        # (user, 2026-12-17, audit A2) a row that ran (status ok) but has no tool results is excluded, with its reason
+        nt = [r for r in rr if r.get("status") == "ok" and "tools" not in r.get("R", {})]
+        nt_why = lambda r: ("the fixed version's suite run hit the time limit" if (r.get("R") or {}).get("timeout")
+                            else "no tool results")
         f2p_ok = sum(bool(r["R"]["f2p_failing"]) for r in inc)
         lines += [f"## {repo}: {len(inc)} bugs counted ({len(ok) - len(inc)} excluded by the inclusion rule, "
-                  f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
+                  + (f"{len(nt)} excluded with no tool results, " if nt else "")
+                  + f"{sum(r.get('status') == 'skip' for r in rr)} skipped, {sum(r.get('status') == 'error' for r in rr)} "
                   f"errors); FAIL_TO_PASS reproduced in {f2p_ok}", "", b1._stall_line(f"b1b {repo}", rr), ""]
+        if nt:
+            lines += ["Excluded with no tool results: " + "; ".join(f"`{r['id']}` ({nt_why(r)}; suite limit "
+                                                                   f"{r.get('suite_limit_s', DEFAULT_LIMIT)} s)" for r in nt)
+                      + ". Its row stays in the data; no tool was scored on it.", ""]
         if repo in SUBSET or repo in SUITE_LIMIT:
             lines += [f"Suite limit {SUITE_LIMIT.get(repo, DEFAULT_LIMIT)} s"
                       + (f"; a fixed-order subset of {SUBSET[repo]} of {len(fixed_order(repo))} sampled instances"
