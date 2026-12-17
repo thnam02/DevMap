@@ -1,0 +1,2220 @@
+[
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "dask / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "49",
+  "with_miss": "0/7",
+  "tests_missed": "0/19",
+  "before": {
+   "counted": "49",
+   "with_miss": "0/7",
+   "tests_missed": "0/19"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "dask / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "49",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "49",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "datasette / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "0/6",
+  "tests_missed": "0/33",
+  "before": {
+   "counted": "52",
+   "with_miss": "0/6",
+   "tests_missed": "0/33"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "datasette / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "52",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "loguru / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "1/5",
+  "tests_missed": "17/29",
+  "before": {
+   "counted": "50",
+   "with_miss": "1/5",
+   "tests_missed": "17/29"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "loguru / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "2/4",
+  "tests_missed": "31/33",
+  "before": {
+   "counted": "50",
+   "with_miss": "2/4",
+   "tests_missed": "31/33"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pvlib / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3/14",
+  "tests_missed": "3/54",
+  "before": {
+   "counted": "50",
+   "with_miss": "3/14",
+   "tests_missed": "3/54"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pvlib / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pygments / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "7/8",
+  "tests_missed": "8/9",
+  "before": {
+   "counted": "52",
+   "with_miss": "7/8",
+   "tests_missed": "8/9"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pygments / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "1/2",
+  "tests_missed": "1/2",
+  "before": {
+   "counted": "52",
+   "with_miss": "1/2",
+   "tests_missed": "1/2"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pylint / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "0/10",
+  "tests_missed": "0/84",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/10",
+   "tests_missed": "0/84"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "pylint / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0/2",
+  "tests_missed": "0/5",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/2",
+   "tests_missed": "0/5"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "seaborn / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3/9",
+  "tests_missed": "3/64",
+  "before": {
+   "counted": "50",
+   "with_miss": "3/9",
+   "tests_missed": "3/64"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "seaborn / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0/2",
+  "tests_missed": "0/4",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/2",
+   "tests_missed": "0/4"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sphinx / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3/16",
+  "tests_missed": "3/813",
+  "before": {
+   "counted": "50",
+   "with_miss": "3/16",
+   "tests_missed": "3/813"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sphinx / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sqlalchemy / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "51 (+1 tool did not run)",
+  "with_miss": "1/5",
+  "tests_missed": "13/19",
+  "before": {
+   "counted": "37 (+15 tool did not run)",
+   "with_miss": "1/4",
+   "tests_missed": "13/16"
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sqlalchemy / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "51 (+1 tool did not run)",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "37 (+15 tool did not run)",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sqlglot / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "2/15",
+  "tests_missed": "2/21",
+  "before": {
+   "counted": "52",
+   "with_miss": "2/15",
+   "tests_missed": "2/21"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sqlglot / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "52",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sympy / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "1/17",
+  "tests_missed": "1/25",
+  "before": {
+   "counted": "50",
+   "with_miss": "1/17",
+   "tests_missed": "1/25"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "sympy / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "3/7",
+  "tests_missed": "3/14",
+  "before": {
+   "counted": "50",
+   "with_miss": "3/7",
+   "tests_missed": "3/14"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "xarray / Scenario S (behaviour change)",
+  "row": "namerts (provisional)",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "0/3",
+  "tests_missed": "0/86",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/3",
+   "tests_missed": "0/86"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/report.md",
+  "generator": "b1.py report",
+  "section": "xarray / Scenario F (full commit)",
+  "row": "namerts (provisional)",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0/1",
+  "tests_missed": "0/4",
+  "before": {
+   "counted": "50",
+   "with_miss": "0/1",
+   "tests_missed": "0/4"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pvlib",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pvlib",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pygments",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "7 / 8",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "7 / 8",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pygments",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "1 / 1",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 loguru",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "1 / 17",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "1 / 17",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 loguru",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "2 / 31",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "2 / 31",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 datasette",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 datasette",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sqlglot",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "52",
+  "with_miss": "2 / 2",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "2 / 2",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sqlglot",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "52",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pylint",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 pylint",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 seaborn",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 seaborn",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sympy",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "1 / 1",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sympy",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sphinx (run in full on v2.5.1)",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sphinx (run in full on v2.5.1)",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 xarray (run in full on v2.5.1)",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 xarray (run in full on v2.5.1)",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "50",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "50",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 dask (run in full on v2.5.1)",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "49",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "49",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 dask (run in full on v2.5.1)",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "49",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "49",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sqlalchemy (run in full on v2.5.1)",
+  "row": "S | NameRTS",
+  "scenario": "S",
+  "counted": "51",
+  "with_miss": "1 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "2 / 16",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1 sqlalchemy (run in full on v2.5.1)",
+  "row": "F | NameRTS",
+  "scenario": "F",
+  "counted": "51",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "52",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1b (all repositories)",
+  "row": "R | NameRTS",
+  "scenario": "R",
+  "counted": "118",
+  "with_miss": "7 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "263",
+   "with_miss": "45 / 1130",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 34,
+  "not_run_in_set_before": 39,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1/VALUERTS_V25.md",
+  "generator": "vo_report.py",
+  "section": "B1b (run in full on v2.5.1)",
+  "row": "R | NameRTS",
+  "scenario": "R",
+  "counted": "11",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": true,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "mwaskom__seaborn",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "9 / 9",
+  "with_miss": "0/9",
+  "tests_missed": "0/12",
+  "before": {
+   "counted": "9 / 9",
+   "with_miss": "0/9",
+   "tests_missed": "0/12"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "mwaskom__seaborn",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "21 / 21",
+  "with_miss": "0/21",
+  "tests_missed": "0/34",
+  "before": {
+   "counted": "21 / 21",
+   "with_miss": "0/21",
+   "tests_missed": "0/34"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pallets__flask",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "10 / 10",
+  "with_miss": "0/4",
+  "tests_missed": "0/5",
+  "before": {
+   "counted": "10 / 10",
+   "with_miss": "0/4",
+   "tests_missed": "0/5"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pydata__xarray",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "34 / 37",
+  "with_miss": "0/32",
+  "tests_missed": "0/107",
+  "before": {
+   "counted": "34 / 37",
+   "with_miss": "0/32",
+   "tests_missed": "0/107"
+  },
+  "not_run_in_set": 3,
+  "not_run_in_set_before": 3,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pydata__xarray",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "104 / 107",
+  "with_miss": "8/101",
+  "tests_missed": "1058/1698",
+  "before": {
+   "counted": "104 / 107",
+   "with_miss": "8/101",
+   "tests_missed": "1058/1698"
+  },
+  "not_run_in_set": 3,
+  "not_run_in_set_before": 3,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pylint-dev__pylint",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "11 / 21",
+  "with_miss": "0/10",
+  "tests_missed": "0/29",
+  "before": {
+   "counted": "11 / 21",
+   "with_miss": "0/10",
+   "tests_missed": "0/29"
+  },
+  "not_run_in_set": 10,
+  "not_run_in_set_before": 10,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pylint-dev__pylint",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "25 / 40",
+  "with_miss": "2/22",
+  "tests_missed": "2/51",
+  "before": {
+   "counted": "25 / 40",
+   "with_miss": "2/22",
+   "tests_missed": "2/51"
+  },
+  "not_run_in_set": 15,
+  "not_run_in_set_before": 15,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pytest-dev__pytest",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "0 / 7",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "0 / 7",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "pytest-dev__pytest",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "0 / 7",
+  "with_miss": "0/0",
+  "tests_missed": "0/0",
+  "before": {
+   "counted": "0 / 7",
+   "with_miss": "0/0",
+   "tests_missed": "0/0"
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "sphinx-doc__sphinx",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "64 / 85",
+  "with_miss": "7/59",
+  "tests_missed": "13/136",
+  "before": {
+   "counted": "64 / 85",
+   "with_miss": "7/59",
+   "tests_missed": "13/136"
+  },
+  "not_run_in_set": 21,
+  "not_run_in_set_before": 21,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "sphinx-doc__sphinx",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "64 / 85",
+  "with_miss": "7/59",
+  "tests_missed": "13/136",
+  "before": {
+   "counted": "64 / 85",
+   "with_miss": "7/59",
+   "tests_missed": "13/136"
+  },
+  "not_run_in_set": 21,
+  "not_run_in_set_before": 21,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "sympy__sympy",
+  "row": "namerts (provisional)",
+  "scenario": "R",
+  "counted": "11 / 12",
+  "with_miss": "0/11",
+  "tests_missed": "0/15",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/b1b/report.md",
+  "generator": "b1b.py report",
+  "section": "sympy__sympy",
+  "row": "namerts (provisional)#2",
+  "scenario": "R",
+  "counted": "11 / 12",
+  "with_miss": "0/11",
+  "tests_missed": "0/15",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "pvlib | NameRTS",
+  "scenario": "S",
+  "counted": "14",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "14",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "pygments | NameRTS",
+  "scenario": "S",
+  "counted": "8",
+  "with_miss": "7 / 8",
+  "tests_missed": "",
+  "before": {
+   "counted": "8",
+   "with_miss": "7 / 8",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "loguru | NameRTS",
+  "scenario": "S",
+  "counted": "5",
+  "with_miss": "1 / 17",
+  "tests_missed": "",
+  "before": {
+   "counted": "5",
+   "with_miss": "1 / 17",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "datasette | NameRTS",
+  "scenario": "S",
+  "counted": "6",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "6",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "sqlglot | NameRTS",
+  "scenario": "S",
+  "counted": "15",
+  "with_miss": "2 / 2",
+  "tests_missed": "",
+  "before": {
+   "counted": "15",
+   "with_miss": "2 / 2",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "pylint | NameRTS",
+  "scenario": "S",
+  "counted": "10",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "10",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "seaborn | NameRTS",
+  "scenario": "S",
+  "counted": "9",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "9",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "sympy | NameRTS",
+  "scenario": "S",
+  "counted": "17",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": {
+   "counted": "17",
+   "with_miss": "1 / 1",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "sphinx | NameRTS",
+  "scenario": "S",
+  "counted": "16",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "16",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "xarray | NameRTS",
+  "scenario": "S",
+  "counted": "3",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "3",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "dask | NameRTS",
+  "scenario": "S",
+  "counted": "7",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "6",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "sqlalchemy | NameRTS",
+  "scenario": "S",
+  "counted": "5",
+  "with_miss": "1 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "4",
+   "with_miss": "1 / 13",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario S",
+  "row": "NameRTS",
+  "scenario": "S",
+  "counted": "115",
+  "with_miss": "21 / 50",
+  "tests_missed": "",
+  "before": {
+   "counted": "113",
+   "with_miss": "21 / 50",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "pvlib | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "pygments | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "1 / 1",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "loguru | NameRTS",
+  "scenario": "F",
+  "counted": "4",
+  "with_miss": "2 / 31",
+  "tests_missed": "",
+  "before": {
+   "counted": "4",
+   "with_miss": "2 / 31",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "datasette | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "sqlglot | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "pylint | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "seaborn | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "sympy | NameRTS",
+  "scenario": "F",
+  "counted": "7",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "7",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "sphinx | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "xarray | NameRTS",
+  "scenario": "F",
+  "counted": "1",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "1",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "dask | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "sqlalchemy | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 / Scenario F",
+  "row": "NameRTS",
+  "scenario": "F",
+  "counted": "18",
+  "with_miss": "6 / 35",
+  "tests_missed": "",
+  "before": {
+   "counted": "18",
+   "with_miss": "6 / 35",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 1,
+  "not_run_in_set_before": 1,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "pvlib | NameRTS",
+  "scenario": "S",
+  "counted": "14",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "14",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "pygments | NameRTS",
+  "scenario": "S",
+  "counted": "8",
+  "with_miss": "7 / 8",
+  "tests_missed": "",
+  "before": {
+   "counted": "8",
+   "with_miss": "7 / 8",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "loguru | NameRTS",
+  "scenario": "S",
+  "counted": "5",
+  "with_miss": "1 / 17",
+  "tests_missed": "",
+  "before": {
+   "counted": "5",
+   "with_miss": "1 / 17",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "datasette | NameRTS",
+  "scenario": "S",
+  "counted": "6",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "6",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "sqlglot | NameRTS",
+  "scenario": "S",
+  "counted": "15",
+  "with_miss": "2 / 2",
+  "tests_missed": "",
+  "before": {
+   "counted": "15",
+   "with_miss": "2 / 2",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "pylint | NameRTS",
+  "scenario": "S",
+  "counted": "10",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "10",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "seaborn | NameRTS",
+  "scenario": "S",
+  "counted": "9",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": {
+   "counted": "9",
+   "with_miss": "3 / 3",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "sympy | NameRTS",
+  "scenario": "S",
+  "counted": "17",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario S",
+  "row": "NameRTS",
+  "scenario": "S",
+  "counted": "84",
+  "with_miss": "17 / 34",
+  "tests_missed": "",
+  "before": {
+   "counted": "67",
+   "with_miss": "16 / 33",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "pvlib | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "pygments | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "1 / 1",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "1 / 1",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "loguru | NameRTS",
+  "scenario": "F",
+  "counted": "4",
+  "with_miss": "2 / 31",
+  "tests_missed": "",
+  "before": {
+   "counted": "4",
+   "with_miss": "2 / 31",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "datasette | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "sqlglot | NameRTS",
+  "scenario": "F",
+  "counted": "0",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "0",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "pylint | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "seaborn | NameRTS",
+  "scenario": "F",
+  "counted": "2",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "2",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "sympy | NameRTS",
+  "scenario": "F",
+  "counted": "7",
+  "with_miss": "3 / 3",
+  "tests_missed": "",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1 redo / Scenario F",
+  "row": "NameRTS",
+  "scenario": "F",
+  "counted": "17",
+  "with_miss": "6 / 35",
+  "tests_missed": "",
+  "before": {
+   "counted": "10",
+   "with_miss": "3 / 32",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "mwaskom__seaborn | NameRTS",
+  "scenario": "R",
+  "counted": "9",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "9",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "pydata__xarray | NameRTS",
+  "scenario": "R",
+  "counted": "32",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "32",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 3,
+  "not_run_in_set_before": 3,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "pylint-dev__pylint | NameRTS",
+  "scenario": "R",
+  "counted": "10",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "10",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 10,
+  "not_run_in_set_before": 10,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "sphinx-doc__sphinx | NameRTS",
+  "scenario": "R",
+  "counted": "59",
+  "with_miss": "7 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "59",
+   "with_miss": "7 / 13",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 21,
+  "not_run_in_set_before": 21,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "sympy__sympy | NameRTS",
+  "scenario": "R",
+  "counted": "11",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": null,
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b / Scenario R",
+  "row": "NameRTS",
+  "scenario": "R",
+  "counted": "121",
+  "with_miss": "7 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "110",
+   "with_miss": "7 / 13",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 34,
+  "not_run_in_set_before": 34,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b redo / Scenario R",
+  "row": "mwaskom__seaborn | NameRTS",
+  "scenario": "R",
+  "counted": "9",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "21",
+   "with_miss": "0 / 0",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 0,
+  "not_run_in_set_before": 0,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b redo / Scenario R",
+  "row": "pydata__xarray | NameRTS",
+  "scenario": "R",
+  "counted": "32",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "101",
+   "with_miss": "8 / 1058",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 3,
+  "not_run_in_set_before": 3,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b redo / Scenario R",
+  "row": "sphinx-doc__sphinx | NameRTS",
+  "scenario": "R",
+  "counted": "59",
+  "with_miss": "7 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "59",
+   "with_miss": "7 / 13",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 21,
+  "not_run_in_set_before": 21,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b redo / Scenario R",
+  "row": "pylint-dev__pylint | NameRTS",
+  "scenario": "R",
+  "counted": "10",
+  "with_miss": "0 / 0",
+  "tests_missed": "",
+  "before": {
+   "counted": "22",
+   "with_miss": "2 / 2",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 10,
+  "not_run_in_set_before": 15,
+  "counted_before": false,
+  "counted_after": false
+ },
+ {
+  "report": "results/SCORING_VISIBLE.md",
+  "generator": "visible.py write",
+  "section": "B1b redo / Scenario R",
+  "row": "NameRTS",
+  "scenario": "R",
+  "counted": "110",
+  "with_miss": "7 / 13",
+  "tests_missed": "",
+  "before": {
+   "counted": "207",
+   "with_miss": "17 / 1073",
+   "tests_missed": ""
+  },
+  "not_run_in_set": 34,
+  "not_run_in_set_before": 39,
+  "counted_before": false,
+  "counted_after": false
+ }
+]
