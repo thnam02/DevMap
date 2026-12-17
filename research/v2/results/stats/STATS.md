@@ -481,3 +481,68 @@ B3 without the cases where at least 90% of the universe's tests fail (33 left ou
 | held-out | NameRTS | – | 0.0% / 14.3% (n 300) | 6.8% / 21.7% (n 300) |
 | held-out | EkstaP | – | 100.0% / 74.3% (n 299) | 101.8% / 79.8% (n 299) |
 | held-out | traditional rule | – | 100.0% / 56.0% (n 300) | 100.0% / 56.0% (n 300) |
+
+<!-- exploratory follow-ups -->
+## Exploratory follow-ups (user, 2026-12-17; outside every Holm family, raw p only)
+
+Written 2026-12-17T14:56:35Z by `research/v2/stats_explore.py` from stored data only.
+
+### X1. End-to-end share on B1: ValueRTS (cold, incl. base) against testmon
+
+n = 608 pairs (scenario S), projects: dask, datasette, loguru, pvlib, pygments, pylint, seaborn, sphinx, sqlalchemy, sqlglot, sympy, xarray; none excluded (a pair counts where both tools have an end-to-end figure). Recording time (ValueRTS's map, testmon's database) is in neither figure: END_TO_END.md leaves every tool's set-up at P out.
+
+| Project | n | provisional rows | ValueRTS selection time from | map | testmon selection time from |
+|---|---|---|---|---|---|
+| dask | 50 | 8 | the row's own cold call (its B1 run on v2.5.1) | v2.5.1 (the row's own run) 50 | the row's own testmon selection call (its B1 run on v2.5.1) |
+| datasette | 52 | 0 | TOOL_COST main-slice run (one pair, applied to every pair) | v2.5.1 (recorded in the redo) 27; v2.5 redo map (same recorder), selected by v2.5.1 25 | the stored row's testmon selection call (B1's own run) |
+| loguru | 50 | 0 | gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair) | v2.5 redo map (same recorder), selected by v2.5.1 50 | the stored row's testmon selection call (B1's own run) |
+| pvlib | 50 | 0 | gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair) | v2.5 redo map (same recorder), selected by v2.5.1 50 | the stored row's testmon selection call (B1's own run) |
+| pygments | 52 | 0 | gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair) | v2.5 redo map (same recorder), selected by v2.5.1 52 | the stored row's testmon selection call (B1's own run) |
+| pylint | 50 | 0 | gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair) | v2.5 redo map (same recorder), selected by v2.5.1 50 | the stored row's testmon selection call (B1's own run) |
+| seaborn | 50 | 0 | gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair) | v2.5.1 (recorded in the redo) 50 | the stored row's testmon selection call (B1's own run) |
+| sphinx | 50 | 28 | the row's own cold call (its B1 run on v2.5.1) | v2.5.1 (the row's own run) 50 | the row's own testmon selection call (its B1 run on v2.5.1) |
+| sqlalchemy | 52 | 52 | the row's own cold call (its B1 run on v2.5.1) | v2.5.1 (the row's own run) 52 | the row's own testmon selection call (its B1 run on v2.5.1) |
+| sqlglot | 52 | 0 | TOOL_COST main-slice run (one pair, applied to every pair) | v2.5 redo map (same recorder), selected by v2.5.1 52 | the stored row's testmon selection call (B1's own run) |
+| sympy | 50 | 2 | TOOL_COST main-slice run (one pair, applied to every pair); the redo row's own cold call (valuerts_only redo) | v2.5.1 (recorded in the redo) 50 | the stored row's testmon selection call (B1's own run) |
+| xarray | 50 | 50 | the row's own cold call (its B1 run on v2.5.1) | v2.5.1 (the row's own run) 50 | the row's own testmon selection call (its B1 run on v2.5.1) |
+
+Datasette's slow runs (TMPDIR on the ext4 disk, not tmpfs as in B1): the gap run's datasette entries marked not used (3: B1/datasette/95dc7f90701e@20261211-tmp-on-disk, B1/datasette/a8e13cc489b4@20261211-tmp-on-disk, B1/datasette/c435a8003069@20261211-tmp-on-disk) are left out of every number by end_to_end.py, so they are not in this figure. Datasette's ValueRTS selection time here comes from the TOOL_COST main-slice run (a selection call only, no test run, so TMPDIR does not enter it); its test times are B1's own plain run (tmpfs).
+
+Projects without a v2.5.1 map when their pairs were selected (selected by v2.5.1 on the pair's v2.5 redo map, same recorder): pvlib, pygments, loguru, sqlglot (all pairs), pylint (43 of 50), datasette (25 of 52) (results/b1/MAP_SOURCE_V251.md); here datasette, loguru, pvlib, pygments, pylint, sqlglot. Projects whose ValueRTS selection time is substituted (gap run or TOOL_COST, main slice, because the redo's own time was taken on the side slice): datasette, loguru, pvlib, pygments, pylint, seaborn, sqlglot, sympy.
+
+| Set | n | ValueRTS median | testmon median | median difference | VR lower / higher | Wilcoxon p (raw) | rank-biserial |
+|---|---|---|---|---|---|---|---|
+| all B1 pairs | 608 | 35.4% | 23.6% | +2.4 pp | 261 / 347 | 0.0003 | 0.1689 |
+| dask | 50 | 26.7% | 21.6% | +6.6 pp | 11 / 39 | 0.0031 | 0.4729 |
+| datasette | 52 | 64.2% | 100.6% | -37.2 pp | 48 / 4 | <0.0001 | -0.9463 |
+| loguru | 50 | 16.5% | 83.0% | -1.3 pp | 29 / 21 | 0.0840 | -0.2816 |
+| pvlib | 50 | 2.3% | 5.7% | -2.1 pp | 46 / 4 | <0.0001 | -0.8008 |
+| pygments | 52 | 90.5% | 20.5% | +69.6 pp | 0 / 52 | <0.0001 | 1.0 |
+| pylint | 50 | 24.5% | 41.2% | +11.6 pp | 9 / 41 | 0.0112 | 0.4086 |
+| seaborn | 50 | 15.7% | 27.6% | +2.2 pp | 17 / 33 | 0.8633 | 0.029 |
+| sphinx | 50 | 47.1% | 21.5% | +20.3 pp | 13 / 37 | 0.0001 | 0.6063 |
+| sqlalchemy | 52 | 3.7% | 39.9% | -2.8 pp | 38 / 14 | 0.0001 | -0.611 |
+| sqlglot | 52 | 102.4% | 50.7% | +27.7 pp | 6 / 46 | <0.0001 | 0.6473 |
+| sympy | 50 | 11.5% | 6.2% | +2.4 pp | 17 / 33 | 0.0007 | 0.5388 |
+| xarray | 50 | 23.8% | 21.6% | -1.0 pp | 27 / 23 | 0.2955 | 0.1718 |
+| without the projects that lacked a v2.5.1 map (datasette, loguru, pvlib, pygments, pylint, sqlglot) | 302 | 22.6% | 20.5% | +2.1 pp | 123 / 179 | 0.0025 | 0.2004 |
+|   same, and without provisional rows | 162 | 21.3% | 18.1% | +2.6 pp | 46 / 116 | <0.0001 | 0.4688 |
+| without the projects with a substituted selection time (datasette, loguru, pvlib, pygments, pylint, seaborn, sqlglot, sympy) | 202 | 33.4% | 22.2% | +0.8 pp | 89 / 113 | 0.0859 | 0.1393 |
+| without either (only dask, sphinx, sqlalchemy, xarray) | 202 | 33.4% | 22.2% | +0.8 pp | 89 / 113 | 0.0859 | 0.1393 |
+| without provisional rows | 468 | 36.3% | 23.1% | +3.1 pp | 184 / 284 | <0.0001 | 0.2388 |
+| without either, and without provisional rows | 64 | 35.3% | 20.2% | +7.7 pp | 12 / 52 | <0.0001 | 0.6788 |
+
+Provisional rows (taken on the side slice or beside other timed work): 140 (listed in results/stats/explore_e2e.json).
+
+### X2. What ValueRTS skips under NameRTS's SafeR (sample of 40)
+
+Frame: B1 pair-scenarios (S, F) of the v2.5.1 rows where ValueRTS's skipped_func > 0 (results/classic.md: 131 of 1166) (131 pair-scenarios); sample of 40, seed 20261217, ids committed before classifying (results/stats/safer_sample.json). Reference recomputed from each pair's map and the git diff; it matches the stored skipped_func count in 38 of 40 (differs: pylint 21cf77eb4e4c F: 107 against stored 106; pylint 21cf77eb4e4c S: 107 against stored 106). 10 of the 40 pair-scenarios have a confirmed failing test; 40 failing tests are in the reference. Classes per skipped test, from ValueRTS's own comparison of the changed functions (impact._func_code: code without docstrings, comments and formatting, as its impact report lists edited functions). ValueRTS's map is function-level, so "changed lines not reached" cannot apply to it; "value comparison found no difference" concerns import-time values, not function code, and does not arise for this reference.
+
+| Tool | pairs with a skip | tests skipped | class: tests (pairs) | failing tests among the skipped, by class |
+|---|---|---|---|---|
+| ValueRTS | 40 | 8,223 | no compiled change (docstrings, comments, formatting): 8,223 (40) | none |
+| testmon | 16 | 985 | no compiled change (docstrings, comments, formatting): 679 (10); other: 144 (3); changed lines not reached (testmon's recorded blocks unchanged): 139 (5); reached only through a fixture record: 23 (1) | none |
+
+The strict execution reference (b1.affected "exec": the traditional rule's file-level set, every test that ran any code of a changed file) counts a skip in 704 of 1216 ValueRTS pair-scenarios; in 573 of them every skipped test ran only other functions of the changed files (skipped_func = 0), so the skip is of a test that never ran the changed code. The other skips are the SafeR skips above. ValueRTS missed a confirmed failing test in 3 pair-scenarios (the A1 figures).
+
+Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also skips; "changed lines not reached" for testmon is read from its own block fingerprints (the test's recorded blocks of each changed file are all still in the new file). testmon's "other" (144 tests, 3 pairs) are tests that ran a changed function whose code did change and whose recorded blocks do not all survive in the new file: its stored database does not say why testmon left them out (the database at the pair is the one after the run, so its fingerprints may not be the ones it selected with).
