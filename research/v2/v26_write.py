@@ -469,6 +469,7 @@ def write(preliminary=False, without=()):
         L.append(f"Picked {ex.get('written')} from the records then measured; pairs with any increase: "
                  + ", ".join(f"{c} {n}" for c, n in ex.get("pairs_with_an_increase", {}).items()) + ".")
         gate["largest_increases"] = {}
+        f3v = V.jl(os.path.join(V.OUTR, "f3_version.json"))
         for c in FIX_ROWS:
             ps = ex["picks"].get(c) or []
             L += ["", f"**{c}** ({WHAT[c]})" + ("" if ps else ": no development pair selects more tests than off.")]
@@ -496,7 +497,22 @@ def write(preliminary=False, without=()):
                          f"(+{p['increase']}). {why}" + ("" if same in (None, True) else " (**not the same as Track C**)")
                          + (f" [explained at src {e.get('src_head')}]" if e and e.get("src_head") else ""))
                 out.append({**p, "reason": why, "same_as_track_c": same})
+                # (user, 2026-12-17) for F3: where the pair's __version__ comes from (v26_f3version.py)
+                fv = ((f3v or {}).get("largest_increase_pairs") or {}).get(f"{p['project']} {p['id'][:12]}")
+                if c in ("F3", "default") and fv:
+                    L.append(f"  - `__version__`: {fv['source']} file"
+                             + (f" ({fv['tracked_assignments'][0]})" if fv["tracked_assignments"] else "")
+                             + ("; the pair's own diff changes it (" + " → ".join(fv["diff_changes_version"][:2]) + ")"
+                                if fv["diff_changes_version"] else "; the pair's diff does not change it"))
             gate["largest_increases"][c] = out
+        if f3v:
+            L += ["", "**F3: pairs per B1 project whose `__version__` changes** (`v26_f3version.py`, "
+                  "results/v26/f3_version.json): F3 compares a changed `__version__` / the pair's diff changes a tracked "
+                  "`__version__` assignment, of the project's measured pairs.", "",
+                  "| Project | Pairs | F3 compares a changed `__version__` | Diff changes a tracked assignment |",
+                  "|---|---|---|---|"]
+            for pn, v in f3v["per_project"].items():
+                L.append(f"| {pn} | {v['pairs']} | {v['f3_compares_changed_version']} | {v['diff_changes_version_assignment']} |")
     os.makedirs(V.OUTR, exist_ok=True)
     json.dump(gate, open(out_json + ".new", "w"), indent=1, default=str)
     os.replace(out_json + ".new", out_json)
