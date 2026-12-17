@@ -367,3 +367,21 @@ priority, nice 19, MemoryMax 2G). 200 rounds; the arm order rotated each round. 
 - **The incremental-update test** passed 50 of 50 with each setting in the first run. Its one failure was in a full
   suite run with PROVISO_FIX unset, then it passed 4 of 4 alone and in two full reruns. It is recorded as
   intermittent and predating the round on the user's first rule (same rates, 0 and 0).
+
+## Timing test: what each failure was (user, 2026-12-17)
+
+- **The 5 failures of the 600-run rerun** (default rounds 5, 46, 144; off round 176; v2.5.1 round 158): each
+  full output (~/proviso-logs/v26-flaky200/<round>-<arm>.txt) was read. Each is the timing assertion and nothing
+  else:
+  - one failure, `tests/test_record_speed.py:103`, `self.assertTrue(m["tests/test_slow.py::test_slow"].get("unrecorded"))`,
+    `AssertionError: None is not true`;
+  - no error, no other assertion, no other test;
+  - with the times removed, the five outputs are byte-identical (one md5).
+- **The 2 failures of the first 50-run run** (default rounds 17 and 22): only pytest's last line was kept,
+  "1 failed in 2.18s" and "1 failed in 2.13s".
+  - "1 failed" rules out a collection or set-up error (pytest says "error" for those).
+  - It does not say which of the test's assertions failed: line 103 (`unrecorded`) or line 104 (`always`).
+  - They **cannot be confirmed** as the timing assertion; that output no longer exists.
+  - Line 104 checks the same unrecorded file's `always` flag, which the recorder sets with `unrecorded`.
+- **Recorded:** 5 of 5 confirmed as the timing assertion; 2 of 2 unconfirmed (output not kept); none shows anything
+  else.
