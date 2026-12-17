@@ -22,7 +22,7 @@
   "sympy__sympy-20428": {
    "worker": 0,
    "started": "2026-12-16T18:28Z",
-   "decision": null
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T04:17Z, rows.w0.jsonl) has testmon TimeoutExpired on testmon's recording run (limit 7200 s). The recording began after covmap.json was written (2026-12-16T19:23:37Z), so its 2 h limit fell inside the freeze (20:35:27Z-02:24:48Z); testmon_record_s is null and no testmondata was kept; secs 35233.7 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
   },
   "sympy__sympy-23117": {
    "worker": 1,
