@@ -575,3 +575,149 @@ For each skipped test, every modified function it reached (own record or fixture
 | xarray | 5 | 20,622 | 20,622 | 0 |
 
 pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test is `tests/test_self.py::TestRunTC::test_stdin[<tree>/tests/mymodule.py-mymodule-<tree>/tests/mymodule.py]`, whose parametrised id holds the worker tree's path. The map recorded it under another tree folder than the plain run's (b1-w2), so b1 found no map entry for it, listed it in new_map_missing and counted it as selected (stored ref func 109); this check normalises tree folders, finds its map entry (ref 110) and counts it as skipped. Its modified function is unchanged after compilation like the others. The stored figure stands; the difference is an id-matching artifact of tree paths in parametrised ids.
+
+<!-- X4 import-time -->
+## X4. The import-time split (exploratory; user, 2026-12-18; outside every Holm family, raw p only)
+
+Written 2026-12-17T19:02:25Z by `research/v2/stats_import.py` from stored rows, by PLAN.md section 5 (committed before computing). Complete: the visible rule (the original rule's counts in the last column). Import-time: `results/b1/IMPORT_TIME_RULE.md` as `import_split.py` applies it: a change is in the import-time subset when it changes module-level statements, class bodies, the decorators, signatures or defaults of a `def`, a class's decorators, bases or keywords, or adds or removes a `def`, class or file (class "import-time only" or "both"); the rest are "function body only", "docstring/formatting only" and "no package source file". Undecided changes (a package file that does not parse on one side) are in neither subset.
+
+**Counts.** B1: 116 cases (both 77, function body only 23, import-time only 16); B1b: 179 cases (both 73, function body only 94, import-time only 12); B3: 322 cases (both 132, function body only 160, import-time only 16, undecided 14).
+
+Undecided in B3 (14): `pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash` (pylint/checkers/similar.py); `mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct` (seaborn/_core/scales.py); `sphinx-doc__sphinx-10673::verified/20241120_artemis_agent` (sphinx/directives/other.py); `pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o` (xarray/core/dataset.py); `pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20` (xarray/core/dataset.py); `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet` (sphinx/ext/autodoc/__init__.py); `sympy__sympy-23117::lite/20250207_aegis_o3mini` (sympy/tensor/array/ndim_array.py); `sympy__sympy-23262::verified/20241105_nfactorial` (sympy/utilities/lambdify.py); `sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro` (sphinx/util/typing.py); `pydata__xarray-7233::verified/20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/rolling.py); `pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/computation.py); `sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct` (sympy/polys/rings.py); `sympy__sympy-22914::verified/20241001_nfactorial` (sympy/printing/pycode.py); `sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct` (sympy/printing/latex.py).
+
+### X4.1 B1 (breaking pairs, scenario S) and B1b (scenario R)
+
+| Benchmark | Subset | Cases | ValueRTS complete (Wilson 95%) | testmon complete (Wilson 95%) | NameRTS complete (Wilson 95%) | EkstaP complete (Wilson 95%) | traditional rule complete (Wilson 95%) | ValueRTS vs testmon: n: both/VR only/testmon only/neither, McNemar p | ValueRTS vs NameRTS: n: both/VR only/NameRTS only/neither, McNemar p | Original rule: complete ValueRTS / testmon / NameRTS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B1 | import-time | 93 | 90/93 (96.8%; 90.9–98.9%) | 82/93 (88.2%; 80.0–93.3%) | 73/92 (79.3%; 70.0–86.4%) | 86/93 (92.5%; 85.3–96.3%) | 93/93 (100.0%; 96.0–100.0%) | 93: 82/8/0/3, p 0.0078 | 92: 73/16/0/3, p <0.0001 | 90 / 71 / 73 |
+| B1 | rest | 23 | 23/23 (100.0%; 85.7–100.0%) | 22/23 (95.7%; 79.0–99.2%) | 21/23 (91.3%; 73.2–97.6%) | 23/23 (100.0%; 85.7–100.0%) | 23/23 (100.0%; 85.7–100.0%) | 23: 22/1/0/0, p 1.0000 | 23: 21/2/0/0, p 0.5000 | 23 / 22 / 21 |
+| B1b | import-time | 85 | 85/85 (100.0%; 95.7–100.0%) | 82/84 (97.6%; 91.7–99.3%) | 52/57 (91.2%; 81.1–96.2%) | 83/85 (97.6%; 91.8–99.4%) | 85/85 (100.0%; 95.7–100.0%) | 84: 82/2/0/0, p 0.5000 | 57: 52/5/0/0, p 0.0625 | 85 / 76 / 52 |
+| B1b | rest | 94 | 94/94 (100.0%; 96.1–100.0%) | 92/93 (98.9%; 94.2–99.8%) | 76/80 (95.0%; 87.8–98.0%) | 91/93 (97.8%; 92.5–99.4%) | 94/94 (100.0%; 96.1–100.0%) | 93: 92/1/0/0, p 1.0000 | 80: 76/4/0/0, p 0.1250 | 94 / 92 / 76 |
+
+### X4.2 B3 (counted cases, scenario A), overall and per project
+
+| Benchmark | Subset | Cases | ValueRTS complete (Wilson 95%) | testmon complete (Wilson 95%) | NameRTS complete (Wilson 95%) | EkstaP complete (Wilson 95%) | traditional rule complete (Wilson 95%) | ValueRTS vs testmon: n: both/VR only/testmon only/neither, McNemar p | ValueRTS vs NameRTS: n: both/VR only/NameRTS only/neither, McNemar p | Original rule: complete ValueRTS / testmon / NameRTS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B3 | import-time | 148 | 137/148 (92.6%; 87.2–95.8%) | 122/148 (82.4%; 75.5–87.7%) | 117/144 (81.2%; 74.1–86.8%) | 145/148 (98.0%; 94.2–99.3%) | 145/148 (98.0%; 94.2–99.3%) | 148: 113/24/9/2, p 0.0135 | 144: 109/24/8/3, p 0.0070 | 137 / 117 / 117 |
+| B3 | rest | 160 | 147/160 (91.9%; 86.6–95.2%) | 130/160 (81.2%; 74.5–86.5%) | 135/156 (86.5%; 80.3–91.0%) | 158/160 (98.8%; 95.6–99.7%) | 143/160 (89.4%; 83.6–93.3%) | 160: 130/17/0/13, p <0.0001 | 156: 128/15/7/6, p 0.1338 | 147 / 129 / 135 |
+| B3 mwaskom__seaborn | import-time | 7 | 7/7 (100.0%; 64.6–100.0%) | 6/7 (85.7%; 48.7–97.4%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7: 6/1/0/0, p 1.0000 | 7: 7/0/0/0, p – | 7 / 6 / 7 |
+| B3 mwaskom__seaborn | rest | 7 | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7: 7/0/0/0, p – | 7: 7/0/0/0, p – | 7 / 7 / 7 |
+| B3 pydata__xarray | import-time | 28 | 28/28 (100.0%; 87.9–100.0%) | 27/28 (96.4%; 82.3–99.4%) | 27/28 (96.4%; 82.3–99.4%) | 28/28 (100.0%; 87.9–100.0%) | 28/28 (100.0%; 87.9–100.0%) | 28: 27/1/0/0, p 1.0000 | 28: 27/1/0/0, p 1.0000 | 28 / 24 / 27 |
+| B3 pydata__xarray | rest | 42 | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42: 42/0/0/0, p – | 42: 42/0/0/0, p – | 42 / 41 / 42 |
+| B3 pylint-dev__pylint | import-time | 12 | 12/12 (100.0%; 75.8–100.0%) | 10/12 (83.3%; 55.2–95.3%) | 7/12 (58.3%; 31.9–80.7%) | 11/12 (91.7%; 64.6–98.5%) | 12/12 (100.0%; 75.8–100.0%) | 12: 10/2/0/0, p 0.5000 | 12: 7/5/0/0, p 0.0625 | 12 / 10 / 7 |
+| B3 pylint-dev__pylint | rest | 5 | 5/5 (100.0%; 56.5–100.0%) | 5/5 (100.0%; 56.5–100.0%) | 4/5 (80.0%; 37.5–96.4%) | 5/5 (100.0%; 56.5–100.0%) | 5/5 (100.0%; 56.5–100.0%) | 5: 5/0/0/0, p – | 5: 4/1/0/0, p 1.0000 | 5 / 5 / 4 |
+| B3 pytest-dev__pytest | import-time | 4 | 4/4 (100.0%; 51.0–100.0%) | 4/4 (100.0%; 51.0–100.0%) | – (0) | 3/4 (75.0%; 30.1–95.4%) | 4/4 (100.0%; 51.0–100.0%) | 4: 4/0/0/0, p – | 0: 0/0/0/0, p – | 4 / 4 / 0 |
+| B3 pytest-dev__pytest | rest | 4 | 4/4 (100.0%; 51.0–100.0%) | 2/4 (50.0%; 15.0–85.0%) | – (0) | 3/4 (75.0%; 30.1–95.4%) | 4/4 (100.0%; 51.0–100.0%) | 4: 2/2/0/0, p 0.5000 | 0: 0/0/0/0, p – | 4 / 2 / 0 |
+| B3 sphinx-doc__sphinx | import-time | 41 | 34/41 (82.9%; 68.7–91.5%) | 41/41 (100.0%; 91.4–100.0%) | 29/41 (70.7%; 55.5–82.4%) | 41/41 (100.0%; 91.4–100.0%) | 38/41 (92.7%; 80.6–97.5%) | 41: 34/0/7/0, p 0.0156 | 41: 24/10/5/2, p 0.3018 | 34 / 40 / 29 |
+| B3 sphinx-doc__sphinx | rest | 40 | 31/40 (77.5%; 62.5–87.7%) | 31/40 (77.5%; 62.5–87.7%) | 33/40 (82.5%; 68.0–91.2%) | 40/40 (100.0%; 91.2–100.0%) | 31/40 (77.5%; 62.5–87.7%) | 40: 31/0/0/9, p – | 40: 28/3/5/4, p 0.7266 | 31 / 31 / 33 |
+| B3 sympy__sympy | import-time | 56 | 52/56 (92.9%; 83.0–97.2%) | 34/56 (60.7%; 47.6–72.4%) | 47/56 (83.9%; 72.2–91.3%) | 55/56 (98.2%; 90.5–99.7%) | 56/56 (100.0%; 93.6–100.0%) | 56: 32/20/2/2, p 0.0001 | 56: 44/8/3/1, p 0.2266 | 52 / 33 / 47 |
+| B3 sympy__sympy | rest | 62 | 58/62 (93.5%; 84.5–97.5%) | 43/62 (69.4%; 57.0–79.4%) | 49/62 (79.0%; 67.4–87.3%) | 61/62 (98.4%; 91.4–99.7%) | 54/62 (87.1%; 76.5–93.3%) | 62: 43/15/0/4, p <0.0001 | 62: 47/11/2/2, p 0.0225 | 58 / 43 / 49 |
+
+### X4.3 B3: every incomplete case, one cause and one subset (visible rule)
+
+| Tool | Cause | Import-time | Rest | Undecided | All |
+|---|---|---|---|---|---|
+| ValueRTS | name lookup | 1 | 0 | 0 | 1 |
+| ValueRTS | not linked | 1 | 0 | 0 | 1 |
+| ValueRTS | per-file cache | 3 | 4 | 0 | 7 |
+| ValueRTS | shared build | 6 | 9 | 0 | 15 |
+| testmon | cache | 7 | 7 | 0 | 14 |
+| testmon | file-level ids | 1 | 0 | 0 | 1 |
+| testmon | no record | 5 | 0 | 0 | 5 |
+| testmon | not diagnosed | 4 | 11 | 2 | 17 |
+| testmon | test_files | 9 | 12 | 0 | 21 |
+
+Cases (cause: the one holding most missed tests; mixed cases show every count):
+
+- ValueRTS `sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b`: name lookup; import-time (both); mixed: cross-file state 3, name lookup 478
+- ValueRTS `sympy__sympy-23534::verified/20240920_solver`: not linked; import-time (both); mixed: per-file cache 13, not linked 14, file-level id 5
+- ValueRTS `sympy__sympy-21379::lite/20240806_SuperCoder2.0`: per-file cache; import-time (both); mixed: per-file cache 80, not traced 1
+- ValueRTS `sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev`: per-file cache; rest (function body only)
+- ValueRTS `sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet`: per-file cache; import-time (both)
+- ValueRTS `sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: per-file cache; import-time (both)
+- ValueRTS `sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: per-file cache; rest (function body only)
+- ValueRTS `sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: per-file cache; rest (function body only)
+- ValueRTS `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet`: per-file cache; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20`: shared build; import-time (both); mixed: shared build 24, name lookup 3
+- ValueRTS `sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10449::verified/20241120_artemis_agent`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1`: shared build; import-time (both)
+- ValueRTS `sphinx-doc__sphinx-10673::verified/20250410_cortexa`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet`: shared build; import-time (both)
+- ValueRTS `sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: shared build; import-time (both)
+- ValueRTS `sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5`: shared build; import-time (both); mixed: shared build 197, name lookup 1
+- ValueRTS `sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR`: shared build; rest (function body only); mixed: shared build 194, cross-file state 2
+- ValueRTS `sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16`: shared build; rest (function body only)
+- ValueRTS `sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: shared build; rest (function body only); mixed: shared build 194, cross-file state 2
+- ValueRTS `sphinx-doc__sphinx-9902::test/20240820_honeycomb`: shared build; import-time (both)
+- testmon `sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B`: cache; rest (function body only); mixed: file-level ids 35, cache 136, no record 11
+- testmon `sympy__sympy-21379::lite/20240806_SuperCoder2.0`: cache; import-time (both); mixed: cache 88, no record 14, test_files 1
+- testmon `sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev`: cache; rest (function body only); mixed: cache 3, test_files 1
+- testmon `sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro`: cache; rest (function body only); mixed: cache 3, no record 1
+- testmon `sympy__sympy-22080::verified/20240728_sweagent_gpt4o`: cache; import-time (both)
+- testmon `sympy__sympy-22236::test/20240820_honeycomb`: cache; import-time (both)
+- testmon `sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: cache; rest (function body only); mixed: cache 264, no record 30
+- testmon `sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o`: cache; import-time (import-time only); mixed: file-level ids 12, cache 126, no record 56
+- testmon `sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0`: cache; rest (function body only); mixed: file-level ids 70, cache 407, no record 365
+- testmon `sympy__sympy-23534::verified/20240920_solver`: cache; import-time (both)
+- testmon `sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: cache; rest (function body only)
+- testmon `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet`: cache; rest (function body only); mixed: cache 18, no record 2
+- testmon `sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental`: cache; import-time (both); mixed: file-level ids 2, cache 12, no record 4
+- testmon `sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1`: cache; import-time (both); mixed: cache 12, no record 1, test_files 1
+- testmon `sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet`: file-level ids; import-time (import-time only); mixed: file-level ids 2, no record 1, test_files 1
+- testmon `sympy__sympy-22098::test/20240820_honeycomb`: no record; import-time (both); mixed: file-level ids 66, cache 382, no record 428
+- testmon `sympy__sympy-23413::test/20240820_honeycomb`: no record; import-time (both); mixed: file-level ids 1, no record 3, test_files 1
+- testmon `sympy__sympy-23413::verified/20240728_sweagent_gpt4o`: no record; import-time (import-time only); mixed: file-level ids 1, no record 3
+- testmon `sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o`: no record; import-time (import-time only); mixed: file-level ids 78, cache 97, no record 718
+- testmon `sympy__sympy-24909::test/20240728_sweagent_gpt4o`: no record; import-time (both); mixed: file-level ids 72, cache 148, no record 669
+- testmon `mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct`: not diagnosed; undecided (undecided)
+- testmon `mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
+- testmon `pydata__xarray-6857::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
+- testmon `pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
+- testmon `pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev`: not diagnosed; import-time (both)
+- testmon `pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128`: not diagnosed; rest (function body only)
+- testmon `pytest-dev__pytest-11148::lite/20250214_agentless_lite_o3_mini`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10449::verified/20241120_artemis_agent`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet`: not diagnosed; undecided (undecided)
+- testmon `sphinx-doc__sphinx-10673::verified/20250410_cortexa`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16`: not diagnosed; rest (function body only)
+- testmon `sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: not diagnosed; rest (function body only)
+- testmon `sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: test_files; import-time (both)
+- testmon `sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; rest (function body only)
+- testmon `sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; rest (function body only)
+- testmon `sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; import-time (both)
+- testmon `sympy__sympy-21432::test/20240728_sweagent_gpt4o`: test_files; rest (function body only)
+- testmon `sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; import-time (both)
+- testmon `sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5`: test_files; import-time (both)
+- testmon `sympy__sympy-21952::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: test_files; rest (function body only)
+- testmon `sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev`: test_files; rest (function body only)
+- testmon `sympy__sympy-22080::verified/20250930_zai_glm4-6`: test_files; import-time (both)
+- testmon `sympy__sympy-22080::verified/20251110_frogboss-32b`: test_files; import-time (both)
+- testmon `sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022`: test_files; rest (function body only)
+- testmon `sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022`: test_files; rest (function body only)
+- testmon `sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; rest (function body only)
+- testmon `sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct`: test_files; import-time (both)
+- testmon `sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b`: test_files; rest (function body only)
+- testmon `sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; import-time (both)
+- testmon `sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219`: test_files; rest (function body only)
+- testmon `sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct`: test_files; import-time (both)
+- testmon `sympy__sympy-24152::lite/20250515_codartai`: test_files; rest (function body only)
+- testmon `sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1`: test_files; rest (function body only)
+
+### X4.4 Share of ValueRTS's advantage over testmon in the import-time subset
+
+| Benchmark | Import-time: VR only / testmon only (net) | Rest: VR only / testmon only (net) | Undecided (net) | Share of the net advantage in the import-time subset |
+|---|---|---|---|---|
+| B1 | 8 / 0 (+8) | 1 / 0 (+1) | 0 / 0 (+0) | 89% |
+| B1b | 2 / 0 (+2) | 1 / 0 (+1) | 0 / 0 (+0) | 67% |
+| B3 | 24 / 9 (+15) | 17 / 0 (+17) | 2 / 0 (+2) | 47% |
+
+<!-- /X4 -->
