@@ -632,3 +632,17 @@ The second window waits at most 45 min for this, then is thawed.
   changed tests none, `Tests to run (0/163): []`, no error). With `{"register"}`: 12,105 tests in 70 files. Scenario F:
   247 tests (1 file, the commit's edited test file) against 12,105. The pair is not breaking (0 failing tests in S
   and F), so no verdict changes; ValueRTS selected 9,973, testmon 10,292.
+
+## testmon package check (user, 2026-12-17)
+
+- testmon stores its package list (name and major.minor, `drop_patch_version(get_system_packages())`) in its
+  database and re-selects every test when the list at selection differs. The audit (results/AUDIT.md, "testmon
+  package lists") found 6 counted B3 rows affected or suspect: pydata__xarray-6744 (4 cases, every test selected) and
+  sphinx-9602/-10757 (selection failed, database from an earlier run).
+- **Guard, pipeline.py 22a1eea7:** testmon_select compares the database's list with the environment's (testmon's own
+  function, same interpreter and PYTHONPATH as the selection) before selecting; result in the row's testmon status;
+  a mismatch is "testmon not valid", no selection.
+- **Rerun:** b3_testmon_rerun.py 6870973a via lanes/b3tm_after.sh ea489f07 (tmux b3tm): after "V26C: end" and the main
+  rerun lock; environment copied (under its lock), database and selection in the copy; old rows to
+  b3/superseded.jsonl, new rows counted. Reason: the stored database's package list differed from the environment at
+  selection.
