@@ -206,3 +206,54 @@ universe times are checked.
 - So the "if no" branch applies, and PHASES.md says what is stored and what it would take to get them.
 - Getting them needs test runs (the plain runs again with the plugin recording all three phases), which this task
   excludes.
+
+## 4. Amendments, 2026-12-17 (user's answers; recorded before any number was computed)
+
+**3.1 Library.**
+- The scripts run in a new, separate environment with scipy and numpy (`~/proviso-work/venv-stats`), used for these
+  scripts only. No existing environment is touched.
+- STATS.md records the exact versions.
+- If policy refuses the download, nothing works around it. The scripts fall back to plain Python, checked against
+  published worked examples, and the report says so.
+
+**3.2 Cost cases (user's correction).**
+- On B1 and held-out, the A2 cost tests use all changed pairs in scenario S, not only the breaking pairs.
+- Breaking pairs only is shown beside as a secondary figure, with its own test in the sensitivity family.
+- The A1 safety tests stay on the breaking pairs (B1).
+- On B1b and B3 every counted case is a breaking case, so both figures are the same there.
+
+**3.3 Whole-suite-breaking B3 cases.**
+- The B3 report's own definition: a case whose whole session fails to collect after the patch (a collection error that
+  stops the session). Rows carry it as `collect_failure == "session"`; it is the report's "Counted cases, without
+  session-level collection failures".
+- The count is stated in STATS.md.
+- The 90%-of-tests-fail version is given beside it as exploratory, without tests.
+
+**3.4 Release-merge pairs (held-out).**
+- The held-out report (HELDOUT_REPORT.md) states no definition; it lists the merge commits by subject only. So the
+  proposal is used, and stated in the STATS.md header:
+  - a pair is a release merge when the row's `merge` is true and the commit's subject (`git log -1 --format=%s`, read in
+    the project's clone) names a release branch or tag, matching `release` case-insensitively.
+
+**3.5 Held-out clustering.** By project, as agreed.
+
+**3.6 Few clusters, and one secondary analysis.**
+- Agreed: the few-clusters note stands beside each interval.
+- Added, for B1 and held-out cost (time share and end-to-end share):
+  - each tool's median per project;
+  - ValueRTS against each other tool across projects, by the Wilcoxon signed-rank test (12 and 6 projects);
+  - reported in the sensitivity family.
+
+**3.7 Phases.**
+- PHASES.md says that Part C is "no" from stored data, and what is stored.
+- Separately, for the audit's Part 2 fresh runs (76 cases): the harness stores pytest's own set-up, call and teardown
+  durations for every test of the plain runs, without changing how the runs behave.
+  - This is a separate observing plugin, enabled only when the Part 2 runner sets `PROVISO_PHASES=1`.
+  - The share of test time with all three phases is reported on those cases beside the call-only figure.
+  - Harness only, no tool code.
+
+**Rows.**
+- The v2.5.1 rows of section 2 are agreed, provided they are the same set the benchmark reports use.
+- STATS.md says so explicitly and lists any difference.
+
+**Holm families.** As described: main (visible rule); original rule apart; sensitivity apart.
