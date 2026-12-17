@@ -233,8 +233,10 @@ def classify_one(project, cid, sc, row, stored):
     clone = _clone(project)
     p = row["parent"]
     d, mp = _map(project, cid)
-    changed = [f for f in _git(clone, "diff", "--name-only", p, cid).split() if f.endswith(".py")
-               and f.startswith(pkg) and (sc == "F" or not I._is_test_path(f))]
+    all_changed = _git(clone, "diff", "--name-only", p, cid).split()
+    # as b1.affected (rts.Change): source files of the package only; in F, tests in edited test files run themselves
+    changed = [f for f in all_changed if f.endswith(".py") and f.startswith(pkg) and not I._is_test_path(f)]
+    edited_tests = {f for f in all_changed if I._is_test_path(f) and f.endswith(".py")} if sc == "F" else set()
     diff = _git(clone, "diff", "-U0", p, cid, "--", *changed) if changed else ""
     old_lines = I._changed_old_lines(diff)
     funcs, docfmt = set(), set()
@@ -257,11 +259,12 @@ def classify_one(project, cid, sc, row, stored):
                     docfmt.add((g, ln))
     base = json.load(open(os.path.join(d, "base_outcomes.json")))
     tests, fx = _load_reduced(mp, funcs)
-    uni = {_norm(n) for n in base}
+    # b1's universe: tests that passed at the base (a test failing there is filtered out of every count)
+    uni = {_norm(n) for n, v in base.items() if not isinstance(v, list) or v[0]}
     del base
     ref = {}
     for n, (own, keys) in tests.items():
-        if _norm(n) not in uni:
+        if _norm(n) not in uni or n.split("::", 1)[0] in edited_tests:
             continue
         via = set()
         for k in keys:
