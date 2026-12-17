@@ -1777,3 +1777,22 @@ Regeneration from stored inputs, without running tests (selection time stored pl
 | testmon | 33 | 33 | 29 | 58 | 493 |
 | NameRTS | 26 | 26 | 25 | 66 | 441 |
 
+
+## Decisions, 2026-12-17 (second follow-up)
+
+1. **Regeneration of not-re-scorable selections: go.** Same tool version and the stored maps or data of the original
+   run; stored rows are not replaced. Targets fixed before any run in `audit/regen_sample.json` (bb1c1e7f, script
+   `audit_regen_sample.py` 5c6f3bce): the 59 counted entries with a miss, and 200 drawn without a miss (seed 20261217,
+   strata by benchmark and tool in proportion, pool 669; same scope as the 59: ValueRTS, testmon and NameRTS on
+   breaking scenario-pairs of B1, B1 redo, B1b and the B1b redo's included instances). Every target's stored input
+   (covmap.json, testmondata, nr-cache) was found on disk (check 2026-12-17). Re-scored with audit_rescore.py's rules.
+   **Rule (user):** any disagreement with the stored verdict: stop and tell the user; nothing is corrected without the
+   user's go. A row that cannot be regenerated is listed with its reason. Runs after the fix-round queues.
+2. **Part 2: go** on the 76-case plan as recorded (`audit/sample_plan.json` a82f39b1), after Tracks E and F, its runner
+   committed before it runs; every rerun stores its selections.
+3. Tables pasted to the user from `audit/followup_tables.md` and `audit/unscored.json` (5287b103, with and without a
+   miss per benchmark, project and tool).
+4. NameRTS isolation: summary and full-rerun plan sent to the user; the user decides.
+5. Pair 9f2d9046a29c (dask, NameRTS, stored one-process run): a harness validity check only, nothing about ValueRTS
+   chosen or changed. All counted entries with 0 selected and a clean exit: `audit/zero_selections.json` (aafee63f,
+   script `audit_zero_selections.py` f41deda8; held-out left out).
