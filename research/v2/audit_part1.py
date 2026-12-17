@@ -133,7 +133,7 @@ def parse_b1_report(path):
             d = out[key] = {"n": int(m.group(2)), "breaking": int(m.group(3)), "tools": {}}
             rows, i = table_rows(lines, i + 1)
             for c in rows:
-                d["tools"][tool_name(c[0])] = {"pairs": int(c[1]), "vis": pair(c[2]), "vis_tests": pair(c[3]),
+                d["tools"][tool_name(c[0])] = {"pairs": int(re.match(r"\d+", c[1]).group()), "vis": pair(c[2]), "vis_tests": pair(c[3]),
                                                "orig": pair(c[5])}
             continue
         i += 1
