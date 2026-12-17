@@ -27,7 +27,7 @@
   "sympy__sympy-23117": {
    "worker": 1,
    "started": "2026-12-16T17:40Z",
-   "decision": null
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T03:21Z, rows.w1.jsonl) has namerts TimeoutExpired on NameRTS's init (limit 14400 s). NameRTS's init began after testmondata was last written (2026-12-16T20:06:40Z), so its 4 h limit fell inside the freeze (20:35:27Z-02:24:48Z); namerts_init_s is null; secs 34734.5 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
   },
   "sympy__sympy-24152": {
    "worker": 2,
