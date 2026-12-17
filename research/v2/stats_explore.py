@@ -287,7 +287,8 @@ def classify_one(project, cid, sc, row, stored):
     failing = {_norm(n) for n in ((row.get(sc) or {}).get("failing") or [])}
     out = {"pair": f"{project} {cid[:12]} {sc}", "map": os.path.relpath(mp, W), "changed_funcs": len(funcs),
            "doc_format_only_funcs": len(docfmt), "ref": len(ref),
-           "stored_skipped_func": (SA._entry({"row": row}, sc, "proviso") or {}).get("skipped_func")}
+           "stored_skipped_func": (SA._entry({"row": row}, sc, "proviso") or {}).get("skipped_func"),
+           "failing": len(failing), "failing_in_ref": len(failing & set(ref))}
     for tool in ("proviso", "testmon"):
         s = raw.get(tool, "missing")
         if s == "missing":
@@ -411,6 +412,10 @@ def safer():
         tot[tool] = {"pairs_with_a_skip": n_pairs, "tests_skipped": skipped, "tests_by_class": dict(cls),
                      "pairs_by_class": dict(pairs), "failing_skipped_by_class": dict(fail)}
     res["totals"] = tot
+    res["with_failing"] = sum(1 for e in res["entries"] if e.get("failing"))
+    res["failing_in_ref"] = sum(e.get("failing_in_ref", 0) for e in res["entries"])
+    res["mismatch"] = [f"{e['pair']}: {e.get('proviso', {}).get('skipped')} against stored {e.get('stored_skipped_func')}"
+                       for e in res["entries"] if (e.get("proviso") or {}).get("skipped") != e.get("stored_skipped_func")]
     res["match_stored"] = sum(1 for e in res["entries"] if (e.get("proviso") or {}).get("skipped") == e.get("stored_skipped_func"))
     json.dump(res, open(os.path.join(OUT, "explore_safer.json"), "w"), indent=1, default=str)
     print(json.dumps(tot, indent=1), "match", res["match_stored"])
@@ -470,7 +475,9 @@ def write():
     L += ["### X2. What ValueRTS skips under NameRTS's SafeR (sample of 40)", "",
           f"Frame: {smp['frame']} ({smp['frame_n']} pair-scenarios); sample of 40, seed {smp['seed']}, ids committed "
           "before classifying (results/stats/safer_sample.json). Reference recomputed from each pair's map and the git "
-          f"diff; it matches the stored skipped_func count in {s['match_stored']} of 40. Classes per skipped test, "
+          f"diff; it matches the stored skipped_func count in {s['match_stored']} of 40 (differs: {'; '.join(s['mismatch']) or 'none'}). "
+          f"{s['with_failing']} of the 40 pair-scenarios have a confirmed failing test; {s['failing_in_ref']} failing tests are "
+          "in the reference. Classes per skipped test, "
           "from ValueRTS's own comparison of the changed functions (impact._func_code: code without docstrings, comments "
           "and formatting, as its impact report lists edited functions). ValueRTS's map is function-level, so "
           "\"changed lines not reached\" cannot apply to it; \"value comparison found no difference\" concerns "
