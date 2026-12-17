@@ -55,7 +55,8 @@ and left out. The user decides borderline cases; the thresholds are not adjusted
   - B1b sympy's 25 instances as soon as their v2.5.1 recordings exist.
 
   New rows are written beside the v2.5.1 rows, never over them.
-- **Track F** (when E is done): ValueRTS's selection timing for the new version in a short quiet slot. Then every report
+- **Track F** (when E is done; scope changed 2026-12-17, see "Track F, changed plan" below): ValueRTS's selection
+  timing for the new version in a short quiet slot. Then every report
   is regenerated with both versions side by side (B1, held-out, B1b, B3, import-time split, cost, misses), stating
   which cases motivated which fix. The ablation stays v2.5.1's unless the user asks.
 
@@ -385,3 +386,72 @@ priority, nice 19, MemoryMax 2G). 200 rounds; the arm order rotated each round. 
   - Line 104 checks the same unrecorded file's `always` flag, which the recorder sets with `unrecorded`.
 - **Recorded:** 5 of 5 confirmed as the timing assertion; 2 of 2 unconfirmed (output not kept); none shows anything
   else.
+
+## Track F, changed plan (user, 2026-12-17; written before any Track F run)
+
+This replaces the Track F bullet above ("ValueRTS's selection timing for the new version in a short quiet slot"). The
+report regeneration that follows it is unchanged.
+
+**Scope: selection only, measured natively for every counted row.**
+- **Rows:** the counted B1 rows (608, the sets the reports use) and the held-out rows (300), 908 in all.
+  - Each row's scenarios S and F are timed wherever the row has them, because END_TO_END.md reports both. No figure
+    may keep a substituted time.
+  - Held-out rows are measured like the others, and nothing is chosen because of them.
+- **Tools and settings on each row, 4 timed selections:**
+  - ValueRTS v2.5.1;
+  - ValueRTS v2.6.0 default;
+  - ValueRTS v2.6.0 default + order-in-file;
+  - testmon.
+- **Conditions:**
+  - All runs are on the same slice: the main slice in a quiet window, as in the second quiet window. No other job
+    runs, and no limit is raised.
+  - One row at a time. The 4 selections run back to back on the same tree: the pair's parent with the scenario's
+    change applied.
+  - **Order rotated from row to row.** The k-th row of the run (rows in a fixed order: benchmark, project, row id)
+    runs the 4 in the order above, rotated by k mod 4.
+- **What each selection keeps:**
+  - Each ValueRTS selection is one cold call, including the base. Its parts are timed inside the call, as the gap run
+    did, so the warm, per-change and including-base columns all come from this one call.
+  - testmon's selection is its own collect-only selection on a copy of the pair's stored database, as in B1.
+  - Each selection is compared with the stored selection for that row and setting, and any difference is recorded
+    in the row.
+- **Clocks:** every duration is written on both clocks, wall and monotonic (`*_mono_s` beside the wall field), as
+  since the second quiet window.
+
+**One-time recording per project:**
+- For ValueRTS and testmon: one pair per project. The pair is fixed by rule, before any run: the project's first
+  counted pair in the run order.
+- Same slice and conditions as the selections, on both clocks.
+- Reported as its own column, never folded into the per-change figure.
+- ValueRTS's recording is measured once if `src/dc_engine/record.py` is identical at proviso-v2.5.1 and
+  proviso-v2.6.0 (checked and stated at the tag); otherwise once per version.
+
+**Test times:**
+- The selected tests' time and the full-suite time stay from the stored plain runs. No fresh full-suite rerun is
+  made for Track F.
+- END_TO_END.md states, for every tool alike, that selection is timed on a quiet slice while test times come from
+  the benchmark runs.
+
+**Afterwards:**
+- No substituted or per-project median time remains in any end-to-end figure. The gap-run and TOOL_COST
+  substitutions (‡ and §) and the stored side-slice selection times are all replaced by Track F's own times.
+- The old END_TO_END.md and end_to_end.json are kept in a copy named with the regeneration day.
+
+**Mixing check on the audit's Part 2 cases (76):**
+- Part 2 makes fresh full runs anyway (B1 20, held-out 20, B1b 21, B3 15). For those cases, the end-to-end share is
+  also computed entirely from fresh same-slice timings:
+  - the selection, from the Part 2 run itself;
+  - the selected tests' time and the full-suite time, from Part 2's fresh plain runs (call-only, and with set-up and
+    teardown from plug/phases.py).
+- This share is reported beside the stored-based figure, so the size of the mixing effect is known.
+- It covers the settings Part 2 runs: ValueRTS v2.5.1, ValueRTS v2.6.0 default and testmon. Part 2's run plan is
+  otherwise unchanged.
+
+**Order and estimate:**
+- Track F runs after Track E, as before; Part 2 runs after Track F.
+- Estimate from stored timings, one selection at a time on one slice:
+  - per scenario: ValueRTS about 2.5 h per setting (7.5 h for 3 settings) and testmon about 3.7 h;
+  - S and F together: about 22 h;
+  - tree preparation, not stored, at 5-15 s per tree: about 3-8 h;
+  - recording: about 4.3 h.
+  - **In all, about 30-35 h.** The figure of about 15 h given earlier covered scenario S with 2 ValueRTS settings.
