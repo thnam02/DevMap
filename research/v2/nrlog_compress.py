@@ -4,10 +4,10 @@ running or queued job reads, so their space inside WSL's virtual disk is free fo
   python nrlog_compress.py plan [GROUPS]          -> candidates and what is left out, with reasons (changes nothing)
   python nrlog_compress.py run [GROUPS]           -> compress the candidates, smallest first within each group
 
-GROUPS (comma-separated, in this order by default): b1, heldout, b3-other, b3-sympy.
+GROUPS (comma-separated, in this order by default): b1, heldout, b3-other, b3-sympy, b1b-sympy.
   b1        B1 projects that are complete and not queued to run again: pvlib pygments loguru datasette sqlglot pylint
             seaborn sympy. Left out: sqlalchemy (the option (b) rerun of ranks 0-14 runs on it), sphinx, xarray and dask
-            (their 1800 s limit reruns are still queued in b1v251_queue.sh). B1b is not a group (B1b sympy is queued).
+            (their 1800 s limit reruns are still queued in b1v251_queue.sh). B1b's other repositories are not a group.
   heldout   the six held-out projects (boto3 fsspec networkx packaging s3transfer urllib3).
   b3-other  B3's non-sympy repositories (every case finished).
   b3-sympy  B3 sympy logs of an instance whose every case has a row (b3.cases()) and that no worker has in progress
@@ -17,6 +17,15 @@ GROUPS (comma-separated, in this order by default): b1, heldout, b3-other, b3-sy
             X's directory's birth, less 60 s) and last written by X's end (the newest file in X's directory, plus
             300 s). A log is a candidate only when exactly one finished instance owns it and no unfinished instance of
             the same worker overlaps it. Anything else (no tree, born before any claim, an overlap) is left and listed.
+  b1b-sympy (user, 2026-12-17, after C: filled on 12-16) B1b sympy's v2.5.1 run (slot_1216, from NRLOG_B1B_SINCE,
+            2026-12-16T06:14:20Z): logs of an instance that has its row. Rows are read from the running worktree's
+            results (NRLOG_B1B_RES, ~/devmap-v251-b1b/research/v2/results/b1b). A log is assigned by its worker (the
+            tree b1-nr-w<i> / b1-ek-w<i>, as b3-sympy) and time: worker i's finished instances are taken in the order
+            of rows.w<i>.jsonl; instance X ends when its R_selections.json was written (once, as X finishes) plus
+            300 s and starts where the worker's previous finished instance ended (the run's start for the first). A
+            log is a candidate when it was born and last written inside one such span. A log written after the
+            worker's last finished instance belongs to the instance in progress and is left, as is a log with no tree
+            or born before the run.
 Every group: only logs last written 2 h or more ago, and never a file any process has open (checked again right
 before each one). The ones that another queued or running job reads are only those created during that job's own run
 (b1.tool_run_interrupted, namerts_isolation.py, tool_cost.py, b1_tool_rerun.py: mtime after their start), which are
@@ -138,6 +147,34 @@ def b3_sympy_spans(fin, claims):
     return spans
 
 
+B1B_RES = os.environ.get("NRLOG_B1B_RES", os.path.expanduser("~/devmap-v251-b1b/research/v2/results/b1b"))
+B1B_SINCE = os.environ.get("NRLOG_B1B_SINCE", "2026-12-16T06:14:20Z")
+
+
+def b1b_sympy_spans(left):
+    """{worker: [(instance, start, end)]} of the v2.5.1 B1b sympy run's finished instances, in row order."""
+    spans, since = {}, _ts(B1B_SINCE)
+    for f in sorted(glob.glob(os.path.join(B1B_RES, "rows.w*.jsonl"))):
+        w = int(re.search(r"rows\.w(\d+)\.jsonl$", f).group(1))
+        prev, out = since, []
+        for line in open(f):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("repo") != "sympy__sympy" or (r.get("proviso") or {}).get("version") != "2.5.1":
+                continue
+            sel = os.path.join(W, "b1b-sympy__sympy", "b1b", r["id"], "R_selections.json")
+            end = os.stat(sel).st_mtime + 300 if os.path.exists(sel) else None
+            if end is None or end <= prev:
+                left.append((f"b1b-sympy worker {w}", f"{r['id']}: no R_selections.json or out of order; "
+                                                       f"the worker's later logs are left"))
+                break
+            out.append((r["id"], prev, end))
+            prev = end
+        spans[w] = out
+    return spans, since
+
+
 def candidates(groups):
     """[(group, path, size, note)] in order, and [(path or work, why)] left out."""
     now, out, left = time.time(), [], []
@@ -186,6 +223,23 @@ def candidates(groups):
                     return None
                 return own[0]
             take("b3-sympy", "b3-sympy__sympy", owner)
+    if "b1b-sympy" in groups:
+        bspans, since = b1b_sympy_spans(left)
+
+        def b1b_owner(f, st):
+            w, b = worker_of(f), born(f)
+            if w is None or b is None:
+                left.append((f, "no worker tree or no birth time in the log"))
+                return None
+            if b < since:
+                left.append((f, "born before the v2.5.1 run"))
+                return None
+            own = [i for i, s_, e in bspans.get(w, []) if s_ <= b and st.st_mtime <= e]
+            if len(own) != 1:
+                left.append((f, f"worker {w}: not inside one finished instance (in progress, or across two) {own}"))
+                return None
+            return own[0]
+        take("b1b-sympy", "b1b-sympy__sympy", b1b_owner)
     return out, left
 
 
@@ -295,5 +349,5 @@ def plan(groups):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    gs = (a[1] if len(a) > 1 else "b1,heldout,b3-other,b3-sympy").split(",")
+    gs = (a[1] if len(a) > 1 else "b1,heldout,b3-other,b3-sympy,b1b-sympy").split(",")
     {"plan": plan, "run": run}[a[0]](gs)
