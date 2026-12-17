@@ -1,0 +1,412 @@
+"""(user, 2026-12-17) Two exploratory follow-ups to results/stats/STATS.md, from stored data only (no tool or test run),
+outside the Holm families.
+
+  python stats_explore.py sample  -> results/stats/safer_sample.json (40 B1 pair-scenarios where ValueRTS skips a test that
+                                     ran a modified function; seed 20261217; committed before any classification)
+  python stats_explore.py e2e     -> results/stats/explore_e2e.json
+  python stats_explore.py safer   -> results/stats/explore_safer.json
+  python stats_explore.py write   -> the "Exploratory follow-ups" section of results/stats/STATS.md
+
+Classification (safer): the reference is NameRTS's SafeR as b1.affected computes it (tests whose recorded functions,
+own or through a fixture record, include a function holding a changed line), recomputed from the pair's map and the git
+diff; ValueRTS's selection is its stored side file. Each skipped reference test gets ValueRTS's own view of the changed
+functions it reaches (impact._func_code: code compared without docstrings, comments or formatting; the same functions
+ValueRTS's impact report lists as edited): no compiled change / reached only through a fixture record / other. ValueRTS is
+function-level (its map records functions, not lines), so "changed lines not reached" cannot arise for it; it is given
+for testmon, from testmon's own block fingerprints in the pair's testmondata (testmon.process_code).
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import os
+import random
+import re
+import sqlite3
+import statistics
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import stats_ab as SA  # noqa: E402
+
+RES = SA.RES
+OUT = SA.OUT
+W = SA.W
+SEED = 20261217
+AFFECTED_NOTE = ("selection time substituted (gap run or TOOL_COST) or no v2.5.1 map when the pair was selected")
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def b1_cases():
+    cases, _ = SA.load("v2.5.1")
+    return [c for c in cases if c["bench"] == "B1"]
+
+
+# ============================================================================================================ e2e
+def _map_version(c):
+    if c["kind"] == "native":
+        return "v2.5.1 (the row's own run)"
+    rs = str((c["row"].get("valuerts_only") or {}).get("record_s"))
+    return "v2.5 redo map (same recorder), selected by v2.5.1" if "valuerts-v2.5" in rs else "v2.5.1 (recorded in the redo)"
+
+
+def _vr_source(c, flags):
+    if any("gap run" in f for f in flags):
+        return "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+    if any("TOOL_COST" in f for f in flags):
+        return "TOOL_COST main-slice run (one pair, applied to every pair)"
+    if c["kind"] == "native":
+        return "the row's own cold call (its B1 run on v2.5.1)"
+    return "the redo row's own cold call (valuerts_only redo)"
+
+
+def e2e():
+    import end_to_end as E2E
+    cases = b1_cases()
+    rows = []
+    for c in cases:
+        v = E2E.ratio(c["row"], "S", "proviso (incl. base)", c["stored"], c["project"], c["redo"])
+        t = E2E.ratio(c["row"], "S", "testmon", c["stored"], c["project"], c["redo"])
+        if not v or not t:
+            continue
+        rows.append({"project": c["project"], "id": c["id"][:12], "kind": c["kind"], "vr": v["pct"] / 100,
+                     "tm": t["pct"] / 100, "vr_flags": v["flags"], "tm_flags": t["flags"],
+                     "vr_sel_source": _vr_source(c, v["flags"]), "map": _map_version(c),
+                     "tm_sel_source": "the stored row's testmon selection call (B1's own run)" if c["redo"]
+                     else "the row's own testmon selection call (its B1 run on v2.5.1)",
+                     "provisional": "provisional" in v["flags"] or "provisional" in t["flags"],
+                     "vr_sel_s": v["sel_s"], "tm_sel_s": t["sel_s"]})
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["project"]].append(r)
+    gap = {}
+    try:
+        g = json.load(open(os.path.join(RES, "end_to_end_gap.json"))).get("pairs", {})
+        gap = {k: {"project": v.get("project"), "not_used": v.get("not_used")} for k, v in g.items()}
+    except (OSError, ValueError):
+        pass
+    tc = {}
+    for f in glob.glob(os.path.join(RES, "toolcost", "*.json")):
+        try:
+            d = json.load(open(f))
+        except ValueError:
+            continue
+        tc[os.path.basename(f)] = {"where": d.get("where"), "status": d.get("status"), "pair": str(d.get("pair", ""))[:12],
+                                   "tmpdir": d.get("tmpdir") or d.get("TMPDIR")}
+    affected = sorted({r["project"] for r in rows if any(("gap run" in f or "TOOL_COST" in f) for f in r["vr_flags"])}
+                      | {r["project"] for r in rows if r["map"].startswith("v2.5 redo")})
+
+    def comp(rs):
+        if not rs:
+            return {"n": 0}
+        d = [r["vr"] - r["tm"] for r in rs]
+        w = SA.wilcoxon(d)
+        return {"n": len(rs), "vr_median": round(statistics.median(r["vr"] for r in rs), 4),
+                "tm_median": round(statistics.median(r["tm"] for r in rs), 4),
+                "median_diff": round(statistics.median(d), 4), "lower": sum(x < 0 for x in d),
+                "higher": sum(x > 0 for x in d), "p_raw": None if not w else w["p"],
+                "rank_biserial": None if not w else w["rank_biserial"]}
+    res = {"written": now(), "n": len(rows), "projects": sorted(by), "overall": comp(rows),
+           "per_project": {p: {**comp(rs), "provisional": sum(r["provisional"] for r in rs),
+                               "vr_sel_source": sorted({r["vr_sel_source"] for r in rs}),
+                               "map": dict(collections.Counter(r["map"] for r in rs)),
+                               "tm_sel_source": sorted({r["tm_sel_source"] for r in rs}),
+                               "vr_sel_s_median": statistics.median(r["vr_sel_s"] for r in rs),
+                               "tm_sel_s_median": statistics.median(r["tm_sel_s"] for r in rs)}
+                           for p, rs in sorted(by.items())},
+           "affected": affected,
+           "without_affected": comp([r for r in rows if r["project"] not in affected]),
+           "without_provisional": comp([r for r in rows if not r["provisional"]]),
+           "without_affected_and_provisional": comp([r for r in rows if r["project"] not in affected and not r["provisional"]]),
+           "gap_entries_not_used": {k: v for k, v in gap.items() if v.get("not_used")},
+           "toolcost": tc, "provisional_rows": [f"{r['project']} {r['id']}" for r in rows if r["provisional"]]}
+    json.dump(res, open(os.path.join(OUT, "explore_e2e.json"), "w"), indent=1, default=str)
+    print(json.dumps({k: res[k] for k in ("n", "overall", "affected", "without_affected", "without_provisional",
+                                          "without_affected_and_provisional")}, indent=1))
+
+
+# ========================================================================================================= sample
+def _frame():
+    out = []
+    for c in b1_cases():
+        for sc in ("S", "F"):
+            e = SA._entry(c, sc, "proviso")
+            if e and (e.get("skipped_func") or 0) > 0:
+                out.append(f"{c['project']} {c['id']} {sc}")
+    return sorted(out)
+
+
+def sample():
+    fr = _frame()
+    s = sorted(random.Random(SEED).sample(fr, 40))
+    p = os.path.join(OUT, "safer_sample.json")
+    json.dump({"written": now(), "seed": SEED, "frame": "B1 pair-scenarios (S, F) of the v2.5.1 rows where ValueRTS's "
+               "skipped_func > 0 (results/classic.md: 131 of 1166)", "frame_n": len(fr), "sample": s}, open(p, "w"), indent=1)
+    print(len(fr), "in frame; sample written", p)
+
+
+# ========================================================================================================== safer
+def _git(d, *a):
+    return subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, errors="replace").stdout
+
+
+def _clone(project):
+    for c in [os.path.join(W, project, "src")] + sorted(glob.glob(os.path.join(W, project, "trees", "*"))):
+        if os.path.exists(os.path.join(c, ".git")):
+            return c
+    return None
+
+
+def _map(project, cid):
+    d = os.path.join(W, project, "b1", cid[:12])
+    for m in ("valuerts-v2.5.1/covmap.json", "valuerts-v2.5/covmap.json", "covmap.json"):
+        if os.path.exists(os.path.join(d, m)):
+            return d, os.path.join(d, m)
+    return d, None
+
+
+_TREE = re.compile(r"/trees/[^/\]\s]+/")
+
+
+def _norm(n):
+    return _TREE.sub("/trees/X/", n)
+
+
+def classify_one(project, cid, sc, row, stored):
+    import pipeline as PL
+    import b1
+    from dc_engine import impact as I
+    b1.use(project)
+    pkg = PL.CFG["pkg"]
+    clone = _clone(project)
+    p = row["parent"]
+    d, mp = _map(project, cid)
+    cov = json.load(open(mp))
+    changed = [f for f in _git(clone, "diff", "--name-only", p, cid).split() if f.endswith(".py")
+               and f.startswith(pkg) and (sc == "F" or not I._is_test_path(f))]
+    diff = _git(clone, "diff", "-U0", p, cid, "--", *changed) if changed else ""
+    old_lines = I._changed_old_lines(diff)
+    funcs, docfmt = set(), set()
+    for f, lines in old_lines.items():
+        src = _git(clone, "show", f"{p}:{f}")
+        units, _ = I._units(f, src)
+        for ln in lines:
+            inner = [u for u in units if u[1] <= ln <= u[2]]
+            best = min(inner, key=lambda u: u[2] - u[1]) if inner else None
+            if best is not None and best[3]:
+                funcs.add((f, best[1]))
+        old, new = I._func_code(src), I._func_code(_git(clone, "show", f"{cid}:{f}"))
+        by_start = {v[0]: (k, v) for k, v in old.items()}
+        n_old = collections.Counter(q for q, _ in old)
+        n_new = collections.Counter(q for q, _ in new)
+        for g, ln in funcs:
+            if g == f and ln in by_start:
+                k, (_, code, _) = by_start[ln]
+                if n_old[k[0]] == n_new[k[0]] and k in new and new[k][1] == code:
+                    docfmt.add((g, ln))
+    base = json.load(open(os.path.join(d, "base_outcomes.json")))
+    tests = I.tests_of(cov)
+    fx = cov.get("__fixtures__") or {}
+    uni = {_norm(n) for n in base}
+    ref = {}
+    for n in tests:
+        if _norm(n) not in uni:
+            continue
+        own = {tuple(x) for x in (cov[n].get("funcs") or [])} & funcs
+        via = set()
+        for k in cov[n].get("fx", []):
+            via |= {tuple(x) for x in fx.get(k, {}).get("funcs", [])} & funcs
+        if own or via:
+            ref[_norm(n)] = (own, via)
+    selp = os.path.join(W, ((row.get(sc) or {}).get("selections") or {}).get("file", "")) if (row.get(sc) or {}).get("selections") else None
+    raw = json.load(open(selp)) if selp and os.path.exists(selp) else {}
+    failing = {_norm(n) for n in ((row.get(sc) or {}).get("failing") or [])}
+    out = {"pair": f"{project} {cid[:12]} {sc}", "map": os.path.relpath(mp, W), "changed_funcs": len(funcs),
+           "doc_format_only_funcs": len(docfmt), "ref": len(ref),
+           "stored_skipped_func": (SA._entry({"row": row}, sc, "proviso") or {}).get("skipped_func")}
+    for tool in ("proviso", "testmon"):
+        s = raw.get(tool, "missing")
+        if s == "missing":
+            out[tool] = {"note": "no stored selection side file entry"}
+            continue
+        if s is None:
+            out[tool] = {"note": "full suite", "skipped": 0}
+            continue
+        sel = {_norm(n) for n in s} | {_norm(n) for n in (raw.get("testmon_always_added") or []) if tool == "testmon"}
+        skipped = sorted(set(ref) - sel)
+        cls = collections.Counter()
+        fail_by = collections.Counter()
+        tm = _testmon_view(d, clone, p, cid, old_lines) if tool == "testmon" else None
+        for n in skipped:
+            own, via = ref[n]
+            hit = own | via
+            if hit <= docfmt:
+                k = "no compiled change (docstrings, comments, formatting)"
+            elif tool == "testmon" and tm is not None and tm.get(n) is True:
+                k = "changed lines not reached (testmon's recorded blocks unchanged)"
+            elif not (own - docfmt):
+                k = "reached only through a fixture record"
+            elif tool == "testmon" and tm is not None and n not in tm:
+                k = "other: not in testmon's database"
+            else:
+                k = "other"
+            cls[k] += 1
+            if n in failing:
+                fail_by[k] += 1
+        out[tool] = {"skipped": len(skipped), "classes": dict(cls), "failing_skipped": dict(fail_by),
+                     "examples": {k: [n for n in skipped if True][:0] for k in cls}}
+        if tool == "proviso":
+            out[tool]["other_examples"] = [n for n in skipped if not (ref[n][0] | ref[n][1]) <= docfmt
+                                           and (ref[n][0] - docfmt)][:5]
+    return out
+
+
+def _testmon_view(d, clone, p, cid, old_lines):
+    """{test: True if every block checksum testmon recorded for it in each changed file is still in the new file}."""
+    db = os.path.join(d, "testmondata")
+    if not os.path.exists(db):
+        return None
+    try:
+        from testmon import process_code as TP
+    except ImportError:
+        return None
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        q = ("select te.test_name, fp.filename, fp.method_checksums from test_execution te join test_execution_file_fp "
+             "tf on tf.test_execution_id = te.id join file_fp fp on fp.id = tf.fingerprint_id")
+        rows = con.execute(q).fetchall()
+        con.close()
+    except sqlite3.Error:
+        return None
+    newsums = {}
+    for f in old_lines:
+        try:
+            m = TP.Module(_git(clone, "show", f"{cid}:{f}"), f)
+            newsums[f] = set(m.method_checksums)
+        except Exception:  # noqa: BLE001
+            newsums[f] = None
+    out = {}
+    for name, fn, blob in rows:
+        n = _norm(name)
+        if n not in out:
+            out[n] = True
+        if fn in newsums and newsums[fn] is not None:
+            if not set(TP.blob_to_checksums(blob)) <= newsums[fn]:
+                out[n] = False
+    return out
+
+
+def safer():
+    s = json.load(open(os.path.join(OUT, "safer_sample.json")))["sample"]
+    cases = {(c["project"], c["id"]): c for c in b1_cases()}
+    res = {"written": now(), "entries": []}
+    for item in s:
+        project, cid, sc = item.split()
+        c = cases[(project, cid)]
+        try:
+            res["entries"].append(classify_one(project, cid, sc, c["row"], c["stored"]))
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            res["entries"].append({"pair": item, "error": traceback.format_exc()[-800:]})
+        print(res["entries"][-1].get("pair"), res["entries"][-1].get("proviso", res["entries"][-1].get("error", ""))
+              if "error" not in res["entries"][-1] else res["entries"][-1]["error"][-200:], flush=True)
+    tot = {}
+    for tool in ("proviso", "testmon"):
+        cls, fail, pairs, skipped = collections.Counter(), collections.Counter(), collections.Counter(), 0
+        n_pairs = 0
+        for e in res["entries"]:
+            v = e.get(tool) or {}
+            if "classes" not in v or not v["skipped"]:
+                continue
+            n_pairs += 1
+            skipped += v["skipped"]
+            cls.update(v["classes"])
+            fail.update(v["failing_skipped"])
+            pairs.update(v["classes"].keys())
+        tot[tool] = {"pairs_with_a_skip": n_pairs, "tests_skipped": skipped, "tests_by_class": dict(cls),
+                     "pairs_by_class": dict(pairs), "failing_skipped_by_class": dict(fail)}
+    res["totals"] = tot
+    res["match_stored"] = sum(1 for e in res["entries"] if (e.get("proviso") or {}).get("skipped") == e.get("stored_skipped_func"))
+    json.dump(res, open(os.path.join(OUT, "explore_safer.json"), "w"), indent=1, default=str)
+    print(json.dumps(tot, indent=1), "match", res["match_stored"])
+
+
+# ========================================================================================================== write
+def write():
+    e = json.load(open(os.path.join(OUT, "explore_e2e.json")))
+    s = json.load(open(os.path.join(OUT, "explore_safer.json")))
+    smp = json.load(open(os.path.join(OUT, "safer_sample.json")))
+    f = lambda x: "–" if x is None else f"{100 * x:.1f}%"
+    pv = lambda x: "–" if x is None else ("<0.0001" if x < 1e-4 else f"{x:.4f}")
+
+    def line(lab, v):
+        return (f"| {lab} | {v['n']} | {f(v.get('vr_median'))} | {f(v.get('tm_median'))} | "
+                f"{'–' if v.get('median_diff') is None else f'{100 * v['median_diff']:+.1f} pp'} | {v.get('lower', '–')} / "
+                f"{v.get('higher', '–')} | {pv(v.get('p_raw'))} | {v.get('rank_biserial', '–')} |")
+    L = ["<!-- exploratory follow-ups -->", "## Exploratory follow-ups (user, 2026-12-17; outside every Holm family, raw p "
+         "only)", "", f"Written {now()} by `research/v2/stats_explore.py` from stored data only.", "",
+         "### X1. End-to-end share on B1: ValueRTS (cold, incl. base) against testmon", "",
+         f"n = {e['n']} pairs (scenario S), projects: {', '.join(e['projects'])}; none excluded (a pair counts where "
+         "both tools have an end-to-end figure). Recording time (ValueRTS's map, testmon's database) is in neither "
+         "figure: END_TO_END.md leaves every tool's set-up at P out.", "",
+         "| Project | n | provisional rows | ValueRTS selection time from | map | testmon selection time from |",
+         "|---|---|---|---|---|---|"]
+    for p, v in e["per_project"].items():
+        L.append(f"| {p} | {v['n']} | {v['provisional']} | {'; '.join(v['vr_sel_source'])} | "
+                 + "; ".join(f"{k} {n}" for k, n in v["map"].items()) + f" | {'; '.join(v['tm_sel_source'])} |")
+    nu = e.get("gap_entries_not_used") or {}
+    L += ["", "Datasette's slow runs (TMPDIR on the ext4 disk, not tmpfs as in B1): the gap run's datasette entries "
+          f"marked not used ({len(nu)}: {', '.join(sorted(nu))}) are left out of every number by end_to_end.py, so "
+          "they are not in this figure. Datasette's ValueRTS selection time here comes from the TOOL_COST main-slice "
+          "run (a selection call only, no test run, so TMPDIR does not enter it); its test times are B1's own plain "
+          "run (tmpfs).", "",
+          f"Projects without a v2.5.1 map when their pairs were selected (selected by v2.5.1 on the pair's v2.5 redo map, "
+          f"same recorder): pvlib, pygments, loguru, sqlglot (all pairs), pylint (43 of 50), datasette (25 of 52) "
+          f"(results/b1/MAP_SOURCE_V251.md). Affected projects left out below ({AFFECTED_NOTE}): "
+          f"{', '.join(e['affected'])}.", "",
+          "| Set | n | ValueRTS median | testmon median | median difference | VR lower / higher | Wilcoxon p (raw) | "
+          "rank-biserial |", "|---|---|---|---|---|---|---|---|"]
+    L.append(line("all B1 pairs", e["overall"]))
+    for p, v in e["per_project"].items():
+        L.append(line(p, v))
+    L.append(line("without the affected projects", e["without_affected"]))
+    L.append(line("without provisional rows", e["without_provisional"]))
+    L.append(line("without both", e["without_affected_and_provisional"]))
+    L += ["", "Provisional rows (taken on the side slice or beside other timed work): "
+          + (", ".join(e["provisional_rows"]) if len(e["provisional_rows"]) <= 60 else f"{len(e['provisional_rows'])} "
+             "(listed in results/stats/explore_e2e.json)") + ".", ""]
+    t = s["totals"]
+    L += ["### X2. What ValueRTS skips under NameRTS's SafeR (sample of 40)", "",
+          f"Frame: {smp['frame']} ({smp['frame_n']} pair-scenarios); sample of 40, seed {smp['seed']}, ids committed "
+          "before classifying (results/stats/safer_sample.json). Reference recomputed from each pair's map and the git "
+          f"diff; it matches the stored skipped_func count in {s['match_stored']} of 40. Classes per skipped test, "
+          "from ValueRTS's own comparison of the changed functions (impact._func_code: code without docstrings, comments "
+          "and formatting, as its impact report lists edited functions). ValueRTS's map is function-level, so "
+          "\"changed lines not reached\" cannot apply to it; \"value comparison found no difference\" concerns "
+          "import-time values, not function code, and does not arise for this reference.", "",
+          "| Tool | pairs with a skip | tests skipped | class: tests (pairs) | failing tests among the skipped, by class |",
+          "|---|---|---|---|---|"]
+    for tool, v in t.items():
+        L.append(f"| {SA.NAME[tool]} | {v['pairs_with_a_skip']} | {v['tests_skipped']:,} | "
+                 + "; ".join(f"{k}: {n:,} ({v['pairs_by_class'].get(k, 0)})" for k, n in v["tests_by_class"].items())
+                 + " | " + ("; ".join(f"{k}: {n}" for k, n in v["failing_skipped_by_class"].items()) or "none") + " |")
+    L += ["", "Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also "
+          "skips; \"changed lines not reached\" for testmon is read from its own block fingerprints (the test's recorded "
+          "blocks of each changed file are all still in the new file)."]
+    p = os.path.join(OUT, "STATS.md")
+    txt = open(p).read().split("<!-- exploratory follow-ups -->")[0].rstrip() + "\n\n"
+    open(p + ".new", "w").write(txt + "\n".join(L) + "\n")
+    os.replace(p + ".new", p)
+    print("written", p)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    {"sample": sample, "e2e": e2e, "safer": safer, "write": write}.get(a[0] if a else "", lambda: sys.exit(__doc__))()
