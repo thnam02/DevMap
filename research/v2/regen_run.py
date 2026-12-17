@@ -27,6 +27,17 @@ missed_visible verdict differs) stops the run (exit 3, "REGEN STOP") and nothing
   python regen_run.py run SRC ENV [N]            -> results/audit/regen_rows.jsonl (SRC v2.3.2|v2.5.1; ENV as-is|
                                                     b1-nohttpx|swe-copy-installed; N pairs at most)
   python regen_run.py report                     -> results/audit/REGEN.md
+
+(user, 2026-12-18) Stages and filters, read by `run` from the environment (none changes a selection):
+  REGEN_TARGET_TOOLS  comma list: only targets of these tools (e.g. proviso)
+  REGEN_MAPS          "on-disk": only targets whose map is on disk (map_from set: the stored or the v2.5.1 map)
+  REGEN_IDS           comma list of row-id prefixes: only these pairs (the trial)
+  REGEN_RUN_TOOLS     comma list of the other tools the replay may run (testmon, namerts, ekstap, tdad); any not
+                      listed is reported "not run in this stage" instead of being run (stage 1: empty, so no NameRTS)
+  REGEN_TAG_SUFFIX    added to the redo's tag, so a stage that runs fewer tools has its own output folder and trees
+                      (the redo skips a pair already in its folder)
+  REGEN_SKIP          a file of row ids (one per line) to leave out: pairs killed at the side cap, deferred to the
+                      main slice (user, 2026-12-17: a kill at the cap is not a disagreement)
 """
 from __future__ import annotations
 
@@ -247,6 +258,13 @@ def _hooks(env):
             raise
     VO._merge, VO._scenario, PL.testmon_select, PL.namerts = merge, scenario, tm, nr
     b1.PL.testmon_select, b1.PL.namerts = tm, nr
+    if "REGEN_RUN_TOOLS" in os.environ:   # (user, 2026-12-18) stage 1: the other tools are not run
+        allow = {x for x in os.environ["REGEN_RUN_TOOLS"].split(",") if x}
+        ta0 = b1.tools_available
+
+        def tools_available():
+            return {t: (ok and t in allow) for t, ok in ta0().items()}
+        b1.tools_available = tools_available
     if env == "swe-copy-installed":
         c0, i0 = b1b.configure, VO._b1b_install_files
         state = {}
@@ -333,10 +351,20 @@ def run(src, env, n=None):
         sys.exit("run b1-nohttpx: start it with the copy's python ($W/regen-envs/venv-nohttpx/bin/python)")
     pl = jl(PLAN)
     done = _done()
+    f_tools = {x for x in os.environ.get("REGEN_TARGET_TOOLS", "").split(",") if x}
+    f_ids = [x for x in os.environ.get("REGEN_IDS", "").split(",") if x]
+    on_disk = os.environ.get("REGEN_MAPS") == "on-disk"
+    skip = [l.split()[0] for l in open(os.environ["REGEN_SKIP"]) if l.strip()] \
+        if os.path.exists(os.environ.get("REGEN_SKIP", "")) else []
     jobs = collections.OrderedDict()
     for t in pl["targets"]:
         if t["status"] == "to run" and t["src"] == src and t["env"] == env and tkey(t) not in done:
+            if (f_tools and t["tool"] not in f_tools) or (on_disk and not t["map_from"]) \
+                    or any(t["full_id"].startswith(s) for s in skip) \
+                    or (f_ids and not any(t["full_id"].startswith(i) for i in f_ids)):
+                continue
             jobs.setdefault((t["kind"], t["project"], t["full_id"], t["map_from"]), []).append(t)
+    print(now(), "regen pending", len(jobs), "pairs", sum(len(v) for v in jobs.values()), "targets", flush=True)
     state = _hooks(env)
     tagb = f"regen-{src}-{env}"
     stop = False
@@ -344,7 +372,7 @@ def run(src, env, n=None):
         if n is not None and i >= n:
             break
         t0 = time.time()
-        tag = f"{tagb}-{'map' if map_from else 'fresh'}"
+        tag = f"{tagb}-{'map' if map_from else 'fresh'}{os.environ.get('REGEN_TAG_SUFFIX', '')}"
         print(now(), "regen", kind, project, rid[:12], [f"{t['scenario']} {t['tool']}" for t in ts], flush=True)
         err = None
         try:
