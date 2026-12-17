@@ -475,7 +475,39 @@ def testmon(tree=None, db=None):
     return db
 
 
-TESTMON_LAST = {"collect_errors": None, "status": None}   # (2026-12-03, user) the last selection run's collection errors
+TESTMON_PKG_CODE = ("import sys\nfrom testmon.common import get_system_packages, drop_patch_version\n"
+                    "print(drop_patch_version(get_system_packages()))\n"
+                    "print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')")
+
+
+def testmon_package_check(tree, db, py=None):
+    """(user, 2026-12-17) Before a testmon selection: the package list testmon will compute in this environment (its own
+    get_system_packages and drop_patch_version, run as the selection runs: same interpreter, same PYTHONPATH) against
+    the database's environment (the latest 'default' row, the one testmon compares with). testmon re-selects every
+    test when they differ (db.fetch_or_create_environment), so a selection made then is not valid."""
+    r = subprocess.run([py or PY, "-c", TESTMON_PKG_CODE], cwd=tree, env=env(tree, [PLUG]),
+                       capture_output=True, text=True, timeout=600)
+    lines = r.stdout.splitlines()
+    if r.returncode or len(lines) < 2:
+        return {"result": "not checked", "why": (r.stderr or r.stdout)[-400:]}
+    now, pyv = lines[-2], lines[-1]
+    try:
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        row = c.execute("select system_packages, python_version from environment where environment_name = 'default' "
+                        "order by id desc").fetchone()
+        c.close()
+    except sqlite3.Error as e:
+        return {"result": "not checked", "why": repr(e)[:400]}
+    if row is None:
+        return {"result": "not checked", "why": "no 'default' environment in the database"}
+    a, b = set(now.split(", ")) - {""}, set((row[0] or "").split(", ")) - {""}
+    out = {"result": "same" if a == b and pyv == row[1] else "differs", "packages": len(a)}
+    if out["result"] == "differs":
+        out.update(in_env_not_db=sorted(a - b), in_db_not_env=sorted(b - a), python=[row[1], pyv])
+    return out
+
+
+TESTMON_LAST = {"collect_errors": None, "status": None, "package_check": None}   # (2026-12-03, user) the last selection run's collection errors
 # (node ids); (2026-12-05, user) and testmon's own status for that run (message, select, collect)
 
 
@@ -489,6 +521,11 @@ def testmon_select(tree, db):
     stf = out[:-5] + ".testmon.json"
     TESTMON_LAST["collect_errors"] = None
     TESTMON_LAST["status"] = None
+    # (user, 2026-12-17) the database's package list against this environment's, before selecting: a mismatch makes
+    # the selection not valid (testmon would re-select everything), so none is made
+    chk = TESTMON_LAST["package_check"] = testmon_package_check(tree, db)
+    if chk["result"] == "differs":
+        raise RuntimeError(f"testmon not valid: package list differs from its database: {json.dumps(chk)[:1500]}")
     for f in (out, err, stf):
         if os.path.exists(f):
             os.remove(f)
@@ -504,6 +541,10 @@ def testmon_select(tree, db):
         raise RuntimeError("testmon selection deactivated")
     TESTMON_LAST["collect_errors"] = jload(err)
     TESTMON_LAST["status"] = jload(stf)
+    if isinstance(TESTMON_LAST["status"], dict):   # the check's result goes into the row with testmon's status
+        TESTMON_LAST["status"]["package_check"] = chk
+    else:
+        TESTMON_LAST["status"] = {"testmon_status": TESTMON_LAST["status"], "package_check": chk}
     sel = jload(out)
     if sel is None:
         raise RuntimeError("testmon selection: no collection output: " + (r.stdout + r.stderr)[-400:])
