@@ -72,6 +72,8 @@ def e2e():
     cases = b1_cases()
     rows = []
     for c in cases:
+        if c.get("freeze"):
+            continue
         v = E2E.ratio(c["row"], "S", "proviso (incl. base)", c["stored"], c["project"], c["redo"])
         t = E2E.ratio(c["row"], "S", "testmon", c["stored"], c["project"], c["redo"])
         if not v or not t:
@@ -276,7 +278,13 @@ def _testmon_view(d, clone, p, cid, old_lines):
     try:
         from testmon import process_code as TP
     except ImportError:
-        return None
+        # read-only use of the B1 venv's installed testmon (2.2.0), appended so venv-stats's own packages come first
+        sys.path.append(os.path.expanduser("~/proviso-work/venv/lib/python3.12/site-packages"))
+        try:
+            from testmon import process_code as TP
+        except ImportError:
+            return None
+    gaps = set(TP.INVERTED_GAP_MARKS_CHECKSUMS)
     try:
         con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
         q = ("select te.test_name, fp.filename, fp.method_checksums from test_execution te join test_execution_file_fp "
@@ -288,8 +296,9 @@ def _testmon_view(d, clone, p, cid, old_lines):
     newsums = {}
     for f in old_lines:
         try:
-            m = TP.Module(_git(clone, "show", f"{cid}:{f}"), f)
-            newsums[f] = set(m.method_checksums)
+            m = TP.Module(source_code=_git(clone, "show", f"{cid}:{f}"), filename=f)
+            ms = m.method_checksums
+            newsums[f] = set(ms() if callable(ms) else ms)
         except Exception:  # noqa: BLE001
             newsums[f] = None
     out = {}
@@ -298,7 +307,7 @@ def _testmon_view(d, clone, p, cid, old_lines):
         if n not in out:
             out[n] = True
         if fn in newsums and newsums[fn] is not None:
-            if not set(TP.blob_to_checksums(blob)) <= newsums[fn]:
+            if not (set(TP.blob_to_checksums(blob)) - gaps) <= newsums[fn]:
                 out[n] = False
     return out
 
