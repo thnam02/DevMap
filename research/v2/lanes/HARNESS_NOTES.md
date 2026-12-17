@@ -606,3 +606,29 @@ The second window waits at most 45 min for this, then is thawed.
     record is kept.
   - B1b's three in-flight instances (20428 w0, 23117 w1, 24152 w2) are reported when their rows land, by
     lanes/b1b_freeze_rows.sh 69d62f2c (tmux b1bfreeze).
+
+## NameRTS registry-decorator keywords (user, 2026-12-17)
+
+- **What the option is.** NameRTS's `REGISTRY_DECORATOR_KEYWORDS` (src/config.py), used by its bytecode analysis
+  (src/bytecode.py, `has_registry_decorator`): a function whose decorator names one of the keywords is treated as a
+  registration (e.g. `@make_meta.register(...)`), so code reached through that registry counts as a dependency.
+- **Default in NameRTS.** Off: the module default is an empty set. NameRTS's own evaluation script sets a value per
+  repository (`REGISTRY_DECORATOR_KEYWORDS_REPO`, passed by evaluate.py): sympy `{"register"}`, dask `{"register"}`,
+  mpl `{"export"}`, empty for xarray, sphinx, pylint, seaborn, pvlib and loguru. Repositories it never configured
+  (datasette, pygments, sqlalchemy, sqlglot, the B1b and held-out projects) get the empty default.
+- **Ours.** namerts_driver.py sets `{"register"}` for sympy and an empty set for every other project. So every stored
+  NameRTS row matches NameRTS's own value except **B1 dask**, which ran with none. The driver's choice predates the
+  git history (cleanup commit cc718058, 2026-10-28); no reason for leaving dask out is recorded. The difference was
+  found by the settings audit (TOOL_ADJUSTMENTS.md, 2026-12-05).
+- **Why it is not applied.** The rows were not changed: a rerun with NameRTS's own value
+  (`NAMERTS_REGISTRY_KEYWORDS=register`, driver commit 4adf61a2) was made as a separate measurement and kept beside
+  the rows, to be applied only on the user's decision. The first attempt on the side lane was killed for memory and
+  is invalid (MORNING_1206.md, namerts_kwregister.side2g-invalid.json). The main-slice rerun (16 GB, one process)
+  finished 2026-12-17 08:38Z: results/b1/dask/namerts_kwregister.json (8744309c), not applied.
+- **What it changes on dask.** 46 pairs compared (1 not run), 92 scenario results: the selection changed in 18
+  (larger in 14); the miss verdict changed in 0; 7 of the 92 scenarios are breaking.
+- **Example: pair 9f2d9046a29c (rank 41), scenario S.** The change is `dask/dataframe/backends.py` only. Stored run
+  (no keywords): NameRTS selected 0 of 163 test files (its log: changed files `['dask/dataframe/backends.py']`,
+  changed tests none, `Tests to run (0/163): []`, no error). With `{"register"}`: 12,105 tests in 70 files. Scenario F:
+  247 tests (1 file, the commit's edited test file) against 12,105. The pair is not breaking (0 failing tests in S
+  and F), so no verdict changes; ValueRTS selected 9,973, testmon 10,292.
