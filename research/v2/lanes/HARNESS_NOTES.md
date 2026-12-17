@@ -658,3 +658,32 @@ The second window waits at most 45 min for this, then is thawed.
 ## NameRTS full isolation rerun queued (user, 2026-12-17)
 
 - `lanes/nriso_full.sh` 561c4c9c, tmux nrisofull: waits for "V26C: end", then per run MemAvailable >= 18 GB, no main.window, C: >= 10 GB free, and main_rerun.lock; 16 GB units. xarray memory check (n = 2, 4 under a second key), then B1 (datasette 60, loguru 40, pvlib 30, pygments 60, seaborn 30, sphinx 30, sqlglot 51; xarray only if it fits), B1b (seaborn, sphinx, flask n = 2 unmeasured, xarray if it fits), B3 (sphinx, seaborn, flask; xarray if it fits; B3 work on SWE env copies `.nriso`). Rows are not replaced; results/namerts_isolation_full.json and NAMERTS_ISOLATION_FULL.md (both configurations side by side). Alert "NRISO FULL B1" when B1 is done.
+
+## Night watch (user, 2026-12-18): decisions taken under the night-watch prompt (times UTC, WSL clock)
+
+- 19:01Z **Regeneration trial started** (lanes/regen_lane.sh 08ae4412, regen_run.py d2e3bacd; v2.5.1 root prepared,
+  5 MB). Targets: ValueRTS B1b pydata__xarray-4879 (as stage 1 runs it), testmon pydata__xarray-7105 (environment
+  copy), NameRTS sphinx-doc__sphinx-10353.
+- 19:02Z **Trial testmon and NameRTS targets "not regenerable" on the lane's own environment**: `uv` not on the units'
+  PATH, and NameRTS's dependencies (NAMERTS_DEPS) not set. A harness fault, not a verdict. Their rows are kept; both
+  targets were run again with the environment fixed (retrial, beside the first rows; regen_run.py aca12af1 adds
+  REGEN_RETRY with REGEN_RETRY_BEFORE, lanes/regen_lane.sh 5600f6e8).
+- 19:03Z **Stage 1 stopped right after it started by itself, and restarted after the retrial.** The lane had run every
+  pair with the B1 venv; the B1 redo ran each project in its own environment (lane251b.sh: B1 venv for sqlglot,
+  pygments, datasette; $W/nrbench-venvs/<project> with NameRTS deps 3.13 for the others, sqlalchemy without deps).
+  Two B1 pairs had run in the wrong environment (pvlib b4916e11dd9a S, loguru dcf42d962567 F; both "agrees"). The
+  lane's bash was stopped (no unit was killed: the pair in flight finished), and the lane now picks each pair's
+  environment (`regen_run.py next`). The two rows are kept; the pairs run again first in stage 1 (tag suffix -s1r),
+  and the report takes the later row.
+- 19:06Z **Retrial**: testmon xarray-7105 "not regenerable": testmon's own package check found the database's package
+  list differs from the environment copy's (the runner's designed outcome, not a disagreement); NameRTS sphinx-10353
+  agrees. C: lost 0 MB and the virtual disk grew 0 MB over the trial and over the retrial (ext4 use +8 to +179 MB per
+  pair, mostly the redo trees, removed when the lane leaves a project). Rule met (no disagreement, under 0.5 GB):
+  **stage 1 started** by itself at 19:06:44Z.
+- 19:06Z **lanes/nightguard.sh 6e31c40f** (tmux nightguard): the guard rules not covered elsewhere: side jobs held
+  (overnight/side.hold) under 8 GB free on C: and on steady swap growth. MemAvailable under 2 GB stays with the
+  existing guards (sidewatch2 pauses side jobs under 4 GB and freezes them under 2 GB; v26c_main freezes the Track C
+  item under 2.5 GB); the 6 GB pause of log-producing jobs stays with cdisk_watch.
+- **Import-time analysis (X4)** done: PLAN.md 31e09da8 (definitions first), stats_import.py (committed before the run),
+  STATS.md 8bea0194, explore_import.json 3dbc5a05. Note: its B1b count is 179, not STATS.md's 177: the loader takes
+  two rows of the B1b sympy v2.5.1 run in progress. To rerun when B1b sympy ends.
