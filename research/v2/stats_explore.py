@@ -17,7 +17,11 @@ for testmon, from testmon's own block fingerprints in the pair's testmondata (te
 """
 from __future__ import annotations
 
+import ast
 import collections
+import copy
+import difflib
+import types
 import glob
 import json
 import os
@@ -234,7 +238,94 @@ def _under(n, sel):
     return any("::".join(parts[:i]) in sel for i in range(1, len(parts)))
 
 
-def classify_one(project, cid, sc, row, stored):
+# ======================================================================================= independent compiled check
+def _defs(src):
+    """{start line incl. decorators: (qualified name, n-th definition, node)} for every function, by my own walk."""
+    tree = ast.parse(src)
+    out, seen = {}, collections.Counter()
+
+    def walk(body, prefix):
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                q = prefix + node.name
+                seen[q] += 1
+                start = min([dd.lineno for dd in node.decorator_list] + [node.lineno])
+                out[start] = (q, seen[q], node)
+                walk(node.body, q + ".<locals>.")
+            elif isinstance(node, ast.ClassDef):
+                walk(node.body, prefix + node.name + ".")
+            else:
+                for fld in ("body", "orelse", "finalbody"):
+                    sub = getattr(node, fld, None)
+                    if isinstance(sub, list):
+                        walk(sub, prefix)
+                for h in getattr(node, "handlers", None) or []:
+                    walk(h.body, prefix)
+    walk(tree.body, "")
+    return out
+
+
+def _nodoc(node):
+    node = copy.deepcopy(node)
+    for n in ast.walk(node):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Module)) and n.body and \
+                isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant) and \
+                isinstance(n.body[0].value.value, str):
+            n.body = n.body[1:] or [ast.Pass()]
+    return node
+
+
+def _code_key(co):
+    """A code object without line numbers or positions: what runs."""
+    consts = tuple(_code_key(c) if isinstance(c, types.CodeType) else (type(c).__name__, repr(c)) for c in co.co_consts)
+    return (co.co_code, consts, co.co_names, co.co_varnames, co.co_freevars, co.co_cellvars, co.co_flags,
+            co.co_argcount, co.co_posonlyargcount, co.co_kwonlyargcount, co.co_qualname)
+
+
+def _compiled(node):
+    m = ast.Module(body=[_nodoc(node)], type_ignores=[])
+    ast.fix_missing_locations(m)
+    return _code_key(compile(m, "<f>", "exec", dont_inherit=True))
+
+
+def _verdict(old_src, new_src, start):
+    """Independent of ValueRTS's code: does the function starting at `start` in the old source compile differently?"""
+    try:
+        old, new = _defs(old_src), _defs(new_src)
+    except SyntaxError as e:
+        return {"verdict": "unparsable", "detail": str(e)[:200]}
+    if start not in old:
+        return {"verdict": "not a function start", "detail": None}
+    q, k, onode = old[start]
+    cnt_o = sum(1 for v in old.values() if v[0] == q)
+    match = [v for v in new.values() if v[0] == q]
+    if len(match) != cnt_o:
+        return {"qualname": q, "verdict": "differs", "detail": f"defined {cnt_o} times before, {len(match)} after"}
+    nnode = next(v[2] for v in new.values() if v[0] == q and v[1] == k)
+    a_same = ast.dump(_nodoc(onode)) == ast.dump(_nodoc(nnode))
+    try:
+        b_same = _compiled(onode) == _compiled(nnode)
+    except Exception as e:  # noqa: BLE001
+        b_same = None
+    return {"qualname": q, "verdict": "unchanged" if (a_same and b_same is not False) else "differs",
+            "ast_same": a_same, "bytecode_same": b_same,
+            "doc_changed": ast.dump(onode) != ast.dump(nnode)}
+
+
+def _func_diff(old_src, new_src, start, q):
+    try:
+        old, new = _defs(old_src), _defs(new_src)
+        on = old[start][2]
+        nn = next(v[2] for v in new.values() if v[0] == q)
+        a = old_src.splitlines()[start - 1:on.end_lineno]
+        ns = min([dd.lineno for dd in nn.decorator_list] + [nn.lineno])
+        b = new_src.splitlines()[ns - 1:nn.end_lineno]
+        return "\n".join(difflib.unified_diff(a, b, "old", "new", lineterm="", n=1))
+    except Exception as e:  # noqa: BLE001
+        return f"(no diff: {e})"
+
+
+def classify_one(project, cid, sc, row, stored, full=False):
     import pipeline as PL
     import b1
     from dc_engine import impact as I
@@ -289,7 +380,8 @@ def classify_one(project, cid, sc, row, stored):
            "doc_format_only_funcs": len(docfmt), "ref": len(ref),
            "stored_skipped_func": (SA._entry({"row": row}, sc, "proviso") or {}).get("skipped_func"),
            "failing": len(failing), "failing_in_ref": len(failing & set(ref))}
-    for tool in ("proviso", "testmon"):
+    srcs = {f: (_git(clone, "show", f"{p}:{f}"), _git(clone, "show", f"{cid}:{f}")) for f in old_lines} if full else {}
+    for tool in (("proviso",) if full else ("proviso", "testmon")):
         s = raw.get(tool, "missing")
         if s == "missing":
             out[tool] = {"note": "no stored selection side file entry"}
@@ -321,6 +413,20 @@ def classify_one(project, cid, sc, row, stored):
                 fail_by[k] += 1
         out[tool] = {"skipped": len(skipped), "classes": dict(cls), "failing_skipped": dict(fail_by),
                      "examples": {k: [n for n in skipped if True][:0] for k in cls}}
+        if full:
+            reached = set().union(*[ref[n][0] | ref[n][1] for n in skipped]) if skipped else set()
+            ver = {}
+            for (f, ln) in sorted(reached):
+                v = _verdict(*srcs[f], ln)
+                v["valuerts_doc_or_format_only"] = (f, ln) in docfmt
+                if v["verdict"] != "unchanged" or v["valuerts_doc_or_format_only"] is False:
+                    v["diff"] = _func_diff(*srcs[f], ln, v.get("qualname"))
+                ver[f"{f}:{ln}"] = v
+            diff_f = {k for k, v in ver.items() if v["verdict"] != "unchanged"}
+            t_diff = [n for n in skipped if {f"{f}:{ln}" for f, ln in ref[n][0] | ref[n][1]} & diff_f]
+            out[tool].update({"functions": ver, "tests_all_unchanged": len(skipped) - len(t_diff),
+                              "tests_some_differ": t_diff, "failing_skipped_list": sorted(set(skipped) & failing),
+                              "skipped_list": skipped})
         if tool == "proviso":
             out[tool]["other_examples"] = [n for n in skipped if not (ref[n][0] | ref[n][1]) <= docfmt
                                            and (ref[n][0] - docfmt)][:5]
@@ -519,4 +625,4 @@ def write():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"sample": sample, "e2e": e2e, "safer": safer, "write": write}.get(a[0] if a else "", lambda: sys.exit(__doc__))()
+    {"sample": sample, "e2e": e2e, "safer": safer, "safer-all": safer_all, "write": write}.get(a[0] if a else "", lambda: sys.exit(__doc__))()
