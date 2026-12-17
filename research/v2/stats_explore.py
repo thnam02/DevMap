@@ -37,7 +37,6 @@ RES = SA.RES
 OUT = SA.OUT
 W = SA.W
 SEED = 20261217
-AFFECTED_NOTE = ("selection time substituted (gap run or TOOL_COST) or no v2.5.1 map when the pair was selected")
 
 
 def now():
@@ -102,8 +101,9 @@ def e2e():
             continue
         tc[os.path.basename(f)] = {"where": d.get("where"), "status": d.get("status"), "pair": str(d.get("pair", ""))[:12],
                                    "tmpdir": d.get("tmpdir") or d.get("TMPDIR")}
-    affected = sorted({r["project"] for r in rows if any(("gap run" in f or "TOOL_COST" in f) for f in r["vr_flags"])}
-                      | {r["project"] for r in rows if r["map"].startswith("v2.5 redo")})
+    no_map = sorted({r["project"] for r in rows if r["map"].startswith("v2.5 redo")})
+    substituted = sorted({r["project"] for r in rows if any(("gap run" in f or "TOOL_COST" in f) for f in r["vr_flags"])})
+    affected = sorted(set(no_map) | set(substituted))
 
     def comp(rs):
         if not rs:
@@ -123,15 +123,18 @@ def e2e():
                                "vr_sel_s_median": statistics.median(r["vr_sel_s"] for r in rs),
                                "tm_sel_s_median": statistics.median(r["tm_sel_s"] for r in rs)}
                            for p, rs in sorted(by.items())},
-           "affected": affected,
+           "no_v251_map": no_map, "substituted": substituted, "affected": affected,
+           "without_no_map": comp([r for r in rows if r["project"] not in no_map]),
+           "without_no_map_and_provisional": comp([r for r in rows if r["project"] not in no_map and not r["provisional"]]),
+           "without_substituted": comp([r for r in rows if r["project"] not in substituted]),
            "without_affected": comp([r for r in rows if r["project"] not in affected]),
            "without_provisional": comp([r for r in rows if not r["provisional"]]),
            "without_affected_and_provisional": comp([r for r in rows if r["project"] not in affected and not r["provisional"]]),
            "gap_entries_not_used": {k: v for k, v in gap.items() if v.get("not_used")},
            "toolcost": tc, "provisional_rows": [f"{r['project']} {r['id']}" for r in rows if r["provisional"]]}
     json.dump(res, open(os.path.join(OUT, "explore_e2e.json"), "w"), indent=1, default=str)
-    print(json.dumps({k: res[k] for k in ("n", "overall", "affected", "without_affected", "without_provisional",
-                                          "without_affected_and_provisional")}, indent=1))
+    print(json.dumps({k: res[k] for k in res if k.startswith("without") or k in ("n", "overall", "no_v251_map", "substituted")},
+                     indent=1))
 
 
 # ========================================================================================================= sample
@@ -378,16 +381,22 @@ def write():
           "run (tmpfs).", "",
           f"Projects without a v2.5.1 map when their pairs were selected (selected by v2.5.1 on the pair's v2.5 redo map, "
           f"same recorder): pvlib, pygments, loguru, sqlglot (all pairs), pylint (43 of 50), datasette (25 of 52) "
-          f"(results/b1/MAP_SOURCE_V251.md). Affected projects left out below ({AFFECTED_NOTE}): "
-          f"{', '.join(e['affected'])}.", "",
+          f"(results/b1/MAP_SOURCE_V251.md); here {', '.join(e['no_v251_map'])}. Projects whose ValueRTS selection time "
+          f"is substituted (gap run or TOOL_COST, main slice, because the redo's own time was taken on the side slice): "
+          f"{', '.join(e['substituted'])}.", "",
           "| Set | n | ValueRTS median | testmon median | median difference | VR lower / higher | Wilcoxon p (raw) | "
           "rank-biserial |", "|---|---|---|---|---|---|---|---|"]
     L.append(line("all B1 pairs", e["overall"]))
     for p, v in e["per_project"].items():
         L.append(line(p, v))
-    L.append(line("without the affected projects", e["without_affected"]))
+    L.append(line("without the projects that lacked a v2.5.1 map (" + ", ".join(e["no_v251_map"]) + ")", e["without_no_map"]))
+    L.append(line("  same, and without provisional rows", e["without_no_map_and_provisional"]))
+    L.append(line("without the projects with a substituted selection time (" + ", ".join(e["substituted"]) + ")",
+                  e["without_substituted"]))
+    L.append(line("without either (only " + ", ".join(sorted(set(e["projects"]) - set(e["affected"]))) + ")",
+                  e["without_affected"]))
     L.append(line("without provisional rows", e["without_provisional"]))
-    L.append(line("without both", e["without_affected_and_provisional"]))
+    L.append(line("without either, and without provisional rows", e["without_affected_and_provisional"]))
     L += ["", "Provisional rows (taken on the side slice or beside other timed work): "
           + (", ".join(e["provisional_rows"]) if len(e["provisional_rows"]) <= 60 else f"{len(e['provisional_rows'])} "
              "(listed in results/stats/explore_e2e.json)") + ".", ""]
