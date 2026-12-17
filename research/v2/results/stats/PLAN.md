@@ -1,0 +1,208 @@
+# Statistics plan (fixed before any number is computed)
+
+Written 2026-12-17 (user's request of 2026-12-17), before any of the analyses below was run. Stored data only: no tool
+run, no test run, no row changed. Side slice (CPU 5, idle, MemoryMax 2G), giving way to any fix-round job. The same
+scripts run unchanged on v2.5.1 now, on v2.6.0 after Track E, and again when the NameRTS and testmon reruns land.
+Anything computed that is not listed here is labelled **exploratory**. Section 1 is the request as written; section 2 fixes
+how each item is computed from the stored rows; section 3 lists what cannot be done exactly as written, for the user's
+decision before anything runs.
+
+## 1. The analyses, as written
+
+### PART A. Statistics on the headline comparisons
+
+Comparisons (each on the cases where both tools have a counted row, with that n stated):
+  ValueRTS vs testmon, ValueRTS vs NameRTS, ValueRTS vs EkstaP, ValueRTS vs the traditional rule
+  on B1 (breaking pairs, scenario S), B1b, B3, and held-out (cost only, since there are no misses).
+
+A1. Safety (a case is complete or not, visible rule; original rule beside it):
+  - the 2x2 table of concordant and discordant cases;
+  - McNemar's exact test, two-sided;
+  - each tool's proportion complete with a Wilson 95% interval;
+  - the difference in proportions with a 95% interval from a cluster bootstrap (10,000 resamples, seed 20261217):
+    resample projects for B1, instances for B1b, and SWE-bench instances for B3, because several B3 cases share one
+    instance;
+  - for B3, the same per project.
+
+A2. Cost (share of test time, and end-to-end share where it exists):
+  - median and mean per tool on the paired cases;
+  - Wilcoxon signed-rank test, two-sided;
+  - the median paired difference with a 95% bootstrap interval, using the same clustering as A1;
+  - an effect size: matched-pairs rank-biserial correlation;
+  - counts of cases where ValueRTS is lower, equal, higher;
+  - the same per project, without tests, as a table.
+
+A3. Multiple comparisons: Holm correction over all the tests in A1 and A2 together. Report raw and corrected p-values.
+No test outside the plan is added afterwards; anything extra is labelled exploratory.
+
+A4. Sensitivity, same tests: order-dependent tests excluded; B3 with whole-suite-breaking cases excluded; held-out with
+and without release-merge pairs and with and without fsspec.
+
+### PART B. Traditional test-selection metrics, regenerated
+
+Replace the old 5-project classic.md (keep the old file with a date suffix) with one on the final rows, for every tool
+and every project in B1 and held-out, plus B1b where it applies. State each definition in the header.
+  - Safety violations: changed pairs where a failing test is not selected, out of pairs with a failing test, and out of
+    all changed pairs.
+  - SafeR as NameRTS defines it, and the strict execution-based reference, as in the old file. Say which reference each
+    uses.
+  - Test selection ratio: selected tests over all tests, mean and median per project and overall.
+  - Test time ratio: time of the selected tests over the full suite.
+  - End-to-end time ratio: selection time plus selected-test time over the full run, where measured; say which rows are
+    provisional.
+  - One summary table across projects and one per project.
+Non-breaking pairs are included in the cost metrics. Note which NameRTS rows are one process and which will be replaced
+by the isolation rerun.
+
+### PART C. Setup and teardown time
+
+Check whether the stored rows hold per-test setup and teardown durations as well as the call phase. If yes: recompute
+the share of test time with all three phases for every tool on B1, B1b, held-out and B3, and show it beside the
+call-only figure, with the largest changes listed. If no: say exactly what is stored and what it would take to get them.
+
+Output: results/stats/STATS.md, results/classic.md, results/stats/PHASES.md, the scripts and a JSON of every number.
+
+## 2. How each item is computed (fixed here)
+
+**Rows (v2.5.1).** The counted rows, the last row per id, as the reports count them:
+- B1: for datasette, loguru, pvlib, pygments, pylint, seaborn, sqlglot and sympy, the v2.5.1 redo rows
+  (`b1/<project>/valuerts-v2.5.1/rows.jsonl`). In these rows, ValueRTS is redone at v2.5.1 and the other tools are
+  re-scored on the plain-run universe. For dask, sphinx, sqlalchemy and xarray, the main rows (written by
+  proviso-v2.5.1).
+- B1b: the v2.5.1 redo rows (`b1b/valuerts-v2.5.1/rows.jsonl`), counted instances only.
+- B3: `b3/rows.w*.jsonl`, status ok and `inclusion.included`.
+- Held-out: `heldout/b1/<project>/rows.w*.jsonl` for boto3, fsspec, networkx, packaging, s3transfer and urllib3.
+
+For v2.6.0 the same scripts read the v2.6.0 rows; the selection is a script argument.
+
+**Cases.**
+- B1: breaking pairs, scenario S. A pair is breaking when S has a confirmed failure (`S.failing` non-empty).
+- B1b: scenario R.
+- B3: scenario A.
+- Held-out: every pair, scenario S (cost only).
+- A tool's case counts only where its entry is not an error and is not marked not counted.
+- Each comparison's n is the cases where both tools count.
+
+**Tools.** ValueRTS = `proviso`; testmon = `testmon`; NameRTS = `namerts`; EkstaP = `ekstap`; the traditional rule =
+`traditional`.
+
+**Complete.**
+- Visible rule: `missed_visible` is empty.
+- Original rule (beside): `missed` is empty.
+- Both rules get every A1 statistic. The Holm family (A3) holds the visible-rule tests. The original-rule tests are
+  reported beside them, with their own Holm correction in a separate family.
+
+**McNemar exact.**
+- Two-sided exact binomial test on the discordant pairs b and c: p = min(1, 2 · P(X ≤ min(b, c))), X ~ Bin(b + c, 1/2).
+- p = 1 when b + c = 0.
+
+**Wilson 95%.** The score interval with z = 1.959964.
+
+**Cluster bootstrap.**
+- 10,000 resamples, seed 20261217 (`random.Random(20261217)`), one generator per statistic, reseeded for each.
+- Clusters are drawn with replacement, as many as there are, and all of a drawn cluster's cases are kept.
+- Clusters: B1 by project; B1b by instance; B3 by SWE-bench instance; held-out (A2 only) by project.
+- The interval is the percentile interval (2.5th and 97.5th percentiles).
+
+**Cost.**
+- Share of test time = the tool's `time_share` (selected tests' call-phase time over the universe's).
+- End-to-end share = (selection_s + test_s) / universe_s, as END_TO_END.md defines it, where the row has the selection
+  time.
+- For ValueRTS, the end-to-end share uses the "cold incl. base" variant (the per-base part counted). "Warm" and "cold
+  per change" are given beside it as descriptive figures, without tests.
+
+**Wilcoxon signed-rank (two-sided).**
+- Differences d = ValueRTS − other. Zeros are dropped (Wilcoxon's rule) and tied |d| get average ranks.
+- Exact null distribution when n ≤ 50 and there are no ties. Otherwise the normal approximation with the tie-corrected
+  variance and no continuity correction.
+- These are scipy.stats.wilcoxon's defaults, written out in pure Python (see 3.1).
+
+**Rank-biserial (matched pairs).** r = (W+ − W−) / (W+ + W−), on the same ranks (zeros dropped).
+
+**Median paired difference.** The median of d, with the cluster-bootstrap percentile interval.
+
+**Holm.**
+- One family: every A1 McNemar test (visible rule) and every A2 Wilcoxon test.
+- In A1 that is the four comparisons on each of B1, B1b and B3, plus B3 per project.
+- In A2 that is the four comparisons × {time share, end-to-end share} on each of B1, B1b, B3 and held-out.
+- A test that cannot be computed (n = 0 or no discordant pairs) is reported as "not testable" and left out of the
+  family. The family's size is stated.
+
+**A4 sensitivity** (same tests, reported apart, not in the A3 family, with their own Holm correction):
+- (i) Order-dependent tests excluded: the tests in `results/order_dependent.json` (B1 sphinx 5 pairs, B3 1 case) are
+  removed from the case's failures and from every tool's missed lists. A case left with no failure leaves the safety
+  comparisons.
+- (ii) B3 without whole-suite-breaking cases (definition: see 3.3).
+- (iii) Held-out without release-merge pairs (definition: see 3.4).
+- (iv) Held-out without fsspec.
+- (v) Held-out without both.
+
+**Part B definitions.**
+- Safety violation: a breaking pair-scenario where a confirmed failing test is not selected (visible rule; original
+  rule beside it).
+  - Counted per scenario: S, and F beside it.
+  - Given out of pair-scenarios with a failing test, and out of all changed pair-scenarios.
+- SafeR (NameRTS): the tests that ran a modified function (`skipped_func`: changes skipping such a test, tests skipped,
+  test files skipped).
+- Strict execution-based reference: the tests that executed changed code, import time included (`skipped_exec`), as in
+  the old file.
+- Test selection ratio: `selected` / universe, given as mean and median per project and overall.
+- Test time ratio: `time_share`.
+- End-to-end ratio: as in A2.
+  - A row is provisional where it is marked timing-unusable (`timing_unusable`, `timing_note_beside`, the disk freeze or
+    memory pressure).
+  - For NameRTS, a row is provisional where it is one process.
+- Every pair is included in the cost metrics, the non-breaking ones too.
+- NameRTS rows are marked one process, or isolation rerun queued (nriso_full.sh): B1 the seven projects (and xarray if
+  it fits); B1b seaborn, sphinx and flask; B3 sphinx, seaborn and flask.
+- Held-out NameRTS rows are all one process; their rerun waits for the user.
+
+**Part C.** The stored data is read to answer the question as written. The plugin (`plug/outcomes.py`) and every row's
+universe times are checked.
+
+**Outputs.**
+- Scripts: `research/v2/stats_ab.py` (A and B) and `research/v2/phases.py` (C).
+- JSON: `results/stats/stats.json`, `results/stats/classic.json`, `results/stats/phases.json`.
+- Old classic.md is kept as `results/classic.2026-11-27.md`.
+
+## 3. Not doable exactly as written, or needing a choice (the user decides before anything runs)
+
+**3.1 Statistics library.**
+- No Python environment on the machine has scipy.
+- Installing it into any existing environment is an environment change, and a new venv needs a download.
+- Proposed: the tests above written out in pure Python (exact binomial, exact or normal Wilcoxon), checked against
+  textbook values in a self-test.
+- Alternative: a new, separate venv with scipy, used only for these scripts. That needs a download.
+
+**3.2 Which cases A2 uses on B1.**
+- "Each on the cases where both tools have a counted row" with "on B1 (breaking pairs, scenario S)" reads as A2 on B1
+  using the breaking pairs only: 116 of the 608 pairs.
+- Part B includes non-breaking pairs in cost.
+- Proposed: A2 on B1 as written (breaking pairs, S); every pair (S) beside it as exploratory, without tests.
+
+**3.3 "Whole-suite-breaking" B3 cases.** The rows have no such marker.
+- Proposed definition: the agent's patch makes at least 90% of the universe's tests fail (`A.failing` / universe ≥ 0.9).
+  On the stored rows, 40 of 443 ok cases pass that line.
+- Alternative: a collection error that stops the whole session.
+
+**3.4 Release-merge pairs in held-out.**
+- The rows carry `merge` (true: boto3 48 of 50, s3transfer 34 of 50; others 0).
+- The commit subject is stored only for boto3 and networkx (`heldout/commit_changes.json`).
+- Proposed: a pair is a release merge when `merge` is true and its commit subject (read with `git log` in the project's
+  clone, read only) names a release branch or tag.
+- Alternative: every `merge: true` pair.
+
+**3.5 Held-out clustering in A2.** A1 names no held-out clustering. Proposed: by project (6 clusters), as for B1.
+
+**3.6 Few clusters.**
+- B1 has 12 projects, and held-out has 6.
+- A percentile cluster bootstrap with 6 to 12 clusters gives intervals that tend to be too narrow. This is stated beside
+  each such interval.
+- The computation is as written.
+
+**3.7 Part C.**
+- The stored rows do not hold set-up or teardown durations. `plug/outcomes.py` keeps the call phase per test, and adds a
+  set-up or teardown duration only when that phase fails.
+- So the "if no" branch applies, and PHASES.md says what is stored and what it would take to get them.
+- Getting them needs test runs (the plain runs again with the plugin recording all three phases), which this task
+  excludes.
