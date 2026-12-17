@@ -6,13 +6,15 @@
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
-Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 7. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
+Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 19. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **Suite limit** (seconds per suite run; rows written before the field existed ran at 1800 s): mwaskom__seaborn 1800 s; pallets__flask 1800 s; pydata__xarray 1800 s; pylint-dev__pylint 1800 s; pytest-dev__pytest 1800 s; sphinx-doc__sphinx 1800 s; sympy__sympy 3600 s.
 
-**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 0 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors.
+**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 12 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors.
 
 **sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests left out, of those collected, at the first instance of each version (results/b3/measure_sympy/noslow_check.json): 1.8 158 of 10,132; 1.9 182 of 10,540; 1.10 180 of 10,651; 1.11 181 of 10,820; 1.12 188 of 11,061; 1.13 193 of 11,165.
+
+**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its numbers), so each is run again after B1b ends, both rows kept. Their other tools' selections are counted as stored; their timings are in no time figure (Median % time).
 
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
@@ -78,9 +80,11 @@ Beside it: every instance that ran (10, included or not; the inclusion rule not 
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
-## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35
+## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 excluded with no tool results, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+Excluded with no tool results: `pydata__xarray-7179` (the fixed version's suite run hit the time limit; suite limit 1800 s). Its row stays in the data; no tool was scored on it.
 
 Main table: the 37 included instances.
 
@@ -218,6 +222,42 @@ Beside it: every instance that ran (85, included or not; the inclusion rule not 
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
+## sympy__sympy: 12 bugs counted (0 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 12
+
+Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
+
+Suite limit 3600 s; a fixed-order subset of 25 of 85 sampled instances (above).
+
+Main table: the 12 included instances.
+
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 11 / 12 | 0/11 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 9.0 | 3.0 |
+| proviso | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 1.0 |
+| run_all | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 0 / 12 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| testmon | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.1 |
+| traditional | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.9 | 1.3 |
+
+*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
+
+ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
+
+Beside it: every instance that ran (12, included or not; the inclusion rule not applied).
+
+| Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
+|---|---|---|---|---|---|---|---|---|
+| ekstap (provisional) | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 11 / 12 | 0/11 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 9.0 | 3.0 |
+| proviso | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 1.0 |
+| run_all | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 0 / 12 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| testmon | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.1 |
+| traditional | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.9 | 1.3 |
+
+*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
+
 ## Inclusion rule per environment
 
 Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at base; B = universe under 5 s. "A only" / "B only": excluded by that criterion alone (the other one passes); "A and B": both fail; "A (any)" / "B (any)": excluded by that criterion whatever the other. Share failing at base = tests failing at base / tests at base, per instance.
@@ -261,13 +301,17 @@ Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at
 | sphinx-doc__sphinx | 6.2 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.2% / 0.2% / 0.4% | 0 |
 | sphinx-doc__sphinx | 7.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% / 0.3% / 0.3% | 0 |
 | sphinx-doc__sphinx | 7.2 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.2% / 0.3% | 0 |
-| **all** | | **271** | **160** | **101** | **0** | **10** | **111** | **10** | **111** | | **81** |
+| sympy__sympy | 1.10 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sympy__sympy | 1.11 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sympy__sympy | 1.12 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% / 0.0% / 0.0% | 0 |
+| sympy__sympy | 1.8 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5% / 0.5% / 0.5% | 0 |
+| **all** | | **283** | **172** | **101** | **0** | **10** | **111** | **10** | **111** | | **81** |
 
 ## Environment check: one dependencies-only hash per SWE environment
 
 `env_deps.hash`: the environment's packages without the project under test (whose own editable install changes per instance, and with it `env.hash`).
 
-37 of 37 environments with rows have a single dependencies-only hash.
+41 of 41 environments with rows have a single dependencies-only hash.
 
 
 ## Adjustments made for other tools
