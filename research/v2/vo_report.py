@@ -48,6 +48,34 @@ SUPERSEDED = (
     "map, and the others record a new map with v2.5.1.")
 
 
+def _freeze_ids():
+    """(user, 2026-12-17) B1b instances in flight during the disk freeze of 2026-12-16 (results/disk_freeze_20261216.json):
+    their timings are in no time figure (median % time, end-to-end)."""
+    try:
+        return set(json.load(open(os.path.join(RES, "disk_freeze_20261216.json")))["b1b_sympy_v251_in_flight"])
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+FREEZE_IDS = _freeze_ids()
+
+
+def _b1b_inclusion():
+    """(user, 2026-12-17, audit A4) {instance: (included, why)} by b1b.py's inclusion rule, from the stored B1b rows (their
+    `inclusion` field, else the rule applied to the row); a row with no tool results (suite timeout) is not counted."""
+    import b1b as B
+    out = {}
+    for r in B.rows().values():
+        r = B.counted(r)
+        inc = r.get("inclusion") or B.inclusion(r)
+        if inc["included"] and r.get("status") == "ok" and "tools" not in (r.get("R") or {}):
+            why = ("the fixed version's suite run hit the time limit (no tool results)" if (r.get("R") or {}).get("timeout")
+                   else "no tool results")
+            inc = {"included": False, "why": why}
+        out[r["id"]] = (inc["included"], inc["why"] or "")
+    return out
+
+
 def _rows(paths, fmt=None, skip=()):
     out = {}
     for p in paths:
@@ -75,9 +103,14 @@ def _v232_key(r, tools):
 def _stats(entries):
     """entries: [(tool entry, universe size[, (kind, project, pair)])] -> dict of the report's numbers. pairs_missed_wo /
     tests_missed_wo: the same with the pair's order-dependent failing tests left out (orderdep.py)."""
-    ok = [(x[0], x[1], x[2] if len(x) > 2 else None) for x in entries if x[0] and "error" not in x[0] and x[1]]
+    # (user, 2026-12-17, audit A1) a tool whose own run did not run (`did_not_run`) is left out of that tool's numbers,
+    # as in every other report (b1b.py, b3.py, visible.py); it was counted here before
+    ok = [(x[0], x[1], x[2] if len(x) > 2 else None) for x in entries
+          if x[0] and "error" not in x[0] and not x[0].get("did_not_run") and x[1]]
     if not ok:
         return None
+    # (user, 2026-12-17) timings of rows the disk freeze of 2026-12-16 ran through are in no time figure
+    tok = [(e, u, k) for e, u, k in ok if not (k and k[2] in FREEZE_IDS)]
     try:
         import orderdep as OD
         wo = [OD.missed_wo(*k, e.get("missed")) if k else (e.get("missed") or []) for e, _, k in ok]
@@ -96,7 +129,7 @@ def _stats(entries):
             "pairs_vis_wo": sum(1 for m in vwo if m), "tests_vis_wo": sum(len(m) for m in vwo),
             "vis_pending": sum(1 for e, _, _ in ok if "missed_visible" not in e),
             "pct_tests": statistics.median(100 * e["selected"] / u for e, u, _ in ok),
-            "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _, _ in ok),
+            "pct_time": statistics.median(100 * e.get("time_share", 0) for e, _, _ in tok) if tok else float("nan"),
             "full": sum(1 for e, u, _ in ok if e.get("full") or e["selected"] >= u)}
 
 
@@ -148,7 +181,7 @@ def _e2e(pairs):
     if E2E is None:
         return " - |"
     return " " + E2E.cell([E2E.ratio(r, sc, t, st, PROJ, redo=bool(r.get("valuerts_only")))
-                          for r, sc, t, st in pairs]) + " |"
+                          for r, sc, t, st in pairs if r["id"] not in FREEZE_IDS]) + " |"
 
 
 def section(title, stored, new, scs, native=False, key=None):
@@ -225,7 +258,10 @@ def main():
          "2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are "
          "read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite "
          "counts scenario-pairs that select every test.", "",
-         E2E.CELL_NOTE if E2E else "End-to-end %: research/v2/end_to_end.py not found.", "", SUPERSEDED, ""]
+         E2E.CELL_NOTE if E2E else "End-to-end %: research/v2/end_to_end.py not found.", "", SUPERSEDED, "",
+         "**Not-run entries** (from 2026-12-17, audit A1): a tool whose own run did not run (`did_not_run` on its entry: "
+         "NameRTS's run interrupted at collection) is left out of that tool's numbers, never counted as a miss, as in "
+         "every other report; this file counted those entries before.", ""]
     allm = []
     for p in B1_ORDER:
         d = os.path.join(RES, "b1", p)
@@ -240,12 +276,30 @@ def main():
             L += section(f"B1 {p} (run in full on v2.5.1)", {}, native, ("S", "F"), native=True, key=p)
             allm += [("b1 " + p, *m) for m in _misses(native, ("S", "F"), lambda r, t: "proviso")]
     files = sorted(glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl")))
-    stored = _rows(files, skip=("/2.5", "/2.5.1"))
-    stored = {k: v for k, v in stored.items() if "tools" in (v.get("R") or {})}
-    new = _rows([os.path.join(RES, "b1b", f"valuerts-{TAG}", "rows.jsonl")])
+    # (user, 2026-12-17, audit A4) B1b counts the instances b1b.py's inclusion rule keeps, as results/b1b/report.md does
+    inc = _b1b_inclusion()
+    keep = lambda d: {k: v for k, v in d.items() if inc.get(k, (False, ""))[0]}
+    stored_all = {k: v for k, v in _rows(files, skip=("/2.5", "/2.5.1")).items() if "tools" in (v.get("R") or {})}
+    new_all = _rows([os.path.join(RES, "b1b", f"valuerts-{TAG}", "rows.jsonl")])
+    native_all = _rows(files, "/2.5.1")
+    stored, new, native = keep(stored_all), keep(new_all), keep(native_all)
+    nt = sorted(k for k, (i, w) in inc.items() if not i and w.startswith("the fixed version's suite run"))
+    fz = sorted(FREEZE_IDS & set(native))
+    L += ["## B1b: which instances are counted", "",
+          f"**Counted: the instances the inclusion rule keeps** (b1b.py `inclusion`: at most 10% of tests failing at base and "
+          f"a universe of at least 5 s; the same rule and the same set as results/b1b/report.md). Of {len(inc)} B1b rows "
+          f"(status ok or not), {sum(1 for i, _ in inc.values() if i)} are included. The ValueRTS-only redo: "
+          f"{len(new)} counted of {len(new_all)} redo rows; run in full on v2.5.1: {len(native)} counted of "
+          f"{len(native_all)}. Not counted though they ran: excluded by the rule, and "
+          + (f"{len(nt)} with no tool results because the fixed version's suite run hit the time limit ("
+             + ", ".join(nt) + ")" if nt else "none with no tool results") + ". Before 2026-12-17 this file counted every "
+          "redo row, the inclusion rule not applied.", ""]
+    if fz:
+        L += [f"**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): {', '.join(fz)} ran through the freeze; a "
+              "tool of each hit its time limit inside it, so each is run again after B1b ends, both rows kept. Their "
+              "selections are counted as stored; their timings are in no time figure (median % time, end-to-end).", ""]
     L += section("B1b (all repositories)", stored, new, ("R",), key="b1b")
     allm += [("b1b", *m) for m in _misses(new, ("R",), lambda r, t: "proviso")]
-    native = _rows(files, "/2.5.1")
     if native:
         L += section("B1b (run in full on v2.5.1)", {}, native, ("R",), native=True)
         allm += [("b1b", *m) for m in _misses(native, ("R",), lambda r, t: "proviso")]
