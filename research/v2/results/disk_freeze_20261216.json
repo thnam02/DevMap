@@ -1,0 +1,48 @@
+{
+ "what": "drive C: (holds WSL's ext4.vhdx) ran out of space; cdisk_watch.sh (rules of 2026-12-11) froze running units",
+ "window": [
+  "2026-12-16T20:35:27Z",
+  "2026-12-17T02:24:48Z"
+ ],
+ "frozen_units": [
+  "b1b-v251.service",
+  "nrisok-dask.service",
+  "v26eval-select-b1-sphinx.service"
+ ],
+ "holds": {
+  "side.hold and b3.pause (under 4 GB)": [
+   "2026-12-16T20:11:47Z",
+   "2026-12-17T02:24:48Z"
+  ]
+ },
+ "cause": "B1b sympy writes a ~1.6 GB NameBDP_trees log per instance; ext4 wrote to blocks the vhdx had never used, so the vhdx grew on C:",
+ "ended_by": "the user's deletion of C:\\Riot Games\\VALORANT (33.1 GB), 2026-12-17 ~02:23Z; the guard thawed at 4 GB",
+ "rule": "user, 2026-12-17: an in-flight B1b sympy instance whose tool hit a time limit or failed during the window is run again after B1b ends, both rows kept; if all its tools finished normally its selections are kept and its timings are not used in any time figure. Any other job's timing measurement or time-limit failure overlapping the window is run again.",
+ "b1b_sympy_v251_in_flight": {
+  "sympy__sympy-20428": {
+   "worker": 0,
+   "started": "2026-12-16T18:28Z",
+   "decision": null
+  },
+  "sympy__sympy-23117": {
+   "worker": 1,
+   "started": "2026-12-16T17:40Z",
+   "decision": null
+  },
+  "sympy__sympy-24152": {
+   "worker": 2,
+   "started": "2026-12-16T17:35Z",
+   "decision": null
+  }
+ },
+ "other_jobs": {
+  "Track C v26eval select b1 sphinx": "no overlap: pair 33 (6083b5a550) finished 20:13:46Z; pair 34 (fdf5411c1c) waited at the side gate (side.hold from 20:11:47Z) and started 02:25:16Z; its record's 'at' says so. Nothing rerun.",
+  "held-out NameRTS dask (nrisok-dask, registry-keyword rerun)": "overlap: pair 28, 267272a71604 (rank 37), NameRTS init started 20:33:14Z, was frozen at 20:35:27Z and timed out (1440 s) at 02:24:48Z. A time-limit failure: run again by lanes/nriso_dask_freeze_rerun.sh after nriso_main.sh's dask step, error record kept. Pair 27 finished 20:33:14Z, before the window.",
+  "flaky-test rerun (v26flaky2)": "no overlap: 2026-12-16T17:21:14Z to 17:44:59Z.",
+  "flaky-test first run (v26flaky)": "no overlap: 13:52:33Z to 14:08:37Z.",
+  "miss_causes.py runs (mc-*, 20:20Z, 22:14Z, 00:07Z)": "read failure messages and logs; no timing, no time limit; none was running at a freeze reading.",
+  "nrlog-compress b3-sympy passes (every ~28 min)": "frees space; never frozen by design; no measurement.",
+  "monitors (recwatch, memmon, loadmon, mempressure, misswatch, heartbeat, progress)": "not measurements.",
+  "B3, held-out lanes, Track C main slice, ablation": "not running in the window."
+ }
+}
