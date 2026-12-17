@@ -233,6 +233,9 @@ def write(preliminary=False, without=()):
             on = [r[3][c]["score"] for r in rs]
             comp = sum(1 for o, n in zip(off, on) if o["missed_visible"] and not n["missed_visible"])
             brk = [(r[0], r[1][:12], r[2]) for r, o, n in zip(rs, off, on) if not o["missed_visible"] and n["missed_visible"]]
+            # (user, 2026-12-17) the benefit side: which cases each configuration completes
+            done_ = [(r[0], r[1][:12] if b == "b1" else r[1], r[2]) for r, o, n in zip(rs, off, on)
+                     if o["missed_visible"] and not n["missed_visible"]]
             same = sum(1 for r in rs if r[3][c].get("raw") == r[3]["off"].get("raw"))
             tb, ta = [o["time_share"] for o in off], [n["time_share"] for n in on]
             per = {}
@@ -241,9 +244,11 @@ def write(preliminary=False, without=()):
                 per[p] = {"rows": len(ix), "before": statistics.mean(tb[k] for k in ix),
                           "after": statistics.mean(ta[k] for k in ix),
                           "completed": sum(1 for k in ix if off[k]["missed_visible"] and not on[k]["missed_visible"]),
+                          "made_incomplete": sum(1 for k in ix if not off[k]["missed_visible"] and on[k]["missed_visible"]),
                           "incomplete_before": sum(1 for k in ix if off[k]["missed_visible"])}
             row[b] = {"rows": len(rs), "incomplete_before": sum(1 for o in off if o["missed_visible"]),
                       "completed": comp, "made_incomplete": len(brk), "made_incomplete_cases": brk[:30],
+                      "completed_cases": done_,
                       "same_selection": same, "mean_before": statistics.mean(tb), "mean_after": statistics.mean(ta),
                       "median_before": statistics.median(tb), "median_after": statistics.median(ta), "per_project": per}
         table[c] = row
@@ -347,6 +352,39 @@ def write(preliminary=False, without=()):
            for x in v["made_incomplete_cases"]]
     if brk:
         L += ["", "## Cases made incomplete", ""] + [f"- {c}, {b}: {p} {i} {s}" for c, b, (p, i, s) in brk]
+    # ---------------------------------------------------------------- benefit side (user, 2026-12-17)
+    L += ["", "## Benefit side: cases completed and made incomplete, per configuration", "",
+          "A case is incomplete when the visible rule finds a confirmed failure missed. Completed: incomplete with off, "
+          "complete with the configuration. Made incomplete: complete with off, incomplete with the configuration. "
+          "Over the parts measured so far.", "",
+          "| Configuration | B1 completed / made incomplete (incomplete with off) | B1b | B3 |", "|---|---|---|---|"]
+    for c in FIX_ROWS:
+        L.append(f"| {c} | " + " | ".join(
+            (f"{v['completed']} / {v['made_incomplete']} ({v['incomplete_before']} of {v['rows']})"
+             if (v := table[c].get(b)) else "not measured") for b in ("b1", "b1b", "b3")) + " |")
+    L += ["", "Case ids:", ""]
+    for c in FIX_ROWS:
+        for b in ("b1", "b1b", "b3"):
+            v = table[c].get(b)
+            if not v:
+                continue
+            if v["completed_cases"]:
+                L.append(f"- {c}, {b.upper()} completed: " + ", ".join(f"{p} {i} {s}" for p, i, s in v["completed_cases"]))
+            if v["made_incomplete_cases"]:
+                L.append(f"- {c}, {b.upper()} made incomplete: " + ", ".join(f"{p} {i} {s}" for p, i, s in v["made_incomplete_cases"]))
+    if not any(table[c].get(b, {}).get("completed_cases") or table[c].get(b, {}).get("made_incomplete_cases")
+               for c in FIX_ROWS for b in ("b1", "b1b", "b3")):
+        L.append("- none")
+    L += ["", "By project (completed / made incomplete; incomplete with off in brackets):", "",
+          "| Bench | Project | " + " | ".join(FIX_ROWS) + " |", "|---|---|" + "---|" * len(FIX_ROWS)]
+    for b in ("b1", "b1b", "b3"):
+        projs_b = sorted({p for c in FIX_ROWS for p in ((table[c].get(b) or {}).get("per_project") or {})})
+        for p in projs_b:
+            cells = []
+            for c in FIX_ROWS:
+                v = ((table[c].get(b) or {}).get("per_project") or {}).get(p)
+                cells.append("–" if not v else f"{v['completed']} / {v['made_incomplete']} ({v['incomplete_before']})")
+            L.append(f"| {b.upper()} | {p} | " + " | ".join(cells) + " |")
     # ---------------------------------------------------------------- F3's skipped dunders
     skipped = collections.defaultdict(set)
     compared = collections.Counter()
