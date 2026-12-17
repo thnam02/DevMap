@@ -224,6 +224,16 @@ def _load_reduced(path, funcs):
     del text
     return tests, fx
 
+def _under(n, sel):
+    if n in sel:
+        return True
+    b = n.split("[", 1)[0]
+    if b in sel:
+        return True
+    parts = b.split("::")
+    return any("::".join(parts[:i]) in sel for i in range(1, len(parts)))
+
+
 def classify_one(project, cid, sc, row, stored):
     import pipeline as PL
     import b1
@@ -287,7 +297,8 @@ def classify_one(project, cid, sc, row, stored):
             out[tool] = {"note": "full suite", "skipped": 0}
             continue
         sel = {_norm(n) for n in s} | {_norm(n) for n in (raw.get("testmon_always_added") or []) if tool == "testmon"}
-        skipped = sorted(set(ref) - sel)
+        # a side-file entry may name a file, a class or a parametrised test's base id: it selects every test under it
+        skipped = sorted(n for n in ref if not _under(n, sel))
         cls = collections.Counter()
         fail_by = collections.Counter()
         tm = _testmon_view(d, clone, p, cid, old_lines) if tool == "testmon" else None
