@@ -724,3 +724,7 @@ The second window waits at most 45 min for this, then is thawed.
   before B1b sympy ended, not after as the night-watch order lists it: the script (set up 12-17) waits only for its
   own gate (MemAvailable >= 18 GB, no main-slice window, main_rerun.lock), which memory met while B1b sympy and
   Track C's B3 sympy ran. Nothing was stopped or changed for it; noted for the user.
+- 21:45Z **dask keyword apply done** (tmux nrkwapply, on its own gate after the dask freeze rerun): NameRTS's dask
+  entries with its registry keyword `register` (rows.w1/w2 8cda1b0d, 9e25b5e3; old rows in superseded.jsonl e609f2ad;
+  before/after ad06eb04). dask: 98 -> 100 scenarios measured, missed_visible 0 -> 0, time share mean 0.567 -> 0.624;
+  all B1: missed_visible 27 -> 27. Ran before b3tm (which waits for Track C's end), per the queues' own gates.
