@@ -191,6 +191,72 @@ class Score:
                 "missed_visible_equal": sorted(sc["missed_visible"]) == sorted(st.get("missed_visible") or [])}
 
 
+class MemPeak:
+    """(user, 2026-12-17) Opt-in with V26_MEMPEAK=1: the peak memory of each configuration's selection step.
+    cgroup_peak_mb: the unit's cgroup memory.peak, reset at the start of the step through this process's own file
+    descriptor (kernel 6.12 or later), so it is exact for the step and counts what MemoryMax counts (page cache
+    included); rss_tree_mb: the summed RSS of this process and its descendants, sampled every 0.2 s (shared pages
+    counted in each process). Off (no variable) it records nothing and starts no thread."""
+
+    def __init__(self):
+        self.on = os.environ.get("V26_MEMPEAK") == "1"
+        self.fd = None
+        if self.on:
+            try:
+                cg = open("/proc/self/cgroup").read().strip().split("::", 1)[1]
+                self.fd = open(f"/sys/fs/cgroup{cg}/memory.peak", "r+")
+            except (OSError, IndexError):
+                self.fd = None
+
+    @staticmethod
+    def _tree_rss():
+        page, tot, todo, seen = os.sysconf("SC_PAGE_SIZE"), 0, [os.getpid()], set()
+        while todo:
+            p = todo.pop()
+            if p in seen:
+                continue
+            seen.add(p)
+            try:
+                tot += int(open(f"/proc/{p}/statm").read().split()[1]) * page
+                for t in os.listdir(f"/proc/{p}/task"):
+                    todo += [int(c) for c in open(f"/proc/{p}/task/{t}/children").read().split()]
+            except (OSError, ValueError):
+                pass
+        return tot
+
+    def start(self):
+        if not self.on:
+            return
+        import threading
+        if self.fd:
+            self.fd.seek(0)
+            self.fd.write("reset\n")
+            self.fd.flush()
+        self.rss = self._tree_rss()
+        self.ev = threading.Event()
+
+        def loop():
+            while not self.ev.wait(0.2):
+                self.rss = max(self.rss, self._tree_rss())
+        self.t = threading.Thread(target=loop, daemon=True)
+        self.t.start()
+
+    def stop(self, label=""):
+        if not self.on:
+            return None
+        self.ev.set()
+        self.t.join()
+        out = {"rss_tree_mb": round(max(self.rss, self._tree_rss()) / 1048576, 1), "sample_s": 0.2}
+        if self.fd:
+            self.fd.seek(0)
+            out["cgroup_peak_mb"] = round(int(self.fd.read().strip()) / 1048576, 1)
+        print(time.strftime("%H:%M:%S"), "mem", label, out, flush=True)
+        return out
+
+
+MEM = None
+
+
 def stored_raw(rel):
     import pipeline as PL
     x = jl(os.path.join(PL.BASE_WORK, rel or "-"))
@@ -201,10 +267,16 @@ def select_all(tree, map_path, caches, python, score_of):
     """{config: {raw, n_raw, reason, secs, score, ...}} for one changed tree. score_of(cov) -> Score."""
     import pipeline as PL
     from dc_engine import impact as I
+    global MEM
+    if MEM is None:
+        MEM = MemPeak()
     out = {}
+    MEM.start()
     cov = PL.jload(map_path)
+    map_mem = MEM.stop("map load")
     score = score_of(cov)
     for name, fx in CONFIGS:
+        MEM.start()   # the step: F6's own map load, then the selection
         if name == "F6":
             del cov   # the plain map out of memory before the compact one is read
             with fixes("F6"):
@@ -218,14 +290,22 @@ def select_all(tree, map_path, caches, python, score_of):
                 sel, why = I.selection(tree, cov, python)
             except Exception as e:  # noqa: BLE001
                 out[name] = {"error": repr(e)[:300]}
+                m = MEM.stop(name)
+                if m:
+                    out[name]["mem"] = m
                 continue
             secs = round(time.time() - t, 2)
+        mem = MEM.stop(name)
         keys = why.get("import_state_changed") or []
         rec = {"raw": None if sel is None else sorted(sel), "n_raw": None if sel is None else len(sel),
                "reason": why.get("reason"), "secs": secs,
                "dunder_keys": [k for k in keys if re.search(r":__\w+__$", k)][:50]}
         if name == "F6":
             rec["load_s"] = load_s
+        if mem:
+            rec["mem"] = mem
+            if name == "off":
+                rec["mem"]["map_load"] = map_mem   # the plain map, read once before the configurations
         rec["score"] = score(rec["raw"])
         if name == "off":
             rec["check"] = score.check(rec["raw"], rec["score"])
