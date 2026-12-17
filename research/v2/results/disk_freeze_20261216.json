@@ -32,7 +32,7 @@
   "sympy__sympy-24152": {
    "worker": 2,
    "started": "2026-12-16T17:35Z",
-   "decision": null
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T02:52:48Z, rows.w2.jsonl) has ekstap TimeoutExpired on EkstaP's init. EkstaP's set-up began after nr-cache was last written (20:31:45Z), was frozen at 20:35:27Z and timed out after the thaw; ekstap_init_s is null; secs 33305.4 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
   }
  },
  "other_jobs": {
