@@ -1,0 +1,1 @@
+{"at": "2026-12-17T19:02:57Z", "targets": {"proviso": "pydata__xarray-4879", "testmon": "pydata__xarray-7105", "namerts": "sphinx-doc__sphinx-10353"}, "status": ["ok", "ok", "ok"], "c_free_before": 35552952320, "c_free_after": 35552452608, "c_lost": 499712, "vhdx_before": 381354508288, "vhdx_after": 381354508288}
