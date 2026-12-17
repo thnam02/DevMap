@@ -20,7 +20,12 @@ restated below from the harness's documentation and applied to the stored raw da
              (else the tmfl re-run's file list); other tools: any raw id of that file; raw None: the full suite (seen);
              no raw for the tool: as scored. B3 session-level collection failures: complete when the tool selected at
              least one test, or its own run crashed on the error ("no collection output").
+             The B3 report scores a session-level case the same way under both rules (b3/report.md, session_visible).
   verdict    complete = no missed failing test (visible rule main, original beside).
+  re-runs    a tool entry replaced by a later re-run (EkstaP/NameRTS `rerun`, testmon `adjustment`, b1_tool_rerun.py
+             `mode`, TDAD rescore_status "rerun ...") is re-scored from its own stored selection (`selection_raw`) when it
+             has one; otherwise it is not re-scored (its selection is not stored; the side file holds the earlier run's).
+  missing    a scenario's stored `new_map_missing` (the ValueRTS-only redo: the new map is not kept) when present.
 
   python3 research/v2/audit_rescore.py [OUT_JSON]   (default results/audit/part3.json)
 """
@@ -273,6 +278,19 @@ class Tally:
         self.c[(bench, tool, "not re-scored: " + why)] += n
 
 
+def rerun_marker(t, e, rs):
+    if isinstance(e, dict):
+        if "rerun" in e:
+            return f"{t} re-run: " + str((e["rerun"] or {}).get("option", ""))[:40] if isinstance(e["rerun"], dict) else f"{t} re-run"
+        if "adjustment" in e:
+            return f"{t} re-run with an adjusted setting"
+        if "mode" in e:
+            return f"{t} re-run in another mode (b1_tool_rerun.py)"
+    if str(rs.get(t, "")).startswith("rerun"):
+        return "rescore_status: " + str(rs[t])[:50]
+    return None
+
+
 def stored_counted(e):
     return isinstance(e, dict) and not e.get("error") and not e.get("did_not_run")
 
@@ -293,6 +311,8 @@ def rescore(T, bench, key, row, sc_name, sc, raw_ref_dir, edited, tmfl_key, sess
             T.skip(bench, t, "selection side file missing or unreadable")
         return
     U, missing, how = universe(row, os.path.dirname(sel_path), inst_dir)
+    if U is not None and isinstance(sc.get("new_map_missing"), list):
+        missing = set(sc["new_map_missing"])
     if U is None:
         for t in tools:
             T.skip(bench, t, how)
@@ -307,6 +327,18 @@ def rescore(T, bench, key, row, sc_name, sc, raw_ref_dir, edited, tmfl_key, sess
         if str(rs.get(t, "")).startswith("not re-scored"):
             T.skip(bench, t, "stored numbers kept from the earlier scoring (rescore_status: not re-scored)")
             continue
+        mark = rerun_marker(t, e, rs)
+        raw_t = raw
+        if isinstance(e, dict) and isinstance(e.get("selection_raw"), list):
+            raw_t = {**raw, t: e["selection_raw"]}
+        elif mark:
+            T.skip(bench, t, "entry from a later re-run whose selection is not stored (" + mark + ")")
+            s0 = selected_set(t, raw, U, missing, edited)
+            if s0 is not None:
+                T.notes[(bench, t, "re-run entry: verdict against the earlier side file "
+                         + ("agrees" if (not missed_of(truth, s0)) == (not (e or {}).get("missed")) else "differs"))] += 1
+            continue
+        raw = raw_t
         s = selected_set(t, raw, U, missing, edited)
         if s is None:
             T.skip(bench, t, "tool not in the side file")
@@ -329,7 +361,7 @@ def rescore(T, bench, key, row, sc_name, sc, raw_ref_dir, edited, tmfl_key, sess
                 vis_stored = not e["missed_visible"]
             else:
                 vis_stored = orig_stored if not session else bool(b3sum[t].get("all_broken_selected"))
-            orig_mine, vis_mine = not m, not mv
+            orig_mine, vis_mine = (not mv if session else not m), not mv
         else:
             orig_stored, vis_stored = not st_m, not st_mv
             orig_mine, vis_mine = not m, not mv
