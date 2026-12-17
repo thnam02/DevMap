@@ -1,0 +1,8151 @@
+{
+ "how": "audit_report_diff.py (4061293c). before = the kept copy (<report>.<date>.md); old_code = the old generators (vo_report.py, b1b.py, visible.py at b61b699a) run on the current rows in a worktree of eval-pc at 303ddb55; after = the regenerated report. stale = before vs old_code (rows changed after the report was written); fix = old_code vs after (the generator fixes A1-A4); all = before vs after.",
+ "stale": [
+  {
+   "old": "results/b1/report.2026-12-15.md",
+   "new": "/home/thnam/audit-wt/old/research/v2/results/b1/report.md",
+   "changed_cells": [
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "52"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Breaking pairs with a missed failure",
+     "before": "0/4",
+     "after": "0/5"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Failing tests missed",
+     "before": "0/16",
+     "after": "0/19"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "36/37",
+     "after": "50/52"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "0",
+     "after": "0.0"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Mean TestR",
+     "before": "8.0",
+     "after": "7.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.3 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "51 (+1 tool did not run)"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Breaking pairs with a missed failure",
+     "before": "1/4",
+     "after": "1/5"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Failing tests missed",
+     "before": "13/16",
+     "after": "13/19"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "16/37",
+     "after": "22/51"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "10204",
+     "after": "9896"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Median % tests",
+     "before": "6.5",
+     "after": "6.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Median % time",
+     "before": "0.4",
+     "after": "0.7"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Mean TestR",
+     "before": "78.9",
+     "after": "78.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "2.7 / 35.3*, 5 > 100%",
+     "after": "3.3 / 37.4*, 5 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "52"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "36/37",
+     "after": "50/52"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "0",
+     "after": "0.0"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Mean TestR",
+     "before": "8.0",
+     "after": "7.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.4 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "51 (+1 tool did not run)"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "16/37",
+     "after": "23/51"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "10204",
+     "after": "9896"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Median % tests",
+     "before": "6.5",
+     "after": "6.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Mean TestR",
+     "before": "77.9",
+     "after": "77.6"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "3.2 / 35.8*, 5 > 100%",
+     "after": "4.0 / 37.7*, 5 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Overhead (seconds, median over ok pairs)",
+     "row": "1256.1",
+     "column": "NameRTS init",
+     "before": "1439.5",
+     "after": "1308.8"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [],
+   "text_only_before": [],
+   "text_only_after": []
+  },
+  {
+   "old": "results/b1/VALUERTS_V25.2026-12-16.md",
+   "new": "/home/thnam/audit-wt/old/research/v2/results/b1/VALUERTS_V25.md",
+   "changed_cells": [
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Pairs with a miss / tests missed",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Same, order-dependent tests excluded",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Visible rule",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Visible, order-dependent excluded",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % tests",
+     "before": "2.7",
+     "after": "6.1"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % time",
+     "before": "0.2",
+     "after": "0.9"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "End-to-end %",
+     "before": "2.7 / 35.3*, 5 > 100%",
+     "after": "3.3 / 37.4*, 5 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | EkstaP",
+     "column": "End-to-end %",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.3 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Median % tests",
+     "before": "3.9",
+     "after": "6.4"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Median % time",
+     "before": "0.5",
+     "after": "1.7"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "End-to-end %",
+     "before": "3.2 / 35.8*, 5 > 100%",
+     "after": "4.0 / 37.7*, 5 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | EkstaP",
+     "column": "End-to-end %",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.4 / 94.2*, 48 > 100%"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R",
+     "cells": [
+      "R",
+      "v2.5.1 (its own run)",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.2",
+      "0 of 12",
+      "1.5 / 10.7, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "cells": [
+      "R",
+      "ValueRTS traditional mode (from the new map)",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.0",
+      "2 of 12",
+      "12 of 12",
+      "1.0 / 26.5\u2020, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | testmon",
+     "cells": [
+      "R",
+      "testmon",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1",
+      "0 of 11",
+      "12 of 12",
+      "2.4 / 11.7, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | NameRTS",
+     "cells": [
+      "R",
+      "NameRTS",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0",
+      "1 of 11",
+      "12 of 12",
+      "8.3 / 35.9, 2 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | EkstaP",
+     "cells": [
+      "R",
+      "EkstaP",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0",
+      "8 of 11",
+      "12 of 12",
+      "100.5 / 73.4, 8 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | TDAD",
+     "cells": [
+      "R",
+      "TDAD",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "12 of 12",
+      "-"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | run all",
+     "cells": [
+      "R",
+      "run all",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0",
+      "12 of 12",
+      "12 of 12",
+      "100.0 / 100.0, 0 > 100%"
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-16 03:10Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:05Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "## B1b (run in full on v2.5.1)"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "12 rows run in full on v2.5.1. No v2.3.2 rows: this project ran on v2.5.1 only."
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "**Failing tests missed by ValueRTS v2.5.1: 0**"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):"
+    }
+   ]
+  },
+  {
+   "old": "results/b1b/report.2026-12-09.md",
+   "new": "/home/thnam/audit-wt/old/research/v2/results/b1b/report.md",
+   "changed_cells": [
+    {
+     "section": "Inclusion rule per environment",
+     "row": "**all** | ",
+     "column": "Ran",
+     "before": "**271**",
+     "after": "**283**"
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "**all** | ",
+     "column": "Included",
+     "before": "**160**",
+     "after": "**172**"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [
+    {
+     "section": "sympy__sympy",
+     "row": "ekstap (provisional)",
+     "cells": [
+      "ekstap (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "namerts (provisional)",
+     "cells": [
+      "namerts (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/15",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.2"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "0 / 12",
+      "0/0",
+      "0/0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "n/a",
+      "n/a"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "ekstap (provisional)",
+     "cells": [
+      "ekstap (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "namerts (provisional)",
+     "cells": [
+      "namerts (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/15",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.2"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "0 / 12",
+      "0/0",
+      "0/0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "n/a",
+      "n/a"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.10",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.1% / 0.1% / 0.1%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.11",
+      "4",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.1% / 0.1% / 0.1%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.12",
+      "4",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.0% / 0.0% / 0.0%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.8",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.5% / 0.5% / 0.5%",
+      "0"
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Universe (until every instance is redone): every repository's rows use \"map\" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 7. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md)."
+    },
+    {
+     "section": "(top)",
+     "line": "**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 0 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors."
+    },
+    {
+     "section": "Environment check",
+     "line": "37 of 37 environments with rows have a single dependencies-only hash."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Universe (until every instance is redone): every repository's rows use \"map\" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 19. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md)."
+    },
+    {
+     "section": "(top)",
+     "line": "**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 12 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "## sympy__sympy: 12 bugs counted (0 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 12"
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Suite limit 3600 s; a fixed-order subset of 25 of 85 sampled instances (above)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Main table: the 12 included instances."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Beside it: every instance that ran (12, included or not; the inclusion rule not applied)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results."
+    },
+    {
+     "section": "Environment check",
+     "line": "41 of 41 environments with rows have a single dependencies-only hash."
+    }
+   ]
+  },
+  {
+   "old": "results/SCORING_VISIBLE.2026-12-10.md",
+   "new": "/home/thnam/audit-wt/old/research/v2/results/SCORING_VISIBLE.md",
+   "changed_cells": [
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | traditional",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | testmon",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | NameRTS",
+     "column": "Breaking pairs",
+     "before": "6",
+     "after": "7"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | EkstaP",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(a) original",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(b) visible",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "sqlalchemy | NameRTS",
+     "column": "Breaking pairs",
+     "before": "4",
+     "after": "5"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "sqlalchemy | EkstaP",
+     "column": "Breaking pairs",
+     "before": "4",
+     "after": "5"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "113",
+     "after": "115"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "114",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "Breaking pairs",
+     "before": "98",
+     "after": "99"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(a) original",
+     "before": "81 / 1093",
+     "after": "82 / 1095"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(b) visible",
+     "before": "81 / 1093",
+     "after": "82 / 1095"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "80 / 1089",
+     "after": "81 / 1091"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "13 / 13",
+     "after": "16 / 16"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "7 / 7",
+     "after": "8 / 8"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "7 / 7",
+     "after": "8 / 8"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "162"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "162"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "149",
+     "after": "160"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "110",
+     "after": "121"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "161"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | traditional",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(a) original",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(b) visible",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(a) original",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(b) visible",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "252"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "252"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "244",
+     "after": "250"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "17 / 26",
+     "after": "18 / 27"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "3 / 4",
+     "after": "4 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "3 / 4",
+     "after": "4 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "252"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(a) original",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(b) visible",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "252"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(a) original",
+     "before": "177 / 1841",
+     "after": "181 / 1847"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(b) visible",
+     "before": "177 / 1841",
+     "after": "181 / 1847"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "177 / 1841",
+     "after": "181 / 1847"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1 redo",
+     "column": "File-level missed (a)",
+     "before": "6",
+     "after": "8"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1 redo",
+     "column": "Shown by the run",
+     "before": "6",
+     "after": "8"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy",
+      "ValueRTS (the row's version)",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | traditional",
+     "cells": [
+      "sympy",
+      "traditional",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | testmon",
+     "cells": [
+      "sympy",
+      "testmon",
+      "17",
+      "3 / 3",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | NameRTS",
+     "cells": [
+      "sympy",
+      "NameRTS",
+      "17",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | EkstaP",
+     "cells": [
+      "sympy",
+      "EkstaP",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy",
+      "ValueRTS (the row's version)",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | traditional",
+     "cells": [
+      "sympy",
+      "traditional",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | testmon",
+     "cells": [
+      "sympy",
+      "testmon",
+      "7",
+      "3 / 3",
+      "3 / 3",
+      "3 / 3"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | NameRTS",
+     "cells": [
+      "sympy",
+      "NameRTS",
+      "7",
+      "3 / 3",
+      "3 / 3",
+      "3 / 3"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | EkstaP",
+     "cells": [
+      "sympy",
+      "EkstaP",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy__sympy",
+      "ValueRTS (the row's version)",
+      "12",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | traditional",
+     "cells": [
+      "sympy__sympy",
+      "traditional",
+      "12",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | testmon",
+     "cells": [
+      "sympy__sympy",
+      "testmon",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | NameRTS",
+     "cells": [
+      "sympy__sympy",
+      "NameRTS",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | EkstaP",
+     "cells": [
+      "sympy__sympy",
+      "EkstaP",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | testmon",
+     "cells": [
+      "pytest-dev__pytest",
+      "testmon",
+      "6",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-10 18:41Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario)."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:05Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario)."
+    }
+   ]
+  }
+ ],
+ "fix": [
+  {
+   "old": "/home/thnam/audit-wt/old/research/v2/results/b1/report.md",
+   "new": "results/b1/report.md",
+   "changed_cells": [],
+   "rows_only_before": [],
+   "rows_only_after": [],
+   "text_only_before": [],
+   "text_only_after": []
+  },
+  {
+   "old": "/home/thnam/audit-wt/old/research/v2/results/b1/VALUERTS_V25.md",
+   "new": "results/b1/VALUERTS_V25.md",
+   "changed_cells": [
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % tests",
+     "before": "6.1",
+     "after": "6.4"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % time",
+     "before": "0.9",
+     "after": "0.7"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Full suite",
+     "before": "3 of 52",
+     "after": "3 of 51"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Full suite",
+     "before": "3 of 52",
+     "after": "3 of 51"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Pairs with a miss / tests missed",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Same, order-dependent tests excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Visible rule",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % tests",
+     "before": "16.0",
+     "after": "34.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % time",
+     "before": "56.1",
+     "after": "80.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Full suite",
+     "before": "42 of 270",
+     "after": "18 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "End-to-end %",
+     "before": "57.2 / 55.5*, 64 > 100%",
+     "after": "81.1 / 61.8*, 45 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % tests",
+     "before": "9.6",
+     "after": "9.8"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % time",
+     "before": "33.5",
+     "after": "34.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Full suite",
+     "before": "52 of 270",
+     "after": "27 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "End-to-end %",
+     "before": "36.0 / 52.7*, 61 > 100%",
+     "after": "37.1 / 50.2*, 30 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Median % tests",
+     "before": "100.0",
+     "after": "76.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Median % time",
+     "before": "100.0",
+     "after": "95.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Full suite",
+     "before": "140 of 270",
+     "after": "78 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Re-scored",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "End-to-end %",
+     "before": "100.0 / 64.0*\u2020, 0 > 100%",
+     "after": "95.9 / 63.2*\u2020, 0 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Pairs with a miss / tests missed",
+     "before": "18 / 27",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Same, order-dependent tests excluded",
+     "before": "18 / 27",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Visible rule",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Visible, order-dependent excluded",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Median % tests",
+     "before": "25.1",
+     "after": "27.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Median % time",
+     "before": "41.3",
+     "after": "43.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Full suite",
+     "before": "0 of 268",
+     "after": "0 of 158"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Re-scored",
+     "before": "138 of 270",
+     "after": "99 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "End-to-end %",
+     "before": "61.2 / 70.6*, 75 > 100%",
+     "after": "50.1 / 56.7*, 37 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Pairs with a miss / tests missed",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Same, order-dependent tests excluded",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Visible rule",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Visible, order-dependent excluded",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Median % tests",
+     "before": "30.6",
+     "after": "47.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Median % time",
+     "before": "38.1",
+     "after": "48.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Full suite",
+     "before": "6 of 263",
+     "after": "0 of 118"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Re-scored",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "End-to-end %",
+     "before": "70.3 / 86.2, 15 > 100%",
+     "after": "70.3 / 58.7, 5 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Median % tests",
+     "before": "100.0",
+     "after": "99.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Full suite",
+     "before": "136 of 270",
+     "after": "55 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Re-scored",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "End-to-end %",
+     "before": "102.0 / 122.6*, 72 > 100%",
+     "after": "102.0 / 98.9*, 61 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Pairs with a miss / tests missed",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Same, order-dependent tests excluded",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Visible rule",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Visible, order-dependent excluded",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Median % time",
+     "before": "2.0",
+     "after": "2.2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Full suite",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Re-scored",
+     "before": "210 of 270",
+     "after": "118 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "End-to-end %",
+     "before": "4.8 / 6.7*, 0 > 100%",
+     "after": "3.3 / 5.7*, 0 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | run all",
+     "column": "Full suite",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | run all",
+     "column": "Re-scored",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R",
+     "column": "Median % time",
+     "before": "1.2",
+     "after": "1.0"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R",
+     "column": "End-to-end %",
+     "before": "1.5 / 10.7, 0 > 100%",
+     "after": "1.4 / 11.2, 0 > 100%"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Median % time",
+     "before": "1.0",
+     "after": "1.3"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "End-to-end %",
+     "before": "1.0 / 26.5\u2020, 0 > 100%",
+     "after": "1.3 / 32.5\u2020, 0 > 100%"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | testmon",
+     "column": "End-to-end %",
+     "before": "2.4 / 11.7, 0 > 100%",
+     "after": "2.4 / 13.8, 0 > 100%"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | NameRTS",
+     "column": "End-to-end %",
+     "before": "8.3 / 35.9, 2 > 100%",
+     "after": "8.3 / 31.9, 1 > 100%"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | EkstaP",
+     "column": "End-to-end %",
+     "before": "100.5 / 73.4, 8 > 100%",
+     "after": "100.5 / 67.4, 6 > 100%"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:05Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    },
+    {
+     "section": "B1b (all repositories)",
+     "line": "270 rows on v2.5.1 (of 270 stored): 270 on a map recorded with v2.5.1."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:03Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    },
+    {
+     "section": "(top)",
+     "line": "**Not-run entries** (from 2026-12-17, audit A1): a tool whose own run did not run (`did_not_run` on its entry: NameRTS's run interrupted at collection) is left out of that tool's numbers, never counted as a miss, as in every other report; this file counted those entries before."
+    },
+    {
+     "section": "B1b",
+     "line": "## B1b: which instances are counted"
+    },
+    {
+     "section": "B1b",
+     "line": "**Counted: the instances the inclusion rule keeps** (b1b.py `inclusion`: at most 10% of tests failing at base and a universe of at least 5 s; the same rule and the same set as results/b1b/report.md). Of 364 B1b rows (status ok or not), 171 are included. The ValueRTS-only redo: 159 counted of 270 redo rows; run in full on v2.5.1: 12 counted of 12. Not counted though they ran: excluded by the rule, and 1 with no tool results because the fixed version's suite run hit the time limit (pydata__xarray-7179). Before 2026-12-17 this file counted every redo row, the inclusion rule not applied."
+    },
+    {
+     "section": "B1b",
+     "line": "**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it, so each is run again after B1b ends, both rows kept. Their selections are counted as stored; their timings are in no time figure (median % time, end-to-end)."
+    },
+    {
+     "section": "B1b (all repositories)",
+     "line": "159 rows on v2.5.1 (of 159 stored): 159 on a map recorded with v2.5.1."
+    }
+   ]
+  },
+  {
+   "old": "/home/thnam/audit-wt/old/research/v2/results/b1b/report.md",
+   "new": "results/b1b/report.md",
+   "changed_cells": [
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "column": "Median % time",
+     "before": "1.2",
+     "after": "1.0"
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "column": "Median % time",
+     "before": "1.0",
+     "after": "1.3"
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "column": "Median % time",
+     "before": "1.2",
+     "after": "1.0"
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "column": "Median % time",
+     "before": "1.0",
+     "after": "1.3"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [],
+   "text_only_before": [
+    {
+     "section": "pydata__xarray",
+     "line": "## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35"
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its numbers), so each is run again after B1b ends, both rows kept. Their other tools' selections are counted as stored; their timings are in no time figure (Median % time)."
+    },
+    {
+     "section": "pydata__xarray",
+     "line": "## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 excluded with no tool results, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35"
+    },
+    {
+     "section": "pydata__xarray",
+     "line": "Excluded with no tool results: `pydata__xarray-7179` (the fixed version's suite run hit the time limit; suite limit 1800 s). Its row stays in the data; no tool was scored on it."
+    }
+   ]
+  },
+  {
+   "old": "/home/thnam/audit-wt/old/research/v2/results/SCORING_VISIBLE.md",
+   "new": "results/SCORING_VISIBLE.md",
+   "changed_cells": [
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | traditional",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | testmon",
+     "column": "Breaking pairs",
+     "before": "20",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | NameRTS",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | EkstaP",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(a) original",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(b) visible",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | traditional",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(a) original",
+     "before": "9 / 15",
+     "after": "1 / 1"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(b) visible",
+     "before": "2 / 3",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 3",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "Breaking pairs",
+     "before": "101",
+     "after": "32"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(a) original",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(b) visible",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | EkstaP",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(a) original",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(b) visible",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | traditional",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | testmon",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | testmon",
+     "column": "(a) original",
+     "before": "8 / 11",
+     "after": "6 / 9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "Breaking pairs",
+     "before": "22",
+     "after": "10"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(a) original",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(b) visible",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | EkstaP",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(a) original",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(b) visible",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "252",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "252",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "250",
+     "after": "149"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "18 / 27",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "207",
+     "after": "110"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "252",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "Breaking pairs",
+     "before": "252",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(a) original",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(b) visible",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "23",
+     "after": "9"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Shown by the run",
+     "before": "22",
+     "after": "9"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Not shown",
+     "before": "1",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "6",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "As scored (no data)",
+     "before": "5",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Entries as scored",
+     "before": "pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py",
+     "after": ""
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "10",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Not shown",
+     "before": "9",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "As scored (no data)",
+     "before": "1",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Entries as scored",
+     "before": "pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py",
+     "after": ""
+    }
+   ],
+   "rows_only_before": [
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | ValueRTS (the row's version)",
+     "cells": [
+      "pallets__flask",
+      "ValueRTS (the row's version)",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | traditional",
+     "cells": [
+      "pallets__flask",
+      "traditional",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | testmon",
+     "cells": [
+      "pallets__flask",
+      "testmon",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | NameRTS",
+     "cells": [
+      "pallets__flask",
+      "NameRTS",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | EkstaP",
+     "cells": [
+      "pallets__flask",
+      "EkstaP",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | TDAD",
+     "cells": [
+      "pallets__flask",
+      "TDAD",
+      "4",
+      "2 / 2",
+      "2 / 2",
+      "2 / 2"
+     ]
+    }
+   ],
+   "rows_only_after": [
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | ValueRTS (the row's version)",
+     "cells": [
+      "fsspec",
+      "ValueRTS (the row's version)",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | traditional",
+     "cells": [
+      "fsspec",
+      "traditional",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | testmon",
+     "cells": [
+      "fsspec",
+      "testmon",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | NameRTS",
+     "cells": [
+      "fsspec",
+      "NameRTS",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | EkstaP",
+     "cells": [
+      "fsspec",
+      "EkstaP",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | TDAD",
+     "cells": [
+      "fsspec",
+      "TDAD",
+      "1",
+      "1 / 5",
+      "1 / 5",
+      "1 / 5"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | ValueRTS (the row's version)",
+     "cells": [
+      "networkx",
+      "ValueRTS (the row's version)",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | traditional",
+     "cells": [
+      "networkx",
+      "traditional",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | testmon",
+     "cells": [
+      "networkx",
+      "testmon",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | NameRTS",
+     "cells": [
+      "networkx",
+      "NameRTS",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | EkstaP",
+     "cells": [
+      "networkx",
+      "EkstaP",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | TDAD",
+     "cells": [
+      "networkx",
+      "TDAD",
+      "1",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | ValueRTS (the row's version)",
+     "cells": [
+      "packaging",
+      "ValueRTS (the row's version)",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | traditional",
+     "cells": [
+      "packaging",
+      "traditional",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | testmon",
+     "cells": [
+      "packaging",
+      "testmon",
+      "4",
+      "1 / 2",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | NameRTS",
+     "cells": [
+      "packaging",
+      "NameRTS",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | EkstaP",
+     "cells": [
+      "packaging",
+      "EkstaP",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | TDAD",
+     "cells": [
+      "packaging",
+      "TDAD",
+      "4",
+      "4 / 29",
+      "4 / 29",
+      "4 / 29"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "ValueRTS (the row's version)",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "traditional",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "testmon",
+      "8",
+      "1 / 1",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "NameRTS",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "EkstaP",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "TDAD",
+      "8",
+      "6 / 10",
+      "6 / 10",
+      "6 / 10"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "ValueRTS (the row's version)",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "traditional",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "testmon",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "NameRTS",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "EkstaP",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "TDAD",
+      "3",
+      "3 / 25",
+      "3 / 25",
+      "3 / 25"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "cells": [
+      "ValueRTS (the row's version)",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "17",
+      "2 / 3",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "NameRTS",
+     "cells": [
+      "NameRTS",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "EkstaP",
+     "cells": [
+      "EkstaP",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "TDAD",
+     "cells": [
+      "TDAD",
+      "17",
+      "15 / 70",
+      "15 / 70",
+      "15 / 70"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | ValueRTS (the row's version)",
+     "cells": [
+      "fsspec",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | traditional",
+     "cells": [
+      "fsspec",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | testmon",
+     "cells": [
+      "fsspec",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | NameRTS",
+     "cells": [
+      "fsspec",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | EkstaP",
+     "cells": [
+      "fsspec",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | TDAD",
+     "cells": [
+      "fsspec",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | ValueRTS (the row's version)",
+     "cells": [
+      "networkx",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | traditional",
+     "cells": [
+      "networkx",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | testmon",
+     "cells": [
+      "networkx",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | NameRTS",
+     "cells": [
+      "networkx",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | EkstaP",
+     "cells": [
+      "networkx",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | TDAD",
+     "cells": [
+      "networkx",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | ValueRTS (the row's version)",
+     "cells": [
+      "packaging",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | traditional",
+     "cells": [
+      "packaging",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | testmon",
+     "cells": [
+      "packaging",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | NameRTS",
+     "cells": [
+      "packaging",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | EkstaP",
+     "cells": [
+      "packaging",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | TDAD",
+     "cells": [
+      "packaging",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "ValueRTS (the row's version)",
+     "cells": [
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "NameRTS",
+     "cells": [
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "EkstaP",
+     "cells": [
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "TDAD",
+     "cells": [
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | run_all",
+     "cells": [
+      "mwaskom__seaborn",
+      "run_all",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | proviso",
+     "cells": [
+      "mwaskom__seaborn",
+      "proviso",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | traditional",
+     "cells": [
+      "mwaskom__seaborn",
+      "traditional",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | testmon",
+     "cells": [
+      "mwaskom__seaborn",
+      "testmon",
+      "15",
+      "2 / 15",
+      "2 / 15",
+      "2 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | namerts",
+     "cells": [
+      "mwaskom__seaborn",
+      "namerts",
+      "15",
+      "1 / 15",
+      "1 / 15",
+      "1 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | ekstap",
+     "cells": [
+      "mwaskom__seaborn",
+      "ekstap",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | tdad",
+     "cells": [
+      "mwaskom__seaborn",
+      "tdad",
+      "15",
+      "15 / 15",
+      "15 / 15",
+      "15 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | run_all",
+     "cells": [
+      "pydata__xarray",
+      "run_all",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | proviso",
+     "cells": [
+      "pydata__xarray",
+      "proviso",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | traditional",
+     "cells": [
+      "pydata__xarray",
+      "traditional",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | testmon",
+     "cells": [
+      "pydata__xarray",
+      "testmon",
+      "74",
+      "6 / 74",
+      "1 / 74",
+      "1 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | namerts",
+     "cells": [
+      "pydata__xarray",
+      "namerts",
+      "74",
+      "5 / 74",
+      "5 / 74",
+      "5 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | ekstap",
+     "cells": [
+      "pydata__xarray",
+      "ekstap",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | tdad",
+     "cells": [
+      "pydata__xarray",
+      "tdad",
+      "74",
+      "58 / 74",
+      "58 / 74",
+      "58 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | run_all",
+     "cells": [
+      "pylint-dev__pylint",
+      "run_all",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | proviso",
+     "cells": [
+      "pylint-dev__pylint",
+      "proviso",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | traditional",
+     "cells": [
+      "pylint-dev__pylint",
+      "traditional",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | testmon",
+     "cells": [
+      "pylint-dev__pylint",
+      "testmon",
+      "18",
+      "2 / 18",
+      "2 / 18",
+      "2 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | namerts",
+     "cells": [
+      "pylint-dev__pylint",
+      "namerts",
+      "18",
+      "7 / 18",
+      "7 / 18",
+      "7 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | ekstap",
+     "cells": [
+      "pylint-dev__pylint",
+      "ekstap",
+      "18",
+      "1 / 18",
+      "1 / 18",
+      "1 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | tdad",
+     "cells": [
+      "pylint-dev__pylint",
+      "tdad",
+      "18",
+      "14 / 18",
+      "14 / 18",
+      "14 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | run_all",
+     "cells": [
+      "pytest-dev__pytest",
+      "run_all",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | proviso",
+     "cells": [
+      "pytest-dev__pytest",
+      "proviso",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | traditional",
+     "cells": [
+      "pytest-dev__pytest",
+      "traditional",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | testmon",
+     "cells": [
+      "pytest-dev__pytest",
+      "testmon",
+      "8",
+      "2 / 8",
+      "2 / 8",
+      "2 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | ekstap",
+     "cells": [
+      "pytest-dev__pytest",
+      "ekstap",
+      "8",
+      "2 / 8",
+      "2 / 8",
+      "2 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | tdad",
+     "cells": [
+      "pytest-dev__pytest",
+      "tdad",
+      "8",
+      "5 / 8",
+      "5 / 8",
+      "5 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | run_all",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "run_all",
+      "84",
+      "0 / 84",
+      "0 / 84",
+      "0 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | proviso",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "proviso",
+      "84",
+      "16 / 84",
+      "16 / 84",
+      "16 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | traditional",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "traditional",
+      "84",
+      "12 / 84",
+      "12 / 84",
+      "12 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | testmon",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "testmon",
+      "84",
+      "11 / 84",
+      "10 / 84",
+      "10 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | namerts",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "namerts",
+      "84",
+      "22 / 84",
+      "22 / 84",
+      "21 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | ekstap",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "ekstap",
+      "84",
+      "0 / 84",
+      "0 / 84",
+      "0 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | tdad",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "tdad",
+      "84",
+      "65 / 84",
+      "65 / 84",
+      "65 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | run_all",
+     "cells": [
+      "sympy__sympy",
+      "run_all",
+      "123",
+      "0 / 123",
+      "0 / 123",
+      "0 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | proviso",
+     "cells": [
+      "sympy__sympy",
+      "proviso",
+      "123",
+      "8 / 123",
+      "8 / 123",
+      "8 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | traditional",
+     "cells": [
+      "sympy__sympy",
+      "traditional",
+      "123",
+      "8 / 123",
+      "8 / 123",
+      "8 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | testmon",
+     "cells": [
+      "sympy__sympy",
+      "testmon",
+      "123",
+      "42 / 123",
+      "41 / 123",
+      "41 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | namerts",
+     "cells": [
+      "sympy__sympy",
+      "namerts",
+      "123",
+      "26 / 123",
+      "26 / 123",
+      "26 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | ekstap",
+     "cells": [
+      "sympy__sympy",
+      "ekstap",
+      "123",
+      "2 / 123",
+      "2 / 123",
+      "2 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "322",
+      "0 / 322",
+      "0 / 322",
+      "0 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "322",
+      "24 / 322",
+      "24 / 322",
+      "24 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "322",
+      "20 / 322",
+      "20 / 322",
+      "20 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "322",
+      "65 / 322",
+      "58 / 322",
+      "58 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "namerts",
+     "cells": [
+      "namerts",
+      "314",
+      "61 / 314",
+      "61 / 314",
+      "60 / 314"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "ekstap",
+     "cells": [
+      "ekstap",
+      "322",
+      "5 / 322",
+      "5 / 322",
+      "5 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "199",
+      "157 / 199",
+      "157 / 199",
+      "157 / 199"
+     ]
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "held-out | testmon",
+     "cells": [
+      "held-out",
+      "testmon",
+      "3",
+      "3",
+      "0",
+      "0",
+      ""
+     ]
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "held-out | TDAD",
+     "cells": [
+      "held-out",
+      "TDAD",
+      "2",
+      "0",
+      "2",
+      "0",
+      ""
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's v2.5.1 rows (VALUERTS_V25.md); B1b the instances the inclusion rule keeps (b1b/report.md). Held-out and B3 rows are added when they run (their rows carry the fields from the start). \"not yet re-scored\": rows of a project still running (sqlalchemy, xarray), annotated when it ends; until then counted under (a)."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's v2.5.1 rows (VALUERTS_V25.md; B1b: the instances the inclusion rule keeps, from 2026-12-17); B1b the instances the inclusion rule keeps (b1b/report.md); held-out every ok pair of results/heldout/b1/<project>/ (heldout/b1/report.md); B3 in its own section, case-level as b3/report.md scores it. Held-out and B3 rows carry the fields from the start; before 2026-12-17 this file had neither (audit A3). \"not yet re-scored\": rows of a project still running (sqlalchemy, xarray), annotated when it ends; until then counted under (a)."
+    },
+    {
+     "section": "B3",
+     "line": "## B3"
+    },
+    {
+     "section": "B3",
+     "line": "Counted cases as results/b3/report.md counts them: status ok, reproduced, included by the inclusion rule. Each tool over the counted cases where it has a result (as the report's per-tool table; its three main tables keep only the cases where every tool has one). Each cell: cases with a missed failure / cases. (a) the original rule: the row's stored summary (`b3`, from `missed`). (b) the visible rule: b3.py's view (`missed_visible`; a session-level case is scored the same way under both). (c) (b) with the case's order-dependent tests left out (a case whose broken tests are all order-dependent is left out of (c))."
+    },
+    {
+     "section": "B3",
+     "line": "Total, B3:"
+    }
+   ]
+  }
+ ],
+ "all": [
+  {
+   "old": "results/b1/report.2026-12-15.md",
+   "new": "results/b1/report.md",
+   "changed_cells": [
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "52"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Breaking pairs with a missed failure",
+     "before": "0/4",
+     "after": "0/5"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Failing tests missed",
+     "before": "0/16",
+     "after": "0/19"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "36/37",
+     "after": "50/52"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "0",
+     "after": "0.0"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "Mean TestR",
+     "before": "8.0",
+     "after": "7.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "ekstap (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.3 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "51 (+1 tool did not run)"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Breaking pairs with a missed failure",
+     "before": "1/4",
+     "after": "1/5"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Failing tests missed",
+     "before": "13/16",
+     "after": "13/19"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "16/37",
+     "after": "22/51"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "10204",
+     "after": "9896"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Median % tests",
+     "before": "6.5",
+     "after": "6.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Median % time",
+     "before": "0.4",
+     "after": "0.7"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "Mean TestR",
+     "before": "78.9",
+     "after": "78.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario S (behaviour change)",
+     "row": "namerts (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "2.7 / 35.3*, 5 > 100%",
+     "after": "3.3 / 37.4*, 5 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "52"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "36/37",
+     "after": "50/52"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "0",
+     "after": "0.0"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "Mean TestR",
+     "before": "8.0",
+     "after": "7.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "ekstap (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.4 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Pairs",
+     "before": "37 (+15 tool did not run)",
+     "after": "51 (+1 tool did not run)"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "SafeR (func, files)",
+     "before": "16/37",
+     "after": "23/51"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Skipped exec tests (median)",
+     "before": "10204",
+     "after": "9896"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Median % tests",
+     "before": "6.5",
+     "after": "6.4"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "Mean TestR",
+     "before": "77.9",
+     "after": "77.6"
+    },
+    {
+     "section": "sqlalchemy / Scenario F (full commit)",
+     "row": "namerts (provisional)",
+     "column": "End-to-end % (median / mean, pairs > 100%)",
+     "before": "3.2 / 35.8*, 5 > 100%",
+     "after": "4.0 / 37.7*, 5 > 100%"
+    },
+    {
+     "section": "sqlalchemy / Overhead (seconds, median over ok pairs)",
+     "row": "1256.1",
+     "column": "NameRTS init",
+     "before": "1439.5",
+     "after": "1308.8"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [],
+   "text_only_before": [],
+   "text_only_after": []
+  },
+  {
+   "old": "results/b1/VALUERTS_V25.2026-12-16.md",
+   "new": "results/b1/VALUERTS_V25.md",
+   "changed_cells": [
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Pairs with a miss / tests missed",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Same, order-dependent tests excluded",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Visible rule",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Visible, order-dependent excluded",
+     "before": "2 / 16",
+     "after": "1 / 13"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % tests",
+     "before": "2.7",
+     "after": "6.4"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Median % time",
+     "before": "0.2",
+     "after": "0.7"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "Full suite",
+     "before": "3 of 52",
+     "after": "3 of 51"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | NameRTS",
+     "column": "End-to-end %",
+     "before": "2.7 / 35.3*, 5 > 100%",
+     "after": "3.3 / 37.4*, 5 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "S | EkstaP",
+     "column": "End-to-end %",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.3 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Median % tests",
+     "before": "3.9",
+     "after": "6.4"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Median % time",
+     "before": "0.5",
+     "after": "1.7"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "Full suite",
+     "before": "3 of 52",
+     "after": "3 of 51"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | NameRTS",
+     "column": "End-to-end %",
+     "before": "3.2 / 35.8*, 5 > 100%",
+     "after": "4.0 / 37.7*, 5 > 100%"
+    },
+    {
+     "section": "B1 sqlalchemy (run in full on v2.5.1)",
+     "row": "F | EkstaP",
+     "column": "End-to-end %",
+     "before": "100.3 / 92.3*, 34 > 100%",
+     "after": "100.4 / 94.2*, 48 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Pairs with a miss / tests missed",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Same, order-dependent tests excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Visible rule",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % tests",
+     "before": "16.0",
+     "after": "34.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % time",
+     "before": "56.1",
+     "after": "80.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Full suite",
+     "before": "42 of 270",
+     "after": "18 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "End-to-end %",
+     "before": "57.2 / 55.5*, 64 > 100%",
+     "after": "81.1 / 61.8*, 45 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % tests",
+     "before": "9.6",
+     "after": "9.8"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Median % time",
+     "before": "33.5",
+     "after": "34.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "Full suite",
+     "before": "52 of 270",
+     "after": "27 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R",
+     "column": "End-to-end %",
+     "before": "36.0 / 52.7*, 61 > 100%",
+     "after": "37.1 / 50.2*, 30 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Median % tests",
+     "before": "100.0",
+     "after": "76.1"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Median % time",
+     "before": "100.0",
+     "after": "95.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Full suite",
+     "before": "140 of 270",
+     "after": "78 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "Re-scored",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "column": "End-to-end %",
+     "before": "100.0 / 64.0*\u2020, 0 > 100%",
+     "after": "95.9 / 63.2*\u2020, 0 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Pairs with a miss / tests missed",
+     "before": "18 / 27",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Same, order-dependent tests excluded",
+     "before": "18 / 27",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Visible rule",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Visible, order-dependent excluded",
+     "before": "4 / 5",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Median % tests",
+     "before": "25.1",
+     "after": "27.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Median % time",
+     "before": "41.3",
+     "after": "43.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Full suite",
+     "before": "0 of 268",
+     "after": "0 of 158"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "Re-scored",
+     "before": "138 of 270",
+     "after": "99 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | testmon",
+     "column": "End-to-end %",
+     "before": "61.2 / 70.6*, 75 > 100%",
+     "after": "50.1 / 56.7*, 37 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Pairs with a miss / tests missed",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Same, order-dependent tests excluded",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Visible rule",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Visible, order-dependent excluded",
+     "before": "45 / 1130",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Median % tests",
+     "before": "30.6",
+     "after": "47.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Median % time",
+     "before": "38.1",
+     "after": "48.7"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Full suite",
+     "before": "6 of 263",
+     "after": "0 of 118"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "Re-scored",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | NameRTS",
+     "column": "End-to-end %",
+     "before": "70.3 / 86.2, 15 > 100%",
+     "after": "70.3 / 58.7, 5 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Median % tests",
+     "before": "100.0",
+     "after": "99.9"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Full suite",
+     "before": "136 of 270",
+     "after": "55 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "Re-scored",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | EkstaP",
+     "column": "End-to-end %",
+     "before": "102.0 / 122.6*, 72 > 100%",
+     "after": "102.0 / 98.9*, 61 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Pairs with a miss / tests missed",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Same, order-dependent tests excluded",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Visible rule",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Visible, order-dependent excluded",
+     "before": "181 / 1847",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Median % time",
+     "before": "2.0",
+     "after": "2.2"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Full suite",
+     "before": "0 of 270",
+     "after": "0 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "Re-scored",
+     "before": "210 of 270",
+     "after": "118 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | TDAD",
+     "column": "End-to-end %",
+     "before": "4.8 / 6.7*, 0 > 100%",
+     "after": "3.3 / 5.7*, 0 > 100%"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | run all",
+     "column": "Full suite",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    },
+    {
+     "section": "B1b (all repositories)",
+     "row": "R | run all",
+     "column": "Re-scored",
+     "before": "270 of 270",
+     "after": "159 of 159"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R",
+     "cells": [
+      "R",
+      "v2.5.1 (its own run)",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.0",
+      "0 of 12",
+      "1.4 / 11.2, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | ValueRTS traditional mode (from the new map)",
+     "cells": [
+      "R",
+      "ValueRTS traditional mode (from the new map)",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.3",
+      "2 of 12",
+      "12 of 12",
+      "1.3 / 32.5\u2020, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | testmon",
+     "cells": [
+      "R",
+      "testmon",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1",
+      "0 of 11",
+      "12 of 12",
+      "2.4 / 13.8, 0 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | NameRTS",
+     "cells": [
+      "R",
+      "NameRTS",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0",
+      "1 of 11",
+      "12 of 12",
+      "8.3 / 31.9, 1 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | EkstaP",
+     "cells": [
+      "R",
+      "EkstaP",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0",
+      "8 of 11",
+      "12 of 12",
+      "100.5 / 67.4, 6 > 100%"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | TDAD",
+     "cells": [
+      "R",
+      "TDAD",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "12 of 12",
+      "-"
+     ]
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "row": "R | run all",
+     "cells": [
+      "R",
+      "run all",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0",
+      "12 of 12",
+      "12 of 12",
+      "100.0 / 100.0, 0 > 100%"
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-16 03:10Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    },
+    {
+     "section": "B1b (all repositories)",
+     "line": "270 rows on v2.5.1 (of 270 stored): 270 on a map recorded with v2.5.1."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:03Z by `research/v2/vo_report.py`. v2.5.1 rows: the ValueRTS-only redo (`valuerts_only.py`, tag `v2.5.1`): the pair's map (see each project), the import-time snapshot taken fresh, ValueRTS's selection, its traditional mode and the reference sets from that map; every other tool re-scored from its saved data. Universe: P's plain run. v2.3.2 rows: the stored rows after the whole-file re-score (`wholefile_rescore.py`), on their stored universe (B1 projects finished before 2026-11-29 and B1b: the map's). Both columns expand whole-file entries. Projects run in full on v2.5.1 are read from their own rows. Pairs with a miss / tests missed counts scenario-pairs and failing tests; Full suite counts scenario-pairs that select every test."
+    },
+    {
+     "section": "(top)",
+     "line": "**Not-run entries** (from 2026-12-17, audit A1): a tool whose own run did not run (`did_not_run` on its entry: NameRTS's run interrupted at collection) is left out of that tool's numbers, never counted as a miss, as in every other report; this file counted those entries before."
+    },
+    {
+     "section": "B1b",
+     "line": "## B1b: which instances are counted"
+    },
+    {
+     "section": "B1b",
+     "line": "**Counted: the instances the inclusion rule keeps** (b1b.py `inclusion`: at most 10% of tests failing at base and a universe of at least 5 s; the same rule and the same set as results/b1b/report.md). Of 364 B1b rows (status ok or not), 171 are included. The ValueRTS-only redo: 159 counted of 270 redo rows; run in full on v2.5.1: 12 counted of 12. Not counted though they ran: excluded by the rule, and 1 with no tool results because the fixed version's suite run hit the time limit (pydata__xarray-7179). Before 2026-12-17 this file counted every redo row, the inclusion rule not applied."
+    },
+    {
+     "section": "B1b",
+     "line": "**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it, so each is run again after B1b ends, both rows kept. Their selections are counted as stored; their timings are in no time figure (median % time, end-to-end)."
+    },
+    {
+     "section": "B1b (all repositories)",
+     "line": "159 rows on v2.5.1 (of 159 stored): 159 on a map recorded with v2.5.1."
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "## B1b (run in full on v2.5.1)"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "12 rows run in full on v2.5.1. No v2.3.2 rows: this project ran on v2.5.1 only."
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "**Failing tests missed by ValueRTS v2.5.1: 0**"
+    },
+    {
+     "section": "B1b (run in full on v2.5.1)",
+     "line": "Other tools (from the v2.5.1 rows; re-scored = on the plain-run universe, else the stored numbers):"
+    }
+   ]
+  },
+  {
+   "old": "results/b1b/report.2026-12-09.md",
+   "new": "results/b1b/report.md",
+   "changed_cells": [
+    {
+     "section": "Inclusion rule per environment",
+     "row": "**all** | ",
+     "column": "Ran",
+     "before": "**271**",
+     "after": "**283**"
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "**all** | ",
+     "column": "Included",
+     "before": "**160**",
+     "after": "**172**"
+    }
+   ],
+   "rows_only_before": [],
+   "rows_only_after": [
+    {
+     "section": "sympy__sympy",
+     "row": "ekstap (provisional)",
+     "cells": [
+      "ekstap (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "namerts (provisional)",
+     "cells": [
+      "namerts (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/15",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "0 / 12",
+      "0/0",
+      "0/0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "n/a",
+      "n/a"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.3"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "ekstap (provisional)",
+     "cells": [
+      "ekstap (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "namerts (provisional)",
+     "cells": [
+      "namerts (provisional)",
+      "11 / 12",
+      "0/11",
+      "0/15",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "9.0",
+      "3.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "1.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "100.0",
+      "100.0"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "0 / 12",
+      "0/0",
+      "0/0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "n/a",
+      "n/a"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "11 / 12",
+      "0/11",
+      "0/16",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.8",
+      "0.1"
+     ]
+    },
+    {
+     "section": "sympy__sympy",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "12 / 12",
+      "0/12",
+      "0/17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0",
+      "0.9",
+      "1.3"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.10",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.1% / 0.1% / 0.1%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.11",
+      "4",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.1% / 0.1% / 0.1%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.12",
+      "4",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.0% / 0.0% / 0.0%",
+      "0"
+     ]
+    },
+    {
+     "section": "Inclusion rule per environment",
+     "row": "sympy__sympy",
+     "cells": [
+      "sympy__sympy",
+      "1.8",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.5% / 0.5% / 0.5%",
+      "0"
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Universe (until every instance is redone): every repository's rows use \"map\" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 7. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md)."
+    },
+    {
+     "section": "(top)",
+     "line": "**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 0 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors."
+    },
+    {
+     "section": "pydata__xarray",
+     "line": "## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35"
+    },
+    {
+     "section": "Environment check",
+     "line": "37 of 37 environments with rows have a single dependencies-only hash."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Universe (until every instance is redone): every repository's rows use \"map\" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 19. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md)."
+    },
+    {
+     "section": "(top)",
+     "line": "**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 12 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors."
+    },
+    {
+     "section": "(top)",
+     "line": "**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its numbers), so each is run again after B1b ends, both rows kept. Their other tools' selections are counted as stored; their timings are in no time figure (Median % time)."
+    },
+    {
+     "section": "pydata__xarray",
+     "line": "## pydata__xarray: 37 bugs counted (70 excluded by the inclusion rule, 1 excluded with no tool results, 1 skipped, 0 errors); FAIL_TO_PASS reproduced in 35"
+    },
+    {
+     "section": "pydata__xarray",
+     "line": "Excluded with no tool results: `pydata__xarray-7179` (the fixed version's suite run hit the time limit; suite limit 1800 s). Its row stays in the data; no tool was scored on it."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "## sympy__sympy: 12 bugs counted (0 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 12"
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Suite limit 3600 s; a fixed-order subset of 25 of 85 sampled instances (above)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Main table: the 12 included instances."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "Beside it: every instance that ran (12, included or not; the inclusion rule not applied)."
+    },
+    {
+     "section": "sympy__sympy",
+     "line": "*(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results."
+    },
+    {
+     "section": "Environment check",
+     "line": "41 of 41 environments with rows have a single dependencies-only hash."
+    }
+   ]
+  },
+  {
+   "old": "results/SCORING_VISIBLE.2026-12-10.md",
+   "new": "results/SCORING_VISIBLE.md",
+   "changed_cells": [
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | traditional",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | testmon",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | NameRTS",
+     "column": "Breaking pairs",
+     "before": "6",
+     "after": "7"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | EkstaP",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "Breaking pairs",
+     "before": "7",
+     "after": "8"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(a) original",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(b) visible",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "dask | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "5 / 25",
+     "after": "6 / 27"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "sqlalchemy | NameRTS",
+     "column": "Breaking pairs",
+     "before": "4",
+     "after": "5"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "sqlalchemy | EkstaP",
+     "column": "Breaking pairs",
+     "before": "4",
+     "after": "5"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "115",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "113",
+     "after": "115"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "114",
+     "after": "116"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "Breaking pairs",
+     "before": "98",
+     "after": "99"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(a) original",
+     "before": "81 / 1093",
+     "after": "82 / 1095"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(b) visible",
+     "before": "81 / 1093",
+     "after": "82 / 1095"
+    },
+    {
+     "section": "B1 / Scenario S",
+     "row": "TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "80 / 1089",
+     "after": "81 / 1091"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "13 / 13",
+     "after": "16 / 16"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "7 / 7",
+     "after": "8 / 8"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "7 / 7",
+     "after": "8 / 8"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "16 / 33",
+     "after": "17 / 34"
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "67",
+     "after": "84"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "5 / 5"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "3 / 32",
+     "after": "6 / 35"
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "10",
+     "after": "17"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "162"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "162"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "149",
+     "after": "160"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "110",
+     "after": "121"
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "150",
+     "after": "161"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | traditional",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | testmon",
+     "column": "Breaking pairs",
+     "before": "20",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | NameRTS",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | EkstaP",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "Breaking pairs",
+     "before": "21",
+     "after": "9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(a) original",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(b) visible",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "mwaskom__seaborn | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "19 / 31",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | traditional",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(a) original",
+     "before": "9 / 15",
+     "after": "1 / 1"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(b) visible",
+     "before": "2 / 3",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 3",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "Breaking pairs",
+     "before": "101",
+     "after": "32"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(a) original",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(b) visible",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "8 / 1058",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | EkstaP",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "Breaking pairs",
+     "before": "104",
+     "after": "35"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(a) original",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(b) visible",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pydata__xarray | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "83 / 1625",
+     "after": "28 / 100"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | traditional",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | testmon",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | testmon",
+     "column": "(a) original",
+     "before": "8 / 11",
+     "after": "6 / 9"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "Breaking pairs",
+     "before": "22",
+     "after": "10"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(a) original",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(b) visible",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "2 / 2",
+     "after": "0 / 0"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | EkstaP",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "Breaking pairs",
+     "before": "36",
+     "after": "19"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(a) original",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(b) visible",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pylint-dev__pylint | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "25 / 66",
+     "after": "12 / 40"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | traditional",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(a) original",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(b) visible",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | EkstaP",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "0 / 0",
+     "after": "3 / 5"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "Breaking pairs",
+     "before": "1",
+     "after": "7"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(a) original",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(b) visible",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "1 / 16",
+     "after": "5 / 22"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "ValueRTS (the row's version)",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "traditional",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "Breaking pairs",
+     "before": "244",
+     "after": "149"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(a) original",
+     "before": "17 / 26",
+     "after": "8 / 11"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(b) visible",
+     "before": "3 / 4",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "testmon",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "3 / 4",
+     "after": "2 / 2"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "Breaking pairs",
+     "before": "207",
+     "after": "110"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(a) original",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(b) visible",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "NameRTS",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "17 / 1073",
+     "after": "7 / 13"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(a) original",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(b) visible",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "EkstaP",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "1 / 1",
+     "after": "4 / 6"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "Breaking pairs",
+     "before": "246",
+     "after": "150"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(a) original",
+     "before": "177 / 1841",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(b) visible",
+     "before": "177 / 1841",
+     "after": "100 / 274"
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "TDAD",
+     "column": "(c) visible, order-dependent excluded",
+     "before": "177 / 1841",
+     "after": "100 / 274"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1 redo",
+     "column": "File-level missed (a)",
+     "before": "6",
+     "after": "8"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1 redo",
+     "column": "Shown by the run",
+     "before": "6",
+     "after": "8"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "23",
+     "after": "9"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Shown by the run",
+     "before": "22",
+     "after": "9"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Not shown",
+     "before": "1",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "6",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "As scored (no data)",
+     "before": "5",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Entries as scored",
+     "before": "pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py",
+     "after": ""
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "File-level missed (a)",
+     "before": "10",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Not shown",
+     "before": "9",
+     "after": "1"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "As scored (no data)",
+     "before": "1",
+     "after": "0"
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "B1b redo",
+     "column": "Entries as scored",
+     "before": "pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py",
+     "after": ""
+    }
+   ],
+   "rows_only_before": [
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | ValueRTS (the row's version)",
+     "cells": [
+      "pallets__flask",
+      "ValueRTS (the row's version)",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | traditional",
+     "cells": [
+      "pallets__flask",
+      "traditional",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | testmon",
+     "cells": [
+      "pallets__flask",
+      "testmon",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | NameRTS",
+     "cells": [
+      "pallets__flask",
+      "NameRTS",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | EkstaP",
+     "cells": [
+      "pallets__flask",
+      "EkstaP",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pallets__flask | TDAD",
+     "cells": [
+      "pallets__flask",
+      "TDAD",
+      "4",
+      "2 / 2",
+      "2 / 2",
+      "2 / 2"
+     ]
+    }
+   ],
+   "rows_only_after": [
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy",
+      "ValueRTS (the row's version)",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | traditional",
+     "cells": [
+      "sympy",
+      "traditional",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | testmon",
+     "cells": [
+      "sympy",
+      "testmon",
+      "17",
+      "3 / 3",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | NameRTS",
+     "cells": [
+      "sympy",
+      "NameRTS",
+      "17",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario S",
+     "row": "sympy | EkstaP",
+     "cells": [
+      "sympy",
+      "EkstaP",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy",
+      "ValueRTS (the row's version)",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | traditional",
+     "cells": [
+      "sympy",
+      "traditional",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | testmon",
+     "cells": [
+      "sympy",
+      "testmon",
+      "7",
+      "3 / 3",
+      "3 / 3",
+      "3 / 3"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | NameRTS",
+     "cells": [
+      "sympy",
+      "NameRTS",
+      "7",
+      "3 / 3",
+      "3 / 3",
+      "3 / 3"
+     ]
+    },
+    {
+     "section": "B1 redo / Scenario F",
+     "row": "sympy | EkstaP",
+     "cells": [
+      "sympy",
+      "EkstaP",
+      "7",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | ValueRTS (the row's version)",
+     "cells": [
+      "sympy__sympy",
+      "ValueRTS (the row's version)",
+      "12",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | traditional",
+     "cells": [
+      "sympy__sympy",
+      "traditional",
+      "12",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | testmon",
+     "cells": [
+      "sympy__sympy",
+      "testmon",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | NameRTS",
+     "cells": [
+      "sympy__sympy",
+      "NameRTS",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b / Scenario R",
+     "row": "sympy__sympy | EkstaP",
+     "cells": [
+      "sympy__sympy",
+      "EkstaP",
+      "11",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B1b redo / Scenario R",
+     "row": "pytest-dev__pytest | testmon",
+     "cells": [
+      "pytest-dev__pytest",
+      "testmon",
+      "6",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | ValueRTS (the row's version)",
+     "cells": [
+      "fsspec",
+      "ValueRTS (the row's version)",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | traditional",
+     "cells": [
+      "fsspec",
+      "traditional",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | testmon",
+     "cells": [
+      "fsspec",
+      "testmon",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | NameRTS",
+     "cells": [
+      "fsspec",
+      "NameRTS",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | EkstaP",
+     "cells": [
+      "fsspec",
+      "EkstaP",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "fsspec | TDAD",
+     "cells": [
+      "fsspec",
+      "TDAD",
+      "1",
+      "1 / 5",
+      "1 / 5",
+      "1 / 5"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | ValueRTS (the row's version)",
+     "cells": [
+      "networkx",
+      "ValueRTS (the row's version)",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | traditional",
+     "cells": [
+      "networkx",
+      "traditional",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | testmon",
+     "cells": [
+      "networkx",
+      "testmon",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | NameRTS",
+     "cells": [
+      "networkx",
+      "NameRTS",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | EkstaP",
+     "cells": [
+      "networkx",
+      "EkstaP",
+      "1",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "networkx | TDAD",
+     "cells": [
+      "networkx",
+      "TDAD",
+      "1",
+      "1 / 1",
+      "1 / 1",
+      "1 / 1"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | ValueRTS (the row's version)",
+     "cells": [
+      "packaging",
+      "ValueRTS (the row's version)",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | traditional",
+     "cells": [
+      "packaging",
+      "traditional",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | testmon",
+     "cells": [
+      "packaging",
+      "testmon",
+      "4",
+      "1 / 2",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | NameRTS",
+     "cells": [
+      "packaging",
+      "NameRTS",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | EkstaP",
+     "cells": [
+      "packaging",
+      "EkstaP",
+      "4",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "packaging | TDAD",
+     "cells": [
+      "packaging",
+      "TDAD",
+      "4",
+      "4 / 29",
+      "4 / 29",
+      "4 / 29"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "ValueRTS (the row's version)",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "traditional",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "testmon",
+      "8",
+      "1 / 1",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "NameRTS",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "EkstaP",
+      "8",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "TDAD",
+      "8",
+      "6 / 10",
+      "6 / 10",
+      "6 / 10"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "ValueRTS (the row's version)",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "traditional",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "testmon",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "NameRTS",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "EkstaP",
+      "3",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "TDAD",
+      "3",
+      "3 / 25",
+      "3 / 25",
+      "3 / 25"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "ValueRTS (the row's version)",
+     "cells": [
+      "ValueRTS (the row's version)",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "17",
+      "2 / 3",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "NameRTS",
+     "cells": [
+      "NameRTS",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "EkstaP",
+     "cells": [
+      "EkstaP",
+      "17",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario S",
+     "row": "TDAD",
+     "cells": [
+      "TDAD",
+      "17",
+      "15 / 70",
+      "15 / 70",
+      "15 / 70"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "boto3",
+     "cells": [
+      "boto3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | ValueRTS (the row's version)",
+     "cells": [
+      "fsspec",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | traditional",
+     "cells": [
+      "fsspec",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | testmon",
+     "cells": [
+      "fsspec",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | NameRTS",
+     "cells": [
+      "fsspec",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | EkstaP",
+     "cells": [
+      "fsspec",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "fsspec | TDAD",
+     "cells": [
+      "fsspec",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | ValueRTS (the row's version)",
+     "cells": [
+      "networkx",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | traditional",
+     "cells": [
+      "networkx",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | testmon",
+     "cells": [
+      "networkx",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | NameRTS",
+     "cells": [
+      "networkx",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | EkstaP",
+     "cells": [
+      "networkx",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "networkx | TDAD",
+     "cells": [
+      "networkx",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | ValueRTS (the row's version)",
+     "cells": [
+      "packaging",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | traditional",
+     "cells": [
+      "packaging",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | testmon",
+     "cells": [
+      "packaging",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | NameRTS",
+     "cells": [
+      "packaging",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | EkstaP",
+     "cells": [
+      "packaging",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "packaging | TDAD",
+     "cells": [
+      "packaging",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "s3transfer",
+     "cells": [
+      "s3transfer",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "urllib3",
+     "cells": [
+      "urllib3",
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "ValueRTS (the row's version)",
+     "cells": [
+      "ValueRTS (the row's version)",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "NameRTS",
+     "cells": [
+      "NameRTS",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "EkstaP",
+     "cells": [
+      "EkstaP",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "held-out / Scenario F",
+     "row": "TDAD",
+     "cells": [
+      "TDAD",
+      "0",
+      "0 / 0",
+      "0 / 0",
+      "0 / 0"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | run_all",
+     "cells": [
+      "mwaskom__seaborn",
+      "run_all",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | proviso",
+     "cells": [
+      "mwaskom__seaborn",
+      "proviso",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | traditional",
+     "cells": [
+      "mwaskom__seaborn",
+      "traditional",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | testmon",
+     "cells": [
+      "mwaskom__seaborn",
+      "testmon",
+      "15",
+      "2 / 15",
+      "2 / 15",
+      "2 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | namerts",
+     "cells": [
+      "mwaskom__seaborn",
+      "namerts",
+      "15",
+      "1 / 15",
+      "1 / 15",
+      "1 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | ekstap",
+     "cells": [
+      "mwaskom__seaborn",
+      "ekstap",
+      "15",
+      "0 / 15",
+      "0 / 15",
+      "0 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "mwaskom__seaborn | tdad",
+     "cells": [
+      "mwaskom__seaborn",
+      "tdad",
+      "15",
+      "15 / 15",
+      "15 / 15",
+      "15 / 15"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | run_all",
+     "cells": [
+      "pydata__xarray",
+      "run_all",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | proviso",
+     "cells": [
+      "pydata__xarray",
+      "proviso",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | traditional",
+     "cells": [
+      "pydata__xarray",
+      "traditional",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | testmon",
+     "cells": [
+      "pydata__xarray",
+      "testmon",
+      "74",
+      "6 / 74",
+      "1 / 74",
+      "1 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | namerts",
+     "cells": [
+      "pydata__xarray",
+      "namerts",
+      "74",
+      "5 / 74",
+      "5 / 74",
+      "5 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | ekstap",
+     "cells": [
+      "pydata__xarray",
+      "ekstap",
+      "74",
+      "0 / 74",
+      "0 / 74",
+      "0 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pydata__xarray | tdad",
+     "cells": [
+      "pydata__xarray",
+      "tdad",
+      "74",
+      "58 / 74",
+      "58 / 74",
+      "58 / 74"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | run_all",
+     "cells": [
+      "pylint-dev__pylint",
+      "run_all",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | proviso",
+     "cells": [
+      "pylint-dev__pylint",
+      "proviso",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | traditional",
+     "cells": [
+      "pylint-dev__pylint",
+      "traditional",
+      "18",
+      "0 / 18",
+      "0 / 18",
+      "0 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | testmon",
+     "cells": [
+      "pylint-dev__pylint",
+      "testmon",
+      "18",
+      "2 / 18",
+      "2 / 18",
+      "2 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | namerts",
+     "cells": [
+      "pylint-dev__pylint",
+      "namerts",
+      "18",
+      "7 / 18",
+      "7 / 18",
+      "7 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | ekstap",
+     "cells": [
+      "pylint-dev__pylint",
+      "ekstap",
+      "18",
+      "1 / 18",
+      "1 / 18",
+      "1 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pylint-dev__pylint | tdad",
+     "cells": [
+      "pylint-dev__pylint",
+      "tdad",
+      "18",
+      "14 / 18",
+      "14 / 18",
+      "14 / 18"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | run_all",
+     "cells": [
+      "pytest-dev__pytest",
+      "run_all",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | proviso",
+     "cells": [
+      "pytest-dev__pytest",
+      "proviso",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | traditional",
+     "cells": [
+      "pytest-dev__pytest",
+      "traditional",
+      "8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | testmon",
+     "cells": [
+      "pytest-dev__pytest",
+      "testmon",
+      "8",
+      "2 / 8",
+      "2 / 8",
+      "2 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | ekstap",
+     "cells": [
+      "pytest-dev__pytest",
+      "ekstap",
+      "8",
+      "2 / 8",
+      "2 / 8",
+      "2 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "pytest-dev__pytest | tdad",
+     "cells": [
+      "pytest-dev__pytest",
+      "tdad",
+      "8",
+      "5 / 8",
+      "5 / 8",
+      "5 / 8"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | run_all",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "run_all",
+      "84",
+      "0 / 84",
+      "0 / 84",
+      "0 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | proviso",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "proviso",
+      "84",
+      "16 / 84",
+      "16 / 84",
+      "16 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | traditional",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "traditional",
+      "84",
+      "12 / 84",
+      "12 / 84",
+      "12 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | testmon",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "testmon",
+      "84",
+      "11 / 84",
+      "10 / 84",
+      "10 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | namerts",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "namerts",
+      "84",
+      "22 / 84",
+      "22 / 84",
+      "21 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | ekstap",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "ekstap",
+      "84",
+      "0 / 84",
+      "0 / 84",
+      "0 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sphinx-doc__sphinx | tdad",
+     "cells": [
+      "sphinx-doc__sphinx",
+      "tdad",
+      "84",
+      "65 / 84",
+      "65 / 84",
+      "65 / 84"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | run_all",
+     "cells": [
+      "sympy__sympy",
+      "run_all",
+      "123",
+      "0 / 123",
+      "0 / 123",
+      "0 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | proviso",
+     "cells": [
+      "sympy__sympy",
+      "proviso",
+      "123",
+      "8 / 123",
+      "8 / 123",
+      "8 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | traditional",
+     "cells": [
+      "sympy__sympy",
+      "traditional",
+      "123",
+      "8 / 123",
+      "8 / 123",
+      "8 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | testmon",
+     "cells": [
+      "sympy__sympy",
+      "testmon",
+      "123",
+      "42 / 123",
+      "41 / 123",
+      "41 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | namerts",
+     "cells": [
+      "sympy__sympy",
+      "namerts",
+      "123",
+      "26 / 123",
+      "26 / 123",
+      "26 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "sympy__sympy | ekstap",
+     "cells": [
+      "sympy__sympy",
+      "ekstap",
+      "123",
+      "2 / 123",
+      "2 / 123",
+      "2 / 123"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "run_all",
+     "cells": [
+      "run_all",
+      "322",
+      "0 / 322",
+      "0 / 322",
+      "0 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "proviso",
+     "cells": [
+      "proviso",
+      "322",
+      "24 / 322",
+      "24 / 322",
+      "24 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "traditional",
+     "cells": [
+      "traditional",
+      "322",
+      "20 / 322",
+      "20 / 322",
+      "20 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "testmon",
+     "cells": [
+      "testmon",
+      "322",
+      "65 / 322",
+      "58 / 322",
+      "58 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "namerts",
+     "cells": [
+      "namerts",
+      "314",
+      "61 / 314",
+      "61 / 314",
+      "60 / 314"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "ekstap",
+     "cells": [
+      "ekstap",
+      "322",
+      "5 / 322",
+      "5 / 322",
+      "5 / 322"
+     ]
+    },
+    {
+     "section": "B3",
+     "row": "tdad",
+     "cells": [
+      "tdad",
+      "199",
+      "157 / 199",
+      "157 / 199",
+      "157 / 199"
+     ]
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "held-out | testmon",
+     "cells": [
+      "held-out",
+      "testmon",
+      "3",
+      "3",
+      "0",
+      "0",
+      ""
+     ]
+    },
+    {
+     "section": "How each file-level miss was decided",
+     "row": "held-out | TDAD",
+     "cells": [
+      "held-out",
+      "TDAD",
+      "2",
+      "0",
+      "2",
+      "0",
+      ""
+     ]
+    }
+   ],
+   "text_only_before": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-10 18:41Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario)."
+    },
+    {
+     "section": "(top)",
+     "line": "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's v2.5.1 rows (VALUERTS_V25.md); B1b the instances the inclusion rule keeps (b1b/report.md). Held-out and B3 rows are added when they run (their rows carry the fields from the start). \"not yet re-scored\": rows of a project still running (sqlalchemy, xarray), annotated when it ends; until then counted under (a)."
+    }
+   ],
+   "text_only_after": [
+    {
+     "section": "(top)",
+     "line": "Written 2026-12-17 06:05Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario)."
+    },
+    {
+     "section": "(top)",
+     "line": "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's v2.5.1 rows (VALUERTS_V25.md; B1b: the instances the inclusion rule keeps, from 2026-12-17); B1b the instances the inclusion rule keeps (b1b/report.md); held-out every ok pair of results/heldout/b1/<project>/ (heldout/b1/report.md); B3 in its own section, case-level as b3/report.md scores it. Held-out and B3 rows carry the fields from the start; before 2026-12-17 this file had neither (audit A3). \"not yet re-scored\": rows of a project still running (sqlalchemy, xarray), annotated when it ends; until then counted under (a)."
+    },
+    {
+     "section": "B3",
+     "line": "## B3"
+    },
+    {
+     "section": "B3",
+     "line": "Counted cases as results/b3/report.md counts them: status ok, reproduced, included by the inclusion rule. Each tool over the counted cases where it has a result (as the report's per-tool table; its three main tables keep only the cases where every tool has one). Each cell: cases with a missed failure / cases. (a) the original rule: the row's stored summary (`b3`, from `missed`). (b) the visible rule: b3.py's view (`missed_visible`; a session-level case is scored the same way under both). (c) (b) with the case's order-dependent tests left out (a case whose broken tests are all order-dependent is left out of (c))."
+    },
+    {
+     "section": "B3",
+     "line": "Total, B3:"
+    }
+   ]
+  }
+ ]
+}
