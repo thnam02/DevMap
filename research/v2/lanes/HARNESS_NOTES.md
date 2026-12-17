@@ -704,3 +704,11 @@ The second window waits at most 45 min for this, then is thawed.
   lookup of a renamed method, section G), sphinx-10449 lingma-72b (246 left, import-time NameError `Config`,
   section H), sphinx-9591 patchpilot and sphinx-9698 lingma-7b (2 left each, the two apidoc tests, cross-file
   module cache, section F).
+- 19:25Z **Track F runner written, not run**: trackf.py 2e03280f and lanes/trackf_block.sh 5f5530dc, to V26_ROUND.md's
+  final plan. `plan` gives 1,208 items (B1 S 608, held-out S 300, held-out F 300) in 18 projects; nothing was written
+  (counts only). `block` refused as it must: no tag proviso-v2.6.0, no release.json, no go file
+  ($W/overnight/trackf.go, made by hand on the user's go), and ~/devmap-v26d (the default worktree for v2.6.0) lacks
+  the harness files the steps import (b1.py, heldout_b1.py, abl251.py, recwatch.py): they are copied, or another
+  worktree named in TRACKF_WT_V260, at the tag. Settings per item rotate by k mod 4; each ValueRTS call is cold in a
+  new process with its parts timed inside (warm = per-change, stated); blocks wait 5 quiet minutes and are discarded
+  if another unit ran.
