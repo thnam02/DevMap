@@ -2,6 +2,8 @@
 # nrlog_sweep.sh (user, 2026-12-12): compresses finished NameRTS/EkstaP logs (nrlog_compress.py; reader helper nrlog.py).
 # First pass: B1 (complete projects not queued again), held-out, B3 non-sympy, then B3 sympy's finished instances.
 # Then every 30 minutes: B3 sympy instances whose every case has finished since (never an instance in progress).
+# (user, 2026-12-17, after C: filled on 12-16) Every pass also takes b1b-sympy: the finished instances of B1b sympy's
+# v2.5.1 run (never the instance in progress); nrlog_compress.py says how a log is assigned to its instance.
 # Each pass is a unit on the side slice at idle CPU and IO priority (CPU 5, SCHED_IDLE, idle IO, MemoryMax 2G); it does
 # not wait at side.hold, since its purpose is disk space. results/nrlog_manifest.jsonl is committed after a pass that
 # changed it. Tmux nrsweep.
@@ -21,5 +23,5 @@ pass() {
     $G commit -q -m "nrlog_manifest.jsonl: NameRTS/EkstaP logs compressed, each verified by sha256 and size ($(wc -l < $f) logs)" -- $f
     GIT_TERMINAL_PROMPT=0 git push -q origin eval-pc 2>&1 | grep -vE 'moved|new location|DevMap'; fi
 }
-pass b1,heldout,b3-other,b3-sympy
-while true; do sleep 1800; pass b3-sympy; done
+pass b1,heldout,b3-other,b3-sympy,b1b-sympy
+while true; do sleep 1800; pass b3-sympy,b1b-sympy; done
