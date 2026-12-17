@@ -10,7 +10,7 @@ Not measured yet (measured of counted scenario rows):
 - B1 xarray: 84 of 100
 - B3 sympy__sympy: 0 of 37
 
-Written 2026-12-17T11:10:03Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
+Written 2026-12-17T11:32:15Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
 
 Measured (scenario rows with every configuration scored, of counted): B1 896 of 1216; B1B 159 of 159; B3 47 of 84.
 
@@ -85,6 +85,7 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 | v26eval-select-b1-pvlib | 2026-12-16 08:56:08 | 479 | no |
 | v26eval-select-b1-pygments | 2026-12-16 11:27:00 | 848 | no |
 | v26eval-select-b1-pvlib | 2026-12-16 12:18:58 | 734 | no |
+| v26x-test | 2026-12-16 12:43:20 | 725 | no |
 | v26eval-select-b1-pygments | 2026-12-16 14:50:13 | 832 | no |
 | v26eval-select-b1-loguru | 2026-12-16 14:59:26 | 336 | no |
 | v26eval-select-b1-datasette | 2026-12-16 15:49:16 | 1,741 | no |
@@ -100,6 +101,12 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 | v26eval-select-b3-pytest-dev__pytest | 2026-12-17 09:26:09 | 334 | no |
 | v26eval-select-b3-sphinx-doc__sphinx | 2026-12-17 09:40:36 | 1,126 | no |
 | v26eval-select-b1-dask | 2026-12-17 09:41:38 | 2,048 | **yes (oom-kill)** |
+| v26x-v26_explainpy-pick | 2026-12-17 09:44:50 | 423 | no |
+| v26x-v26_explainpy-run-pygments | 2026-12-17 09:46:38 | 534 | no |
+| v26x-v26_explainpy-run-datasette | 2026-12-17 09:48:11 | 716 | no |
+| v26x-v26_explainpy-run-seaborn | 2026-12-17 09:50:53 | 772 | no |
+| v26x-v26_explainpy-run-xarray | 2026-12-17 09:52:41 | 2,048 | **yes (oom-kill)** |
+| v26x-v26_writepy---preliminary | 2026-12-17 09:52:45 | 1 | no |
 
 ## B1 per development project (mean time share change, pp; cases completed)
 
@@ -114,6 +121,49 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 | sphinx | 100 | 39.9 | +0.0 (0/3) | +0.0 (0/3) | +0.0 (0/3) | +0.0 (0/3) | +0.0 (0/3) | +26.6 (0/3) | +26.6 (0/3) |
 | sqlglot | 104 | 56.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +4.0 | +4.0 |
 | xarray | 84 | 39.7 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +5.3 | +5.3 |
+
+## Benefit side: cases completed and made incomplete, per configuration
+
+A case is incomplete when the visible rule finds a confirmed failure missed. Completed: incomplete with off, complete with the configuration. Made incomplete: complete with off, incomplete with the configuration. Over the parts measured so far.
+
+| Configuration | B1 completed / made incomplete (incomplete with off) | B1b | B3 |
+|---|---|---|---|
+| F1 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 0 / 0 (16 of 47) |
+| F3 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 0 / 0 (16 of 47) |
+| F5 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 0 / 0 (16 of 47) |
+| F6 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 0 / 0 (16 of 47) |
+| default | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 0 / 0 (16 of 47) |
+| F2 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 12 / 0 (16 of 47) |
+| default+F2 | 0 / 0 (3 of 896) | 0 / 0 (0 of 159) | 12 / 0 (16 of 47) |
+
+Case ids:
+
+- F2, B3 completed: sphinx-doc__sphinx sphinx-doc__sphinx-10323::verified/20250112_ugaiforge A, sphinx-doc__sphinx sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano A, sphinx-doc__sphinx sphinx-doc__sphinx-10449::verified/20241120_artemis_agent A, sphinx-doc__sphinx sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20250410_cortexa A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 A, sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet A, sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 A, sphinx-doc__sphinx sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5 A, sphinx-doc__sphinx sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16 A, sphinx-doc__sphinx sphinx-doc__sphinx-9902::test/20240820_honeycomb A
+- default+F2, B3 completed: sphinx-doc__sphinx sphinx-doc__sphinx-10323::verified/20250112_ugaiforge A, sphinx-doc__sphinx sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano A, sphinx-doc__sphinx sphinx-doc__sphinx-10449::verified/20241120_artemis_agent A, sphinx-doc__sphinx sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1 A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20250410_cortexa A, sphinx-doc__sphinx sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6 A, sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet A, sphinx-doc__sphinx sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022 A, sphinx-doc__sphinx sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5 A, sphinx-doc__sphinx sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16 A, sphinx-doc__sphinx sphinx-doc__sphinx-9902::test/20240820_honeycomb A
+
+By project (completed / made incomplete; incomplete with off in brackets):
+
+| Bench | Project | F1 | F3 | F5 | F6 | default | F2 | default+F2 |
+|---|---|---|---|---|---|---|---|---|
+| B1 | datasette | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | loguru | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | pvlib | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | pygments | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | pylint | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | seaborn | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | sphinx | 0 / 0 (3) | 0 / 0 (3) | 0 / 0 (3) | 0 / 0 (3) | 0 / 0 (3) | 0 / 0 (3) | 0 / 0 (3) |
+| B1 | sqlglot | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1 | xarray | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1B | mwaskom__seaborn | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1B | pydata__xarray | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1B | pylint-dev__pylint | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1B | pytest-dev__pytest | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B1B | sphinx-doc__sphinx | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B3 | mwaskom__seaborn | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B3 | pydata__xarray | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B3 | pylint-dev__pylint | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B3 | pytest-dev__pytest | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) | 0 / 0 (0) |
+| B3 | sphinx-doc__sphinx | 0 / 0 (16) | 0 / 0 (16) | 0 / 0 (16) | 0 / 0 (16) | 0 / 0 (16) | 12 / 0 (16) | 12 / 0 (16) |
 
 ## F3: dunders not compared because their value comes from a file git does not track
 
