@@ -47,7 +47,7 @@ def main():
     import b1
     import pipeline as PL
     out_p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(V.OUTR, "f3_version.json")
-    picks = (V.jl(os.path.join(V.OUTR, "explain", "picks.json")) or {}).get("picks", {})
+    picks = (V.jl(os.path.join(V.work_out(), "explain", "picks.json")) or {}).get("picks", {})
     want = {(p["project"], p["id"][:12]) for c in ("F3", "default") for p in picks.get(c, [])}
     out = {"per_project": {}, "largest_increase_pairs": {}}
     for name in V.B1_DEV:
