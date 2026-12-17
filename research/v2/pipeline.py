@@ -262,6 +262,11 @@ def _limit_memory():
 def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_TIMEOUT", "900"))):
     e = env(tree, [PLUG])
     e["OUTCOMES_OUT"] = out
+    # (user, 2026-12-17) audit Part 2: pytest's own set-up, call and teardown durations per test, beside the outcomes
+    # (plug/phases.py observes only), when the runner asks for them; without PROVISO_PHASES=1 the run is unchanged
+    phases = ["-p", "phases"] if os.environ.get("PROVISO_PHASES") == "1" else []
+    if phases:
+        e["PHASES_OUT"] = out + ".phases"
     LAST_NO_OUTCOMES[0] = None
     LAST_RETRY[0] = None
     attempts = []
@@ -272,7 +277,7 @@ def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_
         if os.path.exists(out):
             os.remove(out)
         t0 = time.time()
-        r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
+        r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *phases, *PYTEST, *CFG["pytest_args"],
                             *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
                            preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
         got = jload(out, {})
