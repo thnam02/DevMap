@@ -1,0 +1,3675 @@
+{
+ "counts": [
+  {
+   "group": "sample_without_miss",
+   "tool": "namerts",
+   "prior": "mismatch",
+   "n": 1
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "namerts",
+   "prior": "reproduced",
+   "n": 15
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "n": 53
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)",
+   "n": 45
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)",
+   "n": 15
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "n": 45
+  },
+  {
+   "group": "sample_without_miss",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "n": 26
+  },
+  {
+   "group": "with_miss",
+   "tool": "namerts",
+   "prior": "reproduced",
+   "n": 16
+  },
+  {
+   "group": "with_miss",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "n": 10
+  },
+  {
+   "group": "with_miss",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "n": 18
+  },
+  {
+   "group": "with_miss",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "n": 15
+  }
+ ],
+ "targets": [
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e97",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e97",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5318
+    ],
+    "files": [
+     32,
+     1527
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     58,
+     5301
+    ],
+    "files": [
+     38,
+     1518
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     58,
+     5301
+    ],
+    "files": [
+     38,
+     1518
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c15",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5295
+    ],
+    "files": [
+     32,
+     1515
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5295
+    ],
+    "files": [
+     32,
+     1515
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc7",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5304
+    ],
+    "files": [
+     32,
+     1521
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5318
+    ],
+    "files": [
+     32,
+     1527
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5304
+    ],
+    "files": [
+     32,
+     1521
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     58,
+     5301
+    ],
+    "files": [
+     38,
+     1518
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     58,
+     5301
+    ],
+    "files": [
+     38,
+     1518
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5295
+    ],
+    "files": [
+     32,
+     1515
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     32,
+     5295
+    ],
+    "files": [
+     32,
+     1515
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567",
+   "scenario": "F",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb35",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5",
+   "scenario": "F",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "25886343588b",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "cb5d8da1bac8",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7eb",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "5cc5ef046e82",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     5,
+     1298
+    ],
+    "files": [
+     4,
+     55
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "5cc5ef046e82",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     5,
+     1298
+    ],
+    "files": [
+     4,
+     55
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     8055,
+     11668
+    ],
+    "files": [
+     35,
+     44
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5136",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4421",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4516",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11148",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1616,
+     3414
+    ],
+    "files": [
+     54,
+     71
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4604",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-8929",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     8055,
+     11668
+    ],
+    "files": [
+     35,
+     44
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4421",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4516",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4604",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5136",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "with_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11148",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1616,
+     3414
+    ],
+    "files": [
+     54,
+     71
+    ],
+    "missed": [
+     1,
+     0
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "d334539a1e2d",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "eb0cf8af6fbb",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "d7023536c414",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "25a0f9e03dac",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "b338c6f5f6b3",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "a994fb7e633e",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "ed0daf8b6368",
+   "scenario": "F",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "9bce2eec7c2b",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "cb8be876664c",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "5fe5606b905f",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "ceef35162265",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "F",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "ad14b5bf9f2e",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "7f1cf60c8848",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "reproduced"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7eb",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "ad14b5bf9f2e",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "b0c50ba7bc2e",
+   "scenario": "F",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "6219f2ffea51",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "15a77f1d89c3",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ded286719f3e",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "25886343588b",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "2093264f6f5e",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5",
+   "scenario": "F",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb35",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "a994fb7e633e",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c15",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "44740e5e5cdd",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "38b63ac1d9c1",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "620772ad0209",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "83c9d118999f",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5",
+   "scenario": "F",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "5e6887adc805",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "49d6ed436647",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567",
+   "scenario": "F",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "a7fcf9e07f53",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "6de29fdce762",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d",
+   "scenario": "S",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "7422cf32b1cf",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1683,
+     1685
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "loguru",
+   "id": "620772ad0209",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "5e6887adc805",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     105,
+     1302
+    ],
+    "files": [
+     15,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "7b7e3c7b25c9",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc7",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     39,
+     5339
+    ],
+    "files": [
+     36,
+     1541
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "datasette",
+   "id": "92c7d4b60888",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "447124279d69",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7eb",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1088,
+     1314
+    ],
+    "files": [
+     47,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "6de29fdce762",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1230,
+     1311
+    ],
+    "files": [
+     47,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "49d6ed436647",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1250,
+     1296
+    ],
+    "files": [
+     49,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "b0c50ba7bc2e",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "ad14b5bf9f2e",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     49,
+     50
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "b4916e11dd9a",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "c66868215665",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1320,
+     1322
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ded286719f3e",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1",
+   "project": "pylint",
+   "id": "44740e5e5cdd",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1080,
+     1081
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sympy",
+   "id": "16872fde0eca",
+   "scenario": "S",
+   "tool": "namerts",
+   "prior": "mismatch",
+   "mismatch": {
+    "files": [
+     611,
+     610
+    ]
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "id": "eb0cf8af6fbb",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     49,
+     50
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "id": "eb0cf8af6fbb",
+   "scenario": "F",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     49,
+     50
+    ]
+   },
+   "testmon_env": {
+    "same": true,
+    "added_since": [],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "49d6ed436647",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1250,
+     1296
+    ],
+    "files": [
+     49,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "fdc0339b219d",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1258,
+     1297
+    ],
+    "files": [
+     49,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "7f1cf60c8848",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1240,
+     1321
+    ],
+    "files": [
+     47,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "6de29fdce762",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1230,
+     1311
+    ],
+    "files": [
+     47,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "ba6c1d6d6c15",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     37,
+     5297
+    ],
+    "files": [
+     34,
+     1517
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "f2b81bfb2d2c",
+   "scenario": "S",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     194,
+     1321
+    ],
+    "files": [
+     24,
+     55
+    ]
+   },
+   "testmon_env": {
+    "same": false,
+    "added_since": [
+     "httpcore 1.0",
+     "httpx 0.29"
+    ],
+    "gone_since": []
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6971",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10451",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4858",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9798",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7147",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9829",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8713",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4812",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9654",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6999",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3276",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6601",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7400",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3216",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9673",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11109",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10021",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11266",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10449",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3407",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9902",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3202",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3187",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9798",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6823",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9931",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3217",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4970",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4669",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7120",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4858",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6857",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9799",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7233",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7112",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6598",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7089",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6971",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7003",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9673",
+   "scenario": "R",
+   "tool": "proviso",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "scenario": "R",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3216",
+   "scenario": "R",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7347",
+   "scenario": "R",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-4879",
+   "scenario": "R",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7233",
+   "scenario": "R",
+   "tool": "proviso-v2.3.2",
+   "prior": "not tried (the redo redid ValueRTS from a new map on v2.5.1)"
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9982",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9711",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6823",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     7650,
+     11689
+    ],
+    "files": [
+     31,
+     44
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11217",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     2730,
+     3419
+    ],
+    "files": [
+     65,
+     71
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7089",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7229",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     8,
+     11826
+    ],
+    "files": [
+     4,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6400",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     2869,
+     6987
+    ],
+    "files": [
+     21,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9673",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-4879",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     966,
+     11747
+    ],
+    "files": [
+     4,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     90,
+     11753
+    ],
+    "files": [
+     12,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6857",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     4265,
+     11697
+    ],
+    "files": [
+     23,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6598",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     223,
+     6975
+    ],
+    "files": [
+     2,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7150",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1087,
+     11741
+    ],
+    "files": [
+     5,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9798",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6548",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6386",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     35,
+     6830
+    ],
+    "files": [
+     4,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5201",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7112",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     7908,
+     11738
+    ],
+    "files": [
+     34,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6394",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     56,
+     6831
+    ],
+    "files": [
+     5,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9931",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8284",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4398",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6599",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     20,
+     6972
+    ],
+    "files": [
+     1,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3394",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7347",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     4319,
+     11848
+    ],
+    "files": [
+     29,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     542,
+     11695
+    ],
+    "files": [
+     13,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9698",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6394",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10137",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10021",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10097",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6744",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11266",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8713",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4812",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4492",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4175",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9999",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6882",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10048",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7391",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3216",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10451",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3276",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10504",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6857",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7112",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3202",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9982",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10819",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6598",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8509",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11192",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7229",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6999",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10321",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10457",
+   "scenario": "R",
+   "tool": "namerts",
+   "prior": "rerun failed",
+   "error_tail": "selection rerun failed: RuntimeError('NameRTS selection failed: Traceback (most recent call last):\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 129, in <module>\\n    main()\\n  File \"/home/thnam/devmap-v251-6de5486/research/v2/namerts_driver.py\", line 109, in main\\n  "
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7233",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     3,
+     11812
+    ],
+    "files": [
+     1,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7147",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1128,
+     11740
+    ],
+    "files": [
+     6,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6394",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     56,
+     6831
+    ],
+    "files": [
+     5,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9602",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     207,
+     1651
+    ],
+    "files": [
+     37,
+     98
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10360",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     1545,
+     1744
+    ],
+    "files": [
+     94,
+     101
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4175",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4812",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4669",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5201",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10321",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     430,
+     1739
+    ],
+    "files": [
+     47,
+     101
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4398",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6601",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     21,
+     6972
+    ],
+    "files": [
+     1,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6400",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     2869,
+     6987
+    ],
+    "files": [
+     21,
+     32
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4492",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10323",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     330,
+     1740
+    ],
+    "files": [
+     39,
+     101
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6882",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     664,
+     11691
+    ],
+    "files": [
+     4,
+     44
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7003",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     6281,
+     11710
+    ],
+    "files": [
+     31,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7120",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     13,
+     11732
+    ],
+    "files": [
+     2,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4661",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "reproduced",
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  },
+  {
+   "group": "sample_without_miss",
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "scenario": "R",
+   "tool": "testmon",
+   "prior": "mismatch",
+   "mismatch": {
+    "selected": [
+     542,
+     11695
+    ],
+    "files": [
+     13,
+     45
+    ]
+   },
+   "testmon_env": {
+    "same": null,
+    "why": "B1b: SWE environment (installed project version differs per instance)"
+   }
+  }
+ ]
+}
