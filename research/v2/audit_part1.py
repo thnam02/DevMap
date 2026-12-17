@@ -168,7 +168,9 @@ def b1_family(name, base, projects, planned_of, report_path):
                                                  + "; ".join(short(x[3].get("superseded"), 60) for x in xs if x[0] == "superseded")})
         extra = sorted(set(by_id) - set(planned))
         case = collections.Counter()
-        per_tool = {sc: {t: collections.Counter() for t in TOOLS} for sc in ("S", "F")}
+        tools_here = sorted({t for u in final.values() if u and u[0] == "rows" for sc in ("S", "F")
+                             for t in ((u[3].get(sc) or {}).get("tools") or {})} | set(TOOLS))
+        per_tool = {sc: {t: collections.Counter() for t in tools_here} for sc in ("S", "F")}
         recount = {sc: {"n": 0, "breaking": 0, "tools": {}} for sc in ("S", "F")}
         for cid, use in final.items():
             if use is None:
@@ -184,7 +186,7 @@ def b1_family(name, base, projects, planned_of, report_path):
                 case["counted (status ok)"] += 1
                 bucket = "ok"
             for sc in ("S", "F"):
-                for t in TOOLS:
+                for t in tools_here:
                     if bucket != "ok":
                         per_tool[sc][t]["excluded: case not ok"] += 1
                         continue
@@ -231,6 +233,8 @@ def b1_family(name, base, projects, planned_of, report_path):
                     res["report_mismatches"].append(f"{p} {sc}: header {k} report {r[k]} recount {mine[k]}")
             for t, rt in r["tools"].items():
                 m = mine["tools"].get(t)
+                if m is None and rt["pairs"] == 0:
+                    continue
                 if m is None:
                     res["report_mismatches"].append(f"{p} {sc} {t}: in the report ({rt['pairs']} pairs), no counted pair in the recount")
                     continue
@@ -286,8 +290,11 @@ def parse_vo(path):
 def b1_v251_view():
     rep = parse_vo(os.path.join(RES, "b1", "VALUERTS_V25.md"))
     mism, counts, notes = [], {}, []
-    for p in B1_PROJECTS:
-        if p in B1_FULL_V251:
+    for p in B1_PROJECTS + ["B1b"]:
+        if p == "B1b":
+            rows = {r["id"]: r for _, _, r in jl(os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl"))}
+            src = "b1b/valuerts-v2.5.1/rows.jsonl (ValueRTS-only redo; the report does not apply the inclusion rule)"
+        elif p in B1_FULL_V251:
             rows = {}
             for f in rows_files(os.path.join(RES, "b1", p)):
                 for _, _, r in jl(f):
@@ -296,7 +303,7 @@ def b1_v251_view():
         else:
             rows = {r["id"]: r for _, _, r in jl(os.path.join(RES, "b1", p, "valuerts-v2.5.1", "rows.jsonl"))}
             src = "valuerts-v2.5.1/rows.jsonl (ValueRTS-only redo)"
-        for sc in ("S", "F"):
+        for sc in (("R",) if p == "B1b" else ("S", "F")):
             for t in TOOLS:
                 n = {"strict": 0, "error_only": 0}
                 vis, orig = [0, 0], [0, 0]
@@ -308,6 +315,8 @@ def b1_v251_view():
                         continue
                     n["error_only"] += 1
                     if e.get("did_not_run"):
+                        dnr = counts.setdefault(("did_not_run", p, sc, t), {"n": 0, "with_miss": 0, "tests": 0})
+                        dnr["n"] += 1; dnr["with_miss"] += bool(mv(e)); dnr["tests"] += len(mv(e))
                         continue
                     n["strict"] += 1
                     vis[0] += bool(mv(e)); vis[1] += len(mv(e))
@@ -325,7 +334,9 @@ def b1_v251_view():
                 for k in ("vis", "orig"):
                     if r[k] is not None and tuple(r[k]) != (counts[(p, sc, t)][k]):
                         mism.append(f"{p} {sc} {t}: {k} report {r[k]} recount {counts[(p, sc, t)][k]}")
-    return {"mismatches": mism, "n_keys_compared": sum(1 for k in counts), "report_keys": len(rep)}
+    dnr = {" ".join(k[1:]): v for k, v in counts.items() if k[0] == "did_not_run"}
+    return {"mismatches": mism, "n_keys_compared": sum(1 for k in counts if k[0] != "did_not_run"), "report_keys": len(rep),
+            "did_not_run_entries_counted_by_the_report": dnr}
 
 
 # ------------------------------------------------------------------------------------------------ B1b
@@ -431,6 +442,8 @@ def b1b():
                         t = re.sub(r"\s*\(.*?\)", "", c[0]).strip()
                         rr = {"ran": pair(c[1]), "vis": pair(c[2]), "vis_tests": pair(c[3]), "orig": pair(c[5])}
                         mine = src.get(t)
+                        if mine is None and rr["ran"] and rr["ran"][0] == 0:
+                            continue
                         if mine is None:
                             mism.append(f"{repo} {label} {t}: in the report, no counted instance in the recount")
                             continue
