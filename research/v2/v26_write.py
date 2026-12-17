@@ -62,6 +62,99 @@ def items():
             yield "b3", x.get("repo"), x.get("id"), "A", x["A"], x
 
 
+_STORED = {}
+
+
+def _stored_rel(b, p, i, sc):
+    """The stored v2.5.1 selection file of a Track C row, as v26_eval passes it to Score (relative to BASE_WORK)."""
+    if b == "b1":
+        if ("b1", p) not in _STORED:
+            import abl251 as A
+            _STORED[("b1", p)] = A.v251_rows(p)
+        r = _STORED[("b1", p)].get(i) or {}
+        return ((r.get(sc) or {}).get("selections") or {}).get("file")
+    if b == "b1b":
+        if "b1b" not in _STORED:
+            _STORED["b1b"] = {r["id"]: r for r in V.b1b_rows()}
+        r = _STORED["b1b"].get(i) or {}
+        return ((r.get("R") or {}).get("selections") or {}).get("file")
+    import b3_missdiag as MD
+    import pipeline as PL
+    if "b3" not in _STORED:
+        _STORED["b3"] = {r["id"]: r for r in V.b3_rows()}
+    r = _STORED["b3"].get(i)
+    return None if r is None else os.path.relpath(os.path.join(MD.case_dir(r), "A_selections.json"), PL.BASE_WORK)
+
+
+def _detree(ids):
+    """Every tree path (<work>/<project>/trees/<tree>) in a test id replaced by one placeholder (the redo's
+    valuerts_only._retree renames the same paths, to one tree)."""
+    import re
+    import pipeline as PL
+    rx = re.compile(re.escape(os.path.abspath(PL.BASE_WORK)) + r"/[^/\s\[\]]+/trees/[^/\s\[\]]+")
+    return sorted(rx.sub("<tree>", n) for n in ids)
+
+
+def _rid(b, p, i, s):
+    return f"{p} {i[:10]} {s}" if b == "b1" else f"{i}"
+
+
+def renamed_equal(b, r):
+    """True when the row's off selection equals the stored v2.5.1 one after the path rename; else a short reason."""
+    p, i, sc, recs, x = r
+    raw = (recs.get("off") or {}).get("raw")
+    try:
+        st = V.stored_raw(_stored_rel(b, p, i, sc))
+    except Exception as e:  # noqa: BLE001
+        return f"stored selection not read: {type(e).__name__}"
+    if st == "missing" or raw is None or st is None:
+        return "no stored selection" if st == "missing" else ("full suite on one side" if (raw is None) != (st is None)
+                                                              else True)
+    a, s = _detree(raw), _detree(st)
+    if a == s:
+        return True
+    return f"{len(set(a) - set(s))} more, {len(set(s) - set(a))} fewer after the rename"
+
+
+# (user, 2026-12-18) the cause of each B3 case that F2 leaves incomplete, from the stored diagnosis
+# (results/b3/MISS_DIAGNOSIS_B3.notes.md, sections C, F, G, H; testmon_why.py's per-case cause counts)
+F2_LEFT_CAUSE = {
+    "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20":
+        "name lookup in code the tests ran (notes, section G): the patch renames a method of LiteralIncludeReader; the "
+        "`warnings` test root's tests look it up (`self.prepend_filter`) in `read` before the encoding error, so after "
+        "the patch they fail with AttributeError. Their base records hold `read` and `read_file`, never the removed "
+        "filter: no rule links them. Not a shared build, so F2's order does not reach them",
+    "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b":
+        "name lookup at import time (notes, section H): the patch annotates a parameter of "
+        "`augment_descriptions_with_types` with `Config`, which `sphinx/ext/autodoc/typehints.py` never imports, so "
+        "the module raises NameError when imported (mostly in setup). The tests' records hold the changed function "
+        "only in their fixtures' setup, or not at all; F2 completes those reached through a shared build only",
+    "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR":
+        "cross-file state (notes, section H's table: 2 cross-file; the same two apidoc tests as sphinx-9698 lingma, "
+        "traced in section F, not traced for this case): a module cached "
+        "by an earlier test file in the same session lets `autodoc_target` import; alone, the tests never run the "
+        "changed function, so their records hold none of it. No shared build: F2 does not reach them",
+    "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b":
+        "cross-file state (notes, section F, traced 2026-12-07): `test_ext_apidoc.py::test_simple` and "
+        "`::test_multibyte_parameters` reach `PyProperty.get_index_text` only through a module cached by an earlier "
+        "test file in the session; alone and with their file they pass and never call it. No shared build: F2 does "
+        "not reach them",
+}
+
+
+def f2_left(data):
+    """B3 (and B1, B1b) cases incomplete with off and still incomplete with F2: per case the tests left and the cause."""
+    out = []
+    for b in ("b1", "b1b", "b3"):
+        for p, i, sc, recs, x in data.get(b, []):
+            o, f = ((recs.get("off") or {}).get("score") or {}), ((recs.get("F2") or {}).get("score") or {})
+            if o.get("missed_visible") and f.get("missed_visible"):
+                out.append({"bench": b, "project": p, "id": i, "scenario": sc, "missed_off": len(o["missed_visible"]),
+                            "missed_F2": len(f["missed_visible"]), "examples": sorted(f["missed_visible"])[:3],
+                            "cause": F2_LEFT_CAUSE.get(i, "not diagnosed")})
+    return out
+
+
 def pct(v):
     return f"{100 * v:.1f}"
 
@@ -185,7 +278,14 @@ def write(preliminary=False, without=()):
           "Every measured scenario row is checked (PROVISO_FIX=\"\", the v26 code): its raw selection against the "
           "stored v2.5.1 one, and its visible misses against the stored entry's. Records made before the Track C "
           "interpreter fix (pvlib and pygments, kept apart in v26eval-wrongpy-20261216) are not read.", "",
-          "| Benchmark | Rows checked | Selection equal | Visible misses equal | All matched |", "|---|---|---|---|---|"]
+          "**After the path rename** (user, 2026-12-17/18; pylint identity cause (b)): a test id that holds the "
+          "absolute path of the tree it ran in (pylint's `test_crash[...]`, `test_package[...]`) names the stored "
+          "run's worker tree on one side and Track C's tree on the other. Each row whose raw selection differs is "
+          "compared again with every such path (`<work>/<project>/trees/<tree>`) replaced by one placeholder, as "
+          "the redo's `valuerts_only._retree` renames them; a row still different after that is an identity "
+          "mismatch the rename does not explain.", "",
+          "| Benchmark | Rows checked | Selection equal | Equal after the path rename | Visible misses equal | "
+          "All matched (after the rename) |", "|---|---|---|---|---|---|"]
     id_rows = []
     heads = collections.Counter()
     for b in ("b1", "b1b", "b3"):
@@ -194,18 +294,37 @@ def write(preliminary=False, without=()):
         bad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {}).get("raw_equal")]
         mvbad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {})
                  .get("missed_visible_equal")]
+        ren = {}
+        for r in rows:
+            if not ((r[3].get("off") or {}).get("check") or {}).get("raw_equal"):
+                ren[(r[0], r[1], r[2])] = renamed_equal(b, r)
+        unexpl = [k for k, v in ren.items() if v is not True]
         for r in rows:
             heads[(r[4].get("src_head"), r[4].get("src_dirty"))] += 1
         gate["benches"].setdefault(b, {})["identity"] = {"rows": len(rows), "raw_equal": sum(1 for c in chk if c.get(
             "raw_equal")), "missed_visible_equal": sum(1 for c in chk if c.get("missed_visible_equal")),
-            "raw_differs": bad[:50], "missed_visible_differs": mvbad[:50]}
+            "raw_differs": bad[:50], "missed_visible_differs": mvbad[:50],
+            "equal_after_rename": sum(1 for c in chk if c.get("raw_equal")) + sum(1 for v in ren.values() if v is True),
+            "renamed_equal": [k for k, v in ren.items() if v is True][:50],
+            "differs_after_rename": [list(k) + [ren[k]] for k in unexpl][:50]}
         g = gate["benches"][b]["identity"]
-        allm = g["rows"] > 0 and g["raw_equal"] == g["rows"] and g["missed_visible_equal"] == g["rows"]
+        allm = g["rows"] > 0 and g["equal_after_rename"] == g["rows"] and g["missed_visible_equal"] == g["rows"]
         g["all_matched"] = allm
-        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {g['rows']} | {g['raw_equal']} | {g['missed_visible_equal']} | "
+        g["all_matched_before_rename"] = g["rows"] > 0 and g["raw_equal"] == g["rows"] and \
+            g["missed_visible_equal"] == g["rows"]
+        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {g['rows']} | {g['raw_equal']} | "
+                 f"{g['equal_after_rename']} | {g['missed_visible_equal']} | "
                  + ("yes" if allm else ("no rows yet" if not g["rows"] else "**no**")) + " |")
-        if bad or mvbad:
-            id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} differs: " + ", ".join(f"{p} {i[:10]} {s}" for p, i, s in (bad or mvbad)[:10]))
+        if g["renamed_equal"]:
+            id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} equal only after the path rename "
+                           f"({len(ren) - len(unexpl)}): " + ", ".join(_rid(b, p, i, s) for p, i, s in g["renamed_equal"][:12])
+                           + (" ..." if len(ren) - len(unexpl) > 12 else ""))
+        if unexpl:
+            id_rows.append(f"- **{dict(b1='B1', b1b='B1b', b3='B3')[b]} differs after the path rename ({len(unexpl)}; "
+                           "stop rule):** " + ", ".join(f"{_rid(b, p, i, s)} ({ren[(p, i, s)]})" for p, i, s in unexpl[:10]))
+        if mvbad:
+            id_rows.append(f"- **{dict(b1='B1', b1b='B1b', b3='B3')[b]} visible misses differ ({len(mvbad)}):** "
+                           + ", ".join(_rid(b, p, i, s) for p, i, s in mvbad[:10]))
     L += [""] + id_rows
     # (user, 2026-12-16) which commit each Track C number came from: per benchmark and project, the src commit of
     # the checkout each record was made in (v26_eval.py records it with every item)
@@ -385,6 +504,22 @@ def write(preliminary=False, without=()):
                 v = ((table[c].get(b) or {}).get("per_project") or {}).get(p)
                 cells.append("–" if not v else f"{v['completed']} / {v['made_incomplete']} ({v['incomplete_before']})")
             L.append(f"| {b.upper()} | {p} | " + " | ".join(cells) + " |")
+    # ---------------------------------------------------------------- F2: the cases it leaves incomplete (user, 2026-12-18)
+    left = f2_left(data)
+    gate["f2_left"] = left
+    L += ["", "## F2: the cases it leaves incomplete, and why", "",
+          "Cases incomplete with off and still incomplete with F2 (order-in-file mode), with the cause of the tests "
+          "it still misses, from the stored diagnosis (`results/b3/MISS_DIAGNOSIS_B3.notes.md`). F2 orders the tests "
+          "that share a build; it does not reach a test whose miss has another cause.", ""]
+    if left:
+        L += ["| Bench | Case | Missed with off | Missed with F2 | Cause |", "|---|---|---|---|---|"]
+        for e in left:
+            L.append(f"| {e['bench'].upper()} | {e['id'] if e['bench'] != 'b1' else e['project'] + ' ' + e['id'][:12] + ' ' + e['scenario']} | "
+                     f"{e['missed_off']} | {e['missed_F2']} | {e['cause']} |")
+        L += ["", "Tests F2 still misses (first 3 per case):", ""]
+        L += [f"- {e['id'][:60]}: " + ", ".join(f"`{t}`" for t in e["examples"]) for e in left]
+    else:
+        L.append("None.")
     # ---------------------------------------------------------------- F3's skipped dunders
     skipped = collections.defaultdict(set)
     compared = collections.Counter()
