@@ -36,6 +36,12 @@ missed_visible verdict differs) stops the run (exit 3, "REGEN STOP") and nothing
                       listed is reported "not run in this stage" instead of being run (stage 1: empty, so no NameRTS)
   REGEN_TAG_SUFFIX    added to the redo's tag, so a stage that runs fewer tools has its own output folder and trees
                       (the redo skips a pair already in its folder)
+  REGEN_RETRY         comma list of row-id prefixes run again although they have a row written before
+                      REGEN_RETRY_BEFORE (ISO time): a harness fault such as `uv` or NameRTS's deps missing from the
+                      lane's environment, or a B1 pair run with the wrong project environment (2026-12-18). The new row
+                      is added beside the old one and the report takes the last. Give the retry its own
+                      REGEN_TAG_SUFFIX (the redo skips a pair already in its output folder).
+  next SRC ENV        prints the next pending pair as "kind project row-id" (same filters), or nothing
   REGEN_SKIP          a file of row ids (one per line) to leave out: pairs killed at the side cap, deferred to the
                       main slice (user, 2026-12-17: a kill at the cap is not a disagreement)
 """
@@ -331,8 +337,37 @@ def _compare(t, stored_row, new_row):
 
 
 def _done():
-    return {(r["target"]["bench"], r["target"]["project"], r["target"]["id"], r["target"]["scenario"], r["target"]["tool"])
-            for r in (json.loads(l) for l in open(ROWS) if l.strip())} if os.path.exists(ROWS) else set()
+    """{target key: time of its last row}"""
+    out = {}
+    for r in (json.loads(l) for l in open(ROWS) if l.strip()) if os.path.exists(ROWS) else []:
+        out[(r["target"]["bench"], r["target"]["project"], r["target"]["id"], r["target"]["scenario"],
+             r["target"]["tool"])] = r.get("at", "")
+    return out
+
+
+def _pending(src, env):
+    pl = jl(PLAN)
+    done = _done()
+    f_tools = {x for x in os.environ.get("REGEN_TARGET_TOOLS", "").split(",") if x}
+    f_ids = [x for x in os.environ.get("REGEN_IDS", "").split(",") if x]
+    on_disk = os.environ.get("REGEN_MAPS") == "on-disk"
+    skip = [l.split()[0] for l in open(os.environ["REGEN_SKIP"]) if l.strip()] \
+        if os.path.exists(os.environ.get("REGEN_SKIP", "")) else []
+    retry = [x for x in os.environ.get("REGEN_RETRY", "").split(",") if x]
+    before = os.environ.get("REGEN_RETRY_BEFORE", "")
+    jobs = collections.OrderedDict()
+    for t in pl["targets"]:
+        if t["status"] != "to run" or t["src"] != src or t["env"] != env:
+            continue
+        k = tkey(t)
+        if k in done and not (retry and before and done[k] < before and any(t["full_id"].startswith(x) for x in retry)):
+            continue
+        if (f_tools and t["tool"] not in f_tools) or (on_disk and not t["map_from"]) \
+                or any(t["full_id"].startswith(s) for s in skip) \
+                or (f_ids and not any(t["full_id"].startswith(i) for i in f_ids)):
+            continue
+        jobs.setdefault((t["kind"], t["project"], t["full_id"], t["map_from"]), []).append(t)
+    return jobs
 
 
 def run(src, env, n=None):
@@ -349,21 +384,7 @@ def run(src, env, n=None):
         sys.exit(f"run v2.3.2: this checkout's src is {head}, not {want}")
     if env == "b1-nohttpx" and os.path.realpath(sys.prefix) != os.path.realpath(os.path.join(ENVS, "venv-nohttpx")):
         sys.exit("run b1-nohttpx: start it with the copy's python ($W/regen-envs/venv-nohttpx/bin/python)")
-    pl = jl(PLAN)
-    done = _done()
-    f_tools = {x for x in os.environ.get("REGEN_TARGET_TOOLS", "").split(",") if x}
-    f_ids = [x for x in os.environ.get("REGEN_IDS", "").split(",") if x]
-    on_disk = os.environ.get("REGEN_MAPS") == "on-disk"
-    skip = [l.split()[0] for l in open(os.environ["REGEN_SKIP"]) if l.strip()] \
-        if os.path.exists(os.environ.get("REGEN_SKIP", "")) else []
-    jobs = collections.OrderedDict()
-    for t in pl["targets"]:
-        if t["status"] == "to run" and t["src"] == src and t["env"] == env and tkey(t) not in done:
-            if (f_tools and t["tool"] not in f_tools) or (on_disk and not t["map_from"]) \
-                    or any(t["full_id"].startswith(s) for s in skip) \
-                    or (f_ids and not any(t["full_id"].startswith(i) for i in f_ids)):
-                continue
-            jobs.setdefault((t["kind"], t["project"], t["full_id"], t["map_from"]), []).append(t)
+    jobs = _pending(src, env)
     print(now(), "regen pending", len(jobs), "pairs", sum(len(v) for v in jobs.values()), "targets", flush=True)
     state = _hooks(env)
     tagb = f"regen-{src}-{env}"
@@ -466,6 +487,10 @@ if __name__ == "__main__":
         prepare_root()
     elif a[:1] == ["run"] and len(a) >= 3:
         run(a[1], a[2], int(a[3]) if len(a) > 3 else None)
+    elif a[:1] == ["next"] and len(a) >= 3:
+        for (kind, project, rid, _m) in _pending(a[1], a[2]):
+            print(kind, project, rid)
+            break
     elif a[:1] == ["report"]:
         report()
     else:
