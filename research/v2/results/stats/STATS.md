@@ -485,7 +485,7 @@ B3 without the cases where at least 90% of the universe's tests fail (33 left ou
 <!-- exploratory follow-ups -->
 ## Exploratory follow-ups (user, 2026-12-17; outside every Holm family, raw p only)
 
-Written 2026-12-17T14:56:35Z by `research/v2/stats_explore.py` from stored data only.
+Written 2026-12-17T15:24:27Z by `research/v2/stats_explore.py` from stored data only.
 
 ### X1. End-to-end share on B1: ValueRTS (cold, incl. base) against testmon
 
@@ -545,4 +545,33 @@ Frame: B1 pair-scenarios (S, F) of the v2.5.1 rows where ValueRTS's skipped_func
 
 The strict execution reference (b1.affected "exec": the traditional rule's file-level set, every test that ran any code of a changed file) counts a skip in 704 of 1216 ValueRTS pair-scenarios; in 573 of them every skipped test ran only other functions of the changed files (skipped_func = 0), so the skip is of a test that never ran the changed code. The other skips are the SafeR skips above. ValueRTS missed a confirmed failing test in 3 pair-scenarios (the A1 figures).
 
-Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also skips; "changed lines not reached" for testmon is read from its own block fingerprints (the test's recorded blocks of each changed file are all still in the new file). testmon's "other" (144 tests, 3 pairs) are tests that ran a changed function whose code did change and whose recorded blocks do not all survive in the new file: its stored database does not say why testmon left them out (the database at the pair is the one after the run, so its fingerprints may not be the ones it selected with).
+Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also skips; "changed lines not reached" for testmon is read from its own block fingerprints (the test's recorded blocks of each changed file are all still in the new file). testmon's "other" (144 tests, 3 pairs) are tests that ran a changed function whose code did change and whose recorded blocks do not all survive in the new file: my reading of its stored fingerprints does not say why testmon left them out (the database at the pair is the one recorded at the parent: pipeline.testmon_select selects on a copy of it).
+
+### X3. Every SafeR skip of ValueRTS on B1 (all pair-scenarios, not a sample)
+
+Frame: the 131 B1 pair-scenarios where ValueRTS's skipped_func > 0; 131 classified, errors: none. The recomputed skip count matches the stored one in 129 of 131 (differs: pylint 21cf77eb4e4c F: 107 against stored 106; pylint 21cf77eb4e4c S: 107 against stored 106; reason below).
+
+For each skipped test, every modified function it reached (own record or fixture record) is compared old against new by a check written here, independent of ValueRTS's code: the function's AST with docstrings removed (ast.dump, no positions), and the code object compiled from it (bytecode, constants with nested code objects, names, variables, flags and argument counts; line numbers and positions left out; set-literal constants compared sorted). A function is unchanged only if both agree. The check is conservative: a reordered set literal or a renamed local variable counts as a difference.
+
+- Pair-scenarios where every modified function a skipped test reached is unchanged after compilation: **131 of 131**; tests: **119,151 of 119,151**.
+- Pair-scenarios with at least one such function that differs: 0 (none to list).
+- Failing tests among the skipped: 0 (25 of the 131 pair-scenarios have a confirmed failing test).
+- ValueRTS's own verdict (impact._docstring_only_edits) and the independent check disagree on 0 functions.
+- No explain output is stored for these rows (ValueRTS's rows keep only counts: changed_functions, import_state_changed); per function, results/stats/explore_safer_all.json keeps both verdicts and, where a function differs, its diff.
+
+| Project | pair-scenarios | tests skipped | all modified functions unchanged | with a failing test |
+|---|---|---|---|---|
+| dask | 10 | 20,802 | 20,802 | 0 |
+| datasette | 10 | 643 | 643 | 2 |
+| loguru | 21 | 14,939 | 14,939 | 1 |
+| pvlib | 20 | 1,019 | 1,019 | 6 |
+| pygments | 2 | 342 | 342 | 0 |
+| pylint | 11 | 565 | 565 | 1 |
+| seaborn | 14 | 2,685 | 2,685 | 4 |
+| sphinx | 10 | 3,872 | 3,872 | 1 |
+| sqlalchemy | 7 | 48,601 | 48,601 | 1 |
+| sqlglot | 6 | 2,640 | 2,640 | 1 |
+| sympy | 15 | 2,421 | 2,421 | 8 |
+| xarray | 5 | 20,622 | 20,622 | 0 |
+
+pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test is `tests/test_self.py::TestRunTC::test_stdin[<tree>/tests/mymodule.py-mymodule-<tree>/tests/mymodule.py]`, whose parametrised id holds the worker tree's path. The map recorded it under another tree folder than the plain run's (b1-w2), so b1 found no map entry for it, listed it in new_map_missing and counted it as selected (stored ref func 109); this check normalises tree folders, finds its map entry (ref 110) and counts it as skipped. Its modified function is unchanged after compilation like the others. The stored figure stands; the difference is an id-matching artifact of tree paths in parametrised ids.
