@@ -1,0 +1,2216 @@
+{
+ "check": {
+  "part3_total": 10107,
+  "this_total_without_late_rows": 10107,
+  "late_rows_not_rescorable": 0,
+  "differences": []
+ },
+ "by_bench_project_tool": [
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-v2.3.2",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-v2.3.2",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-fallbacks",
+   "reason": "tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-files",
+   "reason": "tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-nameindex",
+   "reason": "tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-nofixattr",
+   "reason": "tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-snapshot",
+   "reason": "tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "tool": "tdad",
+   "reason": "entry from a later re-run whose selection is not stored (rescore_status: rerun static 2026-12-08 (tdad_disk_rerun.py))",
+   "n": 14
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "tool": "ekstap",
+   "reason": "entry from a later re-run whose selection is not stored (ekstap re-run in another mode (b1_tool_rerun.py))",
+   "n": 30
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "tool": "namerts",
+   "reason": "entry from a later re-run whose selection is not stored (namerts re-run in another mode (b1_tool_rerun.py))",
+   "n": 28
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-fallbacks",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-files",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-nameindex",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-nofixattr",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-snapshot",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-v2.3.2",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 104
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "datasette",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 30
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "loguru",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 7
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pvlib",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 10
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 104
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 26
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 81
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "seaborn",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 26
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 4
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 104
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sympy",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 99
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sympy",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 14
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "proviso-v2.3.2",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 34
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "proviso-v2.3.2",
+   "reason": "no stored selection side file (older row)",
+   "n": 7
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "ekstap",
+   "reason": "entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)",
+   "n": 7
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "reason": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "n": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "tool": "testmon",
+   "reason": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "n": 5
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "ekstap",
+   "reason": "entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)",
+   "n": 21
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "ekstap",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "namerts",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "proviso",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "run_all",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "tdad",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "testmon",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "traditional",
+   "reason": "no stored selection side file (older row)",
+   "n": 31
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 21
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 21
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 3
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 10
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 10
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 1
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 107
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 104
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 14
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 101
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 40
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 25
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 11
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "reason": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "n": 19
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 4
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 7
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 6
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "ekstap",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 85
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "namerts",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 64
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "tdad",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 32
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "testmon",
+   "reason": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 18
+  }
+ ],
+ "counted_breaking": [
+  {
+   "bench": "B1",
+   "tool": "NameRTS",
+   "key": "namerts",
+   "pairs": 133,
+   "pairs_rescorable": 66,
+   "pairs_not": 67,
+   "units": 123,
+   "units_with_any_not_rescorable": 64
+  },
+  {
+   "bench": "B1",
+   "tool": "ValueRTS",
+   "key": "proviso",
+   "pairs": 134,
+   "pairs_rescorable": 68,
+   "pairs_not": 66,
+   "units": 124,
+   "units_with_any_not_rescorable": 63
+  },
+  {
+   "bench": "B1",
+   "tool": "ValueRTS",
+   "key": "proviso-v2.3.2",
+   "pairs": 34,
+   "pairs_rescorable": 0,
+   "pairs_not": 34,
+   "units": 32,
+   "units_with_any_not_rescorable": 32
+  },
+  {
+   "bench": "B1",
+   "tool": "testmon",
+   "key": "testmon",
+   "pairs": 134,
+   "pairs_rescorable": 68,
+   "pairs_not": 66,
+   "units": 124,
+   "units_with_any_not_rescorable": 63
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "NameRTS",
+   "key": "namerts",
+   "pairs": 101,
+   "pairs_rescorable": 99,
+   "pairs_not": 2,
+   "units": 92,
+   "units_with_any_not_rescorable": 2
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "ValueRTS",
+   "key": "proviso",
+   "pairs": 101,
+   "pairs_rescorable": 101,
+   "pairs_not": 0,
+   "units": 92,
+   "units_with_any_not_rescorable": 0
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "testmon",
+   "key": "testmon",
+   "pairs": 101,
+   "pairs_rescorable": 66,
+   "pairs_not": 35,
+   "units": 92,
+   "units_with_any_not_rescorable": 32
+  },
+  {
+   "bench": "B1b",
+   "tool": "NameRTS",
+   "key": "namerts",
+   "pairs": 121,
+   "pairs_rescorable": 43,
+   "pairs_not": 78,
+   "units": 121,
+   "units_with_any_not_rescorable": 78
+  },
+  {
+   "bench": "B1b",
+   "tool": "ValueRTS",
+   "key": "proviso",
+   "pairs": 162,
+   "pairs_rescorable": 78,
+   "pairs_not": 84,
+   "units": 162,
+   "units_with_any_not_rescorable": 84
+  },
+  {
+   "bench": "B1b",
+   "tool": "ValueRTS",
+   "key": "proviso-v2.3.2",
+   "pairs": 16,
+   "pairs_rescorable": 0,
+   "pairs_not": 16,
+   "units": 16,
+   "units_with_any_not_rescorable": 16
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "key": "testmon",
+   "pairs": 160,
+   "pairs_rescorable": 63,
+   "pairs_not": 97,
+   "units": 160,
+   "units_with_any_not_rescorable": 97
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "NameRTS",
+   "key": "namerts",
+   "pairs": 110,
+   "pairs_rescorable": 0,
+   "pairs_not": 110,
+   "units": 110,
+   "units_with_any_not_rescorable": 110
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "ValueRTS",
+   "key": "proviso",
+   "pairs": 150,
+   "pairs_rescorable": 150,
+   "pairs_not": 0,
+   "units": 150,
+   "units_with_any_not_rescorable": 0
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "key": "testmon",
+   "pairs": 149,
+   "pairs_rescorable": 76,
+   "pairs_not": 73,
+   "units": 149,
+   "units_with_any_not_rescorable": 73
+  }
+ ],
+ "missed_not_rescorable": [
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e97",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.96,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/ae7de9738e97",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e97",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.04,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/ae7de9738e97",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.03,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/c18c79670528",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.2,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/c18c79670528",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.75,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/258f78f61c3c",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.08,
+   "format": "23/2.3",
+   "pair_dir": "pvlib/b1/258f78f61c3c",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.33,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7a45519e886f",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.71,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7a45519e886f",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": -0.09,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.73,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.73,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": -0.35,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.81,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/dab45b6e440a",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c15",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 2,
+   "miss": 2,
+   "selection_s": 2.07,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/ba6c1d6d6c15",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.07,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/4a8a7b2c28b4",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "F",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.51,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/4a8a7b2c28b4",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc7",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.5,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/6a62df1d1fc7",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": -0.95,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/9c436b34ccaf",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.54,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/9c436b34ccaf",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.13,
+   "format": "23/2.3",
+   "pair_dir": "pygments/b1/c97c0b54f58d",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7a45519e886f",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.33,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/7a45519e886f",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "9c436b34ccaf",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": -0.95,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/9c436b34ccaf",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": -0.09,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "7c1961504980",
+   "scenario": "F",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.73,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/7c1961504980",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.07,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/4a8a7b2c28b4",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4",
+   "scenario": "F",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.51,
+   "format": "23/2.5.1",
+   "pair_dir": "pygments/b1/4a8a7b2c28b4",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567",
+   "scenario": "F",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 0.86,
+   "format": "23/2.3",
+   "pair_dir": "loguru/b1/dcf42d962567",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb35",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 17,
+   "miss": 17,
+   "selection_s": 0.86,
+   "format": "23/2.3",
+   "pair_dir": "loguru/b1/9311c763bb35",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5",
+   "scenario": "F",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 30,
+   "miss": 30,
+   "selection_s": 0.85,
+   "format": "23/2.3",
+   "pair_dir": "loguru/b1/a068c14ba6a5",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "25886343588b",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 4.65,
+   "format": "23/2.3",
+   "pair_dir": "datasette/b1/25886343588b",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "cb5d8da1bac8",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 5.66,
+   "format": "23/2.3",
+   "pair_dir": "sqlglot/b1/cb5d8da1bac8",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7eb",
+   "scenario": "S",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 6.92,
+   "format": "23/2.3",
+   "pair_dir": "sqlglot/b1/f5dd70bff7eb",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "5cc5ef046e82",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.04,
+   "format": "23/2.3",
+   "pair_dir": "sqlglot/b1/5cc5ef046e82",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "id": "5cc5ef046e82",
+   "scenario": "S",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.04,
+   "format": "23/2.5.1",
+   "pair_dir": "sqlglot/b1/5cc5ef046e82",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 7.62,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pydata__xarray/b1b/pydata__xarray-7105",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5136",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.2,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-5136",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4421",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4421",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4516",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4516",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11148",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.9,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pytest-dev__pytest/b1b/pytest-dev__pytest-11148",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 3,
+   "selection_s": 1.1,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4551",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4604",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4604",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": null,
+   "format": "23/2.3",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9658",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 7,
+   "miss": 7,
+   "selection_s": 3.95,
+   "format": "23/2.3",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10551",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-8929",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 0,
+   "miss": 2,
+   "selection_s": 2.39,
+   "format": "23/2.3",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-8929",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "no stored selection side file (older row)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 5.98,
+   "format": "23/2.3",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9987",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 7.62,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pydata__xarray/b1b/pydata__xarray-7105",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 3.65,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10353",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 7,
+   "miss": 7,
+   "selection_s": 3.95,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10551",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4421",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4421",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4516",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4516",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 3,
+   "selection_s": 1.1,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4551",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4604",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 0,
+   "miss": 1,
+   "selection_s": 1.1,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4604",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5136",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 1.2,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-5136",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 4.45,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11502",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 3.81,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11503",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 3.82,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11544",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": null,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9658",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "scenario": "R",
+   "tool": "namerts",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 5.98,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9987",
+   "stored": {
+    "nr-cache": true
+   },
+   "late": false
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11148",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "miss_visible": 1,
+   "miss": 1,
+   "selection_s": 2.9,
+   "format": "23/2.5.1",
+   "pair_dir": "b1b-pytest-dev__pytest/b1b/pytest-dev__pytest-11148",
+   "stored": {
+    "testmondata": true
+   },
+   "late": false
+  }
+ ],
+ "regeneration": {
+  "testmon": {
+   "entries": 33,
+   "inputs_kept": 33,
+   "selection_s_sum": 58,
+   "pairs": 29,
+   "estimate_s": 493
+  },
+  "NameRTS": {
+   "entries": 26,
+   "inputs_kept": 26,
+   "selection_s_sum": 66,
+   "pairs": 25,
+   "estimate_s": 441
+  }
+ }
+}
