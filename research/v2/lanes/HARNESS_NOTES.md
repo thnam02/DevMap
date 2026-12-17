@@ -646,3 +646,15 @@ The second window waits at most 45 min for this, then is thawed.
   rerun lock; environment copied (under its lock), database and selection in the copy; old rows to
   b3/superseded.jsonl, new rows counted. Reason: the stored database's package list differed from the environment at
   selection.
+
+## Track C: B1 dask moved to the main slice; per-configuration memory (user, 2026-12-17)
+
+- The side-slice item `v26eval select b1 dask` was killed by the kernel at its 2 GB cap (09:41:38Z, 62 s in; two processes: the select process, 1.33 GB anon, and four `importstate.py` children, about 170 MB anon each). It was in its first selection call: one set of engine temp folders from 09:40:46 and none later, and no snapshot cache was ever saved, so F1 was never reached. The configurations before F1 (off, F5, F2) share one cache key; the first, off (every switch off), was running.
+- The same cap also killed B1 xarray's select (05:45:05Z, after 42 of 50 pairs: 84 of 100 scenario rows) and the explain run for xarray (09:52:41Z). Not moved: the user decides.
+- `v26_eval.py` 7a07a31b: with V26_MEMPEAK=1, each configuration's selection step records its peak (cgroup memory.peak reset per step, and the sampled RSS of the process tree). Off by default, so the other items are unchanged.
+- `lanes/v26c_main.sh` f6f82209 (second version): the items in overnight/v26c_extra.list (now only v26c-b1-dask) run once each with V26_MEMPEAK=1 after the B1b sympy items and before explain and the final table. Handover by `lanes/v26c_handover.sh` a3a7ea8d at 11:08:39Z: the first version's bash was stopped while v26c-b1-sympy ran; the unit was not touched; the second version adopted it.
+- `v26_write.py` 9d9e6e4d: a peak memory column in the gate table and a memory section (per configuration where recorded; the journal's peak per Track C unit for comparison); `--without=` for a preliminary table (d44f9c91: without dask, sympy and sqlalchemy).
+
+## NameRTS full isolation rerun queued (user, 2026-12-17)
+
+- `lanes/nriso_full.sh` 561c4c9c, tmux nrisofull: waits for "V26C: end", then per run MemAvailable >= 18 GB, no main.window, C: >= 10 GB free, and main_rerun.lock; 16 GB units. xarray memory check (n = 2, 4 under a second key), then B1 (datasette 60, loguru 40, pvlib 30, pygments 60, seaborn 30, sphinx 30, sqlglot 51; xarray only if it fits), B1b (seaborn, sphinx, flask n = 2 unmeasured, xarray if it fits), B3 (sphinx, seaborn, flask; xarray if it fits; B3 work on SWE env copies `.nriso`). Rows are not replaced; results/namerts_isolation_full.json and NAMERTS_ISOLATION_FULL.md (both configurations side by side). Alert "NRISO FULL B1" when B1 is done.
