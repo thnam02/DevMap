@@ -1,5 +1,5 @@
 {
- "how": "audit_report_diff.py (4061293c). before = the kept copy (<report>.<date>.md); old_code = the old generators (vo_report.py, b1b.py, visible.py at b61b699a) run on the current rows in a worktree of eval-pc at 303ddb55; after = the regenerated report. stale = before vs old_code (rows changed after the report was written); fix = old_code vs after (the generator fixes A1-A4); all = before vs after.",
+ "how": "audit_report_diff.py (4061293c, label rule as of this commit's parent). before = the kept copy (<report>.<date>.md); old_code = the old generators (vo_report.py, b1b.py, visible.py at b61b699a) run on the current rows in a worktree of eval-pc at 303ddb55; after = the regenerated report. stale = before vs old_code (rows changed after the report was written); fix = old_code vs after (the generator fixes A1-A4); all = before vs after.",
  "stale": [
   {
    "old": "results/b1/report.2026-12-15.md",
@@ -300,7 +300,7 @@
    "rows_only_after": [
     {
      "section": "B1b (run in full on v2.5.1)",
-     "row": "R",
+     "row": "R | v2.5.1 (its own run)",
      "cells": [
       "R",
       "v2.5.1 (its own run)",
@@ -1314,14 +1314,14 @@
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1 redo",
+     "row": "B1 redo | testmon",
      "column": "File-level missed (a)",
      "before": "6",
      "after": "8"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1 redo",
+     "row": "B1 redo | testmon",
      "column": "Shown by the run",
      "before": "6",
      "after": "8"
@@ -1580,84 +1580,84 @@
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Pairs with a miss / tests missed",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Same, order-dependent tests excluded",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Visible rule",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Visible, order-dependent excluded",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Median % tests",
      "before": "16.0",
      "after": "34.1"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Median % time",
      "before": "56.1",
      "after": "80.7"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Full suite",
      "before": "42 of 270",
      "after": "18 of 159"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "End-to-end %",
      "before": "57.2 / 55.5*, 64 > 100%",
      "after": "81.1 / 61.8*, 45 > 100%"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Median % tests",
      "before": "9.6",
      "after": "9.8"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Median % time",
      "before": "33.5",
      "after": "34.1"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Full suite",
      "before": "52 of 270",
      "after": "27 of 159"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "End-to-end %",
      "before": "36.0 / 52.7*, 61 > 100%",
      "after": "37.1 / 50.2*, 30 > 100%"
@@ -1923,14 +1923,14 @@
     },
     {
      "section": "B1b (run in full on v2.5.1)",
-     "row": "R",
+     "row": "R | v2.5.1 (its own run)",
      "column": "Median % time",
      "before": "1.2",
      "after": "1.0"
     },
     {
      "section": "B1b (run in full on v2.5.1)",
-     "row": "R",
+     "row": "R | v2.5.1 (its own run)",
      "column": "End-to-end %",
      "before": "1.5 / 10.7, 0 > 100%",
      "after": "1.4 / 11.2, 0 > 100%"
@@ -2436,70 +2436,70 @@
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "File-level missed (a)",
      "before": "23",
      "after": "9"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "Shown by the run",
      "before": "22",
      "after": "9"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "Not shown",
      "before": "1",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "File-level missed (a)",
      "before": "6",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "As scored (no data)",
      "before": "5",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "Entries as scored",
      "before": "pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py",
      "after": ""
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "File-level missed (a)",
      "before": "10",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "Not shown",
      "before": "9",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "As scored (no data)",
      "before": "1",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "Entries as scored",
      "before": "pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py",
      "after": ""
@@ -2582,7 +2582,7 @@
    "rows_only_after": [
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | ValueRTS (the row's version)",
      "cells": [
       "boto3",
       "ValueRTS (the row's version)",
@@ -2594,7 +2594,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | traditional",
      "cells": [
       "boto3",
       "traditional",
@@ -2606,7 +2606,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | testmon",
      "cells": [
       "boto3",
       "testmon",
@@ -2618,7 +2618,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | NameRTS",
      "cells": [
       "boto3",
       "NameRTS",
@@ -2630,7 +2630,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | EkstaP",
      "cells": [
       "boto3",
       "EkstaP",
@@ -2642,7 +2642,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | TDAD",
      "cells": [
       "boto3",
       "TDAD",
@@ -2870,7 +2870,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | ValueRTS (the row's version)",
      "cells": [
       "s3transfer",
       "ValueRTS (the row's version)",
@@ -2882,7 +2882,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | traditional",
      "cells": [
       "s3transfer",
       "traditional",
@@ -2894,7 +2894,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | testmon",
      "cells": [
       "s3transfer",
       "testmon",
@@ -2906,7 +2906,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | NameRTS",
      "cells": [
       "s3transfer",
       "NameRTS",
@@ -2918,7 +2918,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | EkstaP",
      "cells": [
       "s3transfer",
       "EkstaP",
@@ -2930,7 +2930,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | TDAD",
      "cells": [
       "s3transfer",
       "TDAD",
@@ -2942,7 +2942,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | ValueRTS (the row's version)",
      "cells": [
       "urllib3",
       "ValueRTS (the row's version)",
@@ -2954,7 +2954,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | traditional",
      "cells": [
       "urllib3",
       "traditional",
@@ -2966,7 +2966,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | testmon",
      "cells": [
       "urllib3",
       "testmon",
@@ -2978,7 +2978,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | NameRTS",
      "cells": [
       "urllib3",
       "NameRTS",
@@ -2990,7 +2990,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | EkstaP",
      "cells": [
       "urllib3",
       "EkstaP",
@@ -3002,7 +3002,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | TDAD",
      "cells": [
       "urllib3",
       "TDAD",
@@ -3080,7 +3080,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | ValueRTS (the row's version)",
      "cells": [
       "boto3",
       "ValueRTS (the row's version)",
@@ -3092,7 +3092,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | traditional",
      "cells": [
       "boto3",
       "traditional",
@@ -3104,7 +3104,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | testmon",
      "cells": [
       "boto3",
       "testmon",
@@ -3116,7 +3116,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | NameRTS",
      "cells": [
       "boto3",
       "NameRTS",
@@ -3128,7 +3128,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | EkstaP",
      "cells": [
       "boto3",
       "EkstaP",
@@ -3140,7 +3140,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | TDAD",
      "cells": [
       "boto3",
       "TDAD",
@@ -3368,7 +3368,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | ValueRTS (the row's version)",
      "cells": [
       "s3transfer",
       "ValueRTS (the row's version)",
@@ -3380,7 +3380,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | traditional",
      "cells": [
       "s3transfer",
       "traditional",
@@ -3392,7 +3392,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | testmon",
      "cells": [
       "s3transfer",
       "testmon",
@@ -3404,7 +3404,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | NameRTS",
      "cells": [
       "s3transfer",
       "NameRTS",
@@ -3416,7 +3416,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | EkstaP",
      "cells": [
       "s3transfer",
       "EkstaP",
@@ -3428,7 +3428,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | TDAD",
      "cells": [
       "s3transfer",
       "TDAD",
@@ -3440,7 +3440,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | ValueRTS (the row's version)",
      "cells": [
       "urllib3",
       "ValueRTS (the row's version)",
@@ -3452,7 +3452,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | traditional",
      "cells": [
       "urllib3",
       "traditional",
@@ -3464,7 +3464,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | testmon",
      "cells": [
       "urllib3",
       "testmon",
@@ -3476,7 +3476,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | NameRTS",
      "cells": [
       "urllib3",
       "NameRTS",
@@ -3488,7 +3488,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | EkstaP",
      "cells": [
       "urllib3",
       "EkstaP",
@@ -3500,7 +3500,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | TDAD",
      "cells": [
       "urllib3",
       "TDAD",
@@ -4497,84 +4497,84 @@
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Pairs with a miss / tests missed",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Same, order-dependent tests excluded",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Visible rule",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Visible, order-dependent excluded",
      "before": "2 / 2",
      "after": "0 / 0"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Median % tests",
      "before": "16.0",
      "after": "34.1"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Median % time",
      "before": "56.1",
      "after": "80.7"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "Full suite",
      "before": "42 of 270",
      "after": "18 of 159"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.3.2 (stored universe)",
      "column": "End-to-end %",
      "before": "57.2 / 55.5*, 64 > 100%",
      "after": "81.1 / 61.8*, 45 > 100%"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Median % tests",
      "before": "9.6",
      "after": "9.8"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Median % time",
      "before": "33.5",
      "after": "34.1"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "Full suite",
      "before": "52 of 270",
      "after": "27 of 159"
     },
     {
      "section": "B1b (all repositories)",
-     "row": "R",
+     "row": "R | v2.5.1 (plain-run universe)",
      "column": "End-to-end %",
      "before": "36.0 / 52.7*, 61 > 100%",
      "after": "37.1 / 50.2*, 30 > 100%"
@@ -4843,7 +4843,7 @@
    "rows_only_after": [
     {
      "section": "B1b (run in full on v2.5.1)",
-     "row": "R",
+     "row": "R | v2.5.1 (its own run)",
      "cells": [
       "R",
       "v2.5.1 (its own run)",
@@ -6184,84 +6184,84 @@
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1 redo",
+     "row": "B1 redo | testmon",
      "column": "File-level missed (a)",
      "before": "6",
      "after": "8"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1 redo",
+     "row": "B1 redo | testmon",
      "column": "Shown by the run",
      "before": "6",
      "after": "8"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "File-level missed (a)",
      "before": "23",
      "after": "9"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "Shown by the run",
      "before": "22",
      "after": "9"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | testmon",
      "column": "Not shown",
      "before": "1",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "File-level missed (a)",
      "before": "6",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "As scored (no data)",
      "before": "5",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | NameRTS",
      "column": "Entries as scored",
      "before": "pydata__xarray-3733 xarray/tests/test_duck_array_ops.py, pydata__xarray-5187 xarray/tests/test_duck_array_ops.py, pydata__xarray-5233 xarray/tests/test_calendar_ops.py, pydata__xarray-5233 xarray/tests/test_utils.py, pylint-dev__pylint-6196 tests/utils/unittest_ast_walker.py",
      "after": ""
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "File-level missed (a)",
      "before": "10",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "Not shown",
      "before": "9",
      "after": "1"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "As scored (no data)",
      "before": "1",
      "after": "0"
     },
     {
      "section": "How each file-level miss was decided",
-     "row": "B1b redo",
+     "row": "B1b redo | TDAD",
      "column": "Entries as scored",
      "before": "pylint-dev__pylint-5839 tests/message/test_no_removed_msgid_or_symbol_used.py",
      "after": ""
@@ -6536,7 +6536,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | ValueRTS (the row's version)",
      "cells": [
       "boto3",
       "ValueRTS (the row's version)",
@@ -6548,7 +6548,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | traditional",
      "cells": [
       "boto3",
       "traditional",
@@ -6560,7 +6560,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | testmon",
      "cells": [
       "boto3",
       "testmon",
@@ -6572,7 +6572,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | NameRTS",
      "cells": [
       "boto3",
       "NameRTS",
@@ -6584,7 +6584,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | EkstaP",
      "cells": [
       "boto3",
       "EkstaP",
@@ -6596,7 +6596,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "boto3",
+     "row": "boto3 | TDAD",
      "cells": [
       "boto3",
       "TDAD",
@@ -6824,7 +6824,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | ValueRTS (the row's version)",
      "cells": [
       "s3transfer",
       "ValueRTS (the row's version)",
@@ -6836,7 +6836,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | traditional",
      "cells": [
       "s3transfer",
       "traditional",
@@ -6848,7 +6848,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | testmon",
      "cells": [
       "s3transfer",
       "testmon",
@@ -6860,7 +6860,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | NameRTS",
      "cells": [
       "s3transfer",
       "NameRTS",
@@ -6872,7 +6872,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | EkstaP",
      "cells": [
       "s3transfer",
       "EkstaP",
@@ -6884,7 +6884,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "s3transfer",
+     "row": "s3transfer | TDAD",
      "cells": [
       "s3transfer",
       "TDAD",
@@ -6896,7 +6896,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | ValueRTS (the row's version)",
      "cells": [
       "urllib3",
       "ValueRTS (the row's version)",
@@ -6908,7 +6908,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | traditional",
      "cells": [
       "urllib3",
       "traditional",
@@ -6920,7 +6920,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | testmon",
      "cells": [
       "urllib3",
       "testmon",
@@ -6932,7 +6932,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | NameRTS",
      "cells": [
       "urllib3",
       "NameRTS",
@@ -6944,7 +6944,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | EkstaP",
      "cells": [
       "urllib3",
       "EkstaP",
@@ -6956,7 +6956,7 @@
     },
     {
      "section": "held-out / Scenario S",
-     "row": "urllib3",
+     "row": "urllib3 | TDAD",
      "cells": [
       "urllib3",
       "TDAD",
@@ -7034,7 +7034,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | ValueRTS (the row's version)",
      "cells": [
       "boto3",
       "ValueRTS (the row's version)",
@@ -7046,7 +7046,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | traditional",
      "cells": [
       "boto3",
       "traditional",
@@ -7058,7 +7058,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | testmon",
      "cells": [
       "boto3",
       "testmon",
@@ -7070,7 +7070,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | NameRTS",
      "cells": [
       "boto3",
       "NameRTS",
@@ -7082,7 +7082,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | EkstaP",
      "cells": [
       "boto3",
       "EkstaP",
@@ -7094,7 +7094,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "boto3",
+     "row": "boto3 | TDAD",
      "cells": [
       "boto3",
       "TDAD",
@@ -7322,7 +7322,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | ValueRTS (the row's version)",
      "cells": [
       "s3transfer",
       "ValueRTS (the row's version)",
@@ -7334,7 +7334,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | traditional",
      "cells": [
       "s3transfer",
       "traditional",
@@ -7346,7 +7346,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | testmon",
      "cells": [
       "s3transfer",
       "testmon",
@@ -7358,7 +7358,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | NameRTS",
      "cells": [
       "s3transfer",
       "NameRTS",
@@ -7370,7 +7370,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | EkstaP",
      "cells": [
       "s3transfer",
       "EkstaP",
@@ -7382,7 +7382,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "s3transfer",
+     "row": "s3transfer | TDAD",
      "cells": [
       "s3transfer",
       "TDAD",
@@ -7394,7 +7394,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | ValueRTS (the row's version)",
      "cells": [
       "urllib3",
       "ValueRTS (the row's version)",
@@ -7406,7 +7406,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | traditional",
      "cells": [
       "urllib3",
       "traditional",
@@ -7418,7 +7418,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | testmon",
      "cells": [
       "urllib3",
       "testmon",
@@ -7430,7 +7430,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | NameRTS",
      "cells": [
       "urllib3",
       "NameRTS",
@@ -7442,7 +7442,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | EkstaP",
      "cells": [
       "urllib3",
       "EkstaP",
@@ -7454,7 +7454,7 @@
     },
     {
      "section": "held-out / Scenario F",
-     "row": "urllib3",
+     "row": "urllib3 | TDAD",
      "cells": [
       "urllib3",
       "TDAD",
