@@ -184,6 +184,46 @@ def _norm(n):
     return _TREE.sub("/trees/X/", n)
 
 
+_WS = " \t\n\r"
+
+
+def _members(text, pos, dec, on_value):
+    """Walk the JSON object at text[pos] == '{' member by member: on_value(key, value start) returns the value's end."""
+    pos += 1
+    while True:
+        while text[pos] in _WS or text[pos] == ",":
+            pos += 1
+        if text[pos] == "}":
+            return pos + 1
+        key, pos = dec.raw_decode(text, pos)
+        while text[pos] in _WS or text[pos] == ":":
+            pos += 1
+        pos = on_value(key, pos)
+
+
+def _load_reduced(path, funcs):
+    """The map reduced to what the reference needs, decoding one test entry at a time (a 765 MB map does not fit the
+    2 GB side slice as one json.load): ({test: (own changed funcs, fixture keys)}, {fixture key: changed funcs})."""
+    dec = json.JSONDecoder()
+    text = open(path, encoding="utf-8").read()
+    tests, fx = {}, {}
+
+    def fixture(k, pos):
+        v, end = dec.raw_decode(text, pos)
+        fx[k] = {tuple(x) for x in v.get("funcs", [])} & funcs
+        return end
+
+    def top(key, pos):
+        if key == "__fixtures__":
+            return _members(text, pos, dec, fixture)
+        v, end = dec.raw_decode(text, pos)
+        if not key.startswith("__"):
+            tests[key] = ({tuple(x) for x in v.get("funcs", [])} & funcs, list(v.get("fx", [])))
+        return end
+    _members(text, text.index("{"), dec, top)
+    del text
+    return tests, fx
+
 def classify_one(project, cid, sc, row, stored):
     import pipeline as PL
     import b1
@@ -193,7 +233,6 @@ def classify_one(project, cid, sc, row, stored):
     clone = _clone(project)
     p = row["parent"]
     d, mp = _map(project, cid)
-    cov = json.load(open(mp))
     changed = [f for f in _git(clone, "diff", "--name-only", p, cid).split() if f.endswith(".py")
                and f.startswith(pkg) and (sc == "F" or not I._is_test_path(f))]
     diff = _git(clone, "diff", "-U0", p, cid, "--", *changed) if changed else ""
@@ -217,19 +256,19 @@ def classify_one(project, cid, sc, row, stored):
                 if n_old[k[0]] == n_new[k[0]] and k in new and new[k][1] == code:
                     docfmt.add((g, ln))
     base = json.load(open(os.path.join(d, "base_outcomes.json")))
-    tests = I.tests_of(cov)
-    fx = cov.get("__fixtures__") or {}
+    tests, fx = _load_reduced(mp, funcs)
     uni = {_norm(n) for n in base}
+    del base
     ref = {}
-    for n in tests:
+    for n, (own, keys) in tests.items():
         if _norm(n) not in uni:
             continue
-        own = {tuple(x) for x in (cov[n].get("funcs") or [])} & funcs
         via = set()
-        for k in cov[n].get("fx", []):
-            via |= {tuple(x) for x in fx.get(k, {}).get("funcs", [])} & funcs
+        for k in keys:
+            via |= fx.get(k, set())
         if own or via:
             ref[_norm(n)] = (own, via)
+    del tests, fx
     selp = os.path.join(W, ((row.get(sc) or {}).get("selections") or {}).get("file", "")) if (row.get(sc) or {}).get("selections") else None
     raw = json.load(open(selp)) if selp and os.path.exists(selp) else {}
     failing = {_norm(n) for n in ((row.get(sc) or {}).get("failing") or [])}
@@ -318,8 +357,19 @@ def _testmon_view(d, clone, p, cid, old_lines):
 def safer():
     s = json.load(open(os.path.join(OUT, "safer_sample.json")))["sample"]
     cases = {(c["project"], c["id"]): c for c in b1_cases()}
+    part = os.path.join(OUT, "explore_safer.partial.jsonl")
+    done = {}
+    if os.path.exists(part):
+        for l in open(part):
+            e = json.loads(l)
+            if "error" not in e:
+                done[e["pair"]] = e
     res = {"written": now(), "entries": []}
     for item in s:
+        key = " ".join([item.split()[0], item.split()[1][:12], item.split()[2]])
+        if key in done:
+            res["entries"].append(done[key])
+            continue
         project, cid, sc = item.split()
         c = cases[(project, cid)]
         try:
@@ -327,6 +377,8 @@ def safer():
         except Exception as e:  # noqa: BLE001
             import traceback
             res["entries"].append({"pair": item, "error": traceback.format_exc()[-800:]})
+        with open(part, "a") as fh:
+            fh.write(json.dumps(res["entries"][-1], default=str) + "\n")
         print(res["entries"][-1].get("pair"), res["entries"][-1].get("proviso", res["entries"][-1].get("error", ""))
               if "error" not in res["entries"][-1] else res["entries"][-1]["error"][-200:], flush=True)
     tot = {}
