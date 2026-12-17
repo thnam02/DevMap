@@ -601,12 +601,15 @@ def report():
                   "(superseded.jsonl), not counted as errors.", ""]
     lines += [noslow.header_line(os.path.dirname(OUT)), ""]   # (user, 2026-12-08) sympy without its slow-marked tests
     # (user, 2026-12-17) instances the disk freeze of 2026-12-16 ran through: selections counted, timings in no time figure
+    # (a later row of such an instance, its rerun after B1b, is not one: matched by the freeze row's secs)
     try:
-        frz_ids = set(json.load(open(os.path.join(os.path.dirname(OUT), "disk_freeze_20261216.json")))
-                      ["b1b_sympy_v251_in_flight"])
-    except (OSError, ValueError, KeyError):
-        frz_ids = set()
-    frz_here = sorted(frz_ids & {r["id"] for r in rs})
+        frz = {k: v.get("row_secs") for k, v in json.load(open(os.path.join(os.path.dirname(OUT), "disk_freeze_20261216.json")))
+               ["b1b_sympy_v251_in_flight"].items()}
+    except (OSError, ValueError, KeyError, AttributeError):
+        frz = {}
+    frz_ids = {r["id"] for r in rs if r["id"] in frz
+               and (frz[r["id"]] is None or abs((r.get("secs") or 0) - frz[r["id"]]) < 0.05)}
+    frz_here = sorted(frz_ids)
     if frz_here:
         lines += [f"**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): {', '.join(frz_here)} ran through the "
                   "freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its "
