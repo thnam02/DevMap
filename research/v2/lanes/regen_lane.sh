@@ -30,7 +30,13 @@ SKIP=$AUD/regen_deferred.txt
 NRL=$AUD/regen_nrlogs.jsonl
 VHDX=$(ls /mnt/c/Users/Admin/AppData/Local/wsl/*/ext4.vhdx | head -1)
 PY=$HOME/proviso-work/venv/bin/python
+NB=$W/nrbench-venvs
 GiB=1073741824
+# (2026-12-18) each pair in the environment its benchmark ran in, as lane251b.sh (B1 redo) and b1b_run_v25.sh (B1b):
+# B1 sqlglot, pygments, datasette: the B1 venv; other B1 projects: $NB/<project> with NameRTS deps 3.13 (sqlalchemy
+# without); B1b: the B1 venv (b1b.configure switches to the instance's SWE environment) with NameRTS deps 3.12.
+COMMON=(NAMERTS_HOME=$W/NameRTS TDAD_SRC=$W/TDAD/tdad/src NAMERTS_WORKERS=1 RESCORE_RESULTS=$DEV/results
+        B1_OUT=$DEV/results/b1 PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin)
 N=0; FAILS=0; LASTPROJ=""; ST=""; NLOG=0; GZB=0
 say() { echo "$(date -u +%FT%TZ) regen: $*" | tee -a $L; }
 alert() { echo "$(date -u +%FT%TZ) REGEN: $*" | tee -a $A >> $L; }
@@ -80,14 +86,24 @@ one() {
   wait_ok
   N=$((N + 1))
   local mark=$(mktemp /tmp/regen-mark.XXXXXX) out=$HOME/proviso-logs/regen.pair.out unit=regen-$(date +%s)-$N
-  local c0=$(cfree) v0=$(vsize) e0=$(eused) t0=$(date +%s) envargs=() py=$PY wd=$ROOT
+  local c0=$(cfree) v0=$(vsize) e0=$(eused) t0=$(date +%s) envargs=() py=$PY wd=$ROOT nx kind np extra=()
   [ $src = v2.3.2 ] && wd=$DEV
-  for kv in "$@"; do envargs+=(-E "$kv"); done
+  nx=$(cd $wd && env "$@" REGEN_SKIP=$SKIP $PY regen_run.py next $src $env 2>>$L)
+  if [ -z "$nx" ]; then ST=empty; rm -f $mark; return; fi
+  kind=${nx%% *}; np=$(echo "$nx" | awk '{print $2}')
+  if [ "$kind" = b1b ]; then extra=(NAMERTS_DEPS=$W/nr-deps-3.12)
+  else case $np in
+      sqlglot|pygments|datasette) ;;
+      sqlalchemy) py=$NB/sqlalchemy/bin/python ;;
+      *) py=$NB/$np/bin/python; extra=(NAMERTS_DEPS=$W/nr-deps-3.13) ;;
+    esac
+  fi
   [ "$env" = b1-nohttpx ] && py=$W/regen-envs/venv-nohttpx/bin/python
+  for kv in "${COMMON[@]}" PROVISO_TAG=proviso-$src "${extra[@]}" "$@"; do envargs+=(-E "$kv"); done
   : > $out
   systemd-run --user --wait --collect --quiet --unit=$unit --slice=app-side.slice -p MemoryMax=2G -p MemorySwapMax=0 \
     -p AllowedCPUs=5 -p Nice=19 -p CPUSchedulingPolicy=idle -p IOSchedulingClass=idle -p WorkingDirectory=$wd \
-    -E PROVISO_WORK=$W -E HOME=$HOME -E PATH=/usr/local/bin:/usr/bin:/bin -E PROVISO_WORKERS=1 \
+    -E PROVISO_WORK=$W -E HOME=$HOME -E PROVISO_WORKERS=1 \
     -E REGEN_SKIP=$SKIP "${envargs[@]}" -p StandardOutput=file:$out -p StandardError=file:$out \
     $py regen_run.py run $src $env 1
   local rc=$? line proj rid status pw
@@ -152,8 +168,29 @@ case $STAGE in
     fi
     alert "trial: C: lost $((lost / 1048576)) MB (0.5 GB or more): stage 1 waits for the user"
     ;;
+  retrial)
+    # (2026-12-18) the trial's testmon and NameRTS targets failed on the lane's environment (uv, NameRTS deps): run
+    # again, beside their first rows; the C: rule of the trial applies to this run
+    C0=$(cfree); V0=$(vsize); B=$(date -u +%FT%TZ)
+    T2=$(python3 -c "import json;print(json.load(open('$AUD/regen_trial.json'))['targets']['testmon'])")
+    T3=$(python3 -c "import json;print(json.load(open('$AUD/regen_trial.json'))['targets']['namerts'])")
+    one v2.5.1 swe-copy-installed REGEN_TARGET_TOOLS=testmon REGEN_TAG_SUFFIX=-s2r REGEN_IDS=$T2 REGEN_RETRY=$T2 REGEN_RETRY_BEFORE=$B; s2=$ST
+    [ "$s2" = stop ] && { alert "REGEN STOP in the retrial (testmon)"; exit 3; }
+    one v2.5.1 as-is REGEN_TARGET_TOOLS=namerts REGEN_TAG_SUFFIX=-s2r REGEN_IDS=$T3 REGEN_RETRY=$T3 REGEN_RETRY_BEFORE=$B; s3=$ST
+    [ "$s3" = stop ] && { alert "REGEN STOP in the retrial (NameRTS)"; exit 3; }
+    clean_trees "$LASTPROJ"
+    C1=$(cfree); V1=$(vsize); lost=$((C0 - C1))
+    printf '{"at": "%s", "retrial": true, "targets": {"testmon": "%s", "namerts": "%s"}, "status": ["%s", "%s"], "c_free_before": %s, "c_free_after": %s, "c_lost": %s, "vhdx_before": %s, "vhdx_after": %s}\n' \
+      "$(date -u +%FT%TZ)" "$T2" "$T3" "$s2" "$s3" "$C0" "$C1" "$lost" "$V0" "$V1" > $AUD/regen_retrial.json
+    alert "retrial done: $s2 $s3; C: lost $((lost / 1048576)) MB, virtual disk grew $(( (V1 - V0) / 1048576 )) MB (results/audit/regen_retrial.json)"
+    if [ $lost -lt $((GiB / 2)) ]; then exec bash $0 stage1; fi
+    alert "retrial: C: lost $((lost / 1048576)) MB (0.5 GB or more): stage 1 waits for the user"
+    ;;
   stage1)
     say "stage 1 start"
+    # (2026-12-18) B1 pvlib b4916e11 and loguru dcf42d96 first ran in the B1 venv, not their project environments: again
+    run_all v2.5.1 as-is "${S1[@]:0:3}" REGEN_TAG_SUFFIX=-s1r REGEN_IDS=b4916e11dd9a,dcf42d962567 \
+      REGEN_RETRY=b4916e11dd9a,dcf42d962567 REGEN_RETRY_BEFORE=2026-12-17T19:05:00Z
     run_all v2.5.1 as-is "${S1[@]}"
     clean_trees "$LASTPROJ"
     alert "stage 1 done (results/audit/regen_disk.jsonl, regen_rows.jsonl)"
