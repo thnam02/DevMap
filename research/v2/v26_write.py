@@ -18,7 +18,7 @@ results/v26/gate_preliminary.json from whatever is measured, marked preliminary,
 measured part and the parts not yet measured listed. The final table (`v26_write.py`, results/V26_GATE.md) is written
 only when every counted row of every benchmark is measured; the user confirms the set on the final table only.
 
-  v26_write.py [--preliminary]"""
+  v26_write.py [--preliminary [--without=P,Q,...]]   (--without: projects left out whole, named in the title)"""
 from __future__ import annotations
 
 import collections
@@ -93,9 +93,56 @@ def coverage(data):
     return out
 
 
-def write(preliminary=False):
+def mem_stats(data):
+    """{config: {rows, max_mb, median_mb, rss_max_mb, over_2g}} over the scenario rows with a recorded step peak
+    (v26_eval.py's V26_MEMPEAK), plus "map_load" (off's record of the plain map's load)."""
+    got = collections.defaultdict(list)
+    for b in data:
+        for p, i, sc, recs, x in data[b]:
+            for c, rec in recs.items():
+                m = (rec or {}).get("mem") if isinstance(rec, dict) else None
+                if m and m.get("cgroup_peak_mb") is not None:
+                    got[c].append((m["cgroup_peak_mb"], m.get("rss_tree_mb") or 0))
+                    if c == "off" and (m.get("map_load") or {}).get("cgroup_peak_mb") is not None:
+                        got["map_load"].append((m["map_load"]["cgroup_peak_mb"], m["map_load"].get("rss_tree_mb") or 0))
+    return {c: {"rows": len(v), "max_mb": max(a for a, _ in v), "median_mb": statistics.median(a for a, _ in v),
+                "rss_max_mb": max(r for _, r in v), "over_2g": sum(1 for a, _ in v if a > 2048)}
+            for c, v in got.items() if v}
+
+
+def unit_peaks():
+    """The journal's 'memory peak' line of every Track C selection unit (side: v26eval-select-*, main: v26c-*)."""
+    import re
+    import subprocess
+    try:
+        j = subprocess.run(["journalctl", "--user", "--since", "2026-12-16", "--no-pager", "-o", "short-iso"],
+                           capture_output=True, text=True, timeout=300).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    oom, out = set(), []
+    for line in j.splitlines():
+        m = re.search(r"((?:v26eval-select|v26c)-[\w.-]+)\.service: (.*)", line)
+        if not m:
+            continue
+        u, msg = m.groups()
+        if "oom-kill" in msg:
+            oom.add(u)
+        pk = re.search(r"([\d.]+)([KMG]) memory peak", msg)
+        if pk:
+            mb = float(pk.group(1)) * {"K": 1 / 1024, "M": 1, "G": 1024}[pk.group(2)]
+            out.append({"unit": u, "at": line.split()[0][:19].replace("T", " "), "peak_mb": round(mb, 1),
+                        "oom": u in oom})
+            oom.discard(u)
+    return out
+
+
+def write(preliminary=False, without=()):
+    """without: projects left out of a preliminary table whole (user, 2026-12-17: dask, sympy and sqlalchemy, whose
+    Track C items run on the main slice), even where some of their rows are measured already."""
     data = collections.defaultdict(list)   # bench -> [(project, id, sc, recs, item)]
     for b, p, i, sc, recs, x in items():
+        if preliminary and (p or "").split("__")[-1] in without:
+            continue
         data[b].append((p, i, sc, recs, x))
     cov = coverage(data)
     missing = {b: {p: v for p, v in ps.items() if v[0] < v[1]} for b, ps in cov.items()}
@@ -107,7 +154,17 @@ def write(preliminary=False):
     out_json = OUT_JSON.replace(".json", "_preliminary.json") if preliminary else OUT_JSON
     gate = {"written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "preliminary": preliminary,
             "coverage": cov, "benches": {}}
-    L = ["# v2.6 gate table (Track C, real code)" + (": PRELIMINARY" if preliminary else ""), ""]
+    # (user, 2026-12-17) a preliminary table is marked in its title with what it is without
+    none_ = sorted({p.split("__")[-1] for b, ps in missing.items() for p, (m, n) in ps.items() if m == 0})
+    part = sorted({f"{b.upper()} {p.split('__')[-1]} {m} of {n}" for b, ps in missing.items()
+                   for p, (m, n) in ps.items() if 0 < m < n})
+    mark = ""
+    if preliminary and (none_ or part):
+        mark = (" without " + (", ".join(none_[:-1]) + " and " + none_[-1] if len(none_) > 1 else "".join(none_))
+                if none_ else "") + ((";" if none_ else "") + " part only: " + ", ".join(part) if part else "")
+    gate["marked"] = mark.strip()
+    L = ["# v2.6 gate table (Track C, real code)" + (": PRELIMINARY," + mark if mark else
+                                                     (": PRELIMINARY" if preliminary else "")), ""]
     if preliminary:
         L += ["**PRELIMINARY. This table covers only what is measured so far; the ship rule below is applied to that "
               "part alone.** The final table follows when every counted row is in; the set is confirmed on the final "
@@ -195,8 +252,19 @@ def write(preliminary=False):
           "Time share: mean (median) share of test time per scenario row, off → configuration. pp: change of the mean.",
           "Ship rule: (a) no case made incomplete on any benchmark; (b) B1 mean change at most +3 pp alone (+5 pp for "
           "the default set). F6 is exempt from (b) and must leave every selection unchanged.", "",
+          "Peak memory: the selection step's peak (cgroup memory.peak, MB), largest over the scenario rows where it was "
+          "recorded (B1 dask, user 2026-12-17), off → configuration; see the memory section below.", "",
           "| Row | What | B1 time share | B1b time share | B3 time share | Completed (B1 / B1b / B3) | Made incomplete "
-          "| Rule (a) | Rule (b) | Ship by the rule |", "|---|---|---|---|---|---|---|---|---|---|"]
+          "| Rule (a) | Rule (b) | Ship by the rule | Peak memory |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    mem = mem_stats(data)
+    gate["memory"] = mem
+
+    def mcell(c):
+        o, n = mem.get("off"), mem.get(c)
+        if not o or not n:
+            return "not recorded"
+        flag = " **over 2 GB where off is not**" if n["max_mb"] > 2048 >= o["max_mb"] else ""
+        return f"{o['max_mb']:,.0f} → {n['max_mb']:,.0f}{flag}"
 
     def cell(x):
         if not x:
@@ -223,8 +291,45 @@ def write(preliminary=False):
             ship_txt = "**ship**" if ship else "**not by the rule**"
         L.append(f"| {c} | {WHAT[c]} | {cell(b1)} | {cell(row.get('b1b'))} | {cell(row.get('b3'))} | "
                  f"{' / '.join(str(row[b]['completed']) + ' of ' + str(row[b]['incomplete_before']) if b in row else '–' for b in ('b1', 'b1b', 'b3'))} | "
-                 f"{made} | {'yes' if ra else '**no**'} | {rb} | {ship_txt} |")
+                 f"{made} | {'yes' if ra else '**no**'} | {rb} | {ship_txt} | {mcell(c)} |")
         table[c]["_ship"] = {"rule_a": ra, "b1_pp": d, "ship_by_rule": ship}
+    # ---------------------------------------------------------------- memory (user, 2026-12-17)
+    L += ["", "## Peak memory of the selection step", "",
+          "Recorded per configuration where Track C ran with V26_MEMPEAK=1 (B1 dask, on the main slice at 6 GB, after "
+          "its side-slice run was killed at 2 GB): the unit's cgroup memory.peak reset at the start of each "
+          "configuration's step (page cache included, as MemoryMax counts it), and the summed RSS of the process tree "
+          "sampled every 0.2 s. The plain map is read once before the configurations and stays in memory through "
+          "them (F6 reads its compact map inside its own step, after the plain one is dropped).", ""]
+    if mem:
+        L += ["| Configuration | Scenario rows | Peak MB, max | Peak MB, median | RSS tree MB, max | Rows over 2,048 MB |",
+              "|---|---|---|---|---|---|"]
+        for c in ["off"] + FIX_ROWS:
+            v = mem.get(c)
+            if v:
+                L.append(f"| {c} | {v['rows']} | {v['max_mb']:,.0f} | {v['median_mb']:,.0f} | {v['rss_max_mb']:,.0f} | "
+                         f"{v['over_2g']} |")
+        ml = mem.get("map_load")
+        if ml:
+            L.append(f"\nThe plain map's load alone: peak {ml['max_mb']:,.0f} MB max, {ml['median_mb']:,.0f} MB median.")
+        o = mem.get("off")
+        over = [c for c in FIX_ROWS if o and mem.get(c) and mem[c]["max_mb"] > 2048]
+        if o and o["max_mb"] <= 2048:
+            L.append("\nEvery switch off (v2.5.1 behaviour) stays under 2 GB (largest " f"{o['max_mb']:,.0f} MB). " + (
+                "Over 2 GB with a fix: " + ", ".join(f"{c} ({mem[c]['max_mb']:,.0f} MB)" for c in over) + "."
+                if over else "No fix configuration goes over 2 GB."))
+        elif o:
+            L.append(f"\nEvery switch off (v2.5.1 behaviour) itself goes over 2 GB (largest {o['max_mb']:,.0f} MB), so "
+                     "the 2 GB kill is not caused by a fix.")
+    else:
+        L.append("Not recorded yet.")
+    up = unit_peaks()
+    gate["unit_peaks"] = up
+    L += ["", "For comparison, the peak the systemd journal recorded for each Track C selection unit (the whole "
+          "`v26_eval.py select` process for that project, every configuration together, page cache included; "
+          "side-slice units are capped at 2 GB, so 2,048 MB there means the cap was reached):", "",
+          "| Unit | Ended (UTC) | Peak MB | Killed |", "|---|---|---|---|"]
+    L += [f"| {u['unit']} | {u['at']} | {u['peak_mb']:,.0f} | {'**yes (oom-kill)**' if u['oom'] else 'no'} |" for u in up] \
+        or ["| none found | | | |"]
     # ---------------------------------------------------------------- per project (B1)
     L += ["", "## B1 per development project (mean time share change, pp; cases completed)", "",
           "| Project | Rows | Off mean | " + " | ".join(FIX_ROWS) + " |", "|---|---|---|" + "---|" * len(FIX_ROWS)]
@@ -364,4 +469,5 @@ def write(preliminary=False):
 
 if __name__ == "__main__":
     import sys as _sys
-    write(preliminary="--preliminary" in _sys.argv[1:])
+    _w = [x.split("=", 1)[1] for x in _sys.argv[1:] if x.startswith("--without=")]
+    write(preliminary="--preliminary" in _sys.argv[1:], without=tuple(_w[0].split(",")) if _w else ())
