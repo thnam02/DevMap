@@ -367,15 +367,58 @@ def _bench():
         if isinstance(r.get("R"), dict) and "tools" in r["R"]:
             g.setdefault(r["repo"], {"R": []})["R"].append(r)
     g = out.setdefault("held-out", collections.OrderedDict())
-    for p in sorted(glob.glob(f"{RES}/heldout/*/rows.w*.jsonl")):
-        proj = os.path.relpath(p, RES).split("/")[1]
-        rs = [json.loads(l) for l in open(p) if l.strip()]
-        rs = [r for r in rs if r.get("status") == "ok"]
+    # (user, 2026-12-17, audit A3) the held-out rows are at results/heldout/b1/<project>/rows.w*.jsonl (the earlier glob,
+    # results/heldout/*/rows.w*.jsonl, matched none); the last row of an id counts, as in b1.rows
+    for d in sorted(glob.glob(f"{RES}/heldout/b1/*/")):
+        proj = os.path.basename(d.rstrip("/"))
+        last = {}
+        for p in sorted(glob.glob(os.path.join(d, "rows.w*.jsonl"))):
+            for l in open(p):
+                if l.strip():
+                    r = json.loads(l)
+                    last[r["id"]] = r
+        rs = [r for r in last.values() if r.get("status") == "ok"]
         if rs:
-            g.setdefault(proj, {"S": [], "F": []})
-            for sc in ("S", "F"):
-                g[proj][sc] += [r for r in rs if sc in r and not r[sc].get("timeout")]
+            g[proj] = {sc: [r for r in rs if sc in r and not r[sc].get("timeout")] for sc in ("S", "F")}
     return out
+
+
+def _b3_section():
+    """(user, 2026-12-17, audit A3) B3 under both rules, case-level as results/b3/report.md scores it."""
+    import b3 as B3
+    rep = [r for r in B3.rows().values() if r.get("status") == "ok" and r.get("reproduced")
+           and (r.get("inclusion") or {}).get("included")]
+    L = ["## B3", "",
+         "Counted cases as results/b3/report.md counts them: status ok, reproduced, included by the inclusion rule. Each "
+         "tool over the counted cases where it has a result (as the report's per-tool table; its three main tables keep "
+         "only the cases where every tool has one). Each cell: cases with a missed failure / cases. (a) the original "
+         "rule: the row's stored summary (`b3`, from `missed`). (b) the visible rule: b3.py's view (`missed_visible`; a "
+         "session-level case is scored the same way under both). (c) (b) with the case's order-dependent tests left out "
+         "(a case whose broken tests are all order-dependent is left out of (c)).", "",
+         "| Repository | Tool | Counted cases | (a) original | (b) visible | (c) visible, order-dependent excluded |",
+         "|---|---|---|---|---|---|"]
+    tot = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+    for repo in sorted({r["repo"] for r in rep}):
+        rr = [r for r in rep if r["repo"] == repo]
+        views = {r["id"]: {**r, "b3": B3._vis_view(r)} for r in rr}
+        for t in B3.TOOLS:
+            cs = [r for r in rr if t in (r.get("b3") or {})]
+            if not cs:
+                continue
+            a = sum(1 for r in cs if not r["b3"][t].get("all_broken_selected"))
+            b = sum(1 for r in cs if not views[r["id"]]["b3"][t].get("all_broken_selected"))
+            wo = [B3._all_wo_od(views[r["id"]], t) for r in cs]
+            c, cn = sum(1 for x in wo if x is False), sum(1 for x in wo if x is not None)
+            for i, v in enumerate((len(cs), a, b, c, cn)):
+                tot[t][i] += v
+            L.append(f"| {repo} | {t} | {len(cs)} | {a} / {len(cs)} | {b} / {len(cs)} | {c} / {cn} |")
+    L += ["", "Total, B3:", "", "| Tool | Counted cases | (a) original | (b) visible | (c) visible, order-dependent excluded |",
+          "|---|---|---|---|---|"]
+    for t in B3.TOOLS:
+        if t in tot:
+            n, a, b, c, cn = tot[t]
+            L.append(f"| {t} | {n} | {a} / {n} | {b} / {n} | {c} / {cn} |")
+    return L + [""]
 
 
 def _entries(rs, sc, t):
@@ -402,8 +445,10 @@ def write():
          "**(c)** (b) with the pair's order-dependent failing tests excluded (ORDER_DEPENDENT.md).", "",
          "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's "
          "own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's "
-         "v2.5.1 rows (VALUERTS_V25.md); B1b the instances the inclusion rule keeps (b1b/report.md). Held-out and B3 "
-         "rows are added when they run (their rows carry the fields from the start). \"not yet re-scored\": rows of a "
+         "v2.5.1 rows (VALUERTS_V25.md); B1b the instances the inclusion rule keeps (b1b/report.md); held-out every ok "
+         "pair of results/heldout/b1/<project>/ (heldout/b1/report.md); B3 in its own section, case-level as "
+         "b3/report.md scores it. Held-out and B3 rows carry the fields from the start; before 2026-12-17 this file "
+         "had neither (audit A3). \"not yet re-scored\": rows of a "
          "project still running (sqlalchemy, xarray), annotated when it ends; until then counted under (a).", ""]
     tot = collections.defaultdict(lambda: collections.defaultdict(list))
     for grp, projs in B.items():
@@ -439,6 +484,7 @@ def write():
                 L.append(f"| {LABEL[t]} | {sum(len(e) for _, e in parts)} | {s('a')} | {s('b')}"
                          + (f" ({pend} not yet re-scored)" if pend else "") + f" | {s('c')} |")
             L.append("")
+    L += _b3_section()
     # how the file-level misses were decided
     L += ["## How each file-level miss was decided", "",
           "Per group and tool, over the counted rows: file-level failures the original rule counts as missed, of them "
