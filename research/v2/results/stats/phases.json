@@ -1,0 +1,37 @@
+{
+ "written": "2026-12-17T14:30:47Z",
+ "benches": {
+  "B1": {
+   "outcome_files": 1836,
+   "test_entries": 15290342,
+   "value_shapes": {
+    "list of 2": 15290342
+   },
+   "phase_files": 0
+  },
+  "B1b": {
+   "outcome_files": 579,
+   "test_entries": 2831473,
+   "value_shapes": {
+    "list of 2": 2831473
+   },
+   "phase_files": 0
+  },
+  "B3": {
+   "outcome_files": 187,
+   "test_entries": 1103792,
+   "value_shapes": {
+    "list of 2": 1103792
+   },
+   "phase_files": 0
+  },
+  "held-out": {
+   "outcome_files": 902,
+   "test_entries": 12137649,
+   "value_shapes": {
+    "list of 2": 12137649
+   },
+   "phase_files": 0
+  }
+ }
+}
