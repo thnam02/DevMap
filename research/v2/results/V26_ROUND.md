@@ -387,15 +387,18 @@ priority, nice 19, MemoryMax 2G). 200 rounds; the arm order rotated each round. 
 - **Recorded:** 5 of 5 confirmed as the timing assertion; 2 of 2 unconfirmed (output not kept); none shows anything
   else.
 
-## Track F, changed plan (user, 2026-12-17; written before any Track F run)
+## Track F, changed plan (user, 2026-12-17; final scope fixed the same day; written before any Track F run)
 
 This replaces the Track F bullet above ("ValueRTS's selection timing for the new version in a short quiet slot"). The
 report regeneration that follows it is unchanged.
 
 **Scope: selection only, measured natively for every counted row.**
 - **Rows:** the counted B1 rows (608, the sets the reports use) and the held-out rows (300), 908 in all.
-  - Each row's scenarios S and F are timed wherever the row has them, because END_TO_END.md reports both. No figure
-    may keep a substituted time.
+  - **Scenario S:** all 908 rows.
+  - **Scenario F:** the 300 held-out rows only, with the same procedure.
+  - **B1 scenario F:** not re-measured. Its tables keep their stored times, and their header says "selection times
+    not re-measured (substituted or per-project median for 8 projects)". They are not used for any figure in the
+    paper.
   - Held-out rows are measured like the others, and nothing is chosen because of them.
 - **Tools and settings on each row, 4 timed selections:**
   - ValueRTS v2.5.1;
@@ -433,7 +436,8 @@ report regeneration that follows it is unchanged.
   the benchmark runs.
 
 **Afterwards:**
-- No substituted or per-project median time remains in any end-to-end figure. The gap-run and TOOL_COST
+- **The rule:** no substituted or per-project median time in any end-to-end figure the paper reports. Those are
+  B1 scenario S, held-out scenario S and held-out scenario F. The gap-run and TOOL_COST
   substitutions (‡ and §) and the stored side-slice selection times are all replaced by Track F's own times.
 - The old END_TO_END.md and end_to_end.json are kept in a copy named with the regeneration day.
 
@@ -449,9 +453,37 @@ report regeneration that follows it is unchanged.
 
 **Order and estimate:**
 - Track F runs after Track E, as before; Part 2 runs after Track F.
-- Estimate from stored timings, one selection at a time on one slice:
-  - per scenario: ValueRTS about 2.5 h per setting (7.5 h for 3 settings) and testmon about 3.7 h;
-  - S and F together: about 22 h;
-  - tree preparation, not stored, at 5-15 s per tree: about 3-8 h;
-  - recording: about 4.3 h.
-  - **In all, about 30-35 h.** The figure of about 15 h given earlier covered scenario S with 2 ValueRTS settings.
+- **Estimate**, from stored timings, one selection at a time on one slice:
+
+  | Part | Hours |
+  |---|---|
+  | Scenario S, 908 rows: ValueRTS 3 settings | about 7.4 |
+  | Scenario S, 908 rows: testmon | about 3.7 (sqlalchemy alone about 2.4) |
+  | Scenario F, held-out 300 rows: ValueRTS 3 settings | about 0.4 |
+  | Scenario F, held-out 300 rows: testmon | about 0.2 |
+  | Tree preparation, 1,208 trees at 5-15 s each (not stored, estimated) | about 1.7-5 |
+  | Recording per project, ValueRTS and testmon | about 4.3 |
+  | **In all** | **about 18-21** |
+
+  - Add about 1.3 h if ValueRTS's recorder differs between the two tags.
+  - Stored ValueRTS times for the redo rows were partly taken on the side slice, so the ValueRTS parts lean high.
+
+**Blocks at project boundaries:**
+- The quiet window may be split into blocks, one or more whole projects each. Other queues run between blocks.
+- Every Track F row is self-contained: a cold call in a new process, on its own tree. Each row has its own
+  recording pair and stored map.
+- At a project boundary, the operating system's file cache holds nothing of the next project whether or not a block
+  ends there. So a split at a project boundary changes nothing a row measures.
+- A split inside a project would change the cache state of the row after the split, so blocks never split a project.
+- Conditions every block keeps:
+  - **Start:** no other job is running and the machine has been idle for a settle period (5 min). Free memory and
+    swap are recorded at the start of each block.
+  - **Rotation:** the row counter k continues across blocks, so the tool order does not restart.
+  - **Recording:** each project's recording runs inside that project's block, before its rows.
+  - **Records:** each block records its start and end, on both clocks, and the units running on the machine at both
+    times. A block in which any other job ran is discarded and run again whole.
+  - **No change between blocks:** a block runs on the same WSL session, kernel and environments as the others. If
+    WSL is restarted between blocks, the restart is recorded. It is harmless at a project boundary, because the cache
+    is cold for the next project either way.
+- Block lengths (one project: scenario S, held-out F, and its recording): sympy about 4 h, sqlalchemy about 4 h, dask
+  and xarray about 1.3 h each. Every other project takes under 1 h.
