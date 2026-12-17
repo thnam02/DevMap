@@ -340,6 +340,8 @@ def rescore(T, bench, key, row, sc_name, sc, raw_ref_dir, edited, tmfl_key, sess
             continue
         raw = raw_t
         s = selected_set(t, raw, U, missing, edited)
+        if s is None and session and "no collection output" in str((e or {}).get("error") or ""):
+            s = set()   # no selection stored: its own run crashed on the session's collection error (the rule needs none)
         if s is None:
             T.skip(bench, t, "tool not in the side file")
             continue
@@ -378,7 +380,7 @@ def rescore(T, bench, key, row, sc_name, sc, raw_ref_dir, edited, tmfl_key, sess
                 T.notes[(bench, t, "missed set differs")] += 1
                 if len(T.dis) < 4000:
                     T.dis.append({**rec, "set_only": True, "stored_missed": sorted(st_m)[:8], "recomputed_missed": m[:8]})
-        sel_st = (e or {}).get("selected")
+        sel_st = (e or {}).get("selected") if t in raw else None
         if isinstance(sel_st, int) and sel_st != len(s):
             T.notes[(bench, t, "selected count differs")] += 1
             if len(T.dis) < 4000:
