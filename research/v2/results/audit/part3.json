@@ -1,0 +1,763 @@
+{
+ "counts": [
+  {
+   "bench": "B1",
+   "tool": "ekstap",
+   "outcome": "agree",
+   "n": 574
+  },
+  {
+   "bench": "B1",
+   "tool": "ekstap",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (ekstap re-run in another mode (b1_tool_rerun.py))",
+   "n": 30
+  },
+  {
+   "bench": "B1",
+   "tool": "ekstap",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "namerts",
+   "outcome": "agree",
+   "n": 572
+  },
+  {
+   "bench": "B1",
+   "tool": "namerts",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (namerts re-run in another mode (b1_tool_rerun.py))",
+   "n": 28
+  },
+  {
+   "bench": "B1",
+   "tool": "namerts",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 604
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-fallbacks",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-fallbacks",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-files",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-files",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-nameindex",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-nameindex",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-nofixattr",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-nofixattr",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-snapshot",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-snapshot",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 100
+  },
+  {
+   "bench": "B1",
+   "tool": "proviso-v2.3.2",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 308
+  },
+  {
+   "bench": "B1",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 604
+  },
+  {
+   "bench": "B1",
+   "tool": "run_all",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 450
+  },
+  {
+   "bench": "B1",
+   "tool": "tdad",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (rescore_status: rerun static 2026-12-08 (tdad_disk_rerun.py))",
+   "n": 14
+  },
+  {
+   "bench": "B1",
+   "tool": "tdad",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 604
+  },
+  {
+   "bench": "B1",
+   "tool": "testmon",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 604
+  },
+  {
+   "bench": "B1",
+   "tool": "traditional",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 612
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "ekstap",
+   "outcome": "agree",
+   "n": 713
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "ekstap",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 99
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "namerts",
+   "outcome": "agree",
+   "n": 798
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "namerts",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 14
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 812
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 812
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 609
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "tdad",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 103
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 523
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "testmon",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 289
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 812
+  },
+  {
+   "bench": "B1-H",
+   "tool": "ekstap",
+   "outcome": "agree",
+   "n": 598
+  },
+  {
+   "bench": "B1-H",
+   "tool": "namerts",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1-H",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1-H",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1-H",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1-H",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1-H",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 600
+  },
+  {
+   "bench": "B1b",
+   "tool": "ekstap",
+   "outcome": "agree",
+   "n": 52
+  },
+  {
+   "bench": "B1b",
+   "tool": "ekstap",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)",
+   "n": 28
+  },
+  {
+   "bench": "B1b",
+   "tool": "ekstap",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b",
+   "tool": "namerts",
+   "outcome": "agree",
+   "n": 45
+  },
+  {
+   "bench": "B1b",
+   "tool": "namerts",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 83
+  },
+  {
+   "bench": "B1b",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 81
+  },
+  {
+   "bench": "B1b",
+   "tool": "proviso",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b",
+   "tool": "proviso-v2.3.2",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 16
+  },
+  {
+   "bench": "B1b",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 81
+  },
+  {
+   "bench": "B1b",
+   "tool": "run_all",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 70
+  },
+  {
+   "bench": "B1b",
+   "tool": "tdad",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 66
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "n": 14
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 81
+  },
+  {
+   "bench": "B1b",
+   "tool": "traditional",
+   "outcome": "not re-scored: no stored selection side file (older row)",
+   "n": 89
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "ekstap",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 270
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "namerts",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 224
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 270
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 270
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 210
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "tdad",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 60
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 119
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "outcome": "not re-scored: entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)",
+   "n": 19
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "outcome": "not re-scored: stored numbers kept from the earlier scoring (rescore_status: not re-scored)",
+   "n": 130
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 270
+  },
+  {
+   "bench": "B3",
+   "tool": "ekstap",
+   "outcome": "agree",
+   "n": 322
+  },
+  {
+   "bench": "B3",
+   "tool": "namerts",
+   "outcome": "agree",
+   "n": 314
+  },
+  {
+   "bench": "B3",
+   "tool": "proviso",
+   "outcome": "agree",
+   "n": 322
+  },
+  {
+   "bench": "B3",
+   "tool": "run_all",
+   "outcome": "agree",
+   "n": 322
+  },
+  {
+   "bench": "B3",
+   "tool": "tdad",
+   "outcome": "agree",
+   "n": 199
+  },
+  {
+   "bench": "B3",
+   "tool": "testmon",
+   "outcome": "agree",
+   "n": 289
+  },
+  {
+   "bench": "B3",
+   "tool": "testmon",
+   "outcome": "not re-scored: tool not in the side file",
+   "n": 33
+  },
+  {
+   "bench": "B3",
+   "tool": "traditional",
+   "outcome": "agree",
+   "n": 322
+  }
+ ],
+ "notes": [
+  {
+   "bench": "B1",
+   "tool": "ekstap",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 30
+  },
+  {
+   "bench": "B1",
+   "tool": "namerts",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 27
+  },
+  {
+   "bench": "B1",
+   "tool": "namerts",
+   "note": "re-run entry: verdict against the earlier side file differs",
+   "n": 1
+  },
+  {
+   "bench": "B1",
+   "tool": "tdad",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 13
+  },
+  {
+   "bench": "B1",
+   "tool": "tdad",
+   "note": "re-run entry: verdict against the earlier side file differs",
+   "n": 1
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "tool": "testmon",
+   "note": "selected count differs",
+   "n": 19
+  },
+  {
+   "bench": "B1b",
+   "tool": "ekstap",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 26
+  },
+  {
+   "bench": "B1b",
+   "tool": "ekstap",
+   "note": "re-run entry: verdict against the earlier side file differs",
+   "n": 2
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 12
+  },
+  {
+   "bench": "B1b",
+   "tool": "testmon",
+   "note": "re-run entry: verdict against the earlier side file differs",
+   "n": 2
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "note": "re-run entry: verdict against the earlier side file agrees",
+   "n": 18
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "note": "re-run entry: verdict against the earlier side file differs",
+   "n": 1
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "tool": "testmon",
+   "note": "selected count differs",
+   "n": 2
+  }
+ ],
+ "disagreements": [],
+ "set_only": [],
+ "selected_only": [
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/5f26f32c8eac",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1539,
+   "recomputed_selected": 1530
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/5f26f32c8eac",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1539,
+   "recomputed_selected": 1530
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/9a6168d3041b",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1193,
+   "recomputed_selected": 1184
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/9a6168d3041b",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1193,
+   "recomputed_selected": 1184
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/f98805e130f5",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1198,
+   "recomputed_selected": 1189
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/f98805e130f5",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1198,
+   "recomputed_selected": 1189
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/447124279d69",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1556,
+   "recomputed_selected": 1547
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/447124279d69",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1572,
+   "recomputed_selected": 1564
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/b0c50ba7bc2e",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1202,
+   "recomputed_selected": 1193
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/b0c50ba7bc2e",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1202,
+   "recomputed_selected": 1193
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/31cf98e81f24",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 756,
+   "recomputed_selected": 748
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/d4ef72cf2f90",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1182,
+   "recomputed_selected": 1173
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/d4ef72cf2f90",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1182,
+   "recomputed_selected": 1173
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/85c8f50f7803",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1558,
+   "recomputed_selected": 1549
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/85c8f50f7803",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1558,
+   "recomputed_selected": 1549
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/ba26b715e1cf",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1212,
+   "recomputed_selected": 1203
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/ba26b715e1cf",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1212,
+   "recomputed_selected": 1203
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/9e72867c1ac4",
+   "scenario": "S",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1205,
+   "recomputed_selected": 1196
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "id": "pylint/9e72867c1ac4",
+   "scenario": "F",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1205,
+   "recomputed_selected": 1196
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "id": "pylint-dev__pylint-6528",
+   "scenario": "R",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1074,
+   "recomputed_selected": 1072
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "id": "pylint-dev__pylint-8929",
+   "scenario": "R",
+   "tool": "testmon",
+   "selected_only": true,
+   "stored_selected": 1305,
+   "recomputed_selected": 1297
+  }
+ ]
+}
