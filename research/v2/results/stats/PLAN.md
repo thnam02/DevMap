@@ -257,3 +257,68 @@ universe times are checked.
 - STATS.md says so explicitly and lists any difference.
 
 **Holm families.** As described: main (visible rule); original rule apart; sensitivity apart.
+
+## 5. Exploratory X4: the import-time split (user, 2026-12-18; fixed before anything was computed)
+
+Exploratory, outside every Holm family, raw p only. Stored data only, side slice. Script `research/v2/stats_import.py`,
+committed after this section and before any number; data `results/stats/explore_import.json`; text in STATS.md between
+`<!-- X4 import-time -->` and `<!-- /X4 -->`, after the exploratory follow-ups (when both are regenerated,
+`stats_explore.py write` runs first, then `stats_import.py write`).
+
+**Cases.** As section 2 (`stats_ab.load`, v2.5.1 rows): B1 breaking pairs in scenario S (116), B1b scenario R (177),
+B3 counted cases, scenario A (322). Complete: visible rule (main); the original rule beside it. A tool counts on a case
+where `stats_ab.value` gives it a result, as in A1.
+
+**Import-time definition.** The existing one, unchanged: `results/b1/IMPORT_TIME_RULE.md` (f2fa346), as
+`import_split.classify` implements it (cadef19e, B3 scoring d43f9021). Syntax trees of both sides, docstrings and
+formatting ignored. Import-time code: module-level statements, class bodies outside methods, the decorators, argument
+names, annotations and defaults of every `def`, the decorators, bases and keywords of every `class`, and added or removed
+`def`s, classes and files. A function body is not import-time code.
+- **Import-time subset**: class "import-time only" or "both" (a change with both kinds counts as import-time).
+- **The rest**: "function body only", "docstring/formatting only", "no package source file".
+- **Undecided** (a package file that does not parse on one side, or a missing object): in neither subset, counted and
+  listed.
+- The change is the rule's: B1 the pair P..C; B1b the reversed reference fix; B3 the agent's patch as B3 applies it
+  (reference test files dropped, SWE-bench install-step edits removed), applied forward to the base commit.
+  `import_split.b3_changes` reads the patch mechanically; no case is classified by hand.
+
+**Tables (items 1 and 2).** For each benchmark and subset, and for B3 also per project:
+- each of ValueRTS, testmon, NameRTS, EkstaP and the traditional rule: complete k of n (n = the cases where the tool
+  counts), with the Wilson 95% interval (section 2);
+- McNemar's exact test, two-sided (section 2), ValueRTS against testmon and ValueRTS against NameRTS, on the cases where
+  both count: n, both complete, ValueRTS only, the other only, neither, p.
+No bootstrap and no Holm correction.
+
+**Causes (item 3, B3 only).** Every case incomplete under the visible rule, for ValueRTS and for testmon, gets one cause
+and one subset. Sources (stored diagnoses, read only):
+- `results/fix_estimate/sympy_diag.json` (FIX_ESTIMATE.md 1a and 1c): sympy, testmon and ValueRTS, per-test causes;
+- `results/b3/testmon_why.json` (TESTMON_WHY.md): sphinx, ValueRTS, per-case cause counts.
+
+Labels mapped to the named causes:
+
+| Tool | Cause | Stored label(s) |
+|---|---|---|
+| testmon | cache | "not linked: an earlier test of the same file ran the changed code in the recording (cache)" |
+| testmon | no record | "not linked: no test of its file ran the changed code before it" (no record holds the changed block) |
+| testmon | test_files | "not linked: the test reads source files as text and runs none of their code" |
+| testmon | file-level ids | "no record for the test in testmon's database" (FIX_ESTIMATE 1c's file-level-id row) |
+| ValueRTS | shared build | "shared build, marked" + "shared build, unmarked" |
+| ValueRTS | per-file cache | both "cache: an earlier test of the same file ran the changed function …" labels |
+| ValueRTS | cross-file state, name lookup | as stored (sphinx) |
+| ValueRTS | file-level id | "test file fails to import or collect (a file-level id)" |
+| ValueRTS | not linked | both "not linked; no earlier test of its file ran the changed function …" labels |
+| ValueRTS | not traced | "its own record has a changed function" |
+
+- **One cause per case**: the cause holding the most of the case's missed tests. Ties go to the earlier cause in this
+  order: testmon: file-level ids, no record, cache, test_files; ValueRTS: shared build, per-file cache, name lookup,
+  cross-file state, file-level id, not linked, not traced. A case with more than one cause is flagged "mixed", with all
+  its counts.
+- An incomplete case with no stored diagnosis is **not diagnosed** (listed with its project). A diagnosed case that is
+  complete under the current rows is listed apart and not counted.
+- Output: cause × subset (import-time, rest, undecided) per tool, and one line per case.
+
+**Share of the advantage (item 4).** Per benchmark, on the cases where ValueRTS and testmon both count:
+- net advantage of a set of cases = (ValueRTS complete and testmon not) − (testmon complete and ValueRTS not);
+- share in the import-time subset = net(import-time) / net(import-time + rest).
+Undecided cases are left out and their discordant counts given beside. Where the total net is zero or negative, or the
+two subsets' nets have opposite signs (a share outside 0–100%), no share is given: the counts are reported instead.
