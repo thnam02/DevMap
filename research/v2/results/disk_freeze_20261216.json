@@ -22,17 +22,20 @@
   "sympy__sympy-20428": {
    "worker": 0,
    "started": "2026-12-16T18:28Z",
-   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T04:17Z, rows.w0.jsonl) has testmon TimeoutExpired on testmon's recording run (limit 7200 s). The recording began after covmap.json was written (2026-12-16T19:23:37Z), so its 2 h limit fell inside the freeze (20:35:27Z-02:24:48Z); testmon_record_s is null and no testmondata was kept; secs 35233.7 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T04:17Z, rows.w0.jsonl) has testmon TimeoutExpired on testmon's recording run (limit 7200 s). The recording began after covmap.json was written (2026-12-16T19:23:37Z), so its 2 h limit fell inside the freeze (20:35:27Z-02:24:48Z); testmon_record_s is null and no testmondata was kept; secs 35233.7 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log",
+   "row_secs": 35233.7
   },
   "sympy__sympy-23117": {
    "worker": 1,
    "started": "2026-12-16T17:40Z",
-   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T03:21Z, rows.w1.jsonl) has namerts TimeoutExpired on NameRTS's init (limit 14400 s). NameRTS's init began after testmondata was last written (2026-12-16T20:06:40Z), so its 4 h limit fell inside the freeze (20:35:27Z-02:24:48Z); namerts_init_s is null; secs 34734.5 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T03:21Z, rows.w1.jsonl) has namerts TimeoutExpired on NameRTS's init (limit 14400 s). NameRTS's init began after testmondata was last written (2026-12-16T20:06:40Z), so its 4 h limit fell inside the freeze (20:35:27Z-02:24:48Z); namerts_init_s is null; secs 34734.5 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log",
+   "row_secs": 34734.5
   },
   "sympy__sympy-24152": {
    "worker": 2,
    "started": "2026-12-16T17:35Z",
-   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T02:52:48Z, rows.w2.jsonl) has ekstap TimeoutExpired on EkstaP's init. EkstaP's set-up began after nr-cache was last written (20:31:45Z), was frozen at 20:35:27Z and timed out after the thaw; ekstap_init_s is null; secs 33305.4 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log"
+   "decision": "rerun after B1b ends, both rows kept (user's rule): its row (2026-12-17T02:52:48Z, rows.w2.jsonl) has ekstap TimeoutExpired on EkstaP's init. EkstaP's set-up began after nr-cache was last written (20:31:45Z), was frozen at 20:35:27Z and timed out after the thaw; ekstap_init_s is null; secs 33305.4 includes the 5 h 49 min freeze. Other tools ok (tdad out of memory, as in every sympy row). Report: ~/proviso-logs/b1b-freeze-rows.log",
+   "row_secs": 33305.4
   }
  },
  "other_jobs": {
@@ -44,5 +47,6 @@
   "nrlog-compress b3-sympy passes (every ~28 min)": "frees space; never frozen by design; no measurement.",
   "monitors (recwatch, memmon, loadmon, mempressure, misswatch, heartbeat, progress)": "not measurements.",
   "B3, held-out lanes, Track C main slice, ablation": "not running in the window."
- }
+ },
+ "b1b_rerun_step": "lanes/b1b_freeze_rerun.sh (user's go 2026-12-17): after B1b sympy v2.5.1 has ended and Track C's final step (v26c_main.sh 'end') is done, in a quiet slot (no main.window, MemAvailable >= 14 GB): the three freeze rows are moved to results/b1b/superseded.jsonl (both rows kept: the freeze row there, the rerun row in rows.w*.jsonl) and each instance's work folder is renamed <id>.freeze-20261216; then b1b_run_v25.sh runs the three again (B1B_IDS) as B1b sympy ran: worktree ~/devmap-v251-b1b at proviso-v2.5.1 with the same harness, main slice, 3 workers, suite limit 3600 s."
 }
