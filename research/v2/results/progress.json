@@ -98,10 +98,10 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 373,
+  "done": 374,
   "total": 377,
   "status": "running (sympy 25 on v2.5.1, 3600 s limit) (81 skip)",
-  "hours_left": 5.3
+  "hours_left": 3.9
  },
  {
   "benchmark": "B3",
