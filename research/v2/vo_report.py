@@ -48,16 +48,24 @@ SUPERSEDED = (
     "map, and the others record a new map with v2.5.1.")
 
 
-def _freeze_ids():
-    """(user, 2026-12-17) B1b instances in flight during the disk freeze of 2026-12-16 (results/disk_freeze_20261216.json):
-    their timings are in no time figure (median % time, end-to-end)."""
+def _freeze_rows():
+    """(user, 2026-12-17) B1b rows written by instances in flight during the disk freeze of 2026-12-16
+    (results/disk_freeze_20261216.json): {instance: the row's secs}. Their timings are in no time figure (median % time,
+    end-to-end); a later row of the instance (the rerun after B1b) is not one of them."""
     try:
-        return set(json.load(open(os.path.join(RES, "disk_freeze_20261216.json")))["b1b_sympy_v251_in_flight"])
-    except (OSError, ValueError, KeyError):
-        return set()
+        d = json.load(open(os.path.join(RES, "disk_freeze_20261216.json")))["b1b_sympy_v251_in_flight"]
+        return {k: v.get("row_secs") for k, v in d.items()}
+    except (OSError, ValueError, KeyError, AttributeError):
+        return {}
 
 
-FREEZE_IDS = _freeze_ids()
+def freeze_row(r):
+    s = FREEZE_ROWS.get(r.get("id"), False)
+    return s is not False and (s is None or abs((r.get("secs") or 0) - s) < 0.05)
+
+
+FREEZE_ROWS = _freeze_rows()
+FREEZE_IDS = set()   # the freeze rows among the rows read (main() fills it)
 
 
 def _b1b_inclusion():
@@ -282,6 +290,7 @@ def main():
     stored_all = {k: v for k, v in _rows(files, skip=("/2.5", "/2.5.1")).items() if "tools" in (v.get("R") or {})}
     new_all = _rows([os.path.join(RES, "b1b", f"valuerts-{TAG}", "rows.jsonl")])
     native_all = _rows(files, "/2.5.1")
+    FREEZE_IDS.update(k for k, r in native_all.items() if freeze_row(r))
     stored, new, native = keep(stored_all), keep(new_all), keep(native_all)
     nt = sorted(k for k, (i, w) in inc.items() if not i and w.startswith("the fixed version's suite run"))
     fz = sorted(FREEZE_IDS & set(native))
