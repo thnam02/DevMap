@@ -1050,6 +1050,1023 @@
    "n": 18
   }
  ],
+ "by_bench_project_tool_miss": [
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-fallbacks",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "proviso-snapshot",
+   "with_miss": 1,
+   "without_miss": 103
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "tdad",
+   "with_miss": 4,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 103
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "ekstap",
+   "with_miss": 2,
+   "without_miss": 98
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "namerts",
+   "with_miss": 3,
+   "without_miss": 97
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-fallbacks",
+   "with_miss": 1,
+   "without_miss": 99
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-snapshot",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "proviso-v2.3.2",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "tdad",
+   "with_miss": 7,
+   "without_miss": 93
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "loguru",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "namerts",
+   "with_miss": 3,
+   "without_miss": 97
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-fallbacks",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "proviso-snapshot",
+   "with_miss": 2,
+   "without_miss": 98
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "tdad",
+   "with_miss": 11,
+   "without_miss": 89
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "testmon",
+   "with_miss": 3,
+   "without_miss": 97
+  },
+  {
+   "bench": "B1",
+   "project": "pvlib",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "ekstap",
+   "with_miss": 8,
+   "without_miss": 96
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "namerts",
+   "with_miss": 8,
+   "without_miss": 96
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-fallbacks",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-snapshot",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "proviso-v2.3.2",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "tdad",
+   "with_miss": 10,
+   "without_miss": 94
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "testmon",
+   "with_miss": 6,
+   "without_miss": 98
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-fallbacks",
+   "with_miss": 1,
+   "without_miss": 99
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "proviso-snapshot",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "tdad",
+   "with_miss": 11,
+   "without_miss": 89
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-fallbacks",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "tool": "proviso-snapshot",
+   "with_miss": 0,
+   "without_miss": 100
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "tool": "tdad",
+   "with_miss": 4,
+   "without_miss": 10
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 30
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 28
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "namerts",
+   "with_miss": 2,
+   "without_miss": 102
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-fallbacks",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-files",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-nameindex",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-nofixattr",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-snapshot",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "proviso-v2.3.2",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "tdad",
+   "with_miss": 13,
+   "without_miss": 91
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 103
+  },
+  {
+   "bench": "B1",
+   "project": "sqlglot",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 104
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "datasette",
+   "tool": "tdad",
+   "with_miss": 1,
+   "without_miss": 29
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "loguru",
+   "tool": "tdad",
+   "with_miss": 1,
+   "without_miss": 6
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pvlib",
+   "tool": "tdad",
+   "with_miss": 3,
+   "without_miss": 7
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pygments",
+   "tool": "testmon",
+   "with_miss": 6,
+   "without_miss": 98
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "tool": "tdad",
+   "with_miss": 5,
+   "without_miss": 21
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "pylint",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 81
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "seaborn",
+   "tool": "tdad",
+   "with_miss": 4,
+   "without_miss": 22
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "tool": "tdad",
+   "with_miss": 0,
+   "without_miss": 4
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sqlglot",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 103
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sympy",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 99
+  },
+  {
+   "bench": "B1 v2.5.1 redo",
+   "project": "sympy",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 14
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "proviso-v2.3.2",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "tdad",
+   "with_miss": 8,
+   "without_miss": 1
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 34
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "proviso-v2.3.2",
+   "with_miss": 0,
+   "without_miss": 7
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "tdad",
+   "with_miss": 28,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 36
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 37
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "ekstap",
+   "with_miss": 1,
+   "without_miss": 18
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 9
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "tdad",
+   "with_miss": 8,
+   "without_miss": 4
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "with_miss": 6,
+   "without_miss": 15
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 12
+  },
+  {
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 4
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 52
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "namerts",
+   "with_miss": 3,
+   "without_miss": 28
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "proviso",
+   "with_miss": 0,
+   "without_miss": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "run_all",
+   "with_miss": 0,
+   "without_miss": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "tdad",
+   "with_miss": 18,
+   "without_miss": 13
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 31
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "tool": "traditional",
+   "with_miss": 0,
+   "without_miss": 31
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 21
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 21
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "mwaskom__seaborn",
+   "tool": "tdad",
+   "with_miss": 3,
+   "without_miss": 0
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 10
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "namerts",
+   "with_miss": 0,
+   "without_miss": 10
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pallets__flask",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 1
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 107
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "namerts",
+   "with_miss": 8,
+   "without_miss": 96
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "tdad",
+   "with_miss": 12,
+   "without_miss": 2
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pydata__xarray",
+   "tool": "testmon",
+   "with_miss": 9,
+   "without_miss": 92
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "ekstap",
+   "with_miss": 1,
+   "without_miss": 39
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "namerts",
+   "with_miss": 2,
+   "without_miss": 23
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "tdad",
+   "with_miss": 8,
+   "without_miss": 3
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pylint-dev__pylint",
+   "tool": "testmon",
+   "with_miss": 6,
+   "without_miss": 17
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "tool": "ekstap",
+   "with_miss": 3,
+   "without_miss": 4
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "pytest-dev__pytest",
+   "tool": "testmon",
+   "with_miss": 1,
+   "without_miss": 5
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "ekstap",
+   "with_miss": 0,
+   "without_miss": 85
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "namerts",
+   "with_miss": 7,
+   "without_miss": 57
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "tdad",
+   "with_miss": 20,
+   "without_miss": 12
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "project": "sphinx-doc__sphinx",
+   "tool": "testmon",
+   "with_miss": 0,
+   "without_miss": 18
+  }
+ ],
  "counted_breaking": [
   {
    "bench": "B1",
@@ -1125,20 +2142,20 @@
    "bench": "B1b",
    "tool": "NameRTS",
    "key": "namerts",
-   "pairs": 121,
-   "pairs_rescorable": 43,
+   "pairs": 123,
+   "pairs_rescorable": 45,
    "pairs_not": 78,
-   "units": 121,
+   "units": 123,
    "units_with_any_not_rescorable": 78
   },
   {
    "bench": "B1b",
    "tool": "ValueRTS",
    "key": "proviso",
-   "pairs": 162,
-   "pairs_rescorable": 78,
+   "pairs": 164,
+   "pairs_rescorable": 80,
    "pairs_not": 84,
-   "units": 162,
+   "units": 164,
    "units_with_any_not_rescorable": 84
   },
   {
@@ -1155,10 +2172,10 @@
    "bench": "B1b",
    "tool": "testmon",
    "key": "testmon",
-   "pairs": 160,
-   "pairs_rescorable": 63,
+   "pairs": 162,
+   "pairs_rescorable": 65,
    "pairs_not": 97,
-   "units": 160,
+   "units": 162,
    "units_with_any_not_rescorable": 97
   },
   {
