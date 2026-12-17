@@ -1,0 +1,1033 @@
+{
+ "written": "2026-12-17T11:31:37Z",
+ "table": {
+  "b1 dask": {
+   "bench": "b1",
+   "project": "dask",
+   "planned": 100,
+   "all_configs": 0,
+   "per_config": {
+    "off": {
+     "measured": 0,
+     "error": 0
+    },
+    "F1": {
+     "measured": 0,
+     "error": 0
+    },
+    "F3": {
+     "measured": 0,
+     "error": 0
+    },
+    "F5": {
+     "measured": 0,
+     "error": 0
+    },
+    "F6": {
+     "measured": 0,
+     "error": 0
+    },
+    "default": {
+     "measured": 0,
+     "error": 0
+    },
+    "F2": {
+     "measured": 0,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 0,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 datasette": {
+   "bench": "b1",
+   "project": "datasette",
+   "planned": 104,
+   "all_configs": 104,
+   "per_config": {
+    "off": {
+     "measured": 104,
+     "error": 0
+    },
+    "F1": {
+     "measured": 104,
+     "error": 0
+    },
+    "F3": {
+     "measured": 104,
+     "error": 0
+    },
+    "F5": {
+     "measured": 104,
+     "error": 0
+    },
+    "F6": {
+     "measured": 104,
+     "error": 0
+    },
+    "default": {
+     "measured": 104,
+     "error": 0
+    },
+    "F2": {
+     "measured": 104,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 104,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 loguru": {
+   "bench": "b1",
+   "project": "loguru",
+   "planned": 100,
+   "all_configs": 100,
+   "per_config": {
+    "off": {
+     "measured": 100,
+     "error": 0
+    },
+    "F1": {
+     "measured": 100,
+     "error": 0
+    },
+    "F3": {
+     "measured": 100,
+     "error": 0
+    },
+    "F5": {
+     "measured": 100,
+     "error": 0
+    },
+    "F6": {
+     "measured": 100,
+     "error": 0
+    },
+    "default": {
+     "measured": 100,
+     "error": 0
+    },
+    "F2": {
+     "measured": 100,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 100,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 pvlib": {
+   "bench": "b1",
+   "project": "pvlib",
+   "planned": 100,
+   "all_configs": 100,
+   "per_config": {
+    "off": {
+     "measured": 100,
+     "error": 0
+    },
+    "F1": {
+     "measured": 100,
+     "error": 0
+    },
+    "F3": {
+     "measured": 100,
+     "error": 0
+    },
+    "F5": {
+     "measured": 100,
+     "error": 0
+    },
+    "F6": {
+     "measured": 100,
+     "error": 0
+    },
+    "default": {
+     "measured": 100,
+     "error": 0
+    },
+    "F2": {
+     "measured": 100,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 100,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 pygments": {
+   "bench": "b1",
+   "project": "pygments",
+   "planned": 104,
+   "all_configs": 104,
+   "per_config": {
+    "off": {
+     "measured": 104,
+     "error": 0
+    },
+    "F1": {
+     "measured": 104,
+     "error": 0
+    },
+    "F3": {
+     "measured": 104,
+     "error": 0
+    },
+    "F5": {
+     "measured": 104,
+     "error": 0
+    },
+    "F6": {
+     "measured": 104,
+     "error": 0
+    },
+    "default": {
+     "measured": 104,
+     "error": 0
+    },
+    "F2": {
+     "measured": 104,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 104,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 pylint": {
+   "bench": "b1",
+   "project": "pylint",
+   "planned": 100,
+   "all_configs": 100,
+   "per_config": {
+    "off": {
+     "measured": 100,
+     "error": 0
+    },
+    "F1": {
+     "measured": 100,
+     "error": 0
+    },
+    "F3": {
+     "measured": 100,
+     "error": 0
+    },
+    "F5": {
+     "measured": 100,
+     "error": 0
+    },
+    "F6": {
+     "measured": 100,
+     "error": 0
+    },
+    "default": {
+     "measured": 100,
+     "error": 0
+    },
+    "F2": {
+     "measured": 100,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 100,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 seaborn": {
+   "bench": "b1",
+   "project": "seaborn",
+   "planned": 100,
+   "all_configs": 100,
+   "per_config": {
+    "off": {
+     "measured": 100,
+     "error": 0
+    },
+    "F1": {
+     "measured": 100,
+     "error": 0
+    },
+    "F3": {
+     "measured": 100,
+     "error": 0
+    },
+    "F5": {
+     "measured": 100,
+     "error": 0
+    },
+    "F6": {
+     "measured": 100,
+     "error": 0
+    },
+    "default": {
+     "measured": 100,
+     "error": 0
+    },
+    "F2": {
+     "measured": 100,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 100,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 sphinx": {
+   "bench": "b1",
+   "project": "sphinx",
+   "planned": 100,
+   "all_configs": 100,
+   "per_config": {
+    "off": {
+     "measured": 100,
+     "error": 0
+    },
+    "F1": {
+     "measured": 100,
+     "error": 0
+    },
+    "F3": {
+     "measured": 100,
+     "error": 0
+    },
+    "F5": {
+     "measured": 100,
+     "error": 0
+    },
+    "F6": {
+     "measured": 100,
+     "error": 0
+    },
+    "default": {
+     "measured": 100,
+     "error": 0
+    },
+    "F2": {
+     "measured": 100,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 100,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 sqlalchemy": {
+   "bench": "b1",
+   "project": "sqlalchemy",
+   "planned": 104,
+   "all_configs": 0,
+   "per_config": {
+    "off": {
+     "measured": 0,
+     "error": 0
+    },
+    "F1": {
+     "measured": 0,
+     "error": 0
+    },
+    "F3": {
+     "measured": 0,
+     "error": 0
+    },
+    "F5": {
+     "measured": 0,
+     "error": 0
+    },
+    "F6": {
+     "measured": 0,
+     "error": 0
+    },
+    "default": {
+     "measured": 0,
+     "error": 0
+    },
+    "F2": {
+     "measured": 0,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 0,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 sqlglot": {
+   "bench": "b1",
+   "project": "sqlglot",
+   "planned": 104,
+   "all_configs": 104,
+   "per_config": {
+    "off": {
+     "measured": 104,
+     "error": 0
+    },
+    "F1": {
+     "measured": 104,
+     "error": 0
+    },
+    "F3": {
+     "measured": 104,
+     "error": 0
+    },
+    "F5": {
+     "measured": 104,
+     "error": 0
+    },
+    "F6": {
+     "measured": 104,
+     "error": 0
+    },
+    "default": {
+     "measured": 104,
+     "error": 0
+    },
+    "F2": {
+     "measured": 104,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 104,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 sympy": {
+   "bench": "b1",
+   "project": "sympy",
+   "planned": 100,
+   "all_configs": 20,
+   "per_config": {
+    "off": {
+     "measured": 20,
+     "error": 0
+    },
+    "F1": {
+     "measured": 20,
+     "error": 0
+    },
+    "F3": {
+     "measured": 20,
+     "error": 0
+    },
+    "F5": {
+     "measured": 20,
+     "error": 0
+    },
+    "F6": {
+     "measured": 20,
+     "error": 0
+    },
+    "default": {
+     "measured": 20,
+     "error": 0
+    },
+    "F2": {
+     "measured": 20,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 20,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1 xarray": {
+   "bench": "b1",
+   "project": "xarray",
+   "planned": 100,
+   "all_configs": 84,
+   "per_config": {
+    "off": {
+     "measured": 84,
+     "error": 0
+    },
+    "F1": {
+     "measured": 84,
+     "error": 0
+    },
+    "F3": {
+     "measured": 84,
+     "error": 0
+    },
+    "F5": {
+     "measured": 84,
+     "error": 0
+    },
+    "F6": {
+     "measured": 84,
+     "error": 0
+    },
+    "default": {
+     "measured": 84,
+     "error": 0
+    },
+    "F2": {
+     "measured": 84,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 84,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1b mwaskom__seaborn": {
+   "bench": "b1b",
+   "project": "mwaskom__seaborn",
+   "planned": 9,
+   "all_configs": 9,
+   "per_config": {
+    "off": {
+     "measured": 9,
+     "error": 0
+    },
+    "F1": {
+     "measured": 9,
+     "error": 0
+    },
+    "F3": {
+     "measured": 9,
+     "error": 0
+    },
+    "F5": {
+     "measured": 9,
+     "error": 0
+    },
+    "F6": {
+     "measured": 9,
+     "error": 0
+    },
+    "default": {
+     "measured": 9,
+     "error": 0
+    },
+    "F2": {
+     "measured": 9,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 9,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1b pydata__xarray": {
+   "bench": "b1b",
+   "project": "pydata__xarray",
+   "planned": 37,
+   "all_configs": 37,
+   "per_config": {
+    "off": {
+     "measured": 37,
+     "error": 0
+    },
+    "F1": {
+     "measured": 37,
+     "error": 0
+    },
+    "F3": {
+     "measured": 37,
+     "error": 0
+    },
+    "F5": {
+     "measured": 37,
+     "error": 0
+    },
+    "F6": {
+     "measured": 37,
+     "error": 0
+    },
+    "default": {
+     "measured": 37,
+     "error": 0
+    },
+    "F2": {
+     "measured": 37,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 37,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1b pylint-dev__pylint": {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "planned": 21,
+   "all_configs": 21,
+   "per_config": {
+    "off": {
+     "measured": 21,
+     "error": 0
+    },
+    "F1": {
+     "measured": 21,
+     "error": 0
+    },
+    "F3": {
+     "measured": 21,
+     "error": 0
+    },
+    "F5": {
+     "measured": 21,
+     "error": 0
+    },
+    "F6": {
+     "measured": 21,
+     "error": 0
+    },
+    "default": {
+     "measured": 21,
+     "error": 0
+    },
+    "F2": {
+     "measured": 21,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 21,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1b pytest-dev__pytest": {
+   "bench": "b1b",
+   "project": "pytest-dev__pytest",
+   "planned": 7,
+   "all_configs": 7,
+   "per_config": {
+    "off": {
+     "measured": 7,
+     "error": 0
+    },
+    "F1": {
+     "measured": 7,
+     "error": 0
+    },
+    "F3": {
+     "measured": 7,
+     "error": 0
+    },
+    "F5": {
+     "measured": 7,
+     "error": 0
+    },
+    "F6": {
+     "measured": 7,
+     "error": 0
+    },
+    "default": {
+     "measured": 7,
+     "error": 0
+    },
+    "F2": {
+     "measured": 7,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 7,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b1b sphinx-doc__sphinx": {
+   "bench": "b1b",
+   "project": "sphinx-doc__sphinx",
+   "planned": 85,
+   "all_configs": 85,
+   "per_config": {
+    "off": {
+     "measured": 85,
+     "error": 0
+    },
+    "F1": {
+     "measured": 85,
+     "error": 0
+    },
+    "F3": {
+     "measured": 85,
+     "error": 0
+    },
+    "F5": {
+     "measured": 85,
+     "error": 0
+    },
+    "F6": {
+     "measured": 85,
+     "error": 0
+    },
+    "default": {
+     "measured": 85,
+     "error": 0
+    },
+    "F2": {
+     "measured": 85,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 85,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 mwaskom__seaborn": {
+   "bench": "b3",
+   "project": "mwaskom__seaborn",
+   "planned": 1,
+   "all_configs": 1,
+   "per_config": {
+    "off": {
+     "measured": 1,
+     "error": 0
+    },
+    "F1": {
+     "measured": 1,
+     "error": 0
+    },
+    "F3": {
+     "measured": 1,
+     "error": 0
+    },
+    "F5": {
+     "measured": 1,
+     "error": 0
+    },
+    "F6": {
+     "measured": 1,
+     "error": 0
+    },
+    "default": {
+     "measured": 1,
+     "error": 0
+    },
+    "F2": {
+     "measured": 1,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 1,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 pydata__xarray": {
+   "bench": "b3",
+   "project": "pydata__xarray",
+   "planned": 19,
+   "all_configs": 19,
+   "per_config": {
+    "off": {
+     "measured": 19,
+     "error": 0
+    },
+    "F1": {
+     "measured": 19,
+     "error": 0
+    },
+    "F3": {
+     "measured": 19,
+     "error": 0
+    },
+    "F5": {
+     "measured": 19,
+     "error": 0
+    },
+    "F6": {
+     "measured": 19,
+     "error": 0
+    },
+    "default": {
+     "measured": 19,
+     "error": 0
+    },
+    "F2": {
+     "measured": 19,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 19,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 pylint-dev__pylint": {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "planned": 3,
+   "all_configs": 3,
+   "per_config": {
+    "off": {
+     "measured": 3,
+     "error": 0
+    },
+    "F1": {
+     "measured": 3,
+     "error": 0
+    },
+    "F3": {
+     "measured": 3,
+     "error": 0
+    },
+    "F5": {
+     "measured": 3,
+     "error": 0
+    },
+    "F6": {
+     "measured": 3,
+     "error": 0
+    },
+    "default": {
+     "measured": 3,
+     "error": 0
+    },
+    "F2": {
+     "measured": 3,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 3,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 pytest-dev__pytest": {
+   "bench": "b3",
+   "project": "pytest-dev__pytest",
+   "planned": 1,
+   "all_configs": 1,
+   "per_config": {
+    "off": {
+     "measured": 1,
+     "error": 0
+    },
+    "F1": {
+     "measured": 1,
+     "error": 0
+    },
+    "F3": {
+     "measured": 1,
+     "error": 0
+    },
+    "F5": {
+     "measured": 1,
+     "error": 0
+    },
+    "F6": {
+     "measured": 1,
+     "error": 0
+    },
+    "default": {
+     "measured": 1,
+     "error": 0
+    },
+    "F2": {
+     "measured": 1,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 1,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 sphinx-doc__sphinx": {
+   "bench": "b3",
+   "project": "sphinx-doc__sphinx",
+   "planned": 23,
+   "all_configs": 23,
+   "per_config": {
+    "off": {
+     "measured": 23,
+     "error": 0
+    },
+    "F1": {
+     "measured": 23,
+     "error": 0
+    },
+    "F3": {
+     "measured": 23,
+     "error": 0
+    },
+    "F5": {
+     "measured": 23,
+     "error": 0
+    },
+    "F6": {
+     "measured": 23,
+     "error": 0
+    },
+    "default": {
+     "measured": 23,
+     "error": 0
+    },
+    "F2": {
+     "measured": 23,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 23,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  },
+  "b3 sympy__sympy": {
+   "bench": "b3",
+   "project": "sympy__sympy",
+   "planned": 37,
+   "all_configs": 0,
+   "per_config": {
+    "off": {
+     "measured": 0,
+     "error": 0
+    },
+    "F1": {
+     "measured": 0,
+     "error": 0
+    },
+    "F3": {
+     "measured": 0,
+     "error": 0
+    },
+    "F5": {
+     "measured": 0,
+     "error": 0
+    },
+    "F6": {
+     "measured": 0,
+     "error": 0
+    },
+    "default": {
+     "measured": 0,
+     "error": 0
+    },
+    "F2": {
+     "measured": 0,
+     "error": 0
+    },
+    "default+F2": {
+     "measured": 0,
+     "error": 0
+    }
+   },
+   "row_errors": 0
+  }
+ },
+ "capped_runs": [
+  {
+   "unit": "v26eval-select-b1-pylint",
+   "at": "2026-12-16 17:56:41",
+   "peak_mb": 2048.0,
+   "oom": false,
+   "outcome": "finished",
+   "projects": [
+    "b1 pylint"
+   ],
+   "rows_missing": {}
+  },
+  {
+   "unit": "v26eval-select-b1-sphinx",
+   "at": "2026-12-17 03:05:13",
+   "peak_mb": 2048.0,
+   "oom": false,
+   "outcome": "finished",
+   "projects": [
+    "b1 sphinx"
+   ],
+   "rows_missing": {}
+  },
+  {
+   "unit": "v26eval-select-b1-xarray",
+   "at": "2026-12-17 05:45:05",
+   "peak_mb": 2048.0,
+   "oom": true,
+   "outcome": "killed (oom-kill)",
+   "projects": [
+    "b1 xarray"
+   ],
+   "rows_missing": {
+    "b1 xarray": 16
+   }
+  },
+  {
+   "unit": "v26eval-select-b1b",
+   "at": "2026-12-17 08:53:37",
+   "peak_mb": 2048.0,
+   "oom": false,
+   "outcome": "finished",
+   "projects": [
+    "b1b mwaskom__seaborn",
+    "b1b pydata__xarray",
+    "b1b pylint-dev__pylint",
+    "b1b pytest-dev__pytest",
+    "b1b sphinx-doc__sphinx"
+   ],
+   "rows_missing": {}
+  },
+  {
+   "unit": "v26eval-select-b3-pydata__xarray",
+   "at": "2026-12-17 09:18:01",
+   "peak_mb": 2048.0,
+   "oom": false,
+   "outcome": "finished",
+   "projects": [
+    "b3 pydata__xarray"
+   ],
+   "rows_missing": {}
+  },
+  {
+   "unit": "v26eval-select-b1-dask",
+   "at": "2026-12-17 09:41:38",
+   "peak_mb": 2048.0,
+   "oom": true,
+   "outcome": "killed (oom-kill)",
+   "projects": [
+    "b1 dask"
+   ],
+   "rows_missing": {
+    "b1 dask": 100
+   }
+  },
+  {
+   "unit": "v26x-v26_explainpy-run-xarray",
+   "at": "2026-12-17 09:52:41",
+   "peak_mb": 2048.0,
+   "oom": true,
+   "outcome": "killed (oom-kill)",
+   "projects": [],
+   "rows_missing": {}
+  }
+ ]
+}
