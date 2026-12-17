@@ -527,6 +527,57 @@ def safer():
     print(json.dumps(tot, indent=1), "match", res["match_stored"])
 
 
+def safer_all():
+    """All pair-scenarios of the frame (not a sample), ValueRTS only, with the independent compiled check."""
+    frame = _frame()
+    cases = {(c["project"], c["id"]): c for c in b1_cases()}
+    part = os.path.join(OUT, "explore_safer_all.partial.jsonl")
+    done = {}
+    if os.path.exists(part):
+        for line in open(part):
+            e = json.loads(line)
+            if "error" not in e:
+                done[e["pair"]] = e
+    ents = []
+    for item in frame:
+        project, cid, sc = item.split()
+        key = f"{project} {cid[:12]} {sc}"
+        if key in done:
+            ents.append(done[key])
+            continue
+        c = cases[(project, cid)]
+        try:
+            e = classify_one(project, cid, sc, c["row"], c["stored"], full=True)
+        except Exception:  # noqa: BLE001
+            import traceback
+            e = {"pair": key, "error": traceback.format_exc()[-800:]}
+        ents.append(e)
+        with open(part, "a") as fh:
+            fh.write(json.dumps(e, default=str) + "\n")
+        v = e.get("proviso") or {}
+        print(key, e.get("error", "")[-200:], v.get("skipped"), e.get("stored_skipped_func"), v.get("tests_all_unchanged"),
+              len(v.get("tests_some_differ") or []), flush=True)
+    ok = [e for e in ents if "error" not in e and "classes" in (e.get("proviso") or {})]
+    tot = {"frame": len(frame), "classified": len(ok), "errors": [e["pair"] for e in ents if "error" in e],
+           "match_stored": sum(1 for e in ok if e["proviso"]["skipped"] == e["stored_skipped_func"]),
+           "mismatch": [f"{e['pair']}: {e['proviso']['skipped']} against stored {e['stored_skipped_func']}"
+                        for e in ok if e["proviso"]["skipped"] != e["stored_skipped_func"]],
+           "pairs_all_unchanged": sum(1 for e in ok if not e["proviso"]["tests_some_differ"]),
+           "pairs_some_differ": [e["pair"] for e in ok if e["proviso"]["tests_some_differ"]],
+           "tests": sum(e["proviso"]["skipped"] for e in ok),
+           "tests_all_unchanged": sum(e["proviso"]["tests_all_unchanged"] for e in ok),
+           "tests_some_differ": sum(len(e["proviso"]["tests_some_differ"]) for e in ok),
+           "failing_skipped": [f"{e['pair']}: {n}" for e in ok for n in e["proviso"]["failing_skipped_list"]],
+           "pairs_with_failing": sum(1 for e in ok if e.get("failing")),
+           "valuerts_vs_independent_disagree": [f"{e['pair']} {k}" for e in ok for k, v in e["proviso"]["functions"].items()
+                                                if (v["verdict"] == "unchanged") != bool(v["valuerts_doc_or_format_only"])]}
+    res = {"written": now(), "totals": tot,
+           "entries": [{k: (v if k != "proviso" else {kk: vv for kk, vv in v.items() if kk != "skipped_list"})
+                        for k, v in e.items()} for e in ents]}
+    json.dump(res, open(os.path.join(OUT, "explore_safer_all.json"), "w"), indent=1, default=str)
+    print(json.dumps(tot, indent=1))
+
+
 # ========================================================================================================== write
 def write():
     e = json.load(open(os.path.join(OUT, "explore_e2e.json")))
