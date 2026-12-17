@@ -1,0 +1,174 @@
+#!/bin/bash
+# regen_lane.sh (user, 2026-12-18): the audit's regeneration (research/v2/regen_run.py) on the side slice, one pair per
+# unit (CPU 5, SCHED_IDLE, nice 19, idle IO, MemoryMax 2G, no swap), so fix-round jobs come first.
+#   trial    3 targets: one ValueRTS replay as stage 1 runs it, one testmon (B1b, environment copy) and one NameRTS,
+#            both with every tool, as stage 2 runs them. Then, if no verdict disagrees and C: lost under 0.5 GB over the
+#            trial, stage 1 starts by itself (user, 2026-12-18).
+#   stage1   only the ValueRTS v2.5.1 replays whose map is on disk (238 targets): no environment copy, no NameRTS or
+#            other tool run (REGEN_RUN_TOOLS empty), no recording.
+#   stage2   the testmon and NameRTS targets and the 57 re-recorded maps: started by hand only, after B1b sympy has
+#            ended and its logs are compressed, and only if the projection leaves 12 GB free on C: (user).
+# Before each pair: C: under 6 GB pauses the lane until 8 GB (as B1b); MemAvailable under 3 GB waits; the redo itself
+# waits at the side gate (side.hold / side.pause). After each pair: the NameRTS/EkstaP logs it wrote (born during the
+# pair, naming a regen tree) are compressed with gzip -9 and checked (gzip -t), each listed in
+# results/audit/regen_nrlogs.jsonl with its sha256 and size; nothing else is deleted. The B1b environment copy is removed
+# by regen_run.py after its instance; the redo trees of a project are removed when the lane leaves the project.
+# Every pair's C: free space, virtual disk size and ext4 use before and after, and the bytes it left, go to
+# results/audit/regen_disk.jsonl (C: and the virtual disk also move with other jobs: both are logged as measured).
+# Stop rule: regen_run.py exit 3 (a verdict disagrees) stops the lane and alerts; nothing is corrected. A unit killed at
+# the 2 GB cap (OOM) is listed in results/audit/regen_deferred.txt (deferred to the main slice after the fix-round and
+# isolation queues) and the lane goes on; three failures in a row that are not OOM kills stop the lane.
+set -u
+DEV=$HOME/proviso-dev/research/v2
+W=$HOME/proviso-work/v2
+ROOT=$W/regen-root/research/v2
+AUD=$DEV/results/audit
+L=$HOME/proviso-logs/regen.log
+A=$HOME/proviso-logs/nightwatch.alerts
+DISK=$AUD/regen_disk.jsonl
+SKIP=$AUD/regen_deferred.txt
+NRL=$AUD/regen_nrlogs.jsonl
+VHDX=$(ls /mnt/c/Users/Admin/AppData/Local/wsl/*/ext4.vhdx | head -1)
+PY=$HOME/proviso-work/venv/bin/python
+GiB=1073741824
+N=0; FAILS=0; LASTPROJ=""; ST=""; NLOG=0; GZB=0
+say() { echo "$(date -u +%FT%TZ) regen: $*" | tee -a $L; }
+alert() { echo "$(date -u +%FT%TZ) REGEN: $*" | tee -a $A >> $L; }
+cfree() { df -B1 --output=avail /mnt/c | tail -1 | tr -d ' '; }
+vsize() { stat -c %s "$VHDX"; }
+eused() { df -B1 --output=used / | tail -1 | tr -d ' '; }
+
+wait_ok() {
+  if [ "$(cfree)" -lt $((6 * GiB)) ]; then
+    say "C: free $(( $(cfree) / 1048576 )) MB, under 6 GB: paused"
+    while [ "$(cfree)" -lt $((8 * GiB)) ]; do sleep 60; done
+    say "C: free back at 8 GB: resumed"
+  fi
+  while [ "$(awk '/MemAvailable/{print $2}' /proc/meminfo)" -lt 3145728 ]; do sleep 60; done
+}
+
+compress_logs() {   # $1 = marker file (pair start); sets NLOG and GZB (bytes of the .gz files)
+  local f
+  NLOG=0; GZB=0
+  for f in $(find $W/*/nr-logs -type f -name '*.log' -newer "$1" 2>/dev/null); do
+    grep -qa -- "-regen-" "$f" || continue
+    if ls -l /proc/[0-9]*/fd 2>/dev/null | grep -qF -- "$f"; then say "log still open, left: $f"; continue; fi
+    local sz=$(stat -c %s "$f") sha=$(sha256sum "$f" | cut -d' ' -f1)
+    gzip -9 "$f" && gzip -t "$f.gz" || { alert "gzip failed on $f"; continue; }
+    printf '{"log": "%s", "size": %s, "sha256": "%s", "gz_size": %s, "at": "%s"}\n' "$f.gz" "$sz" "$sha" \
+      "$(stat -c %s "$f.gz")" "$(date -u +%FT%TZ)" >> $NRL
+    NLOG=$((NLOG + 1)); GZB=$((GZB + $(stat -c %s "$f.gz")))
+  done
+}
+
+own_bytes() {   # bytes in files the pair wrote or changed (outputs, saved selections, maps, logs, trees left)
+  find $W/*/b1/*/valuerts-*regen-* $W/*/b1b/*/valuerts-*regen-* $DEV/results/b1/*/valuerts-*regen-* \
+       $DEV/results/b1b/valuerts-*regen-* $W/*/trees/vo*-regen-* $W/regen-envs \
+       -type f -newer "$1" -printf '%s\n' 2>/dev/null | awk '{s+=$1} END{print s+0}'
+}
+
+clean_trees() {   # $1 = project work folder name
+  [ -n "$1" ] || return
+  local d
+  for d in $W/$1/trees/vo*-regen-*; do [ -d "$d" ] && rm -rf "$d"; done
+  say "redo trees of $1 removed"
+}
+
+# one SRC ENV [VAR=VALUE ...]: run the next pending pair; sets ST to its status (called directly, never in a subshell)
+one() {
+  local src=$1 env=$2; shift 2
+  wait_ok
+  N=$((N + 1))
+  local mark=$(mktemp /tmp/regen-mark.XXXXXX) out=$HOME/proviso-logs/regen.pair.out unit=regen-$(date +%s)-$N
+  local c0=$(cfree) v0=$(vsize) e0=$(eused) t0=$(date +%s) envargs=() py=$PY wd=$ROOT
+  [ $src = v2.3.2 ] && wd=$DEV
+  for kv in "$@"; do envargs+=(-E "$kv"); done
+  [ "$env" = b1-nohttpx ] && py=$W/regen-envs/venv-nohttpx/bin/python
+  : > $out
+  systemd-run --user --wait --collect --quiet --unit=$unit --slice=app-side.slice -p MemoryMax=2G -p MemorySwapMax=0 \
+    -p AllowedCPUs=5 -p Nice=19 -p CPUSchedulingPolicy=idle -p IOSchedulingClass=idle -p WorkingDirectory=$wd \
+    -E PROVISO_WORK=$W -E HOME=$HOME -E PATH=/usr/local/bin:/usr/bin:/bin -E PROVISO_WORKERS=1 \
+    -E REGEN_SKIP=$SKIP "${envargs[@]}" -p StandardOutput=file:$out -p StandardError=file:$out \
+    $py regen_run.py run $src $env 1
+  local rc=$? line proj rid status pw
+  cat $out >> $L
+  line=$(grep -m1 ' regen b1' $out)
+  proj=$(echo "$line" | awk '{print $4}'); rid=$(echo "$line" | awk '{print $5}')
+  if grep -q 'regen pending 0 pairs' $out; then status=empty
+  elif [ $rc = 3 ] || grep -q 'REGEN STOP' $out; then status=stop
+  elif [ $rc = 0 ]; then status=ok
+  elif journalctl --user -u $unit --since "@$t0" 2>/dev/null | grep -qi 'oom'; then status=oom
+  else status=failed; fi
+  compress_logs $mark
+  local own=$(( $(own_bytes $mark) + GZB ))
+  pw=$proj; [ "${line#* regen b1b}" != "$line" ] && pw=b1b-$proj
+  printf '{"at": "%s", "stage": "%s", "src": "%s", "env": "%s", "unit": "%s", "pair": "%s %s", "status": "%s", "rc": %s, "secs": %s, "c_free_before": %s, "c_free_after": %s, "vhdx_before": %s, "vhdx_after": %s, "ext4_used_before": %s, "ext4_used_after": %s, "own_bytes": %s, "logs_compressed": %s}\n' \
+    "$(date -u +%FT%TZ)" "$STAGE" "$src" "$env" "$unit" "$proj" "$rid" "$status" "$rc" $(( $(date +%s) - t0 )) \
+    "$c0" "$(cfree)" "$v0" "$(vsize)" "$e0" "$(eused)" "$own" "$NLOG" >> $DISK
+  rm -f $mark
+  if [ "$status" = oom ]; then echo "$rid $proj killed at the 2 GB side cap $(date -u +%FT%TZ): deferred to the main slice" >> $SKIP; alert "pair $proj $rid killed at the 2 GB cap: deferred"; fi
+  if [ "$status" = failed ]; then FAILS=$((FAILS + 1)); echo "$rid $proj failed rc $rc $(date -u +%FT%TZ): left for review" >> $SKIP; alert "pair $proj $rid failed (rc $rc), see regen.log"; else FAILS=0; fi
+  if [ -n "$proj" ] && [ -n "$LASTPROJ" ] && [ "$pw" != "$LASTPROJ" ]; then clean_trees "$LASTPROJ"; fi
+  [ -n "$proj" ] && LASTPROJ=$pw
+  [ $FAILS -ge 3 ] && status=stop3
+  ST=$status
+}
+
+run_all() {   # SRC ENV VARS...: every pending pair of this selection
+  while true; do
+    one "$@"
+    case $ST in
+      empty) return 0 ;;
+      stop) alert "REGEN STOP: a regenerated entry disagrees with its stored verdict ($STAGE); nothing goes on until the user decides"; exit 3 ;;
+      stop3) alert "three failures in a row ($STAGE): lane stopped"; exit 4 ;;
+    esac
+  done
+}
+
+S1=(REGEN_TARGET_TOOLS=proviso REGEN_MAPS=on-disk REGEN_RUN_TOOLS= REGEN_TAG_SUFFIX=-s1)
+STAGE=${1:-}
+case $STAGE in
+  trial)
+    T1=$(python3 -c "import json;t=[x for x in json.load(open('$AUD/regen_plan.json'))['targets'] if x['status']=='to run' and x['tool']=='proviso' and x['src']=='v2.5.1' and x['env']=='as-is' and x['map_from']=='v2.5.1' and x['project']=='pydata__xarray'];print(t[0]['full_id'])")
+    T2=$(python3 -c "import json;t=[x for x in json.load(open('$AUD/regen_plan.json'))['targets'] if x['status']=='to run' and x['tool']=='testmon' and x['src']=='v2.5.1' and x['env']=='swe-copy-installed'];print(t[0]['full_id'])")
+    T3=$(python3 -c "import json;t=[x for x in json.load(open('$AUD/regen_plan.json'))['targets'] if x['status']=='to run' and x['tool']=='namerts' and x['src']=='v2.5.1' and x['kind']=='b1b'];print(t[0]['full_id'])")
+    say "trial: ValueRTS $T1, testmon $T2, NameRTS $T3"
+    C0=$(cfree); V0=$(vsize)
+    one v2.5.1 as-is "${S1[@]}" REGEN_IDS=$T1; s1=$ST
+    [ "$s1" = stop ] && { alert "REGEN STOP in the trial (ValueRTS)"; exit 3; }
+    one v2.5.1 swe-copy-installed REGEN_TARGET_TOOLS=testmon REGEN_TAG_SUFFIX=-s2 REGEN_IDS=$T2; s2=$ST
+    [ "$s2" = stop ] && { alert "REGEN STOP in the trial (testmon)"; exit 3; }
+    one v2.5.1 as-is REGEN_TARGET_TOOLS=namerts REGEN_TAG_SUFFIX=-s2 REGEN_IDS=$T3; s3=$ST
+    [ "$s3" = stop ] && { alert "REGEN STOP in the trial (NameRTS)"; exit 3; }
+    clean_trees "$LASTPROJ"
+    C1=$(cfree); V1=$(vsize)
+    lost=$((C0 - C1))
+    printf '{"at": "%s", "targets": {"proviso": "%s", "testmon": "%s", "namerts": "%s"}, "status": ["%s", "%s", "%s"], "c_free_before": %s, "c_free_after": %s, "c_lost": %s, "vhdx_before": %s, "vhdx_after": %s}\n' \
+      "$(date -u +%FT%TZ)" "$T1" "$T2" "$T3" "$s1" "$s2" "$s3" "$C0" "$C1" "$lost" "$V0" "$V1" > $AUD/regen_trial.json
+    alert "trial done: $s1 $s2 $s3; C: lost $((lost / 1048576)) MB, virtual disk grew $(( (V1 - V0) / 1048576 )) MB (results/audit/regen_trial.json)"
+    if [ $lost -lt $((GiB / 2)) ]; then
+      say "trial: no disagreement and C: lost under 0.5 GB: stage 1 starts"
+      exec bash $0 stage1
+    fi
+    alert "trial: C: lost $((lost / 1048576)) MB (0.5 GB or more): stage 1 waits for the user"
+    ;;
+  stage1)
+    say "stage 1 start"
+    run_all v2.5.1 as-is "${S1[@]}"
+    clean_trees "$LASTPROJ"
+    alert "stage 1 done (results/audit/regen_disk.jsonl, regen_rows.jsonl)"
+    ;;
+  stage2)
+    say "stage 2 start"
+    run_all v2.5.1 as-is REGEN_TARGET_TOOLS=testmon,namerts REGEN_TAG_SUFFIX=-s2
+    run_all v2.5.1 swe-copy-installed REGEN_TARGET_TOOLS=testmon REGEN_TAG_SUFFIX=-s2
+    run_all v2.3.2 as-is REGEN_TARGET_TOOLS=testmon,namerts REGEN_TAG_SUFFIX=-s2
+    run_all v2.3.2 swe-copy-installed REGEN_TARGET_TOOLS=testmon REGEN_TAG_SUFFIX=-s2
+    run_all v2.3.2 b1-nohttpx REGEN_TARGET_TOOLS=testmon REGEN_TAG_SUFFIX=-s2
+    rm -rf $W/regen-envs/venv-nohttpx && say "venv copy without httpx removed"
+    run_all v2.5.1 as-is REGEN_TARGET_TOOLS=proviso REGEN_TAG_SUFFIX=-s2
+    clean_trees "$LASTPROJ"
+    alert "stage 2 done"
+    ;;
+  *) echo "usage: regen_lane.sh trial|stage1|stage2"; exit 2 ;;
+esac
