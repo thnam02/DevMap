@@ -363,8 +363,9 @@ def _bench():
         if r.get("status") == "ok" and "tools" in r.get("R", {}) and (r.get("inclusion") or B.inclusion(r))["included"]:
             g.setdefault(r["repo"], {"R": []})["R"].append(r)
     g = out.setdefault("B1b redo", collections.OrderedDict())
+    inc = VO._b1b_inclusion()   # (user, 2026-12-17, audit A4) the included instances, as VALUERTS_V25.md counts them
     for r in VO._rows([os.path.join(RES, "b1b", f"valuerts-{VO.TAG}", "rows.jsonl")]).values():
-        if isinstance(r.get("R"), dict) and "tools" in r["R"]:
+        if isinstance(r.get("R"), dict) and "tools" in r["R"] and inc.get(r["id"], (False, ""))[0]:
             g.setdefault(r["repo"], {"R": []})["R"].append(r)
     g = out.setdefault("held-out", collections.OrderedDict())
     # (user, 2026-12-17, audit A3) the held-out rows are at results/heldout/b1/<project>/rows.w*.jsonl (the earlier glob,
@@ -445,7 +446,7 @@ def write():
          "**(c)** (b) with the pair's order-dependent failing tests excluded (ORDER_DEPENDENT.md).", "",
          "Each cell: breaking pairs with a missed failure / failing tests missed. Rows are counted as each benchmark's "
          "own report counts them: B1 every ok pair (report.md); the B1 redo and B1b redo the ValueRTS-only redo's "
-         "v2.5.1 rows (VALUERTS_V25.md); B1b the instances the inclusion rule keeps (b1b/report.md); held-out every ok "
+         "v2.5.1 rows (VALUERTS_V25.md; B1b: the instances the inclusion rule keeps, from 2026-12-17); B1b the instances the inclusion rule keeps (b1b/report.md); held-out every ok "
          "pair of results/heldout/b1/<project>/ (heldout/b1/report.md); B3 in its own section, case-level as "
          "b3/report.md scores it. Held-out and B3 rows carry the fields from the start; before 2026-12-17 this file "
          "had neither (audit A3). \"not yet re-scored\": rows of a "
