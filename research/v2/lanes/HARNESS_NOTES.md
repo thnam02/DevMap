@@ -712,3 +712,10 @@ The second window waits at most 45 min for this, then is thawed.
   worktree named in TRACKF_WT_V260, at the tag. Settings per item rotate by k mod 4; each ValueRTS call is cold in a
   new process with its parts timed inside (warm = per-change, stated); blocks wait 5 quiet minutes and are discarded
   if another unit ran.
+- 19:36Z **Regeneration stage 1 STOPPED by its stop rule** (verdict disagreement), as designed: the lane exited and
+  no unit runs. Target: B1b v2.5.1 redo pylint-dev__pylint-4175, scenario R, ValueRTS: stored 54 selected / 3 files,
+  regenerated 63 / 4; misses and visible misses the same (none). Read-only look afterwards: the raw selections are
+  identical (69 ids, the same set, also after the tree-path rename), so the difference arises in the cut to the
+  universe (pylint's test ids that hold a tree path; the redo renamed them to its plain-run tree, `_retree`), not in
+  the selection. Not investigated further and nothing rerun: left for the user, with stage 1 (80 targets pending when
+  it stopped) and stage 2. Regeneration rows so far kept in results/audit/regen_rows.jsonl.
