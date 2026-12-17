@@ -121,7 +121,7 @@ def unit_peaks():
         return []
     oom, out = set(), []
     for line in j.splitlines():
-        m = re.search(r"((?:v26eval-select|v26c)-[\w.-]+)\.service: (.*)", line)
+        m = re.search(r"((?:v26eval-select|v26c|v26x)-[\w.-]+)\.service: (.*)", line)
         if not m:
             continue
         u, msg = m.groups()
