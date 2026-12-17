@@ -670,6 +670,50 @@ def write():
           "changed function whose code did change and whose recorded blocks do not all survive in the new file: my reading "
           "of its stored fingerprints does not say why testmon left them out (the database at the pair is the one "
           "recorded at the parent: pipeline.testmon_select selects on a copy of it)."]
+    pa = os.path.join(OUT, "explore_safer_all.json")
+    if os.path.exists(pa):
+        a = json.load(open(pa))
+        ta = a["totals"]
+        byp = collections.defaultdict(lambda: [0, 0, 0, 0])
+        for en in a["entries"]:
+            v = en.get("proviso") or {}
+            q = byp[en["pair"].split()[0]]
+            q[0] += 1
+            q[1] += v.get("skipped") or 0
+            q[2] += v.get("tests_all_unchanged") or 0
+            q[3] += en.get("failing") and 1 or 0
+        L += ["", "### X3. Every SafeR skip of ValueRTS on B1 (all pair-scenarios, not a sample)", "",
+              f"Frame: the {ta['frame']} B1 pair-scenarios where ValueRTS's skipped_func > 0; {ta['classified']} classified, "
+              f"errors: {', '.join(ta['errors']) or 'none'}. The recomputed skip count matches the stored one in "
+              f"{ta['match_stored']} of {ta['frame']} (differs: {'; '.join(ta['mismatch']) or 'none'}; reason below).", "",
+              "For each skipped test, every modified function it reached (own record or fixture record) is compared old "
+              "against new by a check written here, independent of ValueRTS's code: the function's AST with docstrings "
+              "removed (ast.dump, no positions), and the code object compiled from it (bytecode, constants with nested code "
+              "objects, names, variables, flags and argument counts; line numbers and positions left out; set-literal "
+              "constants compared sorted). A function is unchanged only if both agree. The check is conservative: a "
+              "reordered set literal or a renamed local variable counts as a difference.", "",
+              f"- Pair-scenarios where every modified function a skipped test reached is unchanged after compilation: "
+              f"**{ta['pairs_all_unchanged']} of {ta['classified']}**; tests: **{ta['tests_all_unchanged']:,} of {ta['tests']:,}**.",
+              f"- Pair-scenarios with at least one such function that differs: {len(ta['pairs_some_differ'])}"
+              + (": " + ", ".join(ta['pairs_some_differ']) if ta['pairs_some_differ'] else " (none to list)") + ".",
+              f"- Failing tests among the skipped: {len(ta['failing_skipped'])} ({ta['pairs_with_failing']} of the "
+              f"{ta['classified']} pair-scenarios have a confirmed failing test).",
+              f"- ValueRTS's own verdict (impact._docstring_only_edits) and the independent check disagree on "
+              f"{len(ta['valuerts_vs_independent_disagree'])} functions.",
+              "- No explain output is stored for these rows (ValueRTS's rows keep only counts: changed_functions, "
+              "import_state_changed); per function, results/stats/explore_safer_all.json keeps both verdicts and, where a "
+              "function differs, its diff.", "",
+              "| Project | pair-scenarios | tests skipped | all modified functions unchanged | with a failing test |",
+              "|---|---|---|---|---|"]
+        for pr, q in sorted(byp.items()):
+            L.append(f"| {pr} | {q[0]} | {q[1]:,} | {q[2]:,} | {q[3]} |")
+        L += ["", "pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test is "
+              "`tests/test_self.py::TestRunTC::test_stdin[<tree>/tests/mymodule.py-mymodule-<tree>/tests/mymodule.py]`, whose "
+              "parametrised id holds the worker tree's path. The map recorded it under another tree folder than the plain "
+              "run's (b1-w2), so b1 found no map entry for it, listed it in new_map_missing and counted it as selected "
+              "(stored ref func 109); this check normalises tree folders, finds its map entry (ref 110) and counts it as "
+              "skipped. Its modified function is unchanged after compilation like the others. The stored figure stands; "
+              "the difference is an id-matching artifact of tree paths in parametrised ids."]
     p = os.path.join(OUT, "STATS.md")
     txt = open(p).read().split("<!-- exploratory follow-ups -->")[0].rstrip() + "\n\n"
     open(p + ".new", "w").write(txt + "\n".join(L) + "\n")
