@@ -280,7 +280,7 @@
    "bench": "B1b",
    "tool": "ekstap",
    "outcome": "agree",
-   "n": 52
+   "n": 53
   },
   {
    "bench": "B1b",
@@ -298,7 +298,7 @@
    "bench": "B1b",
    "tool": "namerts",
    "outcome": "agree",
-   "n": 45
+   "n": 46
   },
   {
    "bench": "B1b",
@@ -310,7 +310,7 @@
    "bench": "B1b",
    "tool": "proviso",
    "outcome": "agree",
-   "n": 81
+   "n": 82
   },
   {
    "bench": "B1b",
@@ -328,7 +328,7 @@
    "bench": "B1b",
    "tool": "run_all",
    "outcome": "agree",
-   "n": 81
+   "n": 82
   },
   {
    "bench": "B1b",
@@ -370,7 +370,7 @@
    "bench": "B1b",
    "tool": "traditional",
    "outcome": "agree",
-   "n": 81
+   "n": 82
   },
   {
    "bench": "B1b",
@@ -472,13 +472,7 @@
    "bench": "B3",
    "tool": "testmon",
    "outcome": "agree",
-   "n": 289
-  },
-  {
-   "bench": "B3",
-   "tool": "testmon",
-   "outcome": "not re-scored: tool not in the side file",
-   "n": 33
+   "n": 322
   },
   {
    "bench": "B3",
