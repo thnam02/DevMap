@@ -12,7 +12,10 @@ The environment at selection time is established in this order:
      b1b.deps_fingerprint for B1b and B3, without the project under test, whose editable install changes per instance)
      equals the interpreter's hash now. Then the environment then is the environment now, and testmon's list now is
      compared with the database's list (for B1b and B3 without the project's own entry).
-  2. by timestamps, where the hash differs: every distribution whose dist-info was written after the selection time
+  1b. exact after removal: the row's hash equals the hash of the environment now without the distributions whose
+     dist-info was written after the selection time. Then those were absent when the selection ran, and the rest is as
+     now: compared as in 1 without them.
+  2. by timestamps, where neither hash matches: every distribution whose dist-info was written after the selection time
      (install timestamps) is "changed after"; the rest of the list now was there at selection time. A package the
      database lacks that was installed before the selection, or a database entry that disagrees with a distribution
      unchanged since, is a difference; entries only of changed-after or since-removed packages are "unknown".
@@ -136,6 +139,8 @@ def interpreter(bench, project, r):
 def pair_dir(bench, project, r):
     if bench == "B3":
         return os.path.join(W, f"b3-{r['repo']}", "b3", r.get("instance") or r["id"].split("::")[0])
+    if bench == "B1-H":   # held-out pairs keep their tool data under <project>/b1, like B1
+        return os.path.join(W, project, "b1", r["id"][:12])
     return U.pair_dir("B1b" if bench.startswith("B1b") else ("B1-H" if bench == "B1-H" else "B1"), project, r)
 
 
@@ -173,8 +178,8 @@ def sel_time(bench, d, r, scn, kind):
     return None, None
 
 
-def compare(db_pk, e, t, exact, project):
-    now_tm = split_pk(e.get("testmon"))
+def compare(db_pk, e, t, exact, project, drop=()):
+    now_tm = {x for x in split_pk(e.get("testmon")) if pk_name(x) not in drop}
     if project:
         db_pk = {x for x in db_pk if pk_name(x) != norm(project)}
         now_tm = {x for x in now_tm if pk_name(x) != norm(project)}
@@ -228,13 +233,32 @@ def main():
                     row_h = ((r.get("env_deps") if swe else r.get("env")) or {}).get("hash")
                     now_h = fp_hash(e, own)
                     exact = bool(row_h) and row_h == now_h
+                    method = "exact (row hash = environment hash now)"
+                    after = {norm(n) for n, _, m in e["dists"] if m is None or m > (t or 0)}
+                    drop = set()
+                    if not exact and row_h and after:
+                        e2 = {**e, "dists": [x for x in e["dists"] if norm(x[0]) not in after]}
+                        if fp_hash(e2, own) == row_h:
+                            exact, drop = True, after
+                            method = f"exact (row hash = environment now without {sorted(after)}, installed after the selection)"
+                    if not exact:
+                        method = f"install times against {src}"
                     db_pk = set().union(*[split_pk(x[2]) for x in envs]) if envs else set()
-                    v, diff = compare(db_pk, e, t or 0, exact, own)
+                    v, diff = compare(db_pk, e, t or 0, exact, own, drop)
+                    if own:   # the project's own entry: the database's against the row's record of the installed project
+                        ex = [l for l in (r.get("env_deps") or {}).get("excluded") or []]
+                        # testmon's form: "name version", then its drop_patch_version (testmon/common.py)
+                        want = {re.sub(r"\b([\w_-]+\s\d+\.\d+)\.\w+\b", r"\1", l.replace("==", " ", 1)) for l in ex}
+                        have = {x for x in db_pk if pk_name(x) == norm(own)}
+                        diff["own_project"] = {"db": sorted(have), "row": sorted(want)}
+                        if {pk_name(x) + " " + x.rsplit(" ", 1)[1] for x in have} != \
+                                {norm(x.rsplit(" ", 1)[0]) + " " + x.rsplit(" ", 1)[1] for x in want}:
+                            v = "differs" if ex else v
+                            diff["own_project"]["differs"] = True
                     pyv = sorted({x[3] for x in envs or []})
                     if pyv and e["python"] not in pyv:
                         v, diff["python"] = "differs", [pyv, e["python"]]
-                    rec.update({"verdict": v, "method": "exact (row hash = env hash now)" if exact else
-                                f"install times against {src}", "selection_time": dt.datetime.fromtimestamp(
+                    rec.update({"verdict": v, "method": method, "selection_time": dt.datetime.fromtimestamp(
                                     t or 0, dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                                 "db_environments": len(envs or []), "row_hash": row_h, "env_hash_now": now_h, **diff})
                 cnt[(bench, rec["verdict"], rec["counted"])] += 1
