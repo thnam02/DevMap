@@ -687,3 +687,20 @@ The second window waits at most 45 min for this, then is thawed.
 - **Import-time analysis (X4)** done: PLAN.md 31e09da8 (definitions first), stats_import.py (committed before the run),
   STATS.md 8bea0194, explore_import.json 3dbc5a05. Note: its B1b count is 179, not STATS.md's 177: the loader takes
   two rows of the B1b sympy v2.5.1 run in progress. To rerun when B1b sympy ends.
+- 19:12Z **Regeneration stage 1, B1 sympy pairs killed at the 2 GB side cap** within seconds each (map load). Not a
+  disagreement: listed in results/audit/regen_deferred.txt, deferred to the main slice after the fix-round and
+  isolation queues (user rule (c)); the lane goes on.
+- 19:20Z **v26_write.py 2669b6b3** (copied into ~/devmap-v26/research/v2, where v26c_main runs it last): identity
+  counts after the path rename (tree paths in test ids replaced by one placeholder, as the redo's `_retree` does),
+  and a section on the cases F2 leaves incomplete with their stored diagnosis. Tested on a preliminary copy in /tmp
+  (without dask, sympy, sqlalchemy): B1 896 rows, 886 equal, **896 after the rename**; B3 47 of 47; **B1b 159 rows,
+  141 equal, 158 after the rename**.
+- **Stop rule (identity mismatch the rename does not explain): B1b pylint-dev__pylint-4492.** Track C's off run
+  (and every configuration) falls back to the full suite ("your edited functions run in 90% of the test time"); the
+  stored v2.5.1 entry has an explicit selection (1,364 raw ids, full False). Scored the same (1,241 selected, time
+  share 1.0, visible misses equal). Not investigated further: left for the user. The final gate table is written
+  by v26c_main when Track C ends but **not committed as final** while this is open; nothing else is stopped.
+- The 4 B3 sphinx cases F2 leaves incomplete, from MISS_DIAGNOSIS_B3.notes.md: sphinx-10323 gpt-4o (2 left, name
+  lookup of a renamed method, section G), sphinx-10449 lingma-72b (246 left, import-time NameError `Config`,
+  section H), sphinx-9591 patchpilot and sphinx-9698 lingma-7b (2 left each, the two apidoc tests, cross-file
+  module cache, section F).
