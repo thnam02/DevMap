@@ -1,0 +1,207 @@
+{
+ "per_project": {
+  "pvlib": {
+   "pairs": 50,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/pvlib/trees/v26",
+   "package": "pvlib"
+  },
+  "pygments": {
+   "pairs": 52,
+   "f3_compares_changed_version": 1,
+   "diff_changes_version_assignment": 1,
+   "f3_pairs": [
+    "a43b45dcf081"
+   ],
+   "git_pairs": [
+    "a43b45dcf081"
+   ],
+   "tree": "/home/thnam/proviso-work/v2/pygments/trees/v26",
+   "package": "pygments"
+  },
+  "loguru": {
+   "pairs": 50,
+   "f3_compares_changed_version": 1,
+   "diff_changes_version_assignment": 1,
+   "f3_pairs": [
+    "dfe9607a233f"
+   ],
+   "git_pairs": [
+    "dfe9607a233f"
+   ],
+   "tree": "/home/thnam/proviso-work/v2/loguru/trees/v26",
+   "package": "loguru"
+  },
+  "datasette": {
+   "pairs": 52,
+   "f3_compares_changed_version": 3,
+   "diff_changes_version_assignment": 3,
+   "f3_pairs": [
+    "2eb2571fee3d",
+    "5e7cdaabbdda",
+    "aa8c2e36f73b"
+   ],
+   "git_pairs": [
+    "2eb2571fee3d",
+    "5e7cdaabbdda",
+    "aa8c2e36f73b"
+   ],
+   "tree": "/home/thnam/proviso-work/v2/datasette/trees/v26",
+   "package": "datasette"
+  },
+  "sqlglot": {
+   "pairs": 52,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/sqlglot/trees/v26",
+   "package": "sqlglot"
+  },
+  "pylint": {
+   "pairs": 50,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/pylint/trees/v26",
+   "package": "pylint"
+  },
+  "seaborn": {
+   "pairs": 50,
+   "f3_compares_changed_version": 3,
+   "diff_changes_version_assignment": 3,
+   "f3_pairs": [
+    "acbb9cf8d447",
+    "d00a27df7501",
+    "d657c54add9e"
+   ],
+   "git_pairs": [
+    "acbb9cf8d447",
+    "d00a27df7501",
+    "d657c54add9e"
+   ],
+   "tree": "/home/thnam/proviso-work/v2/seaborn/trees/v26",
+   "package": "seaborn"
+  },
+  "sympy": {
+   "pairs": 10,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/sympy/trees/v26",
+   "package": "sympy"
+  },
+  "sphinx": {
+   "pairs": 50,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/sphinx/trees/v26",
+   "package": "sphinx"
+  },
+  "xarray": {
+   "pairs": 42,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/xarray/trees/v26",
+   "package": "xarray"
+  }
+ },
+ "largest_increase_pairs": {
+  "pygments a43b45dcf081": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "pygments/__init__.py:29:__version__ = '2.21.0'"
+   ],
+   "imports_in_init": [],
+   "diff_changes_version": [
+    "-__version__ = '2.20.0'",
+    "+__version__ = '2.21.0'"
+   ],
+   "f3_version_keys": [
+    "pygments.cmdline:__version__",
+    "pygments:__version__"
+   ]
+  },
+  "datasette 2eb2571fee3d": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "datasette/version.py:1:__version__ = \"1.0a40\""
+   ],
+   "imports_in_init": [
+    "datasette/__init__.py:2:from datasette.version import __version_info__, __version__  # noqa"
+   ],
+   "diff_changes_version": [
+    "-__version__ = \"1.0a39\"",
+    "+__version__ = \"1.0a40\""
+   ],
+   "f3_version_keys": [
+    "datasette.app:__version__",
+    "datasette.cli:__version__",
+    "datasette.version:__version__",
+    "datasette.views.index:__version__",
+    "datasette:__version__"
+   ]
+  },
+  "datasette 5e7cdaabbdda": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "datasette/version.py:1:__version__ = \"1.0a39\""
+   ],
+   "imports_in_init": [
+    "datasette/__init__.py:2:from datasette.version import __version_info__, __version__  # noqa"
+   ],
+   "diff_changes_version": [
+    "-__version__ = \"1.0a38\"",
+    "+__version__ = \"1.0a39\""
+   ],
+   "f3_version_keys": [
+    "datasette.app:__version__",
+    "datasette.cli:__version__",
+    "datasette.version:__version__",
+    "datasette.views.index:__version__",
+    "datasette:__version__"
+   ]
+  },
+  "seaborn acbb9cf8d447": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "seaborn/__init__.py:21:__version__ = \"0.14.0.dev0\"",
+    "seaborn/external/appdirs.py:48:__version__ = \"1.4.4\"",
+    "seaborn/external/husl.py:4:__version__ = \"2.1.0\""
+   ],
+   "imports_in_init": [],
+   "diff_changes_version": [
+    "-__version__ = \"0.13.0.dev0\"",
+    "+__version__ = \"0.14.0.dev0\""
+   ],
+   "f3_version_keys": [
+    "seaborn:__version__"
+   ]
+  },
+  "seaborn d657c54add9e": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "seaborn/__init__.py:21:__version__ = \"0.13.0rc0\"",
+    "seaborn/external/appdirs.py:48:__version__ = \"1.4.4\"",
+    "seaborn/external/husl.py:4:__version__ = \"2.1.0\""
+   ],
+   "imports_in_init": [],
+   "diff_changes_version": [
+    "-__version__ = \"0.13.0.dev0\"",
+    "+__version__ = \"0.13.0rc0\""
+   ],
+   "f3_version_keys": [
+    "seaborn:__version__"
+   ]
+  }
+ }
+}
