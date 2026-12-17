@@ -28,12 +28,16 @@ COUNTED_BEFORE = {"vo_report.py"}   # audit A1
 
 
 def dnr_sets():
-    """{(group, project, scenario): (not-run entries, of them included [B1b])}"""
+    """{(group, project, scenario): [not-run entries, of them included (B1b), of them breaking, included and breaking]}
+    (breaking: the scenario has a failing test, the set a "with a miss" figure is over)"""
     out = {}
 
-    def add(k, inc):
-        a, b = out.get(k, (0, 0))
-        out[k] = (a + 1, b + bool(inc))
+    def add(k, inc, brk):
+        a = out.setdefault(k, [0, 0, 0, 0])
+        a[0] += 1
+        a[1] += bool(inc)
+        a[2] += bool(brk)
+        a[3] += bool(inc) and bool(brk)
     for p in A.B1_PROJECTS:
         for g, rows in (("B1", A.last_rows(A.rows_files(os.path.join(RES, "b1", p)))),
                         ("B1 redo", A.last_rows([os.path.join(RES, "b1", p, "valuerts-v2.5.1", "rows.jsonl")]))):
@@ -41,14 +45,14 @@ def dnr_sets():
                 for sc in "SF":
                     e = ((r.get(sc) or {}).get("tools") or {}).get("namerts")
                     if r.get("status") == "ok" and isinstance(e, dict) and e.get("did_not_run"):
-                        add((g, p, sc), True)
+                        add((g, p, sc), True, (r.get(sc) or {}).get("failing"))
     main = A.last_rows(A.rows_files(os.path.join(RES, "b1b")))
     inc = {k: (v.get("inclusion") or {}).get("included") for k, v in main.items()}
     for g, rows in (("B1b", main), ("B1b redo", A.last_rows([os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")]))):
         for r in rows.values():
             e = ((r.get("R") or {}).get("tools") or {}).get("namerts")
             if isinstance(e, dict) and e.get("did_not_run"):
-                add((g, r["repo"], "R"), inc.get(r["id"]))
+                add((g, r["repo"], "R"), inc.get(r["id"]), (r.get("R") or {}).get("failing"))
     return out
 
 
@@ -99,20 +103,24 @@ def main():
             sets = set_of(new, f)
             if not sets:
                 continue
-            n_dnr = n_inc = 0
+            n_dnr = n_inc = n_brk = n_incbrk = 0
             for grp, proj in sets:
-                for (g, p, sc), (a, b) in dnr.items():
+                for (g, p, sc), (a, b, c, d) in dnr.items():
                     if g == grp and (proj is None or p == proj) and sc == f["scenario"]:
                         n_dnr += a
                         n_inc += b
+                        n_brk += c
+                        n_incbrk += d
             # the B1b views count included instances (b1b/report.md's main table; VALUERTS_V25.md and SCORING_VISIBLE.md
             # from 2026-12-17); its "every instance that ran" table (row numbered #2) counts all
-            in_set = n_dnr if (new == "b1b/report.md" and f["row"].endswith("#2")) or not sets[0][0].startswith("B1b") \
-                else n_inc
+            every = (new == "b1b/report.md" and f["row"].endswith("#2")) or not sets[0][0].startswith("B1b")
+            in_set = n_dnr if every else n_inc
+            in_set_brk = n_brk if every else n_incbrk
             b = before.get((f["section"], f["row"]))
             res.append({"report": "results/" + new, "generator": gen, **f,
                         "before": None if b is None else {k: b[k] for k in ("counted", "with_miss", "tests_missed")},
-                        "not_run_in_set": in_set,
+                        "not_run_in_set": in_set, "not_run_in_set_breaking": in_set_brk,
+                        "not_run_in_set_breaking_before": (n_brk if sets[0][0] == "B1b redo" else in_set_brk),
                         "not_run_in_set_before": (n_dnr if sets[0][0] == "B1b redo"
                                                   else in_set),
                         "counted_before": gen in COUNTED_BEFORE, "counted_after": False})
