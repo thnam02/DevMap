@@ -1,7 +1,7 @@
 """(user, 2026-12-17) Audit follow-up 2: every number that changed between a report and its regeneration.
 
 Read-only. Each markdown file is read as sections (the latest heading above each line) holding tables. A table row is
-keyed by its section (the path of headings below the title, each up to its first ":"), the table's header and the row's label cells (those before the first cell with a digit, at most
+keyed by its section (the path of headings below the title, each up to its first ":"), the table's header and the row's label cells (those before the first cell that starts with a number, at most
 two); each cell of a row present in both files is compared, and every changed cell is listed with the column's name.
 Rows only in one file, and changed text lines outside tables that hold a digit (headers with counts, notes), are listed
 too.
@@ -17,6 +17,9 @@ DIGIT = re.compile(r"\d")
 
 def cells(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+NUMCELL = re.compile(r"^[-+~]?\d")   # a value cell starts with a number; a label may hold digits inside
 
 
 def parse(path):
@@ -39,7 +42,7 @@ def parse(path):
                 continue
             if re.match(r"^\|[\s:|-]+\|?$", l.strip()) or header is None:
                 continue
-            n = next((k for k, x in enumerate(c) if DIGIT.search(x)), len(c))
+            n = next((k for k, x in enumerate(c) if NUMCELL.match(x)), len(c))   # "v2.3.2 (stored universe)" is a label
             n = max(1, min(n, 2))
             key = (sec, " | ".join(header[:n]), " | ".join(c[:n]))
             k2, j = key, 2
