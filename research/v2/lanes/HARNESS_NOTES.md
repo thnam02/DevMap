@@ -566,3 +566,43 @@ The second window waits at most 45 min for this, then is thawed.
     superseded.
 - Not handled yet: the B1b sympy NameBDP logs are outside nrlog_sweep.sh's scope. About 15 instances remain,
     at ~1.6 GB each.
+
+## 2026-12-17: why the C: watch did not prevent the freeze, and the fix (user's four follow-ups)
+
+- **Why the 6/4/2/1 GB levels did not prevent it.**
+  - At 6 GB the watch only alerted.
+  - At 4 GB it held side jobs at their gates and B3 between cases. B1b runs on the main slice and had no pause at any
+    level before the 2 GB freeze, which stops an instance partway.
+  - C: was read every 5 minutes. One B1b sympy instance writes a ~1.6 GB log in a few minutes, and ext4 put the new
+    blocks in areas of the virtual disk it had never used, so the vhdx file grew on C:. C: fell from 6.48 GB
+    (19:57Z) to 4.64, 4.23, 2.41 GB, then 1.38 GB at 20:35Z.
+  - The log sweeper did not cover B1b sympy (B1b was "not a group" while B1b sympy was queued).
+- **Fix: lanes/cdisk_watch.sh 7573cad8** (restarted 02:48Z):
+  - Under 6 GB, $PROVISO_WORK/b1b.pause (b1b.py waits on it between instances) and overnight/b3.pause are set.
+    Neither cuts an instance or a case, so no timing is broken.
+  - C: is read every minute.
+  - The flags it made are removed at 8 GB.
+  - Side jobs are still held under 4 GB. The 2 GB freeze stays as a last resort.
+- **Remaining risk:** an instance already running when C: crosses 6 GB still writes its log, up to ~1.6 GB per B1b
+  worker. With three workers in that phase at once, C: could still reach the 2 GB freeze.
+- **Sweeper: nrlog_compress.py 7582e286 and lanes/nrlog_sweep.sh 4664f181** (restarted 02:48Z):
+  - A new group, b1b-sympy, compresses the logs of finished v2.5.1 B1b sympy instances, never the one in progress.
+    Logs are assigned per worker by R_selections.json times.
+  - Plan before the first pass: 36 logs, 13.28 GB; the first pass began 02:48Z.
+  - It runs on every 30-minute pass.
+  - Compressing frees space inside WSL for reuse. It does not shrink ext4.vhdx on C:; whether ext4 reuses those
+    blocks before new ones is not guaranteed. So the 6 GB pause is the protection, and the sweep lowers how often
+    it is needed.
+- **The 24 GB estimate** (12-17 02:24Z) was the raw size, before compression: ~15 more B1b sympy instances at
+  ~1.6 GB each. It did not include dask.
+  - Recounted: 14 big logs to come (sympy-20428's and 13 instances not started) ≈ 22.6 GB, plus ~1 GB of small logs.
+  - Each is ~8% of that once compressed (manifest median 0.082), but only after its instance has finished and the
+    log is 2 h old.
+  - dask's registry-keyword rerun writes ~37 MB per pair: ~18 pairs left ≈ 0.7 GB. dask is not a sweep group
+    (B1_LEFT: its 1800 s reruns are queued); it already holds 5.1 GB of logs.
+- **Overlap with the freeze window:** results/disk_freeze_20261216.json, item by item.
+  - Only dask's pair 267272a71604 overlaps (timed out): lanes/nriso_dask_freeze_rerun.sh bc6f3829 (tmux
+    nrdaskfreeze) reruns it after nriso_main.sh's dask step, behind its 18 GB gate, so after B1b. The error
+    record is kept.
+  - B1b's three in-flight instances (20428 w0, 23117 w1, 24152 w2) are reported when their rows land, by
+    lanes/b1b_freeze_rows.sh 69d62f2c (tmux b1bfreeze).
