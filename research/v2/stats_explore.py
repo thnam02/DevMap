@@ -277,7 +277,10 @@ def _nodoc(node):
 
 def _code_key(co):
     """A code object without line numbers or positions: what runs."""
-    consts = tuple(_code_key(c) if isinstance(c, types.CodeType) else (type(c).__name__, repr(c)) for c in co.co_consts)
+    # a set literal compiles to a frozenset constant, whose repr order can differ between equal sets: compare sorted
+    consts = tuple(_code_key(c) if isinstance(c, types.CodeType) else
+                   ("frozenset", tuple(sorted(repr(x) for x in c))) if isinstance(c, frozenset) else
+                   (type(c).__name__, repr(c)) for c in co.co_consts)
     return (co.co_code, consts, co.co_names, co.co_varnames, co.co_freevars, co.co_cellvars, co.co_flags,
             co.co_argcount, co.co_posonlyargcount, co.co_kwonlyargcount, co.co_qualname)
 
@@ -664,9 +667,9 @@ def write():
     L += ["", "Per pair: results/stats/explore_safer.json. testmon is classified on the same sample ids where it also "
           "skips; \"changed lines not reached\" for testmon is read from its own block fingerprints (the test's recorded "
           "blocks of each changed file are all still in the new file). testmon's \"other\" (144 tests, 3 pairs) are tests that ran a "
-          "changed function whose code did change and whose recorded blocks do not all survive in the new file: its stored "
-          "database does not say why testmon left them out (the database at the pair is the one after the run, so its "
-          "fingerprints may not be the ones it selected with)."]
+          "changed function whose code did change and whose recorded blocks do not all survive in the new file: my reading "
+          "of its stored fingerprints does not say why testmon left them out (the database at the pair is the one "
+          "recorded at the parent: pipeline.testmon_select selects on a copy of it)."]
     p = os.path.join(OUT, "STATS.md")
     txt = open(p).read().split("<!-- exploratory follow-ups -->")[0].rstrip() + "\n\n"
     open(p + ".new", "w").write(txt + "\n".join(L) + "\n")
