@@ -1,7 +1,7 @@
 """(user, 2026-12-17) Audit follow-up 2: every number that changed between a report and its regeneration.
 
 Read-only. Each markdown file is read as sections (the latest heading above each line) holding tables. A table row is
-keyed by its section (the heading up to its first ":"), the table's header and the row's label cells (those before the first cell with a digit, at most
+keyed by its section (the path of headings below the title, each up to its first ":"), the table's header and the row's label cells (those before the first cell with a digit, at most
 two); each cell of a row present in both files is compared, and every changed cell is listed with the column's name.
 Rows only in one file, and changed text lines outside tables that hold a digit (headers with counts, notes), are listed
 too.
@@ -20,12 +20,15 @@ def cells(line):
 
 
 def parse(path):
-    sec, rows, text, header = "(top)", {}, [], None
+    sec, rows, text, header, stack = "(top)", {}, [], None, {}
     lines = open(path, encoding="utf-8").read().splitlines()
     for i, l in enumerate(lines):
         if l.startswith("#"):   # a heading's counts after ":" ("## repo: 37 bugs counted ...") are text, not its key
             h = l.lstrip("#").strip()
-            sec, header = h.split(":", 1)[0].strip(), None
+            lev = len(l) - len(l.lstrip("#"))
+            stack = {k: v for k, v in stack.items() if k < lev}
+            stack[lev] = h.split(":", 1)[0].strip()
+            sec, header = " / ".join(stack[k] for k in sorted(stack) if k > 1) or "(top)", None   # the path below the title
             if DIGIT.search(h):
                 text.append((sec, l.strip()))
             continue
