@@ -48,9 +48,12 @@ def part1(P):
                 agg = collections.Counter()
                 for v in x["projects"].values():
                     agg.update(v["tools"][sc].get(t, {}))
-                planned = sum(v["planned"] for v in x["projects"].values())
-                rows.append([t] + [agg.get(k, 0) for k in keys] + [sum(agg.values()), "yes" if sum(agg.values()) == planned else "**no**"])
-            L += [f"Scenario {sc}:", ""] + table(["Tool"] + keys + ["Sum", "= planned"], rows) + [""]
+                inproj = [p for p, v in x["projects"].items() if t in v["tools"][sc]]
+                planned = sum(x["projects"][p]["planned"] for p in inproj)
+                rows.append([t] + [agg.get(k, 0) for k in keys] + [sum(agg.values()), planned,
+                             "yes" if sum(agg.values()) == planned else "**no**",
+                             "all" if len(inproj) == len(x["projects"]) else ", ".join(inproj)])
+            L += [f"Scenario {sc}:", ""] + table(["Tool"] + keys + ["Sum", "Planned (projects with the tool)", "Adds up", "Projects"], rows) + [""]
     for b in ("B1b", "B3"):
         x = P[b]
         L += [f"### {b}: cases", "", f"Planned {x['planned']} ({x['planned_from']}); with a live row {x['with_row']}; "
