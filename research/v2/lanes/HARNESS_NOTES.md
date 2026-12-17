@@ -719,3 +719,8 @@ The second window waits at most 45 min for this, then is thawed.
   universe (pylint's test ids that hold a tree path; the redo renamed them to its plain-run tree, `_retree`), not in
   the selection. Not investigated further and nothing rerun: left for the user, with stage 1 (80 targets pending when
   it stopped) and stage 2. Regeneration rows so far kept in results/audit/regen_rows.jsonl.
+- 21:42Z **dask pair freeze rerun done** (lanes/nriso_dask_freeze_rerun.sh, tmux nrdaskfreeze): pair 267272a71604 run
+  again, ok (exit 0); the timed-out record kept in results/b1/dask/namerts_kwregister.freeze-timeout.json. It ran
+  before B1b sympy ended, not after as the night-watch order lists it: the script (set up 12-17) waits only for its
+  own gate (MemAvailable >= 18 GB, no main-slice window, main_rerun.lock), which memory met while B1b sympy and
+  Track C's B3 sympy ran. Nothing was stopped or changed for it; noted for the user.
