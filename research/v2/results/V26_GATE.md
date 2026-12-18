@@ -1,6 +1,6 @@
 # v2.6 gate table (Track C, real code)
 
-Written 2026-12-18T13:15:06Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
+Written 2026-12-18T13:48:42Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
 
 Measured (scenario rows with every configuration scored, of counted): B1 1216 of 1216; B1B 184 of 184; B3 84 of 84.
 
@@ -96,6 +96,19 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 
 | Unit | Ended (UTC) | Peak MB | Killed |
 |---|---|---|---|
+| v26eval-select-b1-loguru | 2026-12-16 08:28:52 | 165 | no |
+| v26eval-select-b1-loguru | 2026-12-16 08:36:23 | 310 | no |
+| v26eval-select-b1-pvlib | 2026-12-16 08:56:08 | 479 | no |
+| v26eval-select-b1-pygments | 2026-12-16 11:27:00 | 848 | no |
+| v26eval-select-b1-pvlib | 2026-12-16 12:18:58 | 734 | no |
+| v26x-test | 2026-12-16 12:43:20 | 725 | no |
+| v26eval-select-b1-pygments | 2026-12-16 14:50:13 | 832 | no |
+| v26eval-select-b1-loguru | 2026-12-16 14:59:26 | 336 | no |
+| v26eval-select-b1-datasette | 2026-12-16 15:49:16 | 1,741 | no |
+| v26eval-select-b1-sqlglot | 2026-12-16 17:23:08 | 1,024 | no |
+| v26eval-select-b1-pylint | 2026-12-16 17:56:41 | 2,048 | no |
+| v26eval-select-b1-seaborn | 2026-12-16 19:08:24 | 1,024 | no |
+| v26eval-select-b1-sphinx | 2026-12-17 03:05:13 | 2,048 | no |
 | v26eval-select-b1-xarray | 2026-12-17 05:45:05 | 2,048 | **yes (oom-kill)** |
 | v26eval-select-b1b | 2026-12-17 08:53:37 | 2,048 | no |
 | v26eval-select-b3-mwaskom__seaborn | 2026-12-17 08:55:02 | 672 | no |
@@ -125,6 +138,14 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 | v26c-explain-run | 2026-12-18 09:45:21 | 6,144 | **yes (oom-kill)** |
 | v26c-write | 2026-12-18 09:45:30 | 1,434 | no |
 | v26c-b1b-sympy-final | 2026-12-18 13:15:01 | 1,843 | no |
+| v26c-write-final | 2026-12-18 13:15:07 | 2,253 | no |
+| v26x-3e4da2348053-S | 2026-12-18 13:35:59 | 2,662 | no |
+| v26x-7b95e267c867-S | 2026-12-18 13:38:30 | 2,560 | no |
+| v26x-8b3f58444cfc-S | 2026-12-18 13:41:07 | 2,560 | no |
+| v26x-a4ceb755ab60-S | 2026-12-18 13:44:02 | 2,560 | no |
+| v26x-36e47d3a2818-S | 2026-12-18 13:45:49 | 2,765 | no |
+| v26x-ca87553c6aa3-S | 2026-12-18 13:48:09 | 2,765 | no |
+| v26x-write | 2026-12-18 13:48:12 | 0 | no |
 
 ## B1 per development project (mean time share change, pp; cases completed)
 
@@ -199,9 +220,9 @@ Cases incomplete with off and still incomplete with F2 (order-in-file mode), wit
 
 | Bench | Case | Missed with off | Missed with F2 | Cause |
 |---|---|---|---|---|
-| B1 | sphinx 1156555fcc63 S | 1 | 1 | not diagnosed |
-| B1 | sphinx dcfaa98e8072 S | 1 | 1 | not diagnosed |
-| B1 | sphinx fdf5411c1c32 S | 1 | 1 | not diagnosed |
+| B1 | sphinx 1156555fcc63 S | 1 | 1 | order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it |
+| B1 | sphinx dcfaa98e8072 S | 1 | 1 | order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it |
+| B1 | sphinx fdf5411c1c32 S | 1 | 1 | order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it |
 | B3 | sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20 | 27 | 2 | name lookup in code the tests ran (notes, section G): the patch renames a method of LiteralIncludeReader; the `warnings` test root's tests look it up (`self.prepend_filter`) in `read` before the encoding error, so after the patch they fail with AttributeError. Their base records hold `read` and `read_file`, never the removed filter: no rule links them. Not a shared build, so F2's order does not reach them |
 | B3 | sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b | 481 | 246 | name lookup at import time (notes, section H): the patch annotates a parameter of `augment_descriptions_with_types` with `Config`, which `sphinx/ext/autodoc/typehints.py` never imports, so the module raises NameError when imported (mostly in setup). The tests' records hold the changed function only in their fixtures' setup, or not at all; F2 completes those reached through a shared build only |
 | B3 | sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR | 196 | 2 | cross-file state (notes, section H's table: 2 cross-file; the same two apidoc tests as sphinx-9698 lingma, traced in section F, not traced for this case): a module cached by an earlier test file in the same session lets `autodoc_target` import; alone, the tests never run the changed function, so their records hold none of it. No shared build: F2 does not reach them |
@@ -848,10 +869,15 @@ Picked 2026-12-18T09:41:40Z from the records then measured; pairs with any incre
 
 **F3** (dunder names compared (untracked-file values skipped))
 - dask 7751beb21807 S: 10129 → 17389 (+7260). edited functions: _ (dask/dataframe/backends.py), concat_pandas (dask/dataframe/backends.py), ArrowDatasetEngine.initialize_write (dask/dataframe/io/parquet/arrow.py), register_pandas (dask/tokenize.py), register_pyarrow (dask/tokenize.py); module values __git_revision__ changed at import (dask); module values PYARROW_GE_2101 changed at import (dask.dataframe._compat); module values __annotations__, _object changed at import (dask.dataframe.utils); tests that depend on it: 17155 in 149 files, e.g. dask/dataframe/dask_expr/tests/test_collection.py (2865), dask/dataframe/tests/test_groupby.py (1916), dask/array/tests/test_creation.py (1499), dask/dataframe/tests/test_ufunc.py (927), dask/array/tests/test_routines.py (727), dask/dataframe/tests/test_dataframe.py (624); import-time values changed only with the fix: `dask.dataframe.utils:__annotations__`, `dask:__git_revision__`; added over off: 7280 tests in 120 files (dask/array/tests/test_creation.py 1499, dask/array/tests/test_routines.py 727, dask/array/tests/test_array_core.py 571) [explained at src 72496f9be0]
-- sqlalchemy a4ceb755ab60 S: 61 → 5962 (+5901). not explained yet
-- sqlalchemy 7b95e267c867 S: 61 → 5928 (+5867). not explained yet
-- sqlalchemy 8b3f58444cfc S: 100 → 5965 (+5865). not explained yet
-- sqlalchemy 3e4da2348053 S: 98 → 5945 (+5847). not explained yet
+  - `__version__`: generated or computed file (dask/__init__.py:20:__version__ = versions["version"]); the pair's diff does not change it
+- sqlalchemy a4ceb755ab60 S: 61 → 5962 (+5901). module values __version__ changed at import (sqlalchemy); tests that depend on it: 6012 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (456), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5901 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 456) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.7"); the pair's own diff changes it (-__version__ = "2.1.6" → +__version__ = "2.1.7")
+- sqlalchemy 7b95e267c867 S: 61 → 5928 (+5867). module values __version__ changed at import (sqlalchemy); tests that depend on it: 5978 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5867 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.6"); the pair's own diff changes it (-__version__ = "2.1.5" → +__version__ = "2.1.6")
+- sqlalchemy 8b3f58444cfc S: 100 → 5965 (+5865). module values __version__ changed at import (sqlalchemy); tests that depend on it: 6014 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5865 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.5"); the pair's own diff changes it (-__version__ = "2.1.4" → +__version__ = "2.1.5")
+- sqlalchemy 3e4da2348053 S: 98 → 5945 (+5847). module values __version__ changed at import (sqlalchemy); tests that depend on it: 5994 in 50 files, e.g. test/sql/test_types.py (3133), test/dialect/postgresql/test_types.py (677), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (169); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5847 tests in 44 files (test/sql/test_types.py 3111, test/dialect/postgresql/test_types.py 677, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.4"); the pair's own diff changes it (-__version__ = "2.1.3" → +__version__ = "2.1.4")
 
 **F5** (name collision in test-side imports): no development pair selects more tests than off.
 
@@ -859,36 +885,43 @@ Picked 2026-12-18T09:41:40Z from the records then measured; pairs with any incre
 
 **default** (the default set F1+F3+F5+F6)
 - dask 7751beb21807 S: 10129 → 17389 (+7260). edited functions: _ (dask/dataframe/backends.py), concat_pandas (dask/dataframe/backends.py), ArrowDatasetEngine.initialize_write (dask/dataframe/io/parquet/arrow.py), register_pandas (dask/tokenize.py), register_pyarrow (dask/tokenize.py); module values __git_revision__ changed at import (dask); module values PYARROW_GE_2101 changed at import (dask.dataframe._compat); module values __annotations__, _object changed at import (dask.dataframe.utils); tests that depend on it: 17155 in 149 files, e.g. dask/dataframe/dask_expr/tests/test_collection.py (2865), dask/dataframe/tests/test_groupby.py (1916), dask/array/tests/test_creation.py (1499), dask/dataframe/tests/test_ufunc.py (927), dask/array/tests/test_routines.py (727), dask/dataframe/tests/test_dataframe.py (624); import-time values changed only with the fix: `dask.dataframe.utils:__annotations__`, `dask:__git_revision__`; added over off: 7280 tests in 120 files (dask/array/tests/test_creation.py 1499, dask/array/tests/test_routines.py 727, dask/array/tests/test_array_core.py 571) [explained at src 72496f9be0]
-- sqlalchemy a4ceb755ab60 S: 61 → 5962 (+5901). not explained yet
-- sqlalchemy 7b95e267c867 S: 61 → 5928 (+5867). not explained yet
-- sqlalchemy 8b3f58444cfc S: 100 → 5965 (+5865). not explained yet
-- sqlalchemy 3e4da2348053 S: 98 → 5945 (+5847). not explained yet
+  - `__version__`: generated or computed file (dask/__init__.py:20:__version__ = versions["version"]); the pair's diff does not change it
+- sqlalchemy a4ceb755ab60 S: 61 → 5962 (+5901). module values __version__ changed at import (sqlalchemy); tests that depend on it: 6012 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (456), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5901 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 456) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.7"); the pair's own diff changes it (-__version__ = "2.1.6" → +__version__ = "2.1.7")
+- sqlalchemy 7b95e267c867 S: 61 → 5928 (+5867). module values __version__ changed at import (sqlalchemy); tests that depend on it: 5978 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5867 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.6"); the pair's own diff changes it (-__version__ = "2.1.5" → +__version__ = "2.1.6")
+- sqlalchemy 8b3f58444cfc S: 100 → 5965 (+5865). module values __version__ changed at import (sqlalchemy); tests that depend on it: 6014 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5865 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.5"); the pair's own diff changes it (-__version__ = "2.1.4" → +__version__ = "2.1.5")
+- sqlalchemy 3e4da2348053 S: 98 → 5945 (+5847). module values __version__ changed at import (sqlalchemy); tests that depend on it: 5994 in 50 files, e.g. test/sql/test_types.py (3133), test/dialect/postgresql/test_types.py (677), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (169); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5847 tests in 44 files (test/sql/test_types.py 3111, test/dialect/postgresql/test_types.py 677, test/sql/test_compiler.py 447) [explained at src 72496f9be0]
+  - `__version__`: tracked file (lib/sqlalchemy/__init__.py:288:__version__ = "2.1.4"); the pair's own diff changes it (-__version__ = "2.1.3" → +__version__ = "2.1.4")
 
 **F2** (order-in-file mode (optional))
-- sqlalchemy ca87553c6aa3 S: 9032 → 22641 (+13609). not explained yet
-- sqlalchemy 36e47d3a2818 S: 4670 → 17200 (+12530). not explained yet
+- sqlalchemy ca87553c6aa3 S: 9032 → 22641 (+13609). edited functions: _ORMSelectCompileState._create_orm_context (lib/sqlalchemy/orm/context.py), _ORMSelectCompileState._adjust_for_extra_criteria (lib/sqlalchemy/orm/context.py), SQLCompiler._display_froms_for_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler.visit_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler._setup_select_stack (lib/sqlalchemy/sql/compiler.py), SelectState._get_display_froms (lib/sqlalchemy/sql/selectable.py); SQLCompiler.{_enclosing_correlate_froms} changed at import (sqlalchemy.sql.compiler); inherited by MSSQLCompiler, MSSQLStrictCompiler, MariaDBSQLCompilerShim, MySQLCompiler, MySQLCompiler_mariadbconnector, MySQLCompiler_mysqlconnector (+9); SelectState.{_correlate_froms} changed at import (sqlalchemy.sql.selectable); inherited by _ORMSelectCompileState; _ORMSelectCompileState.{_explicit_correlate_froms, _get_correlated_froms, _implicit_correlate_froms} changed at import (sqlalchemy.orm.context); tests that depend on it: 22693 in 160 files, e.g. test/sql/test_types.py (2168), test/dialect/test_suite.py (1769), test/sql/test_operators.py (725), test/orm/inheritance/test_polymorphic_rel.py (690), test/dialect/postgresql/test_types.py (674), test/sql/test_metadata.py (669); order in file: 13611 tests added in 159 files; added over off: 13611 tests in 138 files (test/sql/test_types.py 2046, test/dialect/test_suite.py 1320, test/sql/test_metadata.py 643) [explained at src 72496f9be0]
+- sqlalchemy 36e47d3a2818 S: 4670 → 17200 (+12530). edited functions: FromClause._setup_collections (lib/sqlalchemy/sql/selectable.py); tests that depend on it: 17250 in 142 files, e.g. test/dialect/test_suite.py (1669), test/orm/inheritance/test_polymorphic_rel.py (690), test/sql/test_metadata.py (641), test/orm/test_query.py (628), test/orm/declarative/test_tm_future_annotations_sync.py (613), test/orm/declarative/test_typed_mapping.py (613); order in file: 12532 tests added in 139 files; added over off: 12532 tests in 124 files (test/dialect/test_suite.py 1639, test/sql/test_metadata.py 633, test/orm/declarative/test_tm_future_annotations_sync.py 609) [explained at src 72496f9be0]
 - sqlalchemy 0950f18cd301 S: 1569 → 11242 (+9673). edited functions: SQLCompiler.visit_unary (lib/sqlalchemy/sql/compiler.py); tests that depend on it: 11291 in 62 files, e.g. test/sql/test_types.py (2001), test/dialect/test_suite.py (1742), test/sql/test_operators.py (801), test/orm/inheritance/test_polymorphic_rel.py (686), test/dialect/postgresql/test_types.py (671), test/orm/test_query.py (633); order in file: 9673 tests added in 58 files; added over off: 9673 tests in 58 files (test/sql/test_types.py 1973, test/dialect/test_suite.py 978, test/orm/inheritance/test_polymorphic_rel.py 653) [explained at src 72496f9be0]
 - xarray 7a654ad54af9 S: 7064 → 15685 (+8621). edited functions: attempt_import (xarray/core/utils.py); tests that depend on it: 15716 in 41 files, e.g. xarray/tests/test_cftime_offsets.py (2445), xarray/tests/test_backends.py (2248), xarray/tests/test_rolling.py (1310), xarray/tests/test_duck_array_ops.py (1211), xarray/tests/test_coding_times.py (1112), xarray/tests/test_cftimeindex.py (934); order in file: 8628 tests added in 41 files; added over off: 8628 tests in 40 files (xarray/tests/test_rolling.py 1284, xarray/tests/test_duck_array_ops.py 1203, xarray/tests/test_backends.py 974) [explained at src 72496f9be0]
 - dask 267272a71604 S: 2032 → 10528 (+8496). edited functions: Expr.__reduce__ (dask/_expr.py), boundaries (dask/array/_array_expr/_overlap.py), overlap (dask/array/_array_expr/_overlap.py), map_overlap (dask/array/_array_expr/_overlap.py), einsum (dask/array/einsumfuncs.py), boundaries (dask/array/overlap.py) and 10 more; tests that depend on it: 10275 in 64 files, e.g. dask/dataframe/dask_expr/tests/test_collection.py (2841), dask/dataframe/tests/test_groupby.py (1888), dask/array/tests/test_routines.py (727), dask/dataframe/tests/test_dataframe.py (574), dask/array/tests/test_array_core.py (559), dask/dataframe/tests/test_ufunc.py (438); order in file: 8510 tests added in 62 files; added over off: 8509 tests in 53 files (dask/dataframe/dask_expr/tests/test_collection.py 2808, dask/dataframe/tests/test_groupby.py 1758, dask/dataframe/tests/test_dataframe.py 543) [explained at src 72496f9be0]
 
 **default+F2** (the default set + F2's mode)
-- sqlalchemy ca87553c6aa3 S: 9032 → 22641 (+13609). not explained yet
-- sqlalchemy 36e47d3a2818 S: 4670 → 17200 (+12530). not explained yet
+- sqlalchemy ca87553c6aa3 S: 9032 → 22641 (+13609). edited functions: _ORMSelectCompileState._create_orm_context (lib/sqlalchemy/orm/context.py), _ORMSelectCompileState._adjust_for_extra_criteria (lib/sqlalchemy/orm/context.py), SQLCompiler._display_froms_for_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler.visit_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler._setup_select_stack (lib/sqlalchemy/sql/compiler.py), SelectState._get_display_froms (lib/sqlalchemy/sql/selectable.py); SQLCompiler.{_enclosing_correlate_froms} changed at import (sqlalchemy.sql.compiler); inherited by MSSQLCompiler, MSSQLStrictCompiler, MariaDBSQLCompilerShim, MySQLCompiler, MySQLCompiler_mariadbconnector, MySQLCompiler_mysqlconnector (+9); SelectState.{_correlate_froms} changed at import (sqlalchemy.sql.selectable); inherited by _ORMSelectCompileState; _ORMSelectCompileState.{_explicit_correlate_froms, _get_correlated_froms, _implicit_correlate_froms} changed at import (sqlalchemy.orm.context); tests that depend on it: 22693 in 160 files, e.g. test/sql/test_types.py (2168), test/dialect/test_suite.py (1769), test/sql/test_operators.py (725), test/orm/inheritance/test_polymorphic_rel.py (690), test/dialect/postgresql/test_types.py (674), test/sql/test_metadata.py (669); order in file: 13611 tests added in 159 files; added over off: 13611 tests in 138 files (test/sql/test_types.py 2046, test/dialect/test_suite.py 1320, test/sql/test_metadata.py 643) [explained at src 72496f9be0]
+- sqlalchemy 36e47d3a2818 S: 4670 → 17200 (+12530). edited functions: FromClause._setup_collections (lib/sqlalchemy/sql/selectable.py); tests that depend on it: 17250 in 142 files, e.g. test/dialect/test_suite.py (1669), test/orm/inheritance/test_polymorphic_rel.py (690), test/sql/test_metadata.py (641), test/orm/test_query.py (628), test/orm/declarative/test_tm_future_annotations_sync.py (613), test/orm/declarative/test_typed_mapping.py (613); order in file: 12532 tests added in 139 files; added over off: 12532 tests in 124 files (test/dialect/test_suite.py 1639, test/sql/test_metadata.py 633, test/orm/declarative/test_tm_future_annotations_sync.py 609) [explained at src 72496f9be0]
 - sqlalchemy 0950f18cd301 S: 1569 → 11242 (+9673). edited functions: SQLCompiler.visit_unary (lib/sqlalchemy/sql/compiler.py); tests that depend on it: 11291 in 62 files, e.g. test/sql/test_types.py (2001), test/dialect/test_suite.py (1742), test/sql/test_operators.py (801), test/orm/inheritance/test_polymorphic_rel.py (686), test/dialect/postgresql/test_types.py (671), test/orm/test_query.py (633); order in file: 9673 tests added in 58 files; added over off: 9673 tests in 58 files (test/sql/test_types.py 1973, test/dialect/test_suite.py 978, test/orm/inheritance/test_polymorphic_rel.py 653) [explained at src 72496f9be0]
 - xarray 7a654ad54af9 S: 7064 → 15685 (+8621). edited functions: attempt_import (xarray/core/utils.py); tests that depend on it: 15716 in 41 files, e.g. xarray/tests/test_cftime_offsets.py (2445), xarray/tests/test_backends.py (2248), xarray/tests/test_rolling.py (1310), xarray/tests/test_duck_array_ops.py (1211), xarray/tests/test_coding_times.py (1112), xarray/tests/test_cftimeindex.py (934); order in file: 8628 tests added in 41 files; added over off: 8628 tests in 40 files (xarray/tests/test_rolling.py 1284, xarray/tests/test_duck_array_ops.py 1203, xarray/tests/test_backends.py 974) [explained at src 72496f9be0]
 - dask 267272a71604 S: 2032 → 10528 (+8496). edited functions: Expr.__reduce__ (dask/_expr.py), boundaries (dask/array/_array_expr/_overlap.py), overlap (dask/array/_array_expr/_overlap.py), map_overlap (dask/array/_array_expr/_overlap.py), einsum (dask/array/einsumfuncs.py), boundaries (dask/array/overlap.py) and 10 more; tests that depend on it: 10275 in 64 files, e.g. dask/dataframe/dask_expr/tests/test_collection.py (2841), dask/dataframe/tests/test_groupby.py (1888), dask/array/tests/test_routines.py (727), dask/dataframe/tests/test_dataframe.py (574), dask/array/tests/test_array_core.py (559), dask/dataframe/tests/test_ufunc.py (438); order in file: 8510 tests added in 62 files; added over off: 8509 tests in 53 files (dask/dataframe/dask_expr/tests/test_collection.py 2808, dask/dataframe/tests/test_groupby.py 1758, dask/dataframe/tests/test_dataframe.py 543) [explained at src 72496f9be0]
 
-**F3: pairs per B1 project whose `__version__` changes** (`v26_f3version.py`, results/v26/f3_version.json): F3 compares a changed `__version__` / the pair's diff changes a tracked `__version__` assignment, of the project's measured pairs.
+**F3: pairs per B1 project whose `__version__` changes** (`v26_f3version.py`, results/v26/f3_version.json): F3 compares a changed `__version__` / the pair's diff changes a tracked `__version__` assignment, of the project's measured pairs; and the pairs in which F3 compares another changed value that carries a version (`__git_revision__`, `__version_info__`, `__version_tuple__`, `__display_version__`).
 
-| Project | Pairs | F3 compares a changed `__version__` | Diff changes a tracked assignment |
-|---|---|---|---|
-| pvlib | 50 | 0 | 0 |
-| pygments | 52 | 1 | 1 |
-| loguru | 50 | 1 | 1 |
-| datasette | 52 | 3 | 3 |
-| sqlglot | 52 | 0 | 0 |
-| pylint | 50 | 0 | 0 |
-| seaborn | 50 | 3 | 3 |
-| sympy | 10 | 0 | 0 |
-| sphinx | 50 | 0 | 0 |
-| xarray | 42 | 0 | 0 |
+| Project | Pairs | F3 compares a changed `__version__` | Diff changes a tracked assignment | F3 compares another changed version value |
+|---|---|---|---|---|
+| pvlib | 50 | 0 | 0 | 0 |
+| pygments | 52 | 1 | 1 | 0 |
+| loguru | 50 | 1 | 1 | 0 |
+| datasette | 52 | 3 | 3 | `__version_info__` 3 |
+| sqlglot | 52 | 0 | 0 | 0 |
+| pylint | 50 | 0 | 0 | 0 |
+| seaborn | 50 | 3 | 3 | 0 |
+| sympy | 50 | 0 | 0 | 0 |
+| sphinx | 50 | 0 | 0 | 0 |
+| xarray | 50 | 0 | 0 | 0 |
+| dask | 50 | 0 | 0 | `__git_revision__` 20 |
+| sqlalchemy | 52 | 5 | 5 | 0 |
