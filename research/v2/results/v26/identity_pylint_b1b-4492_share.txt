@@ -1,0 +1,8 @@
+funcs 18
+map as stored (identity runs, Track C): tests 1364 reaching 670 reached 91.7271 of 101.5170 s = 90.356%
+test ids with a tree path 9 fixture keys with a tree path 8
+ e.g. ['tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/vo-v2.5.1/tests/regrtest_data/classdoc_usage.py-<lambda>]']
+ trees named ['/b1b-pylint-dev__pylint/trees/vo-v2.5.1']
+map with ids renamed (the stored redo's view): tests 1364 reaching 662 reached 91.1016 of 101.5170 s = 89.740%
+lost by the rename: 8 tests; ['tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/vo-v2.5.1/tests/regrtest_data/import_assign.py]', 'tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/vo-v2.5.1/tests/regrtest_data/special_attr_scope_lookup_crash.py]', 'tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/vo-v2.5.1/tests/regrtest_data/try_finally_disable_msg_crash]']
+test entries whose value names a tree path: 10
