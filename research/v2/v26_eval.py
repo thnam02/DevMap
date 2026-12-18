@@ -398,8 +398,23 @@ def select_b1(name):
 # --------------------------------------------------------------------------------------------------- B1b
 
 def b1b_rows():
-    return [r for r in rows_of([os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")])
+    """The v2.5.1 redo rows, and (user, 2026-12-18) B1b sympy's own v2.5.1 run (results/b1b/rows.w*.jsonl, format
+    .../2.5.1), which the redo file does not hold."""
+    redo = [r for r in rows_of([os.path.join(RES, "b1b", "valuerts-v2.5.1", "rows.jsonl")])
             if r.get("status") == "ok" and isinstance(r.get("R"), dict) and "tools" in r["R"]]
+    own = [r for r in rows_of(sorted(glob.glob(os.path.join(RES, "b1b", "rows.w*.jsonl"))))
+           if r.get("repo") == "sympy__sympy" and str(r.get("format", "")).endswith("/2.5.1") and r.get("status") == "ok"
+           and isinstance(r.get("R"), dict) and "tools" in r["R"]]
+    return redo + own
+
+
+def b1b_pending(r):
+    """(user, 2026-12-18) A B1b sympy instance that ran through the disk freeze of 2026-12-16 is pending its rerun
+    while its live row is still the recorded freeze row (results/disk_freeze_20261216.json: same secs); None otherwise."""
+    fz = ((jl(os.path.join(RES, "disk_freeze_20261216.json")) or {}).get("b1b_sympy_v251_in_flight") or {}).get(r["id"])
+    if fz and fz.get("row_secs") is not None and r.get("secs") == fz["row_secs"]:
+        return "pending its disk-freeze rerun (results/disk_freeze_20261216.json): not selected, not counted"
+    return None
 
 
 def select_b1b(repo=None):
@@ -412,8 +427,15 @@ def select_b1b(repo=None):
     # only the counted instances (inclusion.included): the gate table reads no other
     rows = sorted((r for r in b1b_rows() if (repo is None or r["repo"] == repo)
                    and (r.get("inclusion") or {}).get("included")), key=lambda r: (r["repo"], r["id"]))
+    print(time.strftime("%H:%M:%S"), "b1b", repo or "all", len(rows), "counted rows read", flush=True)
     for k, r in enumerate(rows):
         f = os.path.join(work_out(), "b1b", f"{r['id']}.json")
+        pend = b1b_pending(r)
+        if pend:   # (user, 2026-12-18) recorded as pending, no selection; selected once its rerun row is the live one
+            _write(f, {"id": r["id"], "repo": r["repo"], "pending": pend, "row_secs": r.get("secs"),
+                       "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            print(time.strftime("%H:%M:%S"), "b1b", f"[{k + 1}/{len(rows)}] {r['id']}", pend, flush=True)
+            continue
         if _complete(f, ["R"]):
             continue
         gate(f"v26eval b1b {r['id']}")
