@@ -311,7 +311,9 @@ def step_cmd(c, v, slot):
                     c["proj"], "50", "--workers", "1"]
         else:
             props = ["-p", "MemoryMax=6G", "-p", "CPUQuota=100%"]
-            argv = [VENV26, "v26_rerun.py", "heldout", c["proj"], "--ids", c["commit"]]
+            # v26_rerun matches B1 and held-out ids on their first 12 characters (smoke 2026-12-18: a full hash matched
+            # nothing and the step ended 0 with no row)
+            argv = [VENV26, "v26_rerun.py", "heldout", c["proj"], "--ids", c["commit"][:12]]
     elif b == "B1b":
         env.update({"NAMERTS_DEPS": os.path.join(W, "nr-deps-3.12"),
                     "PROVISO_TEST_TIMEOUT": str(SUITE_LIMIT.get(c["repo"], 1800))})
@@ -389,12 +391,15 @@ def run_step(c, v, slot):
     rec = {"bench": c["bench"], "id": c["id"], "step": v, "rc": p.returncode, "result": res,
            "killed": res in ("oom-kill", "signal") or "oom" in res, "secs": round(time.time() - t0, 1), "end": now(),
            "slot": slot, "argv": argv[1:], "wd": wd}
+    # (2026-12-18, smoke) a step that ends 0 without writing the case's row is a failed step
+    if not p.returncode and not rec["killed"] and v not in _rows().get((c["bench"], c["id"]), {}):
+        rec["rc"], rec["result"] = 99, f"no {v} row written for the case"
     with _lock:
         with open(os.path.join(STEPS, "finished.jsonl"), "a") as fh:
             fh.write(json.dumps(rec) + "\n")
-    log(f"slot {slot} {c['bench']} {c['id']} {v} exit {p.returncode} result {res or '-'} ({rec['secs']} s)")
-    if p.returncode or rec["killed"]:
-        alert(f"{c['bench']} {c['id']} {v} step ended rc {p.returncode} result {res or '-'}: recorded, not retried")
+    log(f"slot {slot} {c['bench']} {c['id']} {v} exit {rec['rc']} result {rec['result'] or '-'} ({rec['secs']} s)")
+    if rec["rc"] or rec["killed"]:
+        alert(f"{c['bench']} {c['id']} {v} step ended rc {rec['rc']} result {rec['result'] or '-'}: recorded, not retried")
     return rec
 
 
