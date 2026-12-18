@@ -955,3 +955,21 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
   - second run (17:39-17:49Z): both steps ok, offline in NETNS2; every tool's selection and miss count equal to the
     stored row (universe 63808; ValueRTS 0 selected, EkstaP 63808); v2.6.0 and its check equal (raw_equal) in S and F.
   - Folders removed; logs ~/proviso-logs/part2-smoke-heldout-packaging{,2}.{log,out}.
+
+## 2026-12-18 18:10Z: rows planned against rows written, everywhere (user, 2026-12-18)
+- Track F: already had it. after_tag.sh compares each project's planned items (trackf.items) with trackf.done_keys()
+  after every block; an incomplete block runs again, twice at most, then an alert and Track F stops.
+- Part 2: had it since 6d3e4cfb (a step that exits 0 without its case's row: rc 99, alert, not retried).
+- Track E: did not have it. after_tag.sh read only each item's exit code and, before Track F, whether a rows file
+  existed; v26_rerun.py logs an error on a row and goes on, so an exit 0 could hide missing rows. Added beside the
+  running after_tag.sh (its running copy cannot be changed): v26e_guard.py fb9e3b56 (planned: v26_rerun's own row
+  lists less B1 and held-out rows with no scenario to redo; written: ids in both configurations) and lanes/v26e_guard.sh
+  b2eb437c (tmux te-guard): every item that exits 0 is checked; fewer written than planned -> alert and the item
+  appended to overnight/after_tag.failed, which after_tag.sh reads before Track F (Track F then does not start).
+  Checked at start: B1 pvlib 50 of 50, B1 pygments 52 of 52. Exit 4 on an unfinished item (loguru 39 of 50), 0 on pvlib.
+- Regeneration: did not have it. lanes/regen_lane.sh 2d51916b: a pair that exits 0 without adding a row to
+  regen_rows.jsonl or regen_rescore.jsonl counts as failed (alert, left for review, the lane's failure count).
+- Found on the way: part2_run.py, part2_lane.sh and part2_smoke.sh alerted into overnight/nightwatch.alerts, not
+  ~/proviso-logs/nightwatch.alerts, the file the night watch reads (fixed 11481570, 11c8e5e0, 1d0cdf97). Only the
+  smoke lines of 17:28-17:49Z went there; no other job's alert. Waiting lanes restarted on the new files with nothing in
+  flight (regen2a, regendef, part2; p2smoke as ~/proviso-logs/bin/part2_smoke_b1b_b3.sh, B1b and B3 only).
