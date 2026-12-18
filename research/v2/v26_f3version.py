@@ -35,7 +35,8 @@ def version_source(tree, commit, pkg):
                                 f"{pkg}.py").splitlines()][:5]
     imports = [ln for ln in git(tree, "grep", "-n", "-E", r"import.*__version__|__version__\s*=\s*\w+\(", commit,
                                 "--", f"{pkg}/__init__.py").splitlines()][:3]
-    src = "tracked" if any(not re.search(r"=\s*[A-Za-z_][\w.]*\(", a.split(":", 3)[-1]) for a in assigns) else (
+    # (2026-12-18) tracked: a string literal; anything else (a call, versioneer's versions["version"]) is computed
+    src = "tracked" if any(re.search(r"=\s*[rbuRBU]?['\"]", a.split(":", 3)[-1]) for a in assigns) else (
         "generated or computed" if imports or assigns else "not found")
     return {"source": src, "tracked_assignments": [a.split(":", 1)[-1] for a in assigns],
             "imports_in_init": [a.split(":", 1)[-1] for a in imports]}
