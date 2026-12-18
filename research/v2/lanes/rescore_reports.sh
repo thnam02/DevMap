@@ -26,6 +26,7 @@ say "start"
 gen $PY vo_report.py
 gen $PS stats_ab.py a
 gen $PS stats_explore.py write
+gen $PS stats_x59.py all   # (2026-12-18) stats_explore's write drops every section after its marker; X5-X9 recomputed and written back
 gen $PY common_set.py
 gen $PY import_split.py
 gen $PY abl251.py write
@@ -38,7 +39,7 @@ for f in $OUTS; do
   else
     d=$(cd $V && git log -1 --format=%ad --date=format:%Y-%m-%d -- results/$f)
     base=${f%.*}; ext=${f##*.}; k=$R/$base.$d.$ext
-    [ -e $k ] && k=$R/$base.$d-b.$ext
+    for x in b c d e f g h; do [ -e $k ] || break; k=$R/$base.$d-$x.$ext; done   # never overwrite a kept copy
     cp -p $B/$f $k
     say "$f changed: $(diff <(blank $B/$f) <(blank $R/$f) | grep -c '^[<>]') lines differ; old kept as ${k#$R/}"
   fi
