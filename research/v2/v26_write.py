@@ -134,7 +134,16 @@ def renamed_equal(b, r):
 
 # (user, 2026-12-18) the cause of each B3 case that F2 leaves incomplete, from the stored diagnosis
 # (results/b3/MISS_DIAGNOSIS_B3.notes.md, sections C, F, G, H; testmon_why.py's per-case cause counts)
+_SPHINX_ORDER = (
+    "order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): "
+    "`test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module "
+    "is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is "
+    "imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; "
+    "the test's own record never holds the changed code. No shared build: F2 does not reach it")
 F2_LEFT_CAUSE = {
+    "1156555fcc63a065424ee5718ea037884745943a": _SPHINX_ORDER,
+    "dcfaa98e80727418b3f5ad631ecdf82507180584": _SPHINX_ORDER,
+    "fdf5411c1c329c8242eef939dfc639e03f1ba42c": _SPHINX_ORDER,
     "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20":
         "name lookup in code the tests ran (notes, section G): the patch renames a method of LiteralIncludeReader; the "
         "`warnings` test root's tests look it up (`self.prepend_filter`) in `read` before the encoding error, so after "
@@ -720,11 +729,17 @@ def write(preliminary=False, without=()):
         if f3v:
             L += ["", "**F3: pairs per B1 project whose `__version__` changes** (`v26_f3version.py`, "
                   "results/v26/f3_version.json): F3 compares a changed `__version__` / the pair's diff changes a tracked "
-                  "`__version__` assignment, of the project's measured pairs.", "",
-                  "| Project | Pairs | F3 compares a changed `__version__` | Diff changes a tracked assignment |",
-                  "|---|---|---|---|"]
+                  "`__version__` assignment, of the project's measured pairs; and the pairs in which F3 compares another "
+                  "changed value that carries a version (`__git_revision__`, `__version_info__`, `__version_tuple__`, "
+                  "`__display_version__`).", "",
+                  "| Project | Pairs | F3 compares a changed `__version__` | Diff changes a tracked assignment | "
+                  "F3 compares another changed version value |",
+                  "|---|---|---|---|---|"]
             for pn, v in f3v["per_project"].items():
-                L.append(f"| {pn} | {v['pairs']} | {v['f3_compares_changed_version']} | {v['diff_changes_version_assignment']} |")
+                ov = v.get("f3_other_version_values") or {}
+                L.append(f"| {pn} | {v['pairs']} | {v['f3_compares_changed_version']} | "
+                         f"{v['diff_changes_version_assignment']} | "
+                         + ("; ".join(f"`{d}` {len(ps)}" for d, ps in ov.items()) or "0") + " |")
     os.makedirs(V.OUTR, exist_ok=True)
     json.dump(gate, open(out_json + ".new", "w"), indent=1, default=str)
     os.replace(out_json + ".new", out_json)
