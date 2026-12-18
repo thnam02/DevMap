@@ -256,7 +256,19 @@ def write(preliminary=False, without=()):
     cov = coverage(data)
     missing = {b: {p: v for p, v in ps.items() if v[0] < v[1]} for b, ps in cov.items()}
     missing = {b: ps for b, ps in missing.items() if ps}
-    if missing and not preliminary:
+    # (user, 2026-12-18) near-final: when the only rows not measured are B1b instances whose Track C record is
+    # pending their disk-freeze rerun, the table is written as V26_GATE.md with "near-final" in its title; it is
+    # rewritten as final once their rerun rows are selected
+    pend = collections.defaultdict(list)
+    for f in sorted(glob.glob(os.path.join(V.work_out(), "b1b", "*.json"))):
+        x = V.jl(f) or {}
+        if x.get("pending"):
+            pend[x.get("repo")].append(x.get("id"))
+    near = {}
+    if missing and not preliminary and set(missing) == {"b1b"} and all(
+            n - m == len(pend.get(p, [])) for p, (m, n) in missing["b1b"].items()):
+        near = {p: (m, n, sorted(pend[p])) for p, (m, n) in missing["b1b"].items()}
+    if missing and not preliminary and not near:
         sys.exit("v26_write: not every counted row is measured; the final table waits (use --preliminary): "
                  + json.dumps(missing))
     out_md = OUT_MD.replace(".md", "_PRELIMINARY.md") if preliminary else OUT_MD
@@ -271,9 +283,23 @@ def write(preliminary=False, without=()):
     if preliminary and (none_ or part):
         mark = (" without " + (", ".join(none_[:-1]) + " and " + none_[-1] if len(none_) > 1 else "".join(none_))
                 if none_ else "") + ((";" if none_ else "") + " part only: " + ", ".join(part) if part else "")
-    gate["marked"] = mark.strip()
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+    nmark = "; ".join(f"B1b {p.split('__')[-1]} {m} of {n}, {words.get(len(ids), len(ids))} instance"
+                      f"{'s' if len(ids) > 1 else ''} pending {'their' if len(ids) > 1 else 'its'} rerun"
+                      for p, (m, n, ids) in sorted(near.items()))
+    gate["marked"] = mark.strip() or (("near-final: " + nmark) if near else "")
+    gate["near_final"] = {p: {"measured": m, "counted": n, "pending": ids} for p, (m, n, ids) in near.items()}
     L = ["# v2.6 gate table (Track C, real code)" + (": PRELIMINARY," + mark if mark else
-                                                     (": PRELIMINARY" if preliminary else "")), ""]
+                                                     (": PRELIMINARY" if preliminary else
+                                                      (": near-final: " + nmark if near else ""))), ""]
+    if near:
+        L += [f"**Near-final** (user, 2026-12-18): every counted row is measured except "
+              + "; ".join(f"{len(ids)} B1b {p} instances ({', '.join(ids)})" for p, (m, n, ids) in sorted(near.items()))
+              + ", which ran through the disk freeze of 2026-12-16 and are pending their rerun "
+              "(results/disk_freeze_20261216.json). They are left out of every figure below. When the reruns land, "
+              "their rows are selected and this table is rewritten as final, with the cells that changed listed. "
+              "The tag waits for the user's confirmation, which is conditional: the three reruns must make no complete "
+              "case incomplete and move no fix across the ship-rule line.", ""]
     if preliminary:
         L += ["**PRELIMINARY. This table covers only what is measured so far; the ship rule below is applied to that "
               "part alone.** The final table follows when every counted row is in; the set is confirmed on the final "
