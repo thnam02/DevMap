@@ -263,7 +263,7 @@ case $STAGE in
   stage2auto)
     say "stage 2 (auto): waiting for Track F to begin and for the disk condition"
     until [ -e $OV/trackf.go ]; do sleep 300; done
-    while pgrep -f 'regen_lane.sh deferred' > /dev/null; do sleep 300; done   # never beside the deferred pairs (shared pair output, tree cleaning)
+    while [ -e $OV/regen_deferred.running ]; do sleep 300; done   # never beside the deferred pairs (shared pair output, tree cleaning)
     while true; do
       cand=$(cd $DEV && timeout 600 $PY nrlog_compress.py plan b1b-sympy 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['candidates'])" 2>/dev/null)
       proj=$(python3 - "$AUD/regen_plan.json" "$VHDX" <<'PYEOF'
@@ -299,6 +299,7 @@ PYEOF
     say "deferred pairs: waiting for Track F (after_tag.done), NameRTS isolation (nriso_full.done), no main.window, stage 2 not running"
     until [ -e $OV/after_tag.done ] && [ -e $OV/nriso_full.done ] && [ ! -e $OV/main.window ]; do sleep 300; done
     while pgrep -f 'regen_lane.sh stage2' > /dev/null; do sleep 300; done   # after stage 2 (shared pair output, tree cleaning)
+    echo "$$ $(date -u +%FT%TZ)" > $OV/regen_deferred.running; trap 'rm -f $OV/regen_deferred.running' EXIT
     IDS=$(grep 'killed at the 2 GB side cap' $SKIP | awk '{print $1}' | sort -u | paste -sd,)
     [ -n "$IDS" ] || { say "deferred: none"; exit 0; }
     MAINMODE=1; SKIP=$AUD/regen_deferred_main.skip; touch $SKIP
