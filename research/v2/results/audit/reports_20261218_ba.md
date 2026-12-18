@@ -10,7 +10,9 @@ After: the regeneration of 2026-12-18 07:38Z (lanes/rescore_reports.sh). Old ver
 What came in:
 - B1b sympy v2.5.1: 12 → 25 instances. 20428, 23117 and 24152 are pending their disk-freeze rerun, under the rule of 2026-12-17: the timed-out tool's entry is left out, the other selections are counted as stored, and the timings are in no time figure.
 - The pylint re-score (pylint_rescore.py).
-- NameRTS rows added since 12-17: B1 pylint 49 → 50.
+- B1 dask: NameRTS's entries with its own registry keyword `register` (queue item nrkwapply, 2026-12-17 21:45Z; rows.w0/w1/w2 efb5a1f5, 8cda1b0d, 9e25b5e3; old rows in superseded.jsonl e609f2ad).
+
+**Correction (2026-12-18 08:2xZ):** the first version of this file listed the NameRTS move under pylint, as means. It is in the B1 dask section of VALUERTS_V25.md, and the two figures are medians. Pylint's NameRTS figures did not change.
 
 ## B1b: counts per tool
 
@@ -37,10 +39,31 @@ B1b sympy (b1b/report.md), bugs ran / instances, bugs with a missed failure (vis
 | F, ValueRTS v2.5.1 median / mean % tests | 38.7 / 49.3 | 38.4 / 48.8 |
 | S, traditional mode mean (†) | 66.3 | 66.0 |
 | F, traditional mode mean (†) | 66.4 | 66.1 |
-| S, NameRTS median / mean (rows) | 67.7 / 67.8 (49) | 69.7 / 83.6 (50) |
-| F, NameRTS median / mean (rows) | 67.7 / 67.8 (49) | 69.8 / 84.1 (50) |
 
 Misses: unchanged.
+
+## B1 dask, NameRTS (VALUERTS_V25.md; was wrongly listed under pylint)
+
+| Row | Before | After |
+|---|---|---|
+| S, median % tests / median % time (NameRTS entries with a share) | 67.7 / 67.8 (49) | 69.7 / 83.6 (50) |
+| F, median % tests / median % time | 67.7 / 67.8 (49) | 69.8 / 84.1 (50) |
+
+9 rows changed, the same in S and F; per row, S time share (selected tests):
+
+| Pair | Before | After |
+|---|---|---|
+| 8f730a3a395e | error (own test run recorded nothing) | 1.000 (17382) |
+| 7073bd348ab1 | 0.000 (0) | 0.996 (16939) |
+| 9f2d9046a29c | 0.000 (0) | 0.878 (12105) |
+| 7751beb21807 | 0.067 (451) | 0.848 (12122) |
+| 9606e8806110 | 0.756 (11594) | 0.606 (10507) |
+| 6b27fbaabe50 | 0.946 (15989) | 0.950 (16026) |
+| a10e2acf53ad | 0.943 (15989) | 0.946 (16026) |
+| bb3302e8ddae | 0.947 (15990) | 0.952 (16027) |
+| f7a40bab22e6 | 0.856 (12232) | 0.856 (12231) |
+
+S mean 56.1 → 62.0 %. The median moves 16 points because three near-zero rows went to 85-100 %, and the dask shares bunch around 0 and around 85-95 %, so the median jumps between the two groups.
 
 ## STATS.md main family (stats.json `main`): 25 of 68 results moved
 
