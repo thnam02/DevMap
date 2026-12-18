@@ -1928,3 +1928,25 @@ mismatch is an error "testmon not valid: package list differs from its database"
   - B3 11: sphinx 5, xarray 3, sympy 2, pylint 1.
 - The recomputed figure agrees with the stored entry on every row except B1b pylint-4492 (explained, closed).
 - Gaps, filled when the main slice is free: B1 sqlalchemy (stopped at the 2 GB cap) and B1b sympy (6 of 24).
+
+### B3 rows on a re-recorded instance map: not comparable (user, 2026-12-18, second answer)
+
+- 31 stored B3 rows (13 sympy, sphinx and xarray instances) were selected with an instance map that was recorded again on 12-14/15. The map's commit and the row's commit differ only in tool cache files (results/audit/b3_mapcommit.md).
+- 24 of the 31 have a stored ValueRTS selection. The other 7 were not reproduced, so they have no selection to compare.
+- Track C selects them at the re-recorded map's own commit: the 6 sample rows in its own folder, the other 18 in `v26eval_mapcommit` (lanes/b3_mapcommit_rest.sh).
+- Labelling in the identity section: "not comparable: the stored row's own map no longer exists (instance map re-recorded 12-14/15)". They are neither matched nor failed. The identity count is over the comparable rows, with the non-comparable count beside it and each row's selection difference listed (results/audit/b3_mapcommit_identity.md).
+- They stay in the gate's cost and benefit figures, flagged ‡, because each configuration is compared with off on the same map.
+- Stop rule for these rows: a verdict change (complete against incomplete, visible rule), or a selected difference above 1% of the universe. Smaller differences are listed.
+- Track E keeps every row's every-switch-off entry beside it (`rerun_off_entry`) and marks these rows `map_rerecorded`. V26_RESULTS.md lists each one with the stored v2.5.1 entry, off on the same map, and v2.6.0, flagged ‡, and keeps them out of its check.
+- Two recordings of the same sympy source (commits that differ only in `.dc-engine/` tool files) gave maps that differ slightly. At the map's own commit, 4 of the 6 sample rows still select 1 to 8 tests differently from the stored row, and none changes its verdict.
+- In the two rows looked at, the difference is in the functions recorded per test, not in its fixtures. (The map stores functions, classes and fixtures per test; it has no list of files read.)
+  - 21379 (amazon-q): `test_demidovich::test_limits_simple_4aa`, selected before, has none of the 5 functions the patch edits in its new record (582 functions, 5 standard fixtures, none in an edited file).
+  - 22402 (OpenHands): the 4 tests now selected (`test_assumptions::test_issue_6631`, `test_elliptic_integrals::test_F`, `test_operator::test_operator_inv`, `test_operator::test_unitary`) record `arg.eval` in complexes.py, which the patch edits. `test_complexes::test_transpose`, selected before, no longer records an edited function.
+  - The old maps no longer exist, so their records cannot be read.
+  - Likely cause, not confirmed: sympy's result caches (`cacheit`), which make whether a function runs depend on what ran before it in the same process.
+
+### Reports regenerated with all current data (user, 2026-12-18)
+
+- Generators as in lanes/rescore_reports.sh, run on the side slice. Every changed file's old version is kept beside it, dated.
+- The three disk-freeze B1b sympy instances (20428, 23117, 24152) are named as pending their rerun. Until the rerun lands, the rule of 2026-12-17 applies: the timed-out tool's entry is an error and left out, the other selections are counted as stored, and their timings are in no time figure.
+- The reports are regenerated again when the reruns land.
