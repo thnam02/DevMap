@@ -6623,6 +6623,5387 @@
    "wall_s": 84.9,
    "at": "2026-12-18T14:52:51Z",
    "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/940b7cfea0be": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 63.0,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 60.8,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_filter.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_opt.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 67.0,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_filter.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_opt.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 131.8,
+   "at": "2026-12-18T14:55:05Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/dcf42d962567": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567723c0195bb8b2bb6fd764ecf41ae",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 63.5,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 65.3,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 67.3,
+   "at": "2026-12-18T14:56:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/76355dd97ce6": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "76355dd97ce620370b220b68a4b5ab8556d97da2",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 63.4,
+    "universe": 1446,
+    "S": {
+     "selected": 25,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 39,
+     "files": 2,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 66.7,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 25,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_parse.py"
+     ]
+    },
+    "F": {
+     "selected": 39,
+     "files": 2,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_defaults.py",
+      "tests/test_parse.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 68.7,
+   "at": "2026-12-18T14:57:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/268bd3c1638b": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "268bd3c1638b5f9e3cb0d99c9d29fbfd98cc7dfd",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 63.7,
+    "universe": 1447,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 161,
+     "files": 5,
+     "time_share": 0.1415,
+     "test_s": 9.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 64.2,
+    "did_not_run": null,
+    "universe": 1447,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 161,
+     "files": 5,
+     "time_share": 0.1415,
+     "test_s": 9.45,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_sinks.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_parse.py",
+      "tests/test_repr.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.7,
+   "at": "2026-12-18T14:58:27Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/9311c763bb35": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb3528f87c3c5a13a25ec7387f2cc545",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 62.0,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 66.7,
+    "did_not_run": null,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 68.7,
+   "at": "2026-12-18T14:59:36Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/83c9d118999f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "83c9d118999fd7898fa9dc30f5f6b6eeb5d78f5e",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 63.7,
+    "universe": 1498,
+    "S": {
+     "selected": 1471,
+     "files": 48,
+     "time_share": 0.9545,
+     "test_s": 68.34,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1471,
+     "files": 48,
+     "time_share": 0.9545,
+     "test_s": 68.34,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 66.8,
+    "did_not_run": null,
+    "universe": 1498,
+    "S": {
+     "selected": 1471,
+     "files": 48,
+     "time_share": 0.9545,
+     "test_s": 68.34,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1471,
+     "files": 48,
+     "time_share": 0.9545,
+     "test_s": 68.34,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 68.7,
+   "at": "2026-12-18T15:00:44Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/6af1cafaa258": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "6af1cafaa258c5337cafd249f0f81730cba3e8f0",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 67.7,
+    "universe": 1498,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 65.1,
+    "did_not_run": null,
+    "universe": 1498,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 66.5,
+   "at": "2026-12-18T15:01:51Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/80f05fd2635a": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "80f05fd2635a9f728565585fed02bed7c2be968a",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 67.1,
+    "universe": 1497,
+    "S": {
+     "selected": 669,
+     "files": 15,
+     "time_share": 0.5344,
+     "test_s": 37.71,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 669,
+     "files": 15,
+     "time_share": 0.5344,
+     "test_s": 37.71,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 66.8,
+    "did_not_run": null,
+    "universe": 1497,
+    "S": {
+     "selected": 669,
+     "files": 15,
+     "time_share": 0.5344,
+     "test_s": 37.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 669,
+     "files": 15,
+     "time_share": 0.5344,
+     "test_s": 37.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 68.7,
+   "at": "2026-12-18T15:02:59Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/91e3646e8c0f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "91e3646e8c0f1384d375bce49a5fb313dad5f7d6",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 64.7,
+    "universe": 1497,
+    "S": {
+     "selected": 1470,
+     "files": 48,
+     "time_share": 0.9512,
+     "test_s": 62.19,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1470,
+     "files": 48,
+     "time_share": 0.9512,
+     "test_s": 62.19,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 64.3,
+    "did_not_run": null,
+    "universe": 1497,
+    "S": {
+     "selected": 1470,
+     "files": 48,
+     "time_share": 0.9512,
+     "test_s": 62.19,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1470,
+     "files": 48,
+     "time_share": 0.9512,
+     "test_s": 62.19,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 66.1,
+   "at": "2026-12-18T15:04:06Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/3a901de465b0": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "3a901de465b0dbb398f455dc3393d976fd0affbe",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 66.4,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9515,
+     "test_s": 68.39,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9515,
+     "test_s": 68.39,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 67.6,
+    "did_not_run": null,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9515,
+     "test_s": 68.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9515,
+     "test_s": 68.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 69.5,
+   "at": "2026-12-18T15:05:15Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/46fd1b3c5911": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "46fd1b3c591184f1593afe0d822f256ce7d1bc74",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.2,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9374,
+     "test_s": 68.74,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9374,
+     "test_s": 68.74,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.4,
+    "did_not_run": null,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9374,
+     "test_s": 68.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9374,
+     "test_s": 68.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.3,
+   "at": "2026-12-18T15:06:25Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/08e7ccc8c77b": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "08e7ccc8c77b2c537b2999268b646b4616b19f6e",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.9,
+    "universe": 1500,
+    "S": {
+     "selected": 160,
+     "files": 5,
+     "time_share": 0.0185,
+     "test_s": 1.43,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 160,
+     "files": 5,
+     "time_share": 0.0185,
+     "test_s": 1.43,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.9,
+    "did_not_run": null,
+    "universe": 1500,
+    "S": {
+     "selected": 160,
+     "files": 5,
+     "time_share": 0.0185,
+     "test_s": 1.43,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_sinks.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 160,
+     "files": 5,
+     "time_share": 0.0185,
+     "test_s": 1.43,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_sinks.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.8,
+   "at": "2026-12-18T15:07:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/8c3c8e45448b": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "8c3c8e45448bf55d233531c32cd583eff258e11d",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 64.4,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9527,
+     "test_s": 66.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9527,
+     "test_s": 66.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 67.3,
+    "did_not_run": null,
+    "universe": 1499,
+    "S": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9527,
+     "test_s": 66.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1472,
+     "files": 48,
+     "time_share": 0.9527,
+     "test_s": 66.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 69.2,
+   "at": "2026-12-18T15:08:46Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/636666265c63": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "636666265c63fbb565b56ab1f725212b26b742e5",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 66.0,
+    "universe": 1508,
+    "S": {
+     "selected": 1481,
+     "files": 48,
+     "time_share": 0.9538,
+     "test_s": 72.95,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1481,
+     "files": 48,
+     "time_share": 0.9538,
+     "test_s": 72.95,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.9,
+    "did_not_run": null,
+    "universe": 1508,
+    "S": {
+     "selected": 1481,
+     "files": 48,
+     "time_share": 0.9538,
+     "test_s": 72.95,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1481,
+     "files": 48,
+     "time_share": 0.9538,
+     "test_s": 72.95,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.9,
+   "at": "2026-12-18T15:09:58Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/620772ad0209": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "620772ad0209f8b369620f668c1550cd37f845a7",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 67.3,
+    "universe": 1507,
+    "S": {
+     "selected": 1480,
+     "files": 48,
+     "time_share": 0.954,
+     "test_s": 67.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1480,
+     "files": 48,
+     "time_share": 0.954,
+     "test_s": 67.16,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.3,
+    "did_not_run": null,
+    "universe": 1507,
+    "S": {
+     "selected": 1480,
+     "files": 48,
+     "time_share": 0.954,
+     "test_s": 67.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1480,
+     "files": 48,
+     "time_share": 0.954,
+     "test_s": 67.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.3,
+   "at": "2026-12-18T15:11:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/11cc211966bb": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "11cc211966bbdd8c8a98b541c5ed841574753c6d",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 68.6,
+    "universe": 1507,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1359,
+     "files": 32,
+     "time_share": 0.7007,
+     "test_s": 49.71,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.0,
+    "did_not_run": null,
+    "universe": 1507,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 1359,
+     "files": 32,
+     "time_share": 0.7007,
+     "test_s": 49.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_pickling.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-18T15:12:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/31d02f046d45": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "31d02f046d45777953c467d3527bddb5164b6f03",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 65.3,
+    "universe": 1514,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 97,
+     "files": 0,
+     "time_share": 0.1348,
+     "test_s": 9.41,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.1,
+    "did_not_run": null,
+    "universe": 1514,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 97,
+     "files": 0,
+     "time_share": 0.1348,
+     "test_s": 9.41,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.2,
+   "at": "2026-12-18T15:13:33Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/280e584e9403": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "280e584e9403d9d2e562dc73d4671884f349867f",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 64.6,
+    "universe": 1514,
+    "S": {
+     "selected": 1197,
+     "files": 39,
+     "time_share": 0.9425,
+     "test_s": 65.9,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1197,
+     "files": 39,
+     "time_share": 0.9425,
+     "test_s": 65.9,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.6,
+    "did_not_run": null,
+    "universe": 1514,
+    "S": {
+     "selected": 1197,
+     "files": 39,
+     "time_share": 0.9425,
+     "test_s": 65.9,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    },
+    "F": {
+     "selected": 1197,
+     "files": 39,
+     "time_share": 0.9425,
+     "test_s": 65.9,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.3,
+   "at": "2026-12-18T15:14:43Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/ed0daf8b6368": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "ed0daf8b6368c810fd53a3862fce05384cd15f6e",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.9,
+    "universe": 1515,
+    "S": {
+     "selected": 1488,
+     "files": 48,
+     "time_share": 0.9485,
+     "test_s": 73.72,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1488,
+     "files": 48,
+     "time_share": 0.9485,
+     "test_s": 73.72,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.2,
+    "did_not_run": null,
+    "universe": 1515,
+    "S": {
+     "selected": 1488,
+     "files": 48,
+     "time_share": 0.9485,
+     "test_s": 73.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1488,
+     "files": 48,
+     "time_share": 0.9485,
+     "test_s": 73.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-18T15:15:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/a486a6c00459": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a486a6c00459ff9ece2cc3141646763f8e4c362a",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.7,
+    "universe": 1523,
+    "S": {
+     "selected": 393,
+     "files": 12,
+     "time_share": 0.1302,
+     "test_s": 9.23,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 393,
+     "files": 12,
+     "time_share": 0.1302,
+     "test_s": 9.23,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.2,
+    "did_not_run": null,
+    "universe": 1523,
+    "S": {
+     "selected": 393,
+     "files": 12,
+     "time_share": 0.1302,
+     "test_s": 9.23,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 393,
+     "files": 12,
+     "time_share": 0.1302,
+     "test_s": 9.23,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.2,
+   "at": "2026-12-18T15:17:07Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/296af975d854": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "296af975d8548883bd0fa081be9e228ed426382e",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 74.3,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.6,
+    "did_not_run": null,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.1,
+   "at": "2026-12-18T15:18:18Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/06e0d3adfed7": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.2,
+    "universe": 1530,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.4219,
+     "test_s": 33.77,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.5,
+    "did_not_run": null,
+    "universe": 1530,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.4219,
+     "test_s": 33.77,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_datetime.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.4,
+   "at": "2026-12-18T15:19:30Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/a068c14ba6a5": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5cdfb239b60e89e72262494ff653f",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 71.1,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 70.3,
+    "did_not_run": null,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "selected_files": [
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.0,
+   "at": "2026-12-18T15:20:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/5f3c3e96878e": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "5f3c3e96878e9607c71497c6a68ea82746bc561b",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 73.3,
+    "universe": 1500,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.4311,
+     "test_s": 34.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.1,
+    "did_not_run": null,
+    "universe": 1500,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.4311,
+     "test_s": 34.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_datetime.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.7,
+   "at": "2026-12-18T15:21:54Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/ab33cc010112": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "ab33cc0101129721cd024b8a63c4059cbc8844d1",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.7,
+    "universe": 1500,
+    "S": {
+     "selected": 1210,
+     "files": 39,
+     "time_share": 0.9869,
+     "test_s": 78.36,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1210,
+     "files": 39,
+     "time_share": 0.9869,
+     "test_s": 78.36,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.2,
+    "did_not_run": null,
+    "universe": 1500,
+    "S": {
+     "selected": 1210,
+     "files": 39,
+     "time_share": 0.9869,
+     "test_s": 78.36,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    },
+    "F": {
+     "selected": 1210,
+     "files": 39,
+     "time_share": 0.9869,
+     "test_s": 78.36,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.3,
+   "at": "2026-12-18T15:23:05Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/24c551305fbe": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "24c551305fbe7bc240460c5eb08bc2bdacf79f62",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 79.4,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.8,
+    "did_not_run": null,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.2,
+   "at": "2026-12-18T15:24:18Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/57dbda17cf7d": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "57dbda17cf7d382319020341f0bcafe6587919f0",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 72.2,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.6,
+    "did_not_run": null,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-18T15:25:30Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/ef12cbbaf54f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "ef12cbbaf54fb2e64ca66b0a90675cdf9e8a522f",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 71.9,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.5,
+    "did_not_run": null,
+    "universe": 1519,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.3,
+   "at": "2026-12-18T15:26:41Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/dfe9607a233f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dfe9607a233fc5d83375e836c8a9c07f7f682d4b",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 71.5,
+    "universe": 1519,
+    "S": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.3987,
+     "test_s": 29.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 290,
+     "files": 5,
+     "time_share": 0.3987,
+     "test_s": 29.17,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.9,
+    "did_not_run": null,
+    "universe": 1519,
+    "S": {
+     "selected": 686,
+     "files": 15,
+     "time_share": 0.4694,
+     "test_s": 34.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 686,
+     "files": 15,
+     "time_share": 0.4694,
+     "test_s": 34.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.2,
+   "at": "2026-12-18T15:27:54Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/c490ce0534c6": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "c490ce0534c6e176306f339a92c221dc6f41a6a7",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.5,
+    "universe": 1519,
+    "S": {
+     "selected": 398,
+     "files": 12,
+     "time_share": 0.1567,
+     "test_s": 11.25,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 439,
+     "files": 13,
+     "time_share": 0.1616,
+     "test_s": 11.6,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.8,
+    "did_not_run": null,
+    "universe": 1519,
+    "S": {
+     "selected": 398,
+     "files": 12,
+     "time_share": 0.1567,
+     "test_s": 11.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 439,
+     "files": 13,
+     "time_share": 0.1616,
+     "test_s": 11.6,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.8,
+   "at": "2026-12-18T15:29:07Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/7455a070e557": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "7455a070e5570c2a2af7bfba037913a6b9df45ca",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 67.1,
+    "universe": 1521,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 18,
+     "files": 2,
+     "time_share": 0.0008,
+     "test_s": 0.06,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.5,
+    "did_not_run": null,
+    "universe": 1521,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 18,
+     "files": 2,
+     "time_share": 0.0008,
+     "test_s": 0.06,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_interception.py",
+      "tests/test_propagation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.4,
+   "at": "2026-12-18T15:30:19Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/148da56181a1": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "148da56181a16c21cb37fc8bf5342f5b14ded845",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 79.0,
+    "universe": 1522,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 11,
+     "files": 1,
+     "time_share": 0.0005,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.5,
+    "did_not_run": null,
+    "universe": 1522,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 11,
+     "files": 1,
+     "time_share": 0.0005,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_context.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-18T15:31:31Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/b64e1d537ffb": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "b64e1d537ffb367e419eaab784920f7d1a809409",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 71.4,
+    "universe": 1522,
+    "S": {
+     "selected": 675,
+     "files": 17,
+     "time_share": 0.6141,
+     "test_s": 45.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 675,
+     "files": 17,
+     "time_share": 0.6141,
+     "test_s": 45.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.1,
+    "did_not_run": null,
+    "universe": 1522,
+    "S": {
+     "selected": 675,
+     "files": 17,
+     "time_share": 0.6141,
+     "test_s": 45.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_sinks.py",
+      "tests/test_configure.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_pickling.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py"
+     ]
+    },
+    "F": {
+     "selected": 675,
+     "files": 17,
+     "time_share": 0.6141,
+     "test_s": 45.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_sinks.py",
+      "tests/test_configure.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_pickling.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.3,
+   "at": "2026-12-18T15:32:45Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/f3830e1cc6e2": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "f3830e1cc6e288ddb0b14539d40d00ca1fdeb417",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.9,
+    "universe": 1523,
+    "S": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 73.25,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 73.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.4,
+    "did_not_run": null,
+    "universe": 1523,
+    "S": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 73.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 73.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.1,
+   "at": "2026-12-18T15:33:59Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/3ace6db5a8d7": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "3ace6db5a8d7a534469000a9c605010b42fb3c5f",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 72.1,
+    "universe": 1524,
+    "S": {
+     "selected": 295,
+     "files": 5,
+     "time_share": 0.438,
+     "test_s": 33.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 295,
+     "files": 5,
+     "time_share": 0.438,
+     "test_s": 33.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.0,
+    "did_not_run": null,
+    "universe": 1524,
+    "S": {
+     "selected": 691,
+     "files": 15,
+     "time_share": 0.5064,
+     "test_s": 38.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 691,
+     "files": 15,
+     "time_share": 0.5064,
+     "test_s": 38.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_locks.py",
+      "tests/test_opt.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.0,
+   "at": "2026-12-18T15:35:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/2f7007afcba2": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "2f7007afcba2f1093ffb0f87045e95be76689d66",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.5,
+    "universe": 1524,
+    "S": {
+     "selected": 1524,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 75.92,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1524,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 75.92,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 69.7,
+    "did_not_run": null,
+    "universe": 1524,
+    "S": {
+     "selected": 1524,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 75.92,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1524,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 75.92,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 71.6,
+   "at": "2026-12-18T15:36:24Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/b2a5f7328b7f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "b2a5f7328b7f95dcddd623330d9a665c18ce5e7b",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.2,
+    "universe": 1523,
+    "S": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 71.94,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 71.94,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.8,
+    "did_not_run": null,
+    "universe": 1523,
+    "S": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 71.94,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1523,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 71.94,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.0,
+   "at": "2026-12-18T15:37:36Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/258326b74776": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "258326b747761a5c2430161b9f52b04bd7644014",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 67.9,
+    "universe": 1529,
+    "S": {
+     "selected": 1254,
+     "files": 40,
+     "time_share": 0.9843,
+     "test_s": 77.27,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1288,
+     "files": 41,
+     "time_share": 0.9844,
+     "test_s": 77.28,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.9,
+    "did_not_run": null,
+    "universe": 1529,
+    "S": {
+     "selected": 1254,
+     "files": 40,
+     "time_share": 0.9843,
+     "test_s": 77.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    },
+    "F": {
+     "selected": 1288,
+     "files": 41,
+     "time_share": 0.9844,
+     "test_s": 77.28,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.0,
+   "at": "2026-12-18T15:38:50Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/e17479bd0701": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "e17479bd0701e8fc0b26981339540599dc224d11",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 74.3,
+    "universe": 1532,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.0172,
+     "test_s": 1.2,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.1,
+    "did_not_run": null,
+    "universe": 1532,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.0172,
+     "test_s": 1.2,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_coroutine_sink.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.7,
+   "at": "2026-12-18T15:40:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/7b6f6e3741ee": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "7b6f6e3741eea7b56273e072a008dc2564592496",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 82.5,
+    "universe": 1533,
+    "S": {
+     "selected": 1533,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 83.03,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1533,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 83.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.3,
+    "did_not_run": null,
+    "universe": 1533,
+    "S": {
+     "selected": 1533,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 83.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1533,
+     "files": 48,
+     "time_share": 1.0,
+     "test_s": 83.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.2,
+   "at": "2026-12-18T15:41:16Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/7748b6cde698": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "7748b6cde69880101a5cfb5dcc653ad7cf23402d",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 69.1,
+    "universe": 1538,
+    "S": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.004,
+     "test_s": 0.31,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 163,
+     "files": 3,
+     "time_share": 0.1761,
+     "test_s": 13.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.3,
+    "did_not_run": null,
+    "universe": 1538,
+    "S": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.004,
+     "test_s": 0.31,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py"
+     ]
+    },
+    "F": {
+     "selected": 163,
+     "files": 3,
+     "time_share": 0.1761,
+     "test_s": 13.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.5,
+   "at": "2026-12-18T15:42:30Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/f64b9e37ab23": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "f64b9e37ab23bfde663043643d7ed92adf243cc6",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 70.4,
+    "universe": 1540,
+    "S": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.0037,
+     "test_s": 0.28,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.0037,
+     "test_s": 0.28,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.3,
+    "did_not_run": null,
+    "universe": 1540,
+    "S": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.0037,
+     "test_s": 0.28,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py"
+     ]
+    },
+    "F": {
+     "selected": 67,
+     "files": 2,
+     "time_share": 0.0037,
+     "test_s": 0.28,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.9,
+   "at": "2026-12-18T15:43:43Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/ab794fe877ae": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "ab794fe877aec731a6ef7d6e59acee35f1dd4530",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 84.6,
+    "universe": 1542,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 73.0,
+    "did_not_run": null,
+    "universe": 1542,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_reinstall.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 75.4,
+   "at": "2026-12-18T15:44:59Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/bc2ec9abe928": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "bc2ec9abe9285ba016b904b6dd82ccb8ce0fb2c1",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 77.8,
+    "universe": 1543,
+    "S": {
+     "selected": 1543,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 71.25,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1543,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 71.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.8,
+    "did_not_run": null,
+    "universe": 1543,
+    "S": {
+     "selected": 1543,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 71.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1543,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 71.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.7,
+   "at": "2026-12-18T15:46:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/8854a12c8a61": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "8854a12c8a61ec1a5cadbd83e59be1553db0874f",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 72.2,
+    "universe": 1558,
+    "S": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0024,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 74,
+     "files": 3,
+     "time_share": 0.0032,
+     "test_s": 0.22,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.0,
+    "did_not_run": null,
+    "universe": 1558,
+    "S": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0024,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_reinstall.py"
+     ]
+    },
+    "F": {
+     "selected": 74,
+     "files": 3,
+     "time_share": 0.0032,
+     "test_s": 0.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_colorize.py",
+      "tests/test_colorama.py",
+      "tests/test_reinstall.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.3,
+   "at": "2026-12-18T15:47:27Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/6219f2ffea51": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "6219f2ffea51840ae859e002fed27b5b420e2f79",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 72.6,
+    "universe": 1561,
+    "S": {
+     "selected": 1245,
+     "files": 40,
+     "time_share": 0.9858,
+     "test_s": 79.47,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1245,
+     "files": 40,
+     "time_share": 0.9858,
+     "test_s": 79.47,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 73.0,
+    "did_not_run": null,
+    "universe": 1561,
+    "S": {
+     "selected": 1245,
+     "files": 40,
+     "time_share": 0.9858,
+     "test_s": 79.47,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    },
+    "F": {
+     "selected": 1245,
+     "files": 40,
+     "time_share": 0.9858,
+     "test_s": 79.47,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_bind.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 75.6,
+   "at": "2026-12-18T15:48:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/7608a014df0f": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "7608a014df0fa5c3322dec032345482aa5305a56",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 85.2,
+    "universe": 1565,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 71.3,
+    "did_not_run": null,
+    "universe": 1565,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.5,
+   "at": "2026-12-18T15:49:56Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/2e789f7a4bc8": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "2e789f7a4bc8deb3e2e5e16cdc877dd31f83e0d4",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 87.8,
+    "universe": 1565,
+    "S": {
+     "selected": 294,
+     "files": 4,
+     "time_share": 0.3808,
+     "test_s": 33.47,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 294,
+     "files": 4,
+     "time_share": 0.3808,
+     "test_s": 33.47,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 72.8,
+    "did_not_run": null,
+    "universe": 1565,
+    "S": {
+     "selected": 294,
+     "files": 4,
+     "time_share": 0.3808,
+     "test_s": 33.47,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_pickling.py"
+     ]
+    },
+    "F": {
+     "selected": 294,
+     "files": 4,
+     "time_share": 0.3808,
+     "test_s": 33.47,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_pickling.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.7,
+   "at": "2026-12-18T15:51:11Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/8a4e85993a64": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "8a4e85993a641c4f3749d65fb41c6d89e565cdbf",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 75.2,
+    "universe": 1565,
+    "S": {
+     "selected": 139,
+     "files": 9,
+     "time_share": 0.0111,
+     "test_s": 0.82,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 343,
+     "files": 11,
+     "time_share": 0.019,
+     "test_s": 1.39,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 73.2,
+    "did_not_run": null,
+    "universe": 1565,
+    "S": {
+     "selected": 139,
+     "files": 9,
+     "time_share": 0.0111,
+     "test_s": 0.82,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    },
+    "F": {
+     "selected": 343,
+     "files": 11,
+     "time_share": 0.019,
+     "test_s": 1.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_opt.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_standard_handler.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 75.5,
+   "at": "2026-12-18T15:52:26Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/loguru/92952b912c6e": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "92952b912c6e32866f2ec3dd6bee2aa5403d418b",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "40"
+   },
+   "before": {
+    "init_s": 81.8,
+    "universe": 1565,
+    "S": {
+     "selected": 1565,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 87.68,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1565,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 87.68,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 76.2,
+    "did_not_run": null,
+    "universe": 1565,
+    "S": {
+     "selected": 1565,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 87.68,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    },
+    "F": {
+     "selected": 1565,
+     "files": 49,
+     "time_share": 1.0,
+     "test_s": 87.68,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_activation.py",
+      "tests/test_add_option_backtrace.py",
+      "tests/test_add_option_catch.py",
+      "tests/test_add_option_colorize.py",
+      "tests/test_add_option_context.py",
+      "tests/test_add_option_diagnose.py",
+      "tests/test_add_option_enqueue.py",
+      "tests/test_add_option_filter.py",
+      "tests/test_add_option_format.py",
+      "tests/test_add_option_kwargs.py",
+      "tests/test_add_option_level.py",
+      "tests/test_add_option_serialize.py",
+      "tests/test_add_sinks.py",
+      "tests/test_ansimarkup_basic.py",
+      "tests/test_ansimarkup_extended.py",
+      "tests/test_bind.py",
+      "tests/test_colorama.py",
+      "tests/test_configure.py",
+      "tests/test_contextualize.py",
+      "tests/test_coroutine_sink.py",
+      "tests/test_datetime.py",
+      "tests/test_deepcopy.py",
+      "tests/test_defaults.py",
+      "tests/test_exceptions_catch.py",
+      "tests/test_exceptions_formatting.py",
+      "tests/test_filesink_compression.py",
+      "tests/test_filesink_delay.py",
+      "tests/test_filesink_permissions.py",
+      "tests/test_filesink_retention.py",
+      "tests/test_filesink_rotation.py",
+      "tests/test_filesink_watch.py",
+      "tests/test_formatting.py",
+      "tests/test_get_frame.py",
+      "tests/test_interception.py",
+      "tests/test_levels.py",
+      "tests/test_locks.py",
+      "tests/test_multiprocessing.py",
+      "tests/test_opt.py",
+      "tests/test_parse.py",
+      "tests/test_patch.py",
+      "tests/test_pickling.py",
+      "tests/test_propagation.py",
+      "tests/test_recattr.py",
+      "tests/test_reinstall.py",
+      "tests/test_remove.py",
+      "tests/test_repr.py",
+      "tests/test_standard_handler.py",
+      "tests/test_threading.py",
+      "tests/test_type_hinting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 78.6,
+   "at": "2026-12-18T15:53:45Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
   }
  }
 }
