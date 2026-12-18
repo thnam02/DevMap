@@ -10,8 +10,13 @@ def last(paths):
                 r = json.loads(l); d[r["id"]] = r
     return d
 b1 = {}
-for f in glob.glob(RES + "/b1/*/valuerts-v2.5.1/rows.jsonl"):
-    b1.update(last([f]))
+for d in glob.glob(RES + "/b1/*/"):
+    f = d + "valuerts-v2.5.1/rows.jsonl"
+    if os.path.exists(f):
+        b1.update(last([f]))
+    else:   # projects run on v2.5.1 from the start (no redo): their own rows, v2.5.1 format only
+        b1.update({k: v for k, v in last(glob.glob(d + "rows.w*.jsonl")).items()
+                   if str(v.get("format", "")).endswith("2.5.1") or (v.get("proviso") or {}).get("version") == "2.5.1"})
 b1b = last([RES + "/b1b/valuerts-v2.5.1/rows.jsonl"]); b1b.update({k: v for k, v in last(glob.glob(RES + "/b1b/rows.w*.jsonl")).items() if v.get("repo") == "sympy__sympy"})
 b3 = last(glob.glob(RES + "/b3/rows.w*.jsonl"))
 SHORT = "of the test time"
