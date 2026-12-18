@@ -858,3 +858,32 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
 - Explain: v26_explain.py ff0dd570 (run-pair, queue, compact loader), lanes/v26_explain_pairs.sh f9419d61: 6 pairs left (4 sqlalchemy F3/default, then 2 sqlalchemy F2), one 6 GB unit each, peaks 2.5-2.7 GB, all equal to Track C. The 12 "not explained yet" lines were these 6 pairs (each listed under two configurations); dask 7751beb218 was explained before the 09:45Z kill.
 - Gate table 0c586664 / gate.json 65fa9272: explanations; B1 sphinx F2-left causes link MISS_DIAGNOSIS_SPHINX.md (v26_write.py 8436c53e); __version__ table on all 12 projects with other version values (v26_f3version.py 68d77f9d, bd1933db; f3_version.json 1fe0cb5f); peak-memory list keeps earlier gate files' units (v26_write.py, after the journal dropped 14). No ship-rule or identity cell changed.
 - F3 study results/v26/F3_VCS_VALUES.md: base export has no .git, so dask __git_revision__ is None there and a hash in the tree; flagged in all 20 dask pairs with a snapshot, adds 0 tests (no reader). Real clone (f3real.py c6f4f726): F3 = off in 4 pairs x 2 states. sqlalchemy's 4 pairs: release commits editing tracked __version__; the 5,900 tests are by-name readers (DBAPI __version__). No code change proposed for VCS values (F3 does not select on every commit); waiting for the user.
+
+## 2026-12-18 15:30-16:10Z — the tag (user: "F3 ships as it is ... Go for the tag") and the queue after it
+
+- 15:40Z V26_ROUND.md e745d521: release decision before the tag (default set F1,F3,F5,F6; F2 optional; F4 dropped;
+  final gate table 9b011524 then 0c586664; F3's three known limits: git-derived versions treated as run-varying, dask's
+  `__git_revision__` always flagged, readers of a dunder found by name).
+- 15:43Z devmap-v26d: a7ebd14b "v2.6.0: version string (no other change from cff3f9e9)": impact.VERSION still read
+  2.5.1, which the harness writes into every row's format and version (as v2.5 did in 91cdb645).
+- 15:44-15:49Z suite at a7ebd14b, side slice: 385 passed, 3 skipped with PROVISO_FIX unset and with "".
+- 15:52Z **proviso-v2.6.0 = a7ebd14b** (v26-round fast-forwarded to v26-default; tag and both branches pushed).
+  record.py identical at both tags. release.json ac6a61c6. Track D in V26_ROUND.md 907e3f75. Frozen again from here:
+  no src change for any reason without the user's go.
+- F3/F5 tests (results/v26/f3f5_tests.txt 7ca1b283): test_changed_version_is_seen_with_f3_only and
+  test_helper_name_from_a_library_matches_only_without_f5 fail on proviso-v2.5.1 and pass on proviso-v2.6.0 (6 of 9
+  of the two files fail on v2.5.1; 9 of 9 pass on v2.6.0).
+- ~/devmap-v26d/research/v2: b1.py, pipeline.py, heldout_b1.py, abl251.py, recwatch.py copied from eval-pc (Track F
+  imports them from the v2.6.0 worktree; src untouched).
+- 15:56Z lanes/b3tm_after.sh 4e61f3fc: the B3 testmon rerun had exited 1 at 13:13Z without running (`--unit=b3tm-run`
+  reached b3_testmon_rerun.py as its argument: the script's name was inside $U). Fixed, and the lane now checks
+  main.window before taking main_rerun.lock (it held the lock while waiting, which would have blocked Track F).
+  Restarted in tmux b3tm2; it waits for main.window to go (after Track F).
+- 15:57Z **lanes/after_tag.sh f801326f started (tmux aftertag)**: main.window opened ("Track E and Track F"), so
+  NameRTS's isolation queue starts no new run (nrisof-pvlib, started 15:53:47Z before the window, finishes). Track E side
+  queue (B1 without sympy, sqlalchemy, dask, xarray; held-out; B1b and B3 without sympy) started; main queue (B1 sympy,
+  sqlalchemy, dask, xarray, B3 sympy, B1b sympy) after the NameRTS run. B1 xarray and dask moved to the main slice:
+  Track C's selections of both were killed at the 2 GB side cap. Then the every-switch-off check over all Track E rows
+  (any difference not on a re-recorded B3 map stops before Track F), the go file, the two timer loops that start side
+  units (miss_causes_run.sh, nrlog_sweep.sh) paused with SIGSTOP between their units for Track F's duration, one Track F
+  block per project, main.window removed at the end.
