@@ -1,5 +1,5 @@
 {
- "written": "2026-12-18T08:24:43Z",
+ "written": "2026-12-18T13:22:43Z",
  "plan": "results/stats/PLAN.md section 6",
  "exploratory": true,
  "x5": {
@@ -155,66 +155,66 @@
      ]
     },
     "testmon": {
-     "n": 173,
-     "detected": 171,
-     "undetected": 2,
-     "complete": 170,
-     "detected_wilson": [
-      0.9588,
-      0.9968
-     ],
-     "complete_wilson": [
-      0.9503,
-      0.9941
-     ],
-     "detected_orig": 167,
-     "undetected_orig": 6,
-     "complete_orig": 164,
-     "detected_orig_wilson": [
-      0.9264,
-      0.984
-     ]
-    },
-    "namerts": {
-     "n": 134,
-     "detected": 123,
-     "undetected": 11,
-     "complete": 123,
-     "detected_wilson": [
-      0.859,
-      0.9535
-     ],
-     "complete_wilson": [
-      0.859,
-      0.9535
-     ],
-     "detected_orig": 123,
-     "undetected_orig": 11,
-     "complete_orig": 123,
-     "detected_orig_wilson": [
-      0.859,
-      0.9535
-     ]
-    },
-    "ekstap": {
      "n": 174,
      "detected": 172,
      "undetected": 2,
-     "complete": 170,
+     "complete": 171,
      "detected_wilson": [
       0.9591,
       0.9968
      ],
      "complete_wilson": [
-      0.9424,
-      0.991
+      0.9505,
+      0.9941
      ],
-     "detected_orig": 172,
-     "undetected_orig": 2,
-     "complete_orig": 170,
+     "detected_orig": 168,
+     "undetected_orig": 6,
+     "complete_orig": 165,
      "detected_orig_wilson": [
-      0.9591,
-      0.9968
+      0.9268,
+      0.9841
+     ]
+    },
+    "namerts": {
+     "n": 135,
+     "detected": 124,
+     "undetected": 11,
+     "complete": 124,
+     "detected_wilson": [
+      0.86,
+      0.9539
+     ],
+     "complete_wilson": [
+      0.86,
+      0.9539
+     ],
+     "detected_orig": 124,
+     "undetected_orig": 11,
+     "complete_orig": 124,
+     "detected_orig_wilson": [
+      0.86,
+      0.9539
+     ]
+    },
+    "ekstap": {
+     "n": 175,
+     "detected": 173,
+     "undetected": 2,
+     "complete": 171,
+     "detected_wilson": [
+      0.9593,
+      0.9969
+     ],
+     "complete_wilson": [
+      0.9427,
+      0.9911
+     ],
+     "detected_orig": 173,
+     "undetected_orig": 2,
+     "complete_orig": 171,
+     "detected_orig_wilson": [
+      0.9593,
+      0.9969
      ]
     },
     "traditional": {
@@ -559,16 +559,16 @@
    "B1b": {
     "testmon": {
      "visible": {
-      "n": 173,
-      "both": 171,
+      "n": 174,
+      "both": 172,
       "valuerts_only": 2,
       "other_only": 0,
       "neither": 0,
       "p": 0.5
      },
      "original": {
-      "n": 173,
-      "both": 167,
+      "n": 174,
+      "both": 168,
       "valuerts_only": 6,
       "other_only": 0,
       "neither": 0,
@@ -577,16 +577,16 @@
     },
     "namerts": {
      "visible": {
-      "n": 134,
-      "both": 123,
+      "n": 135,
+      "both": 124,
       "valuerts_only": 11,
       "other_only": 0,
       "neither": 0,
       "p": 0.0009765625
      },
      "original": {
-      "n": 134,
-      "both": 123,
+      "n": 135,
+      "both": 124,
       "valuerts_only": 11,
       "other_only": 0,
       "neither": 0,
@@ -2912,18 +2912,18 @@
     "undetected": 0
    },
    "testmon": {
-    "n": 173,
-    "detected": 171,
+    "n": 174,
+    "detected": 172,
     "undetected": 2
    },
    "namerts": {
-    "n": 134,
-    "detected": 123,
+    "n": 135,
+    "detected": 124,
     "undetected": 11
    },
    "ekstap": {
-    "n": 174,
-    "detected": 172,
+    "n": 175,
+    "detected": 173,
     "undetected": 2
    },
    "traditional": {
@@ -4735,30 +4735,21 @@
   "table": {}
  },
  "x8": {
-  "partial": {
-   "dask": {
-    "measured": 30,
-    "counted": 100
-   },
-   "xarray": {
-    "measured": 84,
-    "counted": 100
-   }
-  },
+  "partial": {},
   "configs": {
    "F2": {
     "all": {
-     "n": 1130,
-     "mean_extra": 0.0871,
-     "median_extra": 0.0003,
-     "changed": 656
+     "n": 1216,
+     "mean_extra": 0.087,
+     "median_extra": 0.0009,
+     "changed": 717
     },
     "projects": {
      "dask": {
-      "n": 30,
-      "mean_extra": 0.0785,
-      "median_extra": 0.0283,
-      "changed": 18
+      "n": 100,
+      "mean_extra": 0.0885,
+      "median_extra": 0.0507,
+      "changed": 70
      },
      "datasette": {
       "n": 104,
@@ -4821,10 +4812,10 @@
       "changed": 80
      },
      "xarray": {
-      "n": 84,
-      "mean_extra": 0.0533,
-      "median_extra": 0.0057,
-      "changed": 56
+      "n": 100,
+      "mean_extra": 0.0535,
+      "median_extra": 0.0051,
+      "changed": 65
      }
     },
     "top10": [
@@ -5209,27 +5200,27 @@
       "size_source": "lower bound: the file's tests in F2's selection"
      }
     ],
-    "positive": 596,
-    "total_extra": 98.429,
-    "top5_share": 0.0382,
-    "top10_share": 0.0739,
-    "total_extra_s": 38528.7,
-    "top5_share_s": 0.1324,
-    "top10_share_s": 0.2376
+    "positive": 653,
+    "total_extra": 105.7993,
+    "top5_share": 0.0355,
+    "top10_share": 0.0688,
+    "total_extra_s": 44378.0,
+    "top5_share_s": 0.115,
+    "top10_share_s": 0.2063
    },
    "default+F2": {
     "all": {
-     "n": 1130,
-     "mean_extra": 0.0917,
-     "median_extra": 0.001,
-     "changed": 676
+     "n": 1216,
+     "mean_extra": 0.0916,
+     "median_extra": 0.0021,
+     "changed": 737
     },
     "projects": {
      "dask": {
-      "n": 30,
-      "mean_extra": 0.0785,
-      "median_extra": 0.0283,
-      "changed": 18
+      "n": 100,
+      "mean_extra": 0.0927,
+      "median_extra": 0.0507,
+      "changed": 70
      },
      "datasette": {
       "n": 104,
@@ -5292,10 +5283,10 @@
       "changed": 80
      },
      "xarray": {
-      "n": 84,
-      "mean_extra": 0.0534,
-      "median_extra": 0.0057,
-      "changed": 58
+      "n": 100,
+      "mean_extra": 0.0535,
+      "median_extra": 0.0051,
+      "changed": 67
      }
     },
     "top10": [
@@ -5680,13 +5671,13 @@
       "size_source": "lower bound: the file's tests in F2's selection"
      }
     ],
-    "positive": 620,
-    "total_extra": 103.6114,
-    "top5_share": 0.0372,
-    "top10_share": 0.0717,
-    "total_extra_s": 39328.4,
-    "top5_share_s": 0.1297,
-    "top10_share_s": 0.2328
+    "positive": 677,
+    "total_extra": 111.4017,
+    "top5_share": 0.0346,
+    "top10_share": 0.0667,
+    "total_extra_s": 45488.4,
+    "top5_share_s": 0.1122,
+    "top10_share_s": 0.2012
    }
   }
  },
