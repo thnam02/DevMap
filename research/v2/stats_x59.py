@@ -303,7 +303,7 @@ def x8():
             if mp and not os.path.isabs(mp):
                 mp = os.path.join(W, mp)   # Track C records the map relative to the work folder
             try:
-                if mp and os.path.exists(mp) and os.path.getsize(mp) < 120 * 2 ** 20   # a JSON map takes several times its size in memory; the unit has 2 GB:
+                if mp and os.path.exists(mp) and os.path.getsize(mp) < 120 * 2 ** 20:   # a JSON map takes several times its size in memory; the unit has 2 GB
                     cov = json.load(open(mp))
                     cnt = collections.Counter(_file(k) for k in cov if not k.startswith("__"))
                     sizes = {f: cnt.get(f) for f in byf}
