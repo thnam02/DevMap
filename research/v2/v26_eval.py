@@ -521,7 +521,8 @@ def select_b3(repo=None):
         # in tool cache files (results/audit/b3_mapcommit.json), counted or not, sample or not; run with V26_OUT set
         allr = {r["id"]: r for r in rows_of(glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")))
                 if r.get("status") == "ok" and isinstance(r.get("A"), dict) and "tools" in r["A"]}
-        rows = sorted((allr[i] for i in mc if i in allr and (repo is None or allr[i]["repo"] == repo)),
+        # (user, 2026-12-18, second answer) the rows outside Track C's sample: the sample's are in Track C's own folder
+        rows = sorted((allr[i] for i in mc if i in allr and i not in want and (repo is None or allr[i]["repo"] == repo)),
                       key=lambda r: (r["repo"], r["instance"], r["id"]))
     envs = b1b.envs_ok()
     for k, r in enumerate(rows):
