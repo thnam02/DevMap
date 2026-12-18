@@ -319,6 +319,8 @@ def new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_universe=N
             new[sc]["tools"] = tools
             new[sc]["selections_rerun"] = sel_refs[sc]
             new[sc]["rerun_why"] = res[sc][conf]["why"]
+            # (user, 2026-12-18) the every-switch-off entry on the same map, beside the stored v2.5.1 one
+            new[sc]["rerun_off_entry"] = res[sc]["check"]["entry"]
             new[sc]["visible_rule_rerun"] = res[sc][conf]["visible_rule"]
             if isinstance(new[sc].get("rescore_status"), dict):
                 new[sc]["rescore_status"] = {k: v for k, v in new[sc]["rescore_status"].items() if not k.startswith("proviso-")}
@@ -336,6 +338,10 @@ def new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_universe=N
                         "check": {sc: checks[sc] for sc in scens},
                         "secs": round(sum(res[sc][n]["secs"] for sc in scens for n in NAMES), 1)}
         new["timing_unusable"] = TIMING_NOTE
+        if bench == "b3" and row["id"] in V.b3_map_commits():
+            new["map_rerecorded"] = ("the instance map was recorded again on 12-14/15: the stored v2.5.1 row was "
+                                     "selected with a map that no longer exists; compare v2.6.0 with rerun_off_entry "
+                                     "(every switch off, same map), not with the stored entry (user, 2026-12-18)")
         bad = sorted({res[sc][n]["entry"]["not_valid"] for sc in scens for n in NAMES
                       if "not_valid" in res[sc][n]["entry"]})
         if bad:   # (user, 2026-12-18) a row with a refused selection is marked not valid and counted nowhere
