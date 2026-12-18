@@ -15,6 +15,12 @@ the first 5.
   v26_explain.py pick              -> <PROVISO_WORK>/v26eval/explain/picks.json (from the records measured so far)
   v26_explain.py run [PROJECT]     -> <PROVISO_WORK>/v26eval/explain/<project>/<id12>-<sc>.json (the picks not yet
                                       explained, or whose Track C counts changed since)
+  v26_explain.py queue             -> the picks still to explain, one "PROJECT ID12 SC" line each: pairs picked for F3
+                                      or default first, then the rest (user, 2026-12-18)
+  v26_explain.py run-pair PROJECT ID12 SC -> that one pick only (lanes/v26_explain_pairs.sh runs each in a process and
+                                      unit of its own, so one pair's memory is never added to the next's)
+(user, 2026-12-18) The map is read with impact.load_map under F6 (the compact loader, which F6's gate row shows leaves
+every selection unchanged), for every configuration; equal_track_c still checks each selection against Track C's.
 The tree is the pair's (as Track C) in a tree of its own ("v26x"), with cold import-time caches; the plain map is
 used for every configuration (F6 changes only how the map is read, and Track C checks it selects the same).
 Run from the v26 worktree (~/devmap-v26/research/v2), as v26_eval.py."""
@@ -100,19 +106,43 @@ def _account(I, tree, cov, sel, why):
     return out
 
 
-def run(only=None):
-    import abl251 as A
-    import b1
-    import pipeline as PL
-    from dc_engine import impact as I
+def _want(only=None, pair=None):
     doc = V.jl(os.path.join(out_dir(), "picks.json"))
     if not doc:
         sys.exit("v26_explain: no picks.json (run `pick` first)")
     want = collections.defaultdict(lambda: collections.defaultdict(set))   # project -> (id, sc) -> configs
     for c, ps in doc["picks"].items():
         for p in ps:
-            if only in (None, p["project"]):
+            if only in (None, p["project"]) and (pair is None or (p["id"][:12], p["scenario"]) == pair):
                 want[p["project"]][(p["id"], p["scenario"])].add(c)
+    return want
+
+
+def _done(name, c_id, sc, cfgs):
+    f = os.path.join(out_dir(), name, f"{c_id[:12]}-{sc}.json")
+    recs = (V.jl(os.path.join(V.work_out(), "b1", name, f"{c_id[:12]}.json")) or {}).get(sc) or {}
+    old = V.jl(f) or {}
+    return all(k in old.get("configs", {}) and old["configs"][k].get("track_c_n_raw") == (recs.get(k) or {}).get("n_raw")
+               for k in ["off"] + sorted(cfgs))
+
+
+def queue():
+    """The picks not yet explained: pairs picked for F3 or default first, then the others; by project, id, scenario."""
+    want = _want()
+    todo = [(name, c_id, sc, cfgs) for name in want for (c_id, sc), cfgs in want[name].items()
+            if not _done(name, c_id, sc, cfgs)]
+    for name, c_id, sc, cfgs in sorted(todo, key=lambda t: (not (t[3] & {"F3", "default"}), t[0], t[1], t[2])):
+        print(name, c_id[:12], sc)
+
+
+def run(only=None, pair=None):
+    import abl251 as A
+    import b1
+    import pipeline as PL
+    from dc_engine import impact as I
+    want = _want(only, pair)
+    if pair is not None and not want:
+        sys.exit(f"v26_explain: {only} {pair} is not a pick")
     for name in sorted(want):
         b1.use(name)
         PL.PY = V.b1_python(name)
@@ -142,7 +172,9 @@ def run(only=None):
             res = {"project": name, "id": c_id, "parent": p, "scenario": sc, "map": os.path.relpath(mp, PL.BASE_WORK),
                    "map_kind": kind, "python": PL.PY, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                    "configs": {}, **V.src_state()}
-            cov = PL.jload(mp)
+            with V.fixes(dict(V.CONFIGS)["F6"]):   # the compact loader (user, 2026-12-18)
+                cov = I.load_map(mp)
+            res["map_loader"] = "impact.load_map under F6 (compact)"
             raws = {}
             for name_c in need:
                 fx = dict(V.CONFIGS)[name_c]
@@ -192,6 +224,10 @@ def main():
         pick()
     elif a[:1] == ["run"]:
         run(a[1] if len(a) > 1 else None)
+    elif a[:1] == ["queue"]:
+        queue()
+    elif a[:1] == ["run-pair"] and len(a) == 4:
+        run(a[1], (a[2][:12], a[3]))
     else:
         sys.exit(__doc__)
 
