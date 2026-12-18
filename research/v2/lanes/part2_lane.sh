@@ -11,7 +11,7 @@
 set -u
 W=$HOME/proviso-work/v2; OV=$W/overnight; DEV=$HOME/proviso-dev; RES=$DEV/research/v2/results
 WT=$HOME/devmap-v251-6de5486; NB=$W/nrbench-venvs; SQ=$HOME/proviso-work/venv/bin/python
-L=$HOME/proviso-logs/part2.log; A=$OV/nightwatch.alerts
+L=$HOME/proviso-logs/part2.log; A=$HOME/proviso-logs/nightwatch.alerts
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 log() { echo "$(date -u +%FT%TZ) part2_lane: $*" >> $L; }
 say() { echo "$(date -u +%FT%TZ) PART 2: $*" >> $A; log "$*"; }
