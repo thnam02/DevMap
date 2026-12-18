@@ -107212,80 +107212,6 @@
 {
 "bench": "B1b",
 "project": "sympy__sympy",
-"id": "sympy__sympy-20428",
-"class": "function body only",
-"kinds": [],
-"files": {
-"sympy/polys/domains/expressiondomain.py": {
-"status": "modified",
-"import_time": false,
-"body_changed": [
-"ExpressionDomain.Expression.__bool__#0"
-],
-"body_lines": [
-122
-],
-"kinds": [],
-"removed": [],
-"added": [],
-"changed_names": [],
-"removed_args": []
-}
-},
-"removed": [],
-"removed_args": [],
-"changed_names": [],
-"sc": {
-"R": {
-"failing": [
-"sympy/polys/tests/test_polytools.py::test_issue_20427"
-],
-"tools": {
-"proviso": {
-"ran": true,
-"missed": [],
-"share": 0.2548,
-"as_a": false,
-"import_state_changed": 0
-},
-"traditional": {
-"ran": true,
-"missed": [],
-"share": 0.2534,
-"as_a": false
-},
-"testmon": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-},
-"namerts": {
-"ran": true,
-"missed": [],
-"share": 1.0,
-"as_a": false
-},
-"ekstap": {
-"ran": true,
-"missed": [],
-"share": 1.0,
-"as_a": false
-},
-"tdad": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-}
-},
-"vsrc": "own v2.5.1"
-}
-}
-},
-{
-"bench": "B1b",
-"project": "sympy__sympy",
 "id": "sympy__sympy-21208",
 "class": "function body only",
 "kinds": [],
@@ -107576,6 +107502,86 @@
 "ran": true,
 "missed": [],
 "share": 0.5328,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": false,
+"missed": null,
+"share": null,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1b",
+"project": "sympy__sympy",
+"id": "sympy__sympy-23117",
+"class": "function body only",
+"kinds": [],
+"files": {
+"sympy/tensor/array/ndim_array.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"NDimArray._check_index_for_getitem#0",
+"NDimArray._parse_index#0",
+"NDimArray._scan_iterable_shape#0"
+],
+"body_lines": [
+146,
+193,
+194,
+573
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"R": {
+"failing": [
+"sympy/tensor/array/tests/test_ndim_array.py::test_issue_17851",
+"sympy/tensor/array/tests/test_ndim_array.py::test_issue_and_18715"
+],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.0154,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 0.0066,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.005,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 0.0233,
 "as_a": false
 },
 "ekstap": {
@@ -111833,86 +111839,6 @@
 {
 "bench": "B1b",
 "project": "sympy__sympy",
-"id": "sympy__sympy-23117",
-"class": "function body only",
-"kinds": [],
-"files": {
-"sympy/tensor/array/ndim_array.py": {
-"status": "modified",
-"import_time": false,
-"body_changed": [
-"NDimArray._check_index_for_getitem#0",
-"NDimArray._parse_index#0",
-"NDimArray._scan_iterable_shape#0"
-],
-"body_lines": [
-146,
-193,
-194,
-573
-],
-"kinds": [],
-"removed": [],
-"added": [],
-"changed_names": [],
-"removed_args": []
-}
-},
-"removed": [],
-"removed_args": [],
-"changed_names": [],
-"sc": {
-"R": {
-"failing": [
-"sympy/tensor/array/tests/test_ndim_array.py::test_issue_17851",
-"sympy/tensor/array/tests/test_ndim_array.py::test_issue_and_18715"
-],
-"tools": {
-"proviso": {
-"ran": true,
-"missed": [],
-"share": 0.0169,
-"as_a": false,
-"import_state_changed": 0
-},
-"traditional": {
-"ran": true,
-"missed": [],
-"share": 0.007,
-"as_a": false
-},
-"testmon": {
-"ran": true,
-"missed": [],
-"share": 0.0053,
-"as_a": false
-},
-"namerts": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-},
-"ekstap": {
-"ran": true,
-"missed": [],
-"share": 1.0,
-"as_a": false
-},
-"tdad": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-}
-},
-"vsrc": "own v2.5.1"
-}
-}
-},
-{
-"bench": "B1b",
-"project": "sympy__sympy",
 "id": "sympy__sympy-23191",
 "class": "function body only",
 "kinds": [],
@@ -112537,6 +112463,80 @@
 "ran": true,
 "missed": [],
 "share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": false,
+"missed": null,
+"share": null,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1b",
+"project": "sympy__sympy",
+"id": "sympy__sympy-24152",
+"class": "function body only",
+"kinds": [],
+"files": {
+"sympy/physics/quantum/tensorproduct.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"TensorProduct._eval_expand_tensorproduct#0"
+],
+"body_lines": [
+241
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"R": {
+"failing": [
+"sympy/physics/quantum/tests/test_tensorproduct.py::test_tensor_product_expand"
+],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.0105,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 0.002,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.0006,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 0.0057,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 0.0686,
 "as_a": false
 },
 "tdad": {
@@ -116212,80 +116212,6 @@
 {
 "bench": "B1b",
 "project": "sympy__sympy",
-"id": "sympy__sympy-24152",
-"class": "function body only",
-"kinds": [],
-"files": {
-"sympy/physics/quantum/tensorproduct.py": {
-"status": "modified",
-"import_time": false,
-"body_changed": [
-"TensorProduct._eval_expand_tensorproduct#0"
-],
-"body_lines": [
-241
-],
-"kinds": [],
-"removed": [],
-"added": [],
-"changed_names": [],
-"removed_args": []
-}
-},
-"removed": [],
-"removed_args": [],
-"changed_names": [],
-"sc": {
-"R": {
-"failing": [
-"sympy/physics/quantum/tests/test_tensorproduct.py::test_tensor_product_expand"
-],
-"tools": {
-"proviso": {
-"ran": true,
-"missed": [],
-"share": 0.0099,
-"as_a": false,
-"import_state_changed": 0
-},
-"traditional": {
-"ran": true,
-"missed": [],
-"share": 0.0018,
-"as_a": false
-},
-"testmon": {
-"ran": true,
-"missed": [],
-"share": 0.0005,
-"as_a": false
-},
-"namerts": {
-"ran": true,
-"missed": [],
-"share": 0.0054,
-"as_a": false
-},
-"ekstap": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-},
-"tdad": {
-"ran": false,
-"missed": null,
-"share": null,
-"as_a": false
-}
-},
-"vsrc": "own v2.5.1"
-}
-}
-},
-{
-"bench": "B1b",
-"project": "sympy__sympy",
 "id": "sympy__sympy-24661",
 "class": "import-time only",
 "kinds": [
@@ -116424,6 +116350,80 @@
 "sympy/testing/tests/test_code_quality.py::test_files"
 ],
 "share": 0.0,
+"as_a": false
+},
+"ekstap": {
+"ran": true,
+"missed": [],
+"share": 1.0,
+"as_a": false
+},
+"tdad": {
+"ran": false,
+"missed": null,
+"share": null,
+"as_a": false
+}
+},
+"vsrc": "own v2.5.1"
+}
+}
+},
+{
+"bench": "B1b",
+"project": "sympy__sympy",
+"id": "sympy__sympy-20428",
+"class": "function body only",
+"kinds": [],
+"files": {
+"sympy/polys/domains/expressiondomain.py": {
+"status": "modified",
+"import_time": false,
+"body_changed": [
+"ExpressionDomain.Expression.__bool__#0"
+],
+"body_lines": [
+122
+],
+"kinds": [],
+"removed": [],
+"added": [],
+"changed_names": [],
+"removed_args": []
+}
+},
+"removed": [],
+"removed_args": [],
+"changed_names": [],
+"sc": {
+"R": {
+"failing": [
+"sympy/polys/tests/test_polytools.py::test_issue_20427"
+],
+"tools": {
+"proviso": {
+"ran": true,
+"missed": [],
+"share": 0.2639,
+"as_a": false,
+"import_state_changed": 0
+},
+"traditional": {
+"ran": true,
+"missed": [],
+"share": 0.2623,
+"as_a": false
+},
+"testmon": {
+"ran": true,
+"missed": [],
+"share": 0.2601,
+"as_a": false
+},
+"namerts": {
+"ran": true,
+"missed": [],
+"share": 1.0,
 "as_a": false
 },
 "ekstap": {
