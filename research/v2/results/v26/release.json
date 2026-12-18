@@ -1,0 +1,23 @@
+{
+ "tag": "proviso-v2.6.0",
+ "version": "2.6.0",
+ "commit": "a7ebd14b881154271d9bde0a1645a4664badcaa8",
+ "default_set": [
+  "F1",
+  "F3",
+  "F5",
+  "F6"
+ ],
+ "env": {
+  "check": {
+   "PROVISO_FIX": ""
+  },
+  "v2.6.0": {
+   "PROVISO_FIX": null
+  },
+  "v2.6.0+order": {
+   "PROVISO_FIX": "default,F2"
+  }
+ },
+ "written": "2026-12-18T15:52:36Z"
+}
