@@ -418,13 +418,18 @@ def write(preliminary=False, without=()):
                       "median_before": statistics.median(tb), "median_after": statistics.median(ta), "per_project": per}
         table[c] = row
     gate["table"] = table
-    L += ["## Gate table", "",
+    _ncb3 = [r for r in data.get("b3", []) if r[1] in set(V.b3_map_commits())]
+    _flag = ([f"‡ B3 includes {len(_ncb3)} rows on an instance map recorded again on 12-14/15 (the stored v2.5.1 row's own "
+              "map no longer exists): each configuration is compared with off on the same re-recorded map, so they stay "
+              "in the B3 cost and benefit figures; they are not comparable in the identity check (user, 2026-12-18).", ""]
+             if _ncb3 else [])
+    L += ["## Gate table", ""] + _flag + [
           "Time share: mean (median) share of test time per scenario row, off → configuration. pp: change of the mean.",
           "Ship rule: (a) no case made incomplete on any benchmark; (b) B1 mean change at most +3 pp alone (+5 pp for "
           "the default set). F6 is exempt from (b) and must leave every selection unchanged.", "",
           "Peak memory: the selection step's peak (cgroup memory.peak, MB), largest over the scenario rows where it was "
           "recorded (B1 dask, user 2026-12-17), off → configuration; see the memory section below.", "",
-          "| Row | What | B1 time share | B1b time share | B3 time share | Completed (B1 / B1b / B3) | Made incomplete "
+          "| Row | What | B1 time share | B1b time share | B3 time share" + (" ‡" if _ncb3 else "") + " | Completed (B1 / B1b / B3) | Made incomplete "
           "| Rule (a) | Rule (b) | Ship by the rule | Peak memory |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     mem = mem_stats(data)
     gate["memory"] = mem
@@ -518,11 +523,11 @@ def write(preliminary=False, without=()):
     if brk:
         L += ["", "## Cases made incomplete", ""] + [f"- {c}, {b}: {p} {i} {s}" for c, b, (p, i, s) in brk]
     # ---------------------------------------------------------------- benefit side (user, 2026-12-17)
-    L += ["", "## Benefit side: cases completed and made incomplete, per configuration", "",
+    L += ["", "## Benefit side: cases completed and made incomplete, per configuration", ""] + _flag + [
           "A case is incomplete when the visible rule finds a confirmed failure missed. Completed: incomplete with off, "
           "complete with the configuration. Made incomplete: complete with off, incomplete with the configuration. "
           "Over the parts measured so far.", "",
-          "| Configuration | B1 completed / made incomplete (incomplete with off) | B1b | B3 |", "|---|---|---|---|"]
+          "| Configuration | B1 completed / made incomplete (incomplete with off) | B1b | B3" + (" ‡" if _ncb3 else "") + " |", "|---|---|---|---|"]
     for c in FIX_ROWS:
         L.append(f"| {c} | " + " | ".join(
             (f"{v['completed']} / {v['made_incomplete']} ({v['incomplete_before']} of {v['rows']})"
