@@ -126,6 +126,7 @@ one() {
   [ "$env" = b1-nohttpx ] && py=$W/regen-envs/venv-nohttpx/bin/python
   for kv in "${COMMON[@]}" PROVISO_TAG=proviso-$src "${extra[@]}" "$@"; do envargs+=(-E "$kv"); done
   : > $out
+  local r0=$(cat $AUD/regen_rows.jsonl $AUD/regen_rescore.jsonl 2>/dev/null | wc -l)   # rows before the pair
   local LOCKC=(); [ $MAINMODE = 1 ] && LOCKC=(flock $OV/main_rerun.lock)
   "${LOCKC[@]}" systemd-run --user --wait --collect --quiet --unit=$unit "${UNITP[@]}" -p WorkingDirectory=$wd \
     -E PROVISO_WORK=$W -E HOME=$HOME -E PROVISO_WORKERS=1 \
@@ -137,6 +138,8 @@ one() {
   proj=$(echo "$line" | awk '{print $4}'); rid=$(echo "$line" | awk '{print $5}')
   if grep -q 'pending 0 pairs' $out; then status=empty
   elif [ $rc = 3 ] || grep -q 'REGEN STOP' $out; then status=stop
+  elif [ $rc = 0 ] && [ "$(cat $AUD/regen_rows.jsonl $AUD/regen_rescore.jsonl 2>/dev/null | wc -l)" -le "$r0" ]; then
+    status=failed; say "pair $proj $rid exited 0 but wrote no row (user, 2026-12-18: rows planned against written)"
   elif [ $rc = 0 ]; then status=ok
   elif journalctl --user -u $unit --since "@$t0" 2>/dev/null | grep -qi 'oom'; then status=oom
   else status=failed; fi
