@@ -1,6 +1,6 @@
 # Scoring: the original rule and the visible rule, every tool
 
-Written 2026-12-18 07:41Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
+Written 2026-12-18 13:21Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
 
 **(a) Original rule** (`rts.missed`): a failing test file (a file that fails to import or collect in the changed state) is caught when the tool's scored set, cut to the universe, holds a test of that file.
 
@@ -361,9 +361,9 @@ Total, B1 redo scenario F:
 | pytest-dev__pytest | TDAD | 7 | 5 / 22 | 5 / 22 | 5 / 22 |
 | sympy__sympy | ValueRTS (the row's version) | 25 | 0 / 0 | 0 / 0 | 0 / 0 |
 | sympy__sympy | traditional | 25 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sympy__sympy | testmon | 24 | 1 / 1 | 1 / 1 | 1 / 1 |
-| sympy__sympy | NameRTS | 24 | 4 / 4 | 4 / 4 | 4 / 4 |
-| sympy__sympy | EkstaP | 24 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sympy__sympy | testmon | 25 | 1 / 1 | 1 / 1 | 1 / 1 |
+| sympy__sympy | NameRTS | 25 | 4 / 4 | 4 / 4 | 4 / 4 |
+| sympy__sympy | EkstaP | 25 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 Total, B1b scenario R:
 
@@ -372,9 +372,9 @@ Total, B1b scenario R:
 | ValueRTS (the row's version) | 175 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
 | traditional | 175 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 173 | 9 / 12 | 3 / 3 | 3 / 3 |
-| NameRTS | 134 | 11 / 17 | 11 / 17 | 11 / 17 |
-| EkstaP | 174 | 4 / 6 | 4 / 6 | 4 / 6 |
+| testmon | 174 | 9 / 12 | 3 / 3 | 3 / 3 |
+| NameRTS | 135 | 11 / 17 | 11 / 17 | 11 / 17 |
+| EkstaP | 175 | 4 / 6 | 4 / 6 | 4 / 6 |
 | TDAD | 150 | 100 / 274 | 100 / 274 | 100 / 274 |
 
 ## B1b redo
