@@ -35,6 +35,10 @@ A step that ends in error or is killed is recorded and not retried; its case's v
   python part2_run.py run        the three workers (resumable: steps/finished.jsonl)
   python part2_run.py collect    rows, selections and phases into results/audit/part2/, summary.json, PART2.md
   python part2_run.py status
+  PART2_HOME=<throwaway dir> python part2_run.py smoke BENCH ID
+                                 (user, 2026-12-18) one case NOT in the sample through every step, on the side slice
+                                 (2G, CPU 5, idle; one recording process), in a throwaway folder (work, results, roots,
+                                 collect and the phases report all under PART2_HOME); its output is discarded
 Log ~/proviso-logs/part2.log; alerts "PART 2:" in overnight/nightwatch.alerts."""
 from __future__ import annotations
 
@@ -52,7 +56,8 @@ RES = os.path.join(HERE, "results")
 DEV = os.path.abspath(os.path.join(HERE, "..", ".."))
 W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 OV = os.path.join(W, "overnight")
-P2 = os.path.join(W, "part2")
+P2 = os.environ.get("PART2_HOME") or os.path.join(W, "part2")
+SMOKE = False
 P2W = os.path.join(P2, "work")
 RP = os.path.join(P2, "results")
 ROOT = {"v2.5.1": os.path.join(P2, "root-v251"), "v2.6.0": os.path.join(P2, "root-v260"),
@@ -83,9 +88,10 @@ B1_IDS_NEW = """    done = rows()
         if c in done:
             continue
 """
-OUTD = os.path.join(RES, "audit", "part2")
+OUTD = os.path.join(P2, "collect") if os.environ.get("PART2_HOME") else os.path.join(RES, "audit", "part2")
+STATS_RES = os.path.join(P2, "statsroot") if os.environ.get("PART2_HOME") else RES   # phases.py writes <this>/stats
 STEPS = os.path.join(P2, "steps")
-LOG = os.path.expanduser("~/proviso-logs/part2.log")
+LOG = os.path.join(P2, "part2.log") if os.environ.get("PART2_HOME") else os.path.expanduser("~/proviso-logs/part2.log")
 VENV = os.path.expanduser("~/proviso-work/venv/bin/python")
 VENV26 = os.path.expanduser("~/proviso-work/venv-v26/bin/python")
 NOT_IN_HISTORY = "which is not in the current history"
@@ -116,6 +122,9 @@ def log(*a):
 
 
 def alert(msg):
+    if os.environ.get("PART2_HOME"):   # a throwaway run alerts nobody
+        log("(no alert: PART2_HOME)", msg)
+        return
     with open(os.path.join(OV, "nightwatch.alerts"), "a") as fh:
         fh.write(f"{now()} PART 2: {msg}\n")
     log("ALERT", msg)
@@ -312,9 +321,15 @@ def finished():
 
 def run_step(c, v, slot):
     props, env, argv, wd = step_cmd(c, v, slot)
-    unit = f"p2-{slot}"
+    unit = f"p2smoke-{slot}" if SMOKE else f"p2-{slot}"
+    slice_ = "--slice=app.slice"
+    if SMOKE:   # side slice as Track C and Track E's side queue; one recording process
+        slice_ = "--slice=app-side.slice"
+        props = ["-p", "MemoryMax=2G", "-p", "AllowedCPUs=5", "-p", "Nice=19", "-p", "CPUSchedulingPolicy=idle",
+                 "-p", "IOSchedulingClass=idle", "-p", "LimitNOFILE=65536"]
+        env["PROVISO_WORKERS"] = "1"
     subprocess.run(["systemctl", "--user", "reset-failed", unit], capture_output=True)
-    cmd = (["systemd-run", "--user", "--wait", "--collect", f"--unit={unit}", "--slice=app.slice", "-p", "MemorySwapMax=0",
+    cmd = (["systemd-run", "--user", "--wait", "--collect", f"--unit={unit}", slice_, "-p", "MemorySwapMax=0",
             *props, "-p", f"StandardOutput=append:{LOG}.{slot}", "-p", f"StandardError=append:{LOG}.{slot}",
             "-p", f"WorkingDirectory={wd}"] + [x for k, val in env.items() for x in ("-E", f"{k}={val}")] + argv)
     t0 = time.time()
@@ -489,7 +504,7 @@ def collect():
     subprocess.run([sys.executable, os.path.join(HERE, "phases.py"), "part2",
                     os.path.join(RP, "b1", "*", "rows.w*.jsonl"), os.path.join(RP, "heldout", "b1", "*", "rows.w*.jsonl"),
                     os.path.join(RP, "b1b", "rows.w*.jsonl"), os.path.join(RP, "b3", "rows.w*.jsonl")],
-                   env={**os.environ, "PROVISO_WORK": P2W, "RESCORE_RESULTS": RES})
+                   env={**os.environ, "PROVISO_WORK": P2W, "RESCORE_RESULTS": STATS_RES})
     print("\n".join(L))
 
 
@@ -502,6 +517,30 @@ def status():
     print("failed:", [(x["bench"], x["id"], x["step"], x["result"]) for x in done.values() if x["rc"] or x["killed"]])
 
 
+def smoke(bench, cid):
+    global SMOKE
+    if not os.environ.get("PART2_HOME"):
+        sys.exit("smoke: set PART2_HOME to a throwaway folder")
+    if any(c["bench"] == bench and c["id"] == cid for c in cases()):
+        sys.exit("smoke: that case is in the Part 2 sample; take one outside it")
+    SMOKE = True
+    os.makedirs(os.path.join(STATS_RES, "stats"), exist_ok=True)
+    setup()
+    proj = cid.split("/")[0] if bench in ("B1", "B1-H") else cid.split("::")[0].rsplit("-", 1)[0]
+    c = {"bench": bench, "id": cid, "proj": proj, "commit": cid.split("/")[1] if "/" in cid else None, "repo": proj,
+         "key": proj, "est_s": 0, "sympy": False}
+    r = run_step(c, "v2.5.1", 9)
+    if not (r["rc"] or r["killed"]):
+        run_step(c, "v2.6.0", 9)
+    collect()   # the 76 cases have no rows here; this runs the collect code on the throwaway folder
+    rr = _rows().get((bench, cid), {})
+    for sc in _scs(bench):
+        for v in ("v2.5.1", "v2.6.0"):
+            e = _entry(rr.get(v), sc, "proviso")
+            print(f"smoke {sc} {v}:", None if e is None else {k: e.get(k) for k in ("selected", "missed", "full", "not_valid")})
+    print("smoke steps:", [x for x in finished().values()])
+
+
 def plan():
     cs = cases()
     for c in cs:
@@ -511,5 +550,8 @@ def plan():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"setup": setup, "plan": plan, "run": run, "collect": collect, "status": status}.get(a[0] if a else "",
-                                                                                      lambda: sys.exit(__doc__))()
+    if a[:1] == ["smoke"] and len(a) == 3:
+        smoke(a[1], a[2])
+    else:
+        {"setup": setup, "plan": plan, "run": run, "collect": collect, "status": status}.get(a[0] if a else "",
+                                                                                          lambda: sys.exit(__doc__))()
