@@ -1,5 +1,5 @@
 {
- "written": "2026-12-18T09:45:29Z",
+ "written": "2026-12-18T13:15:06Z",
  "preliminary": false,
  "coverage": {
   "b1": {
@@ -74,7 +74,7 @@
     7
    ],
    "sympy__sympy": [
-    22,
+    25,
     25
    ]
   },
@@ -226,9 +226,9 @@
   },
   "b1b": {
    "identity": {
-    "rows": 181,
-    "raw_equal": 163,
-    "missed_visible_equal": 181,
+    "rows": 184,
+    "raw_equal": 166,
+    "missed_visible_equal": 184,
     "raw_differs": [
      [
       "pylint-dev__pylint",
@@ -322,7 +322,7 @@
      ]
     ],
     "missed_visible_differs": [],
-    "equal_after_rename": 180,
+    "equal_after_rename": 183,
     "renamed_equal": [
      [
       "pylint-dev__pylint",
@@ -497,18 +497,8 @@
    }
   }
  },
- "marked": "near-final: B1b sympy 22 of 25, three instances pending their rerun",
- "near_final": {
-  "sympy__sympy": {
-   "measured": 22,
-   "counted": 25,
-   "pending": [
-    "sympy__sympy-20428",
-    "sympy__sympy-23117",
-    "sympy__sympy-24152"
-   ]
-  }
- },
+ "marked": "",
+ "near_final": {},
  "src_commits": {
   "b1 dask": {
    "72496f9be0": 100
@@ -562,7 +552,7 @@
    "72496f9be0": 85
   },
   "b1b sympy__sympy": {
-   "72496f9be0": 22
+   "72496f9be0": 25
   },
   "b3 mwaskom__seaborn": {
    "72496f9be0": 1
@@ -697,17 +687,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
-    "same_selection": 170,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.44339337016574587,
-    "median_before": 0.294,
-    "median_after": 0.294,
+    "same_selection": 173,
+    "mean_before": 0.4380125,
+    "mean_after": 0.43773913043478263,
+    "median_before": 0.28245,
+    "median_after": 0.28245,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -750,9 +740,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.15869090909090908,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.15123999999999999,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -941,17 +931,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
-    "same_selection": 180,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.4436718232044199,
-    "median_before": 0.294,
-    "median_after": 0.294,
+    "same_selection": 183,
+    "mean_before": 0.4380125,
+    "mean_after": 0.43801304347826087,
+    "median_before": 0.28245,
+    "median_after": 0.28245,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -994,9 +984,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.15869090909090908,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.15123999999999999,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -1185,17 +1175,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
-    "same_selection": 181,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.44367127071823204,
-    "median_before": 0.294,
-    "median_after": 0.294,
+    "same_selection": 184,
+    "mean_before": 0.4380125,
+    "mean_after": 0.4380125,
+    "median_before": 0.28245,
+    "median_after": 0.28245,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -1238,9 +1228,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.15869090909090908,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.15123999999999999,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -1429,17 +1419,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
-    "same_selection": 181,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.44367127071823204,
-    "median_before": 0.294,
-    "median_after": 0.294,
+    "same_selection": 184,
+    "mean_before": 0.4380125,
+    "mean_after": 0.4380125,
+    "median_before": 0.28245,
+    "median_after": 0.28245,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -1482,9 +1472,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.15869090909090908,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.15123999999999999,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -1673,17 +1663,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
-    "same_selection": 169,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.4433939226519337,
-    "median_before": 0.294,
-    "median_after": 0.294,
+    "same_selection": 172,
+    "mean_before": 0.4380125,
+    "mean_after": 0.43773967391304347,
+    "median_before": 0.28245,
+    "median_after": 0.28245,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -1726,9 +1716,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.15869090909090908,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.15123999999999999,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -1917,17 +1907,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
     "same_selection": 42,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.5434812154696133,
-    "median_before": 0.294,
-    "median_after": 0.5778,
+    "mean_before": 0.4380125,
+    "mean_after": 0.5382961956521739,
+    "median_before": 0.28245,
+    "median_after": 0.57605,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -1970,9 +1960,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.22463636363636363,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.224736,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -2257,17 +2247,17 @@
     }
    },
    "b1b": {
-    "rows": 181,
+    "rows": 184,
     "incomplete_before": 0,
     "completed": 0,
     "made_incomplete": 0,
     "made_incomplete_cases": [],
     "completed_cases": [],
     "same_selection": 31,
-    "mean_before": 0.44367127071823204,
-    "mean_after": 0.5432524861878453,
-    "median_before": 0.294,
-    "median_after": 0.5778,
+    "mean_before": 0.4380125,
+    "mean_after": 0.5380711956521739,
+    "median_before": 0.28245,
+    "median_after": 0.57605,
     "per_project": {
      "mwaskom__seaborn": {
       "rows": 9,
@@ -2310,9 +2300,9 @@
       "incomplete_before": 0
      },
      "sympy__sympy": {
-      "rows": 22,
-      "before": 0.15869090909090908,
-      "after": 0.22463636363636363,
+      "rows": 25,
+      "before": 0.15123999999999999,
+      "after": 0.224736,
       "completed": 0,
       "made_incomplete": 0,
       "incomplete_before": 0
@@ -2552,12 +2542,6 @@
  },
  "unit_peaks": [
   {
-   "unit": "v26eval-select-b1-sphinx",
-   "at": "2026-12-17 03:05:13",
-   "peak_mb": 2048.0,
-   "oom": false
-  },
-  {
    "unit": "v26eval-select-b1-xarray",
    "at": "2026-12-17 05:45:05",
    "peak_mb": 2048.0,
@@ -2718,6 +2702,18 @@
    "at": "2026-12-18 09:45:21",
    "peak_mb": 6144.0,
    "oom": true
+  },
+  {
+   "unit": "v26c-write",
+   "at": "2026-12-18 09:45:30",
+   "peak_mb": 1433.6,
+   "oom": false
+  },
+  {
+   "unit": "v26c-b1b-sympy-final",
+   "at": "2026-12-18 13:15:01",
+   "peak_mb": 1843.2,
+   "oom": false
   }
  ],
  "f2_left": [
