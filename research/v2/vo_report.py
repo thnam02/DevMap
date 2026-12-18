@@ -305,8 +305,9 @@ def main():
           "redo row, the inclusion rule not applied.", ""]
     if fz:
         L += [f"**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): {', '.join(fz)} ran through the freeze; a "
-              "tool of each hit its time limit inside it, so each is run again after B1b ends, both rows kept. Their "
-              "selections are counted as stored; their timings are in no time figure (median % time, end-to-end).", ""]
+              "tool of each hit its time limit inside it: **pending their rerun** (after B1b, both rows kept; user, "
+              "2026-12-18). Until it lands their selections are counted as stored (rule of 2026-12-17) and their "
+              "timings are in no time figure (median % time, end-to-end).", ""]
     L += section("B1b (all repositories)", stored, new, ("R",), key="b1b")
     allm += [("b1b", *m) for m in _misses(new, ("R",), lambda r, t: "proviso")]
     if native:
