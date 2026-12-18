@@ -99,6 +99,22 @@ def _rid(b, p, i, s):
     return f"{p} {i[:10]} {s}" if b == "b1" else f"{i}"
 
 
+# (user, 2026-12-18) identity rows that differ for a cause found and recorded (closed by the user): listed as
+# explained, counted as matched; the scored result is the same in each
+IDENTITY_EXPLAINED = {
+    ("b1b", "pylint-dev__pylint-4492"):
+        "explained (closed 2026-12-18): the stored v2.5.1 redo renamed the map's tree-path fixture keys but not the "
+        "references inside 8 test_crash/test_package entries, which moved the 90% early full-suite shortcut's figure "
+        "from 90.356% to 89.740%, so the stored row went past the shortcut (all 1,364 tests listed) where Track C's off "
+        "run falls back to the full suite; v2.5.1 and v2.6 code agree with each other (2 cold + 1 warm runs each, "
+        "results/v26/identity_pylint_b1b-4492_*.json, identity_pylint_b1b-4492_share.txt); the scored result is the same",
+}
+
+
+def _explained(b, i):
+    return IDENTITY_EXPLAINED.get((b, i))
+
+
 def renamed_equal(b, r):
     """True when the row's off selection equals the stored v2.5.1 one after the path rename; else a short reason."""
     p, i, sc, recs, x = r
@@ -298,7 +314,8 @@ def write(preliminary=False, without=()):
         for r in rows:
             if not ((r[3].get("off") or {}).get("check") or {}).get("raw_equal"):
                 ren[(r[0], r[1], r[2])] = renamed_equal(b, r)
-        unexpl = [k for k, v in ren.items() if v is not True]
+        expl = {k: _explained(b, k[1]) for k, v in ren.items() if v is not True and _explained(b, k[1])}
+        unexpl = [k for k, v in ren.items() if v is not True and k not in expl]
         for r in rows:
             heads[(r[4].get("src_head"), r[4].get("src_dirty"))] += 1
         gate["benches"].setdefault(b, {})["identity"] = {"rows": len(rows), "raw_equal": sum(1 for c in chk if c.get(
@@ -306,9 +323,10 @@ def write(preliminary=False, without=()):
             "raw_differs": bad[:50], "missed_visible_differs": mvbad[:50],
             "equal_after_rename": sum(1 for c in chk if c.get("raw_equal")) + sum(1 for v in ren.values() if v is True),
             "renamed_equal": [k for k, v in ren.items() if v is True][:50],
-            "differs_after_rename": [list(k) + [ren[k]] for k in unexpl][:50]}
+            "differs_after_rename": [list(k) + [ren[k]] for k in unexpl][:50],
+            "explained": [list(k) + [ren[k], c] for k, c in expl.items()]}
         g = gate["benches"][b]["identity"]
-        allm = g["rows"] > 0 and g["equal_after_rename"] == g["rows"] and g["missed_visible_equal"] == g["rows"]
+        allm = g["rows"] > 0 and g["equal_after_rename"] + len(expl) == g["rows"] and g["missed_visible_equal"] == g["rows"]
         g["all_matched"] = allm
         g["all_matched_before_rename"] = g["rows"] > 0 and g["raw_equal"] == g["rows"] and \
             g["missed_visible_equal"] == g["rows"]
@@ -317,8 +335,10 @@ def write(preliminary=False, without=()):
                  + ("yes" if allm else ("no rows yet" if not g["rows"] else "**no**")) + " |")
         if g["renamed_equal"]:
             id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} equal only after the path rename "
-                           f"({len(ren) - len(unexpl)}): " + ", ".join(_rid(b, p, i, s) for p, i, s in g["renamed_equal"][:12])
-                           + (" ..." if len(ren) - len(unexpl) > 12 else ""))
+                           f"({len(ren) - len(unexpl) - len(expl)}): " + ", ".join(_rid(b, p, i, s) for p, i, s in g["renamed_equal"][:12])
+                           + (" ..." if len(ren) - len(unexpl) - len(expl) > 12 else ""))
+        for (p, i, s), c in expl.items():
+            id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} {_rid(b, p, i, s)} ({ren[(p, i, s)]}): {c}")
         if unexpl:
             id_rows.append(f"- **{dict(b1='B1', b1b='B1b', b3='B3')[b]} differs after the path rename ({len(unexpl)}; "
                            "stop rule):** " + ", ".join(f"{_rid(b, p, i, s)} ({ren[(p, i, s)]})" for p, i, s in unexpl[:10]))
