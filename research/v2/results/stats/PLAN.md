@@ -322,3 +322,82 @@ Labels mapped to the named causes:
 - share in the import-time subset = net(import-time) / net(import-time + rest).
 Undecided cases are left out and their discordant counts given beside. Where the total net is zero or negative, or the
 two subsets' nets have opposite signs (a share outside 0–100%), no share is given: the counts are reported instead.
+
+## 6. Exploratory X5 to X9 (user, 2026-12-18): exploratory, decided after the main results were seen
+
+**Exploratory, decided after the main results were seen.** Fixed here and committed before any number is computed.
+Outside every Holm family; raw p-values only, no correction.
+- Stored data only: no tool or test is run.
+- Side slice: CPU 5, SCHED_IDLE, nice 19, idle IO, MemoryMax 2G. It gives way to any fix-round job: it starts only with MemAvailable ≥ 8 GB and never while a main-slice fix-round unit is starting.
+- Script `research/v2/stats_x59.py`, committed after this section and before any number. Data: `results/stats/explore_x59.json`.
+- Text goes in STATS.md between `<!-- X5-X9 -->` and `<!-- /X5-X9 -->`, after X4.
+- Held-out is reported like the rest; nothing about the tool is chosen because of it.
+
+**Cases and tools, common to every part.**
+- Rows: the v2.5.1 rows as `stats_ab.load` reads them (section 2):
+  - B1 scenario S, every pair (608), and its breaking pairs (S has a failing test);
+  - B1b scenario R, the instances counted by the inclusion rule. The three disk-freeze sympy instances follow the rule of 2026-12-17: a timed-out tool's entry is not counted, the others are, and their timings are in no time figure;
+  - B3 counted cases, scenario A;
+  - held-out scenario S, every pair (300), and its breaking pairs.
+- Tools: ValueRTS (`proviso`), testmon, NameRTS, EkstaP, the traditional rule and TDAD. A tool counts on a case where `stats_ab.value` gives it an entry, as in A1.
+- Failing tests: the benchmark's own reference set of newly failing tests (`failing` of the scenario), as the reports use. Tests already failing at the base are not in it.
+
+**X5. Detection (Part 1).**
+- On every breaking case of B1 (S), B1b, B3 and held-out, per tool:
+  - **detected** = at least one failing test is caught by the tool's selection, i.e. fewer missed than failing;
+  - **undetected** = none is caught;
+  - **complete** = none is missed (as A1).
+- Visible rule (`missed_visible`; an entry without it is scored by `missed`) is the main one; the original rule (`missed`) is beside it.
+- B3 uses its stored per-tool summary: `any_broken_selected` under the visible view (`b3._vis_view`) and under the original summary, and session-level cases as B3 scores them.
+- Counts with Wilson 95% intervals (section 2), per benchmark; B3 also per project.
+- McNemar's exact test, two-sided (section 2), on detection: ValueRTS against testmon and against NameRTS, on the cases where both count. Reported as n, both detect, ValueRTS only, the other only, neither, p. Done per benchmark, and for B3 per project.
+- Every case where ValueRTS detects nothing is listed (visible rule; original rule beside).
+
+**X6. Escalate-on-failure policy (Part 2).** The same policy for every tool: run the selection; if a selected test fails, run the rest of the suite.
+- A selected test fails = the tool detects the regression (X5, visible rule). Pre-existing failures at the base are left out, as in the failing set. The original rule's escalation count is given beside.
+- Per change:
+  - escalated: share = 100% of the suite's test time;
+  - not escalated: share = the tool's stored `time_share`.
+  - Outcome: complete when detected (by construction), undetected otherwise.
+- End-to-end beside, where `end_to_end.ratio` gives one (ValueRTS cold incl. base, as A2 and X1; stored figures, to be replaced by Track F):
+  - escalated: (selection s + full-suite s) / full-suite s;
+  - otherwise the stored ratio.
+  - Selection time is unchanged.
+- B1 scenario S (608 pairs) and held-out S (300): mean and median share under the policy beside the plain figures, per tool, overall and per project, and the number of changes that escalate.
+- Wilcoxon signed-rank (section 2), ValueRTS against testmon and against NameRTS, on policy shares paired by change, separately for B1 and held-out. Shown as in A2: median difference with the project-cluster bootstrap 95% interval, ValueRTS lower / equal / higher, raw p, rank-biserial, and the few-clusters note under 20 clusters.
+- B1b and B3 (every case breaking): only the detected and undetected counts, with the statement that the policy's cost is 100% for every detected case.
+
+**X7. Cost by suite size (Part 3).** B1 scenario S (608) and held-out S (300); the 18 projects.
+- **Groups, fixed first.** Each project's median stored full-suite time = median of `universe_s` over its S pairs, the plain run's test time of the universe. Redo rows use the stored row's plain run, as `end_to_end.ratio` does. Groups:
+  - under 60 s;
+  - 60 to 600 s;
+  - over 600 s.
+  Every project's time and group are listed before anything else is computed; the script writes them first.
+- Per group and per project, for ValueRTS, testmon, NameRTS, EkstaP and the traditional rule:
+  - median share of test time;
+  - median end-to-end share from `end_to_end.ratio` (stored figures, marked "to be replaced by Track F"; ValueRTS cold incl. base as X1);
+  - median seconds saved per change = full-suite s − (selection s + selected-test s), from the same ratio's parts;
+  - the share of changes where the saving is negative.
+  - The traditional rule has no selection time (0, marked †, as END_TO_END.md).
+- One table per project: median full-suite s, median ValueRTS selection s, median testmon selection s, median seconds saved by each.
+- Marks, as in X1 (the ratio's flags): selection times substituted from the gap run (median of its measured pairs, applied to every pair) or from TOOL_COST's main-slice run (one pair), counted per project; provisional rows counted.
+
+**X8. F2's cost split (Part 4).** Track C's records (`<work>/v26eval/b1`, `v26_eval.py`), B1 pair-scenarios S and F with both off and the configuration scored. A project still being measured is reported with its measured rows and marked partial.
+- For F2 and for default+F2, against off:
+  - extra share = configuration `time_share` − off `time_share`, per pair-scenario. Mean and median per project and over all.
+  - pair-scenarios where the selection changes at all (raw selection not equal to off's).
+- The ten pair-scenarios with the largest extra share, each with:
+  - tests added over off;
+  - the test files they are in;
+  - each file's size: the number of the pair's tests in that file, from the pair's map when it loads within the side slice's 2 GB. Otherwise the number of that file's tests in F2's own selection, a lower bound, marked.
+- Concentration: the share of the total extra cost that comes from the top 5 and top 10 pair-scenarios.
+  - total extra cost = the sum of extra shares over all pair-scenarios with a positive extra share;
+  - beside it, the same in seconds (extra share × the pair's `universe_s`).
+
+**X9. Payback, provisional (Part 5).** Every figure provisional; recomputed from Track F.
+- Per project, one-time recording time:
+  - ValueRTS: median `record_s` of its S rows (the map's recording). Where the v2.5.1 row holds no number (a redo on a v2.5 map), the stored row's `record_s`, marked "earlier recorder".
+  - testmon: median `testmon_record_s`.
+- Mean saving per change = mean seconds saved (X7, scenario S, the same rows).
+- Changes needed to pay the recording back = median recording s / mean saving per change. "Never" when the mean saving is zero or negative.
+- Timing notes as in X1: rows timed on the side slice or beside other work are counted as provisional.
