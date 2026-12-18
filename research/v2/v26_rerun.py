@@ -72,6 +72,7 @@ VERSION = "2.6.0"
 TOP = os.path.dirname(os.path.dirname(HERE))
 CONFS = [("v2.6.0", "rerun-v2.6.0"), ("v2.6.0+order", "rerun-v2.6.0-orderinfile")]
 NAMES = ["check"] + [c for c, _ in CONFS]
+NOT_IN_HISTORY = "which is not in the current history"   # impact.map_base's reason when the map's commit is not an ancestor
 REPRO = ("selected", "files", "time_share", "test_s", "skipped_exec", "skipped_func")
 TEST_OUT = os.environ.get("V26E_TEST_OUT")
 TIMING_NOTE = os.environ.get("V26E_TIMING_NOTE") or ("selection times measured on the side slice (nice 19, idle) "
@@ -205,10 +206,18 @@ def retree(cov, U, redo):
     import valuerts_only as VO
     from dc_engine import impact as I
     trees = [os.path.join(PL.WORK, "trees", f"vo{s}-v2.5.1") for s in ("", "-nr", "-ek", "-tdad")]
-    rt = VO._retree(set(U), trees)
-    if rt is None:
+    rt0 = VO._retree(set(U), trees)
+    if rt0 is None:
         return cov, []
-    hit = sorted({t for t in trees for n in I.tests_of(cov) if t in n})
+    # (user, 2026-12-18) the wider rename, as the counted rows were re-scored: any stored redo tree (trees/vo*, e.g. a
+    # map the v2.5 redo recorded in trees/vo-v2.5 and the v2.5.1 redo reused) also goes to the plain run's tree
+    up = {m.group(0) for n in U for m in VO.WTREE_RE.finditer(n)}.pop()
+    vo_rx = re.compile(re.escape(os.path.abspath(PL.BASE_WORK)) + r"/[^/\s\[\]]+/trees/vo[^/\s\[\]]*")
+
+    def rt(n):
+        n = rt0(n)
+        return vo_rx.sub(up, n) if "/trees/vo" in n else n
+    hit = sorted({m.group(0) for n in I.tests_of(cov) if "/trees/vo" in n for m in vo_rx.finditer(n)})
     return (VO._retree_map(cov, rt), hit) if hit else (cov, [])
 
 
@@ -262,6 +271,9 @@ def redo(tree, cov, ctx, caches, rel):
         if ctx.session:   # b3.session_visible: a session-level collection failure shows when anything is selected
             e["missed_visible"] = [] if e.get("selected") else list(e.get("missed") or [])
         keys = why.get("import_state_changed") or []
+        if NOT_IN_HISTORY in str(why.get("reason") or ""):
+            # (user, 2026-12-18) the map's commit is not in the tree's history: refused, not a full-suite selection
+            e = {"not_valid": f"refused: {why.get('reason')}"}
         out[name] = {"raw": raw, "entry": e, "secs": round(cold + warm, 2),
                      "warm_equal": (None if sel2 is None else sorted(sel2)) == raw,
                      "why": {**{k: why[k] for k in ("order_in_file", "dunders_untracked") if k in why},
@@ -324,6 +336,11 @@ def new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_universe=N
                         "check": {sc: checks[sc] for sc in scens},
                         "secs": round(sum(res[sc][n]["secs"] for sc in scens for n in NAMES), 1)}
         new["timing_unusable"] = TIMING_NOTE
+        bad = sorted({res[sc][n]["entry"]["not_valid"] for sc in scens for n in NAMES
+                      if "not_valid" in res[sc][n]["entry"]})
+        if bad:   # (user, 2026-12-18) a row with a refused selection is marked not valid and counted nowhere
+            new["status"] = "not valid"
+            new["not_valid"] = bad
         if TEST_OUT:
             new["test"] = True
         out[conf] = new
@@ -560,6 +577,9 @@ def rerun_b3(repo=None, ids=None):
         mp = os.path.join(PL.WORK, "b3", r["instance"], "covmap.json")
         tree = os.path.join(PL.WORK, "trees", TREE)
         fc = r["base_commit_tree"]
+        # (user, 2026-12-18, option a) a row whose instance map was re-recorded at a commit that differs from the
+        # stored base only in tool cache files: the tree at the map's own commit (results/audit/b3_mapcommit.json)
+        fc = V.b3_map_commits().get(r["id"], fc)
         try:
             got = RS._fetch_commit(tree, PL.REPOS[PL.REPO]["url"], fc)
             if not got:
