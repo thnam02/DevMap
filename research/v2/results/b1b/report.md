@@ -14,8 +14,6 @@ Universe (until every instance is redone): every repository's rows use "map" (te
 
 **sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests left out, of those collected, at the first instance of each version (results/b3/measure_sympy/noslow_check.json): 1.8 158 of 10,132; 1.9 182 of 10,540; 1.10 180 of 10,651; 1.11 181 of 10,820; 1.12 188 of 11,061; 1.13 193 of 11,165.
 
-**Disk freeze 2026-12-16** (results/disk_freeze_20261216.json): sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152 ran through the freeze; a tool of each hit its time limit inside it (that tool's entry is an error, left out of its numbers), so each is run again after B1b ends, both rows kept. Their other tools' selections are counted as stored; their timings are in no time figure (Median % time).
-
 ## mwaskom__seaborn: 9 bugs counted (12 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 9
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
@@ -232,13 +230,13 @@ Main table: the 25 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 24 / 25 | 0/24 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| namerts (provisional) | 24 / 25 | 4/24 | 4/33 | 4 / 4 | 4 / 4 | 4 / 4 | 8.9 | 2.4 |
-| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.6 |
+| ekstap (provisional) | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 25 / 25 | 4/25 | 4/35 | 4 / 4 | 4 / 4 | 4 / 4 | 9.0 | 2.3 |
+| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.5 |
 | run_all | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 0 / 25 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
-| testmon | 24 / 25 | 1/24 | 1/34 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.5 |
-| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 87.9 |
+| testmon | 25 / 25 | 1/25 | 1/35 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.2 |
+| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 26.2 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
@@ -248,13 +246,13 @@ Beside it: every instance that ran (25, included or not; the inclusion rule not 
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 24 / 25 | 0/24 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| namerts (provisional) | 24 / 25 | 4/24 | 4/33 | 4 / 4 | 4 / 4 | 4 / 4 | 8.9 | 2.4 |
-| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.6 |
+| ekstap (provisional) | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 25 / 25 | 4/25 | 4/35 | 4 / 4 | 4 / 4 | 4 / 4 | 9.0 | 2.3 |
+| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.5 |
 | run_all | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
 | tdad | 0 / 25 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
-| testmon | 24 / 25 | 1/24 | 1/34 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.5 |
-| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 87.9 |
+| testmon | 25 / 25 | 1/25 | 1/35 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.2 |
+| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 26.2 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
