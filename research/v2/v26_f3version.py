@@ -21,6 +21,10 @@ sys.path.insert(0, HERE)
 import v26_eval as V  # noqa: E402
 
 
+# (user, 2026-12-18) other module values that carry a version, counted beside __version__
+OTHER_VERSION = ("__git_revision__", "__version_info__", "__version_tuple__", "__display_version__")
+
+
 def git(tree, *a):
     return subprocess.run(["git", "-C", tree, *a], capture_output=True, text=True, errors="replace").stdout
 
@@ -61,6 +65,7 @@ def main():
             tree = next((t for t in glob.glob(os.path.join(PL.WORK, "trees", "*")) if os.path.isdir(os.path.join(t, ".git"))), None)
         pkg = PL.CFG.get("pkg") or name
         f3_pairs, git_pairs, n = [], [], 0
+        other = {}   # (2026-12-18) other version values F3 compares as changed: name -> pairs
         for f in recs:
             x = V.jl(f) or {}
             c = x.get("id")
@@ -70,6 +75,10 @@ def main():
             keys = {k for sc in ("S", "F") for k in (((x.get(sc) or {}).get("F3") or {}).get("dunder_keys") or [])}
             if any(k.endswith(":__version__") for k in keys):
                 f3_pairs.append(c[:12])
+            for k in keys:
+                d = k.rsplit(":", 1)[-1].split(".")[-1]
+                if d in OTHER_VERSION:
+                    other.setdefault(d, set()).add(c[:12])
             r = rows.get(c) or {}
             if tree and r.get("parent") and diff_changes_version(tree, r["parent"], c):
                 git_pairs.append(c[:12])
@@ -79,7 +88,8 @@ def main():
                     "f3_version_keys": sorted(k for k in keys if k.endswith(":__version__"))}
         out["per_project"][name] = {"pairs": n, "f3_compares_changed_version": len(f3_pairs),
                                     "diff_changes_version_assignment": len(git_pairs),
-                                    "f3_pairs": f3_pairs, "git_pairs": git_pairs, "tree": tree, "package": pkg}
+                                    "f3_pairs": f3_pairs, "git_pairs": git_pairs, "tree": tree, "package": pkg,
+                                    "f3_other_version_values": {d: sorted(v) for d, v in sorted(other.items())}}
         print(name, out["per_project"][name]["pairs"], len(f3_pairs), len(git_pairs), flush=True)
     os.makedirs(os.path.dirname(out_p), exist_ok=True)
     json.dump(out, open(out_p, "w"), indent=1)
