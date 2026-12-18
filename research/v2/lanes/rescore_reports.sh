@@ -10,7 +10,7 @@ PY=$HOME/proviso-work/venv/bin/python; PS=$HOME/proviso-work/venv-stats/bin/pyth
 B=/tmp/rescore-reports-before; rm -rf $B; mkdir -p $B
 say() { echo "$(date -u +%FT%TZ) RESCORE REPORTS: $*" | tee -a $A >> $O; }
 OUTS="b1/VALUERTS_V25.md stats/STATS.md stats/stats.json COMMON_SET.md b1/IMPORT_TIME_SPLIT.md b1/import_time_split.json
-b1/IMPORT_TIME_SAMPLE.csv b1/ABLATION_V251.md SCORING_VISIBLE.md audit/part1.json"
+b1/IMPORT_TIME_SAMPLE.csv b1/ABLATION_V251.md SCORING_VISIBLE.md audit/part1.json stats/explore_x59.json"
 for f in $OUTS; do mkdir -p $B/$(dirname $f); cp -p $R/$f $B/$f; done
 n=0
 gen() {   # python, script and arguments
