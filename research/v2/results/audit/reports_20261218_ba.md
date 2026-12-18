@@ -12,7 +12,7 @@ What came in:
 - The pylint re-score (pylint_rescore.py).
 - B1 dask: NameRTS's entries with its own registry keyword `register` (queue item nrkwapply, 2026-12-17 21:45Z; rows.w0/w1/w2 efb5a1f5, 8cda1b0d, 9e25b5e3; old rows in superseded.jsonl e609f2ad).
 
-**Correction (2026-12-18 08:2xZ):** the first version of this file listed the NameRTS move under pylint, as means. It is in the B1 dask section of VALUERTS_V25.md, and the two figures are medians. Pylint's NameRTS figures did not change.
+**Correction (2026-12-18 08:10Z):** the first version of this file listed the NameRTS move under pylint, as means. It is in the B1 dask section of VALUERTS_V25.md, and the two figures are medians. Pylint's NameRTS figures did not change.
 
 ## B1b: counts per tool
 
