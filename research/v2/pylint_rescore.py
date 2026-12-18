@@ -208,5 +208,50 @@ def apply():
     print("moved", len(moved), "rows to superseded.jsonl; appended", len(rows_new), "re-scored rows")
 
 
+def beforeafter():
+    """Before (the superseded rows in place of the re-scored ones) and after (the counted rows), for pylint and for all
+    B1 (abl251.v251_rows of the 12 projects, the v2.5.1 rows the reports read), ValueRTS and traditional, per scenario
+    entry: share of test time (mean, median), selected (mean), full-suite entries, entries with a visible miss (main
+    scoring) and with a miss (original rule) -> results/audit/pylint_rescore_ba.md"""
+    import statistics as sx
+    import abl251 as A
+    sup = {}
+    for l in open(os.path.join(res(), "valuerts-v2.5.1", "superseded.jsonl")):
+        if l.strip():
+            r = json.loads(l)
+            r.pop("superseded", None)
+            sup[r["id"]] = r
+    B1 = "pvlib pygments loguru datasette sqlglot pylint seaborn sympy sphinx xarray dask sqlalchemy".split()
+    after = {p: A.v251_rows(p) for p in B1}
+    before = {p: ({i: sup.get(i, r) for i, r in rows.items()} if p == "pylint" else rows) for p, rows in after.items()}
+
+    def stats(rowsets, tool):
+        es = [r[sc]["tools"][tool] for rows in rowsets for r in rows.values() for sc in ("S", "F")
+              if isinstance(((r.get(sc) or {}).get("tools") or {}).get(tool), dict) and "error" not in r[sc]["tools"][tool]]
+        ts = [100 * e["time_share"] for e in es if e.get("time_share") is not None]
+        return {"entries": len(es), "mean": round(sx.mean(ts), 3), "median": round(sx.median(ts), 3),
+                "selected": round(sx.mean(e.get("selected") or 0 for e in es), 2),
+                "full": sum(bool(e.get("full")) for e in es),
+                "visible_miss": sum(bool(e.get("missed_visible")) for e in es), "miss": sum(bool(e.get("missed")) for e in es)}
+    L = ["# Pylint re-score: before and after", "",
+         f"Written by `research/v2/pylint_rescore.py beforeafter` ({time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())}). "
+         "Before: the stored rows (now in `results/b1/pylint/valuerts-v2.5.1/superseded.jsonl`); after: the re-scored "
+         "counted rows. All B1: the 12 projects' v2.5.1 rows (`abl251.v251_rows`); only pylint's rows changed. Per "
+         "scenario entry; share of test time in percent. Visible rule (missed_visible) main, original rule beside.", "",
+         "| Set | Tool | Entries | Mean share | Median share | Mean selected | Full suite | With a visible miss | With a miss (original) |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    out = {}
+    for name, sets in (("pylint", ("pylint",)), ("all B1", tuple(B1))):
+        for tool in TOOLS:
+            b, a = stats([before[p] for p in sets], tool), stats([after[p] for p in sets], tool)
+            out[f"{name} {tool}"] = {"before": b, "after": a}
+            for k, v in (("before", b), ("after", a)):
+                L.append(f"| {name} {k} | {dict(proviso='ValueRTS').get(tool, tool)} | {v['entries']} | {v['mean']:.3f} | "
+                         f"{v['median']:.3f} | {v['selected']:.2f} | {v['full']} | {v['visible_miss']} | {v['miss']} |")
+    open(os.path.join(HERE, "results", "audit", "pylint_rescore_ba.md"), "w").write("\n".join(L) + "\n")
+    json.dump(out, open(os.path.join(HERE, "results", "audit", "pylint_rescore_ba.json"), "w"), indent=1)
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
-    {"run": run, "check": check, "apply": apply}[sys.argv[1]]()
+    {"run": run, "check": check, "apply": apply, "beforeafter": beforeafter}[sys.argv[1]]()
