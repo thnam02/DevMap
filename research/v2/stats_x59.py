@@ -86,7 +86,7 @@ def ratio(c, tool):
 def x5(cases):
     out = {"benches": {}, "mcnemar": {}, "b3_projects": {}, "valuerts_none_detected": []}
     sets = {"B1 (S, breaking)": [c for c in cases if c["bench"] == "B1" and c["breaking"]],
-            "B1b": [c for c in cases if c["bench"] == "B1b"],
+            "B1b": [c for c in cases if c["bench"] == "B1b" and c["breaking"]],   # a reference failing set (PLAN 6)
             "B3": [c for c in cases if c["bench"] == "B3"],
             "held-out (S, breaking)": [c for c in cases if c["bench"] == "held-out" and c["breaking"]]}
 
@@ -123,6 +123,7 @@ def x5(cases):
             if d and (not d["det"] or not d["det_orig"]):
                 out["valuerts_none_detected"].append({"bench": name, "project": c["project"], "id": c["id"],
                                                       "visible": not d["det"], "original": not d["det_orig"]})
+    out["b1b_no_failing"] = sorted(c["id"] for c in cases if c["bench"] == "B1b" and not c["breaking"])
     b3 = sets["B3"]
     for p in sorted({c["project"] for c in b3}):
         cs = [c for c in b3 if c["project"] == p]
@@ -182,7 +183,7 @@ def x6(cases):
                         "p": None if not w else w["p"], "wilcoxon": w}
         out[bench] = {"tools": per_tool, "wilcoxon": tests}
     for bench in ("B1b", "B3"):
-        cs = [c for c in cases if c["bench"] == bench]
+        cs = [c for c in cases if c["bench"] == bench and c["breaking"]]
         out[bench] = {t: {"n": len(ds), "detected": sum(d["det"] for d in ds), "undetected": sum(not d["det"] for d in ds)}
                       for t in TOOLS for ds in [[d for d in (detect(c, t) for c in cs) if d]]}
     return out
@@ -299,6 +300,8 @@ def x8():
             byf = collections.Counter(_file(n) for n in r["added"])
             sizes, src = {}, "map"
             mp = r["map"]
+            if mp and not os.path.isabs(mp):
+                mp = os.path.join(W, mp)   # Track C records the map relative to the work folder
             try:
                 if mp and os.path.exists(mp) and os.path.getsize(mp) < 400 * 2 ** 20:
                     cov = json.load(open(mp))
@@ -420,6 +423,9 @@ def write():
                                           else "–" for t in TOOLS) + " | "
                  + " | ".join(f"{d['mcnemar'][o]['valuerts_only']} / {d['mcnemar'][o]['other_only']}, {pv(d['mcnemar'][o]['p'])}"
                               for o in ("testmon", "namerts")) + " |")
+    if x.get("b1b_no_failing"):
+        L += ["", f"B1b instances with no failing test in the reference set (not breaking, left out of X5 and X6): "
+              f"{len(x['b1b_no_failing'])} ({', '.join(x['b1b_no_failing'])})."]
     nd = x["valuerts_none_detected"]
     L += ["", f"**Cases where ValueRTS detects nothing: {sum(1 for c in nd if c['visible'])} under the visible rule, "
           f"{sum(1 for c in nd if c['original'])} under the original rule.**"]
