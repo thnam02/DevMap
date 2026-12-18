@@ -35,9 +35,12 @@ def main():
                 rows[r["id"]] = r
     ids = [i for x in json.load(open(os.path.join(RES, "audit", "b3_mapcommit.json"))) if x["verdict"] == "passes"
            for i in x["rows"]]
-    out, stops, pending = [], [], []
+    out, stops, pending, noselect = [], [], [], []
     for i in ids:
         r = rows[i]
+        if not (r.get("status") == "ok" and isinstance(r.get("A"), dict) and "tools" in r["A"]):
+            noselect.append(i)   # not reproduced: no stored ValueRTS selection to compare
+            continue
         name = re.sub(r"[^A-Za-z0-9_.-]+", "_", i) + ".json"
         rec = None
         for d in ("v26eval", "v26eval_mapcommit"):
@@ -81,13 +84,13 @@ def main():
             e["stop"] = why
             stops.append(f"{i}: {'; '.join(why)}")
         out.append(e)
-    json.dump({"rows": out, "stops": stops, "pending": pending}, open(os.path.join(RES, "audit", "b3_mapcommit_identity.json"), "w"), indent=1)
+    json.dump({"rows": out, "stops": stops, "pending": pending, "no_stored_selection": noselect}, open(os.path.join(RES, "audit", "b3_mapcommit_identity.json"), "w"), indent=1)
     L = ["# B3 rows on a re-recorded instance map: every switch off at the map's own commit against the stored v2.5.1 row",
          "", "Written by `research/v2/b3_mapcommit_identity.py` (read-only). Each row is **not comparable**: the stored "
          "row's own map no longer exists (instance map re-recorded 12-14/15); neither matched nor failed. Stop rule "
          "(user): a verdict change (complete against incomplete, visible rule) or a selected difference above 1% of "
          "the universe.", "",
-         f"Rows {len(ids)}: done {len(out)}, pending {len(pending)}; raw selection equal {sum(1 for e in out if e['stored_only'] == [] and e['new_only'] == [])}; "
+         f"Rows {len(ids)}: no stored selection (not reproduced) {len(noselect)}; compared {len(out)}, not yet run {len(pending)}; raw selection equal {sum(1 for e in out if e['stored_only'] == [] and e['new_only'] == [])}; "
          f"stops {len(stops)}.", "",
          "| Row | Counted | Selected new / stored | % of universe | Only stored | Only new | Verdict new / stored |",
          "|---|---|---|---|---|---|---|"]
@@ -96,6 +99,8 @@ def main():
                  f"{e['selected_diff_pct_universe']} | {'-' if e['stored_only'] is None else len(e['stored_only'])} | "
                  f"{'-' if e['new_only'] is None else len(e['new_only'])} | {e['verdict_new']} / {e['verdict_stored']}"
                  f"{' **STOP**' if 'stop' in e else ''} |")
+    L += ["", "Full suite on both sides shows `-` for the only-stored / only-new counts.", "",
+          "No stored selection (not reproduced, nothing to compare): " + (", ".join(noselect) or "none") + "."]
     if stops:
         L += ["", "Stops:"] + [f"- {s}" for s in stops]
     open(os.path.join(RES, "audit", "b3_mapcommit_identity.md"), "w").write("\n".join(L) + "\n")
