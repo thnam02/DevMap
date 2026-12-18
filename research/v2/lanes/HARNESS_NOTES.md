@@ -841,3 +841,9 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
 - V26C: end at 09:45:32Z. v26c-write wrote the near-final table (title as the user set it); committed V26_GATE.md b7446ef8, gate.json 3487c64e. Measured B1 1216/1216, B1b 181/184 (3 pending), B3 84/84. Every row ships by the rule except F2 and default+F2 (over (b), optional mode, off by default); made incomplete 0 everywhere.
 - v26c-explain-run was OOM-killed at its 6G unit (09:45:21Z, peak 6.0G) on the 4th picked pair (dask done 2, sqlalchemy 0950f18cd3 done, then killed). Not retried (the main loop's rule). The per-fix explanation section lists the picked pairs left unexplained. Rerunning needs more memory than the approved 6 GB or a change to the script: NEEDS USER.
 - B1B FREEZE RERUN started 09:46:11Z (20428, 23117, 24152); gatefinal waits for its done file.
+
+## 2026-12-18 13:20Z final gate table
+
+- B1B FREEZE RERUN done 13:13:56Z, exit 0, all three ok (20428 12459 s, 23117 12317 s, 24152 11376 s); the freeze rows are kept beside the reruns. gatefinal ran v26c-b1b-sympy-final (exit 0) and v26c-write-final (exit 0) at 13:15Z.
+- 21 cells changed (gate_final_diff.txt): B1b rows 181 -> 184 everywhere; B1b mean time share base 44.4 -> 43.8, every fix's B1b change in pp the same (F2 and default+F2 +10.0 pp); identity B1b 184 checked, all matched after the rename; peak-memory list +2 units, and the 12-17 v26eval-select-b1-sphinx unit dropped out because the journal no longer holds it (its 2,048 MB row stays in V26_GATE.near-final.md).
+- Tag condition (user): no complete case made incomplete (made incomplete 0 for every configuration, B1b 0 of 184), no fix crosses the ship-rule line (verdicts identical). Tag waits for the user.
