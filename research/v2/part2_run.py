@@ -22,6 +22,12 @@ copy, ~/devmap-v251-heldout, as heldout_lane.sh runs them, plus B1_IDS added to 
 768fe16b). networkx and boto3 ran from ~/devmap-v251-6de5486's copy; here they use the held-out copy as well (one
 held-out harness). The SWE environments and their locks, the project clones, the held-out
 environments and generated files, overnight/ and the tool installs are shared (links).
+(user, 2026-12-18: work on copies, no live environment is changed) The SWE environments are not shared: before a B1b
+or B3 case, the instance's environment is copied (cp -a, taken under the live environment's lock, waiting while a job
+uses it, as regen_run._swe_copy) to <work>/swe/envs/<env>, a fresh copy per case; the case installs into the copy and
+takes the copy's own lock. The SWE clones (swe/repos/<repo>) are copied once. In smoke mode each project clone is
+copied as well. B1 and held-out runs change neither their venv nor their clone (checked 2026-12-18 after the loguru
+smoke case: no file newer than the run in either).
 
 Launch settings: each benchmark's own (b1run_v25.sh / capped.sh, heldout_lane.sh, b1b_run_v25.sh, b3_unit.sh): memory
 caps 24G (B1, B1b), 5120M (B1-H), 4G (B3); suite limits 1800 s, sympy 3600 s in B1b and B3; recording processes 4 per
@@ -58,6 +64,7 @@ W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 OV = os.path.join(W, "overnight")
 P2 = os.environ.get("PART2_HOME") or os.path.join(W, "part2")
 SMOKE = False
+SMOKE_PROJ: set = set()
 P2W = os.path.join(P2, "work")
 RP = os.path.join(P2, "results")
 ROOT = {"v2.5.1": os.path.join(P2, "root-v251"), "v2.6.0": os.path.join(P2, "root-v260"),
@@ -106,6 +113,7 @@ REAL = {"b1": None, "heldout": {"b1", "check"},
 OUTPUT_PREFIX = ("rows.w", "valuerts-", "rerun-", "report.")
 # work-folder entries never linked (outputs, or another run's)
 WORK_REAL = {"part2", "trees", "vo", "v26rerun", "collect", "tri", "regen-root", "superseded.last.jsonl"}
+SWE_REAL = {"envs", "envlocks", "repos", "trees"}   # under <work>/swe: real (copies, private locks); logs real too
 _lock = threading.Lock()
 
 
@@ -202,6 +210,16 @@ def setup():
         src, dst = os.path.join(W, e), os.path.join(P2W, e)
         if e in WORK_REAL or e.startswith(("v26eval", "v26e-", "part2")):
             continue
+        if e == "swe":
+            if os.path.islink(dst):   # a folder set up before 2026-12-18 17:50Z linked the live swe/: never write into it
+                os.unlink(dst)
+            os.makedirs(dst, exist_ok=True)
+            for x in sorted(os.listdir(src)):
+                if x in SWE_REAL:
+                    os.makedirs(os.path.join(dst, x), exist_ok=True)
+                elif not x.endswith(".log"):
+                    _link(os.path.join(src, x), os.path.join(dst, x))
+            continue
         proj = os.path.isdir(src) and (e.startswith(("b1b-", "b3-")) or
                                        any(os.path.isdir(os.path.join(src, s)) for s in ("b1", "b1b", "b3")))
         if not proj:
@@ -209,7 +227,11 @@ def setup():
             continue
         os.makedirs(dst, exist_ok=True)
         if os.path.isdir(os.path.join(src, "src")):
-            _link(os.path.join(src, "src"), os.path.join(dst, "src"))
+            if SMOKE and e in SMOKE_PROJ:   # smoke: its own copy of the clone
+                if not os.path.exists(os.path.join(dst, "src")):
+                    subprocess.run(["cp", "-a", os.path.join(src, "src"), os.path.join(dst, "src")], check=True)
+            else:
+                _link(os.path.join(src, "src"), os.path.join(dst, "src"))
     log(f"setup done: roots {ROOT}, results {RP}, work {P2W}")
 
 
@@ -315,11 +337,39 @@ def step_cmd(c, v, slot):
 
 # ------------------------------------------------------------------------------------------------------------ run
 
+def swe_copy(c):
+    """A fresh copy of the case's SWE environment (and the repository clone, once) in the Part 2 work folder."""
+    iid = c["id"].split("::")[0]
+    ver = next((json.loads(l).get("version") for l in open(os.path.join(W, "swe", "instances.jsonl"))
+                if json.loads(l)["instance_id"] == iid), None)
+    env = next((json.loads(l)["env"] for l in open(os.path.join(RES, "swe", "envs.jsonl"))
+                if json.loads(l)["repo"] == c["repo"] and json.loads(l)["version"] == ver), None)
+    if not env:
+        raise RuntimeError(f"{iid}: no SWE environment for {c['repo']} {ver}")
+    live, dst = os.path.join(W, "swe", "envs", env), os.path.join(P2W, "swe", "envs", env)
+    rep = os.path.join(P2W, "swe", "repos", c["repo"])
+    if not os.path.exists(rep) and os.path.isdir(os.path.join(W, "swe", "repos", c["repo"])):
+        subprocess.run(["cp", "-a", os.path.join(W, "swe", "repos", c["repo"]), rep], check=True)
+    import swe_envlock   # the live lock (this process runs with the live PROVISO_WORK)
+    t = time.time()
+    swe_envlock.hold(os.path.join(live, "bin", "python"), wait_busy=True, log=lambda *a: log(*a))
+    try:
+        if os.path.exists(dst):
+            shutil.rmtree(dst)
+        subprocess.run(["cp", "-a", live, dst], check=True)
+    finally:
+        swe_envlock.release()
+    log(f"{c['bench']} {c['id']}: environment {env} copied ({round(time.time() - t, 1)} s incl. the lock wait)")
+    return env
+
+
 def finished():
     return {(x["id"], x["bench"], x["step"]): x for x in jl(os.path.join(STEPS, "finished.jsonl"))}
 
 
 def run_step(c, v, slot):
+    if v == "v2.5.1" and c["bench"] in ("B1b", "B3"):
+        swe_copy(c)
     props, env, argv, wd = step_cmd(c, v, slot)
     unit = f"p2smoke-{slot}" if SMOKE else f"p2-{slot}"
     slice_ = "--slice=app.slice"
@@ -524,13 +574,19 @@ def smoke(bench, cid):
     if any(c["bench"] == bench and c["id"] == cid for c in cases()):
         sys.exit("smoke: that case is in the Part 2 sample; take one outside it")
     SMOKE = True
+    proj = cid.split("/")[0] if bench in ("B1", "B1-H") else cid.split("::")[0].rsplit("-", 1)[0]
+    SMOKE_PROJ.update({proj, f"b1b-{proj}", f"b3-{proj}"})
     os.makedirs(os.path.join(STATS_RES, "stats"), exist_ok=True)
     setup()
-    proj = cid.split("/")[0] if bench in ("B1", "B1-H") else cid.split("::")[0].rsplit("-", 1)[0]
     c = {"bench": bench, "id": cid, "proj": proj, "commit": cid.split("/")[1] if "/" in cid else None, "repo": proj,
          "key": proj, "est_s": 0, "sympy": False}
+    def quiet():   # (user, 2026-12-18) smoke steps pause during a Track F block, as the other side jobs
+        while trackf_open():
+            time.sleep(60)
+    quiet()
     r = run_step(c, "v2.5.1", 9)
     if not (r["rc"] or r["killed"]):
+        quiet()
         run_step(c, "v2.6.0", 9)
     collect()   # the 76 cases have no rows here; this runs the collect code on the throwaway folder
     rr = _rows().get((bench, cid), {})
