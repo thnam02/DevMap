@@ -6,11 +6,11 @@
 
 Counted instances: those the inclusion rule keeps (at most 10% of tests failing at base, universe at least 5 s; the same for every tool; excluded rows stay in the data, marked `inclusion`). A tool whose own run did not run (its pytest run interrupted at collection: `did_not_run` on its result) is left out of that tool's numbers, never counted as a miss; its column says over how many instances it ran.
 
-Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 19. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
+Universe (until every instance is redone): every repository's rows use "map" (tests in ValueRTS's map minus tests failing, or in files failing to collect, at the fixed version); rows per definition: map 264, plain 32. The ValueRTS-only redo re-scores them on P's plain-run universe (results/UNIVERSE_AUDIT.md).
 
 **Suite limit** (seconds per suite run; rows written before the field existed ran at 1800 s): mwaskom__seaborn 1800 s; pallets__flask 1800 s; pydata__xarray 1800 s; pylint-dev__pylint 1800 s; pytest-dev__pytest 1800 s; sphinx-doc__sphinx 1800 s; sympy__sympy 3600 s.
 
-**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 12 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors.
+**sympy__sympy: a fixed-order subset**, the first 25 of its 85 sampled instances in the sample's own seeded order (results/b1b/sample_list.txt), not picked by version or result; the other 60 stay queued and are not run. 25 of the 25 have a row so far. Its earlier rows that timed out at the 1800 s limit are superseded by the limit (superseded.jsonl), not counted as errors.
 
 **sympy's suite excludes its slow-marked tests** (user, 2026-12-08; environment setting made before any tool ran on a sympy instance of B3 or B1b; noslow.py, ENV_NOTES.md, TOOL_ADJUSTMENTS.md): every run of every tool leaves out the tests marked slow, as B1 runs sympy and as SWE-bench's own `bin/test` does by default. Tests left out, of those collected, at the first instance of each version (results/b3/measure_sympy/noslow_check.json): 1.8 158 of 10,132; 1.9 182 of 10,540; 1.10 180 of 10,651; 1.11 181 of 10,820; 1.12 188 of 11,061; 1.13 193 of 11,165.
 
@@ -222,39 +222,39 @@ Beside it: every instance that ran (85, included or not; the inclusion rule not 
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
-## sympy__sympy: 12 bugs counted (0 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 12
+## sympy__sympy: 25 bugs counted (0 excluded by the inclusion rule, 0 skipped, 0 errors); FAIL_TO_PASS reproduced in 25
 
 Recorder stalls (recwatch): 0; pairs marked recorder stalled: 0; pairs whose recording was retried after a stall: 0 (their timing is not used for overhead).
 
 Suite limit 3600 s; a fixed-order subset of 25 of 85 sampled instances (above).
 
-Main table: the 12 included instances.
+Main table: the 25 included instances.
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| namerts (provisional) | 11 / 12 | 0/11 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 9.0 | 3.0 |
-| proviso | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 1.0 |
-| run_all | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| tdad | 0 / 12 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
-| testmon | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.1 |
-| traditional | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.9 | 1.3 |
+| ekstap (provisional) | 24 / 25 | 0/24 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 24 / 25 | 4/24 | 4/33 | 4 / 4 | 4 / 4 | 4 / 4 | 8.9 | 2.4 |
+| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.6 |
+| run_all | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 0 / 25 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| testmon | 24 / 25 | 1/24 | 1/34 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.5 |
+| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 87.9 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
 ValueRTS misses in the instances the inclusion rule excludes (0 excluded): none.
 
-Beside it: every instance that ran (12, included or not; the inclusion rule not applied).
+Beside it: every instance that ran (25, included or not; the inclusion rule not applied).
 
 | Tool | Bugs (ran / instances) | Bugs with a missed failure | Failing tests missed | Same, order-dependent tests excluded (bugs / tests) | Original rule (bugs / tests) | Original, order-dependent excluded | Median % tests | Median % time |
 |---|---|---|---|---|---|---|---|---|
-| ekstap (provisional) | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| namerts (provisional) | 11 / 12 | 0/11 | 0/15 | 0 / 0 | 0 / 0 | 0 / 0 | 9.0 | 3.0 |
-| proviso | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 1.0 |
-| run_all | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
-| tdad | 0 / 12 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
-| testmon | 11 / 12 | 0/11 | 0/16 | 0 / 0 | 0 / 0 | 0 / 0 | 0.8 | 0.1 |
-| traditional | 12 / 12 | 0/12 | 0/17 | 0 / 0 | 0 / 0 | 0 / 0 | 0.9 | 1.3 |
+| ekstap (provisional) | 24 / 25 | 0/24 | 0/34 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| namerts (provisional) | 24 / 25 | 4/24 | 4/33 | 4 / 4 | 4 / 4 | 4 / 4 | 8.9 | 2.4 |
+| proviso | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 1.0 | 1.6 |
+| run_all | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 100.0 | 100.0 |
+| tdad | 0 / 25 | 0/0 | 0/0 | 0 / 0 | 0 / 0 | 0 / 0 | n/a | n/a |
+| testmon | 24 / 25 | 1/24 | 1/34 | 1 / 1 | 1 / 1 | 1 / 1 | 1.0 | 1.5 |
+| traditional | 25 / 25 | 0/25 | 0/35 | 0 / 0 | 0 / 0 | 0 / 0 | 3.7 | 87.9 |
 
 *(provisional)*: NameRTS's and EkstaP's set-up is verified only on NameRTS's own benchmark commits (results/NAMERTS_VERIFICATION.md); B1b's instances have no published NameRTS results.
 
@@ -302,16 +302,17 @@ Over the instances that ran (status ok). Criteria: A = over 10% of tests fail at
 | sphinx-doc__sphinx | 7.1 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% / 0.3% / 0.3% | 0 |
 | sphinx-doc__sphinx | 7.2 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.2% / 0.3% | 0 |
 | sympy__sympy | 1.10 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
-| sympy__sympy | 1.11 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
-| sympy__sympy | 1.12 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% / 0.0% / 0.0% | 0 |
-| sympy__sympy | 1.8 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5% / 0.5% / 0.5% | 0 |
-| **all** | | **283** | **172** | **101** | **0** | **10** | **111** | **10** | **111** | | **81** |
+| sympy__sympy | 1.11 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.1% / 0.1% | 0 |
+| sympy__sympy | 1.12 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% / 0.0% / 0.0% | 0 |
+| sympy__sympy | 1.8 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5% / 0.5% / 0.5% | 0 |
+| sympy__sympy | 1.9 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1% / 0.5% / 0.5% | 0 |
+| **all** | | **296** | **185** | **101** | **0** | **10** | **111** | **10** | **111** | | **81** |
 
 ## Environment check: one dependencies-only hash per SWE environment
 
 `env_deps.hash`: the environment's packages without the project under test (whose own editable install changes per instance, and with it `env.hash`).
 
-41 of 41 environments with rows have a single dependencies-only hash.
+42 of 42 environments with rows have a single dependencies-only hash.
 
 
 ## Adjustments made for other tools
@@ -328,7 +329,7 @@ adjusted (frozen). Where a row was re-scored, its as-is values stay in the row o
 | NameRTS | B1, every NameRTS project | `compute_coverage`, patched at runtime: a test file that imports nothing from the project depends on itself only (`namerts_driver.py`) | NameBDP fails on such a file's missing graph entry. Its own comment intends the entry to "include itself" | NameBDP stops with an error: no selection |
 | NameRTS | B1 sqlalchemy | `test` added as a test directory (`NAMERTS_TEST_DIRS`) | NameRTS recognises test files only under `tests` / `testing` | No test files found: no selection |
 | NameRTS | B1 sympy | `NAMERTS_SCOPE` (test files limited to the listed directories; the dependency analysis covers the whole tree). On B1 sympy the list is the whole `sympy` package, so in effect nothing is left out: checked by the verification (2026-12-06), our NameRTS log on 8fcd3ac17435 lists 612 test files, `sympy/testing` included, the same 612 that NameRTS's published run selects there. Not a setup difference; nothing to change for the rerun. (The narrower scopes, e.g. `sympy/functions`, belong to the earlier pipeline runs, not to B1.) | The comparison scores the listed directories' tests | Not run as is (no difference expected) |
-| NameRTS | B1 sympy; every other project | Registry-decorator keywords: `{"register"}` for sympy (NameRTS's own per-repository value), empty for every other project | Setting taken from NameRTS's `REGISTRY_DECORATOR_KEYWORDS_REPO` | Not run as is. **dask differs from NameRTS's own value** (see the settings audit below) |
+| NameRTS | B1 sympy; every other project | Registry-decorator keywords: `{"register"}` for sympy (NameRTS's own per-repository value), empty for every other project | Setting taken from NameRTS's `REGISTRY_DECORATOR_KEYWORDS_REPO` | **B1 dask: NameRTS's own value `{"register"}` applied (user, 2026-12-17)**: the rerun results/b1/dask/namerts_kwregister.json (main slice, one process) replaces NameRTS's S and F entries; the old entries stay under `as_is`, the old rows in b1/dask/superseded.jsonl (lanes/nrdask_kw_apply.sh, after the freeze pair 267272a71604 is rerun). 3 pairs are not covered yet: c68e71d204b3, bd14af0a9757, 46751674abfc, left out of the keyword run because their rows wait for dask's suite-limit reruns. Before/after: results/b1/dask/namerts_kwregister_beforeafter.json |
 | NameRTS | B1 pvlib | Nothing changed (user, 2026-12-06): NameRTS's own instrumentation blacklist (`spa.py` not instrumented; see the settings audit below) is **not** applied | Our standard is NameRTS's published selection. As run (the blacklist never applied, because our tree folder is not named `pvlib-python`), our NameRTS selection equals the published one on 49 of 50 commits. The rerun with the blacklist (side lane, all 50 pairs, no process killed for memory, as-is check reproduced) gives identical selections on 49 of 50 pairs; on 62535f8cf5cc it selects more (F: 2 → 3 files, 58 → 65 tests; S: 8 → 15 tests) and moves away from the published selection (2 files) | The stored rows are the as-is run; the blacklist run is kept in `results/b1/pvlib/namerts_blacklist.json`, not applied |
 | every tool (NameRTS's projects) | B1 loguru, pvlib, pylint, seaborn, sympy, sphinx, xarray, dask | Python 3.13 venvs, with NameRTS's pinned dependencies for 3.13 (`nr-deps-3.13`) | As in NameRTS's own evaluation: older commits break on newer Pythons | — (the same for every tool) |
 | every tool (Python against NameRTS's own) | B1 seaborn; B1b xarray, pylint, sphinx | Nothing changed: the difference is recorded only (user, 2026-12-05: no rerun for it). B1 seaborn runs on Python 3.13.18; NameRTS's evaluation runs seaborn on 3.12 (its readme). B1b xarray, pylint and sphinx run on 3.12.16 (the SWE environments); NameRTS's evaluation runs these projects on 3.13 | B1 seaborn got the same 3.13 venv set-up as NameRTS's other projects (row above); B1b runs every SWE environment on one Python, 3.12 (b1b/ENV_NOTES.md, "Python per environment") | — (each project runs every tool on the same Python) |
