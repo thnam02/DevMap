@@ -847,3 +847,8 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
 - B1B FREEZE RERUN done 13:13:56Z, exit 0, all three ok (20428 12459 s, 23117 12317 s, 24152 11376 s); the freeze rows are kept beside the reruns. gatefinal ran v26c-b1b-sympy-final (exit 0) and v26c-write-final (exit 0) at 13:15Z.
 - 21 cells changed (gate_final_diff.txt): B1b rows 181 -> 184 everywhere; B1b mean time share base 44.4 -> 43.8, every fix's B1b change in pp the same (F2 and default+F2 +10.0 pp); identity B1b 184 checked, all matched after the rename; peak-memory list +2 units, and the 12-17 v26eval-select-b1-sphinx unit dropped out because the journal no longer holds it (its 2,048 MB row stays in V26_GATE.near-final.md).
 - Tag condition (user): no complete case made incomplete (made incomplete 0 for every configuration, B1b 0 of 184), no fix crosses the ship-rule line (verdicts identical). Tag waits for the user.
+
+## 2026-12-18 13:40Z reports regenerated after the three B1b disk-freeze reruns
+
+- rescore_reports.sh 95efbeb1 (fixed first: 6fbdbbfa keeps X5-X9, which stats_explore's write dropped, and never overwrites a dated copy; 95efbeb1 compares explore_x59.json); stats_ab.py d63d06ae: the freeze sentence follows the rows read; STATS.md written again.
+- Before/after: results/audit/reports_20261218_ba2.md. No Holm flip; B1b testmon/NameRTS/EkstaP each +1 instance run, missed counts unchanged; B1b sympy traditional-mode median % time 87.9 -> 26.2 (22 -> 25 rows timed, 11 of 25 run the full suite). X8 complete (dask, xarray 100 of 100).
