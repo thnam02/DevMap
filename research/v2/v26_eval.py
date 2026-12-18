@@ -79,7 +79,7 @@ SRC_STATE = None
 
 def work_out():
     import pipeline as PL
-    return os.path.join(PL.BASE_WORK, "v26eval")
+    return os.environ.get("V26_OUT") or os.path.join(PL.BASE_WORK, "v26eval")   # V26_OUT: a separate run's folder
 
 
 def b1_python(name):
@@ -495,6 +495,16 @@ def b3sample():
     print(len(inc), "incomplete,", len(pick), "of", len(comp), "complete")
 
 
+def b3_map_commits():
+    """(user, 2026-12-18) {B3 row id: its instance map's commit} for the rows whose stored base commit differs from it
+    only in tool cache files (results/audit/b3_mapcommit.json, verdict "passes"); excluded instances are not listed."""
+    out = {}
+    for x in jl(os.path.join(RES, "audit", "b3_mapcommit.json")) or []:
+        if x.get("verdict") == "passes":
+            out.update({i: x["map_base"] for i in x["rows"]})
+    return out
+
+
 def select_b3(repo=None):
     import b1
     import b1b
@@ -505,6 +515,14 @@ def select_b3(repo=None):
     want = set(smp["incomplete"]) | set(smp["complete_sample"])
     rows = sorted((r for r in b3_rows() if r["id"] in want and (repo is None or r["repo"] == repo)),
                   key=lambda r: (r["repo"], r["instance"], r["id"]))
+    mc = b3_map_commits()
+    if os.environ.get("V26_B3_MAPCOMMIT") == "1":
+        # (user, 2026-12-18, option a) every stored B3 row whose instance map is from another commit that differs only
+        # in tool cache files (results/audit/b3_mapcommit.json), counted or not, sample or not; run with V26_OUT set
+        allr = {r["id"]: r for r in rows_of(glob.glob(os.path.join(RES, "b3", "rows.w*.jsonl")))
+                if r.get("status") == "ok" and isinstance(r.get("A"), dict) and "tools" in r["A"]}
+        rows = sorted((allr[i] for i in mc if i in allr and (repo is None or allr[i]["repo"] == repo)),
+                      key=lambda r: (r["repo"], r["instance"], r["id"]))
     envs = b1b.envs_ok()
     for k, r in enumerate(rows):
         f = os.path.join(work_out(), "b3", re.sub(r"[^A-Za-z0-9_.-]+", "_", r["id"]) + ".json")
@@ -519,6 +537,11 @@ def select_b3(repo=None):
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         tree = os.path.join(PL.WORK, "trees", "v26")
         fc = r["base_commit_tree"]
+        if r["id"] in mc:   # (user, 2026-12-18) the instance map's own commit: the stored base differs only in cache files
+            res["base_commit_stored"], fc = fc, mc[r["id"]]
+            res["base_note"] = ("the instance map's own commit (results/audit/b3_mapcommit.json): the stored row's base "
+                                "commit differs from it only in tool cache files (.dc-engine/), same parents")
+        res["base_commit_used"] = fc
         try:
             import rescore_v232 as RS
             # the B3 worker trees' object stores as alternates (as rescore_v232 does for B1b's)
