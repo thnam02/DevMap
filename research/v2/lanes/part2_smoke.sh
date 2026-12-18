@@ -9,7 +9,7 @@
 set -u
 W=$HOME/proviso-work/v2; OV=$W/overnight; V=$HOME/proviso-dev/research/v2; PY=$HOME/proviso-work/venv/bin/python
 L=$HOME/proviso-logs/part2.log
-say() { echo "$(date -u +%FT%TZ) PART 2 SMOKE: $*" | tee -a $L >> $OV/nightwatch.alerts; }
+say() { echo "$(date -u +%FT%TZ) PART 2 SMOKE: $*" | tee -a $L >> $HOME/proviso-logs/nightwatch.alerts; }
 one() {   # BENCH ID TAG
   local T=$W/tri/p2smoke-$3; rm -rf $T
   say "$1 $2 starts (throwaway $T)"
