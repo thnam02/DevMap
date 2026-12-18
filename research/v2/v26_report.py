@@ -110,7 +110,9 @@ def collect():
                     ents += [r[sc]["tools"]["proviso"] for sc in _scs(bench, old[i])]
                 per[name] = stats(ents)
                 allents[name] += ents
-            chk = [(i, sc, c) for i in both for sc, c in ((new["v2.6.0"][i].get("rerun") or {}).get("check") or {}).items()]
+            # (user, 2026-12-18) rows on a re-recorded instance map are not comparable with their stored entry
+            chk = [(i, sc, c) for i in both if not new["v2.6.0"][i].get("map_rerecorded")
+                   for sc, c in ((new["v2.6.0"][i].get("rerun") or {}).get("check") or {}).items()]
             dunders = collections.defaultdict(set)
             order_rows = 0
             for i in ids:
@@ -119,7 +121,19 @@ def collect():
                         dunders[(k, f)].add(f"{i[:12]} {sc}")
                     if (new["v2.6.0 + order-in-file"][i][sc].get("rerun_why") or {}).get("order_in_file"):
                         order_rows += 1
-            data[bench][proj] = {"cols": per, "paired": len(ids), "without_rerun": len(left),
+            # (user, 2026-12-18) B3 rows on a re-recorded instance map: the stored v2.5.1 entry, the every-switch-off
+            # entry on the same re-recorded map (Track E's check run) and v2.6.0, side by side, flagged
+            rerec = []
+            for i in both:
+                n6 = new["v2.6.0"][i]
+                if n6.get("map_rerecorded"):
+                    for sc in _scs(bench, old[i]):
+                        o, f, v = old[i][sc]["tools"]["proviso"], n6[sc].get("rerun_off_entry") or {}, n6[sc]["tools"]["proviso"]
+                        rerec.append({"id": i, "sc": sc, "counted": i in ids,
+                                      **{k: {"selected": e.get("selected"), "full": bool(e.get("full")),
+                                             "time_share": e.get("time_share"), "missed_visible": len(e.get("missed_visible") or []),
+                                             "missed": len(e.get("missed") or [])} for k, e in (("v2.5.1 stored", o), ("off, same map", f), ("v2.6.0", v))}})
+            data[bench][proj] = {"cols": per, "paired": len(ids), "without_rerun": len(left), "map_rerecorded": rerec,
                                  "check_rows": len(chk), "check_equal": sum(1 for _, _, c in chk if c.get("equal")),
                                  "check_differs": [(i[:12], sc, c.get("differs"), c.get("raw_equal"))
                                                    for i, sc, c in chk if not c.get("equal")][:20],
@@ -144,7 +158,9 @@ def write():
         d = data.get(bench) or {}
         n, eq = sum(v["check_rows"] for v in d.values()), sum(v["check_equal"] for v in d.values())
         left = sum(v["without_rerun"] for v in d.values())
-        L.append(f"- **{title}:** {eq} of {n} scenario rows equal (every Track E row, counted or not)"
+        nc = sum(len(v.get("map_rerecorded", [])) for v in d.values())
+        L.append(f"- **{title}:** {eq} of {n} scenario rows equal (every comparable Track E row, counted or not)"
+                 + (f"; {nc} not comparable (instance map re-recorded 12-14/15, flagged below)" if nc else "")
                  + (f"; {left} counted v2.5.1 rows without Track E rows yet" if left else ""))
         for p, v in d.items():
             for i, sc, diff, raw_eq in v["check_differs"]:
@@ -164,7 +180,7 @@ def write():
             cols = v["cols"]
             if not cols["v2.5.1"]["rows"]:
                 continue
-            L.append(f"| {p} | {cols['v2.5.1']['rows']} | "
+            L.append(f"| {p}{' (flagged rows ‡)' if v.get('map_rerecorded') else ''} | {cols['v2.5.1']['rows']} | "
                      + " | ".join(f"{cols[c]['miss_rows']} ({cols[c]['missed_tests']}) [{cols[c]['miss_rows_original']}]"
                                   for c, _ in COLS) + " | "
                      + " | ".join(f"{pct(cols[c]['mean'])} ({pct(cols[c]['median'])})" for c, _ in COLS) + " |")
@@ -179,6 +195,18 @@ def write():
             for c, _ in COLS) + ".")
         orders = sum(v["order_in_file_rows"] for v in d.values())
         L.append(f"Order-in-file added tests on {orders} scenario rows.")
+        rr = [e for v in d.values() for e in v.get("map_rerecorded", [])]
+        if rr:
+            L += ["", f"**‡ Flagged: {len(rr)} rows ({sum(1 for e in rr if e['counted'])} counted, in the table above) whose "
+                  "instance map was recorded again on 12-14/15.** The stored v2.5.1 row was selected with a map that no "
+                  "longer exists, so a v2.5.1 against v2.6.0 difference on them mixes the code change with the map "
+                  "change. Beside the stored row: every switch off on the same re-recorded map (Track E's check run); "
+                  "v2.6.0 against that column is the code change alone (user, 2026-12-18).", "",
+                  "| Row | Counted | v2.5.1 stored: selected, visible misses | off, same map | v2.6.0 |", "|---|---|---|---|---|"]
+            for e in rr:
+                L.append(f"| {e['id'][:60]} | {'yes' if e['counted'] else 'no'} | " + " | ".join(
+                    f"{'full suite' if e[k]['full'] else e[k]['selected']}, {e[k]['missed_visible']} [{e[k]['missed']}]"
+                    for k in ("v2.5.1 stored", "off, same map", "v2.6.0")) + " |")
     L += ["", "## F3: dunders not compared because their value comes from a file git does not track (v2.6.0)", ""]
     any_d = False
     for bench, title in BENCHES:
