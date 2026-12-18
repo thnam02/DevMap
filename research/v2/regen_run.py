@@ -77,6 +77,7 @@ RES = os.environ.get("REGEN_RESULTS") or os.path.join(HERE, "results")
 AUD = os.path.join(RES, "audit")
 PLAN = os.path.join(AUD, "regen_plan.json")
 ROWS = os.path.join(AUD, "regen_rows.jsonl")
+NOT_IN_HISTORY = "which is not in the current history"   # impact.map_base's reason (user, 2026-12-18: refused)
 W = os.environ.get("PROVISO_WORK", os.path.expanduser("~/proviso-work/v2"))
 ENVS = os.path.join(W, "regen-envs")
 ROOT251 = os.path.join(W, "regen-root")
@@ -381,6 +382,11 @@ def _compare(t, stored_row, new_row):
         out["why"] = why if not full_err else full_err.strip().splitlines()[-1][:500]
         if tool == "testmon" and "package list differs" in str(full_err or why):
             out["why"] = "testmon's own package check: the database's package list differs from the environment's"
+        return out
+    nih = [w for w, e in (("regenerated", got), ("stored", st)) if NOT_IN_HISTORY in str(e.get("reason") or "")]
+    if nih:   # (user, 2026-12-18) a map from a commit not in the tree's history: refused, never a full-suite selection
+        out["result"] = "not valid"
+        out["why"] = f"{' and '.join(nih)} entry: the map was recorded at a commit not in the current history; refused"
         return out
     diff = {k: [st.get(k) if k != "missed" else sorted(st.get(k) or []), got.get(k) if k != "missed" else sorted(got.get(k) or [])]
             for k in REPRO if k in st and (sorted(st.get(k) or []) if k == "missed" else st.get(k)) !=
