@@ -42,8 +42,9 @@ Anon peak: the unit's anonymous memory, sampled each second (page cache left out
 | sympy | d854b099d01c | 2 | — | — | 16290 | 16384 | 1 | **no** |
 | xarray | 97fb90b2711c | 1 | 921.2 | — | 1986 | 2569 | 0 | yes |
 | xarray | 97fb90b2711c | 2 | 444.0 | 0.48 | 16234 | 16384 | 1 | **no** |
+| xarray | 97fb90b2711c | 2 | 495.8 | 0.54 | 16219 | 16384 | 1 | **no** |
 
-**Ran beside other lanes** (set-up times not comparable with a run alone): 36 run(s): B1/dask/n1, B1/dask/n2, B1/datasette/n1, B1/datasette/n2, B1/datasette/n4, B1/datasette/n8, B1/loguru/n1, B1/loguru/n2, B1/loguru/n4, B1/loguru/n8, B1/pvlib/n1, B1/pvlib/n2, B1/pvlib/n4, B1/pvlib/n8, B1/pygments/n1, B1/pygments/n2, B1/pygments/n4, B1/pygments/n8, B1/seaborn/n1, B1/seaborn/n2, B1/seaborn/n4, B1/seaborn/n8, B1/sphinx/n1, B1/sphinx/n2, B1/sphinx/n4, B1/sphinx/n8, B1/sqlalchemy/n1, B1/sqlalchemy/n2, B1/sqlglot/n1, B1/sqlglot/n2, B1/sqlglot/n4, B1/sqlglot/n8, B1/sympy/n1, B1/sympy/n2, B1/xarray/n1, B1/xarray/n2. ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line
+**Ran beside other lanes** (set-up times not comparable with a run alone): 37 run(s): B1/dask/n1, B1/dask/n2, B1/datasette/n1, B1/datasette/n2, B1/datasette/n4, B1/datasette/n8, B1/loguru/n1, B1/loguru/n2, B1/loguru/n4, B1/loguru/n8, B1/pvlib/n1, B1/pvlib/n2, B1/pvlib/n4, B1/pvlib/n8, B1/pygments/n1, B1/pygments/n2, B1/pygments/n4, B1/pygments/n8, B1/seaborn/n1, B1/seaborn/n2, B1/seaborn/n4, B1/seaborn/n8, B1/sphinx/n1, B1/sphinx/n2, B1/sphinx/n4, B1/sphinx/n8, B1/sqlalchemy/n1, B1/sqlalchemy/n2, B1/sqlglot/n1, B1/sqlglot/n2, B1/sqlglot/n4, B1/sqlglot/n8, B1/sympy/n1, B1/sympy/n2, B1/xarray/n1, B1/xarray/n2, B1/xarray/n2/recheck-20261217. ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line
 
 ## What fits: estimated from the complete isolated runs
 
