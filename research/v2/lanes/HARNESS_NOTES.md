@@ -920,3 +920,19 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
     re-run entries, refused not-in-history entries as not_valid), PART2.md, phases.py part2;
   - gate: after_tag.done, nriso_full.done, no b3tm_after.sh, no regen_lane.sh, no main.window; holds main_rerun.lock;
     then the sqlalchemy ablation once as slot_1216 set it (14G, one CPU, side.lock, quiet slot).
+
+## 2026-12-18 17:35Z: Track E's v2.6.0 column is PROVISO_FIX unset; Part 2 smoke test (user, 2026-12-18)
+- Track E's "v2.6.0" column already ran with PROVISO_FIX unset at the tagged commit: release.json v2.6.0 -> null,
+  v26_rerun.env_of removes the variable, and the tagged impact/importstate _fixes_on reads it at each call (unset: the
+  default set). Nothing switched, nothing rerun.
+- Check on the first finished project, B1 pvlib (v26_unset_check.py; results/v26/unset_vs_explicit_pvlib.json): a
+  throwaway Track E run with PROVISO_FIX=F1,F3,F5,F6 (V26E_TEST_OUT=$W/tri/v26e-explicit, main slice 2G, one CPU, nice
+  19) against Track E's own: 100 pair-scenarios (50 pairs, S and F), 100 identical, 0 different ("v2.6.0" and "check").
+- Part 2 smoke test (part2_run.py smoke, 5c00be4b): B1 loguru 83c9d118 (rank 5, not in the sample), side slice (2G,
+  CPU 5, idle, one recording process), throwaway PART2_HOME=$W/tri/part2smoke (removed after; log kept at
+  ~/proviso-logs/part2-smoke-20261218.log). v2.5.1 step 711 s, v2.6.0 step (valuerts_only, own recording 92 s) 102 s,
+  collect and phases.py part2 ran. Map, testmon database and NameRTS cache recorded fresh; nothing written outside the
+  throwaway folder but overnight/inflight records. No runner problem found; nothing fixed. Every tool's selection and
+  miss count as stored; universe 1497 against 1498 stored: test_filesink_rotation.py::test_time_rotation_reopening_native
+  failed in the fresh base run ([True]) and in S ([False]), a clock-dependent rotation test, left out as any test failing
+  in the base run. Not exercised: the B1-H, B1b and B3 paths, and v26_rerun as a Part 2 step.
