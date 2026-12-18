@@ -384,6 +384,7 @@ def part_a(rowset):
         "share_median": {NAME[t]: descr(no90, t, "share") for t in ["proviso"] + OTHERS}}
     X["B1 every pair in scenario S is the A2 set; breaking-only is in the sensitivity family"] = {}
     res["counts"] = {"B1 pairs": len(by["B1"]), "B1 breaking pairs (S)": len(safety["B1"]), "B1b cases": len(by["B1b"]),
+                     "B1b freeze rows": sum(1 for x in by["B1b"] if x.get("freeze")),
                      "B3 cases": len(by["B3"]), "B3 session-level": sum(1 for c in by["B3"] if c.get("session")),
                      "B3 >= 90% failing": sum(1 for c in by["B3"] if c.get("fail90")),
                      "held-out pairs": len(by["held-out"]),
@@ -444,10 +445,14 @@ def write_a(res):
          f"{res['notes']['B1b']['included']}; redo rows {res['notes']['B1b']['redo_rows']}, rows run in full on v2.5.1 "
          f"{res['notes']['B1b']['native_rows']}); B3 as results/b3/report.md's counted cases (reproduced, inclusion rule: "
          f"{res['notes']['B3']['counted']}); held-out as results/heldout/b1/report.md (every pair). **Differences**: "
-         "END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); B1b rows "
-         "that ran through the disk freeze of 2026-12-16 (sympy 20428, 23117, 24152; **pending their rerun**, user "
-         "2026-12-18) are left out of every time figure, their selections counted as stored (as VALUERTS_V25.md); a "
-         "tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.", "",
+         "END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); " +
+         (f"B1b rows that ran through the disk freeze of 2026-12-16 ({c.get('B1b freeze rows', 0)} read: sympy 20428, "
+          "23117, 24152; **pending their rerun**, user 2026-12-18) are left out of every time figure, their selections "
+          "counted as stored (as VALUERTS_V25.md); " if c.get("B1b freeze rows") else
+          "the three B1b rows that ran through the disk freeze of 2026-12-16 (sympy 20428, 23117, 24152) were run "
+          "again on 2026-12-18 and the reruns are counted like every row; the freeze rows are kept in "
+          "results/b1b/superseded.jsonl (user, 2026-12-17/18); ") +
+         "a tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.", "",
          f"**Counts.** B1 pairs {c['B1 pairs']} (breaking in S: {c['B1 breaking pairs (S)']}); B1b cases {c['B1b cases']}; "
          f"B3 cases {c['B3 cases']} (session-level collection failures {c['B3 session-level']}: the B3 report's "
          f"definition; >= 90% of tests failing: {c['B3 >= 90% failing']}); held-out pairs {c['held-out pairs']} "
