@@ -101,7 +101,9 @@ def _b1b_rows():
     own = [r for r in V.rows_of(glob.glob(os.path.join(V.RES, "b1b", "rows.w*.jsonl")))
            if r.get("repo") == "sympy__sympy" and str(r.get("format", "")).endswith("/2.5.1") and r.get("status") == "ok"
            and isinstance(r.get("R"), dict) and "tools" in r["R"]]
-    return _b1b_rows0() + own
+    base = _b1b_rows0()   # v26_eval reads B1b sympy's own rows itself from 2026-12-18: no row twice
+    have = {r["id"] for r in base}
+    return base + [r for r in own if r["id"] not in have]
 
 
 V.b1b_rows = _b1b_rows
