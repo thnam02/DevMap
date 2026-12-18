@@ -55,6 +55,10 @@ run's tree, as _retree does for the redo's own trees. Nothing else in the select
                       DISAGREES, ValueRTS), each replayed with ValueRTS's selection taken from that target's
                       regenerated selections file (no selection is made again; times 0, marked), the scoring as above;
                       rows to results/audit/regen_rescore.jsonl; a disagreement is listed, the run goes on.
+(user, 2026-12-18, after the re-score) The stop rule: any verdict disagreement stops, and so does a selected-count
+difference, unless the path rename explains it: a ValueRTS/traditional redo entry whose stored row counted tests with
+tree-path ids as missing from the map that the regenerated run finds in it, the selected difference being exactly
+those tests (result "agrees after the path rename", not a stop; B1 pylint 38b63ac1d9c1 and c66868215665).
 """
 from __future__ import annotations
 
@@ -388,6 +392,21 @@ def _compare(t, stored_row, new_row):
     out["result"] = "agrees" if not diff and not vdiff else "DISAGREES"
     if diff:
         out["differs"] = diff
+    if diff and not vdiff and redo_own and set(diff) <= {"selected", "files"}:
+        # (user, 2026-12-18) a selected-count difference the path rename explains does not stop the run: the stored
+        # redo counted tests with tree-path ids as missing from the map (new_map_missing) that the wider rename now
+        # finds in the map, and the difference is exactly those tests
+        st_sc = (stored_row or {}).get(sc) or {}
+        tp_old = {n for n in (st_sc.get("new_map_missing") or []) if "/trees/" in n}
+        tp_new = {n for n in (nsc.get("new_map_missing") or []) if "/trees/" in n}
+        gone = tp_old - tp_new
+        d = (st.get("selected") or 0) - (got.get("selected") or 0)
+        out["path_rename_check"] = {"stored_tree_path_missing": len(tp_old), "still_missing": len(tp_new),
+                                    "selected_difference": d}
+        if gone and d == len(gone):
+            out["result"] = "agrees after the path rename"
+            out["why"] = (f"the stored row counted {len(gone)} tests with tree-path ids as missing from the map; "
+                          "the wider rename finds them in the map (path-id artifact in the stored row)")
     if vdiff:
         out["verdict_differs"] = vdiff
     return out
