@@ -852,8 +852,7 @@
        "counted": 50
       },
       "namerts": {
-       "counted": 49,
-       "excluded: tool error": 1
+       "counted": 50
       },
       "proviso": {
        "counted": 50
@@ -876,8 +875,7 @@
        "counted": 50
       },
       "namerts": {
-       "counted": 49,
-       "excluded: tool error": 1
+       "counted": 50
       },
       "proviso": {
        "counted": 50
@@ -2263,10 +2261,339 @@
    },
    {
     "project": "dask",
+    "id": "8639b6e7edbb",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "233d8d6e57ef",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "3a810721c0d6",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "1e3bca3306f1",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "37f468772370",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "52c361ec8625",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "5e96d5f1b5bb",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "bb3302e8ddae",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "6b27fbaabe50",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "7073bd348ab1",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "500bdadfba82",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "cf5bf12850c3",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "285c96f9f4a3",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "46dcabb0eeae",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "035e05a330e7",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "3801bedc7c71",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "5aaeb8cbed2e",
+    "rows": 2,
+    "used": "b1/dask/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "0194ef495f50",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "913026f87bda",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "02a9e8548728",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "ef1c0131b62f",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "7df5674fe31f",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "c2a73036ca68",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "c8ef947bd38e",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "a10e2acf53ad",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "20d7d4d45e15",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "9606e8806110",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "f30bb4990206",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "267272a71604",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "7751beb21807",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "f7a40bab22e6",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "001f4d0aa614",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "f6bd58581379",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
     "id": "c68e71d204b3",
     "rows": 2,
     "used": "b1/dask/rows.w1.jsonl:17",
     "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10T21:33:47Z: run again under the plain-r\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "14f5a90e5628",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "ef66102072b5",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "f1595e9338bd",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "4914f2f58df7",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "ba63b71b6ae6",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "8f730a3a395e",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "fe4abb9bac7e",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "d1bea3f3cafe",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "271d2ae36355",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "13d7c513b102",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "f704b959d251",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "9f2d9046a29c",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "279448836b98",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "5008e1f3b109",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-17T21:45:36Z: NameRTS re-run (user, 2026-\u2026"
    },
    {
     "project": "dask",
@@ -2417,30 +2744,31 @@
    }
   ],
   "report_mismatches": [
-   "sqlalchemy S ekstap: pairs report 37 recount 52",
-   "sqlalchemy S ekstap: vis report (0, 4) recount (0, 5)",
-   "sqlalchemy S ekstap: vis_tests report (0, 16) recount (0, 19)",
-   "sqlalchemy S namerts: pairs report 37 recount 51",
-   "sqlalchemy S namerts: vis report (1, 4) recount (1, 5)",
-   "sqlalchemy S namerts: vis_tests report (13, 16) recount (13, 19)",
-   "sqlalchemy F ekstap: pairs report 37 recount 52",
-   "sqlalchemy F namerts: pairs report 37 recount 51"
+   "dask S namerts: pairs report 49 recount 50",
+   "dask S namerts: vis report (0, 7) recount (0, 8)",
+   "dask S namerts: vis_tests report (0, 19) recount (0, 30)",
+   "dask F namerts: pairs report 49 recount 50"
   ],
   "no_bucket": [],
   "two_buckets": []
  },
  "B1_v251_view": {
   "mismatches": [
-   "sqlalchemy S namerts: pairs report 52 recount 51 (equals the count that keeps did_not_run entries)",
-   "sqlalchemy S namerts: vis report (2, 16) recount (1, 13)",
-   "sqlalchemy S namerts: orig report (2, 16) recount (1, 13)",
-   "sqlalchemy F namerts: pairs report 52 recount 51 (equals the count that keeps did_not_run entries)",
-   "B1b R namerts: pairs report 263 recount 224 (equals the count that keeps did_not_run entries)",
-   "B1b R namerts: vis report (45, 1130) recount (17, 1073)",
-   "B1b R namerts: orig report (45, 1130) recount (17, 1073)"
+   "B1b R proviso: pairs report 159 recount 270",
+   "B1b R traditional: pairs report 25 recount 270",
+   "B1b R testmon: pairs report 24 recount 268",
+   "B1b R testmon: vis report (1, 1) recount (4, 5)",
+   "B1b R testmon: orig report (1, 1) recount (18, 27)",
+   "B1b R namerts: pairs report 24 recount 224",
+   "B1b R namerts: vis report (4, 4) recount (17, 1073)",
+   "B1b R namerts: orig report (4, 4) recount (17, 1073)",
+   "B1b R ekstap: pairs report 24 recount 270",
+   "B1b R ekstap: vis report (0, 0) recount (4, 6)",
+   "B1b R ekstap: orig report (0, 0) recount (4, 6)",
+   "B1b R run_all: pairs report 25 recount 270"
   ],
   "n_keys_compared": 175,
-  "report_keys": 192,
+  "report_keys": 193,
   "did_not_run_entries_counted_by_the_report": {
    "sqlalchemy S namerts": {
     "n": 1,
@@ -2821,9 +3149,9 @@
  "B1b": {
   "planned": 377,
   "planned_from": "results/b1b/sample_list.txt, sympy cut to its first 25 (b1b.SUBSET)",
-  "with_row": 362,
+  "with_row": 377,
   "case_buckets": {
-   "counted": 169,
+   "counted": 184,
    "excluded: inclusion rule (80% of tests fail at base (> 10%); universe takes \u2026)": 2,
    "excluded: skip: no outcomes": 76,
    "excluded: inclusion rule (36% of tests fail at base (> 10%))": 7,
@@ -2842,39 +3170,38 @@
    "excluded: skip: does not build/install here": 5,
    "excluded: inclusion rule (15% of tests fail at base (> 10%))": 3,
    "excluded: status ok but R has no tools (R.timeout=True) \u2014 no named reason in the report": 1,
-   "excluded: inclusion rule (18% of tests fail at base (> 10%))": 1,
-   "excluded: not run yet (no row)": 15
+   "excluded: inclusion rule (18% of tests fail at base (> 10%))": 1
   },
   "tools_on_counted": {
    "proviso": {
-    "counted": 169
+    "counted": 184
    },
    "traditional": {
-    "counted": 169
+    "counted": 184
    },
    "testmon": {
-    "counted": 168,
-    "excluded: tool error": 1
+    "counted": 182,
+    "excluded: tool error": 2
    },
    "namerts": {
-    "counted": 128,
+    "counted": 142,
     "excluded: tool did not run": 34,
-    "excluded: tool error": 7
+    "excluded: tool error": 8
    },
    "ekstap": {
-    "counted": 168,
+    "counted": 183,
     "excluded: tool error": 1
    },
    "tdad": {
     "counted": 159,
-    "excluded: tool error": 10
+    "excluded: tool error": 25
    },
    "run_all": {
-    "counted": 169
+    "counted": 184
    },
    "proviso-v2.3.2": {
     "counted": 16,
-    "excluded: no entry for the tool": 153
+    "excluded: no entry for the tool": 168
    }
   },
   "rows_not_planned": 6,
@@ -4082,9 +4409,7 @@
     "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-30 by limit: the base suite tim\u2026"
    }
   ],
-  "report_mismatches": [
-   "sympy__sympy: no section in report.md (recount: 10 counted, 0 excluded by inclusion, 0 skipped, 0 errors)"
-  ],
+  "report_mismatches": [],
   "bucket_total": 377
  },
  "B3": {
