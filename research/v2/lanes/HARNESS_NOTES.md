@@ -887,3 +887,36 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
   (any difference not on a re-recorded B3 map stops before Track F), the go file, the two timer loops that start side
   units (miss_causes_run.sh, nrlog_sweep.sh) paused with SIGSTOP between their units for Track F's duration, one Track F
   block per project, main.window removed at the end.
+
+## 2026-12-18 16:40Z: items d and e prepared (user, 2026-12-18 "go ahead and prepare them now")
+- Item 1 (answer): a7ebd14b differs from the gate-table commit 72496f9b by two commits, not only the version string: cff3f9e9
+  (the switch reader: PROVISO_FIX unset means the default set F1,F3,F5,F6) and a7ebd14b (VERSION 2.5.1 -> 2.6.0). Under
+  src: 2 files changed, 55 insertions, 7 deletions (impact.py, importstate.py). Track C passed every switch string
+  explicitly ("", "F1", ..., "F1,F3,F5,F6", "F1,F3,F5,F6,F2"), which both readers treat alike, so no measured selection
+  depends on the change.
+- Regeneration (lanes/regen_lane.sh dd2ae28c, 9f727d38):
+  - every mode waits before each pair while a Track F block is open (trackf_block.sh or a trackf-* unit);
+  - stage2auto (tmux regen2a): after overnight/trackf.go, checks every 30 min: nrlog_compress plan b1b-sympy 0
+    candidates and projected C: free >= 12 GB (each to-run target at its kind's largest trial pair: testmon 173 MB,
+    NameRTS 106 MB, re-recorded map 68 MB; need less the virtual disk's slack, from C: free). At 16:26Z: 63 testmon,
+    64 NameRTS, 57 maps, need 22.6 GB, slack 45.3 GB, C: free 31.0 GB -> projection 31.0 GB: holds. Then stage 2 on
+    the side slice;
+  - deferred (tmux regendef): the 36 pairs killed at the 2 GB side cap, main slice (MemoryMax 6G, CPUQuota 100%, nice
+    19, CPUWeight 1, idle IO, OOMScoreAdjust 1000), under main_rerun.lock, after after_tag.done, nriso_full.done and
+    stage 2; tag suffix -s1d; a 6 GB kill goes to results/audit/regen_deferred_main.txt and an alert, not retried.
+- Part 2 (part2_run.py 5682890d, lanes/part2_lane.sh f353383a, b1.py 768fe16b B1_IDS, tmux part2):
+  - own work folder ($W/part2/work: maps, outcomes, testmon and NameRTS data recorded fresh; clones, SWE envs and locks,
+    held-out envs, overnight/ linked), own results folder ($W/part2/results: inputs linked, rows real), worktrees at
+    proviso-v2.5.1 and proviso-v2.6.0 with eval-pc's harness; held-out from root-v251h with the held-out lane's frozen
+    harness (~/devmap-v251-heldout) plus B1_IDS as in 768fe16b (networkx and boto3 ran from 6de5486's copy; here the
+    held-out copy as well);
+  - per case: v2.5.1 step (the benchmark's harness, PROVISO_PHASES=1), then v2.6.0 step: valuerts_only (own recording)
+    for B1 and B1b; v26_rerun.py selection on the step-1 map for B1-H and B3 (no ValueRTS-only mode for B3 or the
+    held-out offline harness; record.py equal at both tags);
+  - three workers, longest first; one case per project or SWE repo at a time; MemAvailable >= 8000 MB; part2.pause;
+    waits while a Track F block is open; PROVISO_WORKERS 4 per case; caps as each lane (24G B1/B1b, 5120M B1-H, 4G
+    B3); a failed or killed step is recorded and not retried;
+  - collect: rows copied to results/audit/part2/rows, summary.json (ValueRTS v2.5.1 vs v2.6.0 per case, the 7 covered
+    re-run entries, refused not-in-history entries as not_valid), PART2.md, phases.py part2;
+  - gate: after_tag.done, nriso_full.done, no b3tm_after.sh, no regen_lane.sh, no main.window; holds main_rerun.lock;
+    then the sqlalchemy ablation once as slot_1216 set it (14G, one CPU, side.lock, quiet slot).
