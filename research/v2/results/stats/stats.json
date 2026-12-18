@@ -1,5 +1,5 @@
 {
- "written": "2026-12-17T14:28:10Z",
+ "written": "2026-12-18T07:38:05Z",
  "rowset": "v2.5.1",
  "plan": "results/stats/PLAN.md (2082bae9; amendments 4b55a782)",
  "versions": {
@@ -26,8 +26,8 @@
   },
   "B1b": {
    "redo_rows": 270,
-   "native_rows": 18,
-   "included": 177
+   "native_rows": 25,
+   "included": 184
   },
   "B3": {
    "counted": 322,
@@ -65,26 +65,26 @@
   },
   "A1 B1 ValueRTS vs NameRTS": {
    "label": "B1, safety, visible rule",
-   "n": 115,
+   "n": 116,
    "clusters": 12,
-   "both_complete": 94,
+   "both_complete": 95,
    "valuerts_only": 18,
    "other_only": 0,
    "neither": 3,
-   "valuerts_complete": 112,
-   "other_complete": 94,
+   "valuerts_complete": 113,
+   "other_complete": 95,
    "valuerts_wilson": [
-    0.9261,
-    0.9911
+    0.9267,
+    0.9912
    ],
    "other_wilson": [
-    0.7369,
-    0.8773
+    0.739,
+    0.8784
    ],
-   "diff": 0.1565,
+   "diff": 0.1552,
    "diff_ci": [
-    0.058,
-    0.3036
+    0.0574,
+    0.301
    ],
    "p": 7.62939453125e-06,
    "few_clusters": true,
@@ -149,26 +149,26 @@
   },
   "A1 B1b ValueRTS vs testmon": {
    "label": "B1b, safety, visible rule",
-   "n": 175,
-   "clusters": 175,
-   "both_complete": 172,
+   "n": 182,
+   "clusters": 182,
+   "both_complete": 179,
    "valuerts_only": 3,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 175,
-   "other_complete": 172,
+   "valuerts_complete": 182,
+   "other_complete": 179,
    "valuerts_wilson": [
-    0.9785,
+    0.9793,
     1.0
    ],
    "other_wilson": [
-    0.9508,
-    0.9942
+    0.9527,
+    0.9944
    ],
-   "diff": 0.0171,
+   "diff": 0.0165,
    "diff_ci": [
     0.0,
-    0.04
+    0.0385
    ],
    "p": 0.25,
    "few_clusters": false,
@@ -177,54 +177,54 @@
   },
   "A1 B1b ValueRTS vs NameRTS": {
    "label": "B1b, safety, visible rule",
-   "n": 135,
-   "clusters": 135,
-   "both_complete": 126,
-   "valuerts_only": 9,
+   "n": 142,
+   "clusters": 142,
+   "both_complete": 131,
+   "valuerts_only": 11,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 135,
-   "other_complete": 126,
+   "valuerts_complete": 142,
+   "other_complete": 131,
    "valuerts_wilson": [
-    0.9723,
+    0.9737,
     1.0
    ],
    "other_wilson": [
-    0.8782,
-    0.9645
+    0.8666,
+    0.9562
    ],
-   "diff": 0.0667,
+   "diff": 0.0775,
    "diff_ci": [
-    0.0296,
-    0.1111
+    0.0352,
+    0.1268
    ],
-   "p": 0.00390625,
+   "p": 0.0009765625,
    "few_clusters": false,
-   "p_holm": 0.1171875,
+   "p_holm": 0.0302734375,
    "testable": true
   },
   "A1 B1b ValueRTS vs EkstaP": {
    "label": "B1b, safety, visible rule",
-   "n": 176,
-   "clusters": 176,
-   "both_complete": 172,
+   "n": 183,
+   "clusters": 183,
+   "both_complete": 179,
    "valuerts_only": 4,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 176,
-   "other_complete": 172,
+   "valuerts_complete": 183,
+   "other_complete": 179,
    "valuerts_wilson": [
-    0.9786,
+    0.9794,
     1.0
    ],
    "other_wilson": [
-    0.943,
-    0.9911
+    0.9452,
+    0.9915
    ],
-   "diff": 0.0227,
+   "diff": 0.0219,
    "diff_ci": [
-    0.0057,
-    0.0455
+    0.0055,
+    0.0437
    ],
    "p": 0.125,
    "few_clusters": false,
@@ -233,20 +233,20 @@
   },
   "A1 B1b ValueRTS vs traditional rule": {
    "label": "B1b, safety, visible rule",
-   "n": 177,
-   "clusters": 177,
-   "both_complete": 177,
+   "n": 184,
+   "clusters": 184,
+   "both_complete": 184,
    "valuerts_only": 0,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 177,
-   "other_complete": 177,
+   "valuerts_complete": 184,
+   "other_complete": 184,
    "valuerts_wilson": [
-    0.9788,
+    0.9795,
     1.0
    ],
    "other_wilson": [
-    0.9788,
+    0.9795,
     1.0
    ],
    "diff": 0.0,
@@ -648,7 +648,7 @@
    ],
    "p": 0.015625,
    "few_clusters": true,
-   "p_holm": 0.40625,
+   "p_holm": 0.390625,
    "testable": true
   },
   "A1 B3 pylint-dev__pylint ValueRTS vs EkstaP": {
@@ -962,7 +962,7 @@
    ],
    "p": 0.0009122341871261597,
    "few_clusters": false,
-   "p_holm": 0.028800841534633907,
+   "p_holm": 0.029700867832591217,
    "testable": true
   },
   "A1 B3 sympy__sympy ValueRTS vs EkstaP": {
@@ -1026,26 +1026,26 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.1501,
-   "valuerts_mean": 0.3399,
+   "valuerts_median": 0.1488,
+   "valuerts_mean": 0.3395,
    "other_median": 0.2005,
    "other_mean": 0.395,
    "median_diff": 0.0,
    "median_diff_ci": [
     -0.0086,
-    0.01
+    0.0099
    ],
    "lower": 244,
-   "equal": 83,
-   "higher": 281,
-   "p": 0.14644902369076515,
+   "equal": 87,
+   "higher": 277,
+   "p": 0.12280588536196092,
    "wilcoxon": {
-    "p": 0.14644902369076515,
+    "p": 0.12280588536196092,
     "method": "approx",
-    "n_nonzero": 525,
-    "W+": 63987.5,
-    "W-": 74087.5,
-    "rank_biserial": -0.0731
+    "n_nonzero": 521,
+    "W+": 62685.5,
+    "W-": 73295.5,
+    "rank_biserial": -0.078
    },
    "per_project": {
     "dask": {
@@ -1090,11 +1090,11 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.1942,
+     "valuerts_median": 0.1884,
      "other_median": 0.3935,
      "lower": 10,
-     "equal": 0,
-     "higher": 40
+     "equal": 4,
+     "higher": 36
     },
     "seaborn": {
      "n": 50,
@@ -1150,38 +1150,38 @@
   },
   "A2 B1 share ValueRTS vs NameRTS": {
    "label": "B1, share",
-   "n": 606,
+   "n": 607,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.1501,
-   "valuerts_mean": 0.3393,
-   "other_median": 0.3739,
-   "other_mean": 0.4444,
+   "valuerts_median": 0.1495,
+   "valuerts_mean": 0.34,
+   "other_median": 0.3847,
+   "other_mean": 0.4495,
    "median_diff": 0.0,
    "median_diff_ci": [
-    -0.0345,
-    0.008
+    -0.0375,
+    0.0076
    ],
-   "lower": 295,
-   "equal": 68,
-   "higher": 243,
-   "p": 4.169839953989729e-10,
+   "lower": 297,
+   "equal": 73,
+   "higher": 237,
+   "p": 3.2452728483639825e-11,
    "wilcoxon": {
-    "p": 4.169839953989729e-10,
+    "p": 3.2452728483639825e-11,
     "method": "approx",
-    "n_nonzero": 538,
-    "W+": 49958.5,
-    "W-": 95032.5,
-    "rank_biserial": -0.3109
+    "n_nonzero": 534,
+    "W+": 47754.0,
+    "W-": 95091.0,
+    "rank_biserial": -0.3314
    },
    "per_project": {
     "dask": {
-     "n": 49,
-     "valuerts_median": 0.2315,
-     "other_median": 0.6777,
-     "lower": 29,
-     "equal": 7,
-     "higher": 13
+     "n": 50,
+     "valuerts_median": 0.2436,
+     "other_median": 0.8357,
+     "lower": 31,
+     "equal": 8,
+     "higher": 11
     },
     "datasette": {
      "n": 52,
@@ -1217,11 +1217,11 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.1942,
+     "valuerts_median": 0.1884,
      "other_median": 0.9022,
      "lower": 30,
-     "equal": 0,
-     "higher": 20
+     "equal": 4,
+     "higher": 16
     },
     "seaborn": {
      "n": 50,
@@ -1272,7 +1272,7 @@
      "higher": 8
     }
    },
-   "p_holm": 1.9181263788352754e-08,
+   "p_holm": 1.492825510247432e-09,
    "testable": true
   },
   "A2 B1 share ValueRTS vs EkstaP": {
@@ -1280,26 +1280,26 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.1501,
-   "valuerts_mean": 0.3399,
+   "valuerts_median": 0.1488,
+   "valuerts_mean": 0.3395,
    "other_median": 1.0,
    "other_mean": 0.8412,
-   "median_diff": -0.6484,
+   "median_diff": -0.6513,
    "median_diff_ci": [
     -0.8257,
     -0.2028
    ],
    "lower": 449,
-   "equal": 92,
-   "higher": 67,
-   "p": 2.8454025130634944e-72,
+   "equal": 96,
+   "higher": 63,
+   "p": 3.4287067041053986e-72,
    "wilcoxon": {
-    "p": 2.8454025130634944e-72,
+    "p": 3.4287067041053986e-72,
     "method": "approx",
-    "n_nonzero": 516,
-    "W+": 5771.0,
-    "W-": 127615.0,
-    "rank_biserial": -0.9135
+    "n_nonzero": 512,
+    "W+": 5483.0,
+    "W-": 125845.0,
+    "rank_biserial": -0.9165
    },
    "per_project": {
     "dask": {
@@ -1344,11 +1344,11 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.1942,
+     "valuerts_median": 0.1884,
      "other_median": 1.0,
      "lower": 41,
-     "equal": 5,
-     "higher": 4
+     "equal": 9,
+     "higher": 0
     },
     "seaborn": {
      "n": 50,
@@ -1399,7 +1399,7 @@
      "higher": 0
     }
    },
-   "p_holm": 1.7072415078380967e-70,
+   "p_holm": 2.0572240224632393e-70,
    "testable": true
   },
   "A2 B1 share ValueRTS vs traditional rule": {
@@ -1407,11 +1407,11 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.1501,
-   "valuerts_mean": 0.3399,
+   "valuerts_median": 0.1488,
+   "valuerts_mean": 0.3395,
    "other_median": 1.0,
-   "other_mean": 0.7414,
-   "median_diff": -0.181,
+   "other_mean": 0.7411,
+   "median_diff": -0.1812,
    "median_diff_ci": [
     -0.6343,
     -0.0046
@@ -1419,9 +1419,9 @@
    "lower": 356,
    "equal": 222,
    "higher": 30,
-   "p": 6.749323848009603e-63,
+   "p": 6.749274538099373e-63,
    "wilcoxon": {
-    "p": 6.749323848009603e-63,
+    "p": 6.749274538099373e-63,
     "method": "approx",
     "n_nonzero": 386,
     "W+": 628.0,
@@ -1471,7 +1471,7 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.1942,
+     "valuerts_median": 0.1884,
      "other_median": 1.0,
      "lower": 23,
      "equal": 25,
@@ -1526,7 +1526,7 @@
      "higher": 0
     }
    },
-   "p_holm": 3.982101070325666e-61,
+   "p_holm": 3.98207197747863e-61,
    "testable": true
   },
   "A2 B1 e2e ValueRTS vs testmon": {
@@ -1534,26 +1534,26 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.3543,
-   "valuerts_mean": 0.4735,
+   "valuerts_median": 0.3534,
+   "valuerts_mean": 0.4731,
    "other_median": 0.2362,
    "other_mean": 0.4442,
    "median_diff": 0.0237,
    "median_diff_ci": [
     -0.018,
-    0.1209
+    0.1198
    ],
    "lower": 261,
    "equal": 0,
    "higher": 347,
-   "p": 0.0003077099291126173,
+   "p": 0.00032859910645777007,
    "wilcoxon": {
-    "p": 0.0003077099291126173,
+    "p": 0.00032859910645777007,
     "method": "approx",
     "n_nonzero": 608,
-    "W+": 108205.0,
-    "W-": 76931.0,
-    "rank_biserial": 0.1689
+    "W+": 108131.0,
+    "W-": 77005.0,
+    "rank_biserial": 0.1681
    },
    "per_project": {
     "dask": {
@@ -1598,7 +1598,7 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.2452,
+     "valuerts_median": 0.2394,
      "other_median": 0.4123,
      "lower": 9,
      "equal": 0,
@@ -1653,43 +1653,43 @@
      "higher": 23
     }
    },
-   "p_holm": 0.010769847518941604,
+   "p_holm": 0.011500968726021953,
    "testable": true
   },
   "A2 B1 e2e ValueRTS vs NameRTS": {
    "label": "B1, e2e",
-   "n": 606,
+   "n": 607,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.3543,
-   "valuerts_mean": 0.4734,
-   "other_median": 0.3926,
-   "other_mean": 0.4861,
-   "median_diff": -0.0048,
+   "valuerts_median": 0.3547,
+   "valuerts_mean": 0.4739,
+   "other_median": 0.4021,
+   "other_mean": 0.4912,
+   "median_diff": -0.0052,
    "median_diff_ci": [
-    -0.0287,
-    0.0411
+    -0.032,
+    0.0372
    ],
-   "lower": 333,
+   "lower": 339,
    "equal": 2,
-   "higher": 271,
-   "p": 0.10616389623267367,
+   "higher": 266,
+   "p": 0.05401547560768256,
    "wilcoxon": {
-    "p": 0.10616389623267367,
+    "p": 0.05401547560768256,
     "method": "approx",
-    "n_nonzero": 604,
-    "W+": 84423.0,
-    "W-": 98287.0,
-    "rank_biserial": -0.0759
+    "n_nonzero": 605,
+    "W+": 83370.5,
+    "W-": 99944.5,
+    "rank_biserial": -0.0904
    },
    "per_project": {
     "dask": {
-     "n": 49,
-     "valuerts_median": 0.2352,
-     "other_median": 0.6861,
-     "lower": 34,
+     "n": 50,
+     "valuerts_median": 0.2671,
+     "other_median": 0.8462,
+     "lower": 40,
      "equal": 0,
-     "higher": 15
+     "higher": 10
     },
     "datasette": {
      "n": 52,
@@ -1725,7 +1725,7 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.2452,
+     "valuerts_median": 0.2394,
      "other_median": 0.9369,
      "lower": 30,
      "equal": 0,
@@ -1788,8 +1788,8 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.3543,
-   "valuerts_mean": 0.4735,
+   "valuerts_median": 0.3534,
+   "valuerts_mean": 0.4731,
    "other_median": 1.0058,
    "other_mean": 0.8603,
    "median_diff": -0.5571,
@@ -1800,14 +1800,14 @@
    "lower": 466,
    "equal": 1,
    "higher": 141,
-   "p": 4.864271632331846e-44,
+   "p": 4.5889480952274e-44,
    "wilcoxon": {
-    "p": 4.864271632331846e-44,
+    "p": 4.5889480952274e-44,
     "method": "approx",
     "n_nonzero": 607,
-    "W+": 32100.5,
-    "W-": 152427.5,
-    "rank_biserial": -0.6521
+    "W+": 32082.5,
+    "W-": 152445.5,
+    "rank_biserial": -0.6523
    },
    "per_project": {
     "dask": {
@@ -1852,7 +1852,7 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.2452,
+     "valuerts_median": 0.2394,
      "other_median": 1.0154,
      "lower": 40,
      "equal": 0,
@@ -1907,7 +1907,7 @@
      "higher": 4
     }
    },
-   "p_holm": 2.8212775467524705e-42,
+   "p_holm": 2.661589895231892e-42,
    "testable": true
   },
   "A2 B1 e2e ValueRTS vs traditional rule": {
@@ -1915,10 +1915,10 @@
    "n": 608,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.3543,
-   "valuerts_mean": 0.4735,
+   "valuerts_median": 0.3534,
+   "valuerts_mean": 0.4731,
    "other_median": 1.0,
-   "other_mean": 0.7414,
+   "other_mean": 0.7411,
    "median_diff": -0.0198,
    "median_diff_ci": [
     -0.2025,
@@ -1927,9 +1927,9 @@
    "lower": 312,
    "equal": 0,
    "higher": 296,
-   "p": 2.213972543860034e-22,
+   "p": 2.2139753644447063e-22,
    "wilcoxon": {
-    "p": 2.213972543860034e-22,
+    "p": 2.2139753644447063e-22,
     "method": "approx",
     "n_nonzero": 608,
     "W+": 50400.5,
@@ -1979,7 +1979,7 @@
     },
     "pylint": {
      "n": 50,
-     "valuerts_median": 0.2452,
+     "valuerts_median": 0.2394,
      "other_median": 1.0,
      "lower": 22,
      "equal": 0,
@@ -2034,34 +2034,34 @@
      "higher": 30
     }
    },
-   "p_holm": 1.1512657228072178e-20,
+   "p_holm": 1.1291274358668002e-20,
    "testable": true
   },
   "A2 B1b share ValueRTS vs testmon": {
    "label": "B1b, share",
-   "n": 173,
-   "clusters": 173,
+   "n": 180,
+   "clusters": 180,
    "few_clusters": false,
-   "valuerts_median": 0.294,
-   "valuerts_mean": 0.4448,
-   "other_median": 0.3848,
-   "other_mean": 0.4689,
+   "valuerts_median": 0.2913,
+   "valuerts_mean": 0.4404,
+   "other_median": 0.3833,
+   "other_mean": 0.4675,
    "median_diff": -0.0017,
    "median_diff_ci": [
     -0.0058,
     0.0
    ],
-   "lower": 91,
+   "lower": 94,
    "equal": 27,
-   "higher": 55,
-   "p": 0.00847626115283445,
+   "higher": 59,
+   "p": 0.005306463654607175,
    "wilcoxon": {
-    "p": 0.00847626115283445,
+    "p": 0.005306463654607175,
     "method": "approx",
-    "n_nonzero": 146,
-    "W+": 4018.0,
-    "W-": 6713.0,
-    "rank_biserial": -0.2511
+    "n_nonzero": 153,
+    "W+": 4360.0,
+    "W-": 7421.0,
+    "rank_biserial": -0.2598
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2105,42 +2105,42 @@
      "higher": 8
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0103,
-     "other_median": 0.0015,
-     "lower": 3,
+     "n": 22,
+     "valuerts_median": 0.0155,
+     "other_median": 0.0151,
+     "lower": 6,
      "equal": 0,
-     "higher": 12
+     "higher": 16
     }
    },
-   "p_holm": 0.22885905112653016,
+   "p_holm": 0.1485809823290009,
    "testable": true
   },
   "A2 B1b share ValueRTS vs NameRTS": {
    "label": "B1b, share",
-   "n": 133,
-   "clusters": 133,
+   "n": 140,
+   "clusters": 140,
    "few_clusters": false,
-   "valuerts_median": 0.212,
-   "valuerts_mean": 0.3796,
-   "other_median": 0.4779,
-   "other_mean": 0.4941,
-   "median_diff": -0.0951,
+   "valuerts_median": 0.2114,
+   "valuerts_mean": 0.3772,
+   "other_median": 0.4796,
+   "other_mean": 0.4935,
+   "median_diff": -0.0979,
    "median_diff_ci": [
-    -0.147,
+    -0.1522,
     -0.0324
    ],
-   "lower": 92,
+   "lower": 97,
    "equal": 1,
-   "higher": 40,
-   "p": 1.9919428971738065e-07,
+   "higher": 42,
+   "p": 1.16244256159456e-07,
    "wilcoxon": {
-    "p": 1.9919428971738065e-07,
+    "p": 1.16244256159456e-07,
     "method": "approx",
-    "n_nonzero": 132,
-    "W+": 2099.5,
-    "W-": 6678.5,
-    "rank_biserial": -0.5216
+    "n_nonzero": 139,
+    "W+": 2344.5,
+    "W-": 7385.5,
+    "rank_biserial": -0.5181
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2176,42 +2176,42 @@
      "higher": 20
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0103,
-     "other_median": 0.0184,
-     "lower": 9,
+     "n": 22,
+     "valuerts_median": 0.0155,
+     "other_median": 0.0244,
+     "lower": 14,
      "equal": 0,
-     "higher": 6
+     "higher": 8
     }
    },
-   "p_holm": 8.366160168129987e-06,
+   "p_holm": 4.882258758697152e-06,
    "testable": true
   },
   "A2 B1b share ValueRTS vs EkstaP": {
    "label": "B1b, share",
-   "n": 174,
-   "clusters": 174,
+   "n": 181,
+   "clusters": 181,
    "few_clusters": false,
-   "valuerts_median": 0.2992,
-   "valuerts_mean": 0.448,
+   "valuerts_median": 0.294,
+   "valuerts_mean": 0.4435,
    "other_median": 1.0,
-   "other_mean": 0.9352,
-   "median_diff": -0.6135,
+   "other_mean": 0.9326,
+   "median_diff": -0.6112,
    "median_diff_ci": [
     -0.7291,
-    -0.4305
+    -0.4228
    ],
-   "lower": 140,
+   "lower": 147,
    "equal": 21,
    "higher": 13,
-   "p": 2.316679803757427e-22,
+   "p": 1.6394621715808474e-23,
    "wilcoxon": {
-    "p": 2.316679803757427e-22,
+    "p": 1.6394621715808474e-23,
     "method": "approx",
-    "n_nonzero": 153,
-    "W+": 550.5,
-    "W-": 11230.5,
-    "rank_biserial": -0.9065
+    "n_nonzero": 160,
+    "W+": 574.5,
+    "W-": 12305.5,
+    "rank_biserial": -0.9108
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2255,42 +2255,42 @@
      "higher": 3
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0103,
+     "n": 22,
+     "valuerts_median": 0.0155,
      "other_median": 1.0,
-     "lower": 12,
+     "lower": 19,
      "equal": 0,
      "higher": 3
     }
    },
-   "p_holm": 1.1815066999162878e-20,
+   "p_holm": 8.525203292220407e-22,
    "testable": true
   },
   "A2 B1b share ValueRTS vs traditional rule": {
    "label": "B1b, share",
-   "n": 174,
-   "clusters": 174,
+   "n": 181,
+   "clusters": 181,
    "few_clusters": false,
-   "valuerts_median": 0.2992,
-   "valuerts_mean": 0.448,
-   "other_median": 0.9525,
-   "other_mean": 0.6178,
+   "valuerts_median": 0.294,
+   "valuerts_mean": 0.4435,
+   "other_median": 0.9594,
+   "other_mean": 0.6217,
    "median_diff": 0.0,
    "median_diff_ci": [
     0.0,
     0.0
    ],
-   "lower": 57,
+   "lower": 62,
    "equal": 99,
-   "higher": 18,
-   "p": 6.486615442272152e-11,
+   "higher": 20,
+   "p": 9.631056535360583e-12,
    "wilcoxon": {
-    "p": 6.486615442272152e-11,
+    "p": 9.631056535360583e-12,
     "method": "approx",
-    "n_nonzero": 75,
-    "W+": 188.0,
-    "W-": 2662.0,
-    "rank_biserial": -0.8681
+    "n_nonzero": 82,
+    "W+": 228.0,
+    "W-": 3175.0,
+    "rank_biserial": -0.866
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2334,42 +2334,42 @@
      "higher": 6
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0103,
-     "other_median": 0.1418,
-     "lower": 6,
+     "n": 22,
+     "valuerts_median": 0.0155,
+     "other_median": 0.8792,
+     "lower": 11,
      "equal": 0,
-     "higher": 9
+     "higher": 11
     }
    },
-   "p_holm": 3.0487092578679117e-09,
+   "p_holm": 4.526596571619474e-10,
    "testable": true
   },
   "A2 B1b e2e ValueRTS vs testmon": {
    "label": "B1b, e2e",
-   "n": 173,
-   "clusters": 173,
+   "n": 180,
+   "clusters": 180,
    "few_clusters": false,
-   "valuerts_median": 0.4682,
-   "valuerts_mean": 0.6541,
-   "other_median": 0.4414,
-   "other_mean": 0.527,
-   "median_diff": -0.0154,
+   "valuerts_median": 0.4624,
+   "valuerts_mean": 0.6431,
+   "other_median": 0.4342,
+   "other_mean": 0.5245,
+   "median_diff": -0.0171,
    "median_diff_ci": [
-    -0.0383,
-    -0.0072
+    -0.0375,
+    -0.008
    ],
-   "lower": 105,
+   "lower": 110,
    "equal": 0,
-   "higher": 68,
-   "p": 0.9040819335099417,
+   "higher": 70,
+   "p": 0.9010948059710858,
    "wilcoxon": {
-    "p": 0.9040819335099417,
+    "p": 0.9010948059710858,
     "method": "approx",
-    "n_nonzero": 173,
-    "W+": 7605.0,
-    "W-": 7446.0,
-    "rank_biserial": 0.0106
+    "n_nonzero": 180,
+    "W+": 8058.0,
+    "W-": 8232.0,
+    "rank_biserial": -0.0107
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2413,12 +2413,12 @@
      "higher": 30
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0527,
-     "other_median": 0.0259,
-     "lower": 11,
+     "n": 22,
+     "valuerts_median": 0.063,
+     "other_median": 0.0349,
+     "lower": 16,
      "equal": 0,
-     "higher": 4
+     "higher": 6
     }
    },
    "p_holm": 1.0,
@@ -2426,29 +2426,29 @@
   },
   "A2 B1b e2e ValueRTS vs NameRTS": {
    "label": "B1b, e2e",
-   "n": 81,
-   "clusters": 81,
+   "n": 88,
+   "clusters": 88,
    "few_clusters": false,
-   "valuerts_median": 0.2748,
-   "valuerts_mean": 0.5426,
-   "other_median": 0.6506,
-   "other_mean": 0.5417,
-   "median_diff": -0.0627,
+   "valuerts_median": 0.2739,
+   "valuerts_mean": 0.529,
+   "other_median": 0.6165,
+   "other_mean": 0.541,
+   "median_diff": -0.0653,
    "median_diff_ci": [
-    -0.163,
-    -0.0118
+    -0.1643,
+    -0.0217
    ],
-   "lower": 54,
+   "lower": 59,
    "equal": 0,
-   "higher": 27,
-   "p": 0.01892128697322825,
+   "higher": 29,
+   "p": 0.01049960228886149,
    "wilcoxon": {
-    "p": 0.01892128697322825,
+    "p": 0.01049960228886149,
     "method": "approx",
-    "n_nonzero": 81,
-    "W+": 1162.0,
-    "W-": 2159.0,
-    "rank_biserial": -0.3002
+    "n_nonzero": 88,
+    "W+": 1343.0,
+    "W-": 2573.0,
+    "rank_biserial": -0.3141
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2476,42 +2476,42 @@
      "higher": 16
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0527,
-     "other_median": 0.076,
-     "lower": 10,
+     "n": 22,
+     "valuerts_median": 0.063,
+     "other_median": 0.0793,
+     "lower": 15,
      "equal": 0,
-     "higher": 5
+     "higher": 7
     }
    },
-   "p_holm": 0.47303217433070627,
+   "p_holm": 0.2729896595103988,
    "testable": true
   },
   "A2 B1b e2e ValueRTS vs EkstaP": {
    "label": "B1b, e2e",
-   "n": 88,
-   "clusters": 88,
+   "n": 95,
+   "clusters": 95,
    "few_clusters": false,
-   "valuerts_median": 0.3363,
-   "valuerts_mean": 0.562,
-   "other_median": 1.0185,
-   "other_mean": 0.9471,
-   "median_diff": -0.5313,
+   "valuerts_median": 0.3176,
+   "valuerts_mean": 0.5479,
+   "other_median": 1.0182,
+   "other_mean": 0.9416,
+   "median_diff": -0.5258,
    "median_diff_ci": [
-    -0.7498,
-    -0.3767
+    -0.7487,
+    -0.345
    ],
-   "lower": 67,
+   "lower": 74,
    "equal": 0,
    "higher": 21,
-   "p": 1.6187184797106455e-07,
+   "p": 1.6806042275769164e-08,
    "wilcoxon": {
-    "p": 1.6187184797106455e-07,
+    "p": 1.6806042275769164e-08,
     "method": "approx",
-    "n_nonzero": 88,
-    "W+": 699.0,
-    "W-": 3217.0,
-    "rank_biserial": -0.643
+    "n_nonzero": 95,
+    "W+": 760.0,
+    "W-": 3800.0,
+    "rank_biserial": -0.6667
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2547,42 +2547,42 @@
      "higher": 6
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0527,
-     "other_median": 1.0053,
-     "lower": 11,
+     "n": 22,
+     "valuerts_median": 0.063,
+     "other_median": 1.0057,
+     "lower": 18,
      "equal": 0,
      "higher": 4
     }
    },
-   "p_holm": 6.960489462755775e-06,
+   "p_holm": 7.22659817858074e-07,
    "testable": true
   },
   "A2 B1b e2e ValueRTS vs traditional rule": {
    "label": "B1b, e2e",
-   "n": 174,
-   "clusters": 174,
+   "n": 181,
+   "clusters": 181,
    "few_clusters": false,
-   "valuerts_median": 0.4788,
-   "valuerts_mean": 0.6561,
-   "other_median": 0.9524,
-   "other_mean": 0.6178,
-   "median_diff": 0.004,
+   "valuerts_median": 0.4682,
+   "valuerts_mean": 0.6451,
+   "other_median": 0.9593,
+   "other_mean": 0.6217,
+   "median_diff": 0.0039,
    "median_diff_ci": [
-    0.0037,
-    0.0052
+    0.0036,
+    0.005
    ],
-   "lower": 40,
+   "lower": 45,
    "equal": 0,
-   "higher": 134,
-   "p": 0.0006375696017017544,
+   "higher": 136,
+   "p": 0.0043566645009242766,
    "wilcoxon": {
-    "p": 0.0006375696017017544,
+    "p": 0.0043566645009242766,
     "method": "approx",
-    "n_nonzero": 174,
-    "W+": 9885.0,
-    "W-": 5340.0,
-    "rank_biserial": 0.2985
+    "n_nonzero": 181,
+    "W+": 10248.0,
+    "W-": 6223.0,
+    "rank_biserial": 0.2444
    },
    "per_project": {
     "mwaskom__seaborn": {
@@ -2626,15 +2626,15 @@
      "higher": 59
     },
     "sympy__sympy": {
-     "n": 15,
-     "valuerts_median": 0.0527,
-     "other_median": 0.1418,
-     "lower": 6,
+     "n": 22,
+     "valuerts_median": 0.063,
+     "other_median": 0.8792,
+     "lower": 11,
      "equal": 0,
-     "higher": 9
+     "higher": 11
     }
    },
-   "p_holm": 0.021039796856157898,
+   "p_holm": 0.12634327052680402,
    "testable": true
   },
   "A2 B3 share ValueRTS vs testmon": {
@@ -3408,7 +3408,7 @@
      "higher": 9
     }
    },
-   "p_holm": 0.20776715167639837,
+   "p_holm": 0.20034689625938415,
    "testable": true
   },
   "A2 held-out share ValueRTS vs EkstaP": {
@@ -3724,7 +3724,7 @@
      "higher": 4
     }
    },
-   "p_holm": 0.028800841534633907,
+   "p_holm": 0.029700867832591217,
    "testable": true
   },
   "A2 held-out e2e ValueRTS vs EkstaP": {
@@ -3917,26 +3917,26 @@
   },
   "A1 B1 ValueRTS vs NameRTS (original rule)": {
    "label": "B1, safety, original rule",
-   "n": 115,
+   "n": 116,
    "clusters": 12,
-   "both_complete": 94,
+   "both_complete": 95,
    "valuerts_only": 18,
    "other_only": 0,
    "neither": 3,
-   "valuerts_complete": 112,
-   "other_complete": 94,
+   "valuerts_complete": 113,
+   "other_complete": 95,
    "valuerts_wilson": [
-    0.9261,
-    0.9911
+    0.9267,
+    0.9912
    ],
    "other_wilson": [
-    0.7369,
-    0.8773
+    0.739,
+    0.8784
    ],
-   "diff": 0.1565,
+   "diff": 0.1552,
    "diff_ci": [
-    0.058,
-    0.3036
+    0.0574,
+    0.301
    ],
    "p": 7.62939453125e-06,
    "few_clusters": true,
@@ -4001,82 +4001,82 @@
   },
   "A1 B1b ValueRTS vs testmon (original rule)": {
    "label": "B1b, safety, original rule",
-   "n": 175,
-   "clusters": 175,
-   "both_complete": 166,
+   "n": 182,
+   "clusters": 182,
+   "both_complete": 173,
    "valuerts_only": 9,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 175,
-   "other_complete": 166,
+   "valuerts_complete": 182,
+   "other_complete": 173,
    "valuerts_wilson": [
-    0.9785,
+    0.9793,
     1.0
    ],
    "other_wilson": [
-    0.9052,
-    0.9727
+    0.9087,
+    0.9738
    ],
-   "diff": 0.0514,
+   "diff": 0.0495,
    "diff_ci": [
-    0.0229,
-    0.0857
+    0.022,
+    0.0824
    ],
    "p": 0.00390625,
    "few_clusters": false,
-   "p_holm": 0.078125,
+   "p_holm": 0.07421875,
    "testable": true
   },
   "A1 B1b ValueRTS vs NameRTS (original rule)": {
    "label": "B1b, safety, original rule",
-   "n": 135,
-   "clusters": 135,
-   "both_complete": 126,
-   "valuerts_only": 9,
+   "n": 142,
+   "clusters": 142,
+   "both_complete": 131,
+   "valuerts_only": 11,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 135,
-   "other_complete": 126,
+   "valuerts_complete": 142,
+   "other_complete": 131,
    "valuerts_wilson": [
-    0.9723,
+    0.9737,
     1.0
    ],
    "other_wilson": [
-    0.8782,
-    0.9645
+    0.8666,
+    0.9562
    ],
-   "diff": 0.0667,
+   "diff": 0.0775,
    "diff_ci": [
-    0.0296,
-    0.1111
+    0.0352,
+    0.1268
    ],
-   "p": 0.00390625,
+   "p": 0.0009765625,
    "few_clusters": false,
-   "p_holm": 0.078125,
+   "p_holm": 0.01953125,
    "testable": true
   },
   "A1 B1b ValueRTS vs EkstaP (original rule)": {
    "label": "B1b, safety, original rule",
-   "n": 176,
-   "clusters": 176,
-   "both_complete": 172,
+   "n": 183,
+   "clusters": 183,
+   "both_complete": 179,
    "valuerts_only": 4,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 176,
-   "other_complete": 172,
+   "valuerts_complete": 183,
+   "other_complete": 179,
    "valuerts_wilson": [
-    0.9786,
+    0.9794,
     1.0
    ],
    "other_wilson": [
-    0.943,
-    0.9911
+    0.9452,
+    0.9915
    ],
-   "diff": 0.0227,
+   "diff": 0.0219,
    "diff_ci": [
-    0.0057,
-    0.0455
+    0.0055,
+    0.0437
    ],
    "p": 0.125,
    "few_clusters": false,
@@ -4085,20 +4085,20 @@
   },
   "A1 B1b ValueRTS vs traditional rule (original rule)": {
    "label": "B1b, safety, original rule",
-   "n": 177,
-   "clusters": 177,
-   "both_complete": 177,
+   "n": 184,
+   "clusters": 184,
+   "both_complete": 184,
    "valuerts_only": 0,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 177,
-   "other_complete": 177,
+   "valuerts_complete": 184,
+   "other_complete": 184,
    "valuerts_wilson": [
-    0.9788,
+    0.9795,
     1.0
    ],
    "other_wilson": [
-    0.9788,
+    0.9795,
     1.0
    ],
    "diff": 0.0,
@@ -4881,7 +4881,7 @@
    "clusters": 12,
    "few_clusters": true,
    "valuerts_median": 0.4738,
-   "valuerts_mean": 0.5114,
+   "valuerts_mean": 0.5109,
    "other_median": 0.3216,
    "other_mean": 0.4331,
    "median_diff": 0.0102,
@@ -4892,14 +4892,14 @@
    "lower": 40,
    "equal": 7,
    "higher": 69,
-   "p": 0.0196775791007148,
+   "p": 0.020486127308027628,
    "wilcoxon": {
-    "p": 0.0196775791007148,
+    "p": 0.020486127308027628,
     "method": "approx",
     "n_nonzero": 109,
-    "W+": 3769.0,
-    "W-": 2226.0,
-    "rank_biserial": 0.2574
+    "W+": 3764.0,
+    "W-": 2231.0,
+    "rank_biserial": 0.2557
    },
    "per_project": {
     "dask": {
@@ -4944,7 +4944,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.3803,
+     "valuerts_median": 0.3743,
      "other_median": 0.2888,
      "lower": 1,
      "equal": 0,
@@ -4999,7 +4999,7 @@
      "higher": 1
     }
    },
-   "p_holm": 0.393551582014296,
+   "p_holm": 0.40972254616055254,
    "testable": true
   },
   "B1 per-project medians, share, ValueRTS vs testmon": {
@@ -5027,7 +5027,7 @@
      0.0467
     ],
     "pylint": [
-     0.1942,
+     0.1884,
      0.3935
     ],
     "seaborn": [
@@ -5119,8 +5119,8 @@
    "n": 116,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.6987,
-   "valuerts_mean": 0.6629,
+   "valuerts_median": 0.6961,
+   "valuerts_mean": 0.6623,
    "other_median": 0.356,
    "other_mean": 0.4773,
    "median_diff": 0.072,
@@ -5131,14 +5131,14 @@
    "lower": 38,
    "equal": 0,
    "higher": 78,
-   "p": 2.0960441009782542e-06,
+   "p": 2.274048633417265e-06,
    "wilcoxon": {
-    "p": 2.0960441009782542e-06,
+    "p": 2.274048633417265e-06,
     "method": "approx",
     "n_nonzero": 116,
-    "W+": 5115.0,
-    "W-": 1671.0,
-    "rank_biserial": 0.5075
+    "W+": 5109.0,
+    "W-": 1677.0,
+    "rank_biserial": 0.5057
    },
    "per_project": {
     "dask": {
@@ -5183,7 +5183,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.4273,
+     "valuerts_median": 0.4206,
      "other_median": 0.3065,
      "lower": 1,
      "equal": 0,
@@ -5238,7 +5238,7 @@
      "higher": 3
     }
    },
-   "p_holm": 8.558633417443673e-05,
+   "p_holm": 9.09619453366906e-05,
    "testable": true
   },
   "B1 per-project medians, e2e, ValueRTS vs testmon": {
@@ -5266,7 +5266,7 @@
      0.2052
     ],
     "pylint": [
-     0.2452,
+     0.2394,
      0.4123
     ],
     "seaborn": [
@@ -6039,37 +6039,37 @@
   },
   "B1 breaking pairs only, share, ValueRTS vs NameRTS": {
    "label": "B1 breaking only",
-   "n": 115,
+   "n": 116,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.4726,
-   "valuerts_mean": 0.5072,
-   "other_median": 0.7778,
-   "other_mean": 0.5997,
+   "valuerts_median": 0.4738,
+   "valuerts_mean": 0.5109,
+   "other_median": 0.7788,
+   "other_mean": 0.6032,
    "median_diff": 0.0,
    "median_diff_ci": [
     -0.0864,
-    0.0094
+    0.009
    ],
    "lower": 56,
-   "equal": 10,
+   "equal": 11,
    "higher": 49,
-   "p": 0.01395764794390107,
+   "p": 0.013711073256934273,
    "wilcoxon": {
-    "p": 0.01395764794390107,
+    "p": 0.013711073256934273,
     "method": "approx",
     "n_nonzero": 105,
-    "W+": 2013.5,
-    "W-": 3551.5,
-    "rank_biserial": -0.2764
+    "W+": 2011.5,
+    "W-": 3553.5,
+    "rank_biserial": -0.2771
    },
    "per_project": {
     "dask": {
-     "n": 7,
-     "valuerts_median": 0.2695,
-     "other_median": 0.9472,
+     "n": 8,
+     "valuerts_median": 0.6348,
+     "other_median": 0.9728,
      "lower": 4,
-     "equal": 2,
+     "equal": 3,
      "higher": 1
     },
     "datasette": {
@@ -6106,7 +6106,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.3803,
+     "valuerts_median": 0.3743,
      "other_median": 0.9345,
      "lower": 5,
      "equal": 0,
@@ -6161,7 +6161,7 @@
      "higher": 1
     }
    },
-   "p_holm": 0.32102590270972464,
+   "p_holm": 0.31535468490948826,
    "testable": true
   },
   "B1 per-project medians, share, ValueRTS vs NameRTS": {
@@ -6169,8 +6169,8 @@
    "n": 12,
    "per_project_medians": {
     "dask": [
-     0.2315,
-     0.6777
+     0.2436,
+     0.8357
     ],
     "datasette": [
      0.6372,
@@ -6189,7 +6189,7 @@
      0.0
     ],
     "pylint": [
-     0.1942,
+     0.1884,
      0.9022
     ],
     "seaborn": [
@@ -6278,36 +6278,36 @@
   },
   "B1 breaking pairs only, e2e, ValueRTS vs NameRTS": {
    "label": "B1 breaking only",
-   "n": 115,
+   "n": 116,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.679,
-   "valuerts_mean": 0.6599,
-   "other_median": 0.8401,
-   "other_mean": 0.6493,
-   "median_diff": -0.0025,
+   "valuerts_median": 0.6961,
+   "valuerts_mean": 0.6623,
+   "other_median": 0.8409,
+   "other_mean": 0.6525,
+   "median_diff": -0.0027,
    "median_diff_ci": [
-    -0.066,
-    0.0606
+    -0.0659,
+    0.0587
    ],
-   "lower": 62,
+   "lower": 63,
    "equal": 0,
    "higher": 53,
-   "p": 0.7567329704849683,
+   "p": 0.7285031845249699,
    "wilcoxon": {
-    "p": 0.7567329704849683,
+    "p": 0.7285031845249699,
     "method": "approx",
-    "n_nonzero": 115,
-    "W+": 3224.0,
-    "W-": 3446.0,
-    "rank_biserial": -0.0333
+    "n_nonzero": 116,
+    "W+": 3267.0,
+    "W-": 3519.0,
+    "rank_biserial": -0.0371
    },
    "per_project": {
     "dask": {
-     "n": 7,
-     "valuerts_median": 0.2993,
-     "other_median": 0.9578,
-     "lower": 6,
+     "n": 8,
+     "valuerts_median": 0.6502,
+     "other_median": 0.9835,
+     "lower": 7,
      "equal": 0,
      "higher": 1
     },
@@ -6345,7 +6345,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.4273,
+     "valuerts_median": 0.4206,
      "other_median": 0.9689,
      "lower": 5,
      "equal": 0,
@@ -6408,8 +6408,8 @@
    "n": 12,
    "per_project_medians": {
     "dask": [
-     0.2352,
-     0.6861
+     0.2671,
+     0.8462
     ],
     "datasette": [
      0.6424,
@@ -6428,7 +6428,7 @@
      0.1393
     ],
     "pylint": [
-     0.2452,
+     0.2394,
      0.9369
     ],
     "seaborn": [
@@ -6517,26 +6517,26 @@
   },
   "B1 order-dependent tests excluded, safety, ValueRTS vs NameRTS": {
    "label": "B1 without order-dependent",
-   "n": 115,
+   "n": 116,
    "clusters": 12,
-   "both_complete": 97,
+   "both_complete": 98,
    "valuerts_only": 18,
    "other_only": 0,
    "neither": 0,
-   "valuerts_complete": 115,
-   "other_complete": 97,
+   "valuerts_complete": 116,
+   "other_complete": 98,
    "valuerts_wilson": [
-    0.9677,
+    0.9679,
     1.0
    ],
    "other_wilson": [
-    0.7661,
-    0.8986
+    0.768,
+    0.8995
    ],
-   "diff": 0.1565,
+   "diff": 0.1552,
    "diff_ci": [
-    0.058,
-    0.3036
+    0.0574,
+    0.301
    ],
    "p": 7.62939453125e-06,
    "few_clusters": true,
@@ -7189,7 +7189,7 @@
    "clusters": 12,
    "few_clusters": true,
    "valuerts_median": 0.4738,
-   "valuerts_mean": 0.5114,
+   "valuerts_mean": 0.5109,
    "other_median": 1.0,
    "other_mean": 0.9276,
    "median_diff": -0.3248,
@@ -7252,7 +7252,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.3803,
+     "valuerts_median": 0.3743,
      "other_median": 1.0,
      "lower": 7,
      "equal": 3,
@@ -7335,7 +7335,7 @@
      0.0
     ],
     "pylint": [
-     0.1942,
+     0.1884,
      1.0
     ],
     "seaborn": [
@@ -7427,8 +7427,8 @@
    "n": 116,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.6987,
-   "valuerts_mean": 0.6629,
+   "valuerts_median": 0.6961,
+   "valuerts_mean": 0.6623,
    "other_median": 1.0121,
    "other_mean": 0.9473,
    "median_diff": -0.2676,
@@ -7491,7 +7491,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.4273,
+     "valuerts_median": 0.4206,
      "other_median": 1.0149,
      "lower": 7,
      "equal": 0,
@@ -7574,7 +7574,7 @@
      0.0999
     ],
     "pylint": [
-     0.2452,
+     0.2394,
      1.0154
     ],
     "seaborn": [
@@ -8351,9 +8351,9 @@
    "clusters": 12,
    "few_clusters": true,
    "valuerts_median": 0.4738,
-   "valuerts_mean": 0.5114,
+   "valuerts_mean": 0.5109,
    "other_median": 1.0,
-   "other_mean": 0.8817,
+   "other_mean": 0.8813,
    "median_diff": -0.2208,
    "median_diff_ci": [
     -0.4927,
@@ -8414,7 +8414,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.3803,
+     "valuerts_median": 0.3743,
      "other_median": 1.0,
      "lower": 3,
      "equal": 7,
@@ -8497,7 +8497,7 @@
      1.0
     ],
     "pylint": [
-     0.1942,
+     0.1884,
      1.0
     ],
     "seaborn": [
@@ -8589,10 +8589,10 @@
    "n": 116,
    "clusters": 12,
    "few_clusters": true,
-   "valuerts_median": 0.6987,
-   "valuerts_mean": 0.6629,
+   "valuerts_median": 0.6961,
+   "valuerts_mean": 0.6623,
    "other_median": 1.0,
-   "other_mean": 0.8817,
+   "other_mean": 0.8813,
    "median_diff": -0.0529,
    "median_diff_ci": [
     -0.2812,
@@ -8601,9 +8601,9 @@
    "lower": 63,
    "equal": 0,
    "higher": 53,
-   "p": 3.904276736530781e-05,
+   "p": 3.9043097462436815e-05,
    "wilcoxon": {
-    "p": 3.904276736530781e-05,
+    "p": 3.9043097462436815e-05,
     "method": "approx",
     "n_nonzero": 116,
     "W+": 1900.0,
@@ -8653,7 +8653,7 @@
     },
     "pylint": {
      "n": 10,
-     "valuerts_median": 0.4273,
+     "valuerts_median": 0.4206,
      "other_median": 1.0,
      "lower": 3,
      "equal": 0,
@@ -8708,7 +8708,7 @@
      "higher": 1
     }
    },
-   "p_holm": 0.001405539625151081,
+   "p_holm": 0.0014055515086477254,
    "testable": true
   },
   "B1 per-project medians, e2e, ValueRTS vs traditional rule": {
@@ -8736,7 +8736,7 @@
      1.0
     ],
     "pylint": [
-     0.2452,
+     0.2394,
      1.0
     ],
     "seaborn": [
@@ -9587,7 +9587,7 @@
  "counts": {
   "B1 pairs": 608,
   "B1 breaking pairs (S)": 116,
-  "B1b cases": 177,
+  "B1b cases": 184,
   "B3 cases": 322,
   "B3 session-level": 33,
   "B3 >= 90% failing": 33,
@@ -9609,13 +9609,13 @@
     },
     "share": {
      "n": 608,
-     "median": 0.1501,
-     "mean": 0.3399
+     "median": 0.1488,
+     "mean": 0.3395
     },
     "e2e": {
      "n": 608,
-     "median": 0.3543,
-     "mean": 0.4735
+     "median": 0.3534,
+     "mean": 0.4731
     }
    },
    "testmon": {
@@ -9640,22 +9640,22 @@
    },
    "NameRTS": {
     "complete": {
-     "n": 606,
-     "complete": 585,
+     "n": 607,
+     "complete": 586,
      "wilson": [
-      0.9476,
-      0.9772
+      0.9477,
+      0.9773
      ]
     },
     "share": {
-     "n": 606,
-     "median": 0.3739,
-     "mean": 0.4444
+     "n": 607,
+     "median": 0.3847,
+     "mean": 0.4495
     },
     "e2e": {
-     "n": 606,
-     "median": 0.3926,
-     "mean": 0.4861
+     "n": 607,
+     "median": 0.4021,
+     "mean": 0.4912
     }
    },
    "EkstaP": {
@@ -9690,114 +9690,114 @@
     "share": {
      "n": 608,
      "median": 1.0,
-     "mean": 0.7414
+     "mean": 0.7411
     },
     "e2e": {
      "n": 608,
      "median": 1.0,
-     "mean": 0.7414
+     "mean": 0.7411
     }
    }
   },
   "B1b": {
    "ValueRTS": {
     "complete": {
-     "n": 177,
-     "complete": 177,
+     "n": 184,
+     "complete": 184,
      "wilson": [
-      0.9788,
+      0.9795,
       1.0
      ]
     },
     "share": {
-     "n": 174,
-     "median": 0.2992,
-     "mean": 0.448
+     "n": 181,
+     "median": 0.294,
+     "mean": 0.4435
     },
     "e2e": {
-     "n": 174,
-     "median": 0.4788,
-     "mean": 0.6561
+     "n": 181,
+     "median": 0.4682,
+     "mean": 0.6451
     }
    },
    "testmon": {
     "complete": {
-     "n": 175,
-     "complete": 172,
+     "n": 182,
+     "complete": 179,
      "wilson": [
-      0.9508,
-      0.9942
+      0.9527,
+      0.9944
      ]
     },
     "share": {
-     "n": 173,
-     "median": 0.3848,
-     "mean": 0.4689
+     "n": 180,
+     "median": 0.3833,
+     "mean": 0.4675
     },
     "e2e": {
-     "n": 173,
-     "median": 0.4414,
-     "mean": 0.527
+     "n": 180,
+     "median": 0.4342,
+     "mean": 0.5245
     }
    },
    "NameRTS": {
     "complete": {
-     "n": 135,
-     "complete": 126,
+     "n": 142,
+     "complete": 131,
      "wilson": [
-      0.8782,
-      0.9645
+      0.8666,
+      0.9562
      ]
     },
     "share": {
-     "n": 133,
-     "median": 0.4779,
-     "mean": 0.4941
+     "n": 140,
+     "median": 0.4796,
+     "mean": 0.4935
     },
     "e2e": {
-     "n": 81,
-     "median": 0.6506,
-     "mean": 0.5417
+     "n": 88,
+     "median": 0.6165,
+     "mean": 0.541
     }
    },
    "EkstaP": {
     "complete": {
-     "n": 176,
-     "complete": 172,
+     "n": 183,
+     "complete": 179,
      "wilson": [
-      0.943,
-      0.9911
+      0.9452,
+      0.9915
      ]
     },
     "share": {
-     "n": 174,
+     "n": 181,
      "median": 1.0,
-     "mean": 0.9352
+     "mean": 0.9326
     },
     "e2e": {
-     "n": 88,
-     "median": 1.0185,
-     "mean": 0.9471
+     "n": 95,
+     "median": 1.0182,
+     "mean": 0.9416
     }
    },
    "traditional rule": {
     "complete": {
-     "n": 177,
-     "complete": 177,
+     "n": 184,
+     "complete": 184,
      "wilson": [
-      0.9788,
+      0.9795,
       1.0
      ]
     },
     "share": {
-     "n": 174,
-     "median": 0.9525,
-     "mean": 0.6178
+     "n": 181,
+     "median": 0.9594,
+     "mean": 0.6217
     },
     "e2e": {
-     "n": 174,
-     "median": 0.9524,
-     "mean": 0.6178
+     "n": 181,
+     "median": 0.9593,
+     "mean": 0.6217
     }
    }
   },
