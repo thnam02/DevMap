@@ -525,3 +525,34 @@ report regeneration that follows it is unchanged.
    - dask 7751beb218 adds an annotated module-level name, so `dask.dataframe.utils:__annotations__` changes, and the
      functions in `dask/_task_spec.py` that read other objects' `__annotations__` make F3 select 7,280 more tests.
    No narrowing is proposed or made (user, 2026-12-18).
+
+## Track D: the tag (2026-12-18)
+
+- **proviso-v2.6.0 = a7ebd14b88** (annotated, thnam02, 15:52Z; pushed with v26-round and v26-default).
+  - v26-round fast-forwarded to v26-default: 72496f9b → cff3f9e9 (default-on switch) → a7ebd14b ("v2.6.0: version
+    string (no other change from cff3f9e9)", `impact.VERSION` 2.5.1 → 2.6.0).
+  - Changed from proviso-v2.5.1 under src/: only src/dc_engine/impact.py (+218 −3) and importstate.py (2 files, 337
+    insertions, 12 deletions).
+  - **src/dc_engine/record.py is identical at proviso-v2.5.1 and proviso-v2.6.0**, so Track F records ValueRTS once
+    per project.
+  - Suite at a7ebd14b (side slice, ~/proviso-logs/v26-tests.log): 385 passed, 3 skipped with `PROVISO_FIX` unset; the
+    same with `PROVISO_FIX=""`.
+- **results/v26/release.json** (`v26_rerun.py release`, 15:52:36Z): commit a7ebd14b, default set F1,F3,F5,F6; switches:
+  check `""`, v2.6.0 unset, v2.6.0+order `default,F2`.
+- Worktrees at the tag: ~/devmap-v26 (v26-round, Track E) and ~/devmap-v26d (v26-default, Track F), both a7ebd14b with
+  src/ clean. Track F's steps import b1.py, pipeline.py, heldout_b1.py, abl251.py and recwatch.py from its worktree:
+  copied into ~/devmap-v26d/research/v2 from the eval-pc checkout (the harness Track C ran v2.6 with). Preflights:
+  Track E passes; Track F refuses only for its go file.
+- **Frozen again from the tag (user, 2026-12-18):** no change under src/ for any reason without the user's explicit
+  go. v2.5.1 and all its results stay untouched.
+
+**Which test demonstrates F3 and F5** (results/v26/f3f5_tests.txt: each file run against a clean export of each tag's
+src/, side slice):
+
+| Fix | Test | What it shows | proviso-v2.5.1 | proviso-v2.6.0 |
+|---|---|---|---|---|
+| F3 | tests/test_v26_f3_dunders.py::DunderNamesCompared::test_changed_version_is_seen_with_f3_only | a changed module `__version__` is an import-time change | fails (`pkg:__version__` not found) | passes |
+| F5 | tests/test_v26_f5_foreign_names.py::ForeignNamesDoNotMatch::test_helper_name_from_a_library_matches_only_without_f5 | a helper's name imported from a library (`from decimal import Decimal as RATE`) no longer matches the package's `RATE` | fails (the test is still selected) | passes |
+
+Of the two files' 9 tests, 6 fail on v2.5.1 (the four F3 tests that need F3, the two F5 "only without F5" tests) and 3
+pass there (no dunder reported on unchanged code; a package name and a star import still match); all 9 pass on v2.6.0.
