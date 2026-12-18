@@ -936,3 +936,22 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
   miss count as stored; universe 1497 against 1498 stored: test_filesink_rotation.py::test_time_rotation_reopening_native
   failed in the fresh base run ([True]) and in S ([False]), a clock-dependent rotation test, left out as any test failing
   in the base run. Not exercised: the B1-H, B1b and B3 paths, and v26_rerun as a Part 2 step.
+
+## 2026-12-18 17:55Z: Part 2 smoke cases for held-out, B1b and B3 (user, 2026-12-18)
+- Environment rule applied to Part 2 itself (part2_run.py 24c8f8b4): B1b and B3 cases never install into a live SWE
+  environment; each case gets a fresh cp -a copy in the Part 2 work folder, taken under the live lock (waiting while a
+  job uses it, as regen_run._swe_copy), and takes the copy's own lock; swe/repos copied once; swe/ in the work folder is
+  real (the folder set up at 16:35Z linked the live swe/: that link removed before any write). Smoke mode also copies
+  the project's clone and waits during Track F blocks. B1 and held-out runs change neither venv nor clone (checked
+  after the loguru and packaging cases).
+- lanes/part2_smoke.sh 5550e182 (tmux p2smoke): held-out now; B1b pallets__flask-5014 and B3
+  pallets__flask-4045::lite/20250207_aegis_o3mini only after after_tag.done: a side-slice unit would slow Track E's side
+  queue (same CPU) and hold off a Track F block's 5 quiet minutes, so no window exists before Track F ends.
+- Held-out packaging f4c6fa75 (rank 23, not in the sample), side slice, throwaway folder:
+  - first run: v2.5.1 step ok (605 s); v2.6.0 step exited 0 in 0.4 s with no row: v26_rerun --ids matches held-out
+    and B1 ids on their first 12 characters, the runner passed the full hash. Runner fix 6d3e4cfb: 12-character ids for
+    the held-out v2.6.0 step, and any step that ends 0 without writing its case's row now counts as failed (rc 99,
+    alert). B1 v2.6.0 goes through valuerts_only (prefix match, worked); B3 matches full ids (correct as passed);
+  - second run (17:39-17:49Z): both steps ok, offline in NETNS2; every tool's selection and miss count equal to the
+    stored row (universe 63808; ValueRTS 0 selected, EkstaP 63808); v2.6.0 and its check equal (raw_equal) in S and F.
+  - Folders removed; logs ~/proviso-logs/part2-smoke-heldout-packaging{,2}.{log,out}.
