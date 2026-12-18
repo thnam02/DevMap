@@ -1,10 +1,10 @@
 # Statistics on the headline comparisons (v2.5.1)
 
-Written 2026-12-17T14:28:10Z by `research/v2/stats_ab.py a` from the stored rows only (no tool or test run, no row changed). Plan: results/stats/PLAN.md (2082bae9; amendments 4b55a782), fixed before any number was computed. Environment: a separate venv for these scripts only, Python 3.12.3, scipy 1.18.1, numpy 2.5.5. Bootstrap: 10,000 resamples, seed 20261217, percentile intervals, clusters as in the plan. ¹ fewer than 20 clusters: percentile cluster-bootstrap intervals tend to be too narrow with this few clusters.
+Written 2026-12-18T07:38:05Z by `research/v2/stats_ab.py a` from the stored rows only (no tool or test run, no row changed). Plan: results/stats/PLAN.md (2082bae9; amendments 4b55a782), fixed before any number was computed. Environment: a separate venv for these scripts only, Python 3.12.3, scipy 1.18.1, numpy 2.5.5. Bootstrap: 10,000 resamples, seed 20261217, percentile intervals, clusters as in the plan. ¹ fewer than 20 clusters: percentile cluster-bootstrap intervals tend to be too narrow with this few clusters.
 
-**Rows.** The same sets the benchmark reports use: B1 as results/b1/VALUERTS_V25.md and END_TO_END.md (the v2.5.1 redo rows for pvlib, pygments, loguru, datasette, sqlglot, pylint, seaborn, sympy; the rows run in full on v2.5.1 for sphinx, xarray, dask, sqlalchemy); B1b as VALUERTS_V25.md and results/b1b/report.md (the instances the inclusion rule keeps: 177; redo rows 270, rows run in full on v2.5.1 18); B3 as results/b3/report.md's counted cases (reproduced, inclusion rule: 322); held-out as results/heldout/b1/report.md (every pair). **Differences**: END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); B1b rows that ran through the disk freeze of 2026-12-16 are left out of every time figure (as VALUERTS_V25.md); a tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.
+**Rows.** The same sets the benchmark reports use: B1 as results/b1/VALUERTS_V25.md and END_TO_END.md (the v2.5.1 redo rows for pvlib, pygments, loguru, datasette, sqlglot, pylint, seaborn, sympy; the rows run in full on v2.5.1 for sphinx, xarray, dask, sqlalchemy); B1b as VALUERTS_V25.md and results/b1b/report.md (the instances the inclusion rule keeps: 184; redo rows 270, rows run in full on v2.5.1 25); B3 as results/b3/report.md's counted cases (reproduced, inclusion rule: 322); held-out as results/heldout/b1/report.md (every pair). **Differences**: END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); B1b rows that ran through the disk freeze of 2026-12-16 (sympy 20428, 23117, 24152; **pending their rerun**, user 2026-12-18) are left out of every time figure, their selections counted as stored (as VALUERTS_V25.md); a tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.
 
-**Counts.** B1 pairs 608 (breaking in S: 116); B1b cases 177; B3 cases 322 (session-level collection failures 33: the B3 report's definition; >= 90% of tests failing: 33); held-out pairs 300 (release merges 70); cases with an order-dependent failing test 6.
+**Counts.** B1 pairs 608 (breaking in S: 116); B1b cases 184; B3 cases 322 (session-level collection failures 33: the B3 report's definition; >= 90% of tests failing: 33); held-out pairs 300 (release merges 70); cases with an order-dependent failing test 6.
 
 **Release-merge pairs** (held-out; the held-out report states no definition, so the plan's is used): the row's `merge` is true and the commit subject names a release branch or tag (`release`, any case).
 
@@ -17,13 +17,13 @@ Written 2026-12-17T14:28:10Z by `research/v2/stats_ab.py a` from the stored rows
 | Comparison | n | both / VR only / other only / neither | ValueRTS complete (Wilson 95%) | other complete (Wilson 95%) | difference (95% bootstrap) | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
 | A1 B1 ValueRTS vs testmon | 116 | 104 / 9 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 104 (89.7%; 82.8–94.0%) | +7.8 pp [+2.1, +15.3] pp ¹ | 0.0039 | 0.1172 |
-| A1 B1 ValueRTS vs NameRTS | 115 | 94 / 18 / 0 / 3 | 112 (97.4%; 92.6–99.1%) | 94 (81.7%; 73.7–87.7%) | +15.7 pp [+5.8, +30.4] pp ¹ | <0.0001 | 0.0003 |
+| A1 B1 ValueRTS vs NameRTS | 116 | 95 / 18 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 95 (81.9%; 73.9–87.8%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0003 |
 | A1 B1 ValueRTS vs EkstaP | 116 | 106 / 7 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 109 (94.0%; 88.1–97.0%) | +3.5 pp [-6.4, +20.0] pp ¹ | 0.3438 | 1.0000 |
 | A1 B1 ValueRTS vs traditional rule | 116 | 113 / 0 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 116 (100.0%; 96.8–100.0%) | -2.6 pp [-7.6, +0.0] pp ¹ | 0.2500 | 1.0000 |
-| A1 B1b ValueRTS vs testmon | 175 | 172 / 3 / 0 / 0 | 175 (100.0%; 97.9–100.0%) | 172 (98.3%; 95.1–99.4%) | +1.7 pp [+0.0, +4.0] pp | 0.2500 | 1.0000 |
-| A1 B1b ValueRTS vs NameRTS | 135 | 126 / 9 / 0 / 0 | 135 (100.0%; 97.2–100.0%) | 126 (93.3%; 87.8–96.5%) | +6.7 pp [+3.0, +11.1] pp | 0.0039 | 0.1172 |
-| A1 B1b ValueRTS vs EkstaP | 176 | 172 / 4 / 0 / 0 | 176 (100.0%; 97.9–100.0%) | 172 (97.7%; 94.3–99.1%) | +2.3 pp [+0.6, +4.5] pp | 0.1250 | 1.0000 |
-| A1 B1b ValueRTS vs traditional rule | 177 | 177 / 0 / 0 / 0 | 177 (100.0%; 97.9–100.0%) | 177 (100.0%; 97.9–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
+| A1 B1b ValueRTS vs testmon | 182 | 179 / 3 / 0 / 0 | 182 (100.0%; 97.9–100.0%) | 179 (98.4%; 95.3–99.4%) | +1.7 pp [+0.0, +3.9] pp | 0.2500 | 1.0000 |
+| A1 B1b ValueRTS vs NameRTS | 142 | 131 / 11 / 0 / 0 | 142 (100.0%; 97.4–100.0%) | 131 (92.3%; 86.7–95.6%) | +7.8 pp [+3.5, +12.7] pp | 0.0010 | 0.0303 |
+| A1 B1b ValueRTS vs EkstaP | 183 | 179 / 4 / 0 / 0 | 183 (100.0%; 97.9–100.0%) | 179 (97.8%; 94.5–99.2%) | +2.2 pp [+0.5, +4.4] pp | 0.1250 | 1.0000 |
+| A1 B1b ValueRTS vs traditional rule | 184 | 184 / 0 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 184 (100.0%; 98.0–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 ValueRTS vs testmon | 322 | 255 / 43 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 264 (82.0%; 77.4–85.8%) | +10.6 pp [+5.6, +15.9] pp | <0.0001 | <0.0001 |
 | A1 B3 ValueRTS vs NameRTS | 314 | 238 / 52 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 253 (80.6%; 75.8–84.6%) | +11.8 pp [+6.3, +17.3] pp | <0.0001 | 0.0003 |
 | A1 B3 ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0186 |
@@ -42,7 +42,7 @@ Written 2026-12-17T14:28:10Z by `research/v2/stats_ab.py a` from the stored rows
 | A1 B3 pydata__xarray ValueRTS vs EkstaP | 74 | 74 / 0 / 0 / 0 | 74 (100.0%; 95.1–100.0%) | 74 (100.0%; 95.1–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 pydata__xarray ValueRTS vs traditional rule | 74 | 74 / 0 / 0 / 0 | 74 (100.0%; 95.1–100.0%) | 74 (100.0%; 95.1–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 pylint-dev__pylint ValueRTS vs testmon | 18 | 16 / 2 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 16 (88.9%; 67.2–96.9%) | +11.1 pp [+0.0, +36.4] pp ¹ | 0.5000 | 1.0000 |
-| A1 B3 pylint-dev__pylint ValueRTS vs NameRTS | 18 | 11 / 7 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 11 (61.1%; 38.6–79.7%) | +38.9 pp [+11.1, +70.0] pp ¹ | 0.0156 | 0.4062 |
+| A1 B3 pylint-dev__pylint ValueRTS vs NameRTS | 18 | 11 / 7 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 11 (61.1%; 38.6–79.7%) | +38.9 pp [+11.1, +70.0] pp ¹ | 0.0156 | 0.3906 |
 | A1 B3 pylint-dev__pylint ValueRTS vs EkstaP | 18 | 17 / 1 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 17 (94.4%; 74.2–99.0%) | +5.6 pp [+0.0, +13.6] pp ¹ | 1.0000 | 1.0000 |
 | A1 B3 pylint-dev__pylint ValueRTS vs traditional rule | 18 | 18 / 0 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 18 (100.0%; 82.4–100.0%) | +0.0 pp [+0.0, +0.0] pp ¹ | – | – |
 | A1 B3 pytest-dev__pytest ValueRTS vs testmon | 8 | 6 / 2 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 6 (75.0%; 40.9–92.8%) | +25.0 pp [+0.0, +50.0] pp ¹ | 0.5000 | 1.0000 |
@@ -54,7 +54,7 @@ Written 2026-12-17T14:28:10Z by `research/v2/stats_ab.py a` from the stored rows
 | A1 B3 sphinx-doc__sphinx ValueRTS vs EkstaP | 84 | 68 / 0 / 16 / 0 | 68 (81.0%; 71.3–87.9%) | 84 (100.0%; 95.6–100.0%) | -19.1 pp [-28.4, -9.5] pp | <0.0001 | 0.0011 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs traditional rule | 84 | 68 / 0 / 4 / 12 | 68 (81.0%; 71.3–87.9%) | 72 (85.7%; 76.7–91.6%) | -4.8 pp [-10.6, +0.0] pp | 0.1250 | 1.0000 |
 | A1 B3 sympy__sympy ValueRTS vs testmon | 123 | 80 / 35 / 2 / 6 | 115 (93.5%; 87.7–96.7%) | 82 (66.7%; 57.9–74.4%) | +26.8 pp [+17.8, +35.9] pp | <0.0001 | <0.0001 |
-| A1 B3 sympy__sympy ValueRTS vs NameRTS | 123 | 92 / 23 / 5 / 3 | 115 (93.5%; 87.7–96.7%) | 97 (78.9%; 70.8–85.2%) | +14.6 pp [+5.9, +23.6] pp | 0.0009 | 0.0288 |
+| A1 B3 sympy__sympy ValueRTS vs NameRTS | 123 | 92 / 23 / 5 / 3 | 115 (93.5%; 87.7–96.7%) | 97 (78.9%; 70.8–85.2%) | +14.6 pp [+5.9, +23.6] pp | 0.0009 | 0.0297 |
 | A1 B3 sympy__sympy ValueRTS vs EkstaP | 123 | 113 / 2 / 8 / 0 | 115 (93.5%; 87.7–96.7%) | 121 (98.4%; 94.3–99.6%) | -4.9 pp [-10.9, +0.8] pp | 0.1094 | 1.0000 |
 | A1 B3 sympy__sympy ValueRTS vs traditional rule | 123 | 108 / 7 / 7 / 1 | 115 (93.5%; 87.7–96.7%) | 115 (93.5%; 87.7–96.7%) | +0.0 pp [-7.2, +7.0] pp | 1.0000 | 1.0000 |
 
@@ -63,13 +63,13 @@ Written 2026-12-17T14:28:10Z by `research/v2/stats_ab.py a` from the stored rows
 | Comparison | n | both / VR only / other only / neither | ValueRTS complete (Wilson 95%) | other complete (Wilson 95%) | difference (95% bootstrap) | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
 | A1 B1 ValueRTS vs testmon | 116 | 93 / 20 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 93 (80.2%; 72.0–86.4%) | +17.2 pp [+8.6, +25.8] pp ¹ | <0.0001 | <0.0001 |
-| A1 B1 ValueRTS vs NameRTS | 115 | 94 / 18 / 0 / 3 | 112 (97.4%; 92.6–99.1%) | 94 (81.7%; 73.7–87.7%) | +15.7 pp [+5.8, +30.4] pp ¹ | <0.0001 | 0.0002 |
+| A1 B1 ValueRTS vs NameRTS | 116 | 95 / 18 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 95 (81.9%; 73.9–87.8%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0002 |
 | A1 B1 ValueRTS vs EkstaP | 116 | 106 / 7 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 109 (94.0%; 88.1–97.0%) | +3.5 pp [-6.4, +20.0] pp ¹ | 0.3438 | 1.0000 |
 | A1 B1 ValueRTS vs traditional rule | 116 | 113 / 0 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 116 (100.0%; 96.8–100.0%) | -2.6 pp [-7.6, +0.0] pp ¹ | 0.2500 | 1.0000 |
-| A1 B1b ValueRTS vs testmon | 175 | 166 / 9 / 0 / 0 | 175 (100.0%; 97.9–100.0%) | 166 (94.9%; 90.5–97.3%) | +5.1 pp [+2.3, +8.6] pp | 0.0039 | 0.0781 |
-| A1 B1b ValueRTS vs NameRTS | 135 | 126 / 9 / 0 / 0 | 135 (100.0%; 97.2–100.0%) | 126 (93.3%; 87.8–96.5%) | +6.7 pp [+3.0, +11.1] pp | 0.0039 | 0.0781 |
-| A1 B1b ValueRTS vs EkstaP | 176 | 172 / 4 / 0 / 0 | 176 (100.0%; 97.9–100.0%) | 172 (97.7%; 94.3–99.1%) | +2.3 pp [+0.6, +4.5] pp | 0.1250 | 1.0000 |
-| A1 B1b ValueRTS vs traditional rule | 177 | 177 / 0 / 0 / 0 | 177 (100.0%; 97.9–100.0%) | 177 (100.0%; 97.9–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
+| A1 B1b ValueRTS vs testmon | 182 | 173 / 9 / 0 / 0 | 182 (100.0%; 97.9–100.0%) | 173 (95.1%; 90.9–97.4%) | +5.0 pp [+2.2, +8.2] pp | 0.0039 | 0.0742 |
+| A1 B1b ValueRTS vs NameRTS | 142 | 131 / 11 / 0 / 0 | 142 (100.0%; 97.4–100.0%) | 131 (92.3%; 86.7–95.6%) | +7.8 pp [+3.5, +12.7] pp | 0.0010 | 0.0195 |
+| A1 B1b ValueRTS vs EkstaP | 183 | 179 / 4 / 0 / 0 | 183 (100.0%; 97.9–100.0%) | 179 (97.8%; 94.5–99.2%) | +2.2 pp [+0.5, +4.4] pp | 0.1250 | 1.0000 |
+| A1 B1b ValueRTS vs traditional rule | 184 | 184 / 0 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 184 (100.0%; 98.0–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 ValueRTS vs testmon | 322 | 248 / 50 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 257 (79.8%; 75.1–83.8%) | +12.7 pp [+7.5, +18.4] pp | <0.0001 | <0.0001 |
 | A1 B3 ValueRTS vs NameRTS | 314 | 238 / 52 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 253 (80.6%; 75.8–84.6%) | +11.8 pp [+6.3, +17.3] pp | <0.0001 | 0.0002 |
 | A1 B3 ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0120 |
@@ -105,22 +105,22 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 
 | Comparison | n | ValueRTS median / mean | other median / mean | median difference (95% bootstrap) | VR lower / equal / higher | Wilcoxon p (method) | rank-biserial | Holm p |
 |---|---|---|---|---|---|---|---|---|
-| A2 B1 share ValueRTS vs testmon | 608 | 15.0% / 34.0% | 20.1% / 39.5% | +0.0 pp [-0.9, +1.0] pp ¹ | 244 / 83 / 281 | 0.1464 (approx) | -0.0731 | 1.0000 |
-| A2 B1 share ValueRTS vs NameRTS | 606 | 15.0% / 33.9% | 37.4% / 44.4% | +0.0 pp [-3.5, +0.8] pp ¹ | 295 / 68 / 243 | <0.0001 (approx) | -0.3109 | <0.0001 |
-| A2 B1 share ValueRTS vs EkstaP | 608 | 15.0% / 34.0% | 100.0% / 84.1% | -64.8 pp [-82.6, -20.3] pp ¹ | 449 / 92 / 67 | <0.0001 (approx) | -0.9135 | <0.0001 |
-| A2 B1 share ValueRTS vs traditional rule | 608 | 15.0% / 34.0% | 100.0% / 74.1% | -18.1 pp [-63.4, -0.5] pp ¹ | 356 / 222 / 30 | <0.0001 (approx) | -0.9832 | <0.0001 |
-| A2 B1 e2e ValueRTS vs testmon | 608 | 35.4% / 47.3% | 23.6% / 44.4% | +2.4 pp [-1.8, +12.1] pp ¹ | 261 / 0 / 347 | 0.0003 (approx) | 0.1689 | 0.0108 |
-| A2 B1 e2e ValueRTS vs NameRTS | 606 | 35.4% / 47.3% | 39.3% / 48.6% | -0.5 pp [-2.9, +4.1] pp ¹ | 333 / 2 / 271 | 0.1062 (approx) | -0.0759 | 1.0000 |
-| A2 B1 e2e ValueRTS vs EkstaP | 608 | 35.4% / 47.3% | 100.6% / 86.0% | -55.7 pp [-76.8, -9.1] pp ¹ | 466 / 1 / 141 | <0.0001 (approx) | -0.6521 | <0.0001 |
-| A2 B1 e2e ValueRTS vs traditional rule | 608 | 35.4% / 47.3% | 100.0% / 74.1% | -2.0 pp [-20.2, +0.2] pp ¹ | 312 / 0 / 296 | <0.0001 (approx) | -0.4555 | <0.0001 |
-| A2 B1b share ValueRTS vs testmon | 173 | 29.4% / 44.5% | 38.5% / 46.9% | -0.2 pp [-0.6, +0.0] pp | 91 / 27 / 55 | 0.0085 (approx) | -0.2511 | 0.2289 |
-| A2 B1b share ValueRTS vs NameRTS | 133 | 21.2% / 38.0% | 47.8% / 49.4% | -9.5 pp [-14.7, -3.2] pp | 92 / 1 / 40 | <0.0001 (approx) | -0.5216 | <0.0001 |
-| A2 B1b share ValueRTS vs EkstaP | 174 | 29.9% / 44.8% | 100.0% / 93.5% | -61.4 pp [-72.9, -43.0] pp | 140 / 21 / 13 | <0.0001 (approx) | -0.9065 | <0.0001 |
-| A2 B1b share ValueRTS vs traditional rule | 174 | 29.9% / 44.8% | 95.2% / 61.8% | +0.0 pp [+0.0, +0.0] pp | 57 / 99 / 18 | <0.0001 (approx) | -0.8681 | <0.0001 |
-| A2 B1b e2e ValueRTS vs testmon | 173 | 46.8% / 65.4% | 44.1% / 52.7% | -1.5 pp [-3.8, -0.7] pp | 105 / 0 / 68 | 0.9041 (approx) | 0.0106 | 1.0000 |
-| A2 B1b e2e ValueRTS vs NameRTS | 81 | 27.5% / 54.3% | 65.1% / 54.2% | -6.3 pp [-16.3, -1.2] pp | 54 / 0 / 27 | 0.0189 (approx) | -0.3002 | 0.4730 |
-| A2 B1b e2e ValueRTS vs EkstaP | 88 | 33.6% / 56.2% | 101.8% / 94.7% | -53.1 pp [-75.0, -37.7] pp | 67 / 0 / 21 | <0.0001 (approx) | -0.643 | <0.0001 |
-| A2 B1b e2e ValueRTS vs traditional rule | 174 | 47.9% / 65.6% | 95.2% / 61.8% | +0.4 pp [+0.4, +0.5] pp | 40 / 0 / 134 | 0.0006 (approx) | 0.2985 | 0.0210 |
+| A2 B1 share ValueRTS vs testmon | 608 | 14.9% / 34.0% | 20.1% / 39.5% | +0.0 pp [-0.9, +1.0] pp ¹ | 244 / 87 / 277 | 0.1228 (approx) | -0.078 | 1.0000 |
+| A2 B1 share ValueRTS vs NameRTS | 607 | 14.9% / 34.0% | 38.5% / 45.0% | +0.0 pp [-3.8, +0.8] pp ¹ | 297 / 73 / 237 | <0.0001 (approx) | -0.3314 | <0.0001 |
+| A2 B1 share ValueRTS vs EkstaP | 608 | 14.9% / 34.0% | 100.0% / 84.1% | -65.1 pp [-82.6, -20.3] pp ¹ | 449 / 96 / 63 | <0.0001 (approx) | -0.9165 | <0.0001 |
+| A2 B1 share ValueRTS vs traditional rule | 608 | 14.9% / 34.0% | 100.0% / 74.1% | -18.1 pp [-63.4, -0.5] pp ¹ | 356 / 222 / 30 | <0.0001 (approx) | -0.9832 | <0.0001 |
+| A2 B1 e2e ValueRTS vs testmon | 608 | 35.3% / 47.3% | 23.6% / 44.4% | +2.4 pp [-1.8, +12.0] pp ¹ | 261 / 0 / 347 | 0.0003 (approx) | 0.1681 | 0.0115 |
+| A2 B1 e2e ValueRTS vs NameRTS | 607 | 35.5% / 47.4% | 40.2% / 49.1% | -0.5 pp [-3.2, +3.7] pp ¹ | 339 / 2 / 266 | 0.0540 (approx) | -0.0904 | 1.0000 |
+| A2 B1 e2e ValueRTS vs EkstaP | 608 | 35.3% / 47.3% | 100.6% / 86.0% | -55.7 pp [-76.8, -9.1] pp ¹ | 466 / 1 / 141 | <0.0001 (approx) | -0.6523 | <0.0001 |
+| A2 B1 e2e ValueRTS vs traditional rule | 608 | 35.3% / 47.3% | 100.0% / 74.1% | -2.0 pp [-20.2, +0.2] pp ¹ | 312 / 0 / 296 | <0.0001 (approx) | -0.4555 | <0.0001 |
+| A2 B1b share ValueRTS vs testmon | 180 | 29.1% / 44.0% | 38.3% / 46.8% | -0.2 pp [-0.6, +0.0] pp | 94 / 27 / 59 | 0.0053 (approx) | -0.2598 | 0.1486 |
+| A2 B1b share ValueRTS vs NameRTS | 140 | 21.1% / 37.7% | 48.0% / 49.4% | -9.8 pp [-15.2, -3.2] pp | 97 / 1 / 42 | <0.0001 (approx) | -0.5181 | <0.0001 |
+| A2 B1b share ValueRTS vs EkstaP | 181 | 29.4% / 44.4% | 100.0% / 93.3% | -61.1 pp [-72.9, -42.3] pp | 147 / 21 / 13 | <0.0001 (approx) | -0.9108 | <0.0001 |
+| A2 B1b share ValueRTS vs traditional rule | 181 | 29.4% / 44.4% | 95.9% / 62.2% | +0.0 pp [+0.0, +0.0] pp | 62 / 99 / 20 | <0.0001 (approx) | -0.866 | <0.0001 |
+| A2 B1b e2e ValueRTS vs testmon | 180 | 46.2% / 64.3% | 43.4% / 52.4% | -1.7 pp [-3.8, -0.8] pp | 110 / 0 / 70 | 0.9011 (approx) | -0.0107 | 1.0000 |
+| A2 B1b e2e ValueRTS vs NameRTS | 88 | 27.4% / 52.9% | 61.7% / 54.1% | -6.5 pp [-16.4, -2.2] pp | 59 / 0 / 29 | 0.0105 (approx) | -0.3141 | 0.2730 |
+| A2 B1b e2e ValueRTS vs EkstaP | 95 | 31.8% / 54.8% | 101.8% / 94.2% | -52.6 pp [-74.9, -34.5] pp | 74 / 0 / 21 | <0.0001 (approx) | -0.6667 | <0.0001 |
+| A2 B1b e2e ValueRTS vs traditional rule | 181 | 46.8% / 64.5% | 95.9% / 62.2% | +0.4 pp [+0.4, +0.5] pp | 45 / 0 / 136 | 0.0044 (approx) | 0.2444 | 0.1263 |
 | A2 B3 share ValueRTS vs testmon | 289 | 22.2% / 39.5% | 24.9% / 37.2% | +0.0 pp [+0.0, +0.3] pp | 110 / 42 / 137 | 0.1963 (approx) | 0.0948 | 1.0000 |
 | A2 B3 share ValueRTS vs NameRTS | 314 | 26.8% / 44.7% | 61.1% / 55.9% | -9.2 pp [-13.5, -1.3] pp | 195 / 24 / 95 | <0.0001 (approx) | -0.4122 | <0.0001 |
 | A2 B3 share ValueRTS vs EkstaP | 322 | 27.5% / 45.2% | 100.0% / 94.7% | -56.6 pp [-75.0, -32.1] pp | 241 / 72 / 9 | <0.0001 (approx) | -0.9546 | <0.0001 |
@@ -130,11 +130,11 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | A2 B3 e2e ValueRTS vs EkstaP | 322 | 34.2% / 56.1% | 101.8% / 97.0% | -50.7 pp [-72.9, -26.8] pp | 256 / 0 / 66 | <0.0001 (approx) | -0.6978 | <0.0001 |
 | A2 B3 e2e ValueRTS vs traditional rule | 322 | 34.2% / 56.1% | 100.0% / 68.9% | +0.5 pp [+0.2, +0.8] pp | 106 / 0 / 216 | 0.7121 (approx) | -0.0237 | 1.0000 |
 | A2 held-out share ValueRTS vs testmon | 300 | 1.4% / 11.4% | 3.8% / 27.0% | +0.0 pp [-52.1, +5.5] pp ¹ | 116 / 89 / 95 | <0.0001 (approx) | -0.3182 | 0.0022 |
-| A2 held-out share ValueRTS vs NameRTS | 300 | 1.4% / 11.4% | 0.0% / 14.3% | +0.0 pp [-0.6, +0.0] pp ¹ | 99 / 118 / 83 | 0.0074 (approx) | -0.2288 | 0.2078 |
+| A2 held-out share ValueRTS vs NameRTS | 300 | 1.4% / 11.4% | 0.0% / 14.3% | +0.0 pp [-0.6, +0.0] pp ¹ | 99 / 118 / 83 | 0.0074 (approx) | -0.2288 | 0.2003 |
 | A2 held-out share ValueRTS vs EkstaP | 299 | 1.4% / 11.2% | 100.0% / 74.3% | -90.5 pp [-100.0, -23.7] pp ¹ | 230 / 47 / 22 | <0.0001 (approx) | -0.963 | <0.0001 |
 | A2 held-out share ValueRTS vs traditional rule | 300 | 1.4% / 11.4% | 100.0% / 56.0% | -22.2 pp [-100.0, +0.0] pp ¹ | 164 / 127 / 9 | <0.0001 (approx) | -0.9872 | <0.0001 |
 | A2 held-out e2e ValueRTS vs testmon | 300 | 6.2% / 24.0% | 17.8% / 57.6% | -3.1 pp [-93.0, +2.6] pp ¹ | 207 / 0 / 93 | <0.0001 (approx) | -0.4837 | <0.0001 |
-| A2 held-out e2e ValueRTS vs NameRTS | 300 | 6.2% / 24.0% | 6.8% / 21.7% | -0.7 pp [-6.3, +0.5] pp ¹ | 160 / 0 / 140 | 0.0009 (approx) | -0.2212 | 0.0288 |
+| A2 held-out e2e ValueRTS vs NameRTS | 300 | 6.2% / 24.0% | 6.8% / 21.7% | -0.7 pp [-6.3, +0.5] pp ¹ | 160 / 0 / 140 | 0.0009 (approx) | -0.2212 | 0.0297 |
 | A2 held-out e2e ValueRTS vs EkstaP | 299 | 6.2% / 23.9% | 101.8% / 79.8% | -86.8 pp [-99.9, -15.1] pp ¹ | 274 / 0 / 25 | <0.0001 (approx) | -0.9266 | <0.0001 |
 | A2 held-out e2e ValueRTS vs traditional rule | 300 | 6.2% / 24.0% | 100.0% / 56.0% | -11.7 pp [-96.0, +0.6] pp ¹ | 153 / 0 / 147 | <0.0001 (approx) | -0.5055 | <0.0001 |
 
@@ -147,19 +147,19 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 share ValueRTS vs testmon | loguru | 50 | 16.2% | 81.5% | 24 / 5 / 21 |
 | B1 share ValueRTS vs testmon | pvlib | 50 | 0.3% | 1.8% | 25 / 20 / 5 |
 | B1 share ValueRTS vs testmon | pygments | 52 | 1.9% | 4.7% | 46 / 0 / 6 |
-| B1 share ValueRTS vs testmon | pylint | 50 | 19.4% | 39.4% | 10 / 0 / 40 |
+| B1 share ValueRTS vs testmon | pylint | 50 | 18.8% | 39.4% | 10 / 4 / 36 |
 | B1 share ValueRTS vs testmon | seaborn | 50 | 12.1% | 26.5% | 23 / 24 / 3 |
 | B1 share ValueRTS vs testmon | sphinx | 50 | 20.3% | 19.1% | 12 / 3 / 35 |
 | B1 share ValueRTS vs testmon | sqlalchemy | 52 | 2.5% | 28.5% | 18 / 5 / 29 |
 | B1 share ValueRTS vs testmon | sqlglot | 52 | 70.9% | 45.4% | 12 / 1 / 39 |
 | B1 share ValueRTS vs testmon | sympy | 50 | 4.2% | 3.2% | 10 / 1 / 39 |
 | B1 share ValueRTS vs testmon | xarray | 50 | 15.8% | 18.3% | 13 / 21 / 16 |
-| B1 share ValueRTS vs NameRTS | dask | 49 | 23.2% | 67.8% | 29 / 7 / 13 |
+| B1 share ValueRTS vs NameRTS | dask | 50 | 24.4% | 83.6% | 31 / 8 / 11 |
 | B1 share ValueRTS vs NameRTS | datasette | 52 | 63.7% | 77.7% | 22 / 2 / 28 |
 | B1 share ValueRTS vs NameRTS | loguru | 50 | 16.2% | 14.3% | 18 / 11 / 21 |
 | B1 share ValueRTS vs NameRTS | pvlib | 50 | 0.3% | 0.4% | 18 / 22 / 10 |
 | B1 share ValueRTS vs NameRTS | pygments | 52 | 1.9% | 0.0% | 0 / 1 / 51 |
-| B1 share ValueRTS vs NameRTS | pylint | 50 | 19.4% | 90.2% | 30 / 0 / 20 |
+| B1 share ValueRTS vs NameRTS | pylint | 50 | 18.8% | 90.2% | 30 / 4 / 16 |
 | B1 share ValueRTS vs NameRTS | seaborn | 50 | 12.1% | 30.1% | 41 / 5 / 4 |
 | B1 share ValueRTS vs NameRTS | sphinx | 50 | 20.3% | 61.8% | 35 / 5 / 10 |
 | B1 share ValueRTS vs NameRTS | sqlalchemy | 51 | 2.5% | 0.7% | 13 / 0 / 38 |
@@ -171,7 +171,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 share ValueRTS vs EkstaP | loguru | 50 | 16.2% | 95.3% | 29 / 10 / 11 |
 | B1 share ValueRTS vs EkstaP | pvlib | 50 | 0.3% | 100.0% | 44 / 6 / 0 |
 | B1 share ValueRTS vs EkstaP | pygments | 52 | 1.9% | 0.0% | 2 / 1 / 49 |
-| B1 share ValueRTS vs EkstaP | pylint | 50 | 19.4% | 100.0% | 41 / 5 / 4 |
+| B1 share ValueRTS vs EkstaP | pylint | 50 | 18.8% | 100.0% | 41 / 9 / 0 |
 | B1 share ValueRTS vs EkstaP | seaborn | 50 | 12.1% | 100.0% | 44 / 6 / 0 |
 | B1 share ValueRTS vs EkstaP | sphinx | 50 | 20.3% | 100.0% | 43 / 6 / 1 |
 | B1 share ValueRTS vs EkstaP | sqlalchemy | 52 | 2.5% | 100.0% | 40 / 10 / 2 |
@@ -183,7 +183,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 share ValueRTS vs traditional rule | loguru | 50 | 16.2% | 100.0% | 27 / 22 / 1 |
 | B1 share ValueRTS vs traditional rule | pvlib | 50 | 0.3% | 100.0% | 32 / 18 / 0 |
 | B1 share ValueRTS vs traditional rule | pygments | 52 | 1.9% | 100.0% | 45 / 7 / 0 |
-| B1 share ValueRTS vs traditional rule | pylint | 50 | 19.4% | 100.0% | 23 / 25 / 2 |
+| B1 share ValueRTS vs traditional rule | pylint | 50 | 18.8% | 100.0% | 23 / 25 / 2 |
 | B1 share ValueRTS vs traditional rule | seaborn | 50 | 12.1% | 100.0% | 26 / 24 / 0 |
 | B1 share ValueRTS vs traditional rule | sphinx | 50 | 20.3% | 100.0% | 41 / 9 / 0 |
 | B1 share ValueRTS vs traditional rule | sqlalchemy | 52 | 2.5% | 100.0% | 27 / 23 / 2 |
@@ -195,19 +195,19 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 e2e ValueRTS vs testmon | loguru | 50 | 16.5% | 83.0% | 29 / 0 / 21 |
 | B1 e2e ValueRTS vs testmon | pvlib | 50 | 2.3% | 5.7% | 46 / 0 / 4 |
 | B1 e2e ValueRTS vs testmon | pygments | 52 | 90.5% | 20.5% | 0 / 0 / 52 |
-| B1 e2e ValueRTS vs testmon | pylint | 50 | 24.5% | 41.2% | 9 / 0 / 41 |
+| B1 e2e ValueRTS vs testmon | pylint | 50 | 23.9% | 41.2% | 9 / 0 / 41 |
 | B1 e2e ValueRTS vs testmon | seaborn | 50 | 15.7% | 27.6% | 17 / 0 / 33 |
 | B1 e2e ValueRTS vs testmon | sphinx | 50 | 47.1% | 21.5% | 13 / 0 / 37 |
 | B1 e2e ValueRTS vs testmon | sqlalchemy | 52 | 3.7% | 39.9% | 38 / 0 / 14 |
 | B1 e2e ValueRTS vs testmon | sqlglot | 52 | 102.4% | 50.7% | 6 / 0 / 46 |
 | B1 e2e ValueRTS vs testmon | sympy | 50 | 11.5% | 6.2% | 17 / 0 / 33 |
 | B1 e2e ValueRTS vs testmon | xarray | 50 | 23.8% | 21.6% | 27 / 0 / 23 |
-| B1 e2e ValueRTS vs NameRTS | dask | 49 | 23.5% | 68.6% | 34 / 0 / 15 |
+| B1 e2e ValueRTS vs NameRTS | dask | 50 | 26.7% | 84.6% | 40 / 0 / 10 |
 | B1 e2e ValueRTS vs NameRTS | datasette | 52 | 64.2% | 80.4% | 28 / 0 / 24 |
 | B1 e2e ValueRTS vs NameRTS | loguru | 50 | 16.5% | 15.9% | 27 / 0 / 23 |
 | B1 e2e ValueRTS vs NameRTS | pvlib | 50 | 2.3% | 2.9% | 42 / 1 / 7 |
 | B1 e2e ValueRTS vs NameRTS | pygments | 52 | 90.5% | 13.9% | 0 / 0 / 52 |
-| B1 e2e ValueRTS vs NameRTS | pylint | 50 | 24.5% | 93.7% | 30 / 0 / 20 |
+| B1 e2e ValueRTS vs NameRTS | pylint | 50 | 23.9% | 93.7% | 30 / 0 / 20 |
 | B1 e2e ValueRTS vs NameRTS | seaborn | 50 | 15.7% | 30.8% | 31 / 0 / 19 |
 | B1 e2e ValueRTS vs NameRTS | sphinx | 50 | 47.1% | 68.1% | 37 / 0 / 13 |
 | B1 e2e ValueRTS vs NameRTS | sqlalchemy | 51 | 3.7% | 3.3% | 19 / 1 / 31 |
@@ -219,7 +219,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 e2e ValueRTS vs EkstaP | loguru | 50 | 16.5% | 96.2% | 39 / 0 / 11 |
 | B1 e2e ValueRTS vs EkstaP | pvlib | 50 | 2.3% | 101.7% | 45 / 0 / 5 |
 | B1 e2e ValueRTS vs EkstaP | pygments | 52 | 90.5% | 10.0% | 0 / 0 / 52 |
-| B1 e2e ValueRTS vs EkstaP | pylint | 50 | 24.5% | 101.5% | 40 / 0 / 10 |
+| B1 e2e ValueRTS vs EkstaP | pylint | 50 | 23.9% | 101.5% | 40 / 0 / 10 |
 | B1 e2e ValueRTS vs EkstaP | seaborn | 50 | 15.7% | 100.4% | 42 / 0 / 8 |
 | B1 e2e ValueRTS vs EkstaP | sphinx | 50 | 47.1% | 102.0% | 41 / 0 / 9 |
 | B1 e2e ValueRTS vs EkstaP | sqlalchemy | 52 | 3.7% | 100.3% | 47 / 0 / 5 |
@@ -231,7 +231,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 e2e ValueRTS vs traditional rule | loguru | 50 | 16.5% | 100.0% | 27 / 0 / 23 |
 | B1 e2e ValueRTS vs traditional rule | pvlib | 50 | 2.3% | 100.0% | 31 / 0 / 19 |
 | B1 e2e ValueRTS vs traditional rule | pygments | 52 | 90.5% | 100.0% | 32 / 0 / 20 |
-| B1 e2e ValueRTS vs traditional rule | pylint | 50 | 24.5% | 100.0% | 22 / 0 / 28 |
+| B1 e2e ValueRTS vs traditional rule | pylint | 50 | 23.9% | 100.0% | 22 / 0 / 28 |
 | B1 e2e ValueRTS vs traditional rule | seaborn | 50 | 15.7% | 100.0% | 26 / 0 / 24 |
 | B1 e2e ValueRTS vs traditional rule | sphinx | 50 | 47.1% | 100.0% | 35 / 0 / 15 |
 | B1 e2e ValueRTS vs traditional rule | sqlalchemy | 52 | 3.7% | 100.0% | 27 / 0 / 25 |
@@ -243,45 +243,45 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1b share ValueRTS vs testmon | pylint-dev__pylint | 21 | 100.0% | 63.4% | 1 / 0 / 20 |
 | B1b share ValueRTS vs testmon | pytest-dev__pytest | 6 | 96.5% | 65.5% | 0 / 0 / 6 |
 | B1b share ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 34.1% | 48.3% | 77 / 0 / 8 |
-| B1b share ValueRTS vs testmon | sympy__sympy | 15 | 1.0% | 0.1% | 3 / 0 / 12 |
+| B1b share ValueRTS vs testmon | sympy__sympy | 22 | 1.6% | 1.5% | 6 / 0 / 16 |
 | B1b share ValueRTS vs NameRTS | mwaskom__seaborn | 9 | 6.2% | 8.1% | 9 / 0 / 0 |
 | B1b share ValueRTS vs NameRTS | pydata__xarray | 34 | 10.5% | 36.5% | 27 / 0 / 7 |
 | B1b share ValueRTS vs NameRTS | pylint-dev__pylint | 11 | 100.0% | 92.7% | 4 / 0 / 7 |
 | B1b share ValueRTS vs NameRTS | sphinx-doc__sphinx | 64 | 32.5% | 63.5% | 43 / 1 / 20 |
-| B1b share ValueRTS vs NameRTS | sympy__sympy | 15 | 1.0% | 1.8% | 9 / 0 / 6 |
+| B1b share ValueRTS vs NameRTS | sympy__sympy | 22 | 1.6% | 2.4% | 14 / 0 / 8 |
 | B1b share ValueRTS vs EkstaP | mwaskom__seaborn | 9 | 6.2% | 99.4% | 9 / 0 / 0 |
 | B1b share ValueRTS vs EkstaP | pydata__xarray | 37 | 10.5% | 100.0% | 29 / 8 / 0 |
 | B1b share ValueRTS vs EkstaP | pylint-dev__pylint | 21 | 100.0% | 100.0% | 7 / 12 / 2 |
 | B1b share ValueRTS vs EkstaP | pytest-dev__pytest | 7 | 100.0% | 80.9% | 2 / 0 / 5 |
 | B1b share ValueRTS vs EkstaP | sphinx-doc__sphinx | 85 | 34.1% | 100.0% | 81 / 1 / 3 |
-| B1b share ValueRTS vs EkstaP | sympy__sympy | 15 | 1.0% | 100.0% | 12 / 0 / 3 |
+| B1b share ValueRTS vs EkstaP | sympy__sympy | 22 | 1.6% | 100.0% | 19 / 0 / 3 |
 | B1b share ValueRTS vs traditional rule | mwaskom__seaborn | 9 | 6.2% | 6.2% | 0 / 9 / 0 |
 | B1b share ValueRTS vs traditional rule | pydata__xarray | 37 | 10.5% | 19.7% | 9 / 28 / 0 |
 | B1b share ValueRTS vs traditional rule | pylint-dev__pylint | 21 | 100.0% | 100.0% | 2 / 18 / 1 |
 | B1b share ValueRTS vs traditional rule | pytest-dev__pytest | 7 | 100.0% | 100.0% | 0 / 5 / 2 |
 | B1b share ValueRTS vs traditional rule | sphinx-doc__sphinx | 85 | 34.1% | 95.9% | 40 / 39 / 6 |
-| B1b share ValueRTS vs traditional rule | sympy__sympy | 15 | 1.0% | 14.2% | 6 / 0 / 9 |
+| B1b share ValueRTS vs traditional rule | sympy__sympy | 22 | 1.6% | 87.9% | 11 / 0 / 11 |
 | B1b e2e ValueRTS vs testmon | mwaskom__seaborn | 9 | 6.3% | 7.0% | 9 / 0 / 0 |
 | B1b e2e ValueRTS vs testmon | pydata__xarray | 37 | 18.0% | 37.7% | 27 / 0 / 10 |
 | B1b e2e ValueRTS vs testmon | pylint-dev__pylint | 21 | 223.2% | 67.4% | 1 / 0 / 20 |
 | B1b e2e ValueRTS vs testmon | pytest-dev__pytest | 6 | 96.9% | 68.1% | 2 / 0 / 4 |
 | B1b e2e ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 58.1% | 53.2% | 55 / 0 / 30 |
-| B1b e2e ValueRTS vs testmon | sympy__sympy | 15 | 5.3% | 2.6% | 11 / 0 / 4 |
+| B1b e2e ValueRTS vs testmon | sympy__sympy | 22 | 6.3% | 3.5% | 16 / 0 / 6 |
 | B1b e2e ValueRTS vs NameRTS | mwaskom__seaborn | 9 | 6.3% | 8.8% | 9 / 0 / 0 |
 | B1b e2e ValueRTS vs NameRTS | pylint-dev__pylint | 10 | 209.9% | 96.4% | 4 / 0 / 6 |
 | B1b e2e ValueRTS vs NameRTS | sphinx-doc__sphinx | 47 | 49.8% | 70.8% | 31 / 0 / 16 |
-| B1b e2e ValueRTS vs NameRTS | sympy__sympy | 15 | 5.3% | 7.6% | 10 / 0 / 5 |
+| B1b e2e ValueRTS vs NameRTS | sympy__sympy | 22 | 6.3% | 7.9% | 15 / 0 / 7 |
 | B1b e2e ValueRTS vs EkstaP | mwaskom__seaborn | 9 | 6.3% | 99.9% | 9 / 0 / 0 |
 | B1b e2e ValueRTS vs EkstaP | pylint-dev__pylint | 10 | 209.9% | 102.6% | 4 / 0 / 6 |
 | B1b e2e ValueRTS vs EkstaP | pytest-dev__pytest | 7 | 100.3% | 81.8% | 2 / 0 / 5 |
 | B1b e2e ValueRTS vs EkstaP | sphinx-doc__sphinx | 47 | 49.8% | 102.4% | 41 / 0 / 6 |
-| B1b e2e ValueRTS vs EkstaP | sympy__sympy | 15 | 5.3% | 100.5% | 11 / 0 / 4 |
+| B1b e2e ValueRTS vs EkstaP | sympy__sympy | 22 | 6.3% | 100.6% | 18 / 0 / 4 |
 | B1b e2e ValueRTS vs traditional rule | mwaskom__seaborn | 9 | 6.3% | 6.2% | 0 / 0 / 9 |
 | B1b e2e ValueRTS vs traditional rule | pydata__xarray | 37 | 18.0% | 19.7% | 8 / 0 / 29 |
 | B1b e2e ValueRTS vs traditional rule | pylint-dev__pylint | 21 | 223.2% | 100.0% | 0 / 0 / 21 |
 | B1b e2e ValueRTS vs traditional rule | pytest-dev__pytest | 7 | 100.3% | 100.0% | 0 / 0 / 7 |
 | B1b e2e ValueRTS vs traditional rule | sphinx-doc__sphinx | 85 | 58.1% | 95.9% | 26 / 0 / 59 |
-| B1b e2e ValueRTS vs traditional rule | sympy__sympy | 15 | 5.3% | 14.2% | 6 / 0 / 9 |
+| B1b e2e ValueRTS vs traditional rule | sympy__sympy | 22 | 6.3% | 87.9% | 11 / 0 / 11 |
 | B3 share ValueRTS vs testmon | mwaskom__seaborn | 15 | 4.3% | 4.2% | 5 / 8 / 2 |
 | B3 share ValueRTS vs testmon | pydata__xarray | 65 | 12.3% | 54.7% | 22 / 34 / 9 |
 | B3 share ValueRTS vs testmon | pylint-dev__pylint | 15 | 100.0% | 62.8% | 0 / 0 / 15 |
@@ -384,7 +384,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 order-dependent tests excluded, safety, ValueRTS vs testmon | 116 | 108 / 8 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 108 (93.1%; 87.0–96.5%) | +6.9 pp [+1.0, +14.9] pp ¹ | 0.0078 | 0.2031 |
 | B3 order-dependent tests excluded, safety, ValueRTS vs testmon | 322 | 255 / 43 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 264 (82.0%; 77.4–85.8%) | +10.6 pp [+5.6, +15.9] pp | <0.0001 | <0.0001 |
 | B3 without session-level cases, safety, ValueRTS vs testmon | 289 | 222 / 43 / 9 / 15 | 265 (91.7%; 87.9–94.4%) | 231 (79.9%; 74.9–84.1%) | +11.8 pp [+6.2, +17.6] pp | <0.0001 | <0.0001 |
-| B1 order-dependent tests excluded, safety, ValueRTS vs NameRTS | 115 | 97 / 18 / 0 / 0 | 115 (100.0%; 96.8–100.0%) | 97 (84.3%; 76.6–89.9%) | +15.7 pp [+5.8, +30.4] pp ¹ | <0.0001 | 0.0003 |
+| B1 order-dependent tests excluded, safety, ValueRTS vs NameRTS | 116 | 98 / 18 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 98 (84.5%; 76.8–90.0%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0003 |
 | B3 order-dependent tests excluded, safety, ValueRTS vs NameRTS | 314 | 239 / 51 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 254 (80.9%; 76.2–84.9%) | +11.5 pp [+6.1, +17.0] pp | <0.0001 | 0.0004 |
 | B3 without session-level cases, safety, ValueRTS vs NameRTS | 284 | 219 / 41 / 15 / 9 | 260 (91.5%; 87.7–94.3%) | 234 (82.4%; 77.5–86.4%) | +9.2 pp [+3.5, +15.2] pp | 0.0007 | 0.0206 |
 | B1 order-dependent tests excluded, safety, ValueRTS vs EkstaP | 116 | 109 / 7 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 109 (94.0%; 88.1–97.0%) | +6.0 pp [+0.0, +21.2] pp ¹ | 0.0156 | 0.3438 |
@@ -396,10 +396,10 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 
 | Comparison | n | ValueRTS median / mean | other median / mean | median difference (95% bootstrap) | VR lower / equal / higher | Wilcoxon p (method) | rank-biserial | Holm p |
 |---|---|---|---|---|---|---|---|---|
-| B1 breaking pairs only, share, ValueRTS vs testmon | 116 | 47.4% / 51.1% | 32.2% / 43.3% | +1.0 pp [-0.2, +4.3] pp ¹ | 40 / 7 / 69 | 0.0197 (approx) | 0.2574 | 0.3936 |
+| B1 breaking pairs only, share, ValueRTS vs testmon | 116 | 47.4% / 51.1% | 32.2% / 43.3% | +1.0 pp [-0.2, +4.3] pp ¹ | 40 / 7 / 69 | 0.0205 (approx) | 0.2557 | 0.4097 |
 | B1 per-project medians, share, ValueRTS vs testmon | 12 projects | – | – | – | 8 / 0 / 4 | 0.1099 (exact) | -0.5385 | 1.0000 |
 | held-out per-project medians, share, ValueRTS vs testmon | 6 projects | – | – | – | 4 / 0 / 2 | 0.5625 (exact) | -0.3333 | 1.0000 |
-| B1 breaking pairs only, e2e, ValueRTS vs testmon | 116 | 69.9% / 66.3% | 35.6% / 47.7% | +7.2 pp [-1.8, +24.9] pp ¹ | 38 / 0 / 78 | <0.0001 (approx) | 0.5075 | <0.0001 |
+| B1 breaking pairs only, e2e, ValueRTS vs testmon | 116 | 69.6% / 66.2% | 35.6% / 47.7% | +7.2 pp [-1.8, +24.9] pp ¹ | 38 / 0 / 78 | <0.0001 (approx) | 0.5057 | <0.0001 |
 | B1 per-project medians, e2e, ValueRTS vs testmon | 12 projects | – | – | – | 6 / 0 / 6 | 0.9097 (exact) | -0.0513 | 1.0000 |
 | held-out per-project medians, e2e, ValueRTS vs testmon | 6 projects | – | – | – | 4 / 0 / 2 | 0.3125 (exact) | -0.5238 | 1.0000 |
 | B3 without session-level cases, share, ValueRTS vs testmon | 289 | 22.2% / 39.5% | 24.9% / 37.2% | +0.0 pp [+0.0, +0.3] pp | 110 / 42 / 137 | 0.1963 (approx) | 0.0948 | 1.0000 |
@@ -410,10 +410,10 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | held-out without release merges, e2e, ValueRTS vs testmon | 230 | 6.7% / 29.4% | 9.4% / 54.7% | -2.1 pp [-16.8, +3.2] pp ¹ | 157 / 0 / 73 | <0.0001 (approx) | -0.4021 | <0.0001 |
 | held-out without fsspec, e2e, ValueRTS vs testmon | 250 | 3.9% / 25.2% | 26.2% / 66.8% | -6.2 pp [-93.1, -1.5] pp ¹ | 202 / 0 / 48 | <0.0001 (approx) | -0.6623 | <0.0001 |
 | held-out without release merges and fsspec, e2e, ValueRTS vs testmon | 180 | 6.8% / 32.6% | 17.8% / 66.8% | -4.0 pp [-37.7, -1.5] pp ¹ | 152 / 0 / 28 | <0.0001 (approx) | -0.6879 | <0.0001 |
-| B1 breaking pairs only, share, ValueRTS vs NameRTS | 115 | 47.3% / 50.7% | 77.8% / 60.0% | +0.0 pp [-8.6, +0.9] pp ¹ | 56 / 10 / 49 | 0.0140 (approx) | -0.2764 | 0.3210 |
+| B1 breaking pairs only, share, ValueRTS vs NameRTS | 116 | 47.4% / 51.1% | 77.9% / 60.3% | +0.0 pp [-8.6, +0.9] pp ¹ | 56 / 11 / 49 | 0.0137 (approx) | -0.2771 | 0.3154 |
 | B1 per-project medians, share, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0161 (exact) | -0.7692 | 0.3438 |
 | held-out per-project medians, share, ValueRTS vs NameRTS | 6 projects | – | – | – | 3 / 2 / 1 | 0.2500 (exact) | -0.8 | 1.0000 |
-| B1 breaking pairs only, e2e, ValueRTS vs NameRTS | 115 | 67.9% / 66.0% | 84.0% / 64.9% | -0.2 pp [-6.6, +6.1] pp ¹ | 62 / 0 / 53 | 0.7567 (approx) | -0.0333 | 1.0000 |
+| B1 breaking pairs only, e2e, ValueRTS vs NameRTS | 116 | 69.6% / 66.2% | 84.1% / 65.2% | -0.3 pp [-6.6, +5.9] pp ¹ | 63 / 0 / 53 | 0.7285 (approx) | -0.0371 | 1.0000 |
 | B1 per-project medians, e2e, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0771 (exact) | -0.5897 | 1.0000 |
 | held-out per-project medians, e2e, ValueRTS vs NameRTS | 6 projects | – | – | – | 4 / 0 / 2 | 0.2188 (exact) | -0.619 | 1.0000 |
 | B3 without session-level cases, share, ValueRTS vs NameRTS | 284 | 21.8% / 39.2% | 65.2% / 56.9% | -12.0 pp [-17.1, -4.5] pp | 195 / 17 / 72 | <0.0001 (approx) | -0.5906 | <0.0001 |
@@ -427,7 +427,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 breaking pairs only, share, ValueRTS vs EkstaP | 116 | 47.4% / 51.1% | 100.0% / 92.8% | -32.5 pp [-70.9, -6.0] pp ¹ | 86 / 21 / 9 | <0.0001 (approx) | -0.9053 | <0.0001 |
 | B1 per-project medians, share, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0283 |
 | held-out per-project medians, share, ValueRTS vs EkstaP | 6 projects | – | – | – | 5 / 1 / 0 | 0.0625 (exact) | -1.0 | 1.0000 |
-| B1 breaking pairs only, e2e, ValueRTS vs EkstaP | 116 | 69.9% / 66.3% | 101.2% / 94.7% | -26.8 pp [-60.2, -0.1] pp ¹ | 81 / 0 / 35 | <0.0001 (approx) | -0.5526 | <0.0001 |
+| B1 breaking pairs only, e2e, ValueRTS vs EkstaP | 116 | 69.6% / 66.2% | 101.2% / 94.7% | -26.8 pp [-60.2, -0.1] pp ¹ | 81 / 0 / 35 | <0.0001 (approx) | -0.5526 | <0.0001 |
 | B1 per-project medians, e2e, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0122 (exact) | -0.7949 | 0.2930 |
 | held-out per-project medians, e2e, ValueRTS vs EkstaP | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5711 |
 | B3 without session-level cases, share, ValueRTS vs EkstaP | 289 | 22.2% / 39.5% | 100.0% / 94.3% | -72.5 pp [-85.4, -51.7] pp | 239 / 43 / 7 | <0.0001 (approx) | -0.9607 | <0.0001 |
@@ -438,10 +438,10 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | held-out without release merges, e2e, ValueRTS vs EkstaP | 229 | 6.7% / 29.3% | 102.0% / 73.4% | -56.2 pp [-79.3, -3.5] pp ¹ | 204 / 0 / 25 | <0.0001 (approx) | -0.882 | <0.0001 |
 | held-out without fsspec, e2e, ValueRTS vs EkstaP | 249 | 3.9% / 25.1% | 102.2% / 79.0% | -87.4 pp [-99.9, -3.8] pp ¹ | 232 / 0 / 17 | <0.0001 (approx) | -0.9255 | <0.0001 |
 | held-out without release merges and fsspec, e2e, ValueRTS vs EkstaP | 179 | 6.7% / 32.5% | 102.9% / 70.4% | -44.5 pp [-75.0, -3.4] pp ¹ | 162 / 0 / 17 | <0.0001 (approx) | -0.8675 | <0.0001 |
-| B1 breaking pairs only, share, ValueRTS vs traditional rule | 116 | 47.4% / 51.1% | 100.0% / 88.2% | -22.1 pp [-49.3, -1.4] pp ¹ | 79 / 34 / 3 | <0.0001 (approx) | -0.9941 | <0.0001 |
+| B1 breaking pairs only, share, ValueRTS vs traditional rule | 116 | 47.4% / 51.1% | 100.0% / 88.1% | -22.1 pp [-49.3, -1.4] pp ¹ | 79 / 34 / 3 | <0.0001 (approx) | -0.9941 | <0.0001 |
 | B1 per-project medians, share, ValueRTS vs traditional rule | 12 projects | – | – | – | 12 / 0 / 0 | 0.0005 (exact) | -1.0 | 0.0166 |
 | held-out per-project medians, share, ValueRTS vs traditional rule | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5711 |
-| B1 breaking pairs only, e2e, ValueRTS vs traditional rule | 116 | 69.9% / 66.3% | 100.0% / 88.2% | -5.3 pp [-28.1, +0.6] pp ¹ | 63 / 0 / 53 | <0.0001 (approx) | -0.44 | 0.0014 |
+| B1 breaking pairs only, e2e, ValueRTS vs traditional rule | 116 | 69.6% / 66.2% | 100.0% / 88.1% | -5.3 pp [-28.1, +0.6] pp ¹ | 63 / 0 / 53 | <0.0001 (approx) | -0.44 | 0.0014 |
 | B1 per-project medians, e2e, ValueRTS vs traditional rule | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0283 |
 | held-out per-project medians, e2e, ValueRTS vs traditional rule | 6 projects | – | – | – | 4 / 0 / 2 | 0.1562 (exact) | -0.7143 | 1.0000 |
 | B3 without session-level cases, share, ValueRTS vs traditional rule | 289 | 22.2% / 39.5% | 100.0% / 65.9% | +0.0 pp [-0.0, +0.0] pp | 123 / 119 / 47 | <0.0001 (approx) | -0.8236 | <0.0001 |
@@ -461,16 +461,16 @@ B3 without the cases where at least 90% of the universe's tests fail (33 left ou
 
 | Bench | Tool | complete (visible) | share median / mean | e2e median / mean |
 |---|---|---|---|---|
-| B1 | ValueRTS | 605 of 608 | 15.0% / 34.0% (n 608) | 35.4% / 47.3% (n 608) |
+| B1 | ValueRTS | 605 of 608 | 14.9% / 34.0% (n 608) | 35.3% / 47.3% (n 608) |
 | B1 | testmon | 596 of 608 | 20.1% / 39.5% (n 608) | 23.6% / 44.4% (n 608) |
-| B1 | NameRTS | 585 of 606 | 37.4% / 44.4% (n 606) | 39.3% / 48.6% (n 606) |
+| B1 | NameRTS | 586 of 607 | 38.5% / 45.0% (n 607) | 40.2% / 49.1% (n 607) |
 | B1 | EkstaP | 601 of 608 | 100.0% / 84.1% (n 608) | 100.6% / 86.0% (n 608) |
 | B1 | traditional rule | 608 of 608 | 100.0% / 74.1% (n 608) | 100.0% / 74.1% (n 608) |
-| B1b | ValueRTS | 177 of 177 | 29.9% / 44.8% (n 174) | 47.9% / 65.6% (n 174) |
-| B1b | testmon | 172 of 175 | 38.5% / 46.9% (n 173) | 44.1% / 52.7% (n 173) |
-| B1b | NameRTS | 126 of 135 | 47.8% / 49.4% (n 133) | 65.1% / 54.2% (n 81) |
-| B1b | EkstaP | 172 of 176 | 100.0% / 93.5% (n 174) | 101.8% / 94.7% (n 88) |
-| B1b | traditional rule | 177 of 177 | 95.2% / 61.8% (n 174) | 95.2% / 61.8% (n 174) |
+| B1b | ValueRTS | 184 of 184 | 29.4% / 44.4% (n 181) | 46.8% / 64.5% (n 181) |
+| B1b | testmon | 179 of 182 | 38.3% / 46.8% (n 180) | 43.4% / 52.4% (n 180) |
+| B1b | NameRTS | 131 of 142 | 48.0% / 49.4% (n 140) | 61.7% / 54.1% (n 88) |
+| B1b | EkstaP | 179 of 183 | 100.0% / 93.3% (n 181) | 101.8% / 94.2% (n 95) |
+| B1b | traditional rule | 184 of 184 | 95.9% / 62.2% (n 181) | 95.9% / 62.2% (n 181) |
 | B3 | ValueRTS | 298 of 322 | 27.5% / 45.2% (n 322) | 34.2% / 56.1% (n 322) |
 | B3 | testmon | 264 of 322 | 24.9% / 37.2% (n 289) | 32.1% / 42.6% (n 289) |
 | B3 | NameRTS | 253 of 314 | 61.1% / 55.9% (n 314) | 68.6% / 62.0% (n 314) |
@@ -485,7 +485,7 @@ B3 without the cases where at least 90% of the universe's tests fail (33 left ou
 <!-- exploratory follow-ups -->
 ## Exploratory follow-ups (user, 2026-12-17; outside every Holm family, raw p only)
 
-Written 2026-12-17T15:24:27Z by `research/v2/stats_explore.py` from stored data only.
+Written 2026-12-18T07:38:37Z by `research/v2/stats_explore.py` from stored data only.
 
 ### X1. End-to-end share on B1: ValueRTS (cold, incl. base) against testmon
 
@@ -575,149 +575,3 @@ For each skipped test, every modified function it reached (own record or fixture
 | xarray | 5 | 20,622 | 20,622 | 0 |
 
 pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test is `tests/test_self.py::TestRunTC::test_stdin[<tree>/tests/mymodule.py-mymodule-<tree>/tests/mymodule.py]`, whose parametrised id holds the worker tree's path. The map recorded it under another tree folder than the plain run's (b1-w2), so b1 found no map entry for it, listed it in new_map_missing and counted it as selected (stored ref func 109); this check normalises tree folders, finds its map entry (ref 110) and counts it as skipped. Its modified function is unchanged after compilation like the others. The stored figure stands; the difference is an id-matching artifact of tree paths in parametrised ids.
-
-<!-- X4 import-time -->
-## X4. The import-time split (exploratory; user, 2026-12-18; outside every Holm family, raw p only)
-
-Written 2026-12-17T19:02:25Z by `research/v2/stats_import.py` from stored rows, by PLAN.md section 5 (committed before computing). Complete: the visible rule (the original rule's counts in the last column). Import-time: `results/b1/IMPORT_TIME_RULE.md` as `import_split.py` applies it: a change is in the import-time subset when it changes module-level statements, class bodies, the decorators, signatures or defaults of a `def`, a class's decorators, bases or keywords, or adds or removes a `def`, class or file (class "import-time only" or "both"); the rest are "function body only", "docstring/formatting only" and "no package source file". Undecided changes (a package file that does not parse on one side) are in neither subset.
-
-**Counts.** B1: 116 cases (both 77, function body only 23, import-time only 16); B1b: 179 cases (both 73, function body only 94, import-time only 12); B3: 322 cases (both 132, function body only 160, import-time only 16, undecided 14).
-
-Undecided in B3 (14): `pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash` (pylint/checkers/similar.py); `mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct` (seaborn/_core/scales.py); `sphinx-doc__sphinx-10673::verified/20241120_artemis_agent` (sphinx/directives/other.py); `pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o` (xarray/core/dataset.py); `pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20` (xarray/core/dataset.py); `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet` (sphinx/ext/autodoc/__init__.py); `sympy__sympy-23117::lite/20250207_aegis_o3mini` (sympy/tensor/array/ndim_array.py); `sympy__sympy-23262::verified/20241105_nfactorial` (sympy/utilities/lambdify.py); `sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro` (sphinx/util/typing.py); `pydata__xarray-7233::verified/20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/rolling.py); `pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash` (xarray/core/computation.py); `sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct` (sympy/polys/rings.py); `sympy__sympy-22914::verified/20241001_nfactorial` (sympy/printing/pycode.py); `sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct` (sympy/printing/latex.py).
-
-### X4.1 B1 (breaking pairs, scenario S) and B1b (scenario R)
-
-| Benchmark | Subset | Cases | ValueRTS complete (Wilson 95%) | testmon complete (Wilson 95%) | NameRTS complete (Wilson 95%) | EkstaP complete (Wilson 95%) | traditional rule complete (Wilson 95%) | ValueRTS vs testmon: n: both/VR only/testmon only/neither, McNemar p | ValueRTS vs NameRTS: n: both/VR only/NameRTS only/neither, McNemar p | Original rule: complete ValueRTS / testmon / NameRTS |
-|---|---|---|---|---|---|---|---|---|---|---|
-| B1 | import-time | 93 | 90/93 (96.8%; 90.9–98.9%) | 82/93 (88.2%; 80.0–93.3%) | 73/92 (79.3%; 70.0–86.4%) | 86/93 (92.5%; 85.3–96.3%) | 93/93 (100.0%; 96.0–100.0%) | 93: 82/8/0/3, p 0.0078 | 92: 73/16/0/3, p <0.0001 | 90 / 71 / 73 |
-| B1 | rest | 23 | 23/23 (100.0%; 85.7–100.0%) | 22/23 (95.7%; 79.0–99.2%) | 21/23 (91.3%; 73.2–97.6%) | 23/23 (100.0%; 85.7–100.0%) | 23/23 (100.0%; 85.7–100.0%) | 23: 22/1/0/0, p 1.0000 | 23: 21/2/0/0, p 0.5000 | 23 / 22 / 21 |
-| B1b | import-time | 85 | 85/85 (100.0%; 95.7–100.0%) | 82/84 (97.6%; 91.7–99.3%) | 52/57 (91.2%; 81.1–96.2%) | 83/85 (97.6%; 91.8–99.4%) | 85/85 (100.0%; 95.7–100.0%) | 84: 82/2/0/0, p 0.5000 | 57: 52/5/0/0, p 0.0625 | 85 / 76 / 52 |
-| B1b | rest | 94 | 94/94 (100.0%; 96.1–100.0%) | 92/93 (98.9%; 94.2–99.8%) | 76/80 (95.0%; 87.8–98.0%) | 91/93 (97.8%; 92.5–99.4%) | 94/94 (100.0%; 96.1–100.0%) | 93: 92/1/0/0, p 1.0000 | 80: 76/4/0/0, p 0.1250 | 94 / 92 / 76 |
-
-### X4.2 B3 (counted cases, scenario A), overall and per project
-
-| Benchmark | Subset | Cases | ValueRTS complete (Wilson 95%) | testmon complete (Wilson 95%) | NameRTS complete (Wilson 95%) | EkstaP complete (Wilson 95%) | traditional rule complete (Wilson 95%) | ValueRTS vs testmon: n: both/VR only/testmon only/neither, McNemar p | ValueRTS vs NameRTS: n: both/VR only/NameRTS only/neither, McNemar p | Original rule: complete ValueRTS / testmon / NameRTS |
-|---|---|---|---|---|---|---|---|---|---|---|
-| B3 | import-time | 148 | 137/148 (92.6%; 87.2–95.8%) | 122/148 (82.4%; 75.5–87.7%) | 117/144 (81.2%; 74.1–86.8%) | 145/148 (98.0%; 94.2–99.3%) | 145/148 (98.0%; 94.2–99.3%) | 148: 113/24/9/2, p 0.0135 | 144: 109/24/8/3, p 0.0070 | 137 / 117 / 117 |
-| B3 | rest | 160 | 147/160 (91.9%; 86.6–95.2%) | 130/160 (81.2%; 74.5–86.5%) | 135/156 (86.5%; 80.3–91.0%) | 158/160 (98.8%; 95.6–99.7%) | 143/160 (89.4%; 83.6–93.3%) | 160: 130/17/0/13, p <0.0001 | 156: 128/15/7/6, p 0.1338 | 147 / 129 / 135 |
-| B3 mwaskom__seaborn | import-time | 7 | 7/7 (100.0%; 64.6–100.0%) | 6/7 (85.7%; 48.7–97.4%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7: 6/1/0/0, p 1.0000 | 7: 7/0/0/0, p – | 7 / 6 / 7 |
-| B3 mwaskom__seaborn | rest | 7 | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7/7 (100.0%; 64.6–100.0%) | 7: 7/0/0/0, p – | 7: 7/0/0/0, p – | 7 / 7 / 7 |
-| B3 pydata__xarray | import-time | 28 | 28/28 (100.0%; 87.9–100.0%) | 27/28 (96.4%; 82.3–99.4%) | 27/28 (96.4%; 82.3–99.4%) | 28/28 (100.0%; 87.9–100.0%) | 28/28 (100.0%; 87.9–100.0%) | 28: 27/1/0/0, p 1.0000 | 28: 27/1/0/0, p 1.0000 | 28 / 24 / 27 |
-| B3 pydata__xarray | rest | 42 | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42/42 (100.0%; 91.6–100.0%) | 42: 42/0/0/0, p – | 42: 42/0/0/0, p – | 42 / 41 / 42 |
-| B3 pylint-dev__pylint | import-time | 12 | 12/12 (100.0%; 75.8–100.0%) | 10/12 (83.3%; 55.2–95.3%) | 7/12 (58.3%; 31.9–80.7%) | 11/12 (91.7%; 64.6–98.5%) | 12/12 (100.0%; 75.8–100.0%) | 12: 10/2/0/0, p 0.5000 | 12: 7/5/0/0, p 0.0625 | 12 / 10 / 7 |
-| B3 pylint-dev__pylint | rest | 5 | 5/5 (100.0%; 56.5–100.0%) | 5/5 (100.0%; 56.5–100.0%) | 4/5 (80.0%; 37.5–96.4%) | 5/5 (100.0%; 56.5–100.0%) | 5/5 (100.0%; 56.5–100.0%) | 5: 5/0/0/0, p – | 5: 4/1/0/0, p 1.0000 | 5 / 5 / 4 |
-| B3 pytest-dev__pytest | import-time | 4 | 4/4 (100.0%; 51.0–100.0%) | 4/4 (100.0%; 51.0–100.0%) | – (0) | 3/4 (75.0%; 30.1–95.4%) | 4/4 (100.0%; 51.0–100.0%) | 4: 4/0/0/0, p – | 0: 0/0/0/0, p – | 4 / 4 / 0 |
-| B3 pytest-dev__pytest | rest | 4 | 4/4 (100.0%; 51.0–100.0%) | 2/4 (50.0%; 15.0–85.0%) | – (0) | 3/4 (75.0%; 30.1–95.4%) | 4/4 (100.0%; 51.0–100.0%) | 4: 2/2/0/0, p 0.5000 | 0: 0/0/0/0, p – | 4 / 2 / 0 |
-| B3 sphinx-doc__sphinx | import-time | 41 | 34/41 (82.9%; 68.7–91.5%) | 41/41 (100.0%; 91.4–100.0%) | 29/41 (70.7%; 55.5–82.4%) | 41/41 (100.0%; 91.4–100.0%) | 38/41 (92.7%; 80.6–97.5%) | 41: 34/0/7/0, p 0.0156 | 41: 24/10/5/2, p 0.3018 | 34 / 40 / 29 |
-| B3 sphinx-doc__sphinx | rest | 40 | 31/40 (77.5%; 62.5–87.7%) | 31/40 (77.5%; 62.5–87.7%) | 33/40 (82.5%; 68.0–91.2%) | 40/40 (100.0%; 91.2–100.0%) | 31/40 (77.5%; 62.5–87.7%) | 40: 31/0/0/9, p – | 40: 28/3/5/4, p 0.7266 | 31 / 31 / 33 |
-| B3 sympy__sympy | import-time | 56 | 52/56 (92.9%; 83.0–97.2%) | 34/56 (60.7%; 47.6–72.4%) | 47/56 (83.9%; 72.2–91.3%) | 55/56 (98.2%; 90.5–99.7%) | 56/56 (100.0%; 93.6–100.0%) | 56: 32/20/2/2, p 0.0001 | 56: 44/8/3/1, p 0.2266 | 52 / 33 / 47 |
-| B3 sympy__sympy | rest | 62 | 58/62 (93.5%; 84.5–97.5%) | 43/62 (69.4%; 57.0–79.4%) | 49/62 (79.0%; 67.4–87.3%) | 61/62 (98.4%; 91.4–99.7%) | 54/62 (87.1%; 76.5–93.3%) | 62: 43/15/0/4, p <0.0001 | 62: 47/11/2/2, p 0.0225 | 58 / 43 / 49 |
-
-### X4.3 B3: every incomplete case, one cause and one subset (visible rule)
-
-| Tool | Cause | Import-time | Rest | Undecided | All |
-|---|---|---|---|---|---|
-| ValueRTS | name lookup | 1 | 0 | 0 | 1 |
-| ValueRTS | not linked | 1 | 0 | 0 | 1 |
-| ValueRTS | per-file cache | 3 | 4 | 0 | 7 |
-| ValueRTS | shared build | 6 | 9 | 0 | 15 |
-| testmon | cache | 7 | 7 | 0 | 14 |
-| testmon | file-level ids | 1 | 0 | 0 | 1 |
-| testmon | no record | 5 | 0 | 0 | 5 |
-| testmon | not diagnosed | 4 | 11 | 2 | 17 |
-| testmon | test_files | 9 | 12 | 0 | 21 |
-
-Cases (cause: the one holding most missed tests; mixed cases show every count):
-
-- ValueRTS `sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b`: name lookup; import-time (both); mixed: cross-file state 3, name lookup 478
-- ValueRTS `sympy__sympy-23534::verified/20240920_solver`: not linked; import-time (both); mixed: per-file cache 13, not linked 14, file-level id 5
-- ValueRTS `sympy__sympy-21379::lite/20240806_SuperCoder2.0`: per-file cache; import-time (both); mixed: per-file cache 80, not traced 1
-- ValueRTS `sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev`: per-file cache; rest (function body only)
-- ValueRTS `sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet`: per-file cache; import-time (both)
-- ValueRTS `sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: per-file cache; import-time (both)
-- ValueRTS `sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: per-file cache; rest (function body only)
-- ValueRTS `sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: per-file cache; rest (function body only)
-- ValueRTS `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet`: per-file cache; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20`: shared build; import-time (both); mixed: shared build 24, name lookup 3
-- ValueRTS `sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10449::verified/20241120_artemis_agent`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1`: shared build; import-time (both)
-- ValueRTS `sphinx-doc__sphinx-10673::verified/20250410_cortexa`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet`: shared build; import-time (both)
-- ValueRTS `sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: shared build; import-time (both)
-- ValueRTS `sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5`: shared build; import-time (both); mixed: shared build 197, name lookup 1
-- ValueRTS `sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR`: shared build; rest (function body only); mixed: shared build 194, cross-file state 2
-- ValueRTS `sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16`: shared build; rest (function body only)
-- ValueRTS `sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: shared build; rest (function body only); mixed: shared build 194, cross-file state 2
-- ValueRTS `sphinx-doc__sphinx-9902::test/20240820_honeycomb`: shared build; import-time (both)
-- testmon `sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B`: cache; rest (function body only); mixed: file-level ids 35, cache 136, no record 11
-- testmon `sympy__sympy-21379::lite/20240806_SuperCoder2.0`: cache; import-time (both); mixed: cache 88, no record 14, test_files 1
-- testmon `sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev`: cache; rest (function body only); mixed: cache 3, test_files 1
-- testmon `sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro`: cache; rest (function body only); mixed: cache 3, no record 1
-- testmon `sympy__sympy-22080::verified/20240728_sweagent_gpt4o`: cache; import-time (both)
-- testmon `sympy__sympy-22236::test/20240820_honeycomb`: cache; import-time (both)
-- testmon `sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: cache; rest (function body only); mixed: cache 264, no record 30
-- testmon `sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o`: cache; import-time (import-time only); mixed: file-level ids 12, cache 126, no record 56
-- testmon `sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0`: cache; rest (function body only); mixed: file-level ids 70, cache 407, no record 365
-- testmon `sympy__sympy-23534::verified/20240920_solver`: cache; import-time (both)
-- testmon `sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: cache; rest (function body only)
-- testmon `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet`: cache; rest (function body only); mixed: cache 18, no record 2
-- testmon `sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental`: cache; import-time (both); mixed: file-level ids 2, cache 12, no record 4
-- testmon `sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1`: cache; import-time (both); mixed: cache 12, no record 1, test_files 1
-- testmon `sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet`: file-level ids; import-time (import-time only); mixed: file-level ids 2, no record 1, test_files 1
-- testmon `sympy__sympy-22098::test/20240820_honeycomb`: no record; import-time (both); mixed: file-level ids 66, cache 382, no record 428
-- testmon `sympy__sympy-23413::test/20240820_honeycomb`: no record; import-time (both); mixed: file-level ids 1, no record 3, test_files 1
-- testmon `sympy__sympy-23413::verified/20240728_sweagent_gpt4o`: no record; import-time (import-time only); mixed: file-level ids 1, no record 3
-- testmon `sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o`: no record; import-time (import-time only); mixed: file-level ids 78, cache 97, no record 718
-- testmon `sympy__sympy-24909::test/20240728_sweagent_gpt4o`: no record; import-time (both); mixed: file-level ids 72, cache 148, no record 669
-- testmon `mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct`: not diagnosed; undecided (undecided)
-- testmon `mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
-- testmon `pydata__xarray-6857::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
-- testmon `pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o`: not diagnosed; import-time (both)
-- testmon `pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev`: not diagnosed; import-time (both)
-- testmon `pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128`: not diagnosed; rest (function body only)
-- testmon `pytest-dev__pytest-11148::lite/20250214_agentless_lite_o3_mini`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10449::verified/20241120_artemis_agent`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet`: not diagnosed; undecided (undecided)
-- testmon `sphinx-doc__sphinx-10673::verified/20250410_cortexa`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16`: not diagnosed; rest (function body only)
-- testmon `sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b`: not diagnosed; rest (function body only)
-- testmon `sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: test_files; import-time (both)
-- testmon `sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; rest (function body only)
-- testmon `sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; rest (function body only)
-- testmon `sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; import-time (both)
-- testmon `sympy__sympy-21432::test/20240728_sweagent_gpt4o`: test_files; rest (function body only)
-- testmon `sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; import-time (both)
-- testmon `sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5`: test_files; import-time (both)
-- testmon `sympy__sympy-21952::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022`: test_files; rest (function body only)
-- testmon `sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev`: test_files; rest (function body only)
-- testmon `sympy__sympy-22080::verified/20250930_zai_glm4-6`: test_files; import-time (both)
-- testmon `sympy__sympy-22080::verified/20251110_frogboss-32b`: test_files; import-time (both)
-- testmon `sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022`: test_files; rest (function body only)
-- testmon `sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022`: test_files; rest (function body only)
-- testmon `sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022`: test_files; rest (function body only)
-- testmon `sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct`: test_files; import-time (both)
-- testmon `sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b`: test_files; rest (function body only)
-- testmon `sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev`: test_files; import-time (both)
-- testmon `sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219`: test_files; rest (function body only)
-- testmon `sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct`: test_files; import-time (both)
-- testmon `sympy__sympy-24152::lite/20250515_codartai`: test_files; rest (function body only)
-- testmon `sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1`: test_files; rest (function body only)
-
-### X4.4 Share of ValueRTS's advantage over testmon in the import-time subset
-
-| Benchmark | Import-time: VR only / testmon only (net) | Rest: VR only / testmon only (net) | Undecided (net) | Share of the net advantage in the import-time subset |
-|---|---|---|---|---|
-| B1 | 8 / 0 (+8) | 1 / 0 (+1) | 0 / 0 (+0) | 89% |
-| B1b | 2 / 0 (+2) | 1 / 0 (+1) | 0 / 0 (+0) | 67% |
-| B3 | 24 / 9 (+15) | 17 / 0 (+17) | 2 / 0 (+2) | 47% |
-
-<!-- /X4 -->
