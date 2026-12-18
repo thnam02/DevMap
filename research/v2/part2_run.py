@@ -45,7 +45,7 @@ A step that ends in error or is killed is recorded and not retried; its case's v
                                  (user, 2026-12-18) one case NOT in the sample through every step, on the side slice
                                  (2G, CPU 5, idle; one recording process), in a throwaway folder (work, results, roots,
                                  collect and the phases report all under PART2_HOME); its output is discarded
-Log ~/proviso-logs/part2.log; alerts "PART 2:" in overnight/nightwatch.alerts."""
+Log ~/proviso-logs/part2.log; alerts "PART 2:" in ~/proviso-logs/nightwatch.alerts (the file the night watch reads)."""
 from __future__ import annotations
 
 import glob
@@ -133,7 +133,7 @@ def alert(msg):
     if os.environ.get("PART2_HOME"):   # a throwaway run alerts nobody
         log("(no alert: PART2_HOME)", msg)
         return
-    with open(os.path.join(OV, "nightwatch.alerts"), "a") as fh:
+    with open(os.path.expanduser("~/proviso-logs/nightwatch.alerts"), "a") as fh:
         fh.write(f"{now()} PART 2: {msg}\n")
     log("ALERT", msg)
 
