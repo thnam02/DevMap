@@ -12004,6 +12004,3420 @@
    "wall_s": 78.6,
    "at": "2026-12-18T15:53:45Z",
    "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/b4916e11dd9a": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 47.1,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 45.3,
+    "did_not_run": null,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py"
+     ]
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 52.5,
+    "did_not_run": null,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py"
+     ]
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 106.0,
+   "at": "2026-12-18T15:55:33Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/4b2580158725": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "4b25801587251e75f6d759adeba90e62df3ef732",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 47.4,
+    "universe": 1372,
+    "S": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.3,
+    "did_not_run": null,
+    "universe": 1372,
+    "S": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_snow.py"
+     ]
+    },
+    "F": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_snow.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.3,
+   "at": "2026-12-18T15:56:33Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/40a213b74174": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "40a213b7417400e6c974c17115636d1a0312dbfd",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 47.3,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0088,
+     "test_s": 0.4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.1,
+    "did_not_run": null,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0088,
+     "test_s": 0.4,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 59.5,
+   "at": "2026-12-18T15:57:33Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/ae7de9738e97": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e9714c5a87faece94f5f202486499ce",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 46.8,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 51.6,
+    "did_not_run": null,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_atmosphere.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 55.0,
+   "at": "2026-12-18T15:58:28Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/432c3b32bb7f": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "432c3b32bb7ff542af7fe77cb9ddb25476fdff10",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 53.9,
+    "universe": 1373,
+    "S": {
+     "selected": 70,
+     "files": 3,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 70,
+     "files": 3,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 51.9,
+    "did_not_run": null,
+    "universe": 1373,
+    "S": {
+     "selected": 70,
+     "files": 3,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_tmy.py",
+      "tests/test_location.py",
+      "tests/test_soiling.py"
+     ]
+    },
+    "F": {
+     "selected": 70,
+     "files": 3,
+     "time_share": 0.0328,
+     "test_s": 1.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_tmy.py",
+      "tests/test_location.py",
+      "tests/test_soiling.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 56.0,
+   "at": "2026-12-18T15:59:24Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/9f5ac3f19d81": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "9f5ac3f19d81bf6553b168601c195998baadb50f",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 53.7,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0004,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 51.5,
+    "did_not_run": null,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0004,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/spectrum/test_irradiance.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 55.9,
+   "at": "2026-12-18T16:00:20Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/c18c79670528": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528172194608ca60f84e517350fb94e",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 56.0,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 280,
+     "files": 1,
+     "time_share": 0.0108,
+     "test_s": 0.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 51.0,
+    "did_not_run": null,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 280,
+     "files": 1,
+     "time_share": 0.0108,
+     "test_s": 0.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pvsystem.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 54.2,
+   "at": "2026-12-18T16:01:14Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/0b6e1690a600": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 60.5,
+    "universe": 1369,
+    "S": {
+     "selected": 51,
+     "files": 1,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 51,
+     "files": 1,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 53.3,
+    "did_not_run": null,
+    "universe": 1369,
+    "S": {
+     "selected": 51,
+     "files": 1,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_location.py"
+     ]
+    },
+    "F": {
+     "selected": 51,
+     "files": 1,
+     "time_share": 0.0142,
+     "test_s": 0.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_location.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 55.8,
+   "at": "2026-12-18T16:02:10Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/56911eea9905": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "56911eea990535a2fdfa9055c0cb63f1db7e59bc",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 61.9,
+    "universe": 1369,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.4382,
+     "test_s": 19.04,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 42,
+     "files": 5,
+     "time_share": 0.4385,
+     "test_s": 19.05,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 52.8,
+    "did_not_run": null,
+    "universe": 1369,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.4382,
+     "test_s": 19.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/test_sdm.py"
+     ]
+    },
+    "F": {
+     "selected": 42,
+     "files": 5,
+     "time_share": 0.4385,
+     "test_s": 19.05,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+      "tests/ivtools/sdm/test_cec.py",
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/spectrum/test_irradiance.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 55.9,
+   "at": "2026-12-18T16:03:06Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/7e34a320c450": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "7e34a320c4504e69b47499cc72a022559ada0b3a",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 68.9,
+    "universe": 1371,
+    "S": {
+     "selected": 477,
+     "files": 5,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 477,
+     "files": 5,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 54.2,
+    "did_not_run": null,
+    "universe": 1371,
+    "S": {
+     "selected": 477,
+     "files": 5,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    },
+    "F": {
+     "selected": 477,
+     "files": 5,
+     "time_share": 0.5436,
+     "test_s": 30.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 58.2,
+   "at": "2026-12-18T16:04:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/7fb818b43f97": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "7fb818b43f975a8ab072a76da71a011116643df2",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 60.7,
+    "universe": 1371,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 54.1,
+    "did_not_run": null,
+    "universe": 1371,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 56.9,
+   "at": "2026-12-18T16:05:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/665a076ca7a9": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "665a076ca7a9e854aa519d5edf8e7d915dae44da",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 53.1,
+    "universe": 1371,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.4329,
+     "test_s": 17.4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.3,
+    "did_not_run": null,
+    "universe": 1371,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.4329,
+     "test_s": 17.4,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_pvsyst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 59.7,
+   "at": "2026-12-18T16:06:00Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/496b56819977": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "496b5681997792f736a75a62713021e7db62f444",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 59.6,
+    "universe": 1374,
+    "S": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0454,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 438,
+     "files": 3,
+     "time_share": 0.0456,
+     "test_s": 2.87,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.1,
+    "did_not_run": null,
+    "universe": 1374,
+    "S": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0454,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    },
+    "F": {
+     "selected": 438,
+     "files": 3,
+     "time_share": 0.0456,
+     "test_s": 2.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_solaranywhere.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.4,
+   "at": "2026-12-18T16:07:02Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/1428b6b33b65": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 54.3,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 3,
+     "files": 2,
+     "time_share": 0.0035,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.6,
+    "did_not_run": null,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 3,
+     "files": 2,
+     "time_share": 0.0035,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_psm4.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 58.9,
+   "at": "2026-12-18T16:08:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/47b8df2ad5fc": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 64.6,
+    "universe": 1377,
+    "S": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.0,
+    "did_not_run": null,
+    "universe": 1377,
+    "S": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    },
+    "F": {
+     "selected": 435,
+     "files": 2,
+     "time_share": 0.0536,
+     "test_s": 2.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.7,
+   "at": "2026-12-18T16:09:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/cb8be876664c": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "cb8be876664c40bdb7365da767a4c92ec0535621",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 64.4,
+    "universe": 1378,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.3,
+    "did_not_run": null,
+    "universe": 1378,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/bifacial/test_infinite_sheds.py"
+     ]
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.09,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/bifacial/test_infinite_sheds.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 59.7,
+   "at": "2026-12-18T16:10:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/2093264f6f5e": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "2093264f6f5e0460a4231eb0e917d0894d76df8e",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 73.4,
+    "universe": 1378,
+    "S": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0027,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 34,
+     "files": 2,
+     "time_share": 0.0031,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.2,
+    "did_not_run": null,
+    "universe": 1378,
+    "S": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0027,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm4.py"
+     ]
+    },
+    "F": {
+     "selected": 34,
+     "files": 2,
+     "time_share": 0.0031,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm4.py",
+      "tests/test_tools.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 59.7,
+   "at": "2026-12-18T16:11:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/a89e3c46ca27": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "a89e3c46ca273afdb59ef1bc87395a1d883a9526",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 71.7,
+    "universe": 1379,
+    "S": {
+     "selected": 468,
+     "files": 3,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 468,
+     "files": 3,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.5,
+    "did_not_run": null,
+    "universe": 1379,
+    "S": {
+     "selected": 468,
+     "files": 3,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_temperature.py"
+     ]
+    },
+    "F": {
+     "selected": 468,
+     "files": 3,
+     "time_share": 0.0653,
+     "test_s": 3.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_temperature.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.2,
+   "at": "2026-12-18T16:12:02Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/bedd9e13e396": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "bedd9e13e3964b54abea350897804519ab84ce3a",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 61.9,
+    "universe": 1379,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.7,
+    "did_not_run": null,
+    "universe": 1379,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.0,
+   "at": "2026-12-18T16:13:02Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/f33be832ec46": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "f33be832ec4620c1802d35bf553a8a5029e52d90",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 65.6,
+    "universe": 1379,
+    "S": {
+     "selected": 12,
+     "files": 2,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 12,
+     "files": 2,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.5,
+    "did_not_run": null,
+    "universe": 1379,
+    "S": {
+     "selected": 12,
+     "files": 2,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_sodapro.py"
+     ]
+    },
+    "F": {
+     "selected": 12,
+     "files": 2,
+     "time_share": 0.0051,
+     "test_s": 0.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_sodapro.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.8,
+   "at": "2026-12-18T16:14:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/3b352617b673": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "3b352617b673568dbb745ba8bd5e24f94e7b6e54",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 74.1,
+    "universe": 1381,
+    "S": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.5,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_sodapro.py"
+     ]
+    },
+    "F": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.002,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_sodapro.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.1,
+   "at": "2026-12-18T16:15:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/904faee333fd": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "904faee333fd26049fcd35b1ced18e9ffe900c76",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 62.8,
+    "universe": 1381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.2,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 57.6,
+   "at": "2026-12-18T16:16:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/e711e9e78da0": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "e711e9e78da0fffebac54e94dbe049d63674d9ca",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 61.8,
+    "universe": 1381,
+    "S": {
+     "selected": 1381,
+     "files": 55,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1381,
+     "files": 55,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.5,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 1381,
+     "files": 55,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/bifacial/test_infinite_sheds.py",
+      "tests/bifacial/test_losses_models.py",
+      "tests/bifacial/test_pvfactors.py",
+      "tests/bifacial/test_utils.py",
+      "tests/iotools/test_acis.py",
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_crn.py",
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_midc.py",
+      "tests/iotools/test_panond.py",
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_psm4.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/iotools/test_solaranywhere.py",
+      "tests/iotools/test_solargis.py",
+      "tests/iotools/test_solcast.py",
+      "tests/iotools/test_solrad.py",
+      "tests/iotools/test_srml.py",
+      "tests/iotools/test_surfrad.py",
+      "tests/iotools/test_tmy.py",
+      "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+      "tests/ivtools/sdm/test_cec.py",
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/ivtools/test_utils.py",
+      "tests/spectrum/test_irradiance.py",
+      "tests/spectrum/test_mismatch.py",
+      "tests/spectrum/test_response.py",
+      "tests/spectrum/test_spectrl2.py",
+      "tests/test__deprecation.py",
+      "tests/test_albedo.py",
+      "tests/test_atmosphere.py",
+      "tests/test_clearsky.py",
+      "tests/test_conftest.py",
+      "tests/test_iam.py",
+      "tests/test_inverter.py",
+      "tests/test_irradiance.py",
+      "tests/test_location.py",
+      "tests/test_modelchain.py",
+      "tests/test_numerical_precision.py",
+      "tests/test_pvarray.py",
+      "tests/test_pvsystem.py",
+      "tests/test_scaling.py",
+      "tests/test_shading.py",
+      "tests/test_singlediode.py",
+      "tests/test_snow.py",
+      "tests/test_soiling.py",
+      "tests/test_solarposition.py",
+      "tests/test_spa.py",
+      "tests/test_temperature.py",
+      "tests/test_tools.py",
+      "tests/test_tracking.py",
+      "tests/test_transformer.py"
+     ]
+    },
+    "F": {
+     "selected": 1381,
+     "files": 55,
+     "time_share": 1.0,
+     "test_s": 43.8,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/bifacial/test_infinite_sheds.py",
+      "tests/bifacial/test_losses_models.py",
+      "tests/bifacial/test_pvfactors.py",
+      "tests/bifacial/test_utils.py",
+      "tests/iotools/test_acis.py",
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_crn.py",
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_midc.py",
+      "tests/iotools/test_panond.py",
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_psm4.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/iotools/test_solaranywhere.py",
+      "tests/iotools/test_solargis.py",
+      "tests/iotools/test_solcast.py",
+      "tests/iotools/test_solrad.py",
+      "tests/iotools/test_srml.py",
+      "tests/iotools/test_surfrad.py",
+      "tests/iotools/test_tmy.py",
+      "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+      "tests/ivtools/sdm/test_cec.py",
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/ivtools/test_utils.py",
+      "tests/spectrum/test_irradiance.py",
+      "tests/spectrum/test_mismatch.py",
+      "tests/spectrum/test_response.py",
+      "tests/spectrum/test_spectrl2.py",
+      "tests/test__deprecation.py",
+      "tests/test_albedo.py",
+      "tests/test_atmosphere.py",
+      "tests/test_clearsky.py",
+      "tests/test_conftest.py",
+      "tests/test_iam.py",
+      "tests/test_inverter.py",
+      "tests/test_irradiance.py",
+      "tests/test_location.py",
+      "tests/test_modelchain.py",
+      "tests/test_numerical_precision.py",
+      "tests/test_pvarray.py",
+      "tests/test_pvsystem.py",
+      "tests/test_scaling.py",
+      "tests/test_shading.py",
+      "tests/test_singlediode.py",
+      "tests/test_snow.py",
+      "tests/test_soiling.py",
+      "tests/test_solarposition.py",
+      "tests/test_spa.py",
+      "tests/test_temperature.py",
+      "tests/test_tools.py",
+      "tests/test_tracking.py",
+      "tests/test_transformer.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 58.8,
+   "at": "2026-12-18T16:17:00Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/7b7e3c7b25c9": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "7b7e3c7b25c96121bdca74bf2e61fc2e11ed9b4e",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 59.7,
+    "universe": 1381,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.9,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0124,
+     "test_s": 0.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.3,
+   "at": "2026-12-18T16:18:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/5be6b7f7a02f": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "5be6b7f7a02f6cff8125b6b49bc5f8eef654f939",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 73.4,
+    "universe": 1381,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.4,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0113,
+     "test_s": 0.5,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.1,
+   "at": "2026-12-18T16:19:02Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/15d09111e219": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "15d09111e2191c94216341674d44aaa0a4413f64",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 68.7,
+    "universe": 1381,
+    "S": {
+     "selected": 5,
+     "files": 1,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 5,
+     "files": 1,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.4,
+    "did_not_run": null,
+    "universe": 1381,
+    "S": {
+     "selected": 5,
+     "files": 1,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py"
+     ]
+    },
+    "F": {
+     "selected": 5,
+     "files": 1,
+     "time_share": 0.0622,
+     "test_s": 2.82,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.3,
+   "at": "2026-12-18T16:20:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/3bc67a23898f": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "3bc67a23898fbf93d5a72adb5ac344ac2168935c",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 56.6,
+    "universe": 1383,
+    "S": {
+     "selected": 436,
+     "files": 2,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 436,
+     "files": 2,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 61.6,
+    "did_not_run": null,
+    "universe": 1383,
+    "S": {
+     "selected": 436,
+     "files": 2,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    },
+    "F": {
+     "selected": 436,
+     "files": 2,
+     "time_share": 0.0409,
+     "test_s": 2.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.6,
+   "at": "2026-12-18T16:21:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/49528aa33d2b": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "49528aa33d2b63d0ed366ee76a23358ac6d51852",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 73.3,
+    "universe": 1383,
+    "S": {
+     "selected": 72,
+     "files": 3,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 72,
+     "files": 3,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.9,
+    "did_not_run": null,
+    "universe": 1383,
+    "S": {
+     "selected": 72,
+     "files": 3,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/test_location.py"
+     ]
+    },
+    "F": {
+     "selected": 72,
+     "files": 3,
+     "time_share": 0.028,
+     "test_s": 1.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/test_location.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.1,
+   "at": "2026-12-18T16:22:14Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/6e6a71bd32d5": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "6e6a71bd32d59c48ed440874c67921c294e4f821",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 69.6,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.2,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.3,
+   "at": "2026-12-18T16:23:16Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/d7023536c414": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "d7023536c4143563c6c32e898b4562c8c7337e9f",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 60.6,
+    "universe": 1385,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.4,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0089,
+     "test_s": 0.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.8,
+   "at": "2026-12-18T16:24:19Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/e4d3aa4f3065": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "e4d3aa4f3065fbeb87915cf38a71c53147546582",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 78.8,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.0,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.8,
+   "at": "2026-12-18T16:25:20Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/4ef281386778": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "4ef281386778e45ac358d84ac0050880a2521740",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 66.4,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0085,
+     "test_s": 0.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.1,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0085,
+     "test_s": 0.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_pvgis.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.1,
+   "at": "2026-12-18T16:26:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/62535f8cf5cc": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "62535f8cf5cc4ab02ce142beff13ade6242cf8fe",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 54.2,
+    "universe": 1385,
+    "S": {
+     "selected": 8,
+     "files": 1,
+     "time_share": 0.0005,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 58,
+     "files": 2,
+     "time_share": 0.0045,
+     "test_s": 0.23,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 55.8,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 15,
+     "files": 2,
+     "time_share": 0.0665,
+     "test_s": 3.43,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_srml.py"
+     ]
+    },
+    "F": {
+     "selected": 65,
+     "files": 3,
+     "time_share": 0.0704,
+     "test_s": 3.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_srml.py",
+      "tests/test_clearsky.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 59.8,
+   "at": "2026-12-18T16:27:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/b8c56c5e725e": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "b8c56c5e725ed12f15342c5336f71d52ec8008ce",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 69.5,
+    "universe": 1385,
+    "S": {
+     "selected": 301,
+     "files": 4,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 301,
+     "files": 4,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 56.8,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 301,
+     "files": 4,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/test_irradiance.py",
+      "tests/test_modelchain.py"
+     ]
+    },
+    "F": {
+     "selected": 301,
+     "files": 4,
+     "time_share": 0.1415,
+     "test_s": 8.89,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/test_irradiance.py",
+      "tests/test_modelchain.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.2,
+   "at": "2026-12-18T16:28:22Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/c1633dfcc4b4": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c1633dfcc4b42f7f82e72b46dfb53cc6466f2e83",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 65.7,
+    "universe": 1385,
+    "S": {
+     "selected": 510,
+     "files": 7,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 510,
+     "files": 7,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.9,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 510,
+     "files": 7,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    },
+    "F": {
+     "selected": 510,
+     "files": 7,
+     "time_share": 0.5147,
+     "test_s": 23.11,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test__fit_desoto_pvsyst_sandia.py",
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 66.1,
+   "at": "2026-12-18T16:29:28Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/908d3da1f898": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "908d3da1f898c8caf50954a356ed4310e4a57062",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 59.1,
+    "universe": 1385,
+    "S": {
+     "selected": 299,
+     "files": 2,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 299,
+     "files": 2,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.8,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 299,
+     "files": 2,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pvsystem.py",
+      "tests/test_tracking.py"
+     ]
+    },
+    "F": {
+     "selected": 299,
+     "files": 2,
+     "time_share": 0.0123,
+     "test_s": 0.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pvsystem.py",
+      "tests/test_tracking.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 63.8,
+   "at": "2026-12-18T16:30:32Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/59d2e8ed7d7a": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "59d2e8ed7d7a079427f96e11f4d258b627cab8bc",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 63.5,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.1,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_nasa_power.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.8,
+   "at": "2026-12-18T16:31:35Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/ded286719f3e": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ded286719f3e3b5be6b473a2b8536af8e8329387",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 59.8,
+    "universe": 1385,
+    "S": {
+     "selected": 483,
+     "files": 3,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 483,
+     "files": 3,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.5,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 483,
+     "files": 3,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/spectrum/test_mismatch.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    },
+    "F": {
+     "selected": 483,
+     "files": 3,
+     "time_share": 0.0659,
+     "test_s": 3.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/spectrum/test_mismatch.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.2,
+   "at": "2026-12-18T16:32:40Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/39867da0c6d3": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "39867da0c6d3738cf2d83f230961d59458c68e33",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 64.5,
+    "universe": 1385,
+    "S": {
+     "selected": 157,
+     "files": 1,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 157,
+     "files": 2,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 61.8,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 157,
+     "files": 1,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_modelchain.py"
+     ]
+    },
+    "F": {
+     "selected": 157,
+     "files": 2,
+     "time_share": 0.0321,
+     "test_s": 1.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_meteonorm.py",
+      "tests/test_modelchain.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.3,
+   "at": "2026-12-18T16:33:45Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/2aa17b4f0bfd": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "2aa17b4f0bfdd454e7edd1166f6825d14758219f",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 65.3,
+    "universe": 1385,
+    "S": {
+     "selected": 146,
+     "files": 10,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 146,
+     "files": 10,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 61.4,
+    "did_not_run": null,
+    "universe": 1385,
+    "S": {
+     "selected": 146,
+     "files": 10,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_psm4.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/iotools/test_tmy.py",
+      "tests/test_location.py",
+      "tests/test_soiling.py",
+      "tests/test_tools.py"
+     ]
+    },
+    "F": {
+     "selected": 146,
+     "files": 10,
+     "time_share": 0.1078,
+     "test_s": 6.68,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_bsrn.py",
+      "tests/iotools/test_epw.py",
+      "tests/iotools/test_psm3.py",
+      "tests/iotools/test_psm4.py",
+      "tests/iotools/test_pvgis.py",
+      "tests/iotools/test_sodapro.py",
+      "tests/iotools/test_tmy.py",
+      "tests/test_location.py",
+      "tests/test_soiling.py",
+      "tests/test_tools.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 66.0,
+   "at": "2026-12-18T16:34:51Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/73b828da980f": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "73b828da980fc5f154d1d2d92c6dfdccc7ca31d4",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 51.4,
+    "universe": 1386,
+    "S": {
+     "selected": 32,
+     "files": 1,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 32,
+     "files": 1,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.2,
+    "did_not_run": null,
+    "universe": 1386,
+    "S": {
+     "selected": 32,
+     "files": 1,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_temperature.py"
+     ]
+    },
+    "F": {
+     "selected": 32,
+     "files": 1,
+     "time_share": 0.0032,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_temperature.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.4,
+   "at": "2026-12-18T16:35:52Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/41d6022c2779": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "41d6022c27792ea68a4e725c063f161506d79458",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 63.5,
+    "universe": 1387,
+    "S": {
+     "selected": 50,
+     "files": 1,
+     "time_share": 0.0038,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 70,
+     "files": 2,
+     "time_share": 0.007,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.7,
+    "did_not_run": null,
+    "universe": 1387,
+    "S": {
+     "selected": 50,
+     "files": 1,
+     "time_share": 0.0038,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_clearsky.py"
+     ]
+    },
+    "F": {
+     "selected": 70,
+     "files": 2,
+     "time_share": 0.007,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_clearsky.py",
+      "tests/test_tracking.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.2,
+   "at": "2026-12-18T16:36:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/a994fb7e633e": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "a994fb7e633ee225be7a844bdae7e5b2649dd554",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 64.5,
+    "universe": 1388,
+    "S": {
+     "selected": 4,
+     "files": 1,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 4,
+     "files": 1,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.5,
+    "did_not_run": null,
+    "universe": 1388,
+    "S": {
+     "selected": 4,
+     "files": 1,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pvarray.py"
+     ]
+    },
+    "F": {
+     "selected": 4,
+     "files": 1,
+     "time_share": 0.0021,
+     "test_s": 0.15,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pvarray.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.1,
+   "at": "2026-12-18T16:37:57Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/72404a872a28": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "72404a872a288a8e9e742b3afbd9569f7e9b0fa5",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 54.9,
+    "universe": 1390,
+    "S": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.9,
+    "did_not_run": null,
+    "universe": 1390,
+    "S": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_meteonorm.py"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_meteonorm.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.9,
+   "at": "2026-12-18T16:38:58Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/74ded020440f": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "74ded020440f0dca38648d95132a7389e1f6a2ab",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 64.8,
+    "universe": 1390,
+    "S": {
+     "selected": 320,
+     "files": 4,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 320,
+     "files": 4,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.3,
+    "did_not_run": null,
+    "universe": 1390,
+    "S": {
+     "selected": 320,
+     "files": 4,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/test_numerical_precision.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    },
+    "F": {
+     "selected": 320,
+     "files": 4,
+     "time_share": 0.4457,
+     "test_s": 21.2,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/test_numerical_precision.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 62.5,
+   "at": "2026-12-18T16:40:00Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/bc67019578db": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "bc67019578db0795f8487d7947a8ca3708e9d9e4",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 69.8,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 57.7,
+    "did_not_run": null,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.2,
+   "at": "2026-12-18T16:41:00Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/258f78f61c3c": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 51.0,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "missed_visible": [
+      "tests/iotools/test_psm3.py"
+     ]
+    },
+    "F": {
+     "selected": 161,
+     "files": 2,
+     "time_share": 0.0516,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.7,
+    "did_not_run": null,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "missed_visible": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 161,
+     "files": 2,
+     "time_share": 0.0516,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_meteonorm.py",
+      "tests/test_modelchain.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.3,
+   "at": "2026-12-18T16:42:02Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/5953f82f30df": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "5953f82f30df3d33d536fff2b16ca3674fe53a54",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 79.2,
+    "universe": 1421,
+    "S": {
+     "selected": 521,
+     "files": 6,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 521,
+     "files": 6,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.3,
+    "did_not_run": null,
+    "universe": 1421,
+    "S": {
+     "selected": 521,
+     "files": 6,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    },
+    "F": {
+     "selected": 521,
+     "files": 6,
+     "time_share": 0.5429,
+     "test_s": 22.77,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/ivtools/sdm/test_pvsyst.py",
+      "tests/ivtools/test_sde.py",
+      "tests/test_modelchain.py",
+      "tests/test_pvsystem.py",
+      "tests/test_singlediode.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.2,
+   "at": "2026-12-18T16:43:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/90af1f286f6e": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "90af1f286f6ece75e391e01a1673923c39cb6d54",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 100.4,
+    "universe": 1421,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 60,
+     "files": 3,
+     "time_share": 0.081,
+     "test_s": 7.22,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.4,
+    "did_not_run": null,
+    "universe": 1421,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 60,
+     "files": 3,
+     "time_share": 0.081,
+     "test_s": 7.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/ivtools/sdm/test_desoto.py",
+      "tests/test_pvarray.py",
+      "tests/test_singlediode.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.7,
+   "at": "2026-12-18T16:44:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pvlib/b70fb0f70d0a": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "b70fb0f70d0a1a7cb03c38dc32c97b8cb05823ab",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 98.4,
+    "universe": 1426,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.4,
+    "did_not_run": null,
+    "universe": 1426,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/iotools/test_era5.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 60.0,
+   "at": "2026-12-18T16:45:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
   }
  }
 }
