@@ -445,7 +445,8 @@ def write_a(res):
          f"{res['notes']['B1b']['native_rows']}); B3 as results/b3/report.md's counted cases (reproduced, inclusion rule: "
          f"{res['notes']['B3']['counted']}); held-out as results/heldout/b1/report.md (every pair). **Differences**: "
          "END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); B1b rows "
-         "that ran through the disk freeze of 2026-12-16 are left out of every time figure (as VALUERTS_V25.md); a "
+         "that ran through the disk freeze of 2026-12-16 (sympy 20428, 23117, 24152; **pending their rerun**, user "
+         "2026-12-18) are left out of every time figure, their selections counted as stored (as VALUERTS_V25.md); a "
          "tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.", "",
          f"**Counts.** B1 pairs {c['B1 pairs']} (breaking in S: {c['B1 breaking pairs (S)']}); B1b cases {c['B1b cases']}; "
          f"B3 cases {c['B3 cases']} (session-level collection failures {c['B3 session-level']}: the B3 report's "
