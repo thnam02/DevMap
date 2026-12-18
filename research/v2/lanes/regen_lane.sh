@@ -110,7 +110,7 @@ one() {
   cat $out >> $L
   line=$(grep -m1 ' regen b1' $out)
   proj=$(echo "$line" | awk '{print $4}'); rid=$(echo "$line" | awk '{print $5}')
-  if grep -q 'regen pending 0 pairs' $out; then status=empty
+  if grep -q 'pending 0 pairs' $out; then status=empty
   elif [ $rc = 3 ] || grep -q 'REGEN STOP' $out; then status=stop
   elif [ $rc = 0 ]; then status=ok
   elif journalctl --user -u $unit --since "@$t0" 2>/dev/null | grep -qi 'oom'; then status=oom
@@ -207,5 +207,30 @@ case $STAGE in
     clean_trees "$LASTPROJ"
     alert "stage 2 done"
     ;;
-  *) echo "usage: regen_lane.sh trial|stage1|stage2"; exit 2 ;;
+  rescore)
+    # (user, 2026-12-18) the stored redo's tree paths renamed too (regen_run.py): pylint-4175 re-scored first from its
+    # regenerated selection; if it agrees, every other agreeing ValueRTS target the same way; if none changes, stage 1
+    # resumes. Any other outcome stops here for the user.
+    say "re-score start: pylint-dev__pylint-4175 first"
+    RS=(REGEN_RESCORE=1 REGEN_RUN_TOOLS= REGEN_TAG_SUFFIX=-s1rs)
+    one v2.5.1 as-is "${RS[@]}" REGEN_IDS=pylint-dev__pylint-4175
+    r4175=$(python3 -c "import json;r=[json.loads(l) for l in open('$AUD/regen_rescore.jsonl') if 'pylint-4175' in l];print(r[-1]['result'] if r else 'none')")
+    if [ "$r4175" != agrees ]; then
+      alert "re-score: pylint-4175 still $r4175 after the path rename: stopped for the user"; exit 3
+    fi
+    alert "re-score: pylint-4175 agrees after the path rename (the path-id artifact); the other agreeing targets next"
+    while true; do
+      one v2.5.1 as-is "${RS[@]}"
+      case $ST in empty) break ;; stop3) alert "re-score: three failures in a row: stopped"; exit 4 ;; esac
+    done
+    clean_trees "$LASTPROJ"
+    ch=$(python3 -c "import json;print(sum(1 for l in open('$AUD/regen_rescore.jsonl') if json.loads(l).get('result')!='agrees'))")
+    n=$(grep -c . $AUD/regen_rescore.jsonl)
+    if [ "$ch" != 0 ]; then
+      alert "re-score: $ch of $n targets changed (results/audit/regen_rescore.jsonl): stage 1 not resumed, stopped for the user"; exit 3
+    fi
+    alert "re-score: $n of $n agree after the path rename (none changed): stage 1 resumes"
+    exec bash $0 stage1
+    ;;
+  *) echo "usage: regen_lane.sh trial|retrial|stage1|stage2|rescore"; exit 2 ;;
 esac
