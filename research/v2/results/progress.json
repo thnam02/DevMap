@@ -98,10 +98,10 @@
  {
   "benchmark": "B1b",
   "item": "reversed SWE-bench fixes",
-  "done": 377,
+  "done": 374,
   "total": 377,
-  "status": "done (81 skip)",
-  "hours_left": 0.0
+  "status": "six repositories done (v2.3.2); sympy: 25 of 85 in the stored sample order queued (v2.5.1, 3600 s limit, main slice after B1 sqlalchemy), 60 held (81 skip)",
+  "hours_left": 1.2
  },
  {
   "benchmark": "B3",
