@@ -300,12 +300,27 @@ def write(preliminary=False, without=()):
           "compared again with every such path (`<work>/<project>/trees/<tree>`) replaced by one placeholder, as "
           "the redo's `valuerts_only._retree` renames them; a row still different after that is an identity "
           "mismatch the rename does not explain.", "",
-          "| Benchmark | Rows checked | Selection equal | Equal after the path rename | Visible misses equal | "
-          "All matched (after the rename) |", "|---|---|---|---|---|---|"]
+          "**Not comparable** (user, 2026-12-18): a B3 row whose instance map was recorded again on 12-14/15 "
+          "(results/audit/b3_mapcommit.md) was selected with the stored row's own map, which no longer exists; Track C "
+          "selects it at the re-recorded map's own commit. Such a row is neither matched nor failed: the identity "
+          "counts are over the comparable rows, the non-comparable ones are counted beside and listed with their "
+          "selection difference (results/audit/b3_mapcommit_identity.md). They stay in the cost and benefit figures, "
+          "where each configuration is compared with off on the same map.", "",
+          "| Benchmark | Rows checked (comparable) | Not comparable | Selection equal | Equal after the path rename | "
+          "Visible misses equal | All matched (after the rename) |", "|---|---|---|---|---|---|---|"]
     id_rows = []
     heads = collections.Counter()
+    ncid = {}
+    try:
+        for e in (V.jl(os.path.join(V.RES, "audit", "b3_mapcommit_identity.json")) or {}).get("rows", []):
+            ncid[e["id"]] = e
+    except Exception:  # noqa: BLE001
+        pass
+    ncmap = set(V.b3_map_commits())
     for b in ("b1", "b1b", "b3"):
         rows = data.get(b, [])
+        noncomp = [r for r in rows if b == "b3" and r[1] in ncmap]
+        rows = [r for r in rows if not (b == "b3" and r[1] in ncmap)]
         chk = [r[3]["off"].get("check") or {} for r in rows if "check" in r[3].get("off", {})]
         bad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {}).get("raw_equal")]
         mvbad = [(r[0], r[1], r[2]) for r in rows if not ((r[3].get("off") or {}).get("check") or {})
@@ -324,13 +339,17 @@ def write(preliminary=False, without=()):
             "equal_after_rename": sum(1 for c in chk if c.get("raw_equal")) + sum(1 for v in ren.values() if v is True),
             "renamed_equal": [k for k, v in ren.items() if v is True][:50],
             "differs_after_rename": [list(k) + [ren[k]] for k in unexpl][:50],
-            "explained": [list(k) + [ren[k], c] for k, c in expl.items()]}
+            "explained": [list(k) + [ren[k], c] for k, c in expl.items()],
+            "not_comparable": [{"id": r[1], **{k: (ncid.get(r[1]) or {}).get(k) for k in (
+                "selected_new", "selected_stored", "verdict_new", "verdict_stored")},
+                "stored_only": len((ncid.get(r[1]) or {}).get("stored_only") or []),
+                "new_only": len((ncid.get(r[1]) or {}).get("new_only") or [])} for r in noncomp]}
         g = gate["benches"][b]["identity"]
         allm = g["rows"] > 0 and g["equal_after_rename"] + len(expl) == g["rows"] and g["missed_visible_equal"] == g["rows"]
         g["all_matched"] = allm
         g["all_matched_before_rename"] = g["rows"] > 0 and g["raw_equal"] == g["rows"] and \
             g["missed_visible_equal"] == g["rows"]
-        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {g['rows']} | {g['raw_equal']} | "
+        L.append(f"| {dict(b1='B1', b1b='B1b', b3='B3')[b]} | {g['rows']} | {len(noncomp)} | {g['raw_equal']} | "
                  f"{g['equal_after_rename']} | {g['missed_visible_equal']} | "
                  + ("yes" if allm else ("no rows yet" if not g["rows"] else "**no**")) + " |")
         if g["renamed_equal"]:
@@ -342,6 +361,13 @@ def write(preliminary=False, without=()):
         if unexpl:
             id_rows.append(f"- **{dict(b1='B1', b1b='B1b', b3='B3')[b]} differs after the path rename ({len(unexpl)}; "
                            "stop rule):** " + ", ".join(f"{_rid(b, p, i, s)} ({ren[(p, i, s)]})" for p, i, s in unexpl[:10]))
+        if noncomp:
+            id_rows.append(f"- {dict(b1='B1', b1b='B1b', b3='B3')[b]} not comparable ({len(noncomp)}): the stored row's own "
+                           "map no longer exists (instance map re-recorded 12-14/15); selected new / stored, tests only "
+                           "in the stored / only in the new selection, verdict new / stored: " + "; ".join(
+                               f"{i} {e['selected_new']} / {e['selected_stored']}, {e['stored_only']} / {e['new_only']}, "
+                               f"{e['verdict_new']} / {e['verdict_stored']}" for e in g["not_comparable"]
+                               for i in [e["id"]]))
         if mvbad:
             id_rows.append(f"- **{dict(b1='B1', b1b='B1b', b3='B3')[b]} visible misses differ ({len(mvbad)}):** "
                            + ", ".join(_rid(b, p, i, s) for p, i, s in mvbad[:10]))
