@@ -748,3 +748,59 @@ The second window waits at most 45 min for this, then is thawed.
 - test_files: 26 sympy_diag entries = the 21 cases where test_files is the case's only testmon cause (STATS.md X4.3) + 5 mixed cases that X4.3's one-cause rule assigns to cache (3), file-level ids (1), no record (1).
 - 03:46Z share_scan B1b sympy stopped by me at 6 of 24 rows (unit shs-b1b-sympy--sympy-1797562844): from 03:01Z it waited on swe/envlocks/sympy__sympy__1.9.lock, held by the running B1b sympy worker 1 (the environment guard, as intended). The lane logged it as "done"; it is not: the 18 rows left (and B1b sympy's last rows) run after B1b ends (`share_scan.py run b1b sympy__sympy`, completed rows skipped), then the report again. B1 sqlalchemy was killed at the 2 GB cap (listed, not retried).
 - 03:54Z share_scan done (B1b sympy 6 of 24 rows; B1 sqlalchemy killed at the 2 GB cap, no rows): 1,599 rows, figure computed for 1,533, 45 within 2 points of 90% (B1 24 = 12 pairs × S/F: datasette 10, pylint 8, xarray 4, seaborn 2; B1b 10: pylint 5, sphinx 3, seaborn 1, xarray 1; B3 11: sphinx 5, xarray 3, sympy 2, pylint 1); 17 below 90, 28 at or above. results/audit/share_scan.md d7fe1772, .json 97c508d0. share_check.py (committed before its numbers): the recomputed shortcut agrees with the stored ValueRTS entry on every row with a figure (B1 1,083, B1b 164, B3 285) except pylint-4492 (closed); share_check.json 5234336c. No near-threshold B3 row is on a re-recorded instance map. Rows without a figure: the selection returned earlier (pytest configuration change 20, map commit not in the tree's history 20 B3 rows, files no longer parse, data files).
+
+## 2026-12-18 04:47Z-05:25Z: the user's decisions on the pylint figure, B3 map commits, Track C's B1b reader
+
+**Track C's B1b reader (decision 3)** 04:47Z, v26_eval.py 7e9da70a (copied to ~/devmap-v26 and the regen root):
+`b1b_rows()` also reads B1b sympy's own v2.5.1 rows (results/b1b/rows.w*.jsonl, format .../2.5.1, status ok). Read:
+294 rows, 24 sympy (all included), no id twice; B1b sympy had written 24 of its 25 instances. The three disk-freeze
+instances (20428, 23117, 24152) are recorded as "pending its disk-freeze rerun" while their live row is the recorded
+freeze row (same secs as results/disk_freeze_20261216.json): no selection, not counted; selected once the rerun row is
+the live one. Track C's next pass (05:00Z) took B1b sympy up with it. share_scan.py f47e9968: no row read twice.
+
+**B3 rows on a re-recorded map (decision 2, option a)**:
+- b3_mapcommit_check.py 4342fcab -> results/audit/b3_mapcommit.json/.md e8dc5fb3 (commit title cut to
+  "results/audit/:" by a quoting slip; content as named): 13 instances, 31 rows (23 counted); every pair of commits
+  has the same parent and differs only in .dc-engine/ files (1-6 files). Excluded: none.
+- v26_eval.py 9b3b3416: a row listed there is selected at the map's own commit (`base_commit_used`,
+  `base_commit_stored`); lanes/b3_mapcommit_run.sh 9c28556c started 04:53Z: Track C's 6 sample rows again (earlier
+  records kept in v26eval/b3/superseded-20261218), then all 31 into v26eval_mapcommit.
+- **STOP (user's rule) 05:17Z**: at the map's own commit 22456 and 22714 are identical; 21379 amazon-q (raw 2069 vs
+  stored 2070: stored-only test_demidovich.py::test_limits_simple_4aa; selected 2059 vs 2060) and 22402 OpenHands
+  (stored-only 1, new-only 4; selected 639 vs 636) still differ; visible misses equal on both. The full-suite result
+  seen at the row's own commit is gone. Likely cause: the map was re-recorded (12-14/15), so its content is not the map
+  the stored rows were selected with (that file no longer exists). Stopped: the lane's shell ended (pid 181943), the
+  sample unit left to finish its two remaining rows; the all-31 phase not started. Waiting for the user.
+
+**"Not in history" refusal**: v26_rerun.py b7b4899d (Track E: a selection whose reason is the map's commit "not in
+the current history" makes the entry `not_valid` and the row status "not valid", counted nowhere; B3 at the map's own
+commit as above; the wider tree-path rename, tested on 2 pylint redo maps: 11 tree-path ids missing -> 0);
+regen_run.py fc92245b (`_compare` result "not valid"). The Part 2 runner is not written yet: it gets the same refusal
+when written, before it runs. Stored rows: mapcommit_scan.py ec8cff01 -> results/audit/mapcommit_scan.json/.md
+ba39fbb1/4da78463: B1 608 and held-out 300 rows have their map at the pair's parent; B1b 294 at the instance's own
+"fixed version with its tests" commit, each map older than the row's saved selections (none re-recorded after its
+row); 0 stored entries anywhere carry the not-in-history reason.
+
+**Pylint correction (decision 1)**:
+- Symmetry check treepath_tools.py a4030762 -> results/audit/treepath_tools.json/.md: ValueRTS and traditional are
+  affected (both select from the v2.5 redo map in trees/vo-v2.5); testmon not (its redo ids are in vo-v2.5.1, renamed
+  by the redo before the cut; all 50 plain-run testmon databases name the universe's tree); NameRTS, EkstaP, TDAD
+  select no tree-path id (B1 v2.3.2 and B1b v2.3.2 rows keep no raw selections; the redo re-ran them on all 50 pairs).
+- pylint_rescore.py f43cbc7b/9a5fa038/0309f0e4, lanes/pylint_rescore.sh cfc2cda5: run 05:10-05:14Z in the regen root
+  (v2.5.1 src), side slice, the regen runner's hooks (wider rename, ValueRTS's selection from the stored selections
+  file), each pair's own stored map. Check: first pass stopped on 31cf98e81f24 F (759 -> 757 for 3 tests: one is in
+  tests/test_self.py, which F edits, selected under both scorings); the check fixed to leave out edited test files
+  (9a5fa038) and run again: 50 rows, 200 entries, 122 changed (78 ValueRTS, 44 traditional), 0 stops, missed and
+  visible misses equal everywhere.
+- Applied 05:15Z: 39 rows to results/b1/pylint/valuerts-v2.5.1/superseded.jsonl ff853ca3, the re-scored rows counted
+  in rows.jsonl bc73df7f (`rescored_20261218`); check 438d131c; before/after pylint_rescore_ba.md 672570fe.
+- Before/after: pylint ValueRTS mean 41.829 -> 41.349, median 32.525 -> 31.945; traditional mean 66.364 -> 66.054,
+  median 100 -> 100; all B1 (1,216 v2.5.1 entries) ValueRTS 35.767 -> 35.728, median 18.225 unchanged; traditional
+  74.688 -> 74.662; misses and visible misses unchanged.
+- Reports: lanes/rescore_reports.sh 2fa83430 regenerated VALUERTS_V25, STATS (+stats.json), COMMON_SET,
+  IMPORT_TIME_SPLIT (+json, csv), ABLATION_V251, SCORING_VISIBLE, audit/part1.json, old ones as dated copies; all
+  changed, several also from data changed since they were last written (12-09 to 12-17), so
+  lanes/rescore_reports_base.sh d055cb37 regenerates them on a scratch copy with the pre-re-score pylint rows to
+  isolate the re-score's effect (results/audit/rescore_reports_effect.txt).
+- Track C's own scoring (v26_eval.py) has no tree-path rename: its pylint entries carry the same artifact on every
+  configuration. Identity is not affected (it compares raw selections with tree paths stripped, and visible misses).
