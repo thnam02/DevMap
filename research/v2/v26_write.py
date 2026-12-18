@@ -251,7 +251,14 @@ def unit_peaks():
             out.append({"unit": u, "at": line.split()[0][:19].replace("T", " "), "peak_mb": round(mb, 1),
                         "oom": u in oom})
             oom.discard(u)
-    return out
+    # (2026-12-18) the journal forgets old units: the entries of the gate files written before are kept
+    seen = {(e["unit"], e["at"]) for e in out}
+    for g in sorted(glob.glob(os.path.join(V.OUTR, "gate*.json"))):
+        for e in (V.jl(g) or {}).get("unit_peaks") or []:
+            if isinstance(e, dict) and (e.get("unit"), e.get("at")) not in seen:
+                seen.add((e["unit"], e["at"]))
+                out.append(e)
+    return sorted(out, key=lambda e: e["at"])
 
 
 def write(preliminary=False, without=()):
