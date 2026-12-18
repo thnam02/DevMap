@@ -1,0 +1,882 @@
+{
+ "rule": "|figure - 90| <= 2 points (the figure: % of the map's test time in tests that reach the edited functions, as impact._selection computes it; v2.5.1 code, every switch off)",
+ "rows": 1599,
+ "computed": 1533,
+ "near": 45,
+ "by_project": {
+  "B1 dask": {
+   "rows": 100,
+   "computed": 98,
+   "near": 0
+  },
+  "B1 datasette": {
+   "rows": 104,
+   "computed": 104,
+   "near": 10
+  },
+  "B1 loguru": {
+   "rows": 100,
+   "computed": 92,
+   "near": 0
+  },
+  "B1 pvlib": {
+   "rows": 100,
+   "computed": 96,
+   "near": 0
+  },
+  "B1 pygments": {
+   "rows": 104,
+   "computed": 99,
+   "near": 0
+  },
+  "B1 pylint": {
+   "rows": 100,
+   "computed": 98,
+   "near": 8
+  },
+  "B1 seaborn": {
+   "rows": 100,
+   "computed": 94,
+   "near": 2
+  },
+  "B1 sphinx": {
+   "rows": 100,
+   "computed": 98,
+   "near": 0
+  },
+  "B1 sqlglot": {
+   "rows": 104,
+   "computed": 104,
+   "near": 0
+  },
+  "B1 sympy": {
+   "rows": 100,
+   "computed": 100,
+   "near": 0
+  },
+  "B1 xarray": {
+   "rows": 100,
+   "computed": 100,
+   "near": 4
+  },
+  "B1b mwaskom__seaborn": {
+   "rows": 9,
+   "computed": 9,
+   "near": 1
+  },
+  "B1b pydata__xarray": {
+   "rows": 37,
+   "computed": 37,
+   "near": 1
+  },
+  "B1b pylint-dev__pylint": {
+   "rows": 21,
+   "computed": 21,
+   "near": 5
+  },
+  "B1b pytest-dev__pytest": {
+   "rows": 7,
+   "computed": 7,
+   "near": 0
+  },
+  "B1b sphinx-doc__sphinx": {
+   "rows": 85,
+   "computed": 85,
+   "near": 3
+  },
+  "B1b sympy__sympy": {
+   "rows": 6,
+   "computed": 6,
+   "near": 0
+  },
+  "B3 mwaskom__seaborn": {
+   "rows": 15,
+   "computed": 14,
+   "near": 0
+  },
+  "B3 pydata__xarray": {
+   "rows": 74,
+   "computed": 69,
+   "near": 3
+  },
+  "B3 pylint-dev__pylint": {
+   "rows": 18,
+   "computed": 17,
+   "near": 1
+  },
+  "B3 pytest-dev__pytest": {
+   "rows": 8,
+   "computed": 8,
+   "near": 0
+  },
+  "B3 sphinx-doc__sphinx": {
+   "rows": 84,
+   "computed": 77,
+   "near": 5
+  },
+  "B3 sympy__sympy": {
+   "rows": 123,
+   "computed": 100,
+   "near": 2
+  }
+ },
+ "near_rows": [
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "0c317785806d S",
+   "computed": true,
+   "share_pct": 90.991,
+   "reached_s": 177.496,
+   "total_s": 195.07,
+   "tests": 2547,
+   "tests_reaching": 1971,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "0c317785806d F",
+   "computed": true,
+   "share_pct": 90.991,
+   "reached_s": 177.496,
+   "total_s": 195.07,
+   "tests": 2547,
+   "tests_reaching": 1971,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "266eaddb7370 S",
+   "computed": true,
+   "share_pct": 89.54,
+   "reached_s": 160.964,
+   "total_s": 179.767,
+   "tests": 2666,
+   "tests_reaching": 2251,
+   "edited_functions": 7,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": false
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "266eaddb7370 F",
+   "computed": true,
+   "share_pct": 89.54,
+   "reached_s": 160.964,
+   "total_s": 179.767,
+   "tests": 2666,
+   "tests_reaching": 2251,
+   "edited_functions": 7,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": false
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "8614bb777992 S",
+   "computed": true,
+   "share_pct": 91.936,
+   "reached_s": 151.741,
+   "total_s": 165.05,
+   "tests": 2774,
+   "tests_reaching": 2259,
+   "edited_functions": 10,
+   "doc_only": 0,
+   "format_only": 2,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "8614bb777992 F",
+   "computed": true,
+   "share_pct": 91.936,
+   "reached_s": 151.741,
+   "total_s": 165.05,
+   "tests": 2774,
+   "tests_reaching": 2259,
+   "edited_functions": 10,
+   "doc_only": 0,
+   "format_only": 2,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "cca08d288640 S",
+   "computed": true,
+   "share_pct": 91.141,
+   "reached_s": 151.931,
+   "total_s": 166.698,
+   "tests": 2558,
+   "tests_reaching": 1981,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "cca08d288640 F",
+   "computed": true,
+   "share_pct": 91.141,
+   "reached_s": 151.931,
+   "total_s": 166.698,
+   "tests": 2558,
+   "tests_reaching": 1981,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "daf1989ebe95 S",
+   "computed": true,
+   "share_pct": 90.147,
+   "reached_s": 153.383,
+   "total_s": 170.149,
+   "tests": 2699,
+   "tests_reaching": 1973,
+   "edited_functions": 17,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "row": "daf1989ebe95 F",
+   "computed": true,
+   "share_pct": 90.147,
+   "reached_s": 153.383,
+   "total_s": 170.149,
+   "tests": 2699,
+   "tests_reaching": 1973,
+   "edited_functions": 17,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "447124279d69 S",
+   "computed": true,
+   "share_pct": 91.614,
+   "reached_s": 98.372,
+   "total_s": 107.377,
+   "tests": 2031,
+   "tests_reaching": 1529,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "447124279d69 F",
+   "computed": true,
+   "share_pct": 91.614,
+   "reached_s": 98.372,
+   "total_s": 107.377,
+   "tests": 2031,
+   "tests_reaching": 1529,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "5f26f32c8eac S",
+   "computed": true,
+   "share_pct": 90.581,
+   "reached_s": 96.701,
+   "total_s": 106.757,
+   "tests": 2022,
+   "tests_reaching": 1512,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "5f26f32c8eac F",
+   "computed": true,
+   "share_pct": 90.581,
+   "reached_s": 96.701,
+   "total_s": 106.757,
+   "tests": 2022,
+   "tests_reaching": 1512,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "7422cf32b1cf S",
+   "computed": true,
+   "share_pct": 90.61,
+   "reached_s": 98.635,
+   "total_s": 108.858,
+   "tests": 2031,
+   "tests_reaching": 1515,
+   "edited_functions": 6,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "7422cf32b1cf F",
+   "computed": true,
+   "share_pct": 90.61,
+   "reached_s": 98.635,
+   "total_s": 108.858,
+   "tests": 2031,
+   "tests_reaching": 1515,
+   "edited_functions": 6,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "d9927e4c1471 S",
+   "computed": true,
+   "share_pct": 90.405,
+   "reached_s": 135.853,
+   "total_s": 150.272,
+   "tests": 2048,
+   "tests_reaching": 1547,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "pylint",
+   "row": "d9927e4c1471 F",
+   "computed": true,
+   "share_pct": 90.405,
+   "reached_s": 135.853,
+   "total_s": 150.272,
+   "tests": 2048,
+   "tests_reaching": 1547,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "row": "d00a27df7501 S",
+   "computed": true,
+   "share_pct": 88.062,
+   "reached_s": 738.274,
+   "total_s": 838.36,
+   "tests": 2353,
+   "tests_reaching": 1778,
+   "edited_functions": 38,
+   "doc_only": 3,
+   "format_only": 1,
+   "fires": false
+  },
+  {
+   "bench": "B1",
+   "project": "seaborn",
+   "row": "d00a27df7501 F",
+   "computed": true,
+   "share_pct": 88.062,
+   "reached_s": 738.274,
+   "total_s": 838.36,
+   "tests": 2353,
+   "tests_reaching": 1778,
+   "edited_functions": 38,
+   "doc_only": 3,
+   "format_only": 1,
+   "fires": false
+  },
+  {
+   "bench": "B1",
+   "project": "xarray",
+   "row": "55dc766fbee1 S",
+   "computed": true,
+   "share_pct": 91.941,
+   "reached_s": 2481.053,
+   "total_s": 2698.525,
+   "tests": 20989,
+   "tests_reaching": 13887,
+   "edited_functions": 18,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "xarray",
+   "row": "55dc766fbee1 F",
+   "computed": true,
+   "share_pct": 91.941,
+   "reached_s": 2481.053,
+   "total_s": 2698.525,
+   "tests": 20989,
+   "tests_reaching": 13887,
+   "edited_functions": 18,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "xarray",
+   "row": "5d5bc5b25739 S",
+   "computed": true,
+   "share_pct": 91.686,
+   "reached_s": 2122.013,
+   "total_s": 2314.433,
+   "tests": 20989,
+   "tests_reaching": 13887,
+   "edited_functions": 18,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1",
+   "project": "xarray",
+   "row": "5d5bc5b25739 F",
+   "computed": true,
+   "share_pct": 91.686,
+   "reached_s": 2122.013,
+   "total_s": 2314.433,
+   "tests": 20989,
+   "tests_reaching": 13887,
+   "edited_functions": 18,
+   "doc_only": 0,
+   "format_only": 1,
+   "fires": true
+  },
+  {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "row": "mwaskom__seaborn-3394",
+   "computed": true,
+   "share_pct": 89.177,
+   "reached_s": 751.537,
+   "total_s": 842.746,
+   "tests": 2246,
+   "tests_reaching": 1600,
+   "edited_functions": 4,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "row": "pydata__xarray-7003",
+   "computed": true,
+   "share_pct": 90.975,
+   "reached_s": 251.413,
+   "total_s": 276.355,
+   "tests": 12394,
+   "tests_reaching": 6331,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-4398",
+   "computed": true,
+   "share_pct": 91.234,
+   "reached_s": 83.147,
+   "total_s": 91.136,
+   "tests": 1343,
+   "tests_reaching": 667,
+   "edited_functions": 5,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-4492",
+   "computed": true,
+   "share_pct": 90.356,
+   "reached_s": 91.727,
+   "total_s": 101.517,
+   "tests": 1364,
+   "tests_reaching": 670,
+   "edited_functions": 18,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-4516",
+   "computed": true,
+   "share_pct": 88.581,
+   "reached_s": 65.654,
+   "total_s": 74.118,
+   "tests": 1366,
+   "tests_reaching": 688,
+   "edited_functions": 4,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-5201",
+   "computed": true,
+   "share_pct": 89.11,
+   "reached_s": 49.935,
+   "total_s": 56.038,
+   "tests": 1355,
+   "tests_reaching": 870,
+   "edited_functions": 12,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-8929",
+   "computed": true,
+   "share_pct": 89.39,
+   "reached_s": 115.66,
+   "total_s": 129.388,
+   "tests": 1860,
+   "tests_reaching": 1442,
+   "edited_functions": 8,
+   "doc_only": 0,
+   "format_only": 2,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11109",
+   "computed": true,
+   "share_pct": 89.209,
+   "reached_s": 49.377,
+   "total_s": 55.35,
+   "tests": 1824,
+   "tests_reaching": 1367,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11489",
+   "computed": true,
+   "share_pct": 89.313,
+   "reached_s": 56.072,
+   "total_s": 62.781,
+   "tests": 1885,
+   "tests_reaching": 1443,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-8509",
+   "computed": true,
+   "share_pct": 91.84,
+   "reached_s": 67.165,
+   "total_s": 73.132,
+   "tests": 1549,
+   "tests_reaching": 1170,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "row": "pydata__xarray-6857::test/20240728_sweagent_gpt4o",
+   "computed": true,
+   "share_pct": 91.094,
+   "reached_s": 208.048,
+   "total_s": 228.387,
+   "tests": 12382,
+   "tests_reaching": 7199,
+   "edited_functions": 5,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "row": "pydata__xarray-6999::test/20240728_sweagent_gpt4o",
+   "computed": true,
+   "share_pct": 90.983,
+   "reached_s": 220.303,
+   "total_s": 242.135,
+   "tests": 12387,
+   "tests_reaching": 5936,
+   "edited_functions": 5,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "row": "pydata__xarray-7347::test/20250605_atlassian-rovo-dev",
+   "computed": true,
+   "share_pct": 89.985,
+   "reached_s": 296.063,
+   "total_s": 329.015,
+   "tests": 12755,
+   "tests_reaching": 5654,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "pylint-dev__pylint",
+   "row": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+   "computed": true,
+   "share_pct": 88.313,
+   "reached_s": 61.725,
+   "total_s": 69.893,
+   "tests": 1364,
+   "tests_reaching": 682,
+   "edited_functions": 7,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11109::test/20240820_honeycomb",
+   "computed": true,
+   "share_pct": 88.448,
+   "reached_s": 226.963,
+   "total_s": 256.607,
+   "tests": 1824,
+   "tests_reaching": 1380,
+   "edited_functions": 8,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11109::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "computed": true,
+   "share_pct": 88.441,
+   "reached_s": 226.945,
+   "total_s": 256.607,
+   "tests": 1824,
+   "tests_reaching": 1367,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11109::test/20250227_sweagent-claude-3-7-20250219",
+   "computed": true,
+   "share_pct": 88.477,
+   "reached_s": 227.037,
+   "total_s": 256.607,
+   "tests": 1824,
+   "tests_reaching": 1385,
+   "edited_functions": 3,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11109::test/20250605_atlassian-rovo-dev",
+   "computed": true,
+   "share_pct": 88.441,
+   "reached_s": 226.945,
+   "total_s": 256.607,
+   "tests": 1824,
+   "tests_reaching": 1367,
+   "edited_functions": 2,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "row": "sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet",
+   "computed": true,
+   "share_pct": 88.924,
+   "reached_s": 123.874,
+   "total_s": 139.304,
+   "tests": 2013,
+   "tests_reaching": 1498,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": false
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "row": "sympy__sympy-20801::verified/20250520_openhands_devstral_small",
+   "computed": true,
+   "share_pct": 91.808,
+   "reached_s": 7718.246,
+   "total_s": 8406.932,
+   "tests": 9745,
+   "tests_reaching": 3056,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "row": "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
+   "computed": true,
+   "share_pct": 91.808,
+   "reached_s": 7718.246,
+   "total_s": 8406.932,
+   "tests": 9745,
+   "tests_reaching": 3056,
+   "edited_functions": 1,
+   "doc_only": 0,
+   "format_only": 0,
+   "fires": true
+  }
+ ],
+ "not_computed": [
+  [
+   "pytest's configuration changed (pyproject.toml)",
+   20
+  ],
+  [
+   "a file read while pytest collects or sets up the tests changed (tests/examplefil",
+   5
+  ],
+  [
+   "the dependency map was recorded at commit 1d9ce4db30, which is not in the curren",
+   4
+  ],
+  [
+   "the dependency map was recorded at commit 27ec2a833a, which is not in the curren",
+   4
+  ],
+  [
+   "the dependency map was recorded at commit 0bdb8ab94d, which is not in the curren",
+   3
+  ],
+  [
+   "the dependency map was recorded at commit 5041dd977e, which is not in the curren",
+   3
+  ],
+  [
+   "a file in the package changed that no recorded test read (pvlib/spa_c_files/READ",
+   2
+  ],
+  [
+   "a file in the package changed that no recorded test read (sphinx/search/_stopwor",
+   2
+  ],
+  [
+   "xarray/core/dataset.py no longer parses: every test that imports it fails",
+   2
+  ],
+  [
+   "the dependency map was recorded at commit d43a5ed613, which is not in the curren",
+   2
+  ],
+  [
+   "the dependency map was recorded at commit 9cd0a085ce, which is not in the curren",
+   2
+  ],
+  [
+   "seaborn/_core/scales.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "the dependency map was recorded at commit 416eccfb5f, which is not in the curren",
+   1
+  ],
+  [
+   "xarray/core/computation.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "xarray/core/rolling.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "pylint/checkers/similar.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "sphinx/ext/autodoc/__init__.py no longer parses: every test that imports it fail",
+   1
+  ],
+  [
+   "sphinx/directives/other.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "sphinx/util/typing.py no longer parses: every test that imports it fails",
+   1
+  ],
+  [
+   "the dependency map was recorded at commit d1fd526da8, which is not in the curren",
+   1
+  ]
+ ]
+}
