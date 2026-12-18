@@ -1,6 +1,6 @@
 # RQ2 ablation on v2.5.1 (proviso-v2.5.1, frozen)
 
-Written 2026-12-15 17:35Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
+Written 2026-12-18 07:41Z by `research/v2/abl251.py`. Selection only, from each pair's v2.5.1 map (a pair re-selected at v2.5.1 on its v2.5 redo map uses that map: the recorder is the same), on the row's universe and confirmed failures, one part off at a time. `all on` is v2.5.1 itself; its check against the row's own ValueRTS selection is given per project. Per scenario: median % of tests and % of test time selected; Full suite: scenario-pairs that select every test (S / F); Missed: scenario-pairs with a missed failing test / failing tests missed (S and F together). The v2.3.2 ablation (tools `proviso-<variant>` in the B1 rows) is not used for this table (ABLATION.md).
 
 For sphinx, xarray, dask and sqlalchemy (run in full on v2.5.1) the `volatile off` row against `all on` is the comparison that shows what the run-varying mechanism does on real commits.
 
@@ -169,7 +169,7 @@ Volatile off against all on: 0 of 100 scenario-pairs select differently.
 
 Recorder stalls (recwatch, results/recorder_stalls.jsonl): 0.
 
-Not run yet (12 v2.5.1 rows).
+Not run yet (50 v2.5.1 rows).
 
 ## sphinx
 
