@@ -487,3 +487,41 @@ report regeneration that follows it is unchanged.
     is cold for the next project either way.
 - Block lengths (one project: scenario S, held-out F, and its recording): sympy about 4 h, sqlalchemy about 4 h, dask
   and xarray about 1.3 h each. Every other project takes under 1 h.
+
+## Release decision (user, 2026-12-18), written before the tag
+
+**The set released as proviso-v2.6.0:**
+- On by default: F1 (pylint's base copy exports the top-level configuration files), F3 (module-level dunder names
+  compared), F5 (a test-side imported name resolved to the module it comes from: the datasette `cli` collision), F6
+  (the compact map loader).
+- F2 (order-in-file) is optional, off by default: `PROVISO_FIX=default,F2`. Every report shows "default" and
+  "default + order-in-file".
+- F4 (changes outside function bodies, by kind) is dropped and never committed.
+- `PROVISO_FIX` unset gives the default set; `""` or `none` gives v2.5.1's selection.
+- The final gate table: results/V26_GATE.md 9b011524 (final, the 21 changed cells in gate_final_diff.txt e4fa2bd4),
+  then 0c586664 (the six largest-increase pairs explained, the B1 sphinx causes linked, the version table on all 12
+  projects; no ship-rule or identity cell changed), with results/v26/gate.json 65fa9272.
+- **Before the tag:** v26-round is fast-forwarded to v26-default (cff3f9e9, the default-on switch), and one commit
+  sets `impact.VERSION` to "2.6.0" (at cff3f9e9 it still reads "2.5.1", and the harness writes it into every row's
+  format and version), as v2.5 did in 91cdb645. No other change. The tool's suite is run at that commit with
+  `PROVISO_FIX` unset and with `""` before the tag is made.
+
+**F3 ships as it is (user, 2026-12-18), with three known limits** (results/v26/F3_VCS_VALUES.md 678f32a1):
+1. **A version computed from git at import time is treated as run-varying and not compared.** The base snapshot is
+   taken from exports of the base commit (no `.git`) plus one git checkout. A value that differs between them and is
+   a string on both sides (dask's versioneer `__version__`, sphinx's `__display_version__` with
+   `git rev-parse --short HEAD` appended) is judged run-varying, so a real change to such a value is not seen
+   either.
+2. **dask's `__git_revision__` is always flagged** when the import-time snapshot is taken: it is `None` in the
+   export and a commit hash in the tree, and no run-varying pattern spans both. It adds tests only if something reads
+   it. In B1 it is flagged in all 20 dask pairs with a snapshot and adds no test in any (nothing reads it); in a real
+   clone (results/v26/f3real/f3real.jsonl efcb951e) it is flagged with the change uncommitted and committed alike,
+   and F3 selects what off selects.
+3. **A dunder's readers are found by name**, so a changed module dunder selects every function that names it,
+   whatever object it is read from, and their callers. This over-selects on release commits and similar edits:
+   - sqlalchemy's four "Version 2.1.n placeholder" commits edit the tracked `__version__`; the dialects'
+     `getattr(dbapi, "__version__")` (the database driver's version, not sqlalchemy's) makes F3 select about 5,900
+     tests where off selects about 100-150;
+   - dask 7751beb218 adds an annotated module-level name, so `dask.dataframe.utils:__annotations__` changes, and the
+     functions in `dask/_task_spec.py` that read other objects' `__annotations__` make F3 select 7,280 more tests.
+   No narrowing is proposed or made (user, 2026-12-18).
