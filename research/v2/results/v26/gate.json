@@ -1,5 +1,5 @@
 {
- "written": "2026-12-18T13:15:06Z",
+ "written": "2026-12-18T13:48:42Z",
  "preliminary": false,
  "coverage": {
   "b1": {
@@ -2542,6 +2542,84 @@
  },
  "unit_peaks": [
   {
+   "unit": "v26eval-select-b1-loguru",
+   "at": "2026-12-16 08:28:52",
+   "peak_mb": 164.8,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-loguru",
+   "at": "2026-12-16 08:36:23",
+   "peak_mb": 309.8,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-pvlib",
+   "at": "2026-12-16 08:56:08",
+   "peak_mb": 479.1,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-pygments",
+   "at": "2026-12-16 11:27:00",
+   "peak_mb": 847.8,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-pvlib",
+   "at": "2026-12-16 12:18:58",
+   "peak_mb": 733.9,
+   "oom": false
+  },
+  {
+   "unit": "v26x-test",
+   "at": "2026-12-16 12:43:20",
+   "peak_mb": 725.4,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-pygments",
+   "at": "2026-12-16 14:50:13",
+   "peak_mb": 831.8,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-loguru",
+   "at": "2026-12-16 14:59:26",
+   "peak_mb": 336.4,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-datasette",
+   "at": "2026-12-16 15:49:16",
+   "peak_mb": 1740.8,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-sqlglot",
+   "at": "2026-12-16 17:23:08",
+   "peak_mb": 1024.0,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-pylint",
+   "at": "2026-12-16 17:56:41",
+   "peak_mb": 2048.0,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-seaborn",
+   "at": "2026-12-16 19:08:24",
+   "peak_mb": 1024.0,
+   "oom": false
+  },
+  {
+   "unit": "v26eval-select-b1-sphinx",
+   "at": "2026-12-17 03:05:13",
+   "peak_mb": 2048.0,
+   "oom": false
+  },
+  {
    "unit": "v26eval-select-b1-xarray",
    "at": "2026-12-17 05:45:05",
    "peak_mb": 2048.0,
@@ -2714,6 +2792,54 @@
    "at": "2026-12-18 13:15:01",
    "peak_mb": 1843.2,
    "oom": false
+  },
+  {
+   "unit": "v26c-write-final",
+   "at": "2026-12-18 13:15:07",
+   "peak_mb": 2252.8,
+   "oom": false
+  },
+  {
+   "unit": "v26x-3e4da2348053-S",
+   "at": "2026-12-18 13:35:59",
+   "peak_mb": 2662.4,
+   "oom": false
+  },
+  {
+   "unit": "v26x-7b95e267c867-S",
+   "at": "2026-12-18 13:38:30",
+   "peak_mb": 2560.0,
+   "oom": false
+  },
+  {
+   "unit": "v26x-8b3f58444cfc-S",
+   "at": "2026-12-18 13:41:07",
+   "peak_mb": 2560.0,
+   "oom": false
+  },
+  {
+   "unit": "v26x-a4ceb755ab60-S",
+   "at": "2026-12-18 13:44:02",
+   "peak_mb": 2560.0,
+   "oom": false
+  },
+  {
+   "unit": "v26x-36e47d3a2818-S",
+   "at": "2026-12-18 13:45:49",
+   "peak_mb": 2764.8,
+   "oom": false
+  },
+  {
+   "unit": "v26x-ca87553c6aa3-S",
+   "at": "2026-12-18 13:48:09",
+   "peak_mb": 2764.8,
+   "oom": false
+  },
+  {
+   "unit": "v26x-write",
+   "at": "2026-12-18 13:48:12",
+   "peak_mb": 0.2,
+   "oom": false
   }
  ],
  "f2_left": [
@@ -2727,7 +2853,7 @@
    "examples": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
-   "cause": "not diagnosed"
+   "cause": "order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it"
   },
   {
    "bench": "b1",
@@ -2739,7 +2865,7 @@
    "examples": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
-   "cause": "not diagnosed"
+   "cause": "order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it"
   },
   {
    "bench": "b1",
@@ -2751,7 +2877,7 @@
    "examples": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
-   "cause": "not diagnosed"
+   "cause": "order-dependent (results/ORDER_DEPENDENT.md; diagnosed in results/b1/MISS_DIAGNOSIS_SPHINX.md): `test_import_native_module_stubs` fails alone at the parent and at the commit (the stub of the native test module is found only through pyximport's finder, which `tests/test_ext_autodoc/test_ext_autodoc.py` installs when it is imported); in scenario S that file does not collect, so the finder is never installed. ValueRTS selects that file; the test's own record never holds the changed code. No shared build: F2 does not reach it"
   },
   {
    "bench": "b3",
@@ -2841,8 +2967,8 @@
     "increase": 5901,
     "off_selected": 61,
     "selected": 5962,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 6012 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (456), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5901 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 456)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2851,8 +2977,8 @@
     "increase": 5867,
     "off_selected": 61,
     "selected": 5928,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 5978 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5867 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2861,8 +2987,8 @@
     "increase": 5865,
     "off_selected": 100,
     "selected": 5965,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 6014 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5865 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2871,8 +2997,8 @@
     "increase": 5847,
     "off_selected": 98,
     "selected": 5945,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 5994 in 50 files, e.g. test/sql/test_types.py (3133), test/dialect/postgresql/test_types.py (677), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (169); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5847 tests in 44 files (test/sql/test_types.py 3111, test/dialect/postgresql/test_types.py 677, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    }
   ],
   "F5": [],
@@ -2895,8 +3021,8 @@
     "increase": 5901,
     "off_selected": 61,
     "selected": 5962,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 6012 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (456), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5901 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 456)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2905,8 +3031,8 @@
     "increase": 5867,
     "off_selected": 61,
     "selected": 5928,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 5978 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5867 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2915,8 +3041,8 @@
     "increase": 5865,
     "off_selected": 100,
     "selected": 5965,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 6014 in 49 files, e.g. test/sql/test_types.py (3135), test/dialect/postgresql/test_types.py (687), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (173); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5865 tests in 44 files (test/sql/test_types.py 3113, test/dialect/postgresql/test_types.py 687, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2925,8 +3051,8 @@
     "increase": 5847,
     "off_selected": 98,
     "selected": 5945,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "module values __version__ changed at import (sqlalchemy); tests that depend on it: 5994 in 50 files, e.g. test/sql/test_types.py (3133), test/dialect/postgresql/test_types.py (677), test/sql/test_compiler.py (447), test/dialect/postgresql/test_compiler.py (322), test/dialect/mssql/test_types.py (183), test/dialect/mssql/test_compiler.py (169); import-time values changed only with the fix: `sqlalchemy:__version__`; added over off: 5847 tests in 44 files (test/sql/test_types.py 3111, test/dialect/postgresql/test_types.py 677, test/sql/test_compiler.py 447)",
+    "same_as_track_c": true
    }
   ],
   "F2": [
@@ -2937,8 +3063,8 @@
     "increase": 13609,
     "off_selected": 9032,
     "selected": 22641,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "edited functions: _ORMSelectCompileState._create_orm_context (lib/sqlalchemy/orm/context.py), _ORMSelectCompileState._adjust_for_extra_criteria (lib/sqlalchemy/orm/context.py), SQLCompiler._display_froms_for_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler.visit_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler._setup_select_stack (lib/sqlalchemy/sql/compiler.py), SelectState._get_display_froms (lib/sqlalchemy/sql/selectable.py); SQLCompiler.{_enclosing_correlate_froms} changed at import (sqlalchemy.sql.compiler); inherited by MSSQLCompiler, MSSQLStrictCompiler, MariaDBSQLCompilerShim, MySQLCompiler, MySQLCompiler_mariadbconnector, MySQLCompiler_mysqlconnector (+9); SelectState.{_correlate_froms} changed at import (sqlalchemy.sql.selectable); inherited by _ORMSelectCompileState; _ORMSelectCompileState.{_explicit_correlate_froms, _get_correlated_froms, _implicit_correlate_froms} changed at import (sqlalchemy.orm.context); tests that depend on it: 22693 in 160 files, e.g. test/sql/test_types.py (2168), test/dialect/test_suite.py (1769), test/sql/test_operators.py (725), test/orm/inheritance/test_polymorphic_rel.py (690), test/dialect/postgresql/test_types.py (674), test/sql/test_metadata.py (669); order in file: 13611 tests added in 159 files; added over off: 13611 tests in 138 files (test/sql/test_types.py 2046, test/dialect/test_suite.py 1320, test/sql/test_metadata.py 643)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2947,8 +3073,8 @@
     "increase": 12530,
     "off_selected": 4670,
     "selected": 17200,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "edited functions: FromClause._setup_collections (lib/sqlalchemy/sql/selectable.py); tests that depend on it: 17250 in 142 files, e.g. test/dialect/test_suite.py (1669), test/orm/inheritance/test_polymorphic_rel.py (690), test/sql/test_metadata.py (641), test/orm/test_query.py (628), test/orm/declarative/test_tm_future_annotations_sync.py (613), test/orm/declarative/test_typed_mapping.py (613); order in file: 12532 tests added in 139 files; added over off: 12532 tests in 124 files (test/dialect/test_suite.py 1639, test/sql/test_metadata.py 633, test/orm/declarative/test_tm_future_annotations_sync.py 609)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2989,8 +3115,8 @@
     "increase": 13609,
     "off_selected": 9032,
     "selected": 22641,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "edited functions: _ORMSelectCompileState._create_orm_context (lib/sqlalchemy/orm/context.py), _ORMSelectCompileState._adjust_for_extra_criteria (lib/sqlalchemy/orm/context.py), SQLCompiler._display_froms_for_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler.visit_select (lib/sqlalchemy/sql/compiler.py), SQLCompiler._setup_select_stack (lib/sqlalchemy/sql/compiler.py), SelectState._get_display_froms (lib/sqlalchemy/sql/selectable.py); SQLCompiler.{_enclosing_correlate_froms} changed at import (sqlalchemy.sql.compiler); inherited by MSSQLCompiler, MSSQLStrictCompiler, MariaDBSQLCompilerShim, MySQLCompiler, MySQLCompiler_mariadbconnector, MySQLCompiler_mysqlconnector (+9); SelectState.{_correlate_froms} changed at import (sqlalchemy.sql.selectable); inherited by _ORMSelectCompileState; _ORMSelectCompileState.{_explicit_correlate_froms, _get_correlated_froms, _implicit_correlate_froms} changed at import (sqlalchemy.orm.context); tests that depend on it: 22693 in 160 files, e.g. test/sql/test_types.py (2168), test/dialect/test_suite.py (1769), test/sql/test_operators.py (725), test/orm/inheritance/test_polymorphic_rel.py (690), test/dialect/postgresql/test_types.py (674), test/sql/test_metadata.py (669); order in file: 13611 tests added in 159 files; added over off: 13611 tests in 138 files (test/sql/test_types.py 2046, test/dialect/test_suite.py 1320, test/sql/test_metadata.py 643)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
@@ -2999,8 +3125,8 @@
     "increase": 12530,
     "off_selected": 4670,
     "selected": 17200,
-    "reason": "not explained yet",
-    "same_as_track_c": null
+    "reason": "edited functions: FromClause._setup_collections (lib/sqlalchemy/sql/selectable.py); tests that depend on it: 17250 in 142 files, e.g. test/dialect/test_suite.py (1669), test/orm/inheritance/test_polymorphic_rel.py (690), test/sql/test_metadata.py (641), test/orm/test_query.py (628), test/orm/declarative/test_tm_future_annotations_sync.py (613), test/orm/declarative/test_typed_mapping.py (613); order in file: 12532 tests added in 139 files; added over off: 12532 tests in 124 files (test/dialect/test_suite.py 1639, test/sql/test_metadata.py 633, test/orm/declarative/test_tm_future_annotations_sync.py 609)",
+    "same_as_track_c": true
    },
    {
     "project": "sqlalchemy",
