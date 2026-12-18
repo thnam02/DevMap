@@ -7,7 +7,8 @@
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/pvlib/trees/v26",
-   "package": "pvlib"
+   "package": "pvlib",
+   "f3_other_version_values": {}
   },
   "pygments": {
    "pairs": 52,
@@ -20,7 +21,8 @@
     "a43b45dcf081"
    ],
    "tree": "/home/thnam/proviso-work/v2/pygments/trees/v26",
-   "package": "pygments"
+   "package": "pygments",
+   "f3_other_version_values": {}
   },
   "loguru": {
    "pairs": 50,
@@ -33,7 +35,8 @@
     "dfe9607a233f"
    ],
    "tree": "/home/thnam/proviso-work/v2/loguru/trees/v26",
-   "package": "loguru"
+   "package": "loguru",
+   "f3_other_version_values": {}
   },
   "datasette": {
    "pairs": 52,
@@ -50,7 +53,14 @@
     "aa8c2e36f73b"
    ],
    "tree": "/home/thnam/proviso-work/v2/datasette/trees/v26",
-   "package": "datasette"
+   "package": "datasette",
+   "f3_other_version_values": {
+    "__version_info__": [
+     "2eb2571fee3d",
+     "5e7cdaabbdda",
+     "aa8c2e36f73b"
+    ]
+   }
   },
   "sqlglot": {
    "pairs": 52,
@@ -59,7 +69,8 @@
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/sqlglot/trees/v26",
-   "package": "sqlglot"
+   "package": "sqlglot",
+   "f3_other_version_values": {}
   },
   "pylint": {
    "pairs": 50,
@@ -68,7 +79,8 @@
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/pylint/trees/v26",
-   "package": "pylint"
+   "package": "pylint",
+   "f3_other_version_values": {}
   },
   "seaborn": {
    "pairs": 50,
@@ -85,16 +97,18 @@
     "d657c54add9e"
    ],
    "tree": "/home/thnam/proviso-work/v2/seaborn/trees/v26",
-   "package": "seaborn"
+   "package": "seaborn",
+   "f3_other_version_values": {}
   },
   "sympy": {
-   "pairs": 10,
+   "pairs": 50,
    "f3_compares_changed_version": 0,
    "diff_changes_version_assignment": 0,
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/sympy/trees/v26",
-   "package": "sympy"
+   "package": "sympy",
+   "f3_other_version_values": {}
   },
   "sphinx": {
    "pairs": 50,
@@ -103,104 +117,139 @@
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/sphinx/trees/v26",
-   "package": "sphinx"
+   "package": "sphinx",
+   "f3_other_version_values": {}
   },
   "xarray": {
-   "pairs": 42,
+   "pairs": 50,
    "f3_compares_changed_version": 0,
    "diff_changes_version_assignment": 0,
    "f3_pairs": [],
    "git_pairs": [],
    "tree": "/home/thnam/proviso-work/v2/xarray/trees/v26",
-   "package": "xarray"
+   "package": "xarray",
+   "f3_other_version_values": {}
+  },
+  "dask": {
+   "pairs": 50,
+   "f3_compares_changed_version": 0,
+   "diff_changes_version_assignment": 0,
+   "f3_pairs": [],
+   "git_pairs": [],
+   "tree": "/home/thnam/proviso-work/v2/dask/trees/v26",
+   "package": "dask",
+   "f3_other_version_values": {
+    "__git_revision__": [
+     "0194ef495f50",
+     "02a9e8548728",
+     "14f5a90e5628",
+     "279448836b98",
+     "3a810721c0d6",
+     "4914f2f58df7",
+     "500bdadfba82",
+     "52c361ec8625",
+     "6b27fbaabe50",
+     "7751beb21807",
+     "8639b6e7edbb",
+     "9f2d9046a29c",
+     "a10e2acf53ad",
+     "bb3302e8ddae",
+     "c68e71d204b3",
+     "ef1c0131b62f",
+     "ef66102072b5",
+     "f1595e9338bd",
+     "f704b959d251",
+     "f7a40bab22e6"
+    ]
+   }
+  },
+  "sqlalchemy": {
+   "pairs": 52,
+   "f3_compares_changed_version": 5,
+   "diff_changes_version_assignment": 5,
+   "f3_pairs": [
+    "3e4da2348053",
+    "7b95e267c867",
+    "8b3f58444cfc",
+    "a4ceb755ab60",
+    "e8d9f495b637"
+   ],
+   "git_pairs": [
+    "3e4da2348053",
+    "7b95e267c867",
+    "8b3f58444cfc",
+    "a4ceb755ab60",
+    "e8d9f495b637"
+   ],
+   "tree": "/home/thnam/proviso-work/v2/sqlalchemy/trees/v26",
+   "package": "lib/sqlalchemy",
+   "f3_other_version_values": {}
   }
  },
  "largest_increase_pairs": {
-  "pygments a43b45dcf081": {
+  "dask 7751beb21807": {
+   "source": "generated or computed",
+   "tracked_assignments": [
+    "dask/__init__.py:20:__version__ = versions[\"version\"]"
+   ],
+   "imports_in_init": [],
+   "diff_changes_version": [],
+   "f3_version_keys": []
+  },
+  "sqlalchemy 3e4da2348053": {
    "source": "tracked",
    "tracked_assignments": [
-    "pygments/__init__.py:29:__version__ = '2.21.0'"
+    "lib/sqlalchemy/__init__.py:288:__version__ = \"2.1.4\""
    ],
    "imports_in_init": [],
    "diff_changes_version": [
-    "-__version__ = '2.20.0'",
-    "+__version__ = '2.21.0'"
+    "-__version__ = \"2.1.3\"",
+    "+__version__ = \"2.1.4\""
    ],
    "f3_version_keys": [
-    "pygments.cmdline:__version__",
-    "pygments:__version__"
+    "sqlalchemy:__version__"
    ]
   },
-  "datasette 2eb2571fee3d": {
+  "sqlalchemy 7b95e267c867": {
    "source": "tracked",
    "tracked_assignments": [
-    "datasette/version.py:1:__version__ = \"1.0a40\""
-   ],
-   "imports_in_init": [
-    "datasette/__init__.py:2:from datasette.version import __version_info__, __version__  # noqa"
-   ],
-   "diff_changes_version": [
-    "-__version__ = \"1.0a39\"",
-    "+__version__ = \"1.0a40\""
-   ],
-   "f3_version_keys": [
-    "datasette.app:__version__",
-    "datasette.cli:__version__",
-    "datasette.version:__version__",
-    "datasette.views.index:__version__",
-    "datasette:__version__"
-   ]
-  },
-  "datasette 5e7cdaabbdda": {
-   "source": "tracked",
-   "tracked_assignments": [
-    "datasette/version.py:1:__version__ = \"1.0a39\""
-   ],
-   "imports_in_init": [
-    "datasette/__init__.py:2:from datasette.version import __version_info__, __version__  # noqa"
-   ],
-   "diff_changes_version": [
-    "-__version__ = \"1.0a38\"",
-    "+__version__ = \"1.0a39\""
-   ],
-   "f3_version_keys": [
-    "datasette.app:__version__",
-    "datasette.cli:__version__",
-    "datasette.version:__version__",
-    "datasette.views.index:__version__",
-    "datasette:__version__"
-   ]
-  },
-  "seaborn acbb9cf8d447": {
-   "source": "tracked",
-   "tracked_assignments": [
-    "seaborn/__init__.py:21:__version__ = \"0.14.0.dev0\"",
-    "seaborn/external/appdirs.py:48:__version__ = \"1.4.4\"",
-    "seaborn/external/husl.py:4:__version__ = \"2.1.0\""
+    "lib/sqlalchemy/__init__.py:288:__version__ = \"2.1.6\""
    ],
    "imports_in_init": [],
    "diff_changes_version": [
-    "-__version__ = \"0.13.0.dev0\"",
-    "+__version__ = \"0.14.0.dev0\""
+    "-__version__ = \"2.1.5\"",
+    "+__version__ = \"2.1.6\""
    ],
    "f3_version_keys": [
-    "seaborn:__version__"
+    "sqlalchemy:__version__"
    ]
   },
-  "seaborn d657c54add9e": {
+  "sqlalchemy 8b3f58444cfc": {
    "source": "tracked",
    "tracked_assignments": [
-    "seaborn/__init__.py:21:__version__ = \"0.13.0rc0\"",
-    "seaborn/external/appdirs.py:48:__version__ = \"1.4.4\"",
-    "seaborn/external/husl.py:4:__version__ = \"2.1.0\""
+    "lib/sqlalchemy/__init__.py:288:__version__ = \"2.1.5\""
    ],
    "imports_in_init": [],
    "diff_changes_version": [
-    "-__version__ = \"0.13.0.dev0\"",
-    "+__version__ = \"0.13.0rc0\""
+    "-__version__ = \"2.1.4\"",
+    "+__version__ = \"2.1.5\""
    ],
    "f3_version_keys": [
-    "seaborn:__version__"
+    "sqlalchemy:__version__"
+   ]
+  },
+  "sqlalchemy a4ceb755ab60": {
+   "source": "tracked",
+   "tracked_assignments": [
+    "lib/sqlalchemy/__init__.py:288:__version__ = \"2.1.7\""
+   ],
+   "imports_in_init": [],
+   "diff_changes_version": [
+    "-__version__ = \"2.1.6\"",
+    "+__version__ = \"2.1.7\""
+   ],
+   "f3_version_keys": [
+    "sqlalchemy:__version__"
    ]
   }
  }
