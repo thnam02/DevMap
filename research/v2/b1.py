@@ -998,10 +998,20 @@ def worker(i, n, limit, want):
         os.sched_setaffinity(0, {cores[i % len(cores)]})
         log(f"worker {i} bound to CPU {cores[i % len(cores)]} (B1_BIND_CORE)")
     done = rows()
-    cands = candidates(limit)
+    # (user, 2026-12-18) B1_IDS: only these pairs (commit hashes or prefixes, comma-separated), for the audit's Part 2,
+    # which runs chosen pairs; the candidates are read far enough to reach them (B1_IDS_SCAN, default 1000) and each
+    # pair keeps its rank in the full list. Unset (every other run): unchanged.
+    ids = [x for x in os.environ.get("B1_IDS", "").split(",") if x]
+    cands = candidates(max(limit, int(os.environ.get("B1_IDS_SCAN", "1000"))) if ids else limit)
+    if ids:
+        picked = [(k, x) for k, x in enumerate(cands) if any(x[1].startswith(y) for y in ids)]
+        todo = [kx for j, kx in enumerate(picked) if j % n == i]
+        log(f"worker {i}: B1_IDS {len(ids)} asked, {len(picked)} found, {len(todo)} here")
+    else:
+        todo = [(k, x) for k, x in enumerate(cands) if k % n == i]
     tmp = _worker_tmpdir(i)
-    for k, (p, c, info) in enumerate(cands):
-        if k % n != i or c in done:
+    for k, (p, c, info) in todo:
+        if c in done:
             continue
         if skip_alarm(PL.REPO, sorted(glob.glob(os.path.join(res(), "rows.w*.jsonl")))):
             log(f"stopped: the project's first pairs are all unusable (skip alarm)")
