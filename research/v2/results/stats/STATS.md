@@ -575,3 +575,365 @@ For each skipped test, every modified function it reached (own record or fixture
 | xarray | 5 | 20,622 | 20,622 | 0 |
 
 pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test is `tests/test_self.py::TestRunTC::test_stdin[<tree>/tests/mymodule.py-mymodule-<tree>/tests/mymodule.py]`, whose parametrised id holds the worker tree's path. The map recorded it under another tree folder than the plain run's (b1-w2), so b1 found no map entry for it, listed it in new_map_missing and counted it as selected (stored ref func 109); this check normalises tree folders, finds its map entry (ref 110) and counts it as skipped. Its modified function is unchanged after compilation like the others. The stored figure stands; the difference is an id-matching artifact of tree paths in parametrised ids.
+
+<!-- X5-X9 -->
+
+## Exploratory X5 to X9 (user, 2026-12-18; exploratory, decided after the main results were seen; outside every Holm family, raw p only)
+
+Written 2026-12-18T08:24:43Z by `research/v2/stats_x59.py` from stored data only; definitions: results/stats/PLAN.md section 6 (committed before any number). Data: results/stats/explore_x59.json. Visible rule main, original rule beside. Held-out is reported like the rest.
+
+### X5. Detection: does the selection reveal the regression?
+
+Detected: at least one failing test (the benchmark's reference set) caught; undetected: none caught; complete: none missed. Wilson 95% intervals in brackets. [original rule: detected / complete]
+
+**B1 (S, breaking)**
+
+| Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
+|---|---|---|---|---|---|
+| ValueRTS | 116 | 116 [96.8, 100.0] | 0 | 113 [92.7, 99.1] | 116 / 113 |
+| testmon | 116 | 109 [88.1, 97.0] | 7 | 104 [82.8, 94.0] | 101 / 93 |
+| NameRTS | 116 | 102 [80.8, 92.7] | 14 | 95 [73.9, 87.8] | 102 / 95 |
+| EkstaP | 116 | 109 [88.1, 97.0] | 7 | 109 [88.1, 97.0] | 109 / 109 |
+| traditional rule | 116 | 116 [96.8, 100.0] | 0 | 116 [96.8, 100.0] | 116 / 116 |
+| TDAD | 99 | 29 [21.2, 38.9] | 70 | 17 [11.0, 25.8] | 29 / 17 |
+
+McNemar's exact test on detection (visible rule; original beside):
+
+| ValueRTS against | n | both | ValueRTS only | other only | neither | p | original: VR only / other only, p |
+|---|---|---|---|---|---|---|---|
+| testmon | 116 | 109 | 7 | 0 | 0 | 0.0156 | 15 / 0, <0.0001 |
+| NameRTS | 116 | 102 | 14 | 0 | 0 | 0.0001 | 14 / 0, 0.0001 |
+
+**B1b**
+
+| Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
+|---|---|---|---|---|---|
+| ValueRTS | 175 | 175 [97.9, 100.0] | 0 | 175 [97.9, 100.0] | 175 / 175 |
+| testmon | 173 | 171 [95.9, 99.7] | 2 | 170 [95.0, 99.4] | 167 / 164 |
+| NameRTS | 134 | 123 [85.9, 95.3] | 11 | 123 [85.9, 95.3] | 123 / 123 |
+| EkstaP | 174 | 172 [95.9, 99.7] | 2 | 170 [94.2, 99.1] | 172 / 170 |
+| traditional rule | 175 | 175 [97.9, 100.0] | 0 | 175 [97.9, 100.0] | 175 / 175 |
+| TDAD | 150 | 57 [30.6, 46.0] | 93 | 50 [26.3, 41.2] | 57 / 50 |
+
+McNemar's exact test on detection (visible rule; original beside):
+
+| ValueRTS against | n | both | ValueRTS only | other only | neither | p | original: VR only / other only, p |
+|---|---|---|---|---|---|---|---|
+| testmon | 173 | 171 | 2 | 0 | 0 | 0.5000 | 6 / 0, 0.0312 |
+| NameRTS | 134 | 123 | 11 | 0 | 0 | 0.0010 | 11 / 0, 0.0010 |
+
+**B3**
+
+| Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
+|---|---|---|---|---|---|
+| ValueRTS | 322 | 322 [98.8, 100.0] | 0 | 298 [89.1, 94.9] | 322 / 298 |
+| testmon | 322 | 322 [98.8, 100.0] | 0 | 264 [77.4, 85.8] | 318 / 257 |
+| NameRTS | 314 | 297 [91.5, 96.6] | 17 | 253 [75.8, 84.6] | 297 / 253 |
+| EkstaP | 322 | 321 [98.3, 100.0] | 1 | 317 [96.4, 99.3] | 321 / 317 |
+| traditional rule | 322 | 322 [98.8, 100.0] | 0 | 302 [90.6, 95.9] | 322 / 302 |
+| TDAD | 199 | 120 [53.4, 66.8] | 79 | 42 [16.0, 27.3] | 120 / 42 |
+
+McNemar's exact test on detection (visible rule; original beside):
+
+| ValueRTS against | n | both | ValueRTS only | other only | neither | p | original: VR only / other only, p |
+|---|---|---|---|---|---|---|---|
+| testmon | 322 | 322 | 0 | 0 | 0 | – | 4 / 0, 0.1250 |
+| NameRTS | 314 | 297 | 17 | 0 | 0 | <0.0001 | 17 / 0, <0.0001 |
+
+**held-out (S, breaking)**
+
+| Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
+|---|---|---|---|---|---|
+| ValueRTS | 17 | 17 [81.6, 100.0] | 0 | 17 [81.6, 100.0] | 17 / 17 |
+| testmon | 17 | 17 [81.6, 100.0] | 0 | 17 [81.6, 100.0] | 15 / 15 |
+| NameRTS | 17 | 17 [81.6, 100.0] | 0 | 17 [81.6, 100.0] | 17 / 17 |
+| EkstaP | 17 | 17 [81.6, 100.0] | 0 | 17 [81.6, 100.0] | 17 / 17 |
+| traditional rule | 17 | 17 [81.6, 100.0] | 0 | 17 [81.6, 100.0] | 17 / 17 |
+| TDAD | 17 | 3 [6.2, 41.0] | 14 | 2 [3.3, 34.3] | 3 / 2 |
+
+McNemar's exact test on detection (visible rule; original beside):
+
+| ValueRTS against | n | both | ValueRTS only | other only | neither | p | original: VR only / other only, p |
+|---|---|---|---|---|---|---|---|
+| testmon | 17 | 17 | 0 | 0 | 0 | – | 2 / 0, 0.5000 |
+| NameRTS | 17 | 17 | 0 | 0 | 0 | – | 0 / 0, – |
+
+**B3 per project** (visible rule): detected of n per tool; McNemar ValueRTS against testmon and NameRTS.
+
+| Project | ValueRTS | testmon | NameRTS | EkstaP | traditional rule | TDAD | vs testmon: VR only / other only, p | vs NameRTS |
+|---|---|---|---|---|---|---|---|---|
+| mwaskom__seaborn | 15 of 15 | 15 of 15 | 14 of 15 | 15 of 15 | 15 of 15 | 4 of 15 | 0 / 0, – | 1 / 0, 1.0000 |
+| pydata__xarray | 74 of 74 | 74 of 74 | 69 of 74 | 74 of 74 | 74 of 74 | 41 of 74 | 0 / 0, – | 5 / 0, 0.0625 |
+| pylint-dev__pylint | 18 of 18 | 18 of 18 | 17 of 18 | 18 of 18 | 18 of 18 | 9 of 18 | 0 / 0, – | 1 / 0, 1.0000 |
+| pytest-dev__pytest | 8 of 8 | 8 of 8 | – | 7 of 8 | 8 of 8 | 5 of 8 | 0 / 0, – | 0 / 0, – |
+| sphinx-doc__sphinx | 84 of 84 | 84 of 84 | 80 of 84 | 84 of 84 | 84 of 84 | 61 of 84 | 0 / 0, – | 4 / 0, 0.1250 |
+| sympy__sympy | 123 of 123 | 123 of 123 | 117 of 123 | 123 of 123 | 123 of 123 | – | 0 / 0, – | 6 / 0, 0.0312 |
+
+B1b instances with no failing test in the reference set (not breaking, left out of X5 and X6): 9 (pydata__xarray-7052, pydata__xarray-7393, pylint-dev__pylint-4330, pylint-dev__pylint-4703, sphinx-doc__sphinx-10614, sphinx-doc__sphinx-10757, sphinx-doc__sphinx-11489, sphinx-doc__sphinx-9665, sphinx-doc__sphinx-9797).
+
+**Cases where ValueRTS detects nothing: 0 under the visible rule, 0 under the original rule.**
+
+### X6. Escalate-on-failure policy
+
+Policy, the same for every tool: run the selection; if a selected test fails (the tool detects the regression, X5, visible rule), run the rest of the suite. Cost: the selected share when nothing escalates, 100% when it does; end-to-end: the stored ratio, or (selection s + full suite s) / full suite s when it escalates (stored figures, to be replaced by Track F).
+
+**B1, scenario S, every pair**
+
+| Tool | n | Escalate (original) | Plain mean / median share | Policy mean / median share | End-to-end median, plain → policy (n) |
+|---|---|---|---|---|---|
+| ValueRTS | 608 | 116 (116) | 34.0% / 14.9% | 43.3% / 21.0% | 35.3% → 45.2% (608) |
+| testmon | 608 | 109 (101) | 39.5% / 20.1% | 49.3% / 44.2% | 23.6% → 50.6% (608) |
+| NameRTS | 607 | 102 (102) | 45.0% / 38.5% | 50.3% / 59.6% | 40.2% → 62.1% (607) |
+| EkstaP | 608 | 109 (109) | 84.1% / 100.0% | 84.4% / 100.0% | 100.6% → 100.6% (608) |
+| traditional rule | 608 | 116 (116) | 74.1% / 100.0% | 76.4% / 100.0% | 100.0% → 100.0% (608) |
+
+Per project, policy mean / median share (escalations), plain mean beside:
+
+| Project | ValueRTS | testmon | NameRTS | EkstaP | traditional rule |
+|---|---|---|---|---|---|
+| dask | 48.5% / 29.1% (8); plain 41.8% | 49.9% / 69.6% (8); plain 42.5% | 66.5% / 85.2% (8); plain 62.0% | 100.0% / 100.0% (8); plain 100.0% | 66.3% / 100.0% (8); plain 62.7% |
+| datasette | 58.6% / 63.7% (6); plain 58.1% | 94.0% / 94.7% (6); plain 93.6% | 66.8% / 82.8% (6); plain 64.2% | 98.1% / 100.0% (6); plain 98.1% | 76.9% / 100.0% (6); plain 76.8% |
+| loguru | 40.5% / 16.2% (5); plain 39.1% | 57.6% / 81.9% (5); plain 56.5% | 42.6% / 14.3% (4); plain 42.4% | 72.5% / 95.4% (5); plain 72.3% | 76.9% / 100.0% (5); plain 76.9% |
+| pvlib | 35.2% / 3.7% (14); plain 9.3% | 38.9% / 18.8% (12); plain 18.3% | 28.2% / 1.3% (11); plain 8.6% | 92.0% / 100.0% (14); plain 92.0% | 73.1% / 100.0% (14); plain 63.1% |
+| pygments | 21.7% / 2.1% (8); plain 10.5% | 14.2% / 4.7% (4); plain 6.9% | 2.3% / 0.0% (1); plain 0.6% | 4.0% / 0.0% (1); plain 2.6% | 90.0% / 100.0% (8); plain 90.0% |
+| pylint | 47.1% / 39.7% (10); plain 36.8% | 49.9% / 51.2% (10); plain 38.0% | 69.7% / 95.4% (10); plain 64.3% | 92.0% / 100.0% (10); plain 92.0% | 72.0% / 100.0% (10); plain 66.0% |
+| seaborn | 36.8% / 12.1% (9); plain 29.4% | 39.8% / 28.0% (9); plain 34.5% | 43.4% / 30.1% (8); plain 39.3% | 81.4% / 100.0% (9); plain 80.3% | 64.5% / 100.0% (9); plain 64.5% |
+| sphinx | 52.0% / 22.9% (16); plain 38.6% | 57.3% / 57.6% (16); plain 35.9% | 73.4% / 98.2% (16); plain 67.5% | 92.0% / 100.0% (16); plain 92.0% | 90.5% / 100.0% (16); plain 90.5% |
+| sqlalchemy | 32.1% / 2.5% (5); plain 27.9% | 41.5% / 30.9% (5); plain 38.2% | 35.5% / 0.7% (4); plain 35.1% | 93.8% / 100.0% (5); plain 93.8% | 74.2% / 100.0% (5); plain 72.3% |
+| sqlglot | 64.1% / 87.3% (15); plain 55.1% | 61.7% / 98.7% (14); plain 52.6% | 67.7% / 99.3% (14); plain 64.4% | 96.2% / 100.0% (15); plain 96.2% | 88.3% / 100.0% (15); plain 86.4% |
+| sympy | 44.2% / 17.3% (17); plain 24.3% | 45.1% / 16.8% (17); plain 19.0% | 60.5% / 89.4% (17); plain 46.2% | 98.0% / 100.0% (17); plain 98.0% | 78.6% / 100.0% (17); plain 74.7% |
+| xarray | 38.4% / 15.8% (3); plain 35.8% | 41.1% / 26.1% (3); plain 36.6% | 48.3% / 38.8% (3); plain 45.1% | 94.0% / 100.0% (3); plain 94.0% | 64.3% / 100.0% (3); plain 64.3% |
+
+Wilcoxon signed-rank on policy shares, paired by change (median difference with the project-cluster bootstrap 95% interval; raw p):
+
+| ValueRTS against | n | clusters | VR median | other median | median difference | VR lower / equal / higher | p | rank-biserial |
+|---|---|---|---|---|---|---|---|---|
+| testmon | 608 | 12 (few) | 21.0% | 44.2% | +0.0 pp [+0.0, +0.0] | 204 / 189 / 215 | 0.0272 | -0.1245 |
+| NameRTS | 607 | 12 (few) | 21.4% | 59.6% | +0.0 pp [+0.0, +0.0] | 241 / 164 / 202 | <0.0001 | -0.2624 |
+
+**held-out, scenario S, every pair**
+
+| Tool | n | Escalate (original) | Plain mean / median share | Policy mean / median share | End-to-end median, plain → policy (n) |
+|---|---|---|---|---|---|
+| ValueRTS | 300 | 17 (17) | 11.4% / 1.4% | 15.0% / 1.9% | 6.2% → 6.2% (300) |
+| testmon | 300 | 17 (15) | 27.0% / 3.8% | 30.4% / 4.1% | 17.8% → 18.4% (300) |
+| NameRTS | 300 | 17 (17) | 14.3% / 0.0% | 17.9% / 0.0% | 6.8% → 6.8% (300) |
+| EkstaP | 299 | 17 (17) | 74.3% / 100.0% | 74.3% / 100.0% | 101.8% → 101.8% (299) |
+| traditional rule | 300 | 17 (17) | 56.0% / 100.0% | 57.5% / 100.0% | 100.0% → 100.0% (300) |
+
+Per project, policy mean / median share (escalations), plain mean beside:
+
+| Project | ValueRTS | testmon | NameRTS | EkstaP | traditional rule |
+|---|---|---|---|---|---|
+| boto3 | 2.0% / 0.0% (0); plain 2.0% | 89.7% / 93.2% (0); plain 89.7% | 1.9% / 0.0% (0); plain 1.9% | 98.0% / 100.0% (0); plain 98.0% | 98.0% / 100.0% (0); plain 98.0% |
+| fsspec | 14.6% / 5.7% (1); plain 13.0% | 9.1% / 0.1% (1); plain 7.4% | 16.6% / 14.5% (1); plain 15.6% | 80.6% / 98.1% (1); plain 80.5% | 34.5% / 6.2% (1); plain 32.9% |
+| networkx | 4.4% / 0.0% (1); plain 2.4% | 7.1% / 0.0% (1); plain 5.1% | 3.9% / 0.0% (1); plain 1.9% | 22.0% / 0.0% (1); plain 22.0% | 24.5% / 0.0% (1); plain 22.5% |
+| packaging | 18.1% / 8.4% (4); plain 12.3% | 20.6% / 9.3% (4); plain 14.0% | 30.0% / 16.2% (4); plain 25.0% | 81.5% / 100.0% (4); plain 81.5% | 54.5% / 100.0% (4); plain 53.1% |
+| s3transfer | 25.4% / 6.6% (8); plain 17.2% | 23.3% / 0.1% (8); plain 16.4% | 22.6% / 0.0% (8); plain 12.8% | 80.0% / 100.0% (8); plain 80.0% | 80.0% / 100.0% (8); plain 78.1% |
+| urllib3 | 25.4% / 1.2% (3); plain 21.2% | 32.5% / 26.3% (3); plain 29.2% | 32.2% / 26.9% (3); plain 28.4% | 83.7% / 100.0% (3); plain 83.7% | 53.4% / 58.8% (3); plain 51.2% |
+
+Wilcoxon signed-rank on policy shares, paired by change (median difference with the project-cluster bootstrap 95% interval; raw p):
+
+| ValueRTS against | n | clusters | VR median | other median | median difference | VR lower / equal / higher | p | rank-biserial |
+|---|---|---|---|---|---|---|---|---|
+| testmon | 300 | 6 (few) | 1.9% | 4.1% | +0.0 pp [-44.3, +5.2] | 107 / 103 / 90 | 0.0003 | -0.2975 |
+| NameRTS | 300 | 6 (few) | 1.9% | 0.0% | +0.0 pp [-0.0, +0.0] | 90 / 134 / 76 | 0.0073 | -0.24 |
+
+**B1b and B3** (every case breaking): under the policy the cost is 100% of the suite for every detected case.
+
+| Tool | B1b detected / undetected (n) | B3 detected / undetected (n) |
+|---|---|---|
+| ValueRTS | 175 / 0 (175) | 322 / 0 (322) |
+| testmon | 171 / 2 (173) | 322 / 0 (322) |
+| NameRTS | 123 / 11 (134) | 297 / 17 (314) |
+| EkstaP | 172 / 2 (174) | 321 / 1 (322) |
+| traditional rule | 175 / 0 (175) | 322 / 0 (322) |
+| TDAD | 57 / 93 (150) | 120 / 79 (199) |
+
+### X7. Cost by suite size
+
+Groups fixed first, from each project's median stored full-suite time (plain run, `universe_s`, scenario S):
+
+| Project | Benchmark | Pairs | Median full suite, s | Group |
+|---|---|---|---|---|
+| packaging | held-out | 50 | 5.6 | under 1 min |
+| pygments | B1 | 52 | 13.8 | under 1 min |
+| urllib3 | held-out | 50 | 20.5 | under 1 min |
+| fsspec | held-out | 50 | 29.2 | under 1 min |
+| s3transfer | held-out | 50 | 29.4 | under 1 min |
+| pvlib | B1 | 50 | 49.9 | under 1 min |
+| networkx | held-out | 50 | 51.0 | under 1 min |
+| sqlglot | B1 | 52 | 53.8 | under 1 min |
+| sphinx | B1 | 50 | 63.3 | 1 to 10 min |
+| loguru | B1 | 50 | 73.0 | 1 to 10 min |
+| datasette | B1 | 52 | 87.9 | 1 to 10 min |
+| pylint | B1 | 50 | 99.1 | 1 to 10 min |
+| seaborn | B1 | 50 | 262.2 | 1 to 10 min |
+| xarray | B1 | 50 | 385.5 | 1 to 10 min |
+| boto3 | held-out | 50 | 542.1 | 1 to 10 min |
+| dask | B1 | 50 | 809.5 | over 10 min |
+| sympy | B1 | 50 | 1076.0 | over 10 min |
+| sqlalchemy | B1 | 52 | 1132.1 | over 10 min |
+
+Per group: median share of test time; median end-to-end share (stored figures, **to be replaced by Track F**); median seconds saved per change (full suite − selection − selected tests) and the share of changes with a negative saving. † no selection time (traditional rule).
+
+| Group | Tool | n | Median share | Median end-to-end | Median s saved | Negative saving |
+|---|---|---|---|---|---|---|
+| under 1 min (8 projects) | ValueRTS | 404 | 4.4% | 17.6% | 21.2 | 12.6% |
+| under 1 min (8 projects) | testmon | 404 | 3.8% | 15.2% | 21.8 | 13.6% |
+| under 1 min (8 projects) | NameRTS | 404 | 0.1% | 13.9% | 19.6 | 9.9% |
+| under 1 min (8 projects) | EkstaP | 403 | 100.0% | 101.8% | -0.8 | 65.5% |
+| under 1 min (8 projects) | traditional rule † | 404 | 100.0% | 100.0% | 0.0 | 0.0% |
+| 1 to 10 min (7 projects) | ValueRTS | 352 | 16.7% | 22.0% | 68.3 | 13.9% |
+| 1 to 10 min (7 projects) | testmon | 352 | 73.2% | 75.1% | 41.9 | 12.8% |
+| 1 to 10 min (7 projects) | NameRTS | 352 | 52.4% | 54.8% | 59.5 | 13.1% |
+| 1 to 10 min (7 projects) | EkstaP | 352 | 100.0% | 100.9% | -1.1 | 83.5% |
+| 1 to 10 min (7 projects) | traditional rule † | 352 | 100.0% | 100.0% | 0.0 | 0.0% |
+| over 10 min (3 projects) | ValueRTS | 152 | 10.9% | 13.2% | 790.8 | 18.4% |
+| over 10 min (3 projects) | testmon | 152 | 11.8% | 15.0% | 748.0 | 12.5% |
+| over 10 min (3 projects) | NameRTS | 151 | 53.7% | 54.9% | 409.1 | 19.2% |
+| over 10 min (3 projects) | EkstaP | 152 | 100.0% | 100.3% | -3.5 | 96.7% |
+| over 10 min (3 projects) | traditional rule † | 152 | 100.0% | 100.0% | 0.0 | 0.0% |
+
+Per project (same columns, median share / median end-to-end / median s saved / negative):
+
+| Project | Group | ValueRTS | testmon | NameRTS | EkstaP | traditional rule |
+|---|---|---|---|---|---|---|
+| packaging | under 1 min | 7.2% / 29.6% / 3.9 / 8.0% | 9.3% / 164.2% / -3.6 / 60.0% | 15.0% / 39.3% / 3.7 / 14.0% | 100.0% / 118.2% / -1.0 / 78.0% | 63.0% / 63.0% / 2.0 / 0.0% |
+| pygments | under 1 min | 1.9% / 90.5% / 1.2 / 30.8% | 4.7% / 20.5% / 10.9 / 0.0% | 0.0% / 13.9% / 12.0 / 0.0% | 0.0% / 10.0% / 12.1 / 0.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| urllib3 | under 1 min | 0.9% / 4.3% / 18.9 / 2.0% | 26.3% / 31.8% / 13.9 / 0.0% | 26.0% / 34.0% / 13.5 / 0.0% | 100.0% / 105.8% / -1.2 / 77.5% | 54.8% / 54.8% / 10.5 / 0.0% |
+| fsspec | under 1 min | 5.7% / 6.7% / 27.1 / 0.0% | 0.1% / 3.4% / 28.2 / 2.0% | 14.5% / 20.3% / 23.5 / 0.0% | 98.1% / 101.7% / -0.5 / 80.0% | 6.2% / 6.2% / 27.3 / 0.0% |
+| s3transfer | under 1 min | 6.6% / 12.5% / 26.0 / 2.0% | 0.1% / 1.8% / 27.5 / 0.0% | 0.0% / 3.5% / 26.7 / 0.0% | 100.0% / 102.8% / -0.8 / 80.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| pvlib | under 1 min | 0.3% / 2.3% / 45.9 / 4.0% | 1.8% / 5.7% / 42.1 / 0.0% | 0.4% / 2.9% / 46.0 / 2.0% | 100.0% / 101.7% / -0.8 / 92.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| networkx | under 1 min | 0.0% / 0.9% / 49.0 / 0.0% | 0.0% / 3.0% / 48.8 / 4.0% | 0.0% / 5.4% / 48.1 / 2.0% | 0.0% / 4.2% / 48.0 / 22.0% | 0.0% / 0.0% / 49.3 / 0.0% |
+| sqlglot | under 1 min | 70.9% / 102.4% / -1.1 / 51.9% | 45.4% / 50.7% / 20.8 / 42.3% | 97.7% / 106.7% / -4.0 / 59.6% | 100.0% / 102.6% / -1.4 / 96.2% | 100.0% / 100.0% / 0.0 / 0.0% |
+| sphinx | 1 to 10 min | 20.3% / 47.1% / 33.2 / 20.0% | 19.1% / 21.5% / 48.3 / 10.0% | 61.8% / 68.1% / 19.5 / 36.0% | 100.0% / 102.0% / -1.3 / 92.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| loguru | 1 to 10 min | 16.2% / 16.5% / 59.9 / 20.0% | 81.5% / 83.0% / 12.3 / 12.0% | 14.3% / 15.9% / 58.4 / 12.0% | 95.3% / 96.2% / 2.7 / 38.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| datasette | 1 to 10 min | 63.7% / 64.2% / 35.7 / 15.4% | 93.7% / 100.6% / -0.5 / 53.8% | 77.7% / 80.4% / 13.8 / 1.9% | 100.0% / 101.4% / -1.1 / 98.1% | 100.0% / 100.0% / 0.0 / 0.0% |
+| pylint | 1 to 10 min | 18.8% / 23.9% / 76.6 / 12.0% | 39.4% / 41.2% / 61.5 / 0.0% | 90.2% / 93.7% / 7.1 / 22.0% | 100.0% / 101.5% / -1.6 / 92.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| seaborn | 1 to 10 min | 12.1% / 15.7% / 215.5 / 6.0% | 26.5% / 27.6% / 200.8 / 0.0% | 30.1% / 30.8% / 179.9 / 0.0% | 100.0% / 100.4% / -0.9 / 72.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| xarray | 1 to 10 min | 15.8% / 23.8% / 312.3 / 22.0% | 18.3% / 21.6% / 297.5 / 12.0% | 38.0% / 39.6% / 251.6 / 20.0% | 100.0% / 101.0% / -4.3 / 94.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| boto3 | 1 to 10 min | 0.0% / 0.3% / 539.8 / 2.0% | 93.2% / 93.4% / 35.5 / 0.0% | 0.0% / 0.2% / 540.4 / 0.0% | 100.0% / 100.2% / -0.8 / 98.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| dask | over 10 min | 24.4% / 26.7% / 611.4 / 26.0% | 20.5% / 21.6% / 659.1 / 10.0% | 83.6% / 84.6% / 115.5 / 30.0% | 100.0% / 100.2% / -1.7 / 100.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| sympy | over 10 min | 4.2% / 11.5% / 877.9 / 10.0% | 3.2% / 6.2% / 927.8 / 0.0% | 48.5% / 54.7% / 501.1 / 18.0% | 100.0% / 100.5% / -5.7 / 98.0% | 100.0% / 100.0% / 0.0 / 0.0% |
+| sqlalchemy | over 10 min | 2.5% / 3.7% / 943.2 / 19.2% | 28.5% / 39.9% / 648.6 / 26.9% | 0.7% / 3.3% / 912.8 / 9.8% | 100.0% / 100.3% / -3.7 / 92.3% | 100.0% / 100.0% / 0.0 / 0.0% |
+
+Seconds per project (medians over its S pairs). Marks: ‡ ValueRTS selection time from the gap run (median of its measured pairs, applied to every pair); § from TOOL_COST's main-slice run (one pair); * provisional rows (side slice or beside other timed work), counted.
+
+| Project | Full suite s | ValueRTS selection s | testmon selection s | Saved by ValueRTS s | Saved by testmon s | Marks (ValueRTS) |
+|---|---|---|---|---|---|---|
+| packaging | 5.6 | 1.1 | 7.9 | 3.9 | -3.6 | * 50 |
+| pygments | 13.8 | 11.1 | 1.9 | 1.2 | 10.9 | ‡ 52 |
+| urllib3 | 20.5 | 0.2 | 1.4 | 18.9 | 13.9 | * 50 |
+| fsspec | 29.2 | 0.2 | 0.9 | 27.1 | 28.2 | * 50 |
+| s3transfer | 29.4 | 1.7 | 0.5 | 26.0 | 27.5 | * 50 |
+| pvlib | 49.9 | 0.9 | 1.9 | 45.9 | 42.1 | ‡ 50 |
+| networkx | 51.0 | 0.4 | 1.4 | 49.0 | 48.8 | * 50 |
+| sqlglot | 53.8 | 15.6 | 2.2 | -1.1 | 20.8 | § 52 |
+| sphinx | 63.3 | 14.0 | 1.8 | 33.2 | 48.3 | * 28 |
+| loguru | 73.0 | 0.2 | 1.1 | 59.9 | 12.3 | ‡ 50 |
+| datasette | 87.9 | 0.5 | 5.5 | 35.7 | -0.5 | § 52 |
+| pylint | 99.1 | 5.4 | 1.9 | 76.6 | 61.5 | ‡ 50 |
+| seaborn | 262.2 | 9.4 | 3.2 | 215.5 | 200.8 | ‡ 50 |
+| xarray | 385.5 | 3.0 | 11.3 | 312.3 | 297.5 | * 50 |
+| boto3 | 542.1 | 1.4 | 1.1 | 539.8 | 35.5 | * 50 |
+| dask | 809.5 | 1.7 | 7.7 | 611.4 | 659.1 | * 8 |
+| sympy | 1076.0 | 55.1 | 33.7 | 877.9 | 927.8 | § 2, * 2 |
+| sqlalchemy | 1132.1 | 11.8 | 115.8 | 943.2 | 648.6 | * 52 |
+
+### X8. F2's cost split (Track C's records, B1, scenarios S and F)
+
+Partial (still being measured when computed): dask 30 of 100, xarray 84 of 100.
+
+**F2** against off: extra share of test time per pair-scenario; pair-scenarios whose selection changes at all.
+
+| Project | n | Mean extra | Median extra | Selection changed |
+|---|---|---|---|---|
+| dask | 30 | +7.85 pp | +2.83 pp | 18 |
+| datasette | 104 | +10.10 pp | +2.84 pp | 72 |
+| loguru | 100 | +4.70 pp | +0.00 pp | 42 |
+| pvlib | 100 | +0.45 pp | +0.00 pp | 41 |
+| pygments | 104 | +0.45 pp | +0.00 pp | 14 |
+| pylint | 100 | +12.35 pp | +1.47 pp | 65 |
+| seaborn | 100 | +7.18 pp | +4.25 pp | 82 |
+| sphinx | 100 | +26.55 pp | +40.33 pp | 82 |
+| sqlalchemy | 104 | +13.40 pp | +0.00 pp | 48 |
+| sqlglot | 104 | +4.01 pp | +0.05 pp | 56 |
+| sympy | 100 | +11.29 pp | +2.41 pp | 80 |
+| xarray | 84 | +5.33 pp | +0.57 pp | 56 |
+| **all** | 1130 | +8.71 pp | +0.03 pp | 656 |
+
+Concentration: of the total extra cost (596 pair-scenarios with a positive extra share; sum 9842.9 pp), the top 5 hold 3.8% and the top 10 7.4%; in seconds (extra share × the pair's suite time, total 38529 s), the top 5 hold 13.2% and the top 10 23.8%.
+
+The ten largest (tests added over off; files with tests added, up to 5: tests added / file size):
+
+- sqlalchemy f1693787ade6 S: +77.7 pp, 380 → 3095 (+2715 in 30 files): `test/orm/inheritance/test_polymorphic_rel.py` 570 / 575, `test/orm/test_expire.py` 241 / 289, `test/orm/test_events.py` 207 / 209, `test/orm/test_session.py` 200 / 201, `test/ext/test_horizontal_shard.py` 142 / 159 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy f1693787ade6 F: +77.4 pp, 958 → 3506 (+2715 in 30 files): `test/orm/inheritance/test_polymorphic_rel.py` 570 / 575, `test/orm/test_expire.py` 241 / 289, `test/orm/test_events.py` 207 / 209, `test/orm/test_session.py` 200 / 201, `test/ext/test_horizontal_shard.py` 142 / 159 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 36e47d3a2818 S: +73.6 pp, 4670 → 17200 (+12532 in 124 files): `test/dialect/test_suite.py` 1639 / 1669, `test/sql/test_metadata.py` 633 / 641, `test/orm/declarative/test_tm_future_annotations_sync.py` 609 / 613, `test/orm/declarative/test_typed_mapping.py` 609 / 613, `test/sql/test_operators.py` 455 / 475 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 36e47d3a2818 F: +73.6 pp, 4670 → 17200 (+12532 in 124 files): `test/dialect/test_suite.py` 1639 / 1669, `test/sql/test_metadata.py` 633 / 641, `test/orm/declarative/test_tm_future_annotations_sync.py` 609 / 613, `test/orm/declarative/test_typed_mapping.py` 609 / 613, `test/sql/test_operators.py` 455 / 475 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 049ed1db162a S: +73.2 pp, 4993 → 9512 (+4519 in 58 files): `test/dialect/test_suite.py` 583 / 586, `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/orm/test_core_compilation.py` 202 / 255, `test/ext/test_mutable.py` 201 / 226 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 049ed1db162a F: +73.2 pp, 5046 → 9512 (+4519 in 58 files): `test/dialect/test_suite.py` 583 / 586, `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/orm/test_core_compilation.py` 202 / 255, `test/ext/test_mutable.py` 201 / 226 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy baff8f671c24 S: +70.8 pp, 6466 → 10637 (+4171 in 55 files): `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/ext/test_mutable.py` 211 / 237, `test/orm/test_core_compilation.py` 202 / 255, `test/orm/test_relationships.py` 198 / 259 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy baff8f671c24 F: +70.8 pp, 6472 → 10637 (+4171 in 55 files): `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/ext/test_mutable.py` 211 / 237, `test/orm/test_core_compilation.py` 202 / 255, `test/orm/test_relationships.py` 198 / 259 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy a38c6af9ca88 S: +68.7 pp, 2567 → 10918 (+8351 in 60 files): `test/dialect/test_suite.py` 1554 / 1684, `test/dialect/postgresql/test_types.py` 662 / 664, `test/orm/test_query.py` 626 / 636, `test/orm/inheritance/test_polymorphic_rel.py` 625 / 674, `test/sql/test_compiler.py` 369 / 426 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy a38c6af9ca88 F: +68.6 pp, 3061 → 10998 (+8351 in 60 files): `test/dialect/test_suite.py` 1554 / 1684, `test/dialect/postgresql/test_types.py` 662 / 664, `test/orm/test_query.py` 626 / 636, `test/orm/inheritance/test_polymorphic_rel.py` 625 / 674, `test/sql/test_compiler.py` 369 / 426 (size: lower bound: the file's tests in F2's selection)
+
+**default+F2** against off: extra share of test time per pair-scenario; pair-scenarios whose selection changes at all.
+
+| Project | n | Mean extra | Median extra | Selection changed |
+|---|---|---|---|---|
+| dask | 30 | +7.85 pp | +2.83 pp | 18 |
+| datasette | 104 | +12.72 pp | +3.52 pp | 78 |
+| loguru | 100 | +4.70 pp | +0.00 pp | 42 |
+| pvlib | 100 | +0.45 pp | +0.00 pp | 41 |
+| pygments | 104 | +0.74 pp | +0.00 pp | 16 |
+| pylint | 100 | +12.35 pp | +1.47 pp | 65 |
+| seaborn | 100 | +9.31 pp | +5.00 pp | 82 |
+| sphinx | 100 | +26.55 pp | +40.33 pp | 82 |
+| sqlalchemy | 104 | +13.43 pp | +0.01 pp | 58 |
+| sqlglot | 104 | +4.01 pp | +0.05 pp | 56 |
+| sympy | 100 | +11.29 pp | +2.41 pp | 80 |
+| xarray | 84 | +5.34 pp | +0.57 pp | 58 |
+| **all** | 1130 | +9.17 pp | +0.10 pp | 676 |
+
+Concentration: of the total extra cost (620 pair-scenarios with a positive extra share; sum 10361.1 pp), the top 5 hold 3.7% and the top 10 7.2%; in seconds (extra share × the pair's suite time, total 39328 s), the top 5 hold 13.0% and the top 10 23.3%.
+
+The ten largest (tests added over off; files with tests added, up to 5: tests added / file size):
+
+- seaborn acbb9cf8d447 S: +83.6 pp, 146 → 1832 (+1686 in 19 files): `tests/test_categorical.py` 468 / 614, `tests/test_distributions.py` 224 / 257, `tests/_core/test_plot.py` 199 / 199, `tests/test_base.py` 153 / 165, `tests/test_axisgrid.py` 123 / 123
+- sqlalchemy f1693787ade6 S: +77.7 pp, 380 → 3095 (+2715 in 30 files): `test/orm/inheritance/test_polymorphic_rel.py` 570 / 575, `test/orm/test_expire.py` 241 / 289, `test/orm/test_events.py` 207 / 209, `test/orm/test_session.py` 200 / 201, `test/ext/test_horizontal_shard.py` 142 / 159 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy f1693787ade6 F: +77.4 pp, 958 → 3506 (+2715 in 30 files): `test/orm/inheritance/test_polymorphic_rel.py` 570 / 575, `test/orm/test_expire.py` 241 / 289, `test/orm/test_events.py` 207 / 209, `test/orm/test_session.py` 200 / 201, `test/ext/test_horizontal_shard.py` 142 / 159 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 36e47d3a2818 S: +73.6 pp, 4670 → 17200 (+12532 in 124 files): `test/dialect/test_suite.py` 1639 / 1669, `test/sql/test_metadata.py` 633 / 641, `test/orm/declarative/test_tm_future_annotations_sync.py` 609 / 613, `test/orm/declarative/test_typed_mapping.py` 609 / 613, `test/sql/test_operators.py` 455 / 475 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 36e47d3a2818 F: +73.6 pp, 4670 → 17200 (+12532 in 124 files): `test/dialect/test_suite.py` 1639 / 1669, `test/sql/test_metadata.py` 633 / 641, `test/orm/declarative/test_tm_future_annotations_sync.py` 609 / 613, `test/orm/declarative/test_typed_mapping.py` 609 / 613, `test/sql/test_operators.py` 455 / 475 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 049ed1db162a S: +73.2 pp, 4993 → 9512 (+4519 in 58 files): `test/dialect/test_suite.py` 583 / 586, `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/orm/test_core_compilation.py` 202 / 255, `test/ext/test_mutable.py` 201 / 226 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy 049ed1db162a F: +73.2 pp, 5046 → 9512 (+4519 in 58 files): `test/dialect/test_suite.py` 583 / 586, `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/orm/test_core_compilation.py` 202 / 255, `test/ext/test_mutable.py` 201 / 226 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy baff8f671c24 S: +70.8 pp, 6466 → 10637 (+4171 in 55 files): `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/ext/test_mutable.py` 211 / 237, `test/orm/test_core_compilation.py` 202 / 255, `test/orm/test_relationships.py` 198 / 259 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy baff8f671c24 F: +70.8 pp, 6472 → 10637 (+4171 in 55 files): `test/orm/test_query.py` 467 / 482, `test/orm/test_events.py` 213 / 281, `test/ext/test_mutable.py` 211 / 237, `test/orm/test_core_compilation.py` 202 / 255, `test/orm/test_relationships.py` 198 / 259 (size: lower bound: the file's tests in F2's selection)
+- sqlalchemy a38c6af9ca88 S: +68.7 pp, 2567 → 10918 (+8351 in 60 files): `test/dialect/test_suite.py` 1554 / 1684, `test/dialect/postgresql/test_types.py` 662 / 664, `test/orm/test_query.py` 626 / 636, `test/orm/inheritance/test_polymorphic_rel.py` 625 / 674, `test/sql/test_compiler.py` 369 / 426 (size: lower bound: the file's tests in F2's selection)
+
+### X9. Payback, provisional
+
+**Every figure provisional; recomputed from Track F.** One-time recording time (median of the project's S rows), mean seconds saved per change (X7) and the changes needed to pay the recording back (recording / mean saving; "never" when the mean saving is not positive).
+
+| Project | ValueRTS recording s (source) | ValueRTS mean saved s | ValueRTS payback, changes | testmon recording s | testmon mean saved s | testmon payback, changes |
+|---|---|---|---|---|---|---|
+| boto3 | 512.3 (v2.5.1 row 50) | 531.6 | 1.0 | 653.8 | 56.0 | 11.7 |
+| dask | 482.7 (v2.5.1 row 50) | 466.8 | 1.0 | 1600.8 | 471.6 | 3.4 |
+| datasette | 96.5 (v2.5.1 row 27; earlier recorder (stored row) 25) | 38.6 | 2.5 | 47.1 | 0.2 | 260.8 |
+| fsspec | 29.6 (v2.5.1 row 50) | 24.1 | 1.2 | 76.0 | 26.0 | 2.9 |
+| loguru | 32.2 (earlier recorder (stored row) 50) | 44.5 | 0.7 | 88.8 | 31.0 | 2.9 |
+| networkx | 96.4 (v2.5.1 row 50) | 47.5 | 2.0 | 229.2 | 46.6 | 4.9 |
+| packaging | 108.5 (v2.5.1 row 50) | 1.7 | 62.6 | 290.9 | -4.8 | never |
+| pvlib | 52.5 (earlier recorder (stored row) 50) | 46.5 | 1.1 | 92.5 | 40.3 | 2.3 |
+| pygments | 260.7 (earlier recorder (stored row) 52) | 0.8 | 336.5 | 78.5 | 10.7 | 7.3 |
+| pylint | 90.7 (earlier recorder (stored row) 43; v2.5.1 row 7) | 58.8 | 1.5 | 226.1 | 61.8 | 3.7 |
+| s3transfer | 18.8 (v2.5.1 row 50) | 24.0 | 0.8 | 37.9 | 25.1 | 1.5 |
+| seaborn | 280.6 (v2.5.1 row 50) | 174.4 | 1.6 | 447.4 | 166.9 | 2.7 |
+| sphinx | 107.0 (v2.5.1 row 50) | 26.5 | 4.0 | 192.1 | 39.7 | 4.8 |
+| sqlalchemy | 252.6 (v2.5.1 row 52) | 830.0 | 0.3 | 2395.2 | 553.8 | 4.3 |
+| sqlglot | 114.1 (earlier recorder (stored row) 52) | 9.5 | 12.0 | 161.1 | 25.1 | 6.4 |
+| sympy | 615.2 (v2.5.1 row 50) | 795.0 | 0.8 | 3279.3 | 864.4 | 3.8 |
+| urllib3 | 31.9 (v2.5.1 row 50) | 15.7 | 2.0 | 53.2 | 13.1 | 4.1 |
+| xarray | 951.4 (v2.5.1 row 50) | 243.3 | 3.9 | 845.3 | 243.6 | 3.5 |
+
+<!-- /X5-X9 -->
