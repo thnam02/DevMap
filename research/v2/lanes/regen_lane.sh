@@ -8,6 +8,18 @@
 #            other tool run (REGEN_RUN_TOOLS empty), no recording.
 #   stage2   the testmon and NameRTS targets and the 57 re-recorded maps: started by hand only, after B1b sympy has
 #            ended and its logs are compressed, and only if the projection leaves 12 GB free on C: (user).
+#   stage2auto (user, 2026-12-18) stage 2 by itself once Track F has begun (overnight/trackf.go) and its disk condition
+#            holds: no B1b sympy log left to compress (nrlog_compress.py plan b1b-sympy: 0 candidates) and at least
+#            12 GB projected free on C:. Projection: every stage-2 target counted at the most one pair of its kind left
+#            in the trial and retrial (testmon 173 MB, NameRTS 106 MB, a re-recorded map 68 MB, stage 1's largest), the
+#            sum less the space free inside the virtual disk (its size less ext4's use), taken from C:'s free space.
+#            Checked every 30 minutes until it holds.
+#   deferred (user, 2026-12-18) the B1 pairs stage 1 left at the 2 GB side cap (regen_deferred.txt, "killed at the 2 GB
+#            side cap"), as stage 1 runs them, on the main slice (MemoryMax 6G, one CPU, nice 19, idle IO), one at a
+#            time under overnight/main_rerun.lock, after Track F (after_tag.done) and NameRTS's isolation queue
+#            (nriso_full.done) and stage 2 (never beside it); a kill at 6 GB is reported (regen_deferred_main.txt), not retried.
+# (user, 2026-12-18) Every mode waits before each pair while a Track F block is open or settling (trackf_block.sh
+# running): the lane runs between Track F's blocks only, as the other background jobs.
 # Before each pair: C: under 6 GB pauses the lane until 8 GB (as B1b); MemAvailable under 3 GB waits; the redo itself
 # waits at the side gate (side.hold / side.pause). After each pair: the NameRTS/EkstaP logs it wrote (born during the
 # pair, naming a regen tree) are compressed with gzip -9 and checked (gzip -t), each listed in
@@ -44,7 +56,20 @@ cfree() { df -B1 --output=avail /mnt/c | tail -1 | tr -d ' '; }
 vsize() { stat -c %s "$VHDX"; }
 eused() { df -B1 --output=used / | tail -1 | tr -d ' '; }
 
+OV=$W/overnight
+MAINMODE=0
+UNITP=(--slice=app-side.slice -p MemoryMax=2G -p MemorySwapMax=0 -p AllowedCPUs=5 -p Nice=19 -p CPUSchedulingPolicy=idle
+       -p IOSchedulingClass=idle)
+trackf_open() { pgrep -f 'lanes/trackf_block.sh' > /dev/null || [ -n "$(systemctl --user list-units --state=active --no-legend 'trackf-*' 2>/dev/null)" ]; }
 wait_ok() {
+  if trackf_open; then
+    say "a Track F block is open: waiting"
+    while trackf_open; do sleep 60; done
+    say "Track F block closed: going on"
+  fi
+  if [ $MAINMODE = 1 ]; then
+    while [ -e $OV/main.window ] || [ "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" -lt 8000 ]; do sleep 120; done
+  fi
   if [ "$(cfree)" -lt $((6 * GiB)) ]; then
     say "C: free $(( $(cfree) / 1048576 )) MB, under 6 GB: paused"
     while [ "$(cfree)" -lt $((8 * GiB)) ]; do sleep 60; done
@@ -101,8 +126,8 @@ one() {
   [ "$env" = b1-nohttpx ] && py=$W/regen-envs/venv-nohttpx/bin/python
   for kv in "${COMMON[@]}" PROVISO_TAG=proviso-$src "${extra[@]}" "$@"; do envargs+=(-E "$kv"); done
   : > $out
-  systemd-run --user --wait --collect --quiet --unit=$unit --slice=app-side.slice -p MemoryMax=2G -p MemorySwapMax=0 \
-    -p AllowedCPUs=5 -p Nice=19 -p CPUSchedulingPolicy=idle -p IOSchedulingClass=idle -p WorkingDirectory=$wd \
+  local LOCKC=(); [ $MAINMODE = 1 ] && LOCKC=(flock $OV/main_rerun.lock)
+  "${LOCKC[@]}" systemd-run --user --wait --collect --quiet --unit=$unit "${UNITP[@]}" -p WorkingDirectory=$wd \
     -E PROVISO_WORK=$W -E HOME=$HOME -E PROVISO_WORKERS=1 \
     -E REGEN_SKIP=$SKIP "${envargs[@]}" -p StandardOutput=file:$out -p StandardError=file:$out \
     $py regen_run.py run $src $env 1
@@ -122,7 +147,10 @@ one() {
     "$(date -u +%FT%TZ)" "$STAGE" "$src" "$env" "$unit" "$proj" "$rid" "$status" "$rc" $(( $(date +%s) - t0 )) \
     "$c0" "$(cfree)" "$v0" "$(vsize)" "$e0" "$(eused)" "$own" "$NLOG" >> $DISK
   rm -f $mark
-  if [ "$status" = oom ]; then echo "$rid $proj killed at the 2 GB side cap $(date -u +%FT%TZ): deferred to the main slice" >> $SKIP; alert "pair $proj $rid killed at the 2 GB cap: deferred"; fi
+  if [ "$status" = oom ] && [ $MAINMODE = 1 ]; then
+    echo "$rid $proj killed at 6 GB on the main slice $(date -u +%FT%TZ): not retried" | tee -a $AUD/regen_deferred_main.txt >> $SKIP
+    alert "pair $proj $rid killed at 6 GB on the main slice (over 6 GB: for the user)"
+  elif [ "$status" = oom ]; then echo "$rid $proj killed at the 2 GB side cap $(date -u +%FT%TZ): deferred to the main slice" >> $SKIP; alert "pair $proj $rid killed at the 2 GB cap: deferred"; fi
   if [ "$status" = failed ]; then FAILS=$((FAILS + 1)); echo "$rid $proj failed rc $rc $(date -u +%FT%TZ): left for review" >> $SKIP; alert "pair $proj $rid failed (rc $rc), see regen.log"; else FAILS=0; fi
   if [ -n "$proj" ] && [ -n "$LASTPROJ" ] && [ "$pw" != "$LASTPROJ" ]; then clean_trees "$LASTPROJ"; fi
   [ -n "$proj" ] && LASTPROJ=$pw
@@ -232,5 +260,55 @@ case $STAGE in
     alert "re-score: $n of $n agree after the path rename (none changed): stage 1 resumes"
     exec bash $0 stage1
     ;;
-  *) echo "usage: regen_lane.sh trial|retrial|stage1|stage2|rescore"; exit 2 ;;
+  stage2auto)
+    say "stage 2 (auto): waiting for Track F to begin and for the disk condition"
+    until [ -e $OV/trackf.go ]; do sleep 300; done
+    while pgrep -f 'regen_lane.sh deferred' > /dev/null; do sleep 300; done   # never beside the deferred pairs (shared pair output, tree cleaning)
+    while true; do
+      cand=$(cd $DEV && timeout 600 $PY nrlog_compress.py plan b1b-sympy 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['candidates'])" 2>/dev/null)
+      proj=$(python3 - "$AUD/regen_plan.json" "$VHDX" <<'PYEOF'
+import json, os, subprocess, sys
+MB = 1048576
+per = {"testmon": 173 * MB, "namerts": 106 * MB, "proviso": 68 * MB}   # the most one pair of each kind left (trial, retrial, stage 1)
+t = json.load(open(sys.argv[1]))["targets"]
+n = {"testmon": 0, "namerts": 0, "proviso": 0}
+for x in t:
+    if x.get("status") != "to run":
+        continue
+    if x["tool"] in ("testmon", "namerts"):
+        n[x["tool"]] += 1
+    elif x["tool"] == "proviso" and x.get("map_from") not in ("v2.5.1", "stored"):
+        n["proviso"] += 1   # the 57 whose map is not on disk: recorded anew
+need = sum(per[k] * n[k] for k in n)
+st = os.statvfs("/")
+used = (st.f_blocks - st.f_bfree) * st.f_frsize
+slack = max(0, os.stat(sys.argv[2]).st_size - used)
+cfree = int(subprocess.run(["df", "-B1", "--output=avail", "/mnt/c"], capture_output=True, text=True).stdout.split()[-1])
+print(cfree - max(0, need - slack), json.dumps(n), need, slack, cfree)
+PYEOF
+)
+      pf=${proj%% *}
+      say "stage 2 condition: B1b sympy logs left to compress ${cand:-?}; projection (bytes free on C:, counts, need, slack in the virtual disk, C: free) $proj"
+      if [ "${cand:-1}" = 0 ] && [ "${pf:-0}" -ge $((12 * GiB)) ]; then break; fi
+      sleep 1800
+    done
+    alert "stage 2 starts (auto): B1b sympy logs compressed, $((pf / GiB)) GB projected free on C:"
+    exec bash $0 stage2
+    ;;
+  deferred)
+    say "deferred pairs: waiting for Track F (after_tag.done), NameRTS isolation (nriso_full.done), no main.window, stage 2 not running"
+    until [ -e $OV/after_tag.done ] && [ -e $OV/nriso_full.done ] && [ ! -e $OV/main.window ]; do sleep 300; done
+    while pgrep -f 'regen_lane.sh stage2' > /dev/null; do sleep 300; done   # after stage 2 (shared pair output, tree cleaning)
+    IDS=$(grep 'killed at the 2 GB side cap' $SKIP | awk '{print $1}' | sort -u | paste -sd,)
+    [ -n "$IDS" ] || { say "deferred: none"; exit 0; }
+    MAINMODE=1; SKIP=$AUD/regen_deferred_main.skip; touch $SKIP
+    UNITP=(--slice=app.slice -p MemoryMax=6G -p MemorySwapMax=0 -p CPUQuota=100% -p Nice=19 -p CPUWeight=1
+           -p IOSchedulingClass=idle -p OOMScoreAdjust=1000)
+    say "deferred: $(echo $IDS | tr ',' '\n' | grep -c .) pairs on the main slice (6 GB)"
+    STAGE=deferred
+    run_all v2.5.1 as-is REGEN_TARGET_TOOLS=proviso REGEN_MAPS=on-disk REGEN_RUN_TOOLS= REGEN_TAG_SUFFIX=-s1d REGEN_IDS=$IDS
+    clean_trees "$LASTPROJ"
+    alert "deferred pairs done (main slice; results/audit/regen_rows.jsonl)"
+    ;;
+  *) echo "usage: regen_lane.sh trial|retrial|stage1|stage2|stage2auto|deferred|rescore"; exit 2 ;;
 esac
