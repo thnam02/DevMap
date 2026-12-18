@@ -1,10 +1,8 @@
-# v2.6 gate table (Track C, real code): near-final: B1b sympy 22 of 25, three instances pending their rerun
+# v2.6 gate table (Track C, real code)
 
-**Near-final** (user, 2026-12-18): every counted row is measured except 3 B1b sympy__sympy instances (sympy__sympy-20428, sympy__sympy-23117, sympy__sympy-24152), which ran through the disk freeze of 2026-12-16 and are pending their rerun (results/disk_freeze_20261216.json). They are left out of every figure below. When the reruns land, their rows are selected and this table is rewritten as final, with the cells that changed listed. The tag waits for the user's confirmation, which is conditional: the three reruns must make no complete case incomplete and move no fix across the ship-rule line.
+Written 2026-12-18T13:15:06Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
 
-Written 2026-12-18T09:45:29Z by `research/v2/v26_write.py` from Track C's records (`v26_eval.py`, selection only, on the stored maps). **Scoring rule: missed_visible (the visible rule) is the main scoring.** A case is complete when no confirmed failure is missed by the visible rule.
-
-Measured (scenario rows with every configuration scored, of counted): B1 1216 of 1216; B1B 181 of 184; B3 84 of 84.
+Measured (scenario rows with every configuration scored, of counted): B1 1216 of 1216; B1B 184 of 184; B3 84 of 84.
 
 ## Identity check: every switch off gives the stored v2.5.1 selection
 
@@ -17,7 +15,7 @@ Every measured scenario row is checked (PROVISO_FIX="", the v26 code): its raw s
 | Benchmark | Rows checked (comparable) | Not comparable | Selection equal | Equal after the path rename | Visible misses equal | All matched (after the rename) |
 |---|---|---|---|---|---|---|
 | B1 | 1216 | 0 | 1206 | 1216 | 1216 | yes |
-| B1b | 181 | 0 | 163 | 180 | 181 | yes |
+| B1b | 184 | 0 | 166 | 183 | 184 | yes |
 | B3 | 78 | 6 | 78 | 78 | 78 | yes |
 
 - B1 equal only after the path rename (10): pylint 85c8f50f78 S, pylint 85c8f50f78 F, pylint 8d4c687fc4 S, pylint 8d4c687fc4 F, pylint 9e72867c1a S, pylint 9e72867c1a F, pylint ba26b715e1 S, pylint ba26b715e1 F, pylint d363fca110 S, pylint d363fca110 F
@@ -48,7 +46,7 @@ The v26 src commit of the checkout each Track C record was made in (scenario row
 | B1b | pylint-dev__pylint | 72496f9be0 (21) |
 | B1b | pytest-dev__pytest | 72496f9be0 (7) |
 | B1b | sphinx-doc__sphinx | 72496f9be0 (85) |
-| B1b | sympy__sympy | 72496f9be0 (22) |
+| B1b | sympy__sympy | 72496f9be0 (25) |
 | B3 | mwaskom__seaborn | 72496f9be0 (1) |
 | B3 | pydata__xarray | 72496f9be0 (19) |
 | B3 | pylint-dev__pylint | 72496f9be0 (3) |
@@ -67,13 +65,13 @@ Peak memory: the selection step's peak (cgroup memory.peak, MB), largest over th
 
 | Row | What | B1 time share | B1b time share | B3 time share ‡ | Completed (B1 / B1b / B3) | Made incomplete | Rule (a) | Rule (b) | Ship by the rule | Peak memory |
 |---|---|---|---|---|---|---|---|---|---|---|
-| F1 | pylint base copy (top-level files) | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 44.4 → 44.3 (-0.0 pp); median 29.4 → 29.4; 181 rows | 41.8 → 41.8 (-0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.0 pp ≤ 3 | **ship** | 6,144 → 6,144 |
-| F3 | dunder names compared (untracked-file values skipped) | 35.8 → 36.3 (+0.5 pp); median 18.2 → 18.3; 1216 rows | 44.4 → 44.4 (+0.0 pp); median 29.4 → 29.4; 181 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.5 pp ≤ 3 | **ship** | 6,144 → 6,144 |
-| F5 | name collision in test-side imports | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 44.4 → 44.4 (+0.0 pp); median 29.4 → 29.4; 181 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.0 pp ≤ 3 | **ship** | 6,144 → 5,981 |
-| F6 | compact map loader | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 44.4 → 44.4 (+0.0 pp); median 29.4 → 29.4; 181 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | exempt; every selection unchanged | **ship** | 6,144 → 5,993 |
-| default | the default set F1+F3+F5+F6 | 35.8 → 36.3 (+0.5 pp); median 18.2 → 18.3; 1216 rows | 44.4 → 44.3 (-0.0 pp); median 29.4 → 29.4; 181 rows | 41.8 → 41.8 (-0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.5 pp ≤ 5 | **ship** | 6,144 → 5,996 |
-| F2 | order-in-file mode (optional) | 35.8 → 44.5 (+8.7 pp); median 18.2 → 35.8; 1216 rows | 44.4 → 54.3 (+10.0 pp); median 29.4 → 57.8; 181 rows | 41.8 → 53.8 (+12.0 pp); median 29.0 → 59.1; 84 rows | 0 of 3 / 0 of 0 / 19 of 24 | 0 | yes | +8.7 pp > 3 | over the rule; optional mode, off by default (user) | 6,144 → 5,981 |
-| default+F2 | the default set + F2's mode | 35.8 → 44.9 (+9.2 pp); median 18.2 → 36.7; 1216 rows | 44.4 → 54.3 (+10.0 pp); median 29.4 → 57.8; 181 rows | 41.8 → 53.8 (+12.0 pp); median 29.0 → 59.1; 84 rows | 0 of 3 / 0 of 0 / 19 of 24 | 0 | yes | +9.2 pp > 5 | over the rule; optional mode, off by default (user) | 6,144 → 5,684 |
+| F1 | pylint base copy (top-level files) | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 43.8 → 43.8 (-0.0 pp); median 28.2 → 28.2; 184 rows | 41.8 → 41.8 (-0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.0 pp ≤ 3 | **ship** | 6,144 → 6,144 |
+| F3 | dunder names compared (untracked-file values skipped) | 35.8 → 36.3 (+0.5 pp); median 18.2 → 18.3; 1216 rows | 43.8 → 43.8 (+0.0 pp); median 28.2 → 28.2; 184 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.5 pp ≤ 3 | **ship** | 6,144 → 6,144 |
+| F5 | name collision in test-side imports | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 43.8 → 43.8 (+0.0 pp); median 28.2 → 28.2; 184 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.0 pp ≤ 3 | **ship** | 6,144 → 5,981 |
+| F6 | compact map loader | 35.8 → 35.8 (+0.0 pp); median 18.2 → 18.2; 1216 rows | 43.8 → 43.8 (+0.0 pp); median 28.2 → 28.2; 184 rows | 41.8 → 41.8 (+0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | exempt; every selection unchanged | **ship** | 6,144 → 5,993 |
+| default | the default set F1+F3+F5+F6 | 35.8 → 36.3 (+0.5 pp); median 18.2 → 18.3; 1216 rows | 43.8 → 43.8 (-0.0 pp); median 28.2 → 28.2; 184 rows | 41.8 → 41.8 (-0.0 pp); median 29.0 → 29.0; 84 rows | 0 of 3 / 0 of 0 / 0 of 24 | 0 | yes | +0.5 pp ≤ 5 | **ship** | 6,144 → 5,996 |
+| F2 | order-in-file mode (optional) | 35.8 → 44.5 (+8.7 pp); median 18.2 → 35.8; 1216 rows | 43.8 → 53.8 (+10.0 pp); median 28.2 → 57.6; 184 rows | 41.8 → 53.8 (+12.0 pp); median 29.0 → 59.1; 84 rows | 0 of 3 / 0 of 0 / 19 of 24 | 0 | yes | +8.7 pp > 3 | over the rule; optional mode, off by default (user) | 6,144 → 5,981 |
+| default+F2 | the default set + F2's mode | 35.8 → 44.9 (+9.2 pp); median 18.2 → 36.7; 1216 rows | 43.8 → 53.8 (+10.0 pp); median 28.2 → 57.6; 184 rows | 41.8 → 53.8 (+12.0 pp); median 29.0 → 59.1; 84 rows | 0 of 3 / 0 of 0 / 19 of 24 | 0 | yes | +9.2 pp > 5 | over the rule; optional mode, off by default (user) | 6,144 → 5,684 |
 
 ## Peak memory of the selection step
 
@@ -98,7 +96,6 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 
 | Unit | Ended (UTC) | Peak MB | Killed |
 |---|---|---|---|
-| v26eval-select-b1-sphinx | 2026-12-17 03:05:13 | 2,048 | no |
 | v26eval-select-b1-xarray | 2026-12-17 05:45:05 | 2,048 | **yes (oom-kill)** |
 | v26eval-select-b1b | 2026-12-17 08:53:37 | 2,048 | no |
 | v26eval-select-b3-mwaskom__seaborn | 2026-12-17 08:55:02 | 672 | no |
@@ -126,6 +123,8 @@ For comparison, the peak the systemd journal recorded for each Track C selection
 | v26c-explain-xarray | 2026-12-18 09:41:37 | 3,174 | no |
 | v26c-explain-pick | 2026-12-18 09:41:40 | 0 | no |
 | v26c-explain-run | 2026-12-18 09:45:21 | 6,144 | **yes (oom-kill)** |
+| v26c-write | 2026-12-18 09:45:30 | 1,434 | no |
+| v26c-b1b-sympy-final | 2026-12-18 13:15:01 | 1,843 | no |
 
 ## B1 per development project (mean time share change, pp; cases completed)
 
@@ -152,13 +151,13 @@ A case is incomplete when the visible rule finds a confirmed failure missed. Com
 
 | Configuration | B1 completed / made incomplete (incomplete with off) | B1b | B3 ‡ |
 |---|---|---|---|
-| F1 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 0 / 0 (24 of 84) |
-| F3 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 0 / 0 (24 of 84) |
-| F5 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 0 / 0 (24 of 84) |
-| F6 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 0 / 0 (24 of 84) |
-| default | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 0 / 0 (24 of 84) |
-| F2 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 19 / 0 (24 of 84) |
-| default+F2 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 181) | 19 / 0 (24 of 84) |
+| F1 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 0 / 0 (24 of 84) |
+| F3 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 0 / 0 (24 of 84) |
+| F5 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 0 / 0 (24 of 84) |
+| F6 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 0 / 0 (24 of 84) |
+| default | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 0 / 0 (24 of 84) |
+| F2 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 19 / 0 (24 of 84) |
+| default+F2 | 0 / 0 (3 of 1216) | 0 / 0 (0 of 184) | 19 / 0 (24 of 84) |
 
 Case ids:
 
@@ -813,7 +812,7 @@ Dunders that F3 compared and found changed (scenario rows):
 - b3 pydata__xarray: `xarray.coding:__doc__` in 1 rows
 - b3 sphinx-doc__sphinx: `sphinx.util:__all__` in 1 rows
 
-F6's map load: median 0.45 s, max 11.91 s (1481 loads; the memory is measured separately on sqlalchemy).
+F6's map load: median 0.45 s, max 11.91 s (1484 loads; the memory is measured separately on sqlalchemy).
 
 ## F6: in the default set, on two conditions
 
