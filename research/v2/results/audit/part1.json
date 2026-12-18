@@ -2756,13 +2756,13 @@
   "mismatches": [
    "B1b R proviso: pairs report 159 recount 270",
    "B1b R traditional: pairs report 25 recount 270",
-   "B1b R testmon: pairs report 24 recount 268",
+   "B1b R testmon: pairs report 25 recount 268",
    "B1b R testmon: vis report (1, 1) recount (4, 5)",
    "B1b R testmon: orig report (1, 1) recount (18, 27)",
-   "B1b R namerts: pairs report 24 recount 224",
+   "B1b R namerts: pairs report 25 recount 224",
    "B1b R namerts: vis report (4, 4) recount (17, 1073)",
    "B1b R namerts: orig report (4, 4) recount (17, 1073)",
-   "B1b R ekstap: pairs report 24 recount 270",
+   "B1b R ekstap: pairs report 25 recount 270",
    "B1b R ekstap: vis report (0, 0) recount (4, 6)",
    "B1b R ekstap: orig report (0, 0) recount (4, 6)",
    "B1b R run_all: pairs report 25 recount 270"
@@ -3180,17 +3180,16 @@
     "counted": 184
    },
    "testmon": {
-    "counted": 182,
-    "excluded: tool error": 2
-   },
-   "namerts": {
-    "counted": 142,
-    "excluded: tool did not run": 34,
-    "excluded: tool error": 8
-   },
-   "ekstap": {
     "counted": 183,
     "excluded: tool error": 1
+   },
+   "namerts": {
+    "counted": 143,
+    "excluded: tool did not run": 34,
+    "excluded: tool error": 7
+   },
+   "ekstap": {
+    "counted": 184
    },
    "tdad": {
     "counted": 159,
@@ -4407,6 +4406,24 @@
     "rows": 2,
     "used": "b1b/rows.w0.jsonl:128",
     "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-30 by limit: the base suite tim\u2026"
+   },
+   {
+    "id": "sympy__sympy-23117",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:134",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-17: ran through the disk freeze\u2026"
+   },
+   {
+    "id": "sympy__sympy-20428",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:143",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-17: ran through the disk freeze\u2026"
+   },
+   {
+    "id": "sympy__sympy-24152",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:100",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-17: ran through the disk freeze\u2026"
    }
   ],
   "report_mismatches": [],
