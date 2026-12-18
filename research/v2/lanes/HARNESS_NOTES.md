@@ -829,3 +829,9 @@ row); 0 stored entries anywhere carry the not-in-history reason.
 - The reports are regenerated again when the reruns land.
 
 Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux b3mcrest), eb0d9129 5039da5d (gate table), 37065913 7a6b5d98 (Track E), 6c836ec6 0b179af3 (freeze wording).
+
+## 2026-12-18 08:45Z exploratory X5-X9 (user: "exploratory, decided after the main results were seen")
+
+- PLAN.md section 6 (8c50bd3f) fixed every definition before any number; script stats_x59.py 2dd8b22c, then d3d20f2c (B1b cases with no reference failing test left out of X5/X6 as the plan says; Track C map paths relative to the work folder), 76caccf9 and 4f7a04fe (map-size cut for X8's file sizes at 120 MB, so the 2 GB unit is not killed; a syntax slip in 76caccf9 fixed in 4f7a04fe). Side slice 2 GB, started with MemAvailable >= 8 GB.
+- Numbers: results/stats/explore_x59.json; text: STATS.md between <!-- X5-X9 --> markers. Held-out reported like the rest; nothing chosen from it.
+- X8 is partial for B1 dask (30 of 100 pair-scenarios) and xarray (84 of 100): Track C's main-slice queue (overnight/v26c_extra.list) runs dask now, then xarray; recompute X8 when both are in. X8's file sizes are lower bounds where the map is over 120 MB (all sqlalchemy).
