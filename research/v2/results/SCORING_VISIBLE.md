@@ -1,6 +1,6 @@
 # Scoring: the original rule and the visible rule, every tool
 
-Written 2026-12-17 06:05Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
+Written 2026-12-18 07:41Z by `research/v2/visible.py write`. Re-score only: nothing is rerun and no stored row is replaced; the visible rule's result is stored beside the original (`missed_visible` on each tool's entry, `visible_rule` on each scenario).
 
 **(a) Original rule** (`rts.missed`): a failing test file (a file that fails to import or collect in the changed state) is caught when the tool's scored set, cut to the universe, holds a test of that file.
 
@@ -81,7 +81,7 @@ Each cell: breaking pairs with a missed failure / failing tests missed. Rows are
 | dask | ValueRTS (the row's version) | 8 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | traditional | 8 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | testmon | 8 | 0 / 0 | 0 / 0 | 0 / 0 |
-| dask | NameRTS | 7 | 0 / 0 | 0 / 0 | 0 / 0 |
+| dask | NameRTS | 8 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | EkstaP | 8 | 0 / 0 | 0 / 0 | 0 / 0 |
 | dask | TDAD | 8 | 6 / 27 | 6 / 27 | 6 / 27 |
 | sqlalchemy | ValueRTS (the row's version) | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -99,7 +99,7 @@ Total, B1 scenario S:
 | ValueRTS v2.3.2 (whole-file re-score) | 28 | 0 / 0 | 0 / 0 | 0 / 0 |
 | traditional | 116 | 0 / 0 | 0 / 0 | 0 / 0 |
 | testmon | 116 | 23 / 49 | 12 / 12 | 8 / 8 |
-| NameRTS | 115 | 21 / 50 | 21 / 50 | 18 / 47 |
+| NameRTS | 116 | 21 / 50 | 21 / 50 | 18 / 47 |
 | EkstaP | 116 | 7 / 8 | 7 / 8 | 7 / 8 |
 | TDAD | 99 | 82 / 1095 | 82 / 1095 | 81 / 1091 |
 
@@ -359,22 +359,22 @@ Total, B1 redo scenario F:
 | pytest-dev__pytest | testmon | 6 | 1 / 1 | 1 / 1 | 1 / 1 |
 | pytest-dev__pytest | EkstaP | 7 | 3 / 5 | 3 / 5 | 3 / 5 |
 | pytest-dev__pytest | TDAD | 7 | 5 / 22 | 5 / 22 | 5 / 22 |
-| sympy__sympy | ValueRTS (the row's version) | 12 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sympy__sympy | traditional | 12 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sympy__sympy | testmon | 11 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sympy__sympy | NameRTS | 11 | 0 / 0 | 0 / 0 | 0 / 0 |
-| sympy__sympy | EkstaP | 11 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sympy__sympy | ValueRTS (the row's version) | 25 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sympy__sympy | traditional | 25 | 0 / 0 | 0 / 0 | 0 / 0 |
+| sympy__sympy | testmon | 24 | 1 / 1 | 1 / 1 | 1 / 1 |
+| sympy__sympy | NameRTS | 24 | 4 / 4 | 4 / 4 | 4 / 4 |
+| sympy__sympy | EkstaP | 24 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 Total, B1b scenario R:
 
 | Tool | Breaking pairs | (a) original | (b) visible | (c) visible, order-dependent excluded |
 |---|---|---|---|---|
-| ValueRTS (the row's version) | 162 | 0 / 0 | 0 / 0 | 0 / 0 |
+| ValueRTS (the row's version) | 175 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ValueRTS v2.3.2 (whole-file re-score) | 16 | 0 / 0 | 0 / 0 | 0 / 0 |
-| traditional | 162 | 0 / 0 | 0 / 0 | 0 / 0 |
-| testmon | 160 | 8 / 11 | 2 / 2 | 2 / 2 |
-| NameRTS | 121 | 7 / 13 | 7 / 13 | 7 / 13 |
-| EkstaP | 161 | 4 / 6 | 4 / 6 | 4 / 6 |
+| traditional | 175 | 0 / 0 | 0 / 0 | 0 / 0 |
+| testmon | 173 | 9 / 12 | 3 / 3 | 3 / 3 |
+| NameRTS | 134 | 11 / 17 | 11 / 17 | 11 / 17 |
+| EkstaP | 174 | 4 / 6 | 4 / 6 | 4 / 6 |
 | TDAD | 150 | 100 / 274 | 100 / 274 | 100 / 274 |
 
 ## B1b redo
