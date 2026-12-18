@@ -16,29 +16,27 @@ Read-only, from the existing rows; no tool or test was run for this file. Script
 
 As results/b1b/report.md counts them (the stored rows, inclusion rule, scenario R).
 
-All instances counted: 175. Common sets: 6 tools: **110**; 5 tools (without NameRTS): **149**; 4 tools (without NameRTS and TDAD): **172**.
+All instances counted: 175. Common sets: 6 tools: **110**; 5 tools (without NameRTS): **149**; 4 tools (without NameRTS and TDAD): **174**.
 
-| Tool | 6 tools (110) | 5 tools (without NameRTS) (149) | 4 tools (without NameRTS and TDAD) (172) | Every instance the tool ran on |
+| Tool | 6 tools (110) | 5 tools (without NameRTS) (149) | 4 tools (without NameRTS and TDAD) (174) | Every instance the tool ran on |
 |---|---|---|---|---|
 | ValueRTS | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 of 175 (0.0%) |
 | traditional | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 of 175 (0.0%) |
-| testmon | 0 (0.0%) | 2 (1.3%) | 3 (1.7%) | 3 of 173 (1.7%) |
-| NameRTS | 7 (6.4%) | – | – | 11 of 134 (8.2%) |
-| EkstaP | 0 (0.0%) | 4 (2.7%) | 4 (2.3%) | 4 of 174 (2.3%) |
+| testmon | 0 (0.0%) | 2 (1.3%) | 3 (1.7%) | 3 of 174 (1.7%) |
+| NameRTS | 7 (6.4%) | – | – | 11 of 135 (8.1%) |
+| EkstaP | 0 (0.0%) | 4 (2.7%) | 4 (2.3%) | 4 of 175 (2.3%) |
 | TDAD | 76 (69.1%) | 99 (66.4%) | – | 100 of 150 (66.7%) |
 
 ValueRTS's result: the v2.5.1 redo: 150 (pylint 19, pytest 7, seaborn 9, sphinx 80, xarray 35); the row's own v2.5.1 entry: 25 (sympy 25).
 
 ### Instances a tool did not run on (by repository and reason)
 
-**testmon**: did not run on 2 of 175 instances.
+**testmon**: did not run on 1 of 175 instances.
 
 - pytest, 1: not installed  
   `pytest-11125`
-- sympy, 1: TimeoutExpired(['/home/thnam/proviso-work/v2/swe/envs/sympy__sympy__1.8/bin/python', '-m', 'pytest', '--testmon', '-p', 'no:randomly', '--tb=no', '-q', '--continue-on-...  
-  `sympy-20428`
 
-**NameRTS**: did not run on 41 of 175 instances.
+**NameRTS**: did not run on 40 of 175 instances.
 
 - pylint, 6: its pytest run was interrupted at collection  
   `pylint-5136`, `pylint-5175`, `pylint-5201`, `pylint-5231`, `pylint-8898`, `pylint-8929`
@@ -48,15 +46,8 @@ ValueRTS's result: the v2.5.1 redo: 150 (pylint 19, pytest 7, seaborn 9, sphinx 
   `pytest-11125`, `pytest-11143`, `pytest-11148`, `pytest-11160`, `pytest-11178`, `pytest-11217`, `pytest-8428`
 - sphinx, 21: its pytest run was interrupted at collection  
   `sphinx-8593`, `sphinx-8595`, `sphinx-8599`, `sphinx-8620`, `sphinx-8621`, `sphinx-8627`, `sphinx-8633`, `sphinx-8658`, `sphinx-8674`, `sphinx-8679`, `sphinx-8684`, `sphinx-8697`, `sphinx-8707`, `sphinx-8719`, `sphinx-8721`, `sphinx-8729`, `sphinx-8731`, `sphinx-8801`, `sphinx-9547`, `sphinx-9591`, `sphinx-9602`
-- sympy, 1: TimeoutExpired(['/home/thnam/proviso-work/v2/swe/envs/sympy__sympy__1.11/bin/python', '/home/thnam/devmap-v251-b1b/research/v2/namerts_driver.py', 'init', '/home/thnam...  
-  `sympy-23117`
 - xarray, 3: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)  
   `xarray-6721`, `xarray-6804`, `xarray-7089`
-
-**EkstaP**: did not run on 1 of 175 instances.
-
-- sympy, 1: TimeoutExpired(['/home/thnam/proviso-work/v2/swe/envs/sympy__sympy__1.12/bin/python', '/home/thnam/devmap-v251-b1b/research/v2/ekstap_driver.py', 'init', '/home/thnam/...  
-  `sympy-24152`
 
 **TDAD**: did not run on 25 of 175 instances.
 
