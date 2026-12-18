@@ -1860,3 +1860,71 @@ mismatch is an error "testmon not valid: package list differs from its database"
   paper".**
 - ValueRTS v2.5.1, all 295 entries (results/audit/regen_v251.json), on the side slice after the fix-round queues; the
   57 whose map must be recorded again are marked separately (a fresh run, not a replay).
+
+## Decisions, 2026-12-18: the pylint figure, B3 map commits, near-threshold rows
+
+### Pylint figure: corrected as a re-score only
+
+- **Cause.** The B1 pylint v2.5.1 redo rows took their map from the v2.5 redo (recorded in `trees/vo-v2.5`). The
+  redo's rename covered only its own trees, so tests whose ids hold a tree path (`test_crash[...]`,
+  `test_update_of_functional_output[...]`, `test_stdin[...]`) were counted as missing from the map and as selected.
+- **Symmetry check** (`treepath_tools.py`, `audit/treepath_tools.md`):
+  - ValueRTS and traditional are affected: both select from that map.
+  - testmon is not: its redo ids (`vo-v2.5.1`) are renamed before the cut, and the 50 plain-run databases name the
+    universe's tree.
+  - NameRTS, EkstaP and TDAD select no tree-path id.
+  - B1b and B3 pylint rows: no mismatched entry is counted.
+- **Re-score** (`pylint_rescore.py`):
+  - Run in the regen root (src proviso-v2.5.1) with the wider rename (every `<work>/<project>/trees/vo*` path to the
+    plain run's tree).
+  - ValueRTS's selection is read from the stored selections file; nothing is selected again. Each pair uses its own
+    stored map.
+  - Check (`audit/pylint_rescore.json`): 50 rows, 200 entries, 122 changed (78 ValueRTS, 44 traditional), 0 stops.
+    Missed and visible misses are equal on every entry. Every difference equals the tree-path tests now found in the
+    map, apart from those in a test file the scenario edits, which are selected under both scorings.
+- **Rows.** 39 rows moved to `b1/pylint/valuerts-v2.5.1/superseded.jsonl` (kept). The re-scored rows are the counted
+  ones in `rows.jsonl`, marked `rescored_20261218`.
+- **Before → after** (`audit/pylint_rescore_ba.md`, per scenario entry, share of test time):
+
+| Set | Tool | Mean | Median | With a visible miss |
+|---|---|---|---|---|
+| B1 pylint (100) | ValueRTS | 41.829 → 41.349 | 32.525 → 31.945 | 0 → 0 |
+| B1 pylint (100) | traditional | 66.364 → 66.054 | 100 → 100 | 0 → 0 |
+| All B1 v2.5.1 (1,216) | ValueRTS | 35.767 → 35.728 | 18.225 → 18.225 | 3 → 3 |
+| All B1 v2.5.1 (1,216) | traditional | 74.688 → 74.662 | 100 → 100 | 0 → 0 |
+
+- **Reports.** The re-score's effect on each report is in `audit/rescore_reports_effect.txt`.
+  - Changed by it: `b1/VALUERTS_V25.md` (pylint S and F rows), `stats/STATS.md` and `stats.json`, and
+    `b1/IMPORT_TIME_SPLIT.md` and its json.
+  - Not changed by it: COMMON_SET, SCORING_VISIBLE, ABLATION_V251, `audit/part1.json`.
+  - **Not regenerated yet.** Regenerating them also brings in data written after they were last written: B1b sympy's
+    24 rows (including the 3 disk-freeze rows pending their rerun), NameRTS pylint figures, and a B1b
+    ValueRTS-vs-NameRTS Holm p of 0.0303 (was 0.1172). That waits for the user.
+
+### Maps recorded at another commit
+
+- **B3** (`audit/b3_mapcommit.md`): 13 instances, 31 rows (23 counted). Each pair of commits has the same parent and
+  differs only in `.dc-engine/` cache files, so none is excluded.
+- **Track C's 6 sample rows at the map's own commit:**
+  - 22456 and 22714 are identical to the stored v2.5.1 selection.
+  - 21379 (1 stored-only test), 22402 (1 stored-only, 4 new-only) and 24562 (1 stored-only, 8 new-only) still differ,
+    with visible misses equal. 24661 is still running.
+  - **Stopped for the user** (their rule). The all-31 phase was not started.
+  - Likely cause: the instance maps were recorded again on 12-14/15, so the map now on disk is not the one these rows
+    were selected with.
+- **B1, B1b, held-out** (`audit/mapcommit_scan.md`):
+  - B1 (608 rows) and held-out (300): each map is at the pair's parent.
+  - B1b (294): each map is at the instance's own "fixed version with its tests" commit, and older than its row.
+  - 0 stored entries carry the not-in-history reason.
+- **Refusal.** Track E (`v26_rerun.py`) and the regeneration runner mark an entry whose map's commit is "not in the
+  current history" as not valid; it is not counted as a full-suite selection. The Part 2 runner gets the same refusal
+  when it is written.
+
+### Near-threshold figures (the 90% shortcut, ValueRTS v2.5.1; `audit/share_scan.md`, `audit/share_check.json`)
+
+- 1,599 rows; the figure computed for 1,533; 45 within 2 points of 90% (17 below, 28 at or above):
+  - B1 24: datasette 10, pylint 8, xarray 4, seaborn 2.
+  - B1b 10: pylint 5, sphinx 3, seaborn 1, xarray 1.
+  - B3 11: sphinx 5, xarray 3, sympy 2, pylint 1.
+- The recomputed figure agrees with the stored entry on every row except B1b pylint-4492 (explained, closed).
+- Gaps, filled when the main slice is free: B1 sqlalchemy (stopped at the 2 GB cap) and B1b sympy (6 of 24).
