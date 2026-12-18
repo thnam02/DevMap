@@ -44,6 +44,17 @@ missed_visible verdict differs) stops the run (exit 3, "REGEN STOP") and nothing
   next SRC ENV        prints the next pending pair as "kind project row-id" (same filters), or nothing
   REGEN_SKIP          a file of row ids (one per line) to leave out: pairs killed at the side cap, deferred to the
                       main slice (user, 2026-12-17: a kill at the cap is not a disagreement)
+
+(user, 2026-12-18) The stored redo's tree paths: a test id that holds a tree path (pylint's test_crash[...]) names
+the tree its map was recorded in. The redo renames its own trees' paths to the plain run's tree (_retree); a replay of
+a stored map (map_from) recorded in the stored redo's tree (trees/vo-v2.5.1, ...) also holds that tree's path, which
+the replay's own rename does not cover, so those tests fell out of the cut to the universe and came back as "tests the
+map lacks" (B1b pylint-4175 R: 63 against 54). Every run now also renames <work>/<project>/trees/vo* paths to the plain
+run's tree, as _retree does for the redo's own trees. Nothing else in the selection or the scoring changes.
+  REGEN_RESCORE=1     `run`/`next` re-score instead: the targets with a row in regen_rows.jsonl (agrees or
+                      DISAGREES, ValueRTS), each replayed with ValueRTS's selection taken from that target's
+                      regenerated selections file (no selection is made again; times 0, marked), the scoring as above;
+                      rows to results/audit/regen_rescore.jsonl; a disagreement is listed, the run goes on.
 """
 from __future__ import annotations
 
@@ -70,6 +81,9 @@ SRC_OF = {"6de5486a11ba": "v2.5.1", "a36ffe0eb513": "v2.3.2"}
 TESTMON_CUTOFF = "2026-11-28"
 DROP_HTTP = ("httpx", "httpcore")
 REPRO = ("selected", "files", "missed")
+RESCORE = os.environ.get("REGEN_RESCORE") == "1"
+if RESCORE:
+    ROWS_FIRST, ROWS = ROWS, os.path.join(AUD, "regen_rescore.jsonl")
 
 
 def now():
@@ -225,6 +239,7 @@ def _swe_copy(py):
 
 # ------------------------------------------------------------------------------------------------------------- run
 FULL_ERR, LAST_CHK = {}, [None]
+LAST_RT, CUR = [None], {"dir": None, "which": None, "used": []}
 
 
 def _hooks(env):
@@ -264,6 +279,48 @@ def _hooks(env):
             raise
     VO._merge, VO._scenario, PL.testmon_select, PL.namerts = merge, scenario, tm, nr
     b1.PL.testmon_select, b1.PL.namerts = tm, nr
+    # (user, 2026-12-18) the stored redo's tree paths renamed too (see the module's docstring)
+    import re
+    r0 = VO._retree
+    vo_rx = re.compile(re.escape(os.path.abspath(PL.BASE_WORK)) + r"/[^/\s\[\]]+/trees/vo[^/\s\[\]]*")
+
+    def retree(universe, redo_trees=()):
+        rt = r0(universe, redo_trees)
+        if rt is None:
+            LAST_RT[0] = None
+            return None
+        up = {m.group(0) for n in universe for m in VO.WTREE_RE.finditer(n)}.pop()
+
+        def rt2(n):
+            n = rt(n)
+            return vo_rx.sub(up, n) if "/trees/vo" in n else n
+        LAST_RT[0] = rt2
+        return rt2
+    VO._retree = retree
+    if RESCORE:   # ValueRTS's selection from the target's regenerated selections file, not made again
+        p0 = b1._proviso
+        s1 = VO._scenario
+
+        def scenario_rs(*a, **k):
+            CUR["which"] = k.get("which", a[-1] if a else None)
+            return s1(*a, **k)
+
+        def proviso(tree, cov, universe, off=None):
+            if off:
+                return p0(tree, cov, universe, off)
+            f = os.path.join(PL.BASE_WORK, CUR["dir"], f"{CUR['which']}_selections.json")
+            raw = (jl(f) or {}).get("proviso", "missing")
+            if raw == "missing":
+                raise RuntimeError(f"re-score: no regenerated ValueRTS selection in {f}")
+            CUR["used"].append(os.path.relpath(f, PL.BASE_WORK))
+            if raw is None:
+                b1._LAST_RAW[0] = None
+                return None, {"reason": "re-scored: the full suite"}, 0.0, 0.0
+            rt = LAST_RT[0] or (lambda n: n)
+            raw = sorted({rt(n) for n in raw})
+            b1._LAST_RAW[0] = raw
+            return PL.within(raw, universe), {"reason": None, "rescored_from": os.path.relpath(f, PL.BASE_WORK)}, 0.0, 0.0
+        VO._scenario, b1._proviso = scenario_rs, proviso
     if "REGEN_RUN_TOOLS" in os.environ:   # (user, 2026-12-18) stage 1: the other tools are not run
         allow = {x for x in os.environ["REGEN_RUN_TOOLS"].split(",") if x}
         ta0 = b1.tools_available
@@ -370,6 +427,32 @@ def _pending(src, env):
     return jobs
 
 
+RS_DIR = {}
+
+
+def _pending_rescore(src, env):
+    """REGEN_RESCORE: the ValueRTS targets with a row (agrees or DISAGREES) in regen_rows.jsonl, latest row each, not
+    yet in regen_rescore.jsonl; each pair's regenerated selections folder in RS_DIR."""
+    last = {}
+    for r in (json.loads(l) for l in open(ROWS_FIRST) if l.strip()):
+        t = r["target"]
+        last[(t["bench"], t["project"], t["id"], t["scenario"], t["tool"])] = r
+    want = {k: r for k, r in last.items() if k[4] == "proviso" and r.get("result") in ("agrees", "DISAGREES")
+            and (r.get("selections") or {}).get("file")}
+    done = _done()
+    f_ids = [x for x in os.environ.get("REGEN_IDS", "").split(",") if x]
+    jobs = collections.OrderedDict()
+    for t in jl(PLAN)["targets"]:
+        k = tkey(t)
+        if k not in want or k in done or t["src"] != src or t["env"] != env:
+            continue
+        if f_ids and not any(t["full_id"].startswith(i) for i in f_ids):
+            continue
+        RS_DIR[t["full_id"]] = os.path.dirname(want[k]["selections"]["file"])
+        jobs.setdefault((t["kind"], t["project"], t["full_id"], t["map_from"]), []).append(t)
+    return jobs
+
+
 def run(src, env, n=None):
     want = {"v2.5.1": "6de5486a", "v2.3.2": "a36ffe0e"}[src]
     import b1
@@ -384,8 +467,8 @@ def run(src, env, n=None):
         sys.exit(f"run v2.3.2: this checkout's src is {head}, not {want}")
     if env == "b1-nohttpx" and os.path.realpath(sys.prefix) != os.path.realpath(os.path.join(ENVS, "venv-nohttpx")):
         sys.exit("run b1-nohttpx: start it with the copy's python ($W/regen-envs/venv-nohttpx/bin/python)")
-    jobs = _pending(src, env)
-    print(now(), "regen pending", len(jobs), "pairs", sum(len(v) for v in jobs.values()), "targets", flush=True)
+    jobs = _pending_rescore(src, env) if RESCORE else _pending(src, env)
+    print(now(), "regen re-score" if RESCORE else "regen", "pending", len(jobs), "pairs", sum(len(v) for v in jobs.values()), "targets", flush=True)
     state = _hooks(env)
     tagb = f"regen-{src}-{env}"
     stop = False
@@ -396,6 +479,7 @@ def run(src, env, n=None):
         tag = f"{tagb}-{'map' if map_from else 'fresh'}{os.environ.get('REGEN_TAG_SUFFIX', '')}"
         print(now(), "regen", kind, project, rid[:12], [f"{t['scenario']} {t['tool']}" for t in ts], flush=True)
         err = None
+        CUR.update({"dir": RS_DIR.get(rid), "which": None, "used": []})
         try:
             if kind == "b1":
                 VO.redo_b1(project, tag, ids=[rid], map_from=map_from)
@@ -427,12 +511,14 @@ def run(src, env, n=None):
             rec = {"target": {k: t.get(k) for k in ("group", "bench", "project", "id", "scenario", "tool", "prior",
                                                     "stored_file", "map_from", "env", "src", "src_note", "note")},
                    **c, "redo_tag": tag, "secs": round(time.time() - t0, 1), "at": now(),
-                   "python": sys.executable, "proviso": b1.proviso_version()}
+                   "python": sys.executable, "proviso": b1.proviso_version(),
+                   **({"rescored_from": list(CUR["used"]), "retree": "stored redo trees (trees/vo*) renamed too"}
+                      if RESCORE else {"retree": "stored redo trees (trees/vo*) renamed too"})}
             with open(ROWS, "a") as fh:
                 fh.write(json.dumps(rec, default=str) + "\n")
             print("  ", t["scenario"], t["tool"], c["result"], (c.get("why") or c.get("differs") or c.get("verdict_differs") or "")
                   if c["result"] != "agrees" else "", flush=True)
-            if c["result"] == "DISAGREES":
+            if c["result"] == "DISAGREES" and not RESCORE:   # a re-score lists it and goes on
                 stop = True
         if stop:
             print("REGEN STOP: a regenerated entry disagrees with its stored verdict; nothing goes on until the user decides",
@@ -488,7 +574,7 @@ if __name__ == "__main__":
     elif a[:1] == ["run"] and len(a) >= 3:
         run(a[1], a[2], int(a[3]) if len(a) > 3 else None)
     elif a[:1] == ["next"] and len(a) >= 3:
-        for (kind, project, rid, _m) in _pending(a[1], a[2]):
+        for (kind, project, rid, _m) in (_pending_rescore if RESCORE else _pending)(a[1], a[2]):
             print(kind, project, rid)
             break
     elif a[:1] == ["report"]:
