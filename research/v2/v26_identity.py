@@ -45,16 +45,69 @@ def cold(tree):
     return gone
 
 
+_CAP = {}
+
+
+def _capture():
+    """(user, 2026-12-18) The early full-suite shortcut's figure, in every run (fired or not): the map's per-test times
+    (_DepView.tests[n]["time"]) of the tests that reach the edited functions (the changed functions less docstring-only
+    and formatting-only edits), over all tests' times, as impact._selection computes it. Taken from outside src: the
+    _DepView the call builds and _docstring_only_edits' input and output are kept, and the figure recomputed from them
+    with the same formula. Nothing in the selection changes."""
+    from dc_engine import impact as I
+    if getattr(I, "_v26id_wrapped", False):
+        return
+    D0, d0 = I._DepView, I._docstring_only_edits
+
+    class DepView(D0):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            _CAP["dep"] = self
+
+    def doc_only(root, funcs):
+        out = d0(root, funcs)
+        _CAP["funcs_in"], _CAP["doc_fmt"] = set(funcs), out
+        return out
+    I._DepView, I._docstring_only_edits, I._v26id_wrapped = DepView, doc_only, True
+
+
+def early_share():
+    from dc_engine import impact as I
+    dep, fin = _CAP.get("dep"), _CAP.get("funcs_in")
+    if dep is None or fin is None:
+        return {"computed": False, "why": "the call did not reach the shortcut's step (no edited functions or an "
+                                          "earlier return)"}
+    doc, fmt = _CAP.get("doc_fmt") or (set(), set())
+    funcs = set(fin) - set(doc) - set(fmt)
+    times = {n: (v.get("time") or 0) for n, v in dep.tests.items()}
+    total = sum(times.values())
+    reach = [n for n in times if funcs and dep.reaches(n, funcs, "funcs")]
+    reached = sum(times[n] for n in reach)
+    zero = sum(1 for v in times.values() if not v)
+    return {"computed": True, "threshold": I.EARLY_FULL_SHARE, "share": round(reached / total, 6) if total else None,
+            "share_pct": round(100 * reached / total, 3) if total else None, "fires": bool(
+                funcs and total > 0 and reached / total >= I.EARLY_FULL_SHARE),
+            "reached_s": round(reached, 4), "total_s": round(total, 4), "tests": len(times), "tests_reaching": len(reach),
+            "tests_with_no_time": zero, "edited_functions": len(funcs), "changed_functions_in": len(fin),
+            "doc_only": len(doc), "format_only": len(fmt), "edited": sorted(map(list, funcs))[:40]}
+
+
 def one_run(tree, cov, py, label, cold_first):
     from dc_engine import impact as I
     removed = cold(tree) if cold_first else []
+    if os.environ.get("V26ID_SHARE") == "1":
+        _capture()
+        _CAP.clear()
     with V.fixes(""):
         t = time.time()
         sel, why = I.selection(tree, cov, py)
         secs = round(time.time() - t, 2)
     w = {k: why[k] for k in WHY_KEYS if k in why}
-    return {"label": label, "cold": cold_first, "cache_files_removed": removed, "secs": secs,
-            "raw": None if sel is None else sorted(sel), "n_raw": None if sel is None else len(sel), "why": w}
+    out = {"label": label, "cold": cold_first, "cache_files_removed": removed, "secs": secs,
+           "raw": None if sel is None else sorted(sel), "n_raw": None if sel is None else len(sel), "why": w}
+    if os.environ.get("V26ID_SHARE") == "1":
+        out["early_share"] = early_share()
+    return out
 
 
 def explain_extra(cov, tests, why):
@@ -176,6 +229,10 @@ def summary(res):
           None if not isinstance(res.get("stored_raw"), list) else len(res["stored_raw"]),
           "track C off n", None if res.get("track_c_off_raw") is None else len(res["track_c_off_raw"]))
     for r in res["runs"]:
+        if r.get("early_share"):
+            e = r["early_share"]
+            print(" ", r["label"], "early share", e.get("share_pct"), "% fires", e.get("fires"), "reached",
+                  e.get("reached_s"), "of", e.get("total_s"), "s; edited functions", e.get("edited_functions"))
         print(" ", r["label"], "n", r["n_raw"], "= stored", r["equal_stored"], "= track C", r["equal_track_c"],
               "extra", (r["vs_stored"] or {}).get("extra", [])[:10], "missing", (r["vs_stored"] or {}).get("missing", [])[:10])
     print("  runs equal each other", res["runs_equal_each_other"], "why equal", res["why_equal_each_other"])
