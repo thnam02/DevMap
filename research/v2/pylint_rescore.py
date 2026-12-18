@@ -83,6 +83,19 @@ def run():
               sorted(set(RG.CUR["used"])), flush=True)
 
 
+def edited(r, sc):
+    """The test files scenario sc edits (as valuerts_only.redo_b1: S none; F the commit's changed .py test files)."""
+    if sc != "F":
+        return set()
+    import subprocess
+    import pipeline as PL
+    from dc_engine import impact as I
+    tree = os.path.join(PL.WORK, "trees", "b1-w0")
+    names = subprocess.run(["git", "-C", tree, "diff", "--name-only", r["parent"], r["id"]],
+                           capture_output=True, text=True, check=True).stdout.split()
+    return {f for f in names if I._is_test_path(f) and f.endswith(".py")}
+
+
 def check():
     W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
     st = stored()
@@ -112,7 +125,9 @@ def check():
                 diff = {k: [a.get(k), b.get(k)] for k in KEYS if a.get(k) != b.get(k)}
                 raw = sel_old.get(t)
                 raw_d = None if raw is None else {det(x) for x in raw}
-                over = sorted(x for x in gone if raw_d is not None and det(x) not in raw_d)
+                # a test in a test file the scenario edits is selected under both scorings (b1.score's edited files)
+                ed = edited(r, sc)
+                over = sorted(x for x in gone if raw_d is not None and det(x) not in raw_d and x.split("::")[0] not in ed)
                 rec = {"id": rid[:12], "sc": sc, "tool": t, "tree_path_found": len(gone), "over": len(over),
                        "stored": {k: a.get(k) for k in KEYS}, "rescored": {k: b.get(k) for k in KEYS}, "differs": diff}
                 bad = []
