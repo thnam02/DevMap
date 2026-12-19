@@ -401,3 +401,36 @@ Outside every Holm family; raw p-values only, no correction.
 - Mean saving per change = mean seconds saved (X7, scenario S, the same rows).
 - Changes needed to pay the recording back = median recording s / mean saving per change. "Never" when the mean saving is zero or negative.
 - Timing notes as in X1: rows timed on the side slice or beside other work are counted as provisional.
+
+## 7. Benchmark profile, B1 against held-out (user, 2026-12-19): exploratory, decided after the held-out results were seen
+
+Exploratory and descriptive: no test, no p value, no correction. Reporting only: nothing about the tool is chosen
+because of it (the tool is frozen at proviso-v2.6.0). Stored data only, side slice between Track F blocks. Script
+`research/v2/stats_profile.py`, committed after this section and before any number; output
+`results/stats/BENCH_PROFILE.md` and `results/stats/bench_profile.json`.
+
+**Pairs.** As section 2 (`stats_ab.load`, v2.5.1 rows): every B1 pair (12 projects, scenario S) and every held-out pair
+(6 projects, scenario S). Every item is given per project and per benchmark (B1, held-out); shares are of the pairs of
+that project or benchmark.
+
+1. **Full-suite time and tests.** Per pair, the plain run's `universe_s` and `universe` (a redo row: the stored row's,
+   as X7). Median over the pairs of the project, and over all pairs of the benchmark.
+2. **Source and breaking pairs.** A pair *changes a package source file* when the diff parent..commit (`git diff
+   --name-only --no-renames`) has a path for which `import_split.in_pkg(path, pkg)` holds (under the package, `.py`, not
+   a test path) and whose text differs. A pair is *breaking* when scenario S has a confirmed failing test
+   (`stats_ab`'s `breaking`). Counts and shares.
+3. **Import-time split of the breaking pairs.** The existing rule unchanged (`results/b1/IMPORT_TIME_RULE.md` f2fa346,
+   `import_split.classify`; section 5): import-time only, both, function body only; the other classes (docstring or
+   formatting only, no package source file, undecided) are counted beside. B1 changes as `import_split.b1_changes`;
+   held-out the same way on its project clone (`heldout_b1.register`, the project's package).
+4. **The same split over all pairs**, so the base rate of import-time changes is visible.
+5. **Release merges and version changes.** Release-merge pairs as `stats_ab.release_merge` (PLAN 4, 3.4). A pair
+   *changes a tracked `__version__`* when `git diff -U0 parent commit` (tracked files only) adds or removes a line
+   matching `^\s*__version__\s*(:[^=]*)?=`.
+6. **How much the tools disagree with ValueRTS.** For each of testmon, NameRTS, EkstaP, the traditional rule and TDAD:
+   the pairs where both the tool and ValueRTS have a share of test time (`stats_ab.value`, scenario S) and the two
+   differ by more than 10 points (|tool − ValueRTS| > 0.10), as a count and a share of those pairs. Reference ValueRTS
+   v2.5.1 (the stored rows, as section 2); beside it, the same against ValueRTS v2.6.0 default (Track E's
+   `rerun-v2.6.0` rows) on the pairs that have them.
+
+**Summary.** Five lines on how held-out differs from B1, from these tables only.
