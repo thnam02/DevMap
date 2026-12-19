@@ -973,3 +973,37 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
   ~/proviso-logs/nightwatch.alerts, the file the night watch reads (fixed 11481570, 11c8e5e0, 1d0cdf97). Only the
   smoke lines of 17:28-17:49Z went there; no other job's alert. Waiting lanes restarted on the new files with nothing in
   flight (regen2a, regendef, part2; p2smoke as ~/proviso-logs/bin/part2_smoke_b1b_b3.sh, B1b and B3 only).
+
+## 2026-12-19 04:35Z: Track F after Track E's check, by class (user, 2026-12-19)
+
+- User's decision: Track F starts when Track E ends without holding for the check rows, provided every differing row
+  is (a) identical after the tree-path rename, (b) identical selection with another field differing, or (c) a
+  selection differing by at most 1% of the universe with the same verdict under both rules. A row outside these, or
+  any changed verdict, holds Track F and goes to the user.
+- v26_report.py (2e0776e9) classifies every differing check row (re-recorded B3 maps included) and lists it in
+  V26_RESULTS.md; `v26_report.py classes` exits 5 when a row is outside (a)-(c) or a verdict changed. It also gives
+  complete counts under both rules. Copied into ~/devmap-v26/research/v2, where after_tag.sh runs it.
+- lanes/trackf_gate.sh (d94f1347, tmux trackfgate, started 04:15Z): holds main_rerun.lock from its start, so nothing
+  takes the main slice between after_tag.sh's exit and Track F; puts main.window back within a second when
+  after_tag.sh removes it on the held-check path; runs `classes`; then Track F as after_tag.sh's part b (copied
+  unchanged), loops continued, main.window removed, after_tag.done made. Any other after_tag.sh failure is left
+  for the user. Tested on a simulated after_tag.sh (window absent 0.55 s, lock held throughout).
+- At 04:20Z: 34 differing rows (a 22: B1 pylint; b 10; c 2: B3 sphinx-11445 enginelabs 1 of 1851, sympy-21379
+  amazon-q 1 of 9848 (re-recorded map)); no verdict changed.
+
+## 2026-12-19 04:40Z: user's item 2 (stored data only, side slice)
+
+- v26_switch_one.py (43dacd1b): one row's selection per switch alone in Track E's test mode (rows to a throwaway
+  folder, Track E's scratch tree of the repository, no SWE environment changed). B3 pylint-4492 sweagent
+  claude-3.5-sonnet (not in Track C's sample): off/F3/F5/F6 select 1240, F1 alone and the default set 1077; F1
+  removes one import-state key (5 -> 4) and 163 tests in 16 files; session-level collection failure, so the visible
+  rule shows it in any selection and the original rule counts the 163 tests left out. Reported to the user; nothing
+  else done with it.
+- sphinx-11445 enginelabs: the stored v2.5.1 selection had tests/test_ext_intersphinx.py::test_inspect_main_url,
+  every rerun since (Track E's check, and off/F1/F3/F5/F6/default now) does not. Its map entry's only link to the
+  change is a read of tests/test-server.lock (written by sphinx's test HTTP server, not in git): most likely the file
+  was in the tree when v2.5.1 selected. sympy-20801: base_outcomes.json was re-recorded on 12-14 17:07Z (B3 sympy
+  reruns); the three rows scored on 12-09 kept the old durations (1526.33 s), Track E reads the new (1422.42 s).
+- v26_heldout_shares.py (35307f51) -> results/v26/HELDOUT_SHARES.md (ae462dc2). Reporting only.
+- C: question: ~/proviso-logs/bin/vhdx_log.sh (tmux vhdxlog, read only) logs the virtual disk size, ext4 used and C:
+  free every 15 min to ~/proviso-logs/vhdx.log.
