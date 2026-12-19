@@ -15,3 +15,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-19T19:08Z trace and simulation scripts committed (trace10.py f0a59334, sim10.py 54efcf77, lane 60e98fa0); not run: they wait in the night queue behind Track F, the make-up block and the paper checks; a smoke test on one row comes first
 - 2026-12-19T19:15Z resume (uptime 320558s; last trackf.log line 2026-12-19T18:51:05Z; a block open then is discarded and redone by the gate); gate3 handover hold removed
 - 2026-12-19T19:15Z correction: the 19:15Z 'resume' line was not a restart (uptime 3.7 days); nw_resume.sh had removed gate3's handover hold while seaborn's block ran; hold set again at 19:17Z before the boundary, script fixed
+- 2026-12-19T19:54Z hb_job.sh fixed: heartbeat.sh rewrites HEARTBEAT.txt every 30 min and erased the job line; the job line is now added right after each rewrite and pushed
