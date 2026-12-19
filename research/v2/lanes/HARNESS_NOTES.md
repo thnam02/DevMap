@@ -1007,3 +1007,17 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
 - v26_heldout_shares.py (35307f51) -> results/v26/HELDOUT_SHARES.md (ae462dc2). Reporting only.
 - C: question: ~/proviso-logs/bin/vhdx_log.sh (tmux vhdxlog, read only) logs the virtual disk size, ext4 used and C:
   free every 15 min to ~/proviso-logs/vhdx.log.
+
+## 2026-12-19 05:00Z: follow-ups (user, 2026-12-19)
+
+- pylint-4492 and F1 (v26_why_one.py fef91c68, throwaway folder): the key F1 removes is `pylint.config:PYLINTRC`
+  (`find_pylintrc()` at import). Base export without top-level files (F1 off): PYLINTRC = None; working tree:
+  <tree>/pylintrc; with F1 the export has pylintrc too and the two differ only by location. An artefact of the base
+  copy, as the user expected.
+- v26_fewer.py (226b6d62) -> results/v26/FEWER_THAN_OFF.md (a06d258a): 35 Track E scenario rows select fewer under
+  v2.6.0 than off (B1 none; held-out s3transfer 1; B1b xarray 1, pylint 19; B3 pylint 14); one removes failing tests,
+  pylint-4492 (whole-session failure). To be rerun when B3 sympy and B1b sympy rows are in.
+- HELDOUT_SHARES.md (1ded1170) with the other tools; V26_ROUND.md 67451a4c: held-out release-merge cost through F3,
+  nothing changed (frozen; held-out not used for choices).
+- Regeneration stage 2: if the 12 GB projection does not hold once vhdx.log shows how the virtual disk grows, propose a
+  reduced stage 2 (random sample, seed 20261217, ids committed first, sized to fit) to the user instead of waiting.
