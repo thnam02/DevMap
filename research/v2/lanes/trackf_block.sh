@@ -12,6 +12,13 @@ PY=$HOME/proviso-work/venv-v26/bin/python
 [ $# -ge 1 ] || { echo "usage: trackf_block.sh PROJECT [PROJECT ...]"; exit 2; }
 say() { echo "$(date -u +%FT%TZ) trackf: $*" | tee -a $LOG >> $O; }
 [ -f $OV/trackf.go ] || { say "not started: no go file ($OV/trackf.go)"; exit 3; }
+# (user, 2026-12-19) a hold between projects: while overnight/trackf.hold exists, wait before the block starts
+# (never inside a block); the gate calls this script afresh for every project.
+if [ -e $OV/trackf.hold ]; then
+  say "held before block: $* ($(cat $OV/trackf.hold))"
+  while [ -e $OV/trackf.hold ]; do sleep 15; done
+  say "hold lifted: $*"
+fi
 exec 8>>$OV/main_rerun.lock
 say "waiting for main_rerun.lock: $*"
 flock 8
