@@ -1021,3 +1021,17 @@ Commits: 84222dab 1b8cb23a d8874a62 (the other 25 rows, run from 07:30Z in tmux 
   nothing changed (frozen; held-out not used for choices).
 - Regeneration stage 2: if the 12 GB projection does not hold once vhdx.log shows how the virtual disk grows, propose a
   reduced stage 2 (random sample, seed 20261217, ids committed first, sized to fit) to the user instead of waiting.
+
+## 2026-12-19 06:00Z: fewer-than-off rows, one selection per switch (user, 2026-12-19)
+
+lanes/fewer_switch.sh (78eeb9a4), v26_switch_one.py (024eea3b), throwaway copies in ~/proviso-work/v2/tri/fewer-switch/,
+side slice. Pylint rows drawn with random.Random(20261217).sample(sorted 19 rows without a Track C record, 3).
+- held-out s3transfer e4c1f404a22e F: **F5** removes 2 (tests/unit/test_tasks.py::TestTask::test_repr, ::test_transfer_id).
+  Changed import-time names s3transfer.futures:get_context and s3transfer.tasks:start_as_current_context are imported from
+  botocore.context; the test file imports botocore's get_context itself, which matched the package's name without F5.
+- B1b pydata__xarray-5731 R: **F5** removes 14, all in xarray/tests/test_computation.py. Changed names
+  xarray.core.parallel/pycompat:is_dask_collection come from dask; the test file does `from dask import is_dask_collection`.
+- B1b pylint-5730 R (297 removed), B3 pylint-4492::test/20240728_sweagent_gpt4o A (165), B3
+  pylint-4970::verified/20240820_honeycomb A (205): **F1** alone in each; the one import-state key F1 drops is
+  pylint.config:PYLINTRC, as pylint-4492's first case.
+None of the five shows another switch or another key; no failing test is removed in any of them.
