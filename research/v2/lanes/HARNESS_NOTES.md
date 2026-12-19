@@ -1048,3 +1048,15 @@ at the end) and the walk moves on. A side-slice suite time within 30% of 600 s (
 slice", not rejected. At most rank 150; stop at the first two that pass. Clones single-branch, blobs on demand (no depth
 limit: the 50 qualifying commits need the first-parent history before the fixed date); a rejected candidate's clone and
 environments removed at once; the walk stops if C: falls under 15 GB. Nothing runs on any candidate beyond the probe.
+
+## 2026-12-19 10:40Z: side jobs before a Track F block (user, 2026-12-19)
+
+- 10:04Z: the gate paused miss_causes_run.sh and nrlog_sweep.sh itself and started Track F (block dask, 10:04:57Z).
+  mc-b1b-251 had ended on its own (it wrote MISS_CAUSES.md); nothing was stopped by hand, the gate did not give up, and
+  no restart of Track F was needed. The user's go to stop the idle mc-b1b-251 was therefore not used.
+- The second held-out probe (heldout2-probe) is stopped until Track F ends (its idle unit counts as another unit for
+  trackf.py's settle); agreed by the user. Restart after after_tag.done.
+- **Standing rule (user, 2026-12-19):** before a Track F block, a side loop may be paused and a side unit stopped when it
+  is idle and holds no case in progress; both are resumed when Track F ends. A unit with a case in progress is never
+  stopped: wait for it or ask the user. If the gate gives up and removes main.window, Track F is restarted through the
+  gate with the same checks (every differing Track E row in class a, b or c, no changed verdict), recorded here.
