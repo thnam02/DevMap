@@ -302,6 +302,7 @@ def write():
          "under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); "
          "testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS one process). One cause per case: the cause holding "
          "most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.", "",
+         "**As far as the stored diagnoses go** (written before Part 1's fair variant; nothing new was diagnosed).", "",
          "Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/testmon_why.json, "
          "b3/miss_diagnosis_b3.json, the MISS_CAUSES records, MISS_DIAGNOSIS_B1.md), by PLAN.md 8's mapping. Stored "
          "diagnoses of ValueRTS on B3 describe an earlier version's misses; they are applied to v2.6.0's case only "
