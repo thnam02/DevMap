@@ -1,0 +1,10 @@
+# Night watch, 2026-12-19/20
+
+The user's rules (2026-12-19, about 19:10Z, until about 03:00Z): Track F and the queue behind it go on without the user;
+a problem takes the agreed default, written here, one line per decision with the time (UTC), and the work continues.
+Stops only for: a change under src; changing an environment a job uses (or one for a single tool other than by a copy);
+anything on Windows, a WSL shutdown or disk compaction; money or credentials; deleting result files or rewriting history.
+Queue: 1 Track F to the end; 2 the testmon make-up block (pygments, sqlglot; option a, an environment copy without
+httpcore and httpx); 3 paper_checks.py and PAPER_CHECKS.md; 4 the 6 B3 testmon reruns and the remaining NameRTS
+isolation runs; 5 the shared trace (side rows first), then both simulations; 6 section 8 and the rest, as agreed.
+
