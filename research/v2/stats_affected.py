@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import collections
 import difflib
+import functools
 import json
 import os
 import sys
@@ -157,14 +158,16 @@ def fair_pair(c, scens):
                 ref[nn] = own | via
         raw = json.load(open(side)) if side and os.path.exists(side) else {}
         raw6 = json.load(open(side6)) if side6 and os.path.exists(side6) else {}
-        S = {"ref": len(ref), "tools": {}}
+        fl = lambda ns: sorted({n.split("::", 1)[0] for n in ns})
+        fair_ref = [n for n in ref if any(verdict.get(f"{f}:{ln}") != "unchanged" for f, ln in ref[n])]
+        S = {"ref": len(ref), "ref_files": fl(ref), "ref_files_fair": fl(fair_ref), "tools": {}}
         for tool, _ in TOOLS:
             s = raw6.get("v2.6.0", "missing") if tool == "proviso" else raw.get(tool, "missing")
             if s == "missing":
                 S["tools"][tool] = {"note": "no stored selection"}
                 continue
             if s is None:
-                S["tools"][tool] = {"skipped": 0, "skipped_fair": 0}
+                S["tools"][tool] = {"skipped": 0, "skipped_fair": 0, "skipped_files": 0, "skipped_fair_files": 0}
                 continue
             sel = {SX._norm(x) for x in s} | ({SX._norm(x) for x in raw.get("testmon_always_added") or []}
                                              if tool == "testmon" else set())
@@ -172,11 +175,22 @@ def fair_pair(c, scens):
             fair = [n for n in sk if any(verdict.get(f"{f}:{ln}") != "unchanged" for f, ln in ref[n])]
             e, _ = entry(c, sc, tool)
             S["tools"][tool] = {"skipped": len(sk), "skipped_fair": len(fair),
+                                "skipped_files": len(fl(sk)), "skipped_fair_files": len(fl(fair)),
                                 "stored_skipped_func": None if not e else e.get("skipped_func"),
                                 "fair_examples": fair[:5]}
         out["scenarios"][sc] = S
     del tests, fx
     return out
+
+
+@functools.lru_cache(None)
+def iso_projects():
+    import namerts_verify as NV
+    p = os.path.join(RES, "namerts_isolation_full.json")
+    if not os.path.exists(p):
+        return set()
+    have = {v["project"] for v in json.load(open(p))["pairs"].values() if v.get("bench") == "B1"}
+    return have & set(NV.PROJ)
 
 
 def fair():
@@ -188,7 +202,8 @@ def fair():
     todo = collections.OrderedDict()
     for c, sc in items():
         need = any(((entry(c, sc, t)[0] or {}).get("skipped_func") or 0) > 0 for t, _ in TOOLS)
-        if need:
+        # (8b) every pair of a NameRTS-dataset project with isolated rows: the isolated selection needs the file reference
+        if need or (c["bench"] == "B1" and c["project"] in iso_projects()):
             todo.setdefault((c["bench"], c["project"], c["id"]), [c, []])[1].append(sc)
     print(len(todo), "pairs need the fair recomputation;", len(done), "done", flush=True)
     for k, (c, scens) in todo.items():
@@ -207,6 +222,23 @@ def fair():
 
 
 # ======================================================================================================= write
+MEAS = [("aff_fair", "per test, fair"), ("aff", "per test, plain"), ("aff_file_fair", "per file, fair"),
+        ("aff_file", "per file, plain")]
+
+
+def _noref(row, sc):
+    x = row.get(sc) or {}
+    if not x.get("ref"):
+        return "no reference stored in the row"
+    if x.get("new_map_missing"):
+        return "the pair's new map is missing"
+    return "the tool's entry was scored without one"
+
+
+def _wil(k, n):
+    return {"k": k, "n": n, "share": None if not n else round(k / n, 4), "wilson": SA.wilson(k, n)}
+
+
 def write():
     fairs = {}
     if os.path.exists(PART):
@@ -218,38 +250,45 @@ def write():
         for x in json.load(open(SC.JS))["cases"]:
             causes[(x["bench"], x["id"], x["sc"], x["tool"])] = x
     res = {"written": now(), "fair_pairs": len(fairs), "fair_errors": [k for k, e in fairs.items() if "error" in e],
-           "tables": {}, "breaking": {}, "lists": {}, "mismatch": [], "b3": {}}
+           "tables": {}, "breaking": {}, "incomplete": {}, "lists": {}, "mismatch": [], "noref": {}, "namerts_b1": {},
+           "reconcile": {}, "b3": {}}
     per = collections.defaultdict(list)
+    noref = collections.defaultdict(collections.Counter)
     for c, sc in items():
         key = f"{c['bench']} {c['project']} {c['id']}"
         for tool, _ in TOOLS:
             e, row = entry(c, sc, tool)
             if e is None:
+                noref[f"{c['bench']}|{tool}"]["the tool has no result (did not run, error or no row)"] += 1
                 continue
             m = SC.missed(c, row, sc, tool)
             if m is None:
+                noref[f"{c['bench']}|{tool}"]["the tool has no scored result"] += 1
                 continue
             mv, mo = m
-            k = e.get("skipped_func")
+            k, kf = e.get("skipped_func"), e.get("skipped_func_files")
+            if k is None:
+                noref[f"{c['bench']}|{tool}"][_noref(row, sc)] += 1
             aff = None if k is None else k == 0
+            aff_file = None if k is None else (kf or 0) == 0 if kf is not None else (True if k == 0 else None)
             fr = ((fairs.get(key) or {}).get("scenarios") or {}).get(sc, {}).get("tools", {}).get(tool)
-            if aff is None:
-                aff_fair = None
-            elif aff:
-                aff_fair = True
-            elif fr and "skipped_fair" in fr:
+            aff_fair = aff_file_fair = None
+            if aff:
+                aff_fair = aff_file_fair = True
+            elif aff is False and fr and "skipped_fair" in fr:
                 aff_fair = fr["skipped_fair"] == 0
+                aff_file_fair = fr.get("skipped_fair_files", fr["skipped_fair"]) == 0
                 if fr.get("skipped") != k:
                     res["mismatch"].append({"case": key, "sc": sc, "tool": tool, "stored": k, "recomputed": fr.get("skipped")})
-            else:
-                aff_fair = None
             brk = bool((row.get(sc) or {}).get("failing")) if c["bench"] != "B3" else True
             per[(c["bench"], tool)].append({"key": key, "project": c["project"], "id": c["id"], "sc": sc, "breaking": brk,
-                                            "aff": aff, "aff_fair": aff_fair, "fail_v": not mv, "fail_o": not mo,
+                                            "aff": aff, "aff_fair": aff_fair, "aff_file": aff_file,
+                                            "aff_file_fair": aff_file_fair, "fail_v": not mv, "fail_o": not mo,
                                             "missed": mv})
+    res["noref"] = {k: dict(v) for k, v in noref.items()}
     for (b, tool), xs in per.items():
-        T = {}
-        for ref in ("aff", "aff_fair"):
+        T, Bk, Inc = {}, {}, {}
+        for ref, _ in MEAS:
             for rule in ("fail_v", "fail_o"):
                 ys = [x for x in xs if x[ref] is not None]
                 T[f"{ref}/{rule}"] = {"n": len(ys), "not_computable": len(xs) - len(ys),
@@ -257,20 +296,26 @@ def write():
                                       "affected_only": sum(x[ref] and not x[rule] for x in ys),
                                       "failing_only": sum((not x[ref]) and x[rule] for x in ys),
                                       "neither": sum((not x[ref]) and not x[rule] for x in ys)}
-        res["tables"][f"{b}|{tool}"] = T
-        Bk = {}
-        for ref in ("aff_fair", "aff"):
             ys = [x for x in xs if x["breaking"] and x[ref] is not None]
             k = [x for x in ys if x[ref] and not x["fail_v"]]
-            Bk[ref] = {"k": len(k), "n": len(ys), "share": None if not ys else round(len(k) / len(ys), 4),
-                       "wilson": SA.wilson(len(k), len(ys)),
-                       "not_computable": sum(1 for x in xs if x["breaking"] and x[ref] is None)}
-            if tool in ("namerts", "testmon"):
-                res["lists"].setdefault(f"{b}|{tool}|{ref}", [
+            Bk[ref] = {**_wil(len(k), len(ys)), "not_computable": sum(1 for x in xs if x["breaking"] and x[ref] is None)}
+            inc = [x for x in xs if x["breaking"] and not x["fail_v"]]
+            ic = [x for x in inc if x[ref] is not None]
+            Inc[ref] = {**_wil(sum(1 for x in ic if x[ref]), len(ic)), "incomplete": len(inc),
+                        "not_computable": len(inc) - len(ic)}
+            if tool in ("namerts", "testmon") and ref in ("aff_fair", "aff"):
+                res["lists"][f"{b}|{tool}|{ref}"] = [
                     {"project": x["project"], "pair": x["id"], "sc": x["sc"], "missed": x["missed"],
                      "cause": (causes.get((b, x["id"], x["sc"], tool)) or {}).get("cause"),
-                     "cause_name": (causes.get((b, x["id"], x["sc"], tool)) or {}).get("name")} for x in k])
-        res["breaking"][f"{b}|{tool}"] = Bk
+                     "cause_name": (causes.get((b, x["id"], x["sc"], tool)) or {}).get("name")} for x in k]
+        res["tables"][f"{b}|{tool}"], res["breaking"][f"{b}|{tool}"], res["incomplete"][f"{b}|{tool}"] = T, Bk, Inc
+    for sc in ("F", "S"):
+        xs = [x for x in per.get(("B1", "namerts"), []) if x["sc"] == sc]
+        res["namerts_b1"][sc] = {ref: {"all": _wil(sum(1 for x in xs if x[ref]), sum(1 for x in xs if x[ref] is not None)),
+                                       "breaking": _wil(sum(1 for x in xs if x["breaking"] and x[ref]),
+                                                        sum(1 for x in xs if x["breaking"] and x[ref] is not None))}
+                                 for ref, _ in MEAS}
+    res["reconcile"] = reconcile(per, fairs)
     res["b3"] = {"pairs_in_fair": sum(1 for k in fairs if k.startswith("B3 ")),
                  "errors": [k for k, e in fairs.items() if k.startswith("B3 ") and "error" in e],
                  "rerecorded_maps": sorted({c["id"] for c, sc in items() if c["bench"] == "B3" and
@@ -280,20 +325,83 @@ def write():
     _md(res)
 
 
+def reconcile(per, fairs):
+    """8b: NameRTS's SafeR on the B1 commits in its published dataset, scenario F."""
+    import namerts_verify as NV
+    import stats_nrpub as NP
+    cases = {(c["project"], c["id"]): c for c, sc in items() if c["bench"] == "B1" and sc == "F"}
+    iso, _ = NP._iso()
+    st = {(x["project"], x["id"]): x for x in per.get(("B1", "namerts"), []) if x["sc"] == "F"}
+    out = {"projects": {}, "pooled": collections.Counter()}
+    for proj, (code, gtname) in NV.PROJ.items():
+        pub = {x["current"]: x for x in json.load(open(os.path.join(NV.NR, "results", "rq1", "namerts",
+                                                                   f"NameBDP_RTSTest_{code}.json")))}
+        gt = {x["current"]: x for x in json.load(open(os.path.join(NV.NR, "ground truth", f"gt_{gtname}.json")))}
+        C = collections.Counter()
+        unsafe = collections.defaultdict(list)
+        for (p, i), c in sorted(cases.items()):
+            if p != proj or i not in pub or i not in gt:
+                continue
+            g = set(gt[i]["tests_to_run"])
+            match = c["row"].get("parent") == pub[i].get("true_parent")
+            C["commits"] += 1
+            C["parent_matches"] += match
+            C["r2_published_safe"] += g <= set(pub[i]["tests_to_run"])
+            s = NP._side(c["row"], "F")
+            if s != "missing":
+                ours = None if s is None else set(NP._files(s))
+                ok = ours is None or g <= ours
+                C["r1_one_process_n"] += 1
+                C["r1_one_process_safe"] += ok
+                C["r1_one_process_safe_parent_match"] += ok and match
+                C["r1_one_process_n_parent_match"] += match
+                if not ok:
+                    unsafe["r1_one_process"].append({"commit": i[:12], "missing_files": sorted(g - ours)[:10],
+                                                     "parent_matches": match})
+            x = st.get((proj, i))
+            if x and x["aff_file"] is not None:
+                C["r3_plain_one_process_n"] += 1
+                C["r3_plain_one_process_safe"] += x["aff_file"]
+            if x and x["aff_file_fair"] is not None:
+                C["r3_fair_one_process_n"] += 1
+                C["r3_fair_one_process_safe"] += x["aff_file_fair"]
+            v = iso.get(proj, {}).get(i)
+            fsel = ((v or {}).get("isolated") or {}).get("F") or {}
+            if v and not (v.get("isolated") or {}).get("did_not_run") and fsel.get("selected_files") is not None:
+                isel = set(fsel["selected_files"])
+                C["r1_isolated_n"] += 1
+                C["r1_isolated_safe"] += g <= isel
+                fr = ((fairs.get(f"B1 {proj} {i}") or {}).get("scenarios") or {}).get("F") or {}
+                if "ref_files" in fr:
+                    C["r3_plain_isolated_n"] += 1
+                    C["r3_plain_isolated_safe"] += set(fr["ref_files"]) <= isel
+                    C["r3_fair_isolated_n"] += 1
+                    C["r3_fair_isolated_safe"] += set(fr["ref_files_fair"]) <= isel
+        out["projects"][proj] = {"counts": dict(C), "unsafe_examples": dict(unsafe)}
+        out["pooled"].update(C)
+    out["pooled"] = dict(out["pooled"])
+    out["paper_safer"] = {p: NV.PAPER["namerts"][p][3] for p in NV.PROJ}
+    return out
+
+
 def _md(res):
     lab = dict(TOOLS)
     L = ["# Affected tests against failing tests", "",
          f"Written {now()} by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.json`. "
-         "PLAN.md section 8, Part 1: **exploratory, decided after the main results were seen**; stored data only; "
-         "nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, B1b R, B3 A "
-         "counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows (NameRTS one "
-         "process).", "",
-         "- **Safe by affected tests**: the tool skips no test that ran a modified function (NameRTS's SafeR, "
-         "`skipped_func` = 0, as classic.md). **Fair**: the same, without skipped tests whose reached modified "
-         "functions all compile to the same code (X3's check).",
+         "PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored "
+         "data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, "
+         "B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows "
+         "(NameRTS one process unless said).", "",
+         "**The affected-tests reference is derived from ValueRTS's recorded maps**: a test is affected when its "
+         "recorded functions (own record or through a fixture record) include a function holding a changed line. "
+         "It is NameRTS's SafeR reference computed on our maps, not NameRTS's ground truth (see the reconciliation).", "",
+         "- **Per test**: the tool skips no affected test (`skipped_func` = 0, as classic.md). **Per file** (NameRTS's "
+         "SafeR definition): every file holding an affected test is selected (`skipped_func_files` = 0).",
+         "- **Fair**: skipped affected tests whose reached modified functions all compile to the same code (X3's "
+         "check) do not count.",
          "- **Safe by failing tests**: no unselected confirmed failing test, visible rule (original rule in brackets).",
          ""]
-    for ref, title in (("aff_fair", "fair variant (main)"), ("aff", "plain reference")):
+    for ref, title in MEAS:
         L += [f"## 2x2 per tool and benchmark, {title}", "",
               "| Benchmark | Tool | Pair-scenarios | Safe by both | Affected only | Failing only | Neither | Not computable |",
               "|---|---|---|---|---|---|---|---|"]
@@ -307,21 +415,61 @@ def _md(res):
                          f"[{o['affected_only']}] | {v['failing_only']} [{o['failing_only']}] | {v['neither']} "
                          f"[{o['neither']}] | {v['not_computable']} |")
         L.append("")
-    L += ["## Breaking pair-scenarios: safe by affected tests and still an unselected failing test", "",
-          "| Benchmark | Tool | Fair: k / n | Share [Wilson 95%] | Plain: k / n | Share [Wilson 95%] | Not computable (fair) |",
-          "|---|---|---|---|---|---|---|"]
 
     def fmt(x):
-        return "—" if x["share"] is None else f"{100 * x['share']:.1f}% [{100 * x['wilson'][0]:.1f}, {100 * x['wilson'][1]:.1f}]"
+        return "—" if x["share"] is None else (f"{x['k']} / {x['n']} = {100 * x['share']:.1f}% "
+                                              f"[{100 * x['wilson'][0]:.1f}, {100 * x['wilson'][1]:.1f}]")
+    L += ["## Breaking pair-scenarios: safe by affected tests and still an unselected failing test (of all breaking)", "",
+          "| Benchmark | Tool | " + " | ".join(t for _, t in MEAS) + " |", "|---|---|" + "---|" * len(MEAS)]
     for b in BENCHES:
         for tool, _ in TOOLS:
             B = res["breaking"].get(f"{b}|{tool}")
-            if not B:
-                continue
-            f, p = B["aff_fair"], B["aff"]
-            L.append(f"| {b} | {lab[tool]} | {f['k']} / {f['n']} | {fmt(f)} | {p['k']} / {p['n']} | {fmt(p)} | "
-                     f"{f['not_computable']} |")
-    L += ["", "## Every such case for NameRTS and testmon (fair variant; plain-only cases marked)", ""]
+            if B:
+                L.append(f"| {b} | {lab[tool]} | " + " | ".join(fmt(B[r]) for r, _ in MEAS) + " |")
+    L += ["", "## Incomplete breaking cases that are safe by the affected-tests measure (of the tool's incomplete ones)", "",
+          "| Benchmark | Tool | Incomplete (visible) | " + " | ".join(t for _, t in MEAS) + " |",
+          "|---|---|---|" + "---|" * len(MEAS)]
+    for b in BENCHES:
+        for tool, _ in TOOLS:
+            I = res["incomplete"].get(f"{b}|{tool}")
+            if I and I["aff"]["incomplete"]:
+                L.append(f"| {b} | {lab[tool]} | {I['aff']['incomplete']} | " + " | ".join(
+                    fmt(I[r]) + (f" ({I[r]['not_computable']} n/c)" if I[r]["not_computable"] else "") for r, _ in MEAS) + " |")
+    L += ["", "## NameRTS on B1: share of safe pair-scenarios under each measure", "",
+          "| Scenario | Pairs | " + " | ".join(t for _, t in MEAS) + " |", "|---|---|" + "---|" * len(MEAS)]
+    for sc in ("F", "S"):
+        for grp in ("all", "breaking"):
+            L.append(f"| {sc} | {grp} | " + " | ".join(fmt(res["namerts_b1"][sc][r][grp]) for r, _ in MEAS) + " |")
+    R = res["reconcile"]
+    L += ["", "## Reconciliation with NameRTS's paper (SafeR 99.6%), B1 F, commits in its published dataset", "",
+          "(r1) its definition and its ground truth with our selection; (r2) its published selection, same ground "
+          "truth; (r3) our file-level reference from ValueRTS's maps with our selection. Safe commits / commits.", "",
+          "| Project | Commits | Our parent = its true_parent | Paper SafeR | r2 published | r1 one process | "
+          "r1 one process, parent matches | r1 isolated | r3 plain, one process | r3 fair, one process | "
+          "r3 plain, isolated | r3 fair, isolated |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+
+    def fr(C, a, n):
+        return "—" if not C.get(n) else f"{C.get(a, 0)}/{C[n]} ({100 * C.get(a, 0) / C[n]:.1f}%)"
+    for proj, P in list(R["projects"].items()) + [("**pooled**", {"counts": R["pooled"]})]:
+        C = P["counts"]
+        if not C.get("commits"):
+            continue
+        L.append(f"| {proj} | {C['commits']} | {C.get('parent_matches', 0)} | "
+                 f"{R['paper_safer'].get(proj, '99.6 (paper, all projects)') if proj in R['paper_safer'] else '99.6'} | "
+                 f"{fr(C, 'r2_published_safe', 'commits')} | {fr(C, 'r1_one_process_safe', 'r1_one_process_n')} | "
+                 f"{fr(C, 'r1_one_process_safe_parent_match', 'r1_one_process_n_parent_match')} | "
+                 f"{fr(C, 'r1_isolated_safe', 'r1_isolated_n')} | {fr(C, 'r3_plain_one_process_safe', 'r3_plain_one_process_n')} | "
+                 f"{fr(C, 'r3_fair_one_process_safe', 'r3_fair_one_process_n')} | {fr(C, 'r3_plain_isolated_safe', 'r3_plain_isolated_n')} | "
+                 f"{fr(C, 'r3_fair_isolated_safe', 'r3_fair_isolated_n')} |")
+    L += ["", "Reading the gap: r2 against the paper checks we read its files as it did; r1 against r2 is the "
+          "selection (our runs of NameRTS); one process against isolated is the process mode; r1 against r3 plain is "
+          "the reference (its ground truth against ValueRTS's maps, function against file granularity); r3 plain "
+          "against fair is comment-only and formatting edits; the parent-match column is the commit pairing.", ""]
+    for proj, P in R["projects"].items():
+        for u in (P.get("unsafe_examples") or {}).get("r1_one_process", [])[:10]:
+            L.append(f"- {proj} {u['commit']} (r1, one process): ground-truth files not selected: "
+                     + ", ".join(f"`{f}`" for f in u["missing_files"]) + ("" if u["parent_matches"] else "; parent differs"))
+    L += ["", "## Every such case for NameRTS and testmon (per test, fair; plain-only cases marked)", ""]
     for tool in ("namerts", "testmon"):
         for b in BENCHES:
             fa = res["lists"].get(f"{b}|{tool}|aff_fair") or []
@@ -338,18 +486,23 @@ def _md(res):
                          + (f" … (+{len(x['missed']) - 8})" if len(x["missed"]) > 8 else "")
                          + f"; cause: {cz}{'' if not x['cause_name'] else ' (' + x['cause_name'] + ')'}")
             L.append("")
-    L += ["## B3: what can and cannot be computed", "",
+    L += ["## Rows with no stored reference, per tool, and why", "", "| Benchmark | Tool | Reason | Pair-scenarios |",
+          "|---|---|---|---|"]
+    for k, v in sorted(res["noref"].items()):
+        b, tool = k.split("|")
+        for why, n in sorted(v.items(), key=lambda kv: -kv[1]):
+            L.append(f"| {b} | {lab[tool]} | {why} | {n} |")
+    L += ["", "## B3: what can and cannot be computed", "",
           "- The plain reference is stored for B3 (each row's `skipped_func`, from the instance's base map and the "
-          "agent's patch applied forward), so the 2x2 with the plain reference is computed for every counted case "
-          "whose tool entry has it.",
+          "agent's patch applied forward), so the plain measures are computed for every counted case whose tool "
+          "entry has it.",
           f"- The fair variant needs the base map and the patch's old and new sources (import_split.b3_changes): "
           f"{res['b3']['pairs_in_fair']} B3 cases recomputed, {len(res['b3']['errors'])} not computable "
           + ("(" + "; ".join(e[:80] for e in res["b3"]["errors"][:10]) + ")" if res["b3"]["errors"] else "") + ".",
           f"- Cases on a map re-recorded on 12-14/15 (flagged, their reference is that map's): "
           f"{len(res['b3']['rerecorded_maps'])}.",
           "- What cannot be computed: a per-test execution reference at the patched state (the maps are recorded at "
-          "the base, as for every benchmark), and for testmon its own block-level view on B3 (its testmondata is not "
-          "kept for every case).", "",
+          "the base, as for every benchmark), and NameRTS's own ground truth, which exists only for its 8 projects.", "",
           f"Recomputed reference against stored `skipped_func`: {len(res['mismatch'])} mismatches"
           + (" (listed in the JSON)" if res["mismatch"] else "") + f"; fair recomputation errors: {len(res['fair_errors'])}.", ""]
     open(MD + ".new", "w").write("\n".join(L) + "\n")
