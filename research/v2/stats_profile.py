@@ -86,7 +86,7 @@ def collect():
             import heldout_b1 as H
             H.register()
             registered = True
-        if PL.CFG.get("_profile_name") != c["project"]:
+        if (PL.CFG or {}).get("_profile_name") != c["project"]:
             b1.use(c["project"])
             PL.CFG["_profile_name"] = c["project"]
         r = c["row"]
