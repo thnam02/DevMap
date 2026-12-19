@@ -1084,3 +1084,12 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   pending"; r1 and r2 of the reconciliation), then stats_causes.py run and write, then Part 1 written again with the
   causes. At most 60 minutes from the hold taking effect; then it stops its own unit and removes the hold.
 - The fair variant, Part 3 and r3 run after Track F as planned (part8_run.sh).
+
+## 2026-12-19T14:01Z NameRTS isolation for B1 sphinx and sqlglot in a Track F hold (user, urgent)
+- The plain section 8 run (13:36-13:37Z) held Track F for 30 s; loguru's block then ran and completed (50/50).
+- Hold set again 14:01Z (overnight/trackf.hold); it takes effect when pvlib's block ends. lanes/nriso_hold.sh (4809ad5e,
+  tmux nrisohold) then runs namerts_isolation.py b1 sphinx, then sqlglot, with nriso_full.sh's pools, interpreters and
+  unit settings (main slice, 16 GB), holding main_rerun.lock; nriso_full.sh itself stays at its main-window gate and
+  resumes per pair later. sqlglot is skipped if 52 x 135 s would take the hold past 5 h. After each project:
+  nriso_quick.py project (a6ed985c) on the side slice, committed; then the pooled B1 NameRTS figures (isolated rows
+  for the projects done), then the hold is removed.
