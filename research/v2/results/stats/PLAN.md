@@ -801,3 +801,14 @@ Go (user, 2026-12-19), on these conditions:
 - No change under src. Development benchmarks only; held-out excluded.
 - Both reports carry the exploratory label. LINE_LEVEL_ESTIMATE.md's first line says it borrows testmon's line data.
 - The safety tables go to the user first, before the cost tables.
+
+### 10d. The shared trace covers every row (user, 2026-12-19)
+
+Every counted row of B1 (S, F), B1b (R) and B3 (A) is traced, about 12-14 h, about 6 h of it on the main slice at its
+approved 6 GB cap (the rows Track E ran there: B1 sympy, sqlalchemy, dask, xarray; B1b and B3 sympy). Added to 10c:
+- The main-slice part starts only after Track F and the testmon make-up block for pygments and sqlglot have both ended.
+- On the main slice benchmark jobs go first when they need it: the 6 B3 testmon reruns and the remaining NameRTS
+  isolation runs.
+- The side-slice rows run first; their safety tables go to the user as soon as they exist, marked "partial, large
+  projects pending".
+- The 6 GB cap is not raised. A row that exceeds it is recorded as not traced, with the reason.
