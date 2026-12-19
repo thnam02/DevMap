@@ -666,3 +666,73 @@ source line at the tag.
    (Track E's stored result: its `selections_rerun` side file, "v2.6.0", and the full-suite flag). The report gives
    the count of rows equal. A row that differs is listed and left out of the attribution (Parts A, C and E), and the
    user is told.
+
+## 10. Precise readers of a changed import-time value (exploratory, decided after results were seen)
+
+Added 2026-12-19 (user). A simulation on stored data: no change under src, no test runs, no environment change.
+Development benchmarks only: B1 scenarios S and F, B1b, B3. Held-out is excluded entirely. Queued behind Track F and
+the section 8 analyses, ahead of the design audit (section 9). It never runs during a Track F timing block. The rule
+is not tuned after numbers are seen; an ambiguous definition stops the work and goes to the user.
+
+### 10.0 How v2.6.0 finds the tests that read a changed import-time value (from impact.py at proviso-v2.6.0)
+
+The comparison runs when the change edits a source file at module level, adds a source file, or edits a function that
+the base snapshot recorded as running at import (the map's `__global__` functions plus `importstate.import_funcs_of`);
+the 90% shortcut (edited functions reaching at least 90% of the test time: full suite) is decided before it, on the
+edited functions only. ValueRTS then imports the package at the base and at the change (`importstate` snapshots) and
+compares the values every module holds. The changed keys are `module:NAME` and `module:Class.attr`; a changed
+`__mro__` or `__class__`, or a new class attribute that a computed lookup can reach, marks the class itself
+(`class_names`: every test whose recorded classes include it). A module that no longer imports, or more than 200
+distinct changed names (`IMPORT_STATE_MAX_NAMES`), selects everything. Readers are found by name, not by what code
+loads. `_name_index` maps every function and lambda of the base source, keyed (file, first line), to every identifier
+it mentions: `Name` ids, attribute names and identifier-like string constants, with type annotations left out.
+Module- and class-level assignments add `assign:TARGET` entries, so aliases of the value (`X = TRANSFORMS`, up to three
+steps) count, and their users read it too. Then the callers of every reader function are added (by `call:NAME`, except
+dunder methods), because a reader's result is often computed once and cached. A module-level name that the changed
+module binds by import (`_import_bindings`) is read only by that module's own code. Package side, a changed
+module-level value selects every test whose record reaches a reader function: its own call record, or a linked fixture,
+setup, import or session record (`fx`). A changed class attribute selects only tests whose recorded classes include
+that class, under its own key (`Cls` or the `__init__.py` spelling), and that reach a reader. A computed `__doc__`
+selects code and test files that mention `__doc__`, `getdoc` or `doctest`. Test side, a test is also selected when its
+test file, or a test-support file it imports (`_test_side_imports`, `_helper_names`), names a changed module-level
+value. For a class attribute, the file must name the attribute and either use the class (recorded) or name the class
+(`Settings.TIMEOUT`). With F5, names the file takes from outside the package are removed first. F3 (v2.6) extends the
+comparison to module-level dunders (`__version__`, `__all__`, `__doc__`, ...), except the ones that describe how the
+module was loaded (`__file__`, `__cached__`, `__loader__`, `__spec__`, `__builtins__`, `__path__`). It also skips a
+dunder whose value is the very object an untracked module holds (an install-generated `_version.py`).
+
+### 10.1 Definitions (the user's, 2026-12-19)
+
+- Input per pair-scenario: the v2.6.0 default row (Track E), the recorded map at the base commit, the list of changed
+  names from the import-time comparison, and the base tree's source.
+- Per recorded function key (file, first line): compile the base source once; take the names its code loads (global
+  loads, and attribute loads).
+- A test reads a changed module-level name M:NAME when a function in its record (own call, fixture records, its file's
+  import record, the session record) loads NAME as a global in M, or in a module that binds the same object under that
+  name, or loads it as an attribute (mod.NAME).
+- A test reads a changed class attribute C.attr when a function in its record loads attr as an attribute and the
+  test's recorded classes include C or a subclass of C.
+- Test-side reads (test code that names the value without running package code) keep the v2.6.0 rule unchanged.
+- Fallback to the v2.6.0 rule for a name when the source does not compile; when the module uses getattr with a
+  non-constant name, globals(), vars() or __dict__ access on that module or class; or when the name is a dunder handled
+  by F3. Each fallback is counted.
+- Everything else in the selection stays as in the row: function selection, files read as data, fallbacks,
+  always-selected tests, the 90% shortcut (applied again after the change).
+- Report: results/stats/PRECISE_READERS.md, items 1-5 of the user's request (per benchmark and scenario, safety, per
+  project, against testmon with the cost test of section 4, the ten largest savings and ten with none). Complete-case
+  counts against B1 116, B1b 175, B3 322.
+
+### 10.2 Open points, put to the user before any number (2026-12-19)
+
+1. The changed names are not stored: Track E's rows keep only their count (`import_state_changed`) and its side files
+   only the selections. They come from re-running v2.6.0's selection on each row with the import-time comparison
+   traced (as section 9's Part A will), with the row's selection checked equal to Track E's (9a).
+2. Callers and aliases: v2.6.0 also counts the callers of a reader function (cached results) and names bound from the
+   value (`assign:`). The definition above has neither.
+3. "A module that binds the same object under that name": object identity (from the snapshot's values) or static
+   bindings (`from M import NAME`, followed through re-exports).
+4. "Loads it as an attribute (mod.NAME)": any attribute load named NAME (as v2.6.0's index counts), or only one whose
+   object resolves to module M. Also: does getattr(x, "NAME") with a constant name count as an attribute load?
+5. "The 90% shortcut (applied again after the change)": v2.6.0 decides it on edited functions before the comparison,
+   so the new rule cannot change it. Either it stays as it is, or it is a new check: full suite when the simulated
+   selection reaches 90% of the test time. Also: the 200-name cap stays?
