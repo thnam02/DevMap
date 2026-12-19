@@ -434,3 +434,111 @@ that project or benchmark.
    `rerun-v2.6.0` rows) on the pairs that have them.
 
 **Summary.** Five lines on how held-out differs from B1, from these tables only.
+
+## 8. Affected tests against failing tests, one cause per incomplete case, NameRTS against its published selections (user, 2026-12-19): exploratory, decided after the main results were seen
+
+Exploratory and descriptive: no test of significance except the Wilson intervals named below, no correction. Reporting
+only: nothing about the tool is chosen because of it (frozen at proviso-v2.6.0), and held-out is reported like every
+other benchmark. Stored data only (rows, side files, maps, stored diagnoses, NameRTS's published files); no tool and no
+test is run. Side slice, never during a Track F block. Scripts `research/v2/stats_affected.py`,
+`research/v2/stats_causes.py`, `research/v2/stats_nrpub.py`, committed after this section and before any number;
+outputs `results/stats/AFFECTED_VS_FAILING.md`, `CAUSES_ALL_TOOLS.md`, `NAMERTS_PUBLISHED_CHECK.md` and
+`results/stats/explore_part8.json` (every number).
+
+**Rows.** As section 2 (`stats_ab.load`, the v2.5.1 rows) for testmon, NameRTS, EkstaP and the traditional rule;
+ValueRTS is **v2.6.0 default** (Track E's `rerun-v2.6.0` rows and side files, `PROVISO_FIX` unset), with
+v2.6.0 + order-in-file beside where a line asks for it. Units are pair-scenarios: B1 S and F, held-out S and F, B1b R,
+B3 A (counted cases). NameRTS: the stored rows (one process) in Part 1 and 2, marked; Part 3 as stated there.
+Visible rule (`missed_visible`) is the main scoring; the original rule (`missed`) beside.
+
+### Part 1. Affected tests against failing tests
+
+- **Affected reference (NameRTS's SafeR, as classic.md).** The tests of the universe that ran a modified function (own
+  record, or through a fixture record), as `b1.affected` computes it and `stats_explore.classify_one` recomputes it
+  from the pair's map and the git diff (package source files only; in F, tests in edited test files run themselves and
+  are left out). The recomputed reference is checked against each row's stored `skipped_func`; every mismatch is listed.
+- **Fair variant.** The same reference without the tests whose modified functions reached (own and through fixtures)
+  all leave the compiled code unchanged, by X3's independent check (`stats_explore._verdict`: the function's syntax
+  tree without docstrings and its code object, positions ignored, equal before and after).
+- **Safe by affected tests**: the tool's selection (side file entry; a file, class or base id selects every test
+  under it; `None` = the full suite) contains every test of the reference. Given for the reference and the fair variant.
+- **Safe by failing tests**: no confirmed failing test unselected (visible rule; original beside). A pair-scenario with
+  no failing test is safe by failing tests.
+- **The 2x2 per tool and benchmark** (all pair-scenarios where the tool has a result): safe by both, by affected only,
+  by failing only, by neither; for the reference and for the fair variant.
+- **Breaking pair-scenarios only:** k = safe by affected tests (fair variant; the plain reference beside) and still an
+  unselected failing test, n = breaking pair-scenarios where the tool has a result; k / n with the Wilson 95% interval
+  (section 2). Every such case of NameRTS and testmon is listed: project, pair, scenario, the missed tests, and its
+  Part 2 cause where one is stored.
+- **B3.** The reference needs the instance's base map (per-test function records) and the agent's patch applied
+  forward (`import_split.b3_changes`). It is computed for every counted case whose map exists and whose patch applies;
+  cases on a map re-recorded on 12-14/15 use that map and are flagged; a case without a map, or whose patch does not
+  apply to the base, is listed as not computable with the reason. Tools on B3: as their A side files hold them.
+
+### Part 2. One cause for every incomplete case
+
+Incomplete case: a (tool, benchmark, pair-scenario) with an unselected confirmed failing test under the visible rule;
+tools ValueRTS v2.6.0 default, testmon, NameRTS, EkstaP; benchmarks B1 (S, F), B1b, held-out, B3.
+
+**Fixed cause list:** import-time value; file read as data; state shared within a test file; state shared across test
+files; removed or renamed name; file that fails to import or collect; tool-specific (named); not diagnosed.
+
+**Per missed test**, the first rule that applies:
+1. A stored per-test label (the stored diagnoses, read only), mapped:
+
+| Source | Stored label | Cause |
+|---|---|---|
+| fix_estimate/sympy_diag.json, testmon | "not linked: an earlier test of the same file ran the changed code in the recording (cache)" | state shared within a test file |
+| same | "not linked: no test of its file ran the changed code before it" | tool-specific: testmon, no record holds the changed block |
+| same | "not linked: the test reads source files as text and runs none of their code" | file read as data |
+| same | "no record for the test in testmon's database" | file that fails to import or collect (file-level id) |
+| sympy_diag.json, ValueRTS | "shared build, marked" / "shared build, unmarked" | state shared across test files |
+| same | both "cache: an earlier test of the same file ran the changed function ..." labels | state shared within a test file |
+| same | "test file fails to import or collect (a file-level id)" | file that fails to import or collect |
+| same | both "not linked; no earlier test of its file ran the changed function ..." labels | tool-specific: ValueRTS, not linked |
+| same | "its own record has a changed function" | tool-specific: ValueRTS, not traced |
+| b3/testmon_why.json (sphinx, ValueRTS) | "shared build, marked" / "shared build, unmarked"; "cross-file state" | state shared across test files |
+| same | "name lookup" | tool-specific: ValueRTS, name lookup |
+| b3/miss_diagnosis_b3.json (17 cases) | a group `shared_result=...` | state shared within a test file when every holder is in the missed test's file, else across test files |
+| same | a group `testroot=...` | state shared across test files |
+
+2. From the stored evidence of results/b1/MISS_CAUSES.md (`<work>/<project>/misscause/*.json`, `swe/misscause/*.json`;
+   B1 scenario S and B1b, NameRTS, testmon, EkstaP), in this order:
+   a. the missed test's file failed to import or collect at the changed state (`failed_to_collect`) -> file that fails to
+      import or collect;
+   b. its failure or collection message names, as `cannot import name 'X'`, `has no attribute 'X'` or
+      `name 'X' is not defined`, a name X that the pair removes or renames (`import_split.classify`: `removed`,
+      `removed_args`, `changed_names`) -> removed or renamed name;
+   c. ValueRTS's view of the pair lists changed import-time values and no changed function -> import-time value;
+   d. ValueRTS ran the full suite because pytest's configuration changed -> tool-specific: the tool does not track
+      pytest's configuration;
+   e. otherwise not diagnosed.
+3. Anything else: not diagnosed (for example B1 scenario F, which MISS_CAUSES did not cover).
+
+**One cause per case:** the cause holding the most of the case's missed tests; ties go to the earlier cause in the
+fixed list; a case with more than one cause is flagged mixed, with all its counts. Output: tool x cause x benchmark
+(cases), the not-diagnosed count per tool, and one line per case.
+- **The undiagnosed testmon cases on B3**: what a diagnosis would need (the case's testmondata, the changed blocks'
+  fingerprints, a rerun of the missed tests' files at the patched state, as testmon_why.py and FIX_ESTIMATE 1c did) and
+  an estimate of its time from those runs' recorded durations. It is not run.
+- **One line per cause:** of the cases with that cause (every tool), how many pair-scenarios ValueRTS v2.6.0 completes,
+  default and with order-in-file.
+
+### Part 3. NameRTS against its own published selections
+
+Redo of results/NAMERTS_VERIFICATION.md section 1 and 3 in full, `namerts_verify.py`'s method unchanged except the
+source of our selection:
+- **Commits:** every commit in NameRTS's published dataset (github.com/ZJU-CTAG/NameRTS @ f1acdae,
+  `results/rq1/namerts/*_RTSTest_*.json`) that is also a B1 pair (our pair = its (current, true_parent)); per project.
+- **Our selection:** test files, as published. Where the NameRTS isolation rerun has finished for a project, its
+  isolated rows' selection, said so; otherwise the stored one-process selection (from the tool's logs, as before).
+- **Which scenario corresponds:** their selection is for the whole commit, so our **F** is compared; S (the commit's
+  source change with its test edits held back) has no counterpart and is reported only for the failing-test check.
+- **Reported per project and scenario:** commits compared; commits where the file selections are equal (ours fewer, ours
+  more); every failing test NameRTS misses in our run, and whether its file is in the published selection for that
+  commit (and in the published ground truth's affected files); the count of missed failing tests whose file the
+  published selection also lacks.
+- **Setup differences stated:** process mode (one process against NameRTS's isolation per test file, per project);
+  Python version and dependencies (ours against the artifact's); commit pairing (their true_parent against our first
+  parent); scenario (their whole commit against our S and F); the registry keywords (dask); anything else found while
+  computing, listed as found.
