@@ -66,6 +66,15 @@ W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 WORKD = os.path.join(W, "trackf")
 GO = os.path.join(W, "overnight", "trackf.go")
 SETTINGS = ["v2.5.1", "v2.6.0", "v2.6.0+order", "testmon"]
+# (user, 2026-12-19) testmon's databases for these projects predate httpcore/httpx in the shared venv they use (audit
+# 364e8a2d), so its selection is not valid there: the setting is not timed in the main blocks (no time, not a zero) and
+# a row counts as complete on the three ValueRTS settings. Rows stored before this change keep their failed testmon
+# entry; every report reads testmon on these projects as not timed (testmon_timed). A make-up block comes later.
+TM_NOT_TIMED = {p: "not timed: package list differs (audit 364e8a2d)" for p in ("pygments", "sqlglot")}
+
+
+def testmon_timed(row):
+    return row.get("project") not in TM_NOT_TIMED
 TAG25, TAG26 = "proviso-v2.5.1", "proviso-v2.6.0"
 DEV = os.path.expanduser("~/proviso-dev")
 WT25 = os.environ.get("TRACKF_WT_V251") or os.path.expanduser("~/devmap-v251-6de5486")
@@ -527,6 +536,9 @@ def run_item(k, bench, project, r, st, sc, block, pre):
                "stored": stored_files(bench, project, r, st, sc, PL),
                "out": {s: os.path.join(d, f"{s}.json") for s in SETTINGS}}, open(job, "w"))
     for s in order:
+        if s == "testmon" and project in TM_NOT_TIMED:
+            rec["settings"][s] = {"not_timed": TM_NOT_TIMED[project]}
+            continue
         cr = child("select", s, job, bench, project, env_for(s, pre["release"]))
         rec["settings"][s] = {**cr, **(jl(os.path.join(d, f"{s}.json")) or {"error": "no result"})}
     b1m.to_parent(tree, p)
@@ -539,7 +551,47 @@ def run_item(k, bench, project, r, st, sc, block, pre):
 def done_keys():
     disc = {b["block"] for b in lines("blocks.jsonl") if b.get("end") and b.get("discarded")}
     return {r["key"] for r in lines("rows.jsonl") if r.get("block") not in disc and all(
-        v.get("rc") == 0 for v in r["settings"].values())}
+        v.get("rc") == 0 or (s == "testmon" and not testmon_timed(r)) for s, v in r["settings"].items())}
+
+
+def tmcheck(project):
+    """(user, 2026-12-19) before a project's block, outside any block: testmon's selection step on the project's first
+    item, in the environment and interpreter the block uses (the same child and job as run_item). Valid when it
+    returns 0; a package-list mismatch makes it fail. Nothing goes to rows.jsonl; the result goes to tmcheck.jsonl.
+    Exit 0 valid, 4 not valid."""
+    pre = preflight()
+    its = [it for it in items() if it[1] == project]
+    if not its:
+        sys.exit(f"trackf: unknown project {project}")
+    bench, p, c, sc, r, st = its[0]
+    b1m, PL, py = setup(bench, project)
+    tree = PL.make_tree("trackf-chk", r["parent"])
+    b1m.use_targets(tree)
+    if PL.CFG.get("sync"):
+        PL.CFG["sync"](tree, py)
+    b1m.to_parent(tree, r["parent"])
+    (b1m.apply_source if sc == "S" else b1m.apply_full)(tree, r["parent"], c)
+    d = os.path.join(WORKD, "chk", bench, project)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    job = os.path.join(d, "job.json")
+    json.dump({"bench": bench, "project": project, "id": c, "sc": sc, "tree": tree,
+               "map": map_of(bench, project, r, PL), "stored": stored_files(bench, project, r, st, sc, PL),
+               "out": {s: os.path.join(d, f"{s}.json") for s in SETTINGS}}, open(job, "w"))
+    cr = child("select", "testmon", job, bench, project, env_for("testmon", pre["release"]))
+    res = jl(os.path.join(d, "testmon.json")) or {}
+    why = None
+    if cr["rc"]:
+        m = re.search(r"RuntimeError: (.*)", cr["stderr"] or "")
+        why = (m.group(1) if m else (cr["stderr"] or "")[-300:])[:600]
+    out = {"at": now(), "bench": bench, "project": project, "id": c, "sc": sc, "python": py,
+           "valid": cr["rc"] == 0, "status": res.get("status"), "why": why,
+           "timing_planned": testmon_timed({"project": project})}
+    append("tmcheck.jsonl", out)
+    b1m.to_parent(tree, r["parent"])
+    shutil.rmtree(d, ignore_errors=True)
+    print(json.dumps(out)[:900])
+    sys.exit(0 if out["valid"] else 4)
 
 
 def block(projects):
@@ -596,6 +648,8 @@ if __name__ == "__main__":
         block(a[1:])
     elif a[0] == "status":
         status()
+    elif a[0] == "tmcheck" and len(a) == 2:
+        tmcheck(a[1])
     elif a[0] == "select" and len(a) == 3:
         step_select(a[1], a[2])
     elif a[0] == "record" and len(a) == 3:
