@@ -52,9 +52,13 @@ def entry(c, sc, tool):
     return e, row
 
 
+_ITEMS = []
+
+
 def items():
-    cases, _ = SA.load()
-    for c in cases:
+    if not _ITEMS:
+        _ITEMS.append(SA.load()[0])
+    for c in _ITEMS[0]:
         for sc in SC.scs(c):
             if isinstance(c["row"].get(sc), dict):
                 yield c, sc
@@ -224,6 +228,11 @@ def fair():
 # ======================================================================================================= write
 MEAS = [("aff_fair", "per test, fair"), ("aff", "per test, plain"), ("aff_file_fair", "per file, fair"),
         ("aff_file", "per file, plain")]
+# (user, 2026-12-19) PART8_PLAIN=1: the plain reference only, before the fair recomputation (every table marked)
+PLAIN = os.environ.get("PART8_PLAIN") == "1"
+if PLAIN:
+    MEAS = [("aff", "per test, plain"), ("aff_file", "per file, plain")]
+MARK = " (plain reference, fair variant pending)" if PLAIN else ""
 
 
 def _noref(row, sc):
@@ -315,6 +324,7 @@ def write():
                                        "breaking": _wil(sum(1 for x in xs if x["breaking"] and x[ref]),
                                                         sum(1 for x in xs if x["breaking"] and x[ref] is not None))}
                                  for ref, _ in MEAS}
+    res["plain_only"] = PLAIN
     res["reconcile"] = reconcile(per, fairs)
     res["b3"] = {"pairs_in_fair": sum(1 for k in fairs if k.startswith("B3 ")),
                  "errors": [k for k, e in fairs.items() if k.startswith("B3 ") and "error" in e],
@@ -386,7 +396,7 @@ def reconcile(per, fairs):
 
 def _md(res):
     lab = dict(TOOLS)
-    L = ["# Affected tests against failing tests", "",
+    L = ["# Affected tests against failing tests" + MARK, "",
          f"Written {now()} by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.json`. "
          "PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored "
          "data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, "
@@ -402,7 +412,7 @@ def _md(res):
          "- **Safe by failing tests**: no unselected confirmed failing test, visible rule (original rule in brackets).",
          ""]
     for ref, title in MEAS:
-        L += [f"## 2x2 per tool and benchmark, {title}", "",
+        L += [f"## 2x2 per tool and benchmark, {title}{MARK}", "",
               "| Benchmark | Tool | Pair-scenarios | Safe by both | Affected only | Failing only | Neither | Not computable |",
               "|---|---|---|---|---|---|---|---|"]
         for b in BENCHES:
@@ -419,14 +429,14 @@ def _md(res):
     def fmt(x):
         return "—" if x["share"] is None else (f"{x['k']} / {x['n']} = {100 * x['share']:.1f}% "
                                               f"[{100 * x['wilson'][0]:.1f}, {100 * x['wilson'][1]:.1f}]")
-    L += ["## Breaking pair-scenarios: safe by affected tests and still an unselected failing test (of all breaking)", "",
+    L += ["## Breaking pair-scenarios: safe by affected tests and still an unselected failing test (of all breaking)" + MARK, "",
           "| Benchmark | Tool | " + " | ".join(t for _, t in MEAS) + " |", "|---|---|" + "---|" * len(MEAS)]
     for b in BENCHES:
         for tool, _ in TOOLS:
             B = res["breaking"].get(f"{b}|{tool}")
             if B:
                 L.append(f"| {b} | {lab[tool]} | " + " | ".join(fmt(B[r]) for r, _ in MEAS) + " |")
-    L += ["", "## Incomplete breaking cases that are safe by the affected-tests measure (of the tool's incomplete ones)", "",
+    L += ["", "## Incomplete breaking cases that are safe by the affected-tests measure (of the tool's incomplete ones)" + MARK, "",
           "| Benchmark | Tool | Incomplete (visible) | " + " | ".join(t for _, t in MEAS) + " |",
           "|---|---|---|" + "---|" * len(MEAS)]
     for b in BENCHES:
@@ -435,32 +445,39 @@ def _md(res):
             if I and I["aff"]["incomplete"]:
                 L.append(f"| {b} | {lab[tool]} | {I['aff']['incomplete']} | " + " | ".join(
                     fmt(I[r]) + (f" ({I[r]['not_computable']} n/c)" if I[r]["not_computable"] else "") for r, _ in MEAS) + " |")
-    L += ["", "## NameRTS on B1: share of safe pair-scenarios under each measure", "",
+    L += ["", "## NameRTS on B1: share of safe pair-scenarios under each measure" + MARK, "",
           "| Scenario | Pairs | " + " | ".join(t for _, t in MEAS) + " |", "|---|---|" + "---|" * len(MEAS)]
     for sc in ("F", "S"):
         for grp in ("all", "breaking"):
             L.append(f"| {sc} | {grp} | " + " | ".join(fmt(res["namerts_b1"][sc][r][grp]) for r, _ in MEAS) + " |")
     R = res["reconcile"]
-    L += ["", "## Reconciliation with NameRTS's paper (SafeR 99.6%), B1 F, commits in its published dataset", "",
+    L += ["", "## Reconciliation with NameRTS's paper (SafeR 99.6%), B1 F, commits in its published dataset" + MARK, "",
           "(r1) its definition and its ground truth with our selection; (r2) its published selection, same ground "
           "truth; (r3) our file-level reference from ValueRTS's maps with our selection. Safe commits / commits.", "",
-          "| Project | Commits | Our parent = its true_parent | Paper SafeR | r2 published | r1 one process | "
-          "r1 one process, parent matches | r1 isolated | r3 plain, one process | r3 fair, one process | "
-          "r3 plain, isolated | r3 fair, isolated |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          ]
+    cols = [("r2 published", "r2_published_safe", "commits"), ("r1 one process", "r1_one_process_safe", "r1_one_process_n"),
+            ("r1 one process, parent matches", "r1_one_process_safe_parent_match", "r1_one_process_n_parent_match"),
+            ("r1 isolated", "r1_isolated_safe", "r1_isolated_n")]
+    if not PLAIN:
+        cols += [("r3 plain, one process", "r3_plain_one_process_safe", "r3_plain_one_process_n"),
+                 ("r3 fair, one process", "r3_fair_one_process_safe", "r3_fair_one_process_n"),
+                 ("r3 plain, isolated", "r3_plain_isolated_safe", "r3_plain_isolated_n"),
+                 ("r3 fair, isolated", "r3_fair_isolated_safe", "r3_fair_isolated_n")]
+    L += ["| Project | Commits | Our parent = its true_parent | Paper SafeR | " + " | ".join(c[0] for c in cols) + " |",
+          "|---|---|---|---|" + "---|" * len(cols)]
 
     def fr(C, a, n):
-        return "—" if not C.get(n) else f"{C.get(a, 0)}/{C[n]} ({100 * C.get(a, 0) / C[n]:.1f}%)"
+        return "�" if not C.get(n) else f"{C.get(a, 0)}/{C[n]} ({100 * C.get(a, 0) / C[n]:.1f}%)"
     for proj, P in list(R["projects"].items()) + [("**pooled**", {"counts": R["pooled"]})]:
         C = P["counts"]
         if not C.get("commits"):
             continue
-        L.append(f"| {proj} | {C['commits']} | {C.get('parent_matches', 0)} | "
-                 f"{R['paper_safer'].get(proj, '99.6 (paper, all projects)') if proj in R['paper_safer'] else '99.6'} | "
-                 f"{fr(C, 'r2_published_safe', 'commits')} | {fr(C, 'r1_one_process_safe', 'r1_one_process_n')} | "
-                 f"{fr(C, 'r1_one_process_safe_parent_match', 'r1_one_process_n_parent_match')} | "
-                 f"{fr(C, 'r1_isolated_safe', 'r1_isolated_n')} | {fr(C, 'r3_plain_one_process_safe', 'r3_plain_one_process_n')} | "
-                 f"{fr(C, 'r3_fair_one_process_safe', 'r3_fair_one_process_n')} | {fr(C, 'r3_plain_isolated_safe', 'r3_plain_isolated_n')} | "
-                 f"{fr(C, 'r3_fair_isolated_safe', 'r3_fair_isolated_n')} |")
+        paper = R["paper_safer"].get(proj, "99.6 (paper, over its projects)")
+        L.append(f"| {proj} | {C['commits']} | {C.get('parent_matches', 0)} | {paper} | "
+                 + " | ".join(fr(C, a_, n_) for _, a_, n_ in cols) + " |")
+    if PLAIN:
+        L += ["", "r3 (our file-level reference from ValueRTS's maps, plain and fair) is pending with the fair "
+              "recomputation; r1 isolated uses the isolation rerun's rows where they exist (loguru, pvlib)."]
     L += ["", "Reading the gap: r2 against the paper checks we read its files as it did; r1 against r2 is the "
           "selection (our runs of NameRTS); one process against isolated is the process mode; r1 against r3 plain is "
           "the reference (its ground truth against ValueRTS's maps, function against file granularity); r3 plain "
@@ -469,7 +486,7 @@ def _md(res):
         for u in (P.get("unsafe_examples") or {}).get("r1_one_process", [])[:10]:
             L.append(f"- {proj} {u['commit']} (r1, one process): ground-truth files not selected: "
                      + ", ".join(f"`{f}`" for f in u["missing_files"]) + ("" if u["parent_matches"] else "; parent differs"))
-    L += ["", "## Every such case for NameRTS and testmon (per test, fair; plain-only cases marked)", ""]
+    L += ["", "## Every such case for NameRTS and testmon (per test, fair; plain-only cases marked)" + MARK, ""]
     for tool in ("namerts", "testmon"):
         for b in BENCHES:
             fa = res["lists"].get(f"{b}|{tool}|aff_fair") or []
