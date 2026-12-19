@@ -1,9 +1,9 @@
 #!/bin/bash
-# heldout2_run.sh (user, 2026-12-19): heldout2_select.py walk on the side slice, after stats_profile.py, giving way to
+# heldout2_run.sh (user, 2026-12-19): heldout2_select.py walk on the side slice, giving way to
 # every other side job (heldout2_select._busy2) and never during a Track F block. Preparation only: no tool runs.
 LOG=$HOME/proviso-logs/heldout2.log
-while tmux has-session -t =profile 2>/dev/null || systemctl --user is-active -q v26-profile; do sleep 60; done
-while pgrep -f trackf_block.sh > /dev/null; do sleep 60; done
+# (2026-12-19) waits are inside heldout2_select.py (_busy2: running jobs only; a Track F block stops the step)
+
 echo "$(date -u +%FT%TZ) heldout2 walk start" >> $LOG
 systemctl --user reset-failed heldout2-probe 2>/dev/null
 systemd-run --user --wait --collect --quiet --unit=heldout2-probe --slice=app-side.slice -p MemoryMax=2G -p AllowedCPUs=5 \
