@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import stats_ab as SA  # noqa: E402
 import import_split as IS  # noqa: E402
+import stats_x59 as X59  # noqa: E402
 
 OUT_MD = os.path.join(SA.OUT, "BENCH_PROFILE.md")
 OUT_JSON = os.path.join(SA.OUT, "bench_profile.json")
@@ -102,7 +103,7 @@ def collect():
             tools[t] = None if v is None else v.get("share")
         pairs.append({
             "bench": c["bench"], "project": c["project"], "id": c["id"],
-            "full_s": SA.full_s(c), "tests": ref.get("universe") if isinstance(ref.get("universe"), int) else None,
+            "full_s": X59.full_s(c), "tests": ref.get("universe") if isinstance(ref.get("universe"), int) else None,
             "breaking": c["breaking"], "class": cl, "src": src, "why": why,
             "release_merge": SA.release_merge(c["project"], c["id"], r), "version": ver,
             "vr251": None if vr is None else vr.get("share"),
