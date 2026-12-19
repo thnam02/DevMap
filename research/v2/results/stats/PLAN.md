@@ -717,7 +717,7 @@ dunder whose value is the very object an untracked module holds (an install-gene
   non-constant name, globals(), vars() or __dict__ access on that module or class; or when the name is a dunder handled
   by F3. Each fallback is counted.
 - Everything else in the selection stays as in the row: function selection, files read as data, fallbacks,
-  always-selected tests, the 90% shortcut (applied again after the change).
+  always-selected tests, the 90% shortcut (as v2.6.0 decides it, on the edited functions before the comparison; see 10c point 5).
 - Report: results/stats/PRECISE_READERS.md, items 1-5 of the user's request (per benchmark and scenario, safety, per
   project, against testmon with the cost test of section 4, the ten largest savings and ten with none). Complete-case
   counts against B1 116, B1b 175, B3 322.
@@ -768,3 +768,36 @@ Open points, put to the user before any number (2026-12-19):
    time shown as missing, not estimated.
 7. A test with a changed function in its record and also order-in-file (F2) is not applicable: F2 is off in v2.6.0
    default. A test that has a changed function and also another reason counts as "other reason" (kept).
+
+### 10c. Decisions on open points 1-7 (user, 2026-12-19; recorded before any number)
+
+1. Changed names come from a traced re-run of v2.6.0's selection, shared with section 9 Part A (one run serves both).
+   Every row's traced selection must equal Track E's stored v2.6.0 selection. A row that does not reproduce is left out
+   of both simulations and listed with the reason. If more than 1% of rows fail to reproduce, the work stops and goes
+   to the user before anything is computed.
+2. Two variants, both fixed now; no third.
+   - Main: aliases kept (`assign:`, up to three steps, as v2.6.0) and callers of a reader function kept (`call:NAME`,
+     as v2.6.0). Only the way a reader function is recognised changes: by what its compiled code loads, not by every
+     identifier it mentions.
+   - Strict, reported beside it: aliases kept, callers dropped.
+   The main variant is the one compared against testmon.
+3. "A module that binds the same object under that name": both count. A static binding (`from M import NAME`,
+   followed through re-exports) or object identity in the snapshot each makes that module's code a reader.
+4. Attribute loads: any attribute load named NAME counts, as v2.6.0's index does. `getattr(x, "NAME")` with a constant
+   name counts as an attribute load. Identifier-like string constants on their own do not count. `getattr` with a
+   non-constant name stays a fallback, as defined.
+5. The 90% shortcut stays exactly as v2.6.0 decides it: on the edited functions, before the comparison. There is no new
+   check on the simulated selection. The 200-name cap stays. This replaces "the 90% shortcut (applied again after the
+   change)" in 10.1.
+6. Item 4's test time: the stored per-test durations of each row's base run. A row without stored durations has its
+   tests counted and its time shown as missing, never estimated.
+7. A test with a changed function and another reason counts as "other reason" and is kept.
+
+Go (user, 2026-12-19), on these conditions:
+- The run starts only after Track F ends. It never overlaps a timing block, the testmon make-up block for pygments and
+  sqlglot included.
+- Benchmark jobs keep priority: the 6 B3 testmon reruns and the remaining NameRTS isolation runs are not delayed by it.
+  It may run beside them if memory allows.
+- No change under src. Development benchmarks only; held-out excluded.
+- Both reports carry the exploratory label. LINE_LEVEL_ESTIMATE.md's first line says it borrows testmon's line data.
+- The safety tables go to the user first, before the cost tables.
