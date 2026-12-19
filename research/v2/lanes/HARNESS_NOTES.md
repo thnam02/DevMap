@@ -1068,3 +1068,10 @@ trackf.others() counted wsl-keepalive.service and the tmux server's scope (app-t
 resume), neither of which ever ends. trackf.py now ignores those two (the load-average check stays). The stuck unit was
 stopped by hand at 11:32:50Z (settling only: no row, no timing started); the gate's loop counted it as try 1 and started
 try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. dask has tries 2 and 3 left.
+
+## 2026-12-19T12:24Z PLAN.md section 8 (exploratory, decided after the main results were seen)
+- Definitions committed first (PLAN.md f0672ffd, addendum 8a 0bab8c0e), then the scripts (stats_causes.py 3061f845,
+  stats_nrpub.py c9c2b9df, stats_affected.py aa168384), before any number.
+- Nothing is computed during Track F: its blocks run back to back and any extra unit or load holds or discards a block.
+  lanes/part8_run.sh (1e550a5c, tmux part8) waits for after_tag.done with no trackf unit, then runs each step as a
+  side-slice unit (part8-*, 2G, CPU 5, idle); heldout2's probe gives way to those units (_busy2).
