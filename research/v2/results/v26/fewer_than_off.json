@@ -1,0 +1,907 @@
+{
+ "rows": [
+  {
+   "bench": "heldout",
+   "project": "s3transfer",
+   "id": "e4c1f404a22e80b251089ac8de49b02aa3af2734",
+   "sc": "F",
+   "counted": true,
+   "removed": 2,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-5731",
+   "sc": "R",
+   "counted": false,
+   "removed": 14,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4330",
+   "sc": "R",
+   "counted": true,
+   "removed": 156,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1264,
+    "default": 1108,
+    "F1": 1108,
+    "F3": 1264,
+    "F5": 1264,
+    "F6": 1264,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4339",
+   "sc": "R",
+   "counted": true,
+   "removed": 166,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1295,
+    "default": 1129,
+    "F1": 1129,
+    "F3": 1295,
+    "F5": 1295,
+    "F6": 1295,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4421",
+   "sc": "R",
+   "counted": true,
+   "removed": 166,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1317,
+    "default": 1151,
+    "F1": 1151,
+    "F3": 1317,
+    "F5": 1317,
+    "F6": 1317,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4492",
+   "sc": "R",
+   "counted": true,
+   "removed": 165,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": null,
+    "default": null,
+    "F1": null,
+    "F3": null,
+    "F5": null,
+    "F6": null,
+    "responsible": []
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4516",
+   "sc": "R",
+   "counted": true,
+   "removed": 161,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1366,
+    "default": 1205,
+    "F1": 1205,
+    "F3": 1366,
+    "F5": 1366,
+    "F6": 1366,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4551",
+   "sc": "R",
+   "counted": true,
+   "removed": 161,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1406,
+    "default": 1245,
+    "F1": 1245,
+    "F3": 1406,
+    "F5": 1406,
+    "F6": 1406,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4604",
+   "sc": "R",
+   "counted": true,
+   "removed": 194,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1410,
+    "default": 1216,
+    "F1": 1216,
+    "F3": 1410,
+    "F5": 1410,
+    "F6": 1410,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4661",
+   "sc": "R",
+   "counted": true,
+   "removed": 164,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1442,
+    "default": 1278,
+    "F1": 1278,
+    "F3": 1442,
+    "F5": 1442,
+    "F6": 1442,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4858",
+   "sc": "R",
+   "counted": true,
+   "removed": 214,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1509,
+    "default": 1295,
+    "F1": 1295,
+    "F3": 1509,
+    "F5": 1509,
+    "F6": 1509,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5175",
+   "sc": "R",
+   "counted": true,
+   "removed": 219,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1352,
+    "default": 1133,
+    "F1": 1133,
+    "F3": 1352,
+    "F5": 1352,
+    "F6": 1352,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5201",
+   "sc": "R",
+   "counted": true,
+   "removed": 200,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1355,
+    "default": 1155,
+    "F1": 1155,
+    "F3": 1355,
+    "F5": 1355,
+    "F6": 1355,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5231",
+   "sc": "R",
+   "counted": true,
+   "removed": 212,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1377,
+    "default": 1165,
+    "F1": 1165,
+    "F3": 1377,
+    "F5": 1377,
+    "F6": 1377,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5595",
+   "sc": "R",
+   "counted": false,
+   "removed": 206,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5613",
+   "sc": "R",
+   "counted": false,
+   "removed": 206,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5730",
+   "sc": "R",
+   "counted": false,
+   "removed": 297,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5839",
+   "sc": "R",
+   "counted": false,
+   "removed": 285,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5951",
+   "sc": "R",
+   "counted": false,
+   "removed": 279,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-6059",
+   "sc": "R",
+   "counted": false,
+   "removed": 309,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b1b",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-6196",
+   "sc": "R",
+   "counted": false,
+   "removed": 312,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4339::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "sc": "A",
+   "counted": true,
+   "removed": 152,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1295,
+    "default": 1143,
+    "F1": 1143,
+    "F3": 1295,
+    "F5": 1295,
+    "F6": 1295,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4339::test/20250227_sweagent-claude-3-7-20250219",
+   "sc": "A",
+   "counted": true,
+   "removed": 152,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4339::test/20251219_sonar-foundation-agent_claude-opus-4-5",
+   "sc": "A",
+   "counted": true,
+   "removed": 154,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4492::test/20240620_sweagent_claude3.5sonnet",
+   "sc": "A",
+   "counted": true,
+   "removed": 163,
+   "off_full": false,
+   "removed_failing": [
+    "tests/checkers/unittest_refactoring.py::test_class_tree_detection",
+    "tests/checkers/unittest_strings.py::test_str_eval",
+    "tests/checkers/unittest_utils.py::testGetArgumentFromCall",
+    "tests/checkers/unittest_utils.py::testGetArgumentFromCallError[foo(3)-kw0]",
+    "tests/checkers/unittest_utils.py::testGetArgumentFromCallError[foo(one=a, two=b, three=c)-kw1]",
+    "tests/checkers/unittest_utils.py::testGetArgumentFromCallExists[foo(a, b, c)-kw1]",
+    "tests/checkers/unittest_utils.py::testGetArgumentFromCallExists[foo(bar=3)-kw0]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[__builtins__-True]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[__file__-False]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[__path__-False]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[min-True]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[mybuiltin-False]",
+    "tests/checkers/unittest_utils.py::testIsBuiltin[whatever-False]",
+    "tests/checkers/unittest_utils.py::test_error_of_type",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_class",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_combined",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_decorator",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_for",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_for_else",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_if_elseif_else",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_if_simple",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_method",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_simple",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_try",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_try_except_else",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_try_except_else_finally",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_try_except_finally",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_while",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_while_else",
+    "tests/checkers/unittest_utils.py::test_get_node_last_lineno_with",
+    "tests/checkers/unittest_utils.py::test_inherit_from_std_ex_recursive_definition",
+    "tests/checkers/unittest_utils.py::test_is_subclass_of_node_b_derived_from_node_a",
+    "tests/checkers/unittest_utils.py::test_is_subclass_of_node_b_not_derived_from_node_a",
+    "tests/checkers/unittest_utils.py::test_is_subclass_of_not_classdefs",
+    "tests/checkers/unittest_utils.py::test_node_ignores_exception",
+    "tests/checkers/unittest_utils.py::test_parse_format_method_string",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node0-expected0]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node1-expected1]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node2-expected2]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node3-expected3]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node4-expected4]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node5-expected5]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node6-expected6]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node7-expected7]",
+    "tests/extensions/test_check_docs_utils.py::test_exception[raise_node8-expected8]",
+    "tests/extensions/test_check_docs_utils.py::test_space_indentation[   \\n  abc-3]",
+    "tests/extensions/test_check_docs_utils.py::test_space_indentation[  abc-2]",
+    "tests/extensions/test_check_docs_utils.py::test_space_indentation[-0]",
+    "tests/extensions/test_check_docs_utils.py::test_space_indentation[\\n  abc-0]",
+    "tests/extensions/test_check_docs_utils.py::test_space_indentation[abc-0]",
+    "tests/functional/r/redundant_unittest_assert.py::RegressionWithArgs::test",
+    "tests/functional/r/redundant_unittest_assert.py::Tests::test_something",
+    "tests/lint/unittest_expand_modules.py::test__basename_in_ignore_list_re_match",
+    "tests/lint/unittest_expand_modules.py::test__basename_in_ignore_list_re_nomatch",
+    "tests/lint/unittest_expand_modules.py::test_expand_modules[files_or_modules0-expected0]",
+    "tests/lint/unittest_expand_modules.py::test_expand_modules[files_or_modules1-expected1]",
+    "tests/lint/unittest_lint.py::TestPreprocessOptions::test_error_missing_expected_value",
+    "tests/lint/unittest_lint.py::TestPreprocessOptions::test_error_unexpected_value",
+    "tests/lint/unittest_lint.py::TestPreprocessOptions::test_value_equal",
+    "tests/lint/unittest_lint.py::TestPreprocessOptions::test_value_space",
+    "tests/lint/unittest_lint.py::test_more_args[case0]",
+    "tests/lint/unittest_lint.py::test_more_args[case1]",
+    "tests/lint/unittest_lint.py::test_more_args[case2]",
+    "tests/lint/unittest_lint.py::test_no_args",
+    "tests/lint/unittest_lint.py::test_one_arg[case0]",
+    "tests/lint/unittest_lint.py::test_one_arg[case1]",
+    "tests/lint/unittest_lint.py::test_one_arg[case2]",
+    "tests/lint/unittest_lint.py::test_one_arg[case3]",
+    "tests/lint/unittest_lint.py::test_one_arg[case4]",
+    "tests/lint/unittest_lint.py::test_pylint_home",
+    "tests/lint/unittest_lint.py::test_pylintrc",
+    "tests/lint/unittest_lint.py::test_pylintrc_parentdir",
+    "tests/lint/unittest_lint.py::test_pylintrc_parentdir_no_package",
+    "tests/lint/unittest_lint.py::test_two_similar_args[case0]",
+    "tests/lint/unittest_lint.py::test_two_similar_args[case1]",
+    "tests/lint/unittest_lint.py::test_two_similar_args[case2]",
+    "tests/lint/unittest_lint.py::test_two_similar_args[case3]",
+    "tests/message/unittest_message.py::test_new_message",
+    "tests/message/unittest_message_definition.py::TestMessagesDefinition::test_format_help",
+    "tests/message/unittest_message_definition.py::TestMessagesDefinition::test_may_be_emitted",
+    "tests/message/unittest_message_definition.py::TestMessagesDefinition::test_repr",
+    "tests/message/unittest_message_definition.py::TestMessagesDefinition::test_str",
+    "tests/message/unittest_message_definition.py::test_create_invalid_message_type[Q1234-Bad message type Q in 'Q1234']",
+    "tests/message/unittest_message_definition.py::test_create_invalid_message_type[W12345-Invalid message id 'W12345']",
+    "tests/message/unittest_message_definition_store.py::TestMessageDefinitionStore::test_message_help",
+    "tests/message/unittest_message_definition_store.py::TestMessageDefinitionStore::test_message_help_minmax",
+    "tests/message/unittest_message_definition_store.py::test_check_message_id",
+    "tests/message/unittest_message_definition_store.py::test_format_help",
+    "tests/message/unittest_message_definition_store.py::test_get_msg_display_string",
+    "tests/message/unittest_message_definition_store.py::test_list_messages",
+    "tests/message/unittest_message_definition_store.py::test_multiple_child_of_old_name",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages0-Inconsistent checker part in message id 'W4321' (expected 'x12xx' because we already had ['W1234']).]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages1-Message id 'W1234' cannot have both 'msg-symbol-one' and 'old-symbol' as symbolic name.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages2-Message id 'W1234' cannot have both 'msg-symbol-one' and 'old-symbol' as symbolic name.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages3-Message id 'W1201' cannot have both 'old-symbol-one' and 'old-symbol-two' as symbolic name.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages4-Message symbol 'msg-symbol' cannot be used for 'W1234' and 'W1235' at the same time. If you're creating an 'old_names' use 'old-msg-symbol' as the old symbol.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages5-Message symbol 'msg-symbol-one' cannot be used for 'W1230' and 'W1234' at the same time. If you're creating an 'old_names' use 'old-msg-symbol-one' as the old symbol.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages6-Message symbol 'msg-symbol-one' cannot be used for 'W1230' and 'W1234' at the same time. If you're creating an 'old_names' use 'old-msg-symbol-one' as the old symbol.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error[messages7-Message symbol 'old-symbol-one' cannot be used for 'W1230' and 'W1231' at the same time. If you're creating an 'old_names' use 'old-old-symbol-one' as the old symbol.]",
+    "tests/message/unittest_message_definition_store.py::test_register_error_new_id_duplicate_of_new",
+    "tests/message/unittest_message_definition_store.py::test_renamed_message_register",
+    "tests/message/unittest_message_id_store.py::test_add_msgid_and_symbol",
+    "tests/message/unittest_message_id_store.py::test_duplicate_msgid",
+    "tests/message/unittest_message_id_store.py::test_duplicate_symbol",
+    "tests/message/unittest_message_id_store.py::test_get_message_ids",
+    "tests/message/unittest_message_id_store.py::test_get_message_ids_not_existing",
+    "tests/message/unittest_message_id_store.py::test_len_str",
+    "tests/message/unittest_message_id_store.py::test_register_message_definitions",
+    "tests/test_numversion.py::test_numversion[-expected_numversion5]",
+    "tests/test_numversion.py::test_numversion[1.a-expected_numversion4]",
+    "tests/test_numversion.py::test_numversion[2.8.1-expected_numversion0]",
+    "tests/test_numversion.py::test_numversion[2.8.2+-expected_numversion1]",
+    "tests/test_numversion.py::test_numversion[2.8.3.dev3+g28c093c2.d20210428-expected_numversion10]",
+    "tests/test_numversion.py::test_numversion[3..0-expected_numversion3]",
+    "tests/test_numversion.py::test_numversion[3.0.0a0-expected_numversion2]",
+    "tests/test_numversion.py::test_numversion[3.0.0b1-expected_numversion6]",
+    "tests/test_numversion.py::test_numversion[3.0.0dev-234324234234f23abc4-expected_numversion8]",
+    "tests/test_numversion.py::test_numversion[3.0.0rc1-expected_numversion7]",
+    "tests/test_numversion.py::test_numversion[pylint-2.4.7-expected_numversion9]",
+    "tests/test_pragma_parser.py::test_disable_checker_with_number_in_name",
+    "tests/test_pragma_parser.py::test_missing_assignment",
+    "tests/test_pragma_parser.py::test_missing_keyword",
+    "tests/test_pragma_parser.py::test_missing_message",
+    "tests/test_pragma_parser.py::test_multiple_pragma_multiple_messages",
+    "tests/test_pragma_parser.py::test_parse_message_with_dash",
+    "tests/test_pragma_parser.py::test_simple_pragma",
+    "tests/test_pragma_parser.py::test_simple_pragma_multiple_messages",
+    "tests/test_pragma_parser.py::test_simple_pragma_no_messages",
+    "tests/test_pragma_parser.py::test_unknown_keyword_with_messages",
+    "tests/test_pragma_parser.py::test_unknown_keyword_without_messages",
+    "tests/test_pragma_parser.py::test_unsupported_assignment",
+    "tests/test_self.py::TestRunTC::test_modify_sys_path",
+    "tests/unittest_config.py::test__csv_validator_no_spaces",
+    "tests/unittest_config.py::test__csv_validator_spaces",
+    "tests/unittest_config.py::test__regexp_csv_validator_invalid",
+    "tests/unittest_config.py::test__regexp_csv_validator_valid",
+    "tests/unittest_config.py::test__regexp_validator_invalid",
+    "tests/unittest_config.py::test__regexp_validator_valid",
+    "tests/unittest_pyreverse_diadefs.py::TestDefaultDiadefGenerator::test_exctract_relations",
+    "tests/unittest_pyreverse_diadefs.py::TestDefaultDiadefGenerator::test_functional_relation_extraction",
+    "tests/unittest_pyreverse_diadefs.py::test_default_values",
+    "tests/unittest_pyreverse_diadefs.py::test_known_values1",
+    "tests/unittest_pyreverse_diadefs.py::test_known_values2",
+    "tests/unittest_pyreverse_diadefs.py::test_known_values3",
+    "tests/unittest_pyreverse_diadefs.py::test_known_values4",
+    "tests/unittest_pyreverse_diadefs.py::test_option_values",
+    "tests/unittest_pyreverse_diadefs.py::test_regression_dataclasses_inference",
+    "tests/unittest_pyreverse_inspector.py::test_class_implements",
+    "tests/unittest_pyreverse_inspector.py::test_class_implements_specialization",
+    "tests/unittest_pyreverse_inspector.py::test_concat_interfaces",
+    "tests/unittest_pyreverse_inspector.py::test_from_directory",
+    "tests/unittest_pyreverse_inspector.py::test_instance_attrs_resolution",
+    "tests/unittest_pyreverse_inspector.py::test_interfaces",
+    "tests/unittest_pyreverse_inspector.py::test_locals_assignment_resolution",
+    "tests/unittest_pyreverse_inspector.py::test_project_node",
+    "tests/unittest_pyreverse_writer.py::test_get_visibility[names0-special]",
+    "tests/unittest_pyreverse_writer.py::test_get_visibility[names1-private]",
+    "tests/unittest_pyreverse_writer.py::test_get_visibility[names2-public]",
+    "tests/unittest_pyreverse_writer.py::test_get_visibility[names3-protected]",
+    "tests/utils/unittest_ast_walker.py::TestASTWalker::test_check_messages",
+    "tests/utils/unittest_ast_walker.py::TestASTWalker::test_deprecated_methods",
+    "tests/utils/unittest_utils.py::test_decoding_stream_known_encoding",
+    "tests/utils/unittest_utils.py::test_decoding_stream_unknown_encoding"
+   ],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 163
+   },
+   "session": true,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+   "sc": "A",
+   "counted": true,
+   "removed": 165,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4669::test/20240820_honeycomb",
+   "sc": "A",
+   "counted": true,
+   "removed": 193,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4970::verified/20240820_honeycomb",
+   "sc": "A",
+   "counted": true,
+   "removed": 205,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4970::verified/20250627_agentless_MCTS-Refine-7B",
+   "sc": "A",
+   "counted": true,
+   "removed": 214,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5175::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sc": "A",
+   "counted": false,
+   "removed": 219,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5175::test/20250227_sweagent-claude-3-7-20250219",
+   "sc": "A",
+   "counted": false,
+   "removed": 219,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5231::test/20240620_sweagent_claude3.5sonnet",
+   "sc": "A",
+   "counted": true,
+   "removed": 212,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5231::test/20240820_honeycomb",
+   "sc": "A",
+   "counted": true,
+   "removed": 212,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": {
+    "off": 1377,
+    "default": 1165,
+    "F1": 1165,
+    "F3": 1377,
+    "F5": 1377,
+    "F6": 1377,
+    "responsible": [
+     "F1"
+    ]
+   }
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5231::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sc": "A",
+   "counted": true,
+   "removed": 212,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  },
+  {
+   "bench": "b3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-5231::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "sc": "A",
+   "counted": true,
+   "removed": 212,
+   "off_full": false,
+   "removed_failing": [],
+   "more_missed": {
+    "missed_visible": 0,
+    "missed": 0
+   },
+   "session": false,
+   "map_rerecorded": false,
+   "trackc": null
+  }
+ ],
+ "totals": {
+  "b1": 1216,
+  "heldout": 600,
+  "b1b": 270,
+  "b3": 278
+ }
+}
