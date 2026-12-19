@@ -9,3 +9,4 @@ httpcore and httpx); 3 paper_checks.py and PAPER_CHECKS.md; 4 the 6 B3 testmon r
 isolation runs; 5 the shared trace (side rows first), then both simulations; 6 section 8 and the rest, as agreed.
 
 - 2026-12-19T18:57Z gate3 armed to take over from gate2 at the seaborn->sphinx boundary (hold set; no block interrupted)
+- 2026-12-19T18:57Z night_queue.sh started (tmux nightqueue): waits for Track F's end, then make-up block, paper checks, main.window off, trace, after_tag.done
