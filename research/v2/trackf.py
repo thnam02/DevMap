@@ -208,6 +208,11 @@ def others():
             continue
         if name.startswith(("tmux-spawn-", "session-")) or name in ("init.scope", "dbus.service"):
             continue
+        # (2026-12-19) always present, never a job: the WSL keep-alive, and the tmux server's own scope (since the
+        # 12-16 resume it runs in app-tmux.slice/run-*.scope; its panes hold only waiting lane scripts, whose work
+        # runs as units of its own). Heavy work in a pane would still show in the load average check.
+        if name == "wsl-keepalive.service" or "/app-tmux.slice/" in d:
+            continue
         try:
             if open(os.path.join(d, "cgroup.procs")).read().strip():
                 out.append(name)
