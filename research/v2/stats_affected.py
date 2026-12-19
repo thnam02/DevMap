@@ -467,7 +467,7 @@ def _md(res):
           "|---|---|---|---|" + "---|" * len(cols)]
 
     def fr(C, a, n):
-        return "—" if not C.get(n) else f"{C.get(a, 0)}/{C[n]} ({100 * C.get(a, 0) / C[n]:.1f}%)"
+        return "â€”" if not C.get(n) else f"{C.get(a, 0)}/{C[n]} ({100 * C.get(a, 0) / C[n]:.1f}%)"
     for proj, P in list(R["projects"].items()) + [("**pooled**", {"counts": R["pooled"]})]:
         C = P["counts"]
         if not C.get("commits"):
