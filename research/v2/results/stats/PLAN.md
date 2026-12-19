@@ -736,3 +736,35 @@ dunder whose value is the very object an untracked module holds (an install-gene
 5. "The 90% shortcut (applied again after the change)": v2.6.0 decides it on edited functions before the comparison,
    so the new rule cannot change it. Either it stays as it is, or it is a new check: full suite when the simulated
    selection reaches 90% of the test time. Also: the 200-name cap stays?
+
+### 10b. Line-level estimate (exploratory, decided after results were seen; added 2026-12-19, user)
+
+Same rules as section 10: stored data only, development benchmarks only (B1 S and F, B1b, B3; held-out excluded
+entirely), definitions committed before any number, never during a Track F timing block. This is an estimate that
+borrows testmon's line data; it is not a ValueRTS result, and the report says so at the top.
+
+- Per pair-scenario, the v2.6.0 default selection (Track E's row) is split by the reason each test was selected:
+  changed function in its record; import-time value (package side or test side, class change included); data file;
+  always selected; shared test code / agent tests / new-module finders / docstring readers; a fallback (full suite).
+  The reasons come from the traced re-run of section 10.2 point 1 (the same run), with its selection checked equal to
+  Track E's (9a); a row that differs is left out and listed.
+- A test selected only because its record holds a changed function (no other reason above) is kept only if testmon's
+  stored selection for the same row contains it (test ids compared as the scoring compares them, after the tree-path
+  rename). Everything else in the selection stays. The 90% shortcut and full-suite rows stay as they are.
+- A row where testmon has no valid selection (no stored selection, tool did not run, package list differs, error) is
+  left unchanged and counted.
+- Kind of change: function body only, import-time only, both (as section 10).
+- Report, results/stats/LINE_LEVEL_ESTIMATE.md:
+  1. mean and median test-time share before and after, per benchmark and scenario, and by kind of change;
+  2. safety: every failing test selected by v2.6.0 default that the estimate drops, with pair and test, and whether
+     testmon itself missed it; complete-case counts before and after (B1 of 116, B1b of 175, B3 of 322);
+  3. rows where testmon had no valid selection, counted (left unchanged);
+  4. reruns a real line recording would need: for each pair with an edited function body, the tests whose record holds
+     an edited function, and their summed test time; total hours.
+
+Open points, put to the user before any number (2026-12-19):
+6. Item 4's test time: per-test durations as stored for the base run of the row (the plain run's per-test times), or
+   another source if you have one in mind. Where a row has no per-test durations stored, its tests are counted and its
+   time shown as missing, not estimated.
+7. A test with a changed function in its record and also order-in-file (F2) is not applicable: F2 is off in v2.6.0
+   default. A test that has a changed function and also another reason counts as "other reason" (kept).
