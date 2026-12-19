@@ -556,3 +556,23 @@ src/, side slice):
 
 Of the two files' 9 tests, 6 fail on v2.5.1 (the four F3 tests that need F3, the two F5 "only without F5" tests) and 3
 pass there (no dunder reported on unchanged code; a package name and a star import still match); all 9 pass on v2.6.0.
+
+## Results: held-out cost of the default set on release-merge pairs (recorded 2026-12-19, user)
+
+From Track E's rows (results/v26/HELDOUT_SHARES.md 1ded1170, v26_heldout_shares.py 38703f67; reporting only). Mean /
+median share of test time, %, every scenario row (S and F) of the held-out pairs:
+
+| Held-out | ValueRTS v2.5.1 | ValueRTS v2.6.0 default | v2.6.0 + order-in-file | testmon | NameRTS | EkstaP | traditional rule |
+|---|---|---|---|---|---|---|---|
+| All 300 pairs | 12.2 / 3.6 | 28.9 / 7.1 | 32.0 / 11.4 | 28.0 / 7.0 | 14.5 / 0.0 | 75.0 / 100.0 | 56.6 / 100.0 |
+| Without the 70 release-merge pairs | 14.7 / 5.6 | 15.6 / 5.6 | 19.7 / 6.4 | 16.3 / 1.5 | 18.5 / 2.4 | 67.4 / 98.3 | 43.4 / 14.3 |
+
+- **The default set's held-out cost rises on release-merge pairs, through F3.** On boto3, 48 of 50 pairs are release
+  merges; on all 96 of their scenario rows v2.6.0 costs more than every switch off (boto3's mean share 2.0 % → 98.0 %), and
+  on each the only import-state change is the module dunder `boto3:__version__` (none with every switch off), which F3
+  compares and v2.5.1 did not: a release merge bumps the version. s3transfer's 22 release-merge pairs also show a dunder change but cost no more
+  (their selections did not grow). Without release merges the default set moves 14.7 / 5.6 → 15.6 / 5.6; that rise is
+  networkx: 16 scenario rows, not release merges, each with a dunder change F3 compares (`__version__` 8, `__all__` 4,
+  `__doc__` 4).
+- **Nothing was changed in response.** The tool was frozen at the tag (proviso-v2.6.0, a7ebd14b), and held-out is not
+  used for choices about the tool.
