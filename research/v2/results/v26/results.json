@@ -1,0 +1,5215 @@
+{
+ "written": "2026-12-19T09:37:15Z",
+ "benches": {
+  "b1": {
+   "dask": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.42552,
+      "median": 0.26865
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.431047,
+      "median": 0.26865
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.518235,
+      "median": 0.4718
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 80,
+    "check_list": []
+   },
+   "datasette": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.5935701923076923,
+      "median": 0.703
+     },
+     "v2.6.0": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.619810576923077,
+      "median": 0.90365
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.7207798076923077,
+      "median": 0.9412
+     }
+    },
+    "paired": 52,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 104,
+    "check_equal": 104,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 76,
+    "check_list": []
+   },
+   "loguru": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.426441,
+      "median": 0.1815
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.426441,
+      "median": 0.1815
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.473484,
+      "median": 0.4992
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 52,
+    "check_list": []
+   },
+   "pvlib": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.100144,
+      "median": 0.00855
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.100144,
+      "median": 0.00855
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.104624,
+      "median": 0.009000000000000001
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {
+     "pvlib.ivtools.sdm:__name__ (pvlib/ivtools/sdm/__init__.py)": [
+      "56911eea9905 F",
+      "56911eea9905 S"
+     ],
+     "pvlib.ivtools.sdm:__doc__ (pvlib/ivtools/sdm/__init__.py)": [
+      "56911eea9905 F",
+      "56911eea9905 S"
+     ],
+     "pvlib.ivtools.sdm:__package__ (pvlib/ivtools/sdm/__init__.py)": [
+      "56911eea9905 F",
+      "56911eea9905 S"
+     ]
+    },
+    "order_in_file_rows": 72,
+    "check_list": []
+   },
+   "pygments": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 5,
+      "mean": 0.14420961538461538,
+      "median": 0.020900000000000002
+     },
+     "v2.6.0": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 5,
+      "mean": 0.14704423076923076,
+      "median": 0.02165
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 5,
+      "mean": 0.15157211538461537,
+      "median": 0.022150000000000003
+     }
+    },
+    "paired": 52,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 104,
+    "check_equal": 104,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 16,
+    "check_list": []
+   },
+   "pylint": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.413487,
+      "median": 0.31945
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.413487,
+      "median": 0.31945
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 10,
+      "mean": 0.537054,
+      "median": 0.6434
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 78,
+    "check_differs": [
+     [
+      "1812899d04b5",
+      "F",
+      {},
+      false
+     ],
+     [
+      "1e0844804b87",
+      "S",
+      {},
+      false
+     ],
+     [
+      "1e0844804b87",
+      "F",
+      {},
+      false
+     ],
+     [
+      "2bb1a4494899",
+      "F",
+      {},
+      false
+     ],
+     [
+      "31cf98e81f24",
+      "S",
+      {},
+      false
+     ],
+     [
+      "31cf98e81f24",
+      "F",
+      {},
+      false
+     ],
+     [
+      "48473141e7bd",
+      "F",
+      {},
+      false
+     ],
+     [
+      "512c8bee6cd2",
+      "F",
+      {},
+      false
+     ],
+     [
+      "58092f5273a8",
+      "F",
+      {},
+      false
+     ],
+     [
+      "77481a6e36fa",
+      "F",
+      {},
+      false
+     ],
+     [
+      "7d6f3f230e03",
+      "F",
+      {},
+      false
+     ],
+     [
+      "7f5e9965f01a",
+      "F",
+      {},
+      false
+     ],
+     [
+      "a964b20b3a50",
+      "F",
+      {},
+      false
+     ],
+     [
+      "b0c50ba7bc2e",
+      "F",
+      {},
+      false
+     ],
+     [
+      "c23674554a7f",
+      "F",
+      {},
+      false
+     ],
+     [
+      "cd7c012ea726",
+      "F",
+      {},
+      false
+     ],
+     [
+      "d69d13a459d7",
+      "F",
+      {},
+      false
+     ],
+     [
+      "e6cbd41e9322",
+      "S",
+      {},
+      false
+     ],
+     [
+      "e6cbd41e9322",
+      "F",
+      {},
+      false
+     ],
+     [
+      "ed5963235706",
+      "F",
+      {},
+      false
+     ]
+    ],
+    "dunders_untracked": {},
+    "order_in_file_rows": 68,
+    "check_list": [
+     {
+      "id": "1812899d04b535e2099ea0f9b8814ff3b266d9a9",
+      "sc": "F",
+      "class": "a",
+      "detail": "160 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "1e0844804b8780864ce3a160c0866c7016c5b20d",
+      "sc": "S",
+      "class": "a",
+      "detail": "1601 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "1e0844804b8780864ce3a160c0866c7016c5b20d",
+      "sc": "F",
+      "class": "a",
+      "detail": "1601 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "2bb1a4494899647518ec180f3ec5cc44850c081c",
+      "sc": "F",
+      "class": "a",
+      "detail": "74 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "31cf98e81f249e76893d62d7de21473bbc92e5a6",
+      "sc": "S",
+      "class": "a",
+      "detail": "688 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "31cf98e81f249e76893d62d7de21473bbc92e5a6",
+      "sc": "F",
+      "class": "a",
+      "detail": "689 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "48473141e7bd133561660ec022d631051d9e6cf5",
+      "sc": "F",
+      "class": "a",
+      "detail": "24 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "512c8bee6cd237a8e56ab5527ee2876d8070c0d6",
+      "sc": "F",
+      "class": "a",
+      "detail": "92 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "58092f5273a8581ee39750ec10e4332dc14cb112",
+      "sc": "F",
+      "class": "a",
+      "detail": "111 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "77481a6e36fa7fa6b8530e9a300af840867e4df4",
+      "sc": "F",
+      "class": "a",
+      "detail": "151 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "7d6f3f230e038eabee2efc75628329fe74aa943e",
+      "sc": "F",
+      "class": "a",
+      "detail": "83 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "7f5e9965f01a767490c2c9ae69e3150ba03999eb",
+      "sc": "F",
+      "class": "a",
+      "detail": "45 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "a964b20b3a5024e5e37574e7e523746537491fc6",
+      "sc": "F",
+      "class": "a",
+      "detail": "26 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "b0c50ba7bc2e7fb639f569c58a82e4234eadae9f",
+      "sc": "F",
+      "class": "a",
+      "detail": "78 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "c23674554a7fac2fbb390cb6712a51bcc44451a6",
+      "sc": "F",
+      "class": "a",
+      "detail": "80 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "cd7c012ea7261837de46b4cd7d03a97242606345",
+      "sc": "F",
+      "class": "a",
+      "detail": "24 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "d69d13a459d7947af33fe835bbe4a31a854b16c2",
+      "sc": "F",
+      "class": "a",
+      "detail": "27 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "e6cbd41e932268e2a15e726b28a7ebd8ce82b0f5",
+      "sc": "S",
+      "class": "a",
+      "detail": "559 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "e6cbd41e932268e2a15e726b28a7ebd8ce82b0f5",
+      "sc": "F",
+      "class": "a",
+      "detail": "560 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w0",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "ed5963235706741560b095bd7e5a8865e3be1009",
+      "sc": "F",
+      "class": "a",
+      "detail": "97 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w2",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "f98805e130f5b7c6b9eee0d4439963c3351058b8",
+      "sc": "S",
+      "class": "a",
+      "detail": "1204 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "f98805e130f5b7c6b9eee0d4439963c3351058b8",
+      "sc": "F",
+      "class": "a",
+      "detail": "1204 tests; stored ids renamed from trees/vo* to pylint/trees/b1-w1",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     }
+    ]
+   },
+   "seaborn": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.317545,
+      "median": 0.17315000000000003
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.344812,
+      "median": 0.18115
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.410623,
+      "median": 0.2945
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 84,
+    "check_list": []
+   },
+   "sphinx": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 3,
+      "missed_tests": 3,
+      "miss_rows_original": 3,
+      "missed_tests_original": 3,
+      "full_suite": 6,
+      "mean": 0.399008,
+      "median": 0.2051
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 3,
+      "missed_tests": 3,
+      "miss_rows_original": 3,
+      "missed_tests_original": 3,
+      "full_suite": 6,
+      "mean": 0.399252,
+      "median": 0.2051
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 3,
+      "missed_tests": 3,
+      "miss_rows_original": 3,
+      "missed_tests_original": 3,
+      "full_suite": 6,
+      "mean": 0.664555,
+      "median": 0.6349
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {
+     "sphinx._cli:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc._docstrings:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc.importer:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autodoc.type_comment:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_generate.py)": [
+      "465b758a35f6 F",
+      "465b758a35f6 S"
+     ],
+     "sphinx._cli:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc._docstrings:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc._generate:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc._signatures:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc.importer:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autodoc.type_comment:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_names.py)": [
+      "4d2bd1e86243 F",
+      "4d2bd1e86243 S"
+     ],
+     "sphinx._cli:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc._docstrings:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc._generate:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc.importer:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autodoc.type_comment:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_signatures.py)": [
+      "6de23cd95e4b F",
+      "6de23cd95e4b S"
+     ],
+     "sphinx._cli:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._docstrings:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._generate:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._names:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc._signatures:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc.importer:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_type_comments.py)": [
+      "796a5722e080 F",
+      "796a5722e080 S"
+     ],
+     "sphinx._cli:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc._documenters:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc.importer:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autodoc.type_comment:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_docstrings.py)": [
+      "8923f086769e F",
+      "8923f086769e S"
+     ],
+     "sphinx._cli:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.application:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders._epub_base:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.changes:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.dummy:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.epub3:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.gettext:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.html:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.html._build_info:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.latex:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.latex.theming:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.latex.transforms:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.linkcheck:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.manpage:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.singlehtml:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.texinfo:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.text:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.builders.xml:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.cmd.build:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.cmd.quickstart:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.config:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.directives.code:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.directives.other:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.directives.patches:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.c:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.c._symbol:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.citation:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.cpp:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.cpp._symbol:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.javascript:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.math:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.python:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.rst:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.domains.std:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.environment:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.environment.adapters.indexentries:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.environment.adapters.toctree:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.environment.collectors.asset:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.environment.collectors.toctree:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.events:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.apidoc._cli:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.apidoc._extension:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.apidoc._generate:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.apidoc._shared:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._directive_options:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._docstrings:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._generate:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._member_finder:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._names:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._signatures:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc._type_comments:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autodoc.preserve_defaults:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autosectionlabel:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autosummary:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.autosummary.generate:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.coverage:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.doctest:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.duration:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.extlinks:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.graphviz:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.imgmath:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.intersphinx._load:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.intersphinx._resolve:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.napoleon.docstring:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.todo:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.ext.viewcode:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.extension:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.highlighting:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.locale:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.project:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.registry:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.roles:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.theming:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.transforms:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.transforms.i18n:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.transforms.post_transforms:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.transforms.post_transforms.images:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.display:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.docfields:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.docutils:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.fileutil:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.i18n:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.inventory:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.nodes:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.osutil:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.util.rst:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.writers.html5:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.writers.latex:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ],
+     "sphinx.writers.texinfo:__ (sphinx/ext/autodoc/_loader.py)": [
+      "f7b98a03c631 F",
+      "f7b98a03c631 S"
+     ]
+    },
+    "order_in_file_rows": 86,
+    "check_list": []
+   },
+   "sqlalchemy": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.2794567307692308,
+      "median": 0.0254
+     },
+     "v2.6.0": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.2797509615384615,
+      "median": 0.0258
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 18,
+      "mean": 0.4137125,
+      "median": 0.0385
+     }
+    },
+    "paired": 52,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 104,
+    "check_equal": 104,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 64,
+    "check_list": []
+   },
+   "sqlglot": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 20,
+      "mean": 0.5602740384615384,
+      "median": 0.7123
+     },
+     "v2.6.0": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 20,
+      "mean": 0.5602740384615384,
+      "median": 0.7123
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 104,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 20,
+      "mean": 0.600376923076923,
+      "median": 0.8270500000000001
+     }
+    },
+    "paired": 52,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 104,
+    "check_equal": 104,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 60,
+    "check_list": []
+   },
+   "sympy": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.244106,
+      "median": 0.04235
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.244106,
+      "median": 0.04235
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.35696100000000003,
+      "median": 0.10039999999999999
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 90,
+    "check_list": []
+   },
+   "xarray": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.377639,
+      "median": 0.21434999999999998
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.377653,
+      "median": 0.21434999999999998
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.43118,
+      "median": 0.34155
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 74,
+    "check_list": []
+   }
+  },
+  "heldout": {
+   "boto3": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.02,
+      "median": 0.0
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.98,
+      "median": 1.0
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.98,
+      "median": 1.0
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 0,
+    "check_list": []
+   },
+   "fsspec": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.142328,
+      "median": 0.06265
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.142328,
+      "median": 0.06265
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.174844,
+      "median": 0.0754
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 96,
+    "check_list": []
+   },
+   "networkx": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.03515,
+      "median": 0.0
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.074747,
+      "median": 5e-05
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.082312,
+      "median": 0.00015000000000000001
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 56,
+    "check_list": []
+   },
+   "packaging": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.137731,
+      "median": 0.08415
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.137731,
+      "median": 0.08415
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.209984,
+      "median": 0.1366
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 70,
+    "check_list": []
+   },
+   "s3transfer": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.180022,
+      "median": 0.078
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.180022,
+      "median": 0.078
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.192535,
+      "median": 0.08030000000000001
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 42,
+    "check_list": []
+   },
+   "urllib3": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.218113,
+      "median": 0.02745
+     },
+     "v2.6.0": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.218113,
+      "median": 0.02745
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 100,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.282712,
+      "median": 0.2175
+     }
+    },
+    "paired": 50,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 100,
+    "check_equal": 100,
+    "check_differs": [],
+    "dunders_untracked": {
+     "urllib3:__version__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__name__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__package__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__annotations__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__all__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__version__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3._version:__version_tuple__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ],
+     "urllib3.connection:__version__ (src/urllib3/_version.py)": [
+      "01cd60b539f8 F",
+      "01cd60b539f8 S",
+      "10794eabe13e F",
+      "10794eabe13e S",
+      "13fa1e033b37 F",
+      "13fa1e033b37 S",
+      "52dfb19e055b F",
+      "52dfb19e055b S",
+      "5feb993421a4 F",
+      "5feb993421a4 S",
+      "627636551e0e F",
+      "627636551e0e S",
+      "7bf6c6c728a4 F",
+      "7bf6c6c728a4 S",
+      "8883fd900057 F",
+      "8883fd900057 S",
+      "8a26020bc5a0 F",
+      "8a26020bc5a0 S",
+      "8f5c1b46387b F",
+      "8f5c1b46387b S",
+      "9101f581a8b3 F",
+      "9101f581a8b3 S",
+      "911bc94d2275 F",
+      "911bc94d2275 S",
+      "9a209d21087d F",
+      "9a209d21087d S",
+      "c284372e2e11 F",
+      "c284372e2e11 S",
+      "cd770b059b54 F",
+      "cd770b059b54 S",
+      "e18a0d1a1592 F",
+      "e18a0d1a1592 S",
+      "e6cc4bf15798 F",
+      "e6cc4bf15798 S",
+      "ed0ed075c6b9 F",
+      "ed0ed075c6b9 S",
+      "f5a5dae331c7 F",
+      "f5a5dae331c7 S"
+     ]
+    },
+    "order_in_file_rows": 66,
+    "check_list": []
+   }
+  },
+  "b1b": {
+   "mwaskom__seaborn": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 9,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.13748888888888888,
+      "median": 0.0623
+     },
+     "v2.6.0": {
+      "rows": 9,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.13748888888888888,
+      "median": 0.0623
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 9,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.23027777777777778,
+      "median": 0.0805
+     }
+    },
+    "paired": 9,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 21,
+    "check_equal": 21,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 9,
+    "check_list": []
+   },
+   "pallets__flask": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     },
+     "v2.6.0": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     }
+    },
+    "paired": 0,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 10,
+    "check_equal": 10,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 0,
+    "check_list": []
+   },
+   "pydata__xarray": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 37,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.3661972972972973,
+      "median": 0.1052
+     },
+     "v2.6.0": {
+      "rows": 37,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.3661972972972973,
+      "median": 0.1052
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 37,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 6,
+      "mean": 0.4781783783783784,
+      "median": 0.323
+     }
+    },
+    "paired": 37,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 107,
+    "check_equal": 107,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 31,
+    "check_list": []
+   },
+   "pylint-dev__pylint": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 21,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.8533761904761905,
+      "median": 1.0
+     },
+     "v2.6.0": {
+      "rows": 21,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.850895238095238,
+      "median": 0.994
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 21,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.9069428571428572,
+      "median": 0.9955
+     }
+    },
+    "paired": 21,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 40,
+    "check_equal": 40,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 19,
+    "check_list": []
+   },
+   "pytest-dev__pytest": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 7,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.7820285714285714,
+      "median": 1.0
+     },
+     "v2.6.0": {
+      "rows": 7,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.7820285714285714,
+      "median": 1.0
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 7,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 4,
+      "mean": 0.7862142857142858,
+      "median": 1.0
+     }
+    },
+    "paired": 7,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 7,
+    "check_equal": 7,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 3,
+    "check_list": []
+   },
+   "sphinx-doc__sphinx": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 85,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.4541729411764706,
+      "median": 0.3409
+     },
+     "v2.6.0": {
+      "rows": 85,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.45417411764705884,
+      "median": 0.3409
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 85,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 1,
+      "mean": 0.5771058823529411,
+      "median": 0.599
+     }
+    },
+    "paired": 85,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 85,
+    "check_equal": 85,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 81,
+    "check_list": []
+   },
+   "sympy__sympy": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 25,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.15123999999999999,
+      "median": 0.0154
+     },
+     "v2.6.0": {
+      "rows": 25,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.15123999999999999,
+      "median": 0.0154
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 25,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": 0.224736,
+      "median": 0.0241
+     }
+    },
+    "paired": 25,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 25,
+    "check_equal": 25,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 22,
+    "check_list": []
+   }
+  },
+  "b3": {
+   "mwaskom__seaborn": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 15,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.17376,
+      "median": 0.0428
+     },
+     "v2.6.0": {
+      "rows": 15,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.17376,
+      "median": 0.0428
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 15,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.18432,
+      "median": 0.043
+     }
+    },
+    "paired": 15,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 31,
+    "check_equal": 31,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 13,
+    "check_list": []
+   },
+   "pallets__flask": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     },
+     "v2.6.0": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 0,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 0,
+      "mean": null,
+      "median": null
+     }
+    },
+    "paired": 0,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 0,
+    "check_equal": 0,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 0,
+    "check_list": []
+   },
+   "pydata__xarray": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 74,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.44591621621621624,
+      "median": 0.2872
+     },
+     "v2.6.0": {
+      "rows": 74,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.44591756756756756,
+      "median": 0.2872
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 74,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 16,
+      "mean": 0.5915364864864865,
+      "median": 0.5343
+     }
+    },
+    "paired": 74,
+    "without_rerun": 0,
+    "map_rerecorded": [
+     {
+      "id": "pydata__xarray-6744::verified/20241001_nfactorial",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 26,
+       "full": false,
+       "time_share": 0.0224,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 26,
+       "full": false,
+       "time_share": 0.0215,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 26,
+       "full": false,
+       "time_share": 0.0215,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     }
+    ],
+    "check_rows": 92,
+    "check_equal": 92,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 58,
+    "check_list": [
+     {
+      "id": "pydata__xarray-6744::verified/20241001_nfactorial",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0224 -> 0.0215, test_s 2.28 -> 2.39",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     }
+    ]
+   },
+   "pylint-dev__pylint": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 18,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 0,
+      "missed_tests_original": 0,
+      "full_suite": 2,
+      "mean": 0.8887777777777778,
+      "median": 1.0
+     },
+     "v2.6.0": {
+      "rows": 18,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 1,
+      "missed_tests_original": 163,
+      "full_suite": 2,
+      "mean": 0.8858055555555556,
+      "median": 0.99505
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 18,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 1,
+      "missed_tests_original": 154,
+      "full_suite": 2,
+      "mean": 0.9276333333333333,
+      "median": 0.9972000000000001
+     }
+    },
+    "paired": 18,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 27,
+    "check_equal": 27,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 15,
+    "check_list": []
+   },
+   "pytest-dev__pytest": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 8,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 1,
+      "missed_tests_original": 3151,
+      "full_suite": 3,
+      "mean": 0.6472625,
+      "median": 0.67115
+     },
+     "v2.6.0": {
+      "rows": 8,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 1,
+      "missed_tests_original": 3151,
+      "full_suite": 3,
+      "mean": 0.6472625,
+      "median": 0.67115
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 8,
+      "miss_rows": 0,
+      "missed_tests": 0,
+      "miss_rows_original": 1,
+      "missed_tests_original": 2545,
+      "full_suite": 3,
+      "mean": 0.6759125,
+      "median": 0.7295
+     }
+    },
+    "paired": 8,
+    "without_rerun": 0,
+    "map_rerecorded": [],
+    "check_rows": 8,
+    "check_equal": 8,
+    "check_differs": [],
+    "dunders_untracked": {},
+    "order_in_file_rows": 4,
+    "check_list": []
+   },
+   "sphinx-doc__sphinx": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 84,
+      "miss_rows": 16,
+      "missed_tests": 1715,
+      "miss_rows_original": 16,
+      "missed_tests_original": 1715,
+      "full_suite": 7,
+      "mean": 0.4975988095238095,
+      "median": 0.31184999999999996
+     },
+     "v2.6.0": {
+      "rows": 84,
+      "miss_rows": 16,
+      "missed_tests": 1715,
+      "miss_rows_original": 16,
+      "missed_tests_original": 1715,
+      "full_suite": 7,
+      "mean": 0.4990142857142857,
+      "median": 0.31184999999999996
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 84,
+      "miss_rows": 4,
+      "missed_tests": 252,
+      "miss_rows_original": 4,
+      "missed_tests_original": 252,
+      "full_suite": 7,
+      "mean": 0.6250369047619048,
+      "median": 0.61695
+     }
+    },
+    "paired": 84,
+    "without_rerun": 0,
+    "map_rerecorded": [
+     {
+      "id": "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 57,
+       "full": false,
+       "time_share": 0.2465,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 57,
+       "full": false,
+       "time_share": 0.242,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 57,
+       "full": false,
+       "time_share": 0.242,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 121,
+       "full": false,
+       "time_share": 0.5245,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 121,
+       "full": false,
+       "time_share": 0.5,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 121,
+       "full": false,
+       "time_share": 0.5,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 1650,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 1650,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 1650,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 77,
+       "full": false,
+       "time_share": 0.2633,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 77,
+       "full": false,
+       "time_share": 0.2541,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 77,
+       "full": false,
+       "time_share": 0.2541,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     }
+    ],
+    "check_rows": 80,
+    "check_equal": 79,
+    "check_differs": [
+     [
+      "sphinx-doc__",
+      "A",
+      {
+       "selected": [
+        444,
+        445
+       ],
+       "time_share": [
+        0.6784,
+        0.6785
+       ],
+       "skipped_exec": [
+        1407,
+        1406
+       ]
+      },
+      false
+     ]
+    ],
+    "dunders_untracked": {},
+    "order_in_file_rows": 76,
+    "check_list": [
+     {
+      "id": "sphinx-doc__sphinx-11445::verified/20241125_enginelabs",
+      "sc": "A",
+      "class": "c",
+      "detail": "0 added, 1 dropped of universe 1851 (0.05%)",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.2465 -> 0.242, test_s 10.79 -> 8.9",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.5245 -> 0.5, test_s 22.96 -> 18.39",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 43.77 -> 36.79",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.2633 -> 0.2541, test_s 11.52 -> 9.35",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     }
+    ]
+   },
+   "sympy__sympy": {
+    "cols": {
+     "v2.5.1": {
+      "rows": 123,
+      "miss_rows": 8,
+      "missed_tests": 449,
+      "miss_rows_original": 9,
+      "missed_tests_original": 11005,
+      "full_suite": 30,
+      "mean": 0.38202520325203254,
+      "median": 0.0353
+     },
+     "v2.6.0": {
+      "rows": 123,
+      "miss_rows": 8,
+      "missed_tests": 449,
+      "miss_rows_original": 9,
+      "missed_tests_original": 11005,
+      "full_suite": 30,
+      "mean": 0.3901487804878049,
+      "median": 0.0341
+     },
+     "v2.6.0 + order-in-file": {
+      "rows": 123,
+      "miss_rows": 1,
+      "missed_tests": 19,
+      "miss_rows_original": 2,
+      "missed_tests_original": 10574,
+      "full_suite": 30,
+      "mean": 0.45412845528455287,
+      "median": 0.1623
+     }
+    },
+    "paired": 123,
+    "without_rerun": 0,
+    "map_rerecorded": [
+     {
+      "id": "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 2060,
+       "full": false,
+       "time_share": 0.8612,
+       "missed_visible": 3,
+       "missed": 3
+      },
+      "off, same map": {
+       "selected": 2059,
+       "full": false,
+       "time_share": 0.8598,
+       "missed_visible": 3,
+       "missed": 3
+      },
+      "v2.6.0": {
+       "selected": 2059,
+       "full": false,
+       "time_share": 0.8598,
+       "missed_visible": 3,
+       "missed": 3
+      }
+     },
+     {
+      "id": "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 9848,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-21596::verified/20241023_emergent",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 9912,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 9912,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 9912,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 636,
+       "full": false,
+       "time_share": 0.4357,
+       "missed_visible": 16,
+       "missed": 16
+      },
+      "off, same map": {
+       "selected": 639,
+       "full": false,
+       "time_share": 0.4582,
+       "missed_visible": 16,
+       "missed": 16
+      },
+      "v2.6.0": {
+       "selected": 639,
+       "full": false,
+       "time_share": 0.4582,
+       "missed_visible": 16,
+       "missed": 16
+      }
+     },
+     {
+      "id": "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 28,
+       "full": false,
+       "time_share": 0.0034,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 28,
+       "full": false,
+       "time_share": 0.0032,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 28,
+       "full": false,
+       "time_share": 0.0032,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22456::verified/20250522_tools_claude-4-opus",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 10220,
+       "full": false,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 10220,
+       "full": false,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 10220,
+       "full": false,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0353,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0353,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 171,
+       "full": false,
+       "time_share": 0.0355,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 171,
+       "full": false,
+       "time_share": 0.0341,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 171,
+       "full": false,
+       "time_share": 0.0341,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0353,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 155,
+       "full": false,
+       "time_share": 0.0339,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 10460,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 10460,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 10460,
+       "full": true,
+       "time_share": 1.0,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24213::lite/20240728_sweagent_gpt4o",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0119,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0119,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0119,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 11,
+       "full": false,
+       "time_share": 0.0106,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 3047,
+       "full": false,
+       "time_share": 0.8188,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 3054,
+       "full": false,
+       "time_share": 0.8208,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 3054,
+       "full": false,
+       "time_share": 0.8208,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 3047,
+       "full": false,
+       "time_share": 0.8188,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 3054,
+       "full": false,
+       "time_share": 0.8208,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 3054,
+       "full": false,
+       "time_share": 0.8208,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     },
+     {
+      "id": "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+      "sc": "A",
+      "counted": true,
+      "v2.5.1 stored": {
+       "selected": 600,
+       "full": false,
+       "time_share": 0.2489,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "off, same map": {
+       "selected": 602,
+       "full": false,
+       "time_share": 0.256,
+       "missed_visible": 0,
+       "missed": 0
+      },
+      "v2.6.0": {
+       "selected": 602,
+       "full": false,
+       "time_share": 0.256,
+       "missed_visible": 0,
+       "missed": 0
+      }
+     }
+    ],
+    "check_rows": 105,
+    "check_equal": 102,
+    "check_differs": [
+     [
+      "sympy__sympy",
+      "A",
+      {
+       "test_s": [
+        1422.42,
+        1526.33
+       ]
+      },
+      true
+     ],
+     [
+      "sympy__sympy",
+      "A",
+      {
+       "test_s": [
+        1422.42,
+        1526.33
+       ]
+      },
+      true
+     ],
+     [
+      "sympy__sympy",
+      "A",
+      {
+       "test_s": [
+        1422.42,
+        1526.33
+       ]
+      },
+      true
+     ]
+    ],
+    "dunders_untracked": {},
+    "order_in_file_rows": 90,
+    "check_list": [
+     {
+      "id": "sympy__sympy-20801::verified/20241120_artemis_agent",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1526.33 -> 1422.42",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-20801::verified/20250520_openhands_devstral_small",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1526.33 -> 1422.42",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1526.33 -> 1422.42",
+      "counted": true,
+      "map_rerecorded": false,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1596.84 -> 1603.84",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+      "sc": "A",
+      "class": "c",
+      "detail": "0 added, 1 dropped of universe 9848 (0.01%)",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1596.84 -> 1603.84",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-21596::verified/20241023_emergent",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1547.81 -> 1576.44",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "sc": "A",
+      "class": "c",
+      "detail": "4 added, 1 dropped of universe 10211 (0.05%)",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0034 -> 0.0032, test_s 3.88 -> 3.59",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22456::verified/20250522_tools_claude-4-opus",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1141.39 -> 1106.5",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0353 -> 0.0339, test_s 40.6 -> 37.33",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0353 -> 0.0339, test_s 40.6 -> 37.33",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0355 -> 0.0341, test_s 40.86 -> 37.59",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0353 -> 0.0339, test_s 40.6 -> 37.33",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+      "sc": "A",
+      "class": "b",
+      "detail": "test_s 1061.05 -> 1056.7",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24213::lite/20240728_sweagent_gpt4o",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0119 -> 0.0106, test_s 15.93 -> 12.36",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0119 -> 0.0106, test_s 15.93 -> 12.36",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0",
+      "sc": "A",
+      "class": "b",
+      "detail": "time_share 0.0119 -> 0.0106, test_s 15.93 -> 12.36",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24",
+      "sc": "A",
+      "class": "c",
+      "detail": "8 added, 1 dropped of universe 10656 (0.08%)",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+      "sc": "A",
+      "class": "c",
+      "detail": "8 added, 1 dropped of universe 10656 (0.08%)",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     },
+     {
+      "id": "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+      "sc": "A",
+      "class": "c",
+      "detail": "6 added, 4 dropped of universe 10677 (0.09%)",
+      "counted": true,
+      "map_rerecorded": true,
+      "verdict_changed": false
+     }
+    ]
+   }
+  }
+ },
+ "pooled": {
+  "b1": {
+   "v2.5.1": {
+    "rows": 1216,
+    "miss_rows": 3,
+    "missed_tests": 3,
+    "miss_rows_original": 3,
+    "missed_tests_original": 3,
+    "full_suite": 131,
+    "mean": 0.3572780427631579,
+    "median": 0.18225
+   },
+   "v2.6.0": {
+    "rows": 1216,
+    "miss_rows": 3,
+    "missed_tests": 3,
+    "miss_rows_original": 3,
+    "missed_tests_original": 3,
+    "full_suite": 131,
+    "mean": 0.3625079769736842,
+    "median": 0.18295
+   },
+   "v2.6.0 + order-in-file": {
+    "rows": 1216,
+    "miss_rows": 3,
+    "missed_tests": 3,
+    "miss_rows_original": 3,
+    "missed_tests_original": 3,
+    "full_suite": 131,
+    "mean": 0.44889925986842105,
+    "median": 0.36715
+   }
+  },
+  "heldout": {
+   "v2.5.1": {
+    "rows": 600,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 4,
+    "mean": 0.122224,
+    "median": 0.03585
+   },
+   "v2.6.0": {
+    "rows": 600,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 4,
+    "mean": 0.2888235,
+    "median": 0.07055
+   },
+   "v2.6.0 + order-in-file": {
+    "rows": 600,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 4,
+    "mean": 0.3203978333333333,
+    "median": 0.11399999999999999
+   }
+  },
+  "b1b": {
+   "v2.5.1": {
+    "rows": 184,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 12,
+    "mean": 0.437866847826087,
+    "median": 0.28245
+   },
+   "v2.6.0": {
+    "rows": 184,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 12,
+    "mean": 0.43758423913043476,
+    "median": 0.28245
+   },
+   "v2.6.0 + order-in-file": {
+    "rows": 184,
+    "miss_rows": 0,
+    "missed_tests": 0,
+    "miss_rows_original": 0,
+    "missed_tests_original": 0,
+    "full_suite": 12,
+    "mean": 0.5379717391304348,
+    "median": 0.57605
+   }
+  },
+  "b3": {
+   "v2.5.1": {
+    "rows": 322,
+    "miss_rows": 24,
+    "missed_tests": 2164,
+    "miss_rows_original": 26,
+    "missed_tests_original": 15871,
+    "full_suite": 60,
+    "mean": 0.45207360248447204,
+    "median": 0.27455
+   },
+   "v2.6.0": {
+    "rows": 322,
+    "miss_rows": 24,
+    "missed_tests": 2164,
+    "miss_rows_original": 27,
+    "missed_tests_original": 16034,
+    "full_suite": 60,
+    "mean": 0.45538012422360247,
+    "median": 0.28735
+   },
+   "v2.6.0 + order-in-file": {
+    "rows": 322,
+    "miss_rows": 5,
+    "missed_tests": 271,
+    "miss_rows_original": 8,
+    "missed_tests_original": 13525,
+    "full_suite": 60,
+    "mean": 0.5497021739130434,
+    "median": 0.5883499999999999
+   }
+  }
+ }
+}
