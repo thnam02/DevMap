@@ -13,3 +13,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-19T18:57Z testmon make-up: option a (user); the TOOL_ADJUSTMENTS row says so; the import check runs first
 - 2026-12-19T18:58Z hb_job.sh started (tmux hbjob): current job and project in HEARTBEAT.txt every 30 min, beside heartbeat.sh (which pushes)
 - 2026-12-19T19:08Z trace and simulation scripts committed (trace10.py f0a59334, sim10.py 54efcf77, lane 60e98fa0); not run: they wait in the night queue behind Track F, the make-up block and the paper checks; a smoke test on one row comes first
+- 2026-12-19T19:15Z resume (uptime 320558s; last trackf.log line 2026-12-19T18:51:05Z; a block open then is discarded and redone by the gate); gate3 handover hold removed
