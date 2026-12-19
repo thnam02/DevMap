@@ -590,15 +590,17 @@ def makeup(projects, py):
         for k, (bench, p, i, sc, r, st) in enumerate(its):
             if p not in projects or f"{bench}/{p}/{i}/{sc}" in done:
                 continue
-            b1m, PL, _ = setup(bench, p)
+            b1m, PL, tpy = setup(bench, p)
             tree = PL.make_tree("trackf", r["parent"])
             b1m.use_targets(tree)
+            if PL.CFG.get("sync"):   # as run_item, into the copy
+                PL.CFG["sync"](tree, tpy)
             b1m.to_parent(tree, r["parent"])
             (b1m.apply_source if sc == "S" else b1m.apply_full)(tree, r["parent"], i)
             d = os.path.join(WORKD, "mk", bench, p, re.sub(r"[^A-Za-z0-9_.-]+", "_", i), sc)
             os.makedirs(d, exist_ok=True)
             job = os.path.join(d, "job.json")
-            json.dump({"bench": bench, "project": p, "id": i, "sc": sc, "tree": tree, "map": None,
+            json.dump({"bench": bench, "project": p, "id": i, "sc": sc, "tree": tree, "map": map_of(bench, p, r, PL),
                        "stored": stored_files(bench, p, r, st, sc, PL),
                        "out": {s: os.path.join(d, f"{s}.json") for s in SETTINGS}}, open(job, "w"))
             cr = child("select", "testmon", job, bench, p, {**env_for("testmon", pre["release"]), "TRACKF_TM_PY": py})
