@@ -50,6 +50,7 @@ rs=[json.loads(l) for f in glob.glob('$S/results/rows-*.jsonl') for l in open(f)
 print('ok' if rs and all(r.get('reproduced') and r.get('recon_equal') is not False and not r.get('error') for r in rs) else
       'FAIL ' + json.dumps([{k: r.get(k) for k in ('sc','reproduced','recon_equal','error')} for r in rs])[:400])" 2>&1)
   if [ "${ok%% *}" != ok ]; then
+    touch $OV/trace10.stop
     $NW "trace smoke test failed (${ok:-no rows; see trace10.log}); default: the trace is skipped, recorded for the user"
     exit 2
   fi
