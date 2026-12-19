@@ -1075,3 +1075,12 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
 - Nothing is computed during Track F: its blocks run back to back and any extra unit or load holds or discards a block.
   lanes/part8_run.sh (1e550a5c, tmux part8) waits for after_tag.done with no trackf unit, then runs each step as a
   side-slice unit (part8-*, 2G, CPU 5, idle); heldout2's probe gives way to those units (_busy2).
+
+## 2026-12-19T13:03Z Track F held between projects for plain Part 1 and Part 2 (user, urgent: tables before 04:00Z 12-20)
+- trackf_block.sh (4b59f88d) waits before a block while overnight/trackf.hold exists; the gate calls it afresh per
+  project, so the running datasette block is not touched. Hold set 13:02Z; it takes effect when datasette's block ends.
+- lanes/part8_plain.sh (4ae1f034, tmux part8plain): in the hold, side slice, stored rows only: stats_affected.py write
+  with PART8_PLAIN=1 (plain reference, per test and per file, every table marked "plain reference, fair variant
+  pending"; r1 and r2 of the reconciliation), then stats_causes.py run and write, then Part 1 written again with the
+  causes. At most 60 minutes from the hold taking effect; then it stops its own unit and removes the hold.
+- The fair variant, Part 3 and r3 run after Track F as planned (part8_run.sh).
