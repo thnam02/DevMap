@@ -656,3 +656,13 @@ Every rule of Part A and every full-suite reason and switch-guarded branch of `_
 (listed from the source: each `return None, {"reason": ...}`, each rule branch, the F-fix branches in the default set)
 that no audited row exercises: never the reason for a selected test, never a fallback taken. Each listed with its
 source line at the tag.
+
+**9a. Amendment (user, 2026-12-19 , before any section 9 script exists or runs).**
+1. **Held-out is excluded from every part of the design audit**, Part B's full-suite rows included: the audit informs
+   the tool's redesign and held-out must not inform it. No held-out row is computed or displayed anywhere in
+   DESIGN_AUDIT.md or design_audit.json; the report says so at its top. (This replaces section 9's Part B sentence
+   "and every held-out row, from Track E's stored entries".)
+2. **Trace check, every row**: the traced run's selected set must equal the untraced v2.6.0 selection for that row
+   (Track E's stored result: its `selections_rerun` side file, "v2.6.0", and the full-suite flag). The report gives
+   the count of rows equal. A row that differs is listed and left out of the attribution (Parts A, C and E), and the
+   user is told.
