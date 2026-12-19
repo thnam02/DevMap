@@ -574,3 +574,85 @@ Part 2 script, fixed here first:
 - The report states that the affected-tests reference is derived from ValueRTS's recorded maps, and counts, per tool,
   the rows with no stored reference and why (no reference stored in the row; the pair's new map missing; the tool's
   entry scored without one; the tool did not run).
+
+## 9. Exploratory design audit of ValueRTS v2.6.0 (user, 2026-12-19)
+
+**Exploratory design audit**, reporting only: nothing about the tool is chosen or changed because of it; src/ at the
+tag proviso-v2.6.0 (a7ebd14b) is not changed. Order: after Track F and after section 8's analyses. Side slice; a row
+whose map does not fit the side slice's 2 GB is listed as "needs the main slice" and waits for the user. Selection
+only, on the stored maps, at each row's stored change (the same trees and inputs as Track E's v2.6.0 rows); no test
+runs. Script `research/v2/design_audit.py`, committed before any number; output results/audit/DESIGN_AUDIT.md and
+results/audit/design_audit.json. The hours for Part A are estimated from the stored timings and sent to the user before
+Part A starts.
+
+**Rows.** Every counted row of B1 (S and F), B1b (R, counted by the inclusion rule) and B3 (A, counted); held-out is
+not in the audit (the user's list). v2.6.0 default (`PROVISO_FIX` unset). A row whose rerun selection differs from its
+Track E v2.6.0 entry is listed and audited as rerun.
+
+**How the rules are read, without a code change.** `impact._selection` is called as Track E called it, with a trace
+hook on that one function that copies its local variables when it returns (the changed functions, the import-time
+readers, the test-side names, the data and code-read selections, the shared-test-code set, the edited tests, the
+full-suite reason). Every rule is then evaluated for every test from those values with the tool's own predicates
+(`_DepView.reaches`, `_DepView.always`, `_DepView.classes`), so a test the tool selects by its first matching rule is
+also credited to every other rule that matches it. The union of the rules must equal the tool's selection; any test
+where it does not is listed as "other".
+
+### Part A. Cost and benefit per rule
+Rules (a test may have several):
+1. **edited function executed, own record**: its own record holds a changed function (`funcs`, by-name changes and
+   test-support function edits included, docstring- or format-only edits excluded, as the tool does).
+2. **reached through a fixture record**: a linked fixture/setup/import record holds a changed function, and rule 1
+   does not hold for that function alone.
+3. **import-time value changed, read by name**: a changed import-time value reaches the test through its reader
+   functions (`readers_any`, class readers `readers_cls`), through a gained class it uses, through a docstring reader
+   (`dyndoc`), or because its test file or a test-side import names the value (`test_attrs_any`, `test_attrs_cls`).
+4. **file read as data**: the data rule and the code-read rule (`data_sel`, `data_whole`).
+5. **changed test file or test-support code**: an edited or added test file (`agent_tests`), shared test code
+   (conftest, helpers: `_shared_test_code_tests`), support-file names, new-module finders, docstring readers of
+   docstring-only edits.
+6. **always**: tests whose record or a linked record is marked always-run (`_DepView.always`), when anything changed.
+7. **fallback or full-suite reason**: the row selects the full suite; every reason is listed by its text (numbers
+   stripped: "your edited functions run in N% of the test time", "pytest's configuration changed", "new or deleted
+   source file", "module ... no longer imports", "your change alters N values computed at import time", "a file the
+   code may read changed", "... no longer parses", "could not compare import-time state", "empty coverage map").
+   A full-suite row credits every test to its reason only.
+8. **other**: selected, but no rule above matches (reported, expected empty).
+"Only this rule": exactly one of rules 1-6 applies. Per rule, per benchmark and per project: tests selected; share of
+the row's test time (the map's per-test times, as `time_share`); share of test time selected only by that rule (what
+removing or tightening it would save); failing tests caught (confirmed failures, visible rule; original beside); failing
+tests caught only by that rule (what removing it would lose). Pooled over rows, test time as a share of the summed
+universe time.
+
+### Part B. Full-suite selections
+Every audited row (and every held-out row, from Track E's stored entries, since this needs no rerun) where v2.6.0
+selects the full suite: the reason; the figure behind it (the 90% shortcut: the exact share, recomputed as the tool
+does; the import-time names: the count against `IMPORT_STATE_MAX_NAMES` = 200); testmon's and NameRTS's selection on
+the same row (tests, share of test time, missed failing tests). "pytest's configuration changed": the diff of the
+configuration file(s) between the row's base and change, and whether it touches a pytest-relevant section
+(`[tool.pytest.ini_options]`, `[pytest]`, `[tool:pytest]`, `addopts`, `testpaths`, `markers`, `filterwarnings`,
+`python_files`, conftest-level options, by the file's own sections). Rows whose shortcut share is in [0.90, 0.99]: the
+share of test time the explicit selection (the tool's selection computed with the shortcut not taken, by the trace's
+values, i.e. what the selection would have been) would have taken.
+
+### Part C. Name matching
+For every changed import-time value (key module:name) in the audited rows: the tests selected as its readers by name
+(rule 3, through readers or test-side names); for each such test, whether a recorded function (own or linked) that the
+reader set holds refers to that name bound to this module: the function's file is the module itself, or the file
+imports the name from that module (`from M import name`, `import M` / `from P import M` followed by `M.name`), as
+the stored map's functions and the source at the base show. Otherwise the match is name-only. Test-side name matches
+(the test file names the value) are confirmed the same way on the test file. Reported per value and pooled: tests
+selected by name, confirmed, name-only, and the share of test time selected only by name-only matches.
+
+### Part D. Overheads
+Per project, from stored rows and Track F: ValueRTS's one-time recording time (`record_s`) and map size on disk;
+selection time cold and warm (Track F's native timings where measured, else the rows' `selection_cold_s` and
+`selection_s`, marked); the import-time snapshot time where stored; peak memory where stored (mempressure sidecars,
+Track F); testmon the same where measured (`testmon_record_s`, its selection time, its data size). Break-even: the
+smallest n with record + n x (selection + selected tests' time) <= n x (full suite time), from the project's medians;
+the same for testmon. Where a figure is not stored, it says so.
+
+### Part E. What the benchmarks cannot see
+Every rule of Part A and every full-suite reason and switch-guarded branch of `_selection` and its helpers at the tag
+(listed from the source: each `return None, {"reason": ...}`, each rule branch, the F-fix branches in the default set)
+that no audited row exercises: never the reason for a selected test, never a fallback taken. Each listed with its
+source line at the tag.
