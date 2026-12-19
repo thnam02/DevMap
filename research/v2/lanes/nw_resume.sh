@@ -14,7 +14,9 @@ up=$(awk '{print int($1)}' /proc/uptime)
 last=$(tail -1 $B/trackf.log 2>/dev/null | cut -c1-20)
 msg=""
 if [ -e $OV/trackf.hold ]; then
-  if grep -q 'gate3 takeover' $OV/trackf.hold; then rm -f $OV/trackf.hold; msg="$msg; gate3 handover hold removed"
+  if grep -q 'gate3 takeover' $OV/trackf.hold; then
+    # the handover's own hold: removed only when no gate runs (after a restart); a running gate3 is waiting on it
+    pgrep -f 'lanes/trackf_gate[23].sh' > /dev/null || { rm -f $OV/trackf.hold; msg="$msg; gate3 handover hold removed"; }
   else msg="$msg; a Track F hold is set ($(head -c 120 $OV/trackf.hold)): left as it is"; fi
 fi
 if [ ! -e $OV/trackf.done ] && ! pgrep -f 'lanes/trackf_gate[23].sh' > /dev/null; then
