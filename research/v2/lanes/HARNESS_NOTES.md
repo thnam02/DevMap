@@ -1035,3 +1035,16 @@ side slice. Pylint rows drawn with random.Random(20261217).sample(sorted 19 rows
   pylint-4970::verified/20240820_honeycomb A (205): **F1** alone in each; the one import-state key F1 drops is
   pylint.config:PYLINTRC, as pylint-4492's first case.
 None of the five shows another switch or another key; no failing test is removed in any of them.
+
+## 2026-12-19 09:20Z: second held-out probe, walk conditions (user, 2026-12-19)
+
+The rule choices in results/HELDOUT2_RULE.md (B1-H = the original six; the mechanical reading of "developed or debugged
+on"; the 40-of-50 pre-check) are agreed as written. The probe (heldout2_select.py) yields only to jobs that are actually
+running, not to overnight/abl251.pending: a Track F block (its step is stopped when a block opens, since a block waits
+for 5 quiet minutes with no other unit, and the candidate is probed again from the start afterwards), and any other
+active job unit (Track E, the testmon reruns, NameRTS isolation, regeneration, Part 2, side jobs). Side slice 2 GB, not
+raised: a candidate that cannot install, collect or be timed there is "needs the main slice to probe" (the user decides
+at the end) and the walk moves on. A side-slice suite time within 30% of 600 s (420-780 s) is "to be re-timed on the main
+slice", not rejected. At most rank 150; stop at the first two that pass. Clones single-branch, blobs on demand (no depth
+limit: the 50 qualifying commits need the first-parent history before the fixed date); a rejected candidate's clone and
+environments removed at once; the walk stops if C: falls under 15 GB. Nothing runs on any candidate beyond the probe.
