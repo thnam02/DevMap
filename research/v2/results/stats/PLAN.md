@@ -542,3 +542,13 @@ source of our selection:
   Python version and dependencies (ours against the artifact's); commit pairing (their true_parent against our first
   parent); scenario (their whole commit against our S and F); the registry keywords (dask); anything else found while
   computing, listed as found.
+
+**8a. Addendum (2026-12-19 , before any number of section 8 was computed).** Two details found while writing the
+Part 2 script, fixed here first:
+- A stored diagnosis that exists only as text: results/b1/MISS_DIAGNOSIS_B1.md, pylint b0c50ba7bc scenario F (ValueRTS:
+  the 4 `test_functional` cases parametrised from the changed `.rc` data files; ValueRTS returns the file as a
+  whole-file entry that the harness's cut to the universe drops) -> file read as data, marked "harness scoring" in the
+  case line. It applies only if the v2.6.0 row still misses those tests.
+- NameRTS's scenario-S misses carry a stored `why.kind` in results/namerts_verify.json (test file deleted in the commit,
+  test file changed in the commit, order-dependent failure, not S-only, other). It is shown beside each NameRTS case
+  line and is not mapped to the fixed cause list (the list's causes are not what it records).
