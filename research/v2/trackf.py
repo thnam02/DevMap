@@ -73,8 +73,23 @@ SETTINGS = ["v2.5.1", "v2.6.0", "v2.6.0+order", "testmon"]
 TM_NOT_TIMED = {p: "not timed: package list differs (audit 364e8a2d)" for p in ("pygments", "sqlglot")}
 
 
+# (user, 2026-12-19, night watch) a project whose testmon pre-check fails gets its three ValueRTS settings timed and
+# testmon "not timed" with the reason; the gate adds it here, and the make-up block times it later.
+TM_EXTRA = os.path.join(W, "overnight", "trackf_tm_not_timed.json")
+
+
+def tm_not_timed():
+    extra = {}
+    if os.path.exists(TM_EXTRA):
+        try:
+            extra = json.load(open(TM_EXTRA))
+        except ValueError:
+            extra = {}
+    return {**extra, **TM_NOT_TIMED}
+
+
 def testmon_timed(row):
-    return row.get("project") not in TM_NOT_TIMED
+    return row.get("project") not in tm_not_timed()
 TAG25, TAG26 = "proviso-v2.5.1", "proviso-v2.6.0"
 DEV = os.path.expanduser("~/proviso-dev")
 WT25 = os.environ.get("TRACKF_WT_V251") or os.path.expanduser("~/devmap-v251-6de5486")
@@ -290,6 +305,8 @@ def setup(bench, project):
         return b1m, PL, os.path.join(H.HW, project, "b1-venv", "bin", "python")
     b1.use(project)
     py = SQ if project in ("sqlglot", "pygments", "datasette") else os.path.join(W, "nrbench-venvs", project, "bin", "python")
+    if os.environ.get("TRACKF_TM_PY"):   # (user, 2026-12-19) the make-up block: testmon in a copy of the environment
+        py = os.environ["TRACKF_TM_PY"]
     return b1, PL, py
 
 
@@ -536,8 +553,8 @@ def run_item(k, bench, project, r, st, sc, block, pre):
                "stored": stored_files(bench, project, r, st, sc, PL),
                "out": {s: os.path.join(d, f"{s}.json") for s in SETTINGS}}, open(job, "w"))
     for s in order:
-        if s == "testmon" and project in TM_NOT_TIMED:
-            rec["settings"][s] = {"not_timed": TM_NOT_TIMED[project]}
+        if s == "testmon" and project in tm_not_timed():
+            rec["settings"][s] = {"not_timed": tm_not_timed()[project]}
             continue
         cr = child("select", s, job, bench, project, env_for(s, pre["release"]))
         rec["settings"][s] = {**cr, **(jl(os.path.join(d, f"{s}.json")) or {"error": "no result"})}
@@ -552,6 +569,51 @@ def done_keys():
     disc = {b["block"] for b in lines("blocks.jsonl") if b.get("end") and b.get("discarded")}
     return {r["key"] for r in lines("rows.jsonl") if r.get("block") not in disc and all(
         v.get("rc") == 0 or (s == "testmon" and not testmon_timed(r)) for s, v in r["settings"].items())}
+
+
+def makeup(projects, py):
+    """(user, 2026-12-19, option a) the testmon make-up block: testmon's selection alone, timed on every item of the
+    projects, in `py` (a copy of the environment without httpcore and httpx: regen_run.py prepare-env b1), with the
+    block rules of `block` (5 quiet minutes first, discarded if another unit ran). Rows go to rows_makeup.jsonl, one
+    per item, with the environment named; Track F's rows.jsonl is not touched."""
+    os.environ["TRACKF_TM_PY"] = py
+    pre = preflight()
+    its = items()
+    bid = time.strftime("M%Y%m%dT%H%M%SZ", time.gmtime())
+    log("makeup", bid, projects, py, "settling")
+    settle()
+    append("blocks.jsonl", {"block": bid, "makeup": True, "projects": projects, "env": py, "start": clocks(),
+                            "units_start": others(), **meminfo()})
+    w = Watch()
+    done = {r["key"] for r in lines("rows_makeup.jsonl") if (r["settings"].get("testmon") or {}).get("rc") == 0}
+    try:
+        for k, (bench, p, i, sc, r, st) in enumerate(its):
+            if p not in projects or f"{bench}/{p}/{i}/{sc}" in done:
+                continue
+            b1m, PL, _ = setup(bench, p)
+            tree = PL.make_tree("trackf", r["parent"])
+            b1m.use_targets(tree)
+            b1m.to_parent(tree, r["parent"])
+            (b1m.apply_source if sc == "S" else b1m.apply_full)(tree, r["parent"], i)
+            d = os.path.join(WORKD, "mk", bench, p, re.sub(r"[^A-Za-z0-9_.-]+", "_", i), sc)
+            os.makedirs(d, exist_ok=True)
+            job = os.path.join(d, "job.json")
+            json.dump({"bench": bench, "project": p, "id": i, "sc": sc, "tree": tree, "map": None,
+                       "stored": stored_files(bench, p, r, st, sc, PL),
+                       "out": {s: os.path.join(d, f"{s}.json") for s in SETTINGS}}, open(job, "w"))
+            cr = child("select", "testmon", job, bench, p, {**env_for("testmon", pre["release"]), "TRACKF_TM_PY": py})
+            rec = {"k": k, "key": f"{bench}/{p}/{i}/{sc}", "bench": bench, "project": p, "id": i, "sc": sc,
+                   "block": bid, "at": now(), "env": py, "makeup": True,
+                   "settings": {"testmon": {**cr, **(jl(os.path.join(d, "testmon.json")) or {"error": "no result"})}}}
+            append("rows_makeup.jsonl", rec)
+            b1m.to_parent(tree, r["parent"])
+            log(f"[makeup {k}] {rec['key']} testmon {rec['settings']['testmon'].get('selection_s')}")
+    finally:
+        seen = w.end()
+        append("blocks.jsonl", {"block": bid, "makeup": True, "end": clocks(), "units_end": others(),
+                                "others_seen": seen, **meminfo(), "discarded": bool(seen),
+                                "why": ("other units ran: " + ", ".join(sorted(seen))) if seen else None})
+        log("makeup", bid, "end", "DISCARDED" if seen else "kept")
 
 
 def tmcheck(project):
@@ -650,6 +712,8 @@ if __name__ == "__main__":
         status()
     elif a[0] == "tmcheck" and len(a) == 2:
         tmcheck(a[1])
+    elif a[0] == "makeup" and len(a) > 2:
+        makeup(a[2:], a[1])
     elif a[0] == "select" and len(a) == 3:
         step_select(a[1], a[2])
     elif a[0] == "record" and len(a) == 3:
