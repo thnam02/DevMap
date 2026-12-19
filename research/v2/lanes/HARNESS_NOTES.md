@@ -1093,3 +1093,17 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   resumes per pair later. sqlglot is skipped if 52 x 135 s would take the hold past 5 h. After each project:
   nriso_quick.py project (a6ed985c) on the side slice, committed; then the pooled B1 NameRTS figures (isolated rows
   for the projects done), then the hold is removed.
+
+## 2026-12-19T18:12Z Track F: testmon on pygments and sqlglot (user's decision)
+- pygments' first block (17:18-17:56Z): 52 rows, the three ValueRTS settings timed; testmon failed on every row
+  (package list differs: httpcore 1.0, httpx 0.29 in the shared venv since 2026-11-28 01:54Z, not in its database).
+- Decision (user, 2026-12-19), option 1: trackf.py 1db75460: testmon not timed on pygments and sqlglot ("not timed:
+  package list differs (audit 364e8a2d)", no time written); a row is complete on the three ValueRTS settings; try 1's
+  rows count (pygments 52/52). The shared venv is not changed.
+- lanes/trackf_gate2.sh (1767a024, tmux trackfgate2) takes over from trackf_gate.sh at the next boundary (old gate held
+  before its next block, stopped there; no block interrupted), and before each remaining project runs  (one row, outside any block, on the main slice; results/trackf/tmcheck.jsonl). A project that fails is not
+  started and is reported; pygments and sqlglot go on (testmon not timed there).
+- After Track F: a make-up block timing testmon alone on pygments and sqlglot, not started before the user picks the
+  way (environment copy without httpcore/httpx, or re-recorded databases).
+- Reporting: every timing table with testmon states per project the environment testmon was timed in, and marks
+  pygments and sqlglot until the make-up block is done (TOOL_ADJUSTMENTS.md row).
