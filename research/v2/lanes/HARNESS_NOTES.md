@@ -1101,7 +1101,7 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   package list differs (audit 364e8a2d)", no time written); a row is complete on the three ValueRTS settings; try 1's
   rows count (pygments 52/52). The shared venv is not changed.
 - lanes/trackf_gate2.sh (1767a024, tmux trackfgate2) takes over from trackf_gate.sh at the next boundary (old gate held
-  before its next block, stopped there; no block interrupted), and before each remaining project runs  (one row, outside any block, on the main slice; results/trackf/tmcheck.jsonl). A project that fails is not
+  before its next block, stopped there; no block interrupted), and before each remaining project runs trackf.py tmcheck PROJECT (one row, outside any block, on the main slice; results/trackf/tmcheck.jsonl). A project that fails is not
   started and is reported; pygments and sqlglot go on (testmon not timed there).
 - After Track F: a make-up block timing testmon alone on pygments and sqlglot, not started before the user picks the
   way (environment copy without httpcore/httpx, or re-recorded databases).
