@@ -552,3 +552,25 @@ Part 2 script, fixed here first:
 - NameRTS's scenario-S misses carry a stored `why.kind` in results/namerts_verify.json (test file deleted in the commit,
   test file changed in the commit, order-dependent failure, not S-only, other). It is shown beside each NameRTS case
   line and is not mapped to the fixed cause list (the list's causes are not what it records).
+
+**8b. Addendum (user, 2026-12-19 , before any number of section 8 was computed).** Two additions to Part 1:
+- **File-level reference, as NameRTS defines SafeR**: a pair-scenario is safe when every test FILE holding a test of
+  the reference is selected (stored `skipped_func_files` = 0; fair: no file holds a skipped test that the fair variant
+  keeps). Beside the per-test measure. NameRTS's share of safe pair-scenarios under each of the four (per test, per
+  file; plain, fair), on all pair-scenarios and on breaking ones, for B1 F (the scenario closest to its full commits)
+  and S.
+- **Reconciliation with NameRTS's paper (SafeR 99.6% over its projects)**, on the B1 commits that are in its published
+  dataset, scenario F, per project and pooled: (r1) SafeR by its own definition and reference: our selection's files
+  contain the published ground truth's affected files, our NameRTS one process and, where the isolation rerun has
+  finished for the project, isolated; (r2) the published selection against the same ground truth (the paper's own
+  figure, reproduced); (r3) our file-level reference (ValueRTS's maps) with our selection, plain and fair, one process
+  and isolated. The gap is attributed by these steps: reference (r1 vs r3), comment-only edits (r3 plain vs fair),
+  process mode (one process vs isolated), selection (r1 vs r2), commit pairing (the commits whose our parent is not
+  its true_parent, counted and shown apart). For isolated rows the file-level reference is recomputed from the map
+  (the fair recomputation covers every pair of those projects).
+- **Incomplete breaking cases**: for each tool and benchmark, the share of its breaking pair-scenarios with an
+  unselected failing test (visible rule) that are safe by the affected-tests measure, per test and per file, plain and
+  fair.
+- The report states that the affected-tests reference is derived from ValueRTS's recorded maps, and counts, per tool,
+  the rows with no stored reference and why (no reference stored in the row; the pair's new map missing; the tool's
+  entry scored without one; the tool did not run).
