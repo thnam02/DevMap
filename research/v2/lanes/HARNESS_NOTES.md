@@ -1060,3 +1060,11 @@ environments removed at once; the walk stops if C: falls under 15 GB. Nothing ru
   is idle and holds no case in progress; both are resumed when Track F ends. A unit with a case in progress is never
   stopped: wait for it or ask the user. If the gate gives up and removes main.window, Track F is restarted through the
   gate with the same checks (every differing Track E row in class a, b or c, no changed verdict), recorded here.
+
+## 2026-12-19 11:40Z: Track F's settle could never be quiet (harness fix 9f555ab9)
+
+Block dask (try 1, unit trackf-20261219T100457) waited in settle from 10:04:57Z to 11:32Z without measuring anything:
+trackf.others() counted wsl-keepalive.service and the tmux server's scope (app-tmux.slice/run-*.scope since the 12-16
+resume), neither of which ever ends. trackf.py now ignores those two (the load-average check stays). The stuck unit was
+stopped by hand at 11:32:50Z (settling only: no row, no timing started); the gate's loop counted it as try 1 and started
+try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. dask has tries 2 and 3 left.
