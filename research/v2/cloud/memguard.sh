@@ -19,7 +19,9 @@ while true; do
     done
     [ -n "$big" ] && { systemctl --user freeze $big.service; since[$big]=$(date +%s); log "MemAvailable ${m} GiB: $big (${bm} GiB) frozen"; }
   elif [ $m -gt 25 ]; then
-    for u in "${!since[@]}"; do
+    # frozen units found from systemd (not only this run's list: a restart of memguard forgets it)
+    for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
+      [ "$(systemctl --user show -p FreezerState --value $u.service)" = frozen ] || continue
       systemctl --user thaw $u.service 2>/dev/null; log "MemAvailable ${m} GiB: $u thawed"; unset since[$u]; break
     done
   fi
