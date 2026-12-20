@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "sphinx",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sphinx/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "046151a2d5ae1f00f40e2176c35a50f997afd314",
+   "parent": "2b5c693c86cfa5beb35b924d8530e8b48eb16df4",
+   "tests_pc": 2337,
+   "tests_cloud": 2337,
+   "failing_pc": 8,
+   "failing_cloud": 8,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 234.5,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "08c7ee36cf567fd8429d0d1b4066d2219f215097",
+   "parent": "bb6b79b6716082cb28e5e1c3e741d413e8318673",
+   "tests_pc": 2338,
+   "tests_cloud": 2338,
+   "failing_pc": 8,
+   "failing_cloud": 8,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 225.3,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T11:48:11Z",
+ "equal": true
+}
