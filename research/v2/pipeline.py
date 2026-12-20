@@ -464,8 +464,14 @@ def testmon(tree=None, db=None):
             for x in (made, made + "-wal", made + "-shm"):
                 if os.path.exists(x):
                     os.remove(x)
+            # (2026-12-20) the whole stderr too: its last 3,000 characters held only the list of extension modules of
+            # the crash report, not the thread stacks (xarray's Track F recording, signal 11)
+            full = os.path.join(WORK, f"testmon.killed-{time.strftime('%Y%m%dT%H%M%S')}.stderr.txt")
+            with open(full, "w") as fh:
+                fh.write(r.stderr)
             with open(os.path.join(WORK, "testmon.log"), "a") as fh:
-                fh.write(f"== {tree} {time.strftime('%F %T')}: testmon {why}\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}\n")
+                fh.write(f"== {tree} {time.strftime('%F %T')}: testmon {why} (whole stderr: {full})\n"
+                         f"{r.stdout[-3000:]}\n{r.stderr[-3000:]}\n")
             raise RuntimeError("testmon " + why)
         if not (os.path.exists(made) and _testmon_ok(made)):
             if os.path.exists(made):
