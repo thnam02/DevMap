@@ -25,7 +25,7 @@ sleep 90   # the queue starts the project's trace first (cloud/queue.sh polls ev
 s0=$(date +%s); start=$(date -u +%FT%TZ)
 case $b in
   b1)
-    ids=($(cd $V && PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
+    ids=($(cd $V && NRISO_FULL=1 PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
 import b1, namerts_isolation as M
 b1.use('$n')
 print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/nriso-$b-$n.ids.err))
