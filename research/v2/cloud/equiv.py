@@ -72,7 +72,9 @@ def run_swe(repo):
     _finish(res, "b1b", repo)
 
 
-_TREE_RE = re.compile(r"/home/(?:thnam|cloud_valuerts)/proviso-work/v2/([^/\]]+)/trees/[^/\]]+/")
+# (2026-12-21) the tree name ends at "/", or at "-" / "]" when the id puts the path straight before the next
+# parameter (flask: test_prepare_import[test-/.../trees/w2-test]); the PC trees w0-w8 and the check's w9 hold no "-"
+_TREE_RE = re.compile(r"/home/(?:thnam|cloud_valuerts)/proviso-work/v2/([^/\]]+)/trees/[^/\]\-]+(?=[/\-\]])")
 
 
 def _norm(d):
