@@ -49,3 +49,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T10:23Z trace unit b3 pylint-dev__pylint exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
 - 2026-12-20T10:23Z trace unit b3 pytest-dev__pytest exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
 - 2026-12-20T10:23Z trace unit b3 sphinx-doc__sphinx exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
+- 2026-12-20T10:23Z trace side rows done: partial safety tables written (PRECISE_READERS_SAFETY_PARTIAL.md, LINE_LEVEL_SAFETY_PARTIAL.md), to send to the user
