@@ -629,8 +629,15 @@ def main():
         return units(a[1])
     if a[:1] == ["status"]:
         return status()
-    import cloud_moved as CM
-    if len(a) > 1 and CM.moved(a[1]):   # (user, 2026-12-20) its remaining rows are traced on the cloud machine
+    # (2026-12-20) by its path: this file's own folder is left off sys.path on purpose (line 55: the tag's modules)
+    import importlib.util
+    _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cloud_moved.py")
+    CM = None
+    if os.path.exists(_f):
+        _sp = importlib.util.spec_from_file_location("cloud_moved", _f)
+        CM = importlib.util.module_from_spec(_sp)
+        _sp.loader.exec_module(CM)
+    if CM and len(a) > 1 and CM.moved(a[1]):   # (user, 2026-12-20) its remaining rows are traced on the cloud machine
         print(f"trace10 {a[0]} {a[1]}: moved to the cloud machine (overnight/cloud_moved); not run here", flush=True)
         return
     install()
