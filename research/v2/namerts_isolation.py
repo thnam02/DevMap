@@ -171,6 +171,7 @@ def run_b1(project):
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
         rec["wall_s"] = round(time.time() - t0, 1)
         rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        rec["machine"] = CM.machine()   # (user, 2026-12-20) "cloud" for every cloud row
         if os.environ.get("NRISO_TIMING_NOTE"):   # (user, 2026-12-07) run beside other lanes: its times are marked
             rec["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
         res["pairs"][key] = rec
@@ -276,6 +277,7 @@ def run_b1b():
         rec["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
         rec["wall_s"] = round(time.time() - t0, 1)
         rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        rec["machine"] = CM.machine()   # (user, 2026-12-20) "cloud" for every cloud row
         if os.environ.get("NRISO_TIMING_NOTE"):   # (user, 2026-12-07) run beside other lanes: its times are marked
             rec["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
         res["pairs"][key] = rec
@@ -429,6 +431,7 @@ def run_b3(repo):
             r_["oom_kills"] = None if k0 is None or k1 is None else k1 - k0
             r_["wall_s_instance"] = round(time.time() - t0, 1)
             r_["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            r_["machine"] = CM.machine()
             if os.environ.get("NRISO_TIMING_NOTE"):
                 r_["timing_note"] = os.environ["NRISO_TIMING_NOTE"]
         save(res)
@@ -757,6 +760,12 @@ def measure_report(cap_mb=16384):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    import cloud_moved as CM
+    _mv = CM.moved(*(a[1:2] if a[0] in ("b1", "b3") else
+                     os.environ.get("NRISO_REPOS", "").split(",") if a[0] == "b1b" else []))
+    if _mv:   # (user, 2026-12-20) its remaining work runs on the cloud machine
+        print(f"{a[0]} {_mv}: moved to the cloud machine (overnight/cloud_moved); not run here", flush=True)
+        sys.exit(0)
     if a[0] == "b1":
         run_b1(a[1])
     elif a[0] == "b1b":
