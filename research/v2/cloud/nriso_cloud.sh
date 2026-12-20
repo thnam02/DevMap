@@ -21,15 +21,14 @@ pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
   esac
 }
 E="NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=$O/$b-$n.md"
+sleep 90   # the queue starts the project's trace first (cloud/queue.sh polls every 30 s): it takes CPUs first
 s0=$(date +%s); start=$(date -u +%FT%TZ)
 case $b in
   b1)
-    ids=($(python3 -c "
-import json, sys
-sys.path.insert(0, '$V')
-" 2>/dev/null; cd $V && PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
-import namerts_isolation as M
-print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>/dev/null))
+    ids=($(cd $V && PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
+import b1, namerts_isolation as M
+b1.use('$n')
+print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/nriso-$b-$n.ids.err))
     [ ${#ids[@]} -gt 0 ] || { echo "no pairs for $n"; exit 1; }
     for k in $(seq 0 $((C - 1))); do
       sel=$(for i in "${!ids[@]}"; do [ $((i % C)) = $k ] && echo -n "${ids[$i]},"; done); [ -n "$sel" ] || continue
@@ -55,7 +54,6 @@ for p in parts:
         if v.get("machine") == "cloud":
             res["pairs"][k] = v
 json.dump(res, open(out + ".new", "w"), indent=1, default=str); os.replace(out + ".new", out)
-jobs = [json.load(open(p.replace("/nriso/", "/jobs/nriso-").replace(".json", ".json"))) for p in []]
 cj = [json.load(open(f)) for f in sorted(glob.glob(os.path.dirname(job) + "/" + os.path.basename(job)[:-5] + "-c*.json"))]
 json.dump({"key": os.path.basename(job)[:-5], "machine": "cloud", "exit": max([j["exit"] for j in cj] or [-1]),
            "start": start, "end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
