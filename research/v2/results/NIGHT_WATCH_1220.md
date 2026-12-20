@@ -57,3 +57,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T12:06Z compression pass done (b1 group and nrisof-seaborn.service case logs): C: 9.66 -> 13.88 GB free; free inside the virtual disk 627.8 -> 631.7 GB; the 9 unattributed sympy logs left
 - 2026-12-20T12:06Z night_queue.sh stopped while waiting (not mid-step): the trace main part and the cost simulations are cloud work (user, 2026-12-20)
 - 2026-12-20T12:09Z NameRTS case nrisof3-pallets.service done: C: 13.88 GB before, 13.88 GB at its end, 13.88 GB after its logs were compressed; free inside the virtual disk 631.7 / 631.7 / 631.7 GB
+- 2026-12-20T12:11Z check 12:11Z: datasette block done cleanly; PC NameRTS isolation complete (nriso_full.done); C: 13.88 GB; night_queue stopped in its wait (cloud work); cloud: trace jobs running and reproducing, 5 large checks rerunning with the 3,600 s limit. No action needed.
