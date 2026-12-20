@@ -17,6 +17,10 @@ start=$(date -u +%FT%TZ); s0=$(date +%s)
 # (user, 2026-12-21) per-project Python overrides (PROVISO_PY_<PROJECT>: the PC's build in a copy of a shared venv)
 [ -f /home/thnam/cloud-queue/py_override.env ] && set -a && . /home/thnam/cloud-queue/py_override.env && set +a
 PYX=(); for v in $(compgen -e | grep "^PROVISO_PY_"); do PYX+=(-E "$v=${!v}"); done
+# (2026-12-20 night watch) per-project unit properties (~/cloud-queue/unit_props/<project>: e.g. sqlglot gets the PC's CPU
+# count and memory, which DuckDB sizes itself from); applied to jobs whose key names the project
+for f in /home/thnam/cloud-queue/unit_props/*; do [ -e "$f" ] || continue; pr=$(basename $f)
+  case $key in *-$pr|*-$pr-*) PYX=($(cat $f) "${PYX[@]}") ;; esac; done
 systemd-run --user --unit=$u -p MemorySwapMax=0 -p LimitNOFILE=65536 -p WorkingDirectory=$V -p StandardOutput=append:$L/$key.log \
   -p StandardError=append:$L/$key.log -E HOME=$H -E PATH=$PATH -E PROVISO_WORK=$H/proviso-work/v2 \
   -E PROVISO_MACHINE=cloud "${PYX[@]}" "$@"
