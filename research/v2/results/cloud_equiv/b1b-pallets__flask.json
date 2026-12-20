@@ -11,25 +11,13 @@
    "tests_cloud": 464,
    "failing_pc": 368,
    "failing_cloud": 368,
-   "only_cloud": [
-    "tests/test_cli.py::test_prepare_import[test-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
-    "tests/test_cli.py::test_prepare_import[test.a.b-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test.a.b]",
-    "tests/test_cli.py::test_prepare_import[test.py-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
-    "tests/test_cli.py::test_prepare_import[test/__init__-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
-    "tests/test_cli.py::test_prepare_import[test/__init__.py-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]"
-   ],
-   "only_cloud_n": 5,
-   "only_pc": [
-    "tests/test_cli.py::test_prepare_import[test-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
-    "tests/test_cli.py::test_prepare_import[test.a.b-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test.a.b]",
-    "tests/test_cli.py::test_prepare_import[test.py-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
-    "tests/test_cli.py::test_prepare_import[test/__init__-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
-    "tests/test_cli.py::test_prepare_import[test/__init__.py-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]"
-   ],
-   "only_pc_n": 5,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
    "pass_fail_differs": [],
    "pass_fail_differs_n": 0,
-   "cloud_suite_s": 8.8,
+   "cloud_suite_s": 29.3,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pallets__flask__2.0/bin/python"
   },
@@ -46,12 +34,12 @@
    "only_pc_n": 0,
    "pass_fail_differs": [],
    "pass_fail_differs_n": 0,
-   "cloud_suite_s": 8.5,
+   "cloud_suite_s": 5.2,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pallets__flask__2.0/bin/python"
   }
  ],
  "covers": "the SWE environments B1b and B3 use",
- "at": "2026-12-20T11:45:19Z",
- "equal": false
+ "at": "2026-12-20T17:42:05Z",
+ "equal": true
 }
