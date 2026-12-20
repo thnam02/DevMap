@@ -51,6 +51,10 @@ sqlalchemy: ids match (identity rows identical, trace moved), 1 timing test diff
 Passed: B1 sqlglot (20:08Z, PC CPU count, memory and malloc arena count), B1 pylint (19:00Z), B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
 sympy, xarray; held-out all 6. Running again: sqlalchemy (PC Python build), dask (alone). Still differs: SWE pylint 4175 (2 functional tests).
 
+- dask (22:07Z, rerun with the arena setting): ids match on both pairs; pair 001f4d0a identical, pair 0194ef49 has 3
+  thread tests failing only on the cloud ("can't start new thread"; limits compared, cause not found). DIFFERED; dask
+  stays on the PC, where its trace is complete.
+
 ## 5. Running, estimates
 
 - Trace complete 20:46Z; merged; both cost simulations done (section 2a).
