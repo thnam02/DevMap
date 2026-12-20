@@ -1,6 +1,6 @@
 # Traditional test-selection metrics (v2.6.0)
 
-Written 2026-12-20T07:22:51Z by `research/v2/stats_ab.py b` from the final rows (the same sets as results/stats/STATS.md), every tool, every project of B1 and held-out, and B1b. The earlier 5-project file is kept as results/classic.2026-11-27.md. Units: pair-scenarios (B1 and held-out: S and F; B1b: R); every changed pair is included, breaking or not, unless a column says otherwise.
+Written 2026-12-20T07:23:52Z by `research/v2/stats_ab.py b` from the final rows (the same sets as results/stats/STATS.md), every tool, every project of B1 and held-out, and B1b. The earlier 5-project file is kept as results/classic.2026-11-27.md. Units: pair-scenarios (B1 and held-out: S and F; B1b: R); every changed pair is included, breaking or not, unless a column says otherwise.
 
 **Definitions.**
 - **Safety violations**: pair-scenarios with a failing test where a failing test is not selected (visible rule: `missed_visible`; original rule beside: `missed`), out of the pair-scenarios with a failing test, and out of all changed pair-scenarios.
