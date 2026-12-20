@@ -10,7 +10,7 @@
    "tests_pc": 1462,
    "tests_cloud": 1462,
    "failing_pc": 134,
-   "failing_cloud": 133,
+   "failing_cloud": 134,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
@@ -25,15 +25,10 @@
      "tests/test_functional.py::test_functional[stop_iteration_inside_generator]",
      true,
      false
-    ],
-    [
-     "tests/test_functional.py::test_functional[unbalanced_tuple_unpacking]",
-     false,
-     true
     ]
    ],
-   "pass_fail_differs_n": 3,
-   "cloud_suite_s": 163.9,
+   "pass_fail_differs_n": 2,
+   "cloud_suite_s": 114.6,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.10/bin/python"
   },
@@ -50,12 +45,12 @@
    "only_pc_n": 0,
    "pass_fail_differs": [],
    "pass_fail_differs_n": 0,
-   "cloud_suite_s": 73.4,
+   "cloud_suite_s": 71.4,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.8/bin/python"
   }
  ],
  "covers": "the SWE environments B1b and B3 use",
- "at": "2026-12-20T11:45:24Z",
+ "at": "2026-12-20T17:41:45Z",
  "equal": false
 }
