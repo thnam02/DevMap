@@ -39,14 +39,14 @@ print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/
       [ -e $O/$b-$n-c$k.json ] || cp $O/$b-$n.json $O/$b-$n-c$k.json 2>/dev/null   # the PC's finished records
       asis=0; [ $k = 0 ] && asis=1
       bash $V/cloud/cjob.sh nriso-$b-$n-c$k 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
-        NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u namerts_isolation.py b1 $n &
+        NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u cloud/envpass.py namerts_isolation.py b1 $n &
       sleep 30
     done
     wait
     parts="$O/$b-$n-c*.json" ;;
-  b1b) bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json NRISO_REPOS=$n $(pyenv b1b) -u namerts_isolation.py b1b
+  b1b) bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json NRISO_REPOS=$n $(pyenv b1b) -u cloud/envpass.py namerts_isolation.py b1b
        parts="$O/$b-$n-c0.json" ;;
-  b3)  bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json $(pyenv b3) -u namerts_isolation.py b3 $n
+  b3)  bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json $(pyenv b3) -u cloud/envpass.py namerts_isolation.py b3 $n
        parts="$O/$b-$n-c0.json" ;;
 esac
 python3 - $O/$b-$n.json $J/nriso-$b-$n.json "$start" $s0 $parts <<'X'
