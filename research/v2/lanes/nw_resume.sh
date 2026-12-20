@@ -22,6 +22,6 @@ fi
 if [ ! -e $OV/trackf.done ] && ! pgrep -f 'lanes/trackf_gate[23].sh' > /dev/null; then
   r=$(tsess trackfgate3 "bash $V/lanes/trackf_gate3.sh"); msg="$msg; Track F gate3: $r"
 fi
-pgrep -f 'lanes/night_queue.sh' > /dev/null || { r=$(tsess nightqueue "bash $V/lanes/night_queue.sh"); msg="$msg; night queue: $r"; }
+[ -e $OV/nriso_ctl.owns ] || pgrep -f 'lanes/night_queue.sh' > /dev/null || { r=$(tsess nightqueue "bash $V/lanes/night_queue.sh"); msg="$msg; night queue: $r"; }
 pgrep -f 'lanes/hb_job.sh' > /dev/null || { r=$(tsess hbjob "bash $V/lanes/hb_job.sh"); msg="$msg; hb_job: $r"; }
 [ -n "$msg" ] && $NW "resume (uptime ${up}s; last trackf.log line ${last:-none}; a block open then is discarded and redone by the gate)$msg"
