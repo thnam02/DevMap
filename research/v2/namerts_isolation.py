@@ -294,6 +294,22 @@ def run_b1b():
               "init", rec["before"]["init_s"], "->", iso.get("init_s"), "oom", rec["oom_kills"], flush=True)
 
 
+def _listing(t, c):
+    """sha256 of commit C's file list in repository T without the recorder's .dc-engine/ files (None if absent)."""
+    import hashlib
+    import subprocess
+    r = subprocess.run(["git", "-C", t, "ls-tree", "-r", c], capture_output=True, text=True)
+    if r.returncode:
+        return None
+    return hashlib.sha256("".join(l + "\n" for l in r.stdout.splitlines()
+                                  if not l.split("\t", 1)[1].startswith(".dc-engine/")).encode()).hexdigest()
+
+
+def _BASE_TREES():
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "cloud", "nriso", "base_trees.json")
+    return json.load(open(f)) if os.path.exists(f) else {}
+
+
 def run_b3(repo):
     """(user, 2026-12-17) B3, NameRTS isolated (NRISO_POOL), every stored ok case of `repo` where NameRTS's entry ran.
     Per instance: a copy of its SWE environment (b3_testmon_rerun.env_copy, suffix .nriso; the live one is only read),
@@ -340,7 +356,12 @@ def run_b3(repo):
             b3.STEPS = b3.STEPS or b3.Steps()   # (2026-12-20) as b3's own entry points: base_tree records its steps
             tree, f, _inst = b3.base_tree(m, 8)
             if f != old0.get("base_commit_tree"):
-                raise RuntimeError(f"base tree commit {f} differs from the stored {old0.get('base_commit_tree')}")
+                # (2026-12-20 night watch) a stored base commit may hold the recorder's own .dc-engine/ files (left in
+                # the PC's work tree when it was committed): the same base when every other file is equal, by the
+                # PC's file lists (results/cloud/nriso/base_trees.json, lanes/base_trees.py)
+                if _listing(tree, f) != _BASE_TREES().get(old0.get("base_commit_tree")):
+                    raise RuntimeError(f"base tree commit {f} differs from the stored {old0.get('base_commit_tree')}")
+                head["base_tree_equal_but"] = ".dc-engine/ (recorder files in the stored commit)"
             if not any(os.path.exists(os.path.join(tree, t_)) for t_ in PL.CFG["targets"]):
                 alt = os.path.join(PL.CFG["pkg"], "tests")
                 if os.path.isdir(os.path.join(tree, alt)):
