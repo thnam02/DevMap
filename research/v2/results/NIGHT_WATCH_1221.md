@@ -149,3 +149,5 @@ results/MORNING_REPORT_1221.md.
   refused by the session's permission check: left running; the datasette re-record waits for your go (morning report).
 - 20:14Z sqlalchemy trace on the cloud: 64 rows (pairs 12/18, 11/17, 9/17), all chunks running; about 20:45Z.
   Two failed cloud units are the two sympy NameRTS jobs stopped for memory (not done).
+- 20:17Z sqlglot NameRTS job: exit 0, 0 new records in 3 min. Not a fault: all 52 sqlglot pairs were already isolated
+  (no error) in the PC's file the job starts from, so it had nothing to run.
