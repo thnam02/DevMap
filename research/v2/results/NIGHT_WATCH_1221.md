@@ -171,3 +171,9 @@ results/MORNING_REPORT_1221.md.
   differ per pair, all "can't start new thread" (test_threaded interrupt / thread_safety, tokenize thread_safe): this
   run started 19:31Z, before cloud/equiv.py passed MALLOC_ARENA_MAX to pytest (8775572b). Rerun with it (old outputs
   kept as run5). moto-server errors occur on both machines.
+- 21:20Z The 19:22Z B3 flask NameRTS rerun had not run: cloud/cjob.sh skips a job already recorded with exit 0, and
+  the first chunk exited 0 with 6 failed cases. Its chunk record moved aside (nriso-b3-pallets__flask-c0.run1-1919.json;
+  the 19:25Z empty merge record kept as .skip-1925.json); rerun started 21:20Z. B1b flask's NameRTS job (exit 0, no
+  records) had nothing to run: NameRTS was never configured for flask (NAMERTS_FULL_RERUN_PLAN.md), so no stored entry.
+- 21:14Z Cloud: B1 xarray NameRTS in 4 chunks, dask check rerun; load 12-15, 63 GiB free, disk 37 GB (warning kept).
+  PC: datasette block still settling behind the idle mc-b1b-251 (stopping it needs your go); C: 30 GB free.
