@@ -89,3 +89,9 @@ results/MORNING_REPORT_1221.md.
   7-8 of ~20 each), so B3 sympy ends about 20:15-20:45Z. Cloud load 21-25 on 16 CPUs (nothing idle), 55 GiB free,
   disk 39 GB. Checks dask, sqlalchemy (since 17:17Z) and sqlglot (since 17:45Z) still running; B1 pylint waits for a
   slot. PC: datasette block still waits for mc-b1b-251; C: 30 GB free.
+- 18:48Z sqlglot check fault: its suite reached the 3,600 s run limit under the PC's CPU quota. Diagnosis on the cloud
+  (tests/test_executor.py alone): still MemoryError under the 10 GB address-space cap with DuckDB at the PC's sizes; with
+  MALLOC_ARENA_MAX=96 (glibc's default on the PC: 8 x 12 CPUs; cloud 8 x 16) the file gives the same result as with
+  no cap (1 failed, 59 passed). Added to sqlglot's unit properties; check rerun (old outputs kept as run4). Recorded in
+  TOOL_ADJUSTMENTS.md with the datasette PC-build copy.
+- 18:50Z B3 sympy chunks s4 (20), s5 (20), s6 (19) done, all reproduced; s1-s3 running.
