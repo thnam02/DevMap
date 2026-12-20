@@ -1,0 +1,45 @@
+{
+ "bench": "b1b",
+ "project": "pytest-dev__pytest",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "pairs": [
+  {
+   "id": "pytest-dev__pytest-11125",
+   "parent": "797b924fc44189d0b9c2ad905410f0bd89461ab7",
+   "tests_pc": 3404,
+   "tests_cloud": 3404,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 232.8,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pytest-dev__pytest__7.4/bin/python"
+  },
+  {
+   "id": "pytest-dev__pytest-11143",
+   "parent": "6995257cf470d2143ad1683824962de4071c0eb7",
+   "tests_pc": 3418,
+   "tests_cloud": 3418,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 265.8,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pytest-dev__pytest__8.0/bin/python"
+  }
+ ],
+ "covers": "the SWE environments B1b and B3 use",
+ "at": "2026-12-20T11:37:23Z",
+ "equal": true
+}
