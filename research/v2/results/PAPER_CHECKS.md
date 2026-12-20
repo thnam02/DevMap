@@ -1,27 +1,29 @@
 # Paper checks (stored data only)
 
-Written 2026-12-20T07:22:54Z by `research/v2/paper_checks.py write` from results/paper_checks/paper_checks.json (2026-12-20T07:22:26Z). No tool or test was run; no row changed. Item 4 and 5 use the v2.6.0 default rows (Track E, rerun-v2.6.0) with the definitions already in results/stats/PLAN.md, as each item says.
+Written 2026-12-20T07:23:55Z by `research/v2/paper_checks.py write` from results/paper_checks/paper_checks.json (2026-12-20T07:23:25Z). No tool or test was run; no row changed. Item 4 and 5 use the v2.6.0 default rows (Track E, rerun-v2.6.0) with the definitions already in results/stats/PLAN.md, as each item says.
 
 ## 1. Replayed selections (audit regeneration)
 
 | Count | What it counts | Agree | Differ | Not regenerable | No result |
 |---|---|---|---|---|---|
 | 190 (regen_rows.jsonl rows) | every regeneration row written (a target redone counts again) | 186 | 1 | 3 | 0 |
-| 41 (regen_rows.jsonl distinct targets) | one per target, its latest row | 40 | 0 | 1 | 0 |
+| 186 (regen_rows.jsonl distinct targets) | one per target, its latest row | 184 | 1 | 1 | 0 |
 | 105 (regen_rescore.jsonl rows) | the re-score rows (stored selection re-scored) | 103 | 2 | 0 | 0 |
 | 295 (both files, rows) | rows of both files together | 289 | 3 | 3 | 0 |
-| 41 (both files, distinct targets) | one per target over both files, its latest row | 38 | 2 | 1 | 0 |
-| 295 (v2.5.1 plan entries) | regen_v251.json's 295 entries, each with its target's latest result | 195 | 2 | 0 | 98 |
+| 186 (both files, distinct targets) | one per target over both files, its latest row | 183 | 2 | 1 | 0 |
+| 295 (v2.5.1 plan entries) | regen_v251.json's 295 entries, each with its target's latest result | 182 | 2 | 0 | 111 |
 
 Disagreements: B1b v2.5.1 redo pylint-dev__pylint pylint-dev__ R proviso (rows); B1 v2.5.1 redo pylint 38b63ac1d9c1 S proviso (rescore); B1 v2.5.1 redo pylint c66868215665 S proviso (rescore)
 
-Which count is right, and why: (added after the numbers)
+Which count is right, and why (added by hand 2026-12-20, after the numbers): the count for a claim about replayed selections is **distinct targets over both files: 186, of which 183 agree, 2 differ and 1 is not regenerable**. Row counts (190, 105, 295) count a target again each time it was redone, so they measure work done, not selections checked. The re-score file on its own is a narrower check (the stored selection scored again, not selected again); it is counted with the rows file because both end in the same agree/differ verdict for a target, and the latest result per target wins. The v2.5.1 plan row answers a different question, how much of the plan has been replayed: 184 of its 295 entries have a result (182 agree, 2 differ); the other 111 have **not been regenerated yet**, because stage 2 of the regeneration has no runner yet (no result at all for B1 dask, sqlalchemy and xarray, or for the v2.5.1 redo of pygments and sympy; part of the rest). It is not a failed replay and must not be reported as agreement. So the paper can say "183 of 186 replayed targets agree, 2 differ (pylint), 1 cannot be regenerated", and add "of 295 planned". It must not write 295 replayed. The two differing targets are both pylint; this file does not explain them.
+
+(Correction in this run: the first write cut every target id to 12 characters, which merged B1b instances sharing a 12-character prefix. It reported 41 distinct targets. paper_checks.py 03160894 keeps B1b and B3 ids whole, which gives 186; only the distinct-target and plan rows changed.)
 
 ## 2. Sphinx shared state and the order-in-file mode
 
 B3 sphinx cases classed "state shared across test files" (CAUSES_ALL_TOOLS): 15; complete under v2.6.0 default 0, under order-in-file 12.
 
-How a within-file rule completes these cases: (added after the numbers)
+How a within-file rule completes these cases (added by hand 2026-12-20, after the numbers): v2.6.0's order-in-file mode (impact.py F2, off in the default) uses the recorder's per-file run order. In each test file, after the first test whose record reaches a changed function, it also selects every later test of that file. The reason is that such a test can reuse a result an earlier test of its file computed, so its own record does not show the changed function. Twelve of the 15 sphinx cases classed "state shared across test files" are complete under this mode, and none under the default. Example: sphinx-doc__sphinx-10323 (patch from verified/20250112_ugaiforge) breaks `tests/test_build_html.py::test_html5_output[includes.html-expect21]`. The default selects 3 tests of that file, not this one; the order-in-file mode adds 708 later tests across the touched files, this one among them. The rule does not know the shared state: it buys completeness by selecting the rest of the file, which is the cost side reported in section 4 and in Track F (v2.6.0+order). The 3 cases it still misses (sphinx-9698 with patch lingma-swe-gpt-7b, sphinx-10323 with patch mini-v0.0.0-gpt-4o, sphinx-9591 with patch Co-PatcheR) break `test_build_all[...]` or several `includes.html` parameters; why the rule does not reach them is not established here. This reading is from the case lists in paper_checks.json; it was not re-run.
 
 ## 3. Agent regressions (B3 counted cases)
 
