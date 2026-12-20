@@ -13,6 +13,7 @@ set up as b1b.run_instance sets it up (configure with the instance's environment
 same test-folder fallback), then its full suite is run as there and compared with WORK/b1b/<id>/base_outcomes.json.
 The environment is the cloud's copy; nothing on the PC is touched."""
 import json
+import re
 import os
 import platform
 import socket
@@ -71,7 +72,19 @@ def run_swe(repo):
     _finish(res, "b1b", repo)
 
 
+_TREE_RE = re.compile(r"/home/(?:thnam|cloud_valuerts)/proviso-work/v2/([^/\]]+)/trees/[^/\]]+/")
+
+
+def _norm(d):
+    """Test ids with the tree's absolute path in them (parametrized by a path: flask's test_prepare_import, pylint's
+    regrtest ids) name the same test on both machines: the home folder (/home/thnam is a link to
+    /home/cloud_valuerts on the cloud) and the worker tree (w0-w2 on the PC, w9 for the check) are not part of the
+    test. Such ids are compared with that path part replaced by <tree>; every other id as it is."""
+    return {_TREE_RE.sub(r"<\1-tree>/", k): v for k, v in d.items()}
+
+
 def _compare(i, parent, stored, got, secs):
+    stored, got = _norm(stored), _norm(got)
     only_cloud, only_pc = sorted(set(got) - set(stored)), sorted(set(stored) - set(got))
     diff = sorted(n for n in set(got) & set(stored) if bool(got[n][0]) != bool(stored[n][0]))
     return {"id": i, "parent": parent, "tests_pc": len(stored), "tests_cloud": len(got),
