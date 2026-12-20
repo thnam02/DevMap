@@ -813,6 +813,20 @@ approved 6 GB cap (the rows Track E ran there: B1 sympy, sqlalchemy, dask, xarra
   projects pending".
 - The 6 GB cap is not raised. A row that exceeds it is recorded as not traced, with the reason.
 
+#### 10d.1 Trace rows on the cloud before the project's equivalence check passes (user, 2026-12-21)
+
+A project's TRACE rows may run on the cloud before its suite equivalence check passes, because each trace row carries
+its own test: it must reproduce the stored selection exactly. A row that does not reproduce is kept aside and never
+used. For each such project, 3 rows the PC has already traced are first traced on the cloud and compared field by field
+(times left out, cloud/trace_identity.sh); if the PC has none for that project, 3 are traced on both. The project stops
+and is reported if they differ. Applies to B1 dask, SWE flask, SWE pylint, B1 pylint, B1 xarray, and B1 sqlglot /
+datasette rows if any remain. The PC unit in progress finishes and keeps its rows; the rest is handed over; no unit runs
+in both places. B1 sqlalchemy moves only after the cloud has the PC's exact Python build and the check's test ids match.
+This rule is for the trace only: NameRTS, pytest-impacted scoring, ablation and every other job that produces result
+rows still needs the project's full equivalence check. On the cloud all 16 CPUs are used (trace first, NameRTS with the
+rest, 15 GiB of memory kept free). The PC keeps timing blocks, pulling, verifying and pushing, and the side-slice
+shared-state experiment.
+
 ## 11. Baseline: pytest-impacted (static import graph) (user, 2026-12-20; recorded before any selection runs)
 
 pytest-impacted is a third-party pytest plugin on PyPI that selects tests from the static import graph (git diff ->
