@@ -48,7 +48,7 @@ rc=1
 for try in 1 2 3; do
   u=trackf-rerec-$(date -u +%Y%m%dT%H%M%S)
   say "rerecord block (try $try): $u"
-  systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 \
+  systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 -p LimitNOFILE=65536 \
     -p WorkingDirectory=$V -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin \
     $PY $V/trackf.py rerecord ${REASON:+--reason "$REASON"} $SPECS >> $LOG 2>&1
   rc=$?
