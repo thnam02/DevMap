@@ -103,6 +103,7 @@ WT26 = os.environ.get("TRACKF_WT_V260") or os.path.expanduser("~/devmap-v26d")  
 SQ = os.path.expanduser("~/proviso-work/venv/bin/python")
 SETTLE_S, SAMPLE_S, LOAD_MAX = 300, 30, 1.0
 RECORD_PROCS = 4
+DATASETTE_TMP = "/dev/shm/proviso-tmp-datasette"   # B1's (b1run.sh, lane251.sh, miss_causes_run.sh)
 PER_BASE = ("a_base_snapshot", "a_import_funcs", "a_base_analyses")
 HARNESS = ("b1.py", "pipeline.py", "heldout_b1.py", "abl251.py", "recwatch.py")   # imported by the steps
 
@@ -310,6 +311,10 @@ def setup(bench, project):
         b1m.use(project)
         return b1m, PL, os.path.join(H.HW, project, "b1-venv", "bin", "python")
     b1.use(project)
+    if project == "datasette":   # (user, 2026-12-20) as B1 (b1run.sh) for every tool on datasette: temporary files on
+        # tmpfs (per-test SQLite fixture databases; fsync on WSL2's virtual disk is slow). Track F had not set it.
+        os.environ["TMPDIR"] = DATASETTE_TMP
+        os.makedirs(DATASETTE_TMP, exist_ok=True)
     py = SQ if project in ("sqlglot", "pygments", "datasette") else os.path.join(W, "nrbench-venvs", project, "bin", "python")
     if os.environ.get("TRACKF_TM_PY"):   # (user, 2026-12-19) the make-up block: testmon in a copy of the environment
         py = os.environ["TRACKF_TM_PY"]
@@ -466,7 +471,11 @@ def step_record(version, job):
     import recwatch as RW   # not reported to the stall watchdog (nothing goes to results/stalls), as TOOL_COST
     RW.begin = lambda o, attempt: f"trackf-{os.getpid()}"
     t, tm = time.time(), time.monotonic()
-    if version == "testmon":
+    if version == "suite":   # (user, 2026-12-20) the full suite at the parent, one process, as B1's plain run
+        got = PL.run_tests(tree, os.path.join(d, "outcomes.json"))
+        info = {"tests": len(got), "failing": len(PL.failing(got)),
+                "test_time_sum_s": round(sum(tt for ok_, tt in got.values()), 1)}
+    elif version == "testmon":
         db = PL.testmon(tree, os.path.join(d, "testmondata"))
         info = {"recorded": bool(db)}
     else:
@@ -479,7 +488,8 @@ def step_record(version, job):
             info["files"] = len(took)
             info["file_seconds_sum"] = round(sum(took.values()), 1)
             info["longest_files"] = sorted(took.items(), key=lambda kv: -kv[1])[:15]
-    info.update({"record_s": round(time.time() - t, 3), "record_mono_s": round(time.monotonic() - tm, 3)})
+    info.update({"record_s": round(time.time() - t, 3), "record_mono_s": round(time.monotonic() - tm, 3),
+                 "tmpdir": os.environ.get("TMPDIR")})
     json.dump(info, open(j["result"], "w"))
 
 
@@ -634,7 +644,7 @@ def makeup(projects, py):
         log("makeup", bid, "end", "DISCARDED" if seen else "kept")
 
 
-def rerecord(specs):
+def rerecord(specs, reason=None):
     """(user, 2026-12-20) recordings timed again in a block of their own, with the block rules of `block` (5 quiet
     minutes first, discarded if another unit ran): specs like b1/pvlib:v2.5.1,testmon. Same pair as the recording it
     repeats (the project's first recordings.jsonl row); rows go to recordings.jsonl with rerecord and the time of the
@@ -654,7 +664,8 @@ def rerecord(specs):
             vs = vs.split(",")
             prior = [o for o in old if o["bench"] == bench and o["project"] == project and not o.get("rerecord")]
             rid = prior[0]["id"]
-            extra = {v: {"rerecord": True, "supersedes_at": [o["at"] for o in prior if o["version"] == v]} for v in vs}
+            extra = {v: {"rerecord": True, "supersedes_at": [o["at"] for o in prior if o["version"] == v],
+                         **({"reason": reason} if reason else {})} for v in vs}
             record_project(bench, project, rid, bid, pre, versions=vs, extra=extra)
             log("rerecord", bid, spec, "done")
     finally:
@@ -761,6 +772,8 @@ if __name__ == "__main__":
         status()
     elif a[0] == "tmcheck" and len(a) == 2:
         tmcheck(a[1])
+    elif a[0] == "rerecord" and len(a) > 3 and a[1] == "--reason":
+        rerecord(a[3:], a[2])
     elif a[0] == "rerecord" and len(a) > 1:
         rerecord(a[1:])
     elif a[0] == "makeup" and len(a) > 2:
