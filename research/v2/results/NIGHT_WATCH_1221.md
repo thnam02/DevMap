@@ -20,3 +20,29 @@ results/MORNING_REPORT_1221.md.
   trackf_rerec.sh was pausing loops for the datasette block (the lock not yet taken). Not stopped mid-case: trackf.py's
   settle step waits until no other unit runs, so the block is delayed by the case (about 15 minutes), not disturbed.
   The loop now also waits while any Track F lane script runs (464c410c) and was restarted to run after that unit.
+- 17:37Z Cloud memory: the three B1 sympy NameRTS chunks (c0, c2, c3) held 96 GiB and grew ~2.5 GiB a minute
+  (MemAvailable 21 -> 14.8 GiB). Frozen at once (nothing killed) to protect the trace jobs. Cause: NameRTS's init runs
+  the suite with `pytest -n 2 --dist=isolation` and every per-file process stays alive until the session ends (610
+  test files x ~320 MB = ~195 GB for one pair, more than the 125 GiB machine even alone). The NameRTS dependency folders
+  are identical on both machines (sha256 of every .py); the PC's attempt (2026-12-05, 16 GB cap) ended the same way
+  (init failed, OOM kill). 17:39Z the chunks were stopped (no cloud record had been written by any of them). B1 sympy
+  NameRTS isolated is recorded as "did not run: memory"; the stored one-process rows stay as they are; no restart
+  (~/cloud-queue/nriso-b1-sympy.stopped). Taken as the safer option: the chunks could not finish and would have stalled
+  the trace and the checks.
+- 17:40Z cloud/memguard.sh (cc5ec7d5, tmux memguard): while MemAvailable is under 15 GiB the largest NameRTS unit is
+  frozen (not killed) and thawed above 25 GiB; trace jobs and checks are never frozen.
+- 17:38Z datasette's check passed on the PC-build copy (0 tests differ in both pairs): moved.
+- Done-marker audit (user item 6a). Cause: lanes/trace10_run.sh touched a unit's done marker whatever its exit code
+  (meant for a kill at the cap, rows kept), and night_queue.sh marked its trace step whatever the exit code. At 10:23Z
+  every B1b/B3 side unit failed at import (cloud_moved) and was marked done. Fixed: done only on exit 0 (40789841).
+  Every trace marker of today was checked against the rows present: the 8 B1 projects' markers hold every expected row
+  (100-104 each); the 12 false B1b/B3 markers had been set aside (overnight/trace10.false-done-20261220) and their units
+  redone (flask 10+8, pylint 40+27, exit 0; B3 flask's 8 are "stored missing": no Track E selection); the rest moved
+  to the cloud. Second false marker found: nriso_full.done and nriso_full_b3.done (12:08Z) were written although all 8
+  B3 flask NameRTS cases failed at once (b3.STEPS was None in namerts_isolation.py: fixed 2881c322). Both markers set
+  aside (*.false-done-20261220); the 8 cases are retried (error records are redone) on the cloud once flask's check
+  passes. Other markers (trackf.done, trackf_rerec.done, nq.makeup/paper/window, queue/b1v25-full) match finished work.
+- B3 sphinx row not reproduced on the cloud (user item 6b): sphinx-doc__sphinx-11503::test/20241103_OpenHands-CodeAct-
+  2.1-sonnet-20241022 (A). The selection rests on one changed import-time key, sphinx.util.requests:_session (a
+  requests Session built at import). The row is kept aside. A PC re-trace of the row into a separate folder
+  (trace10-check, not the rows) runs after the datasette block, to see whether it reproduces on the PC.
