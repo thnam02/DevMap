@@ -95,3 +95,11 @@ results/MORNING_REPORT_1221.md.
   no cap (1 failed, 59 passed). Added to sqlglot's unit properties; check rerun (old outputs kept as run4). Recorded in
   TOOL_ADJUSTMENTS.md with the datasette PC-build copy.
 - 18:50Z B3 sympy chunks s4 (20), s5 (20), s6 (19) done, all reproduced; s1-s3 running.
+- 19:00Z B1 pylint passed (2,006 / 2,033 tests, 0 differ) and moved. Its trace (100 rows) and NameRTS isolation were
+  already complete on the PC; marked pc-owns/b1-pylint.trace so nothing of it runs twice.
+- 19:14Z Cloud load 11 (under 12 busy) while flask's NameRTS (B1b, B3) waited: slot.sh counted declared CPUs (19 of 16:
+  each check declares 4, uses ~1). NameRTS may now also start by load, up to 14 of 16, 2 kept for the trace and checks
+  (cloud/slot.sh d30a1c35). The two flask waiters had started no job: restarted on the new rule; B3 flask started
+  19:17Z, B1b flask follows as load allows.
+- 19:15Z B3 sympy chunks s1 (20) and s3 (20) done, all reproduced: 103 rows, s2 at 17 of ~20. The trace is then
+  complete except B1 sqlalchemy, whose check (since 17:17Z) still runs; trace_merge waits for it.
