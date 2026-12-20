@@ -2,7 +2,7 @@
 # cloud_pull.sh (PC, user 2026-12-20): results of the cloud's trace jobs back to the PC as each job ends: for every job
 # record results/cloud/jobs/trace-*.json on the cloud not yet taken, its rows file (results/cloud/trace10/<job>/
 # results/rows-<bench>.jsonl), its job record and, once written, the identity check
-# (results/cloud/trace10/identity-sqlglot.json) are copied back, verified by sha256, committed one file each and pushed.
+# (results/cloud/trace10/identity-pvlib.json) are copied back, verified by sha256, committed one file each and pushed.
 # Pauses while a timing block (trackf-*) runs on the PC. Reports: ~/proviso-logs/cloud_handover.log ("REPORT trace ...").   Never deletes on either side.
 H=$HOME; DEV=$H/proviso-dev; V=$DEV/research/v2; ST=$H/proviso-work/v2/cloud-handover; L=$H/proviso-logs/cloud_handover.log
 CV=/home/thnam/proviso-dev/research/v2; G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
@@ -22,7 +22,7 @@ while true; do
   for k in $(ssh -o BatchMode=yes cloud "cd $CV/results/cloud/jobs 2>/dev/null && ls trace-*.json 2>/dev/null" | sed 's/\.json$//'); do
     [ -e $ST/$k.pulled ] && continue
     d=${k#trace-}; b=${d%%-*}
-    if [ $k = trace-identity-sqlglot ]; then rows=research/v2/results/cloud/trace10/identity-sqlglot/results/rows-b1.jsonl
+    if [ $k = trace-identity-pvlib ]; then rows=research/v2/results/cloud/trace10/identity-pvlib/results/rows-b1.jsonl
     else rows=research/v2/results/cloud/trace10/$d/results/rows-$b.jsonl; fi
     ok=1
     ssh -o BatchMode=yes cloud "test -e /home/thnam/proviso-dev/$rows" && { pushfile $rows "cloud/trace10/$d: traced rows from the cloud ($d)" || ok=0; }
@@ -35,10 +35,10 @@ j = json.load(open('$V/results/cloud/jobs/$k.json')); p = '$DEV/$rows'
 rs = [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 print(f\"exit {j['exit']}, {len(rs)} scenarios traced ({sum(1 for r in rs if r.get('reproduced'))} reproduced), peak {j['peak_gib']} GiB, {j['hours']} h\")")"
   done
-  if [ ! -e $ST/identity.pulled ] && ssh -o BatchMode=yes cloud "test -e $CV/results/cloud/trace10/identity-sqlglot.json"; then
-    pushfile research/v2/results/cloud/trace10/identity-sqlglot.json "cloud/trace10/identity-sqlglot.json: 3 PC-traced rows traced again on the cloud" &&
-    touch $ST/identity.pulled && log "REPORT trace identity (B1 sqlglot, 3 rows): $(python3 -c "
-import json; r = json.load(open('$V/results/cloud/trace10/identity-sqlglot.json'))
+  if [ ! -e $ST/identity.pulled ] && ssh -o BatchMode=yes cloud "test -e $CV/results/cloud/trace10/identity-pvlib.json"; then
+    pushfile research/v2/results/cloud/trace10/identity-pvlib.json "cloud/trace10/identity-pvlib.json: 3 PC-traced rows traced again on the cloud" &&
+    touch $ST/identity.pulled && log "REPORT trace identity (B1 pvlib, 3 rows): $(python3 -c "
+import json; r = json.load(open('$V/results/cloud/trace10/identity-pvlib.json'))
 print('IDENTICAL' if r['identical'] else 'DIFFERS', [(c['id'][:10], c['sc'], c['fields_differ'][:4]) for c in r['compared']])")"
   fi
   sleep 120
