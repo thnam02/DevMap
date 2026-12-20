@@ -10,7 +10,9 @@ B=$HOME/proviso-logs; LOG=$B/trackf.log; O=$B/overnight.log
 PY=$HOME/proviso-work/venv-v26/bin/python
 NW="bash $V/lanes/nw_note.sh"
 PAUSED=$OV/rerec.paused
-SPECS="b1/pvlib:v2.5.1,testmon b1/xarray:testmon b1/datasette:v2.5.1"
+# (2026-12-20, second use) specs and reason may be given: trackf_rerec.sh [--reason TEXT] SPEC ...
+REASON=""; if [ "${1:-}" = --reason ]; then REASON=$2; shift 2; fi
+SPECS="${*:-b1/pvlib:v2.5.1,testmon b1/xarray:testmon b1/datasette:v2.5.1}"
 say() { echo "$(date -u +%FT%TZ) trackf_rerec: $*" | tee -a $LOG >> $O; }
 nunits() { systemctl --user list-units --state=active --no-legend "$@" 2>/dev/null | grep -c . ; }
 pause_loop() {
@@ -48,7 +50,7 @@ for try in 1 2 3; do
   say "rerecord block (try $try): $u"
   systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 \
     -p WorkingDirectory=$V -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin \
-    $PY $V/trackf.py rerecord $SPECS >> $LOG 2>&1
+    $PY $V/trackf.py rerecord ${REASON:+--reason "$REASON"} $SPECS >> $LOG 2>&1
   rc=$?
   disc=$(tail -1 $V/results/trackf/blocks.jsonl | $PY -c 'import json,sys; r=json.load(sys.stdin); print(r.get("discarded"), r.get("why"))')
   say "rerecord block exit $rc; discarded: $disc"
@@ -59,8 +61,8 @@ continue_loops
 [ $made_window = 1 ] && rm -f $OV/main.window && say "main.window removed"
 cd ~/proviso-dev
 for f in recordings.jsonl blocks.jsonl; do
-  git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com commit -q -m "trackf/$f: Track F recordings timed again (pvlib, xarray, datasette), as written" -- research/v2/results/trackf/$f
+  git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com commit -q -m "trackf/$f: Track F recordings timed again ($SPECS), as written" -- research/v2/results/trackf/$f
 done
 timeout 90 git push -q origin eval-pc 2>/dev/null; p=$?
-$NW "Track F recordings timed again (pvlib v2.5.1+testmon, xarray testmon, datasette v2.5.1): exit $rc, discarded $disc; recordings.jsonl committed, push exit $p; loops continued, other lanes released"
-touch $OV/trackf_rerec.done
+$NW "Track F recordings timed again ($SPECS): exit $rc, discarded $disc; recordings.jsonl committed, push exit $p; loops continued, other lanes released"
+touch $OV/trackf_rerec.done; date -u +%FT%TZ > $OV/trackf_rerec.last
