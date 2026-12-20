@@ -1107,3 +1107,9 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   way (environment copy without httpcore/httpx, or re-recorded databases).
 - Reporting: every timing table with testmon states per project the environment testmon was timed in, and marks
   pygments and sqlglot until the make-up block is done (TOOL_ADJUSTMENTS.md row).
+
+- 2026-12-20T08:19Z (user's choice, 2026-12-20): the miss-causes unit mc-b1b-251 (miss_causes.py run b1b, v2.5.1 checkout) stopped.
+  It had sat idle since 07:22Z (0.16 s of CPU) waiting for the v2.5.1 ablation before its sympy case, which kept the
+  quiet re-recording block (lanes/trackf_rerec.sh) from ever finding no other unit. It was before a case, not in one;
+  its loop was paused first (SIGSTOP) and is continued after the block; records are per pair, so the loop's next pass
+  does the case.
