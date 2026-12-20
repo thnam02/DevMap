@@ -4,7 +4,11 @@ Last updated: see the commit time. Details and the time of every decision: resul
 
 ## 1. Stop items waiting for you
 
-None so far.
+None of the listed stop items. Two things wait for your go:
+- PC: stopping the idle miss-causes unit mc-b1b-251 (it only waits behind the v2.5.1 ablation, not set up); the
+  datasette re-record block and the paused PC lanes wait on it. The session's permission check refused the stop.
+- Cloud: B1 xarray NameRTS (4 chunks, 109 GiB) frozen since 21:27Z by the 15 GiB floor; nothing killed. One job at a
+  time is thawed when 16 GiB is free; if that does not happen, a lower floor or stopping chunks mid-pair is your call.
 
 ## 2. Finished overnight
 
