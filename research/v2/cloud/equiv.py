@@ -85,7 +85,12 @@ def _compare(i, parent, stored, got, secs):
 
 
 def _finish(res, bench, project):
-    _finish(res, bench, project)
+    res["equal"] = bool(res["pairs"]) and all(not (x["only_cloud_n"] or x["only_pc_n"] or x["pass_fail_differs_n"])
+                                              for x in res["pairs"])
+    json.dump(res, open(os.path.join(OUT, f"{bench}-{project}.json"), "w"), indent=1)
+    print(bench, project, "EQUAL" if res["equal"] else "DIFFERS",
+          [(x["tests_pc"], x["tests_cloud"], x["only_pc_n"], x["only_cloud_n"], x["pass_fail_differs_n"])
+           for x in res["pairs"]])
 
 
 def pairs(bench, project):
