@@ -1,0 +1,37 @@
+#!/bin/bash
+# cloud/cjob.sh KEY RESERVE_GIB CMD... (cloud, user 2026-12-20): one cloud job as a user unit cj-KEY, started when
+# cloud/slot.sh gives a slot (8 jobs, 15 GiB free). No memory limit (the job takes what it needs); its peak memory is
+# read from the unit's cgroup (memory.peak) while it runs. Every job runs with PROVISO_MACHINE=cloud. At the end it
+# writes results/cloud/jobs/KEY.json: exit status, start, end, hours, peak GiB. Log: ~/cloud-logs/KEY.log.
+key=$1; res=$2; shift 2
+H=/home/thnam; V=$H/proviso-dev/research/v2; L=$H/cloud-logs; J=$V/results/cloud/jobs
+export HOME=$H PATH=$H/.local/bin:/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=/run/user/$(id -u)
+mkdir -p $L $J
+u=cj-$key
+if [ -f $J/$key.json ] && grep -q '"exit": 0' $J/$key.json; then echo "$key: done before"; exit 0; fi
+exec 9>/tmp/cloudslot.lock; flock 9
+bash $V/cloud/slot.sh $res
+systemctl --user reset-failed $u 2>/dev/null
+start=$(date -u +%FT%TZ); s0=$(date +%s)
+systemd-run --user --unit=$u -p MemorySwapMax=0 -p WorkingDirectory=$V -p StandardOutput=append:$L/$key.log \
+  -p StandardError=append:$L/$key.log -E HOME=$H -E PATH=$PATH -E PROVISO_WORK=$H/proviso-work/v2 \
+  -E PROVISO_MACHINE=cloud "$@"
+sleep 20; flock -u 9; exec 9>&-
+cg=/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice/$u.service
+peak=0
+while systemctl --user is-active -q $u; do
+  p=$(cat $cg/memory.peak 2>/dev/null || echo 0); [ "$p" -gt "$peak" ] && peak=$p
+  sleep 15
+done
+rc=$(systemctl --user show -p ExecMainStatus --value $u); result=$(systemctl --user show -p Result --value $u)
+systemctl --user reset-failed $u 2>/dev/null; systemctl --user stop $u 2>/dev/null
+python3 - "$J/$key.json" "$key" "$rc" "$result" "$start" "$s0" "$peak" "$*" <<'X'
+import json, sys, time
+f, key, rc, result, start, s0, peak, cmd = sys.argv[1:]
+json.dump({"key": key, "machine": "cloud", "exit": int(rc or -1), "result": result, "start": start,
+           "end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "hours": round((time.time() - int(s0)) / 3600, 2),
+           "peak_gib": round(int(peak) / 2 ** 30, 2), "cmd": cmd,
+           "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"},
+          open(f, "w"), indent=1)
+X
+echo "$key: exit $rc ($result), peak $(( peak / 1048576 )) MiB"
