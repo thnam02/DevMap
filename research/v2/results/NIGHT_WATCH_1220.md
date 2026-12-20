@@ -29,3 +29,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T07:22Z paper checks run (exit 0) and written; the prose of items 1 and 2 is added by hand
 - 2026-12-20T07:22Z main.window removed: the B3 testmon reruns and NameRTS's isolation queue start on their own gates
 - 2026-12-20T07:25Z paper checks: item 1 first cut B1b ids to 12 characters (41 distinct targets); fixed 03160894 and rerun (186 distinct, 183 agree, 2 differ, 1 not regenerable; 111 of 295 plan entries not regenerated yet); prose of items 1 and 2 written; committed and pushed
+- 2026-12-20T07:25Z paper checks: item 1 first cut B1b ids to 12 characters (41 distinct targets); fixed 03160894 and rerun (186 distinct, 183 agree, 2 differ, 1 not regenerable; 111 of 295 plan entries not regenerated yet); prose of items 1 and 2 written; committed and pushed
