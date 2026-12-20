@@ -88,6 +88,45 @@ def _finish(res, bench, project):
     _finish(res, bench, project)
 
 
+def pairs(bench, project):
+    seen = []
+    for b, p, i, sc, r, st in T.items():
+        if b == bench and p == project and i not in [x[0] for x in seen]:
+            seen.append((i, r["parent"]))
+        if len(seen) == 2:
+            break
+    return seen
+
+
+def run(bench, project):
+    if bench == "b1b":
+        return run_swe(project)
+    if bench == "heldout" and not os.environ.get("EQUIV_IN_NS"):
+        pre = T.netns_prefix(bench, project)
+        if pre:   # offline, as the PC ran it: start again inside the project's namespace
+            os.execvpe(pre[0], pre + [sys.executable, os.path.abspath(__file__), "run", bench, project],
+                       {**os.environ, "EQUIV_IN_NS": "1"})
+    b1m, PL, py = T.setup(bench, project)
+    PL.PY = py
+    os.makedirs(OUT, exist_ok=True)
+    res = {"bench": bench, "project": project, "machine": "cloud", "host": socket.gethostname(),
+           "python": py, "offline_namespace": bool(os.environ.get("EQUIV_IN_NS")), "tmpdir": os.environ.get("TMPDIR"),
+           "pairs": [], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    for i, parent in pairs(bench, project):
+        stored = PL.jload(os.path.join(PL.WORK, "b1", i[:12], "base_outcomes.json")) or {}
+        tree = PL.make_tree("equiv", parent)
+        b1m.use_targets(tree)
+        if PL.CFG.get("sync"):
+            PL.CFG["sync"](tree, py)
+        b1m.to_parent(tree, parent)
+        t0 = time.time()
+        got = PL.run_tests(tree, os.path.join(PL.WORK, "equiv_outcomes.json"))
+        secs = round(time.time() - t0, 1)
+        res["pairs"].append(_compare(i, parent, stored, got, secs))
+        b1m.to_parent(tree, parent)
+    _finish(res, bench, project)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["ids"] and len(a) == 3 and a[1] == "b1b":
