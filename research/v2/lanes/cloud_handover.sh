@@ -22,11 +22,14 @@ EXC=(--exclude 'nr-logs/' --exclude 'nr-cache/' --exclude 'nr-cache-*/' --exclud
      --exclude 'b1-stopped-*/' --exclude 'toolcost/' --exclude 'rescore/' --exclude '/proviso-dev/.git/config'
      --exclude '/proviso-dev/research/v2/results/cloud/' --exclude '/proviso-dev/research/v2/results/cloud_equiv/'
      --exclude '/proviso-dev/research/v2/results/impacted/' --exclude '/proviso-work/v2/overnight/')
+# (user, 2026-12-20) compressed in transit with zstd: measured on 2 dask pair folders (423 MiB) at 10:58Z, beside the
+# sympy copy: none 10.0 MiB/s, zlib 53.3, zstd 59.9, lz4 29.9. Already compressed files are sent as they are.
+ZC="-z --zc=zstd --skip-compress=gz/zst/zstd/xz/bz2/zip/whl/jpg/jpeg/png/gif/7z/lz4/tgz/npz/parquet/pkl.gz"
 xfer() {   # xfer copy|check PATH [extra rsync args]: copy, or checksum dry run (0: nothing differs)
   local mode=$1 p=$2 r rc stopped n; shift 2
   while true; do
     while busy; do sleep 30; done
-    if [ $mode = copy ]; then rsync -a --partial --relative "${EXC[@]}" "$@" "$p" cloud: &
+    if [ $mode = copy ]; then rsync -a --partial --relative $ZC "${EXC[@]}" "$@" "$p" cloud: &
     else rsync -a --relative -n -c --itemize-changes "${EXC[@]}" "$@" "$p" cloud: > $ST/check.out & fi
     r=$!; stopped=0
     while kill -0 $r 2>/dev/null; do
@@ -143,6 +146,8 @@ b1:datasette b1:loguru b1:pvlib b1:pygments b1:pylint b1:seaborn b1:sphinx
 heldout:packaging heldout:urllib3 heldout:s3transfer heldout:fsspec heldout:networkx heldout:boto3"
 
 log "start (user, 2026-12-20): per-project copy, checksum, check, handover"
+# a transfer left by an earlier run of this script (restarted between folders) finishes first; it is not restarted
+while pgrep -f "^rsync -a --partial --relative" >/dev/null; do sleep 30; done
 watcher &
 if [ ! -e $ST/common.ok ]; then
   for c in proviso-dev proviso-work/venv proviso-work/venv-v26 proviso-work/venv-stats proviso-work/v2/NameRTS \
