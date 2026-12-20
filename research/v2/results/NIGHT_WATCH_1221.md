@@ -103,3 +103,11 @@ results/MORNING_REPORT_1221.md.
   19:17Z, B1b flask follows as load allows.
 - 19:15Z B3 sympy chunks s1 (20) and s3 (20) done, all reproduced: 103 rows, s2 at 17 of ~20. The trace is then
   complete except B1 sqlalchemy, whose check (since 17:17Z) still runs; trace_merge waits for it.
+- 19:22Z B3 flask NameRTS on the cloud: 2 of 8 records, 6 "base tree commit differs from the stored". Cause: the PC's
+  stored base commits contain .dc-engine/record_times.json (the recorder's timing file, untracked in the PC's work tree
+  when the base was committed); every other file is identical (same parent, author, date; file lists compared). Harness
+  fix: the check accepts a rebuilt base tree whose file list, without .dc-engine/, equals the stored commit's (lists
+  from the PC's trees: lanes/base_trees.py 5dff63a9, results/cloud/nriso/base_trees.json, namerts_isolation.py
+  16a892a8; verified equal for the cloud's 5063 tree). Such records carry base_tree_equal_but. The 6 rerun (first
+  output kept as *.run1-1919.json). Lists made for every B3 repository.
+- 19:19Z PC: the datasette suite re-record block started (trackf-rerec-20261220T191943).
