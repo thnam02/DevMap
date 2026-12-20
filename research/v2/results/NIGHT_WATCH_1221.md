@@ -177,3 +177,11 @@ results/MORNING_REPORT_1221.md.
   records) had nothing to run: NameRTS was never configured for flask (NAMERTS_FULL_RERUN_PLAN.md), so no stored entry.
 - 21:14Z Cloud: B1 xarray NameRTS in 4 chunks, dask check rerun; load 12-15, 63 GiB free, disk 37 GB (warning kept).
   PC: datasette block still settling behind the idle mc-b1b-251 (stopping it needs your go); C: 30 GB free.
+- 21:22Z B3 flask NameRTS rerun done (cases ran: 4045 (0, 0), 4642 (0, 0) (49, 49), ...); pulled by the watcher.
+- 21:44Z Cloud stalled again since 21:27Z: memguard froze all 4 B1 xarray NameRTS chunks (25-29 GiB each, 109 GiB in
+  all; each grows with one process per test file during a pair). Frozen jobs keep their memory, so MemAvailable stays
+  ~14 GiB and the old thaw (above 25 GiB) could never happen. memguard now thaws the smallest frozen job when none runs
+  and at least 16 GiB is free (one job at a time; d47f19ee), and its thaw finds frozen units from systemd, not its own
+  list (99dc66de; a restart had emptied it). With 14 GiB free nothing thaws yet: B1 xarray's NameRTS waits frozen,
+  nothing killed (no pair cut), the 15 GiB floor kept. Morning report: the four chunks cannot run together; running
+  them one at a time (or with a lower floor) is your call if the dask check's end does not free enough.
