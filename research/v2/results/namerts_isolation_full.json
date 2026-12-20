@@ -38173,6 +38173,150 @@
    "wall_s": 173.2,
    "at": "2026-12-20T11:56:31Z",
    "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-4575::test/20250227_sweagent-claude-3-7-20250219": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-4575",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-4575::test/20250227_sweagent-claude-3-7-20250219",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.5,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-5063::lite/20250911_isea_claude-3.5-sonnet-20241022": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-5063",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-5063::lite/20250911_isea_claude-3.5-sonnet-20241022",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.2,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-5063::lite/20250515_codartai": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-5063",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-5063::lite/20250515_codartai",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.2,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-5014::verified/20241120_artemis_agent": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-5014",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-5014::verified/20241120_artemis_agent",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.1,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-4045::lite/20250207_aegis_o3mini": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-4045",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-4045::lite/20250207_aegis_o3mini",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.2,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-4992::lite/20240808_RepoGraph_gpt4o": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-4992",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-4992::lite/20240808_RepoGraph_gpt4o",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.1,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-4642::test/20240620_sweagent_claude3.5sonnet": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-4642",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-4642::test/20240620_sweagent_claude3.5sonnet",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.1,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B3/pallets__flask-4642::test/20240728_sweagent_gpt4o": {
+   "bench": "B3",
+   "project": "pallets__flask",
+   "instance": "pallets__flask-4642",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pallets__flask-4642::test/20240728_sweagent_gpt4o",
+   "error": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-dev/research/v2/namerts_isolation.py\", line 340, in run_b3\n    tree, f, _inst = b3.base_tree(m, 8)\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-dev/research/v2/b3.py\", line 498, in base_tree\n    with STEPS.step(\"install\"):\n         ^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'step'\n",
+   "oom_kills": 0,
+   "wall_s_instance": 0.1,
+   "at": "2026-12-20T12:08:10Z",
+   "machine": "pc",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
   }
  }
 }
