@@ -99,13 +99,15 @@ def select(tree, base, st):
         ln = ln.strip()
         if not ln:
             continue
-        p = os.path.relpath(ln, tree) if os.path.isabs(ln) else ln
+        # real paths on both sides: the tool prints resolved paths (on the cloud /home/thnam is a symlink)
+        p = os.path.relpath(os.path.realpath(ln), os.path.realpath(tree)) if os.path.isabs(ln) else ln
         files.append(p)
     return sorted(set(files)), changed, secs, None
 
 
 def commit_state(tree):
-    PL.git(tree, "add", "-A", check=True)
+    # the scenario's own files only: not the harness's (.dc-engine: b1.affected's state; .tdad), which PL.reset keeps
+    PL.git(tree, "add", "-A", "--", ".", ":(exclude).dc-engine", ":(exclude).tdad", check=True)
     subprocess.run(["git", *GIT_ID, "-C", tree, "commit", "-q", "--no-verify", "--allow-empty", "-m", "scenario"],
                    check=True, capture_output=True)
 
