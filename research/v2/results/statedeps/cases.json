@@ -1,0 +1,614 @@
+{
+ "cases": [
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 27,
+     "shared_state_tests": 24
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 27,
+     "shared_state_tests": 27
+    },
+    "testmon": {
+     "cause": "state shared across test files",
+     "missed_visible": 27,
+     "shared_state_tests": 27
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "tool-specific",
+     "missed_visible": 481,
+     "shared_state_tests": 3
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 2,
+     "shared_state_tests": 2
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 2,
+     "shared_state_tests": 2
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 2,
+     "shared_state_tests": 2
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 2,
+     "shared_state_tests": 2
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 4,
+     "shared_state_tests": 4
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 244,
+     "shared_state_tests": 244
+    },
+    "testmon": {
+     "cause": "state shared across test files",
+     "missed_visible": 248,
+     "shared_state_tests": 192
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 21,
+     "shared_state_tests": 21
+    },
+    "testmon": {
+     "cause": "state shared across test files",
+     "missed_visible": 21,
+     "shared_state_tests": 21
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 193,
+     "shared_state_tests": 193
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 198,
+     "shared_state_tests": 197
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 196,
+     "shared_state_tests": 196
+    },
+    "testmon": {
+     "cause": "state shared across test files",
+     "missed_visible": 198,
+     "shared_state_tests": 178
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 196,
+     "shared_state_tests": 196
+    },
+    "testmon": {
+     "cause": "state shared across test files",
+     "missed_visible": 198,
+     "shared_state_tests": 178
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9902::test/20240820_honeycomb",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared across test files",
+     "missed_visible": 121,
+     "shared_state_tests": 121
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 182,
+     "shared_state_tests": 136
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21379::lite/20240806_SuperCoder2.0",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 81,
+     "shared_state_tests": 80
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 103,
+     "shared_state_tests": 88
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 3,
+     "shared_state_tests": 3
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 4,
+     "shared_state_tests": 3
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 4,
+     "shared_state_tests": 3
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22080::verified/20240728_sweagent_gpt4o",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22098::test/20240820_honeycomb",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "tool-specific",
+     "missed_visible": 876,
+     "shared_state_tests": 382
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22236::test/20240820_honeycomb",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 1,
+     "shared_state_tests": 1
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 16,
+     "shared_state_tests": 16
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 292,
+     "shared_state_tests": 292
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 294,
+     "shared_state_tests": 264
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 194,
+     "shared_state_tests": 126
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 842,
+     "shared_state_tests": 407
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-23534::verified/20240920_solver",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "tool-specific",
+     "missed_visible": 32,
+     "shared_state_tests": 13
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 2,
+     "shared_state_tests": 2
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 5,
+     "shared_state_tests": 5
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 5,
+     "shared_state_tests": 5
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "tool-specific",
+     "missed_visible": 893,
+     "shared_state_tests": 97
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "proviso": {
+     "cause": "state shared within a test file",
+     "missed_visible": 19,
+     "shared_state_tests": 19
+    },
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 20,
+     "shared_state_tests": 18
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 18,
+     "shared_state_tests": 12
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "state shared within a test file",
+     "missed_visible": 14,
+     "shared_state_tests": 12
+    }
+   }
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-24909::test/20240728_sweagent_gpt4o",
+   "sc": "A",
+   "source": "cause table",
+   "tools": {
+    "testmon": {
+     "cause": "tool-specific",
+     "missed_visible": 889,
+     "shared_state_tests": 148
+    }
+   }
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "1156555fcc63",
+   "sc": "S",
+   "source": "order dependence",
+   "test": "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs",
+   "missed_by": "namerts (v2.5.1 row), proviso (v2.5.1 row), testmon (v2.5.1 row)"
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "465b758a35f6",
+   "sc": "S",
+   "source": "order dependence",
+   "test": "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs",
+   "missed_by": "tdad (v2.5.1 row), testmon (v2.5.1 row)"
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "dcfaa98e8072",
+   "sc": "S",
+   "source": "order dependence",
+   "test": "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs",
+   "missed_by": "namerts (v2.5.1 row), proviso (v2.5.1 row), testmon (v2.5.1 row)"
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "f7b98a03c631",
+   "sc": "S",
+   "source": "order dependence",
+   "test": "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs",
+   "missed_by": "none"
+  },
+  {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "fdf5411c1c32",
+   "sc": "S",
+   "source": "order dependence",
+   "test": "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs",
+   "missed_by": "namerts (v2.5.1 row), proviso (v2.5.1 row), tdad (v2.5.1 row), testmon (v2.5.1 row)"
+  }
+ ]
+}
