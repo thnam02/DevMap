@@ -1,0 +1,45 @@
+{
+ "bench": "b1b",
+ "project": "sphinx-doc__sphinx",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "pairs": [
+  {
+   "id": "sphinx-doc__sphinx-10021",
+   "parent": "8ddf3f09c62e2a4651458759fcc97e751ca63063",
+   "tests_pc": 1742,
+   "tests_cloud": 1742,
+   "failing_pc": 17,
+   "failing_cloud": 17,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 147.6,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/bin/python"
+  },
+  {
+   "id": "sphinx-doc__sphinx-10048",
+   "parent": "d417b0ab8399810079cdafddc6ebaa46a6a85036",
+   "tests_pc": 1746,
+   "tests_cloud": 1746,
+   "failing_pc": 28,
+   "failing_cloud": 28,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 234.5,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__5.0/bin/python"
+  }
+ ],
+ "covers": "the SWE environments B1b and B3 use",
+ "at": "2026-12-20T11:40:55Z",
+ "equal": true
+}
