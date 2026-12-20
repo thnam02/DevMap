@@ -22,6 +22,8 @@ while true; do
     touch $Q/started/$f
     while read -r b p n; do
       [ -z "$b" ] && continue
+      # (user, 2026-12-21) a project whose trace the PC runs (it did not pass its check when its PC trace started)
+      if [ -e $Q/pc-owns/$f.trace ]; then log "$f: trace owned by the PC (pc-owns/$f.trace): not started here"; continue; fi
       [ "$b $p" = "b1 pvlib" ] && { log "b1 pvlib: PC-traced (50 pairs): only the 3-row identity check"; tmux new-session -d -s trid "bash $V/cloud/trace_identity.sh"; continue; }
       if [ $b = b1b+b3 ]; then tmux new-session -d -s tr-swe-$p "bash $V/cloud/trace_cloud.sh b1b $p 1; bash $V/cloud/trace_cloud.sh b3 $p 1"
       else tmux new-session -d -s tr-$b-$p "bash $V/cloud/trace_cloud.sh $b $p $n"; fi
