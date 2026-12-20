@@ -144,3 +144,8 @@ results/MORNING_REPORT_1221.md.
   (NameRTS's test runs use pipeline.env too): held before any job ran (its chunk files still the PC's copies), then
   restarted 20:10Z through cloud/envpass.py (3ce37d46, nriso_cloud.sh 3d3a2ff1; verified: the setting reaches
   pipeline.env). Unset for every other project, so nothing else changes.
+- 20:20Z The datasette re-record block has waited since 19:19Z (settling) for mc-b1b-251, which since 16:12Z only waits
+  for its turn behind the v2.5.1 ablation (not yet set up), so it will not end tonight. Stopping that idle unit was
+  refused by the session's permission check: left running; the datasette re-record waits for your go (morning report).
+- 20:14Z sqlalchemy trace on the cloud: 64 rows (pairs 12/18, 11/17, 9/17), all chunks running; about 20:45Z.
+  Two failed cloud units are the two sympy NameRTS jobs stopped for memory (not done).
