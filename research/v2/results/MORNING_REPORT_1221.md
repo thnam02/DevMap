@@ -25,13 +25,13 @@ None so far.
 
 ## 4. Equivalence verdicts now
 
-Passed: B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
-sympy, xarray; held-out all 6. Running again: sqlglot (PC CPU count and memory for DuckDB), sqlalchemy (PC Python build), B1 pylint
-(only the tree-name normaliser differed: 0 pass/fail differences), dask (alone). Still differs: SWE pylint 4175 (2 functional tests).
+Passed: B1 pylint (19:00Z), B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
+sympy, xarray; held-out all 6. Running again: sqlglot (PC CPU count and memory for DuckDB), sqlalchemy (PC Python build), dask (alone).
+sqlglot: cause found (malloc arenas, see TOOL_ADJUSTMENTS.md), rerun with the PC's arena count. Still differs: SWE pylint 4175 (2 functional tests).
 
 ## 5. Running, estimates
 
-- B3 sympy trace on the cloud: 82 of 123 rows at 18:44Z (6 chunks); about 20:15-20:45Z.
+- B3 sympy trace on the cloud: 103 of 123 rows at 19:15Z, all reproduced; last chunk (s2) ends about 19:30Z.
 - B1 sqlalchemy trace: after its check passes.
 - Cloud disk: 39 GB free (warning line 40 GB); finished logs compressed.
 - PC datasette re-record: waits for the miss-causes unit (mc-b1b-251, since 16:12Z) to end.
