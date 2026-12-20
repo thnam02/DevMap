@@ -151,3 +151,19 @@ results/MORNING_REPORT_1221.md.
   Two failed cloud units are the two sympy NameRTS jobs stopped for memory (not done).
 - 20:17Z sqlglot NameRTS job: exit 0, 0 new records in 3 min. Not a fault: all 52 sqlglot pairs were already isolated
   (no error) in the PC's file the job starts from, so it had nothing to run.
+- 20:45Z The cloud pull loop had pulled nothing since 19:15Z: it copies nothing while a trackf-* unit is active, and the
+  datasette block has been active (settling only) since 19:19Z, held by the idle mc-b1b-251. While that unit holds the
+  block in settling no measurement can start, so the finished jobs (sqlalchemy c0-c2, B3 sympy s2, sqlalchemy identity)
+  were pulled once by hand with the loop's own copy, sha256 check and commits (logged "one-off pull").
+- 20:46Z TRACE COMPLETE: sqlalchemy 98 cloud rows (36/34/34, all reproduced) + the PC's 6; B3 sympy s2 20/20.
+  The cloud's queue started sqlalchemy's trace at 19:39:49Z, 5 s before trace_cloud.sh's exclusion of the PC's 3 pairs
+  reached it (19:39:54Z): those 3 pairs (6 rows) were traced in both places. The merge kept the PC's rows and skipped
+  the cloud's (identical by the identity check).
+- 20:50Z cloud/trace_merge.py keeps cloud rows that do not reproduce aside (be careful: never merged) in
+  results/trace10/aside-not-reproduced-<bench>.jsonl; merge run: B1 +298 (6 already there), B1b +245, B3 +338 (1 kept
+  aside: B3 sphinx-11503). results/trace10/MACHINES.md written. Commits 1d6e35d3, cc39bf2d, b9ae8f12, e56fca16, e7bdc0ad.
+- 20:55Z Both cost simulations (sim10.py; stored data only, no test runs) run on the PC's side slice (CPU 5, idle,
+  6G): safety tables first, then the reports (def64bc6, 94f076c9, 4758cc80, e5fcf6df, 61043662). PLAN's condition "never
+  overlaps a timing block": the datasette block was settling, and it cannot measure while any other unit runs; each
+  run took seconds. 1,884 scenarios; 8 left out (0.42%, under the 1% stop): the 8 B3 flask rows without a Track E
+  selection; the sphinx-11503 row is kept aside before (B3 breaking cases 321 of 322).
