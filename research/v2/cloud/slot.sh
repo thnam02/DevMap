@@ -9,6 +9,10 @@
 res=$1; cpus=$2; kind=$3; key=$4
 mkdir -p /tmp/cloudjobs /tmp/cloudwait
 [ "$kind" = trace ] && echo $cpus > /tmp/cloudwait/$key
+# (user, 2026-12-21) "use all 16 CPUs: trace first, NameRTS with the rest": a trace job or a check may also start when the
+# 1-minute load plus the CPUs of jobs started in the last 2 minutes plus its own CPUs stays within 16 (declared CPUs of
+# NameRTS chunks run above their real use); NameRTS (and every other kind) also waits while a check waits.
+mkdir -p /tmp/cloudwait-eq; [ "$kind" = equiv ] && echo $cpus > /tmp/cloudwait-eq/$key
 while true; do
   (
     flock 9
@@ -17,9 +21,14 @@ while true; do
       read c r t < $f; used=$(( used + c )); [ -n "$t" ] && [ $(( now - t )) -lt 600 ] && young=$(( young + r )); done
     ne=$(pgrep -fc "cloud/equiv.py run"); nr=$(ls /tmp/cloudjobs | grep -c '^equiv-'); [ $ne -gt $nr ] && used=$(( used + ne - nr ))
     m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-    tw=$(ls /tmp/cloudwait | grep -vxc "$key")
-    if [ $(( used + cpus )) -le 16 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && { [ "$kind" = trace ] || [ $tw = 0 ]; }; then
-      echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key; exit 0
+    tw=$(ls /tmp/cloudwait | grep -vxc "$key"); te=$(ls /tmp/cloudwait-eq | grep -vxc "$key")
+    load=$(awk '{print int($1 + 0.999)}' /proc/loadavg); fresh=0
+    for f in /tmp/cloudjobs/*; do [ -e "$f" ] || continue; read c r t < $f; [ -n "$t" ] && [ $(( now - t )) -lt 120 ] && fresh=$(( fresh + c )); done
+    room=0; [ $(( used + cpus )) -le 16 ] && room=1
+    { [ "$kind" = trace ] || [ "$kind" = equiv ]; } && [ $(( load + fresh + cpus )) -le 16 ] && room=1
+    order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
+    if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
+      echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
     fi
     exit 1
   ) 9>/tmp/cloudslot.lock && exit 0
