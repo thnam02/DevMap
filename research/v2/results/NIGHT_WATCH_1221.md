@@ -167,3 +167,7 @@ results/MORNING_REPORT_1221.md.
   overlaps a timing block": the datasette block was settling, and it cannot measure while any other unit runs; each
   run took seconds. 1,884 scenarios; 8 left out (0.42%, under the 1% stop): the 8 B3 flask rows without a Track E
   selection; the sphinx-11503 row is kept aside before (B3 breaking cases 321 of 322).
+- 21:02Z dask check (PC CPU count, 7,200 s limit): ids match (17,458 / 17,429 tests, 0 only-PC, 0 only-cloud); 3 tests
+  differ per pair, all "can't start new thread" (test_threaded interrupt / thread_safety, tokenize thread_safe): this
+  run started 19:31Z, before cloud/equiv.py passed MALLOC_ARENA_MAX to pytest (8775572b). Rerun with it (old outputs
+  kept as run5). moto-server errors occur on both machines.
