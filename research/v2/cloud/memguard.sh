@@ -23,6 +23,19 @@ while true; do
       systemctl --user thaw $u.service 2>/dev/null; log "MemAvailable ${m} GiB: $u thawed"; unset since[$u]; break
     done
   fi
+  # (2026-12-20 21:45Z) frozen jobs keep their memory: when every NameRTS job is frozen (none running) and at least
+  # 16 GiB is free, the smallest frozen one is thawed, so one job at a time goes on (a finished pair frees its memory);
+  # the 15 GiB floor and the freezing above are unchanged
+  nrun=0; small=; sm=999999
+  for d in $C/cj-nriso-*.service; do [ -d $d ] || continue
+    u=$(basename $d .service); x=$(( $(cat $d/memory.current) / 1073741824 ))
+    if [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ]; then nrun=$((nrun + 1))
+    elif [ $x -lt $sm ]; then sm=$x; small=$u; fi
+  done
+  m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge 16 ]; then
+    systemctl --user thaw $small.service; unset since[$small]; log "all NameRTS jobs frozen, MemAvailable ${m} GiB: $small (${sm} GiB) thawed alone"
+  fi
   for u in "${!since[@]}"; do [ $(( $(date +%s) - since[$u] )) -gt 7200 ] && { log "STUCK: $u frozen over 2 h"; since[$u]=$(date +%s); }; done
   sleep 20
 done
