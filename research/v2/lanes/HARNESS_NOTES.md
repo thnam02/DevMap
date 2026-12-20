@@ -1147,3 +1147,24 @@ Compressed, not deleted: the plain NameRTS logs of B1 sqlalchemy/sphinx/xarray/d
 - B1 dask check: the suite hit the 3,600 s limit on the cloud (no verdict). Stays on the PC.
 - PC trace: the side step of 10:23Z failed for every B1b/B3 unit (cloud_moved import) though marked done; lanes/trace_pc_rest.sh (8bb7285c, a294da8a) runs the PC's remaining units: B1 dask, sqlalchemy (main, 6G); B1b/B3 flask, pylint (side). First start passed the side properties as one argument (IFS); the B1b pylint unit ran without the side limits (it finished; trace only, 0.65 GB); fixed and restarted.
 - Datasette Track F suite (R20261220T115631Z) cause: open-file limit. trackf units run with the user manager's soft limit 1024 (DefaultLimitNOFILESoft=1024); B1's units set LimitNOFILE=65536. At 1024 the suite stops with pytest INTERNALERROR (Errno 24) after ~840 tests (exit 3); at 10240 it runs 2,798 with 2 failing (ds_suite_diag.py 013281d5/a5202adb; outputs in results/trackf/ds_suite_diag). The cloud check (ssh/tmux, 1024) failed the same way. testmon at 1024 still records all 2,853 executions. Not re-recorded (user).
+
+## 2026-12-20 17:20Z: open-file limit 65536 (user, 2026-12-21 message)
+
+- Track F units (trackf_block.sh, trackf_gate2.sh, trackf_gate3.sh, trackf_rerec.sh) run with LimitNOFILE=65536, as
+  B1's units had; datasette's plain-suite recording stopped at the 1024 default (INTERNALERROR, Errno 24 after 842
+  tests). Its two valid recordings (v2.5.1, testmon) are kept; the suite is re-recorded in a quiet block
+  (after_trace_main.sh). Track F now keeps each block's pytest output and exit code (WORKD/pytest-out, row fields
+  pytest_rc / pytest_out, nofile).
+- Cloud: every job unit (cloud/cjob.sh) and every equivalence check (cloud/equiv_one.sh) at 65536. Checks rerun:
+  sqlglot, datasette, dask (alone: 4 CPUs declared).
+- Cloud: the PC's exact CPython builds (3.12.16 / 3.13.18, 2026-11-24, SQLite 3.54.1, OpenSSL 3.5.9) copied to
+  /home/thnam/pc-python (sha256 of every file equal) and put under nrbench-venvs/sqlalchemy, nrbench-venvs/pylint and the
+  9 swe/envs/pylint-dev__pylint__* only (nothing was using them; originals in ~/cloud-queue/pcpy/*.orig). Every other
+  cloud environment keeps the cloud's build. Spelling packages as the PC's (aspell 0.60.8.1-1build1, aspell-en
+  2020.12.07-0-1, dictionaries-common 1.29.7, enchant-2 2.3.3-2build2, hunspell-en-us 1:2020.12.07-2, libaspell15,
+  libenchant-2-2 2.3.3-2build2, libhunspell-1.7-0 1.7.2+really1.7.2-10build3; languages en, en_AU, en_CA, en_GB, en_US).
+  Flask path normaliser fixed (fa2470d0). Checks rerun: sqlalchemy, B1 pylint, SWE pylint, flask.
+- Self-driving cloud: cloud/autodrive.sh acts on verdicts and starts NameRTS isolation and the trace on the cloud; the
+  PC's cloud_handover.sh only reports, pushes and keeps pc-hold markers while a PC unit of a project runs.
+- Trace before the check passes (PLAN 10d.1): the PC's main trace loop stopped after B1 dask (the unit in progress
+  finishes); 3 sqlalchemy rows on the PC, then the cloud repeats them once its ids match.
