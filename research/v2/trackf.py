@@ -318,6 +318,10 @@ def setup(bench, project):
     py = SQ if project in ("sqlglot", "pygments", "datasette") else os.path.join(W, "nrbench-venvs", project, "bin", "python")
     if os.environ.get("TRACKF_TM_PY"):   # (user, 2026-12-19) the make-up block: testmon in a copy of the environment
         py = os.environ["TRACKF_TM_PY"]
+    # (user, 2026-12-21) cloud only: a project's environment on the PC's exact Python build, in a copy of the shared
+    # venv (datasette: SQLite 3.54.1 as the PC). Unset on the PC.
+    if os.environ.get("PROVISO_PY_" + project.upper()):
+        py = os.environ["PROVISO_PY_" + project.upper()]
     return b1, PL, py
 
 
