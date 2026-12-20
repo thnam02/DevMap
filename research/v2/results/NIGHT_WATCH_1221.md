@@ -111,3 +111,11 @@ results/MORNING_REPORT_1221.md.
   16a892a8; verified equal for the cloud's 5063 tree). Such records carry base_tree_equal_but. The 6 rerun (first
   output kept as *.run1-1919.json). Lists made for every B3 repository.
 - 19:19Z PC: the datasette suite re-record block started (trackf-rerec-20261220T191943).
+- 19:30Z dask check fault: the second pair reached the check's 3,600 s limit. The first pair's suite took 2,696 s on
+  the cloud (PC ~1,033 s; the cloud at load 20+), 35 failed + 35 errors. Cloud-only causes in its output: "can't start
+  new thread" (address-space cap with the cloud's thread and arena counts, as sqlglot), moto server timeouts, one broken
+  process pool; graphviz's dot is missing on both machines (same failures on the PC). dask sizes its pools from
+  dask.system.cpu_count (16 on the cloud). dask's units get sqlglot's settings (PC CPU quota 12, PC memory,
+  MALLOC_ARENA_MAX=96; dask.system.cpu_count now 12 as on the PC) and its check a 7,200 s limit (cloud/equiv_one.sh
+  3f28d890; the night-watch rule allows raising a check's limit; the 3,600 s suite limit of result rows is unchanged).
+  Check rerun; old outputs kept as run4.
