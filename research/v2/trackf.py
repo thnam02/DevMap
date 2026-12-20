@@ -460,6 +460,9 @@ def step_record(version, job):
     PL.PY = py
     tree, d = j["tree"], j["dir"]
     os.makedirs(d, exist_ok=True)
+    # (2026-12-20) the targets that exist in this tree, as the parent's record_project chose them: without it the child
+    # named pvlib's old pvlib/tests (moved to tests) and pytest stopped at once (pvlib's two failed recordings)
+    b1m.use_targets(tree)
     import recwatch as RW   # not reported to the stall watchdog (nothing goes to results/stalls), as TOOL_COST
     RW.begin = lambda o, attempt: f"trackf-{os.getpid()}"
     t, tm = time.time(), time.monotonic()
@@ -469,6 +472,13 @@ def step_record(version, job):
     else:
         cov = b1m.covmap_at(tree, os.path.join(d, "covmap.json"), j["parent"], RECORD_PROCS)
         info = {"processes": RECORD_PROCS, "map_tests": sum(1 for k in cov if not k.startswith("__"))}
+        tf = os.path.join(tree, ".dc-engine", "record_times.json")
+        if os.path.exists(tf):   # (2026-12-20) kept beside the result, the 15 longest files in it
+            shutil.copy(tf, os.path.join(d, "record_times.json"))
+            took = jl(tf) or {}
+            info["files"] = len(took)
+            info["file_seconds_sum"] = round(sum(took.values()), 1)
+            info["longest_files"] = sorted(took.items(), key=lambda kv: -kv[1])[:15]
     info.update({"record_s": round(time.time() - t, 3), "record_mono_s": round(time.monotonic() - tm, 3)})
     json.dump(info, open(j["result"], "w"))
 
@@ -504,11 +514,11 @@ def env_for(setting, rel):
     return e
 
 
-def record_project(bench, project, rid, block, pre):
+def record_project(bench, project, rid, block, pre, versions=None, extra=None):
     b1m, PL, py = setup(bench, project)
     rows = {i: r for b, p, i, sc, r, st in items() if b == bench and p == project}
     r = rows[rid]
-    versions = ["v2.5.1"] + ([] if pre["record_py_same"] else ["v2.6.0"]) + ["testmon"]
+    versions = versions or ["v2.5.1"] + ([] if pre["record_py_same"] else ["v2.6.0"]) + ["testmon"]
     for v in versions:
         tree = PL.make_tree("trackf-rec", r["parent"])
         b1m.use_targets(tree)
@@ -526,7 +536,7 @@ def record_project(bench, project, rid, block, pre):
         rec = {"block": block, "bench": bench, "project": project, "id": rid, "version": v, "at": now(), **c,
                "result": jl(os.path.join(d, "result.json")),
                "covers": "both versions (record.py the same at both tags)" if v == "v2.5.1" and pre["record_py_same"]
-               else v}
+               else v, **(extra or {}).get(v, {})}
         append("recordings.jsonl", rec)
         log("record", bench, project, v, c["rc"], (rec["result"] or {}).get("record_s"))
         shutil.rmtree(d, ignore_errors=True)   # the maps and databases are not kept: only the times
@@ -622,6 +632,37 @@ def makeup(projects, py):
                                 "others_seen": seen, **meminfo(), "discarded": bool(seen),
                                 "why": ("other units ran: " + ", ".join(sorted(seen))) if seen else None})
         log("makeup", bid, "end", "DISCARDED" if seen else "kept")
+
+
+def rerecord(specs):
+    """(user, 2026-12-20) recordings timed again in a block of their own, with the block rules of `block` (5 quiet
+    minutes first, discarded if another unit ran): specs like b1/pvlib:v2.5.1,testmon. Same pair as the recording it
+    repeats (the project's first recordings.jsonl row); rows go to recordings.jsonl with rerecord and the time of the
+    row they supersede (both kept)."""
+    pre = preflight()
+    old = lines("recordings.jsonl")
+    bid = time.strftime("R%Y%m%dT%H%M%SZ", time.gmtime())
+    log("rerecord", bid, specs, "settling")
+    settle()
+    append("blocks.jsonl", {"block": bid, "rerecord": True, "specs": specs, "start": clocks(),
+                            "units_start": others(), **meminfo()})
+    w = Watch()
+    try:
+        for spec in specs:
+            bp, vs = spec.split(":", 1)
+            bench, project = bp.split("/", 1)
+            vs = vs.split(",")
+            prior = [o for o in old if o["bench"] == bench and o["project"] == project and not o.get("rerecord")]
+            rid = prior[0]["id"]
+            extra = {v: {"rerecord": True, "supersedes_at": [o["at"] for o in prior if o["version"] == v]} for v in vs}
+            record_project(bench, project, rid, bid, pre, versions=vs, extra=extra)
+            log("rerecord", bid, spec, "done")
+    finally:
+        seen = w.end()
+        append("blocks.jsonl", {"block": bid, "rerecord": True, "end": clocks(), "units_end": others(),
+                                "others_seen": seen, **meminfo(), "discarded": bool(seen),
+                                "why": ("other units ran: " + ", ".join(sorted(seen))) if seen else None})
+        log("rerecord", bid, "end", "DISCARDED" if seen else "kept")
 
 
 def tmcheck(project):
@@ -720,6 +761,8 @@ if __name__ == "__main__":
         status()
     elif a[0] == "tmcheck" and len(a) == 2:
         tmcheck(a[1])
+    elif a[0] == "rerecord" and len(a) > 1:
+        rerecord(a[1:])
     elif a[0] == "makeup" and len(a) > 2:
         makeup(a[2:], a[1])
     elif a[0] == "select" and len(a) == 3:
