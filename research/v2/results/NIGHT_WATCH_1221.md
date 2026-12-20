@@ -71,3 +71,17 @@ results/MORNING_REPORT_1221.md.
   three runs (1,758). Default 350 selected, 27 missed (visible); order-in-file complete (1,017, +670); closure touched
   complete (+1,112, 1,445 of 1,747), all complete (+1,106); touched and all do not agree (6 tests). Recorder alone
   73.3 s, touched 95.8 s (+31%), all 106.4 s (+45%), indicative. Cases 2-3 wait for the datasette block.
+- 17:50Z B1 pylint differed only in 11 test ids per side ("<pylint-tree>-w0/..." against "<pylint-tree>/..."): the
+  flask normaliser fix cut tree names at "-", so the PC's worker tree "b1-w0" kept "-w0". Pattern now takes names
+  ending in wN whole (cloud/equiv.py eb6a6592; tested on flask, B1 pylint and SWE pylint ids; flask's pass unchanged).
+  Same tests, 0 pass/fail differences. Check rerun (old result kept as .run2); waiting for a slot.
+- 17:51Z B1 xarray trace complete on the cloud: 100/100 reproduced (c0 34, c1 34, c2 32).
+- 18:09Z memguard froze cj-nriso-b1-xarray-c2 (23 GiB) at 14 GiB free; thawed 20 s later at 61 GiB. No job lost.
+- 18:14Z Cloud disk 38 GB free (below the 40 GB warning): compressed the finished NameRTS logs of B1 sympy and B1b
+  xarray; 39 GB free. The 197 GB is mostly trees and environments (nothing deleted). Warning kept in the report.
+- 18:14Z cj-nriso-b1-sympy-c1 shows "failed": the unit stopped at 17:44Z (memory, see above); no record, not done.
+- 18:14Z flask NameRTS (B1b, B3) jobs wait for 3 CPUs: the cloud is full (load 20-24 on 16; 6 B3 sympy trace chunks,
+  3 checks, 3 NameRTS). They start as the trace ends (trace first).
+- 18:14Z B3 sympy trace: 42 of 123 rows (c0 4; s1-s6 1/4/3/12/11/7). The datasette block still waits to pause the
+  miss-causes loop between units: its unit mc-b1b-251 (miss_causes.py run b1b) has run since 16:12Z. Not stopped
+  (kill nothing mid-case); the block starts when it ends.
