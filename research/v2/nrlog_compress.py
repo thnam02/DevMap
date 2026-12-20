@@ -347,7 +347,34 @@ def plan(groups):
                       "left": [[os.path.relpath(f, W), why] for f, why in left]}, indent=1))
 
 
+def case(name, since, until):
+    """(user, 2026-12-20) one finished NameRTS isolation case (a nriso_full.sh unit, its result rows written and
+    pushed): its own logs, those born at or after the case's start (less 60 s) and last written by its end (plus
+    300 s), in any WORK/*/nr-logs, compressed at once (no 2 h wait: the case is over and nothing reads them), each as
+    `run` does (verified, manifest line, original removed after). A log any process has open is left."""
+    t0, t1 = float(since) - 60, float(until) + 300
+    todo = []
+    for f in sorted(glob.glob(os.path.join(W, "*", "nr-logs", "NameBDP_trees", "*.log"))):
+        b, st = born(f), os.stat(f)
+        if b is not None and b >= t0 and st.st_mtime <= t1:
+            todo.append((f, st.st_size))
+    say(f"case {name}: {len(todo)} logs, {sum(x[1] for x in todo) / GIB:.2f} GB")
+    done = 0
+    for f, size in todo:
+        while cfree() - size // 4 < 1.5 * GIB:
+            print(time.strftime("%H:%M:%S"), f"C: {cfree() / GIB:.2f} GB free: waiting before {os.path.basename(f)}", flush=True)
+            time.sleep(300)
+        if os.path.realpath(f) in open_files() or f in open_files():
+            print("open by a process, left:", f, flush=True)
+            continue
+        done += compress("nriso-case", f, name)
+    say(f"case {name} ended: {done / GIB:.2f} GB made reusable; C: {cfree() / GIB:.2f} GB free")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "case" and len(a) == 4:
+        case(a[1], a[2], a[3])
+        sys.exit(0)
     gs = (a[1] if len(a) > 1 else "b1,heldout,b3-other,b3-sympy,b1b-sympy").split(",")
     {"plan": plan, "run": run}[a[0]](gs)
