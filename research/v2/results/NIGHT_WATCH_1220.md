@@ -20,3 +20,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-19T23:44Z note on the 23:44Z sqlglot line: sqlglot was already not timed for testmon by the user decision of 2026-12-19 (option 1, audit 364e8a2d); the gate s already-not-timed check ran outside research/v2 and missed it; same outcome (ValueRTS timed, testmon in the make-up block), no new failure
 - 2026-12-20T04:54Z resume (uptime 356306s; last trackf.log line 2026-12-20T04:33:51Z; a block open then is discarded and redone by the gate); a Track F hold is set (user 2026-12-20: commit and push Track F rows at the boundary): left as it is
 - 2026-12-20T04:54Z correction: the 04:54Z 'resume' line was not a restart; it only saw trackf_push.sh's boundary hold (user request); nw_resume.sh no longer reports holds it leaves alone
+- 2026-12-20T04:59Z Track F result files committed at the boundary (user request) and pushed (exit 0); hold removed, Track F goes on
