@@ -62,3 +62,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T16:14Z resume (uptime 183s; last trackf.log line 2026-12-20T12:04:37Z; a block open then is discarded and redone by the gate); hb_job: hbjob started
 - 2026-12-20T16:42Z trace_pc_rest side unit b1b pylint-dev__pylint exit 0
 - 2026-12-20T16:42Z trace_pc_rest side unit b3 pallets__flask exit 0
+- 2026-12-20T16:48Z trace_pc_rest side unit b3 pylint-dev__pylint exit 0
