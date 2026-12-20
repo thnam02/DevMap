@@ -1,0 +1,4 @@
+{
+ "_how": "Per project, decided from the project's layout only (top-level package directory, tests directory), before any selection (PLAN.md 11; user, 2026-12-20). Every other pytest-impacted option at its default; --backend python.",
+ "b1/loguru": {"module": "loguru", "tests_dir": "tests", "layout": "loguru/ package at the root, tests/ at the root (pyproject.toml [tool.pytest.ini_options] sets no testpaths)"}
+}
