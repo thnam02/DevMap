@@ -141,7 +141,12 @@ def run_b1(project):
         print(project, "skipped:", res["skipped"][project], flush=True)
         return
     pairs = b1_pairs(project)
-    first = True
+    # (user, 2026-12-20) pairs side by side on the cloud: NRISO_IDS (12-char pair ids) picks this process's pairs,
+    # NRISO_TREE its own tree; NRISO_ASIS=0: the as-is check is done by the process holding the first pair only
+    only = set(filter(None, os.environ.get("NRISO_IDS", "").split(",")))
+    if only:
+        pairs = [x for x in pairs if x[1]["id"][:12] in only]
+    first = os.environ.get("NRISO_ASIS", "1") != "0"
     for rf, row, groups in pairs:
         c, p = row["id"], row["parent"]
         key = f"B1/{project}/{c[:12]}"
@@ -158,7 +163,7 @@ def run_b1(project):
                              for sc in ("S", "F") if _nr(row, sc)}}}
         k0, t0 = oom_kills(), time.time()
         try:
-            tree = PL.make_tree("nriso-w0", p)
+            tree = PL.make_tree(os.environ.get("NRISO_TREE") or "nriso-w0", p)
             b1.use_targets(tree)
             if first:
                 rec["as_is_check"] = summary(NS.one(tree, p, c, d, row, os.path.join(d, "nr-cache-isocheck"),
