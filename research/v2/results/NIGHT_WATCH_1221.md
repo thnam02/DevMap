@@ -85,3 +85,7 @@ results/MORNING_REPORT_1221.md.
 - 18:14Z B3 sympy trace: 42 of 123 rows (c0 4; s1-s6 1/4/3/12/11/7). The datasette block still waits to pause the
   miss-causes loop between units: its unit mc-b1b-251 (miss_causes.py run b1b) has run since 16:12Z. Not stopped
   (kill nothing mid-case); the block starts when it ends.
+- 18:44Z All running, nothing failed, no action. B3 sympy trace 82 of 123 rows (s5 done 20/20 reproduced; s1-s3 slower:
+  7-8 of ~20 each), so B3 sympy ends about 20:15-20:45Z. Cloud load 21-25 on 16 CPUs (nothing idle), 55 GiB free,
+  disk 39 GB. Checks dask, sqlalchemy (since 17:17Z) and sqlglot (since 17:45Z) still running; B1 pylint waits for a
+  slot. PC: datasette block still waits for mc-b1b-251; C: 30 GB free.
