@@ -191,3 +191,7 @@ results/MORNING_REPORT_1221.md.
   both machines (8 MiB, no address-space limit outside the harness's own 10 GB cap); the cause is not found. Decision:
   no further rerun tonight; dask stays on the PC (its trace is done there; no dask result rows are needed from the
   cloud). Verdict stays DIFFERED.
+- 22:15Z Cloud idle (load 0.4) since the dask check ended: the 4 frozen B1 xarray NameRTS chunks hold 105 GiB of anon
+  memory (24-27 GiB each, 64-72 processes each, all mid-pair); 15.7 GiB free, under memguard's 16 GiB thaw line, and
+  no queued job fits beside them. Not done: lowering the 15 GiB floor (your rule) or stopping chunks (cuts pairs).
+  Parked at the top of the morning report; nothing killed.
