@@ -1,0 +1,34 @@
+{
+ "mode": "trackf-nofile1024",
+ "rc": 3,
+ "secs": 23.1,
+ "tests": 842,
+ "failing": 171,
+ "cmd": [
+  "/home/thnam/proviso-work/venv/bin/python",
+  "-m",
+  "pytest",
+  "-p",
+  "no:cacheprovider",
+  "-p",
+  "outcomes",
+  "-p",
+  "no:randomly",
+  "--maxfail=1000000",
+  "--tb=no",
+  "-q",
+  "--continue-on-collection-errors",
+  "-rfE",
+  "tests"
+ ],
+ "cwd": "/home/thnam/proviso-work/v2/datasette/trees/trackf-rec",
+ "env": {
+  "HOME": "/home/thnam",
+  "OUTCOMES_OUT": "/home/thnam/proviso-work/v2/datasette/ds-suite-diag/trackf-nofile1024.outcomes.json",
+  "PATH": "/home/thnam/proviso-work/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Users/Admin/bin:/mnt/c/Program Files/Git/ucrt64/bin:/mnt/c/Program Files/Git/usr/local/bin:/mnt/c/Program Files/Git/usr/bin:/mnt/c/Program Files/Git/usr/bin:/mnt/c/Program Files/Git/ucrt64/bin:/mnt/c/Program Files/Git/usr/bin:/mnt/c/Users/Admin/bin:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0:/mnt/c/WINDOWS/System32/OpenSSH:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/WSL:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs:/mnt/c/Users/Admin/AppData/Local/Programs/Python/Python312/Scripts:/mnt/c/Users/Admin/AppData/Local/Programs/Python/Python312:/mnt/c/Users/Admin/AppData/Local/Programs/Python/Launcher:/mnt/c/Users/Admin/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/Admin/AppData/Roaming/npm:/mnt/c/Users/Admin/AppData/Local/Programs/Ollama:/mnt/c/Users/Admin/AppData/Local/cursor-agent:/mnt/c/Users/Admin/AppData/Local/Programs/Python/Python312:/mnt/c/Program Files/nodejs:/mnt/c/Program Files/Git/ucrt64/bin:/mnt/c/Program Files/Git/usr/bin/vendor_perl:/mnt/c/Program Files/Git/usr/bin/core_perl",
+  "PROVISO_PY": "/home/thnam/proviso-work/venv/bin/python",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPATH": "/home/thnam/proviso-work/v2/datasette/trees/trackf-rec:/home/thnam/proviso-dev/src:/home/thnam/proviso-dev/research/v2/plug",
+  "TMPDIR": "/dev/shm/proviso-tmp-datasette"
+ }
+}
