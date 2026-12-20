@@ -1,0 +1,67 @@
+{
+ "bench": "b1b",
+ "project": "pallets__flask",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "pairs": [
+  {
+   "id": "pallets__flask-4045",
+   "parent": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+   "tests_pc": 464,
+   "tests_cloud": 464,
+   "failing_pc": 368,
+   "failing_cloud": 368,
+   "only_cloud": [
+    "tests/test_cli.py::test_prepare_import[/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps/cliapp.app-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps-cliapp.app]",
+    "tests/test_cli.py::test_prepare_import[/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps/cliapp/inner1/__init__-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps-cliapp.inner1]",
+    "tests/test_cli.py::test_prepare_import[/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps/cliapp/inner1/inner2-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps-cliapp.inner1.inner2]",
+    "tests/test_cli.py::test_prepare_import[/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps/cliapp/message.txt-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/tests/test_apps-cliapp.message.txt]",
+    "tests/test_cli.py::test_prepare_import[a/test-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9/a-test]",
+    "tests/test_cli.py::test_prepare_import[test-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
+    "tests/test_cli.py::test_prepare_import[test.a.b-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test.a.b]",
+    "tests/test_cli.py::test_prepare_import[test.py-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
+    "tests/test_cli.py::test_prepare_import[test/__init__-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]",
+    "tests/test_cli.py::test_prepare_import[test/__init__.py-/home/cloud_valuerts/proviso-work/v2/b1b-pallets__flask/trees/w9-test]"
+   ],
+   "only_cloud_n": 10,
+   "only_pc": [
+    "tests/test_cli.py::test_prepare_import[/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps/cliapp.app-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps-cliapp.app]",
+    "tests/test_cli.py::test_prepare_import[/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps/cliapp/inner1/__init__-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps-cliapp.inner1]",
+    "tests/test_cli.py::test_prepare_import[/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps/cliapp/inner1/inner2-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps-cliapp.inner1.inner2]",
+    "tests/test_cli.py::test_prepare_import[/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps/cliapp/message.txt-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/tests/test_apps-cliapp.message.txt]",
+    "tests/test_cli.py::test_prepare_import[a/test-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2/a-test]",
+    "tests/test_cli.py::test_prepare_import[test-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
+    "tests/test_cli.py::test_prepare_import[test.a.b-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test.a.b]",
+    "tests/test_cli.py::test_prepare_import[test.py-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
+    "tests/test_cli.py::test_prepare_import[test/__init__-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]",
+    "tests/test_cli.py::test_prepare_import[test/__init__.py-/home/thnam/proviso-work/v2/b1b-pallets__flask/trees/w2-test]"
+   ],
+   "only_pc_n": 10,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 7.6,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pallets__flask__2.0/bin/python"
+  },
+  {
+   "id": "pallets__flask-4074",
+   "parent": "a541c2ac8b05c2b23e11bd8540088fce1abc2373",
+   "tests_pc": 471,
+   "tests_cloud": 471,
+   "failing_pc": 375,
+   "failing_cloud": 375,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 6.2,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pallets__flask__2.0/bin/python"
+  }
+ ],
+ "covers": "the SWE environments B1b and B3 use",
+ "at": "2026-12-20T11:34:04Z",
+ "equal": false
+}
