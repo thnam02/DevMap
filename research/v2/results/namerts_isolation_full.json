@@ -31138,6 +31138,3311 @@
    "wall_s": 91.3,
    "at": "2026-12-19T17:18:07Z",
    "timing_note": "full isolation rerun in a Track F hold (user, 2026-12-19, urgent); nothing else ran in the hold"
+  },
+  "B1/pygments/a43b45dcf081": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "a43b45dcf081b6010c6ab4428f149f7f6d2499c4",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 14.5,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 14.5,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.6,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.1,
+   "at": "2026-12-20T07:24:46Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/d8f14cb39502": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "d8f14cb395026abb288db38839f57499cba695e0",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 14.7,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.7,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:25:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/19c581704c46": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "19c581704c466cde59fd1a49e04c3424449110f3",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 14.4,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.8,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.7,
+   "at": "2026-12-20T07:25:33Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/9992e0992ad2": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9992e0992ad273565f19ffb1b4c9cae96cd8dd00",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 18.6,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.8,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.3,
+   "at": "2026-12-20T07:25:57Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/bd225771e856": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "bd225771e856b79e8cb5b81533e1eba0cf9fbf85",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 18.6,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 17.8,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 18,
+     "files": 2,
+     "time_share": 0.0002,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markup.py",
+      "tests/test_templates.py"
+     ]
+    },
+    "F": {
+     "selected": 18,
+     "files": 2,
+     "time_share": 0.0002,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markup.py",
+      "tests/test_templates.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 25.0,
+   "at": "2026-12-20T07:26:22Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/6a62df1d1fc7": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.7,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.6,
+   "at": "2026-12-20T07:26:45Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/aabba32860b5": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "aabba32860b5ba15acabdcba9b436a32e92ce75e",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.6,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.6,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 26.0,
+   "at": "2026-12-20T07:27:11Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/d3441d00a334": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "d3441d00a33467255b8b3ae9862f454e3aa58e3d",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 24.2,
+    "universe": 5329,
+    "S": {
+     "selected": 3170,
+     "files": 3,
+     "time_share": 0.168,
+     "test_s": 2.51,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 3170,
+     "files": 3,
+     "time_share": 0.168,
+     "test_s": 2.51,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5329,
+    "S": {
+     "selected": 3179,
+     "files": 4,
+     "time_share": 0.1682,
+     "test_s": 2.51,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_basic_api.py",
+      "tests/test_cmdline.py",
+      "tests/test_guess.py",
+      "tests/test_markup.py"
+     ]
+    },
+    "F": {
+     "selected": 3179,
+     "files": 4,
+     "time_share": 0.1682,
+     "test_s": 2.51,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_basic_api.py",
+      "tests/test_cmdline.py",
+      "tests/test_guess.py",
+      "tests/test_markup.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.6,
+   "at": "2026-12-20T07:27:34Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/8549c5a79686": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "8549c5a79686ebc733ed5970d27b9e9659bafe6f",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.5,
+    "universe": 5329,
+    "S": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0239,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0239,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5329,
+    "S": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0239,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_cmdline.py"
+     ]
+    },
+    "F": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0239,
+     "test_s": 0.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_cmdline.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.7,
+   "at": "2026-12-20T07:27:58Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/bc57a65d6154": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "bc57a65d6154913a8fbb071c762a35e135bccde1",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 18.6,
+    "universe": 5328,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.8,
+    "did_not_run": null,
+    "universe": 5328,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:28:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/82e3442fa3c7": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "82e3442fa3c797820e5fdad2a9b6457f4d1327b5",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.1,
+    "universe": 5326,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.4,
+    "did_not_run": null,
+    "universe": 5326,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.0,
+   "at": "2026-12-20T07:28:45Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/2f0d713b396d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "2f0d713b396de53e8780c114b00a7adad99cbffc",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 16.1,
+    "universe": 5325,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5325,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_raw_token.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.0,
+   "at": "2026-12-20T07:29:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/6a7aa837d500": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a7aa837d5001dd199f0094165d85568faa1142a",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.8,
+    "universe": 5324,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5324,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:29:32Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/5b57beacc211": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "5b57beacc2115ff748fdfb7d596faa4f055c51b5",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.0,
+    "universe": 5323,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.9,
+    "did_not_run": null,
+    "universe": 5323,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.8,
+   "at": "2026-12-20T07:29:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/57c372782935": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "57c372782935233c45b00c32cc9d40e6cc0a2949",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.5,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.8,
+    "did_not_run": null,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.0,
+   "at": "2026-12-20T07:30:19Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/7a45519e886f": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 17.7,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.4,
+    "did_not_run": null,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:30:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/5b7a089b1578": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "5b7a089b1578a29af494cc8625518e601ba53151",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 15.9,
+    "universe": 5321,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5321,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:31:05Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/f05190042c19": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "f05190042c1926f35108bc5219b217a111675b86",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.3,
+    "universe": 5320,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 20.0,
+    "did_not_run": null,
+    "universe": 5320,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:31:28Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/e1d0cd038c7e": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "e1d0cd038c7e7d241ff1b0c7c5ee84c210ddbbd8",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 25.9,
+    "universe": 5319,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.9,
+    "did_not_run": null,
+    "universe": 5319,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.9,
+   "at": "2026-12-20T07:31:52Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/86ee7c61a533": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "86ee7c61a5333c9136f6e12e2b128e17d4f5ef16",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 27.1,
+    "universe": 5318,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.6,
+    "did_not_run": null,
+    "universe": 5318,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_templates.py"
+     ]
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_templates.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.1,
+   "at": "2026-12-20T07:32:14Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/ee289546df0a": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ee289546df0a807b6c990ff8a06c4a035ff96955",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 23.1,
+    "universe": 5312,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.5,
+    "did_not_run": null,
+    "universe": 5312,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markup.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.1,
+   "at": "2026-12-20T07:32:38Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/8c7866d2265d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "8c7866d2265da4d68b43b8755385a060afa0f451",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.3,
+    "universe": 5311,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 17.9,
+    "did_not_run": null,
+    "universe": 5311,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.7,
+   "at": "2026-12-20T07:33:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/b6aaaca75fd3": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "b6aaaca75fd3bd30c2a2c0e5eb4e1bf0c325e101",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.7,
+    "universe": 5310,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5310,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 2,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_groff_formatter.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.2,
+   "at": "2026-12-20T07:33:24Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/9c436b34ccaf": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.4,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.7,
+    "did_not_run": null,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:33:47Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/6c2cf2819a23": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6c2cf2819a23289acece1f5b7451af1242a07db7",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.7,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.6,
+    "did_not_run": null,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.9,
+   "at": "2026-12-20T07:34:11Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/6ea4ac519233": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6ea4ac519233c180a6498e571217f1280107704b",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.5,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:34:34Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/1d0e749f63a3": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "1d0e749f63a3262dc985b6978446f472bcbd557e",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 25.2,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:34:57Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/38c6c59e3f7e": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "38c6c59e3f7ec255b9e54c44faa11fe06eb191c2",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.4,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.6,
+    "did_not_run": null,
+    "universe": 5307,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:35:20Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/f1a91515811a": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "f1a91515811a39e361f18cce6923c1195b865f33",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.5,
+    "universe": 5306,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.7,
+    "did_not_run": null,
+    "universe": 5306,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.8,
+   "at": "2026-12-20T07:35:44Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/8882fe3238a3": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "8882fe3238a315092f104311153d8c2ba8e33f60",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 18.5,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.4,
+    "did_not_run": null,
+    "universe": 5305,
+    "S": {
+     "selected": 57,
+     "files": 1,
+     "time_share": 0.0006,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ruby.py"
+     ]
+    },
+    "F": {
+     "selected": 57,
+     "files": 1,
+     "time_share": 0.0006,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ruby.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:36:07Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/7de59ba70ca4": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7de59ba70ca493b4fe376eeaa205a43d982f28c3",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 22.2,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:36:30Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/7701d32e4647": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7701d32e464701f03a387c1d446e60729077d039",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 22.2,
+    "universe": 5304,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.6,
+    "did_not_run": null,
+    "universe": 5304,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_templates.py"
+     ]
+    },
+    "F": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_templates.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:36:53Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/8cc5e980a06f": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "8cc5e980a06f9b395beba0b5cbe759177f963364",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.4,
+    "universe": 5304,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.4,
+    "did_not_run": null,
+    "universe": 5304,
+    "S": {
+     "selected": 717,
+     "files": 3,
+     "time_share": 0.0161,
+     "test_s": 0.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_guess.py",
+      "tests/test_perllexer.py",
+      "tests/test_templates.py"
+     ]
+    },
+    "F": {
+     "selected": 717,
+     "files": 3,
+     "time_share": 0.0161,
+     "test_s": 0.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_guess.py",
+      "tests/test_perllexer.py",
+      "tests/test_templates.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 26.4,
+   "at": "2026-12-20T07:37:19Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/7c1961504980": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.3,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.7,
+   "at": "2026-12-20T07:37:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/ce720cb81614": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ce720cb816140beeb1414435cf197756aa1de1f1",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.3,
+    "universe": 5303,
+    "S": {
+     "selected": 17,
+     "files": 3,
+     "time_share": 0.0083,
+     "test_s": 0.12,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 17,
+     "files": 3,
+     "time_share": 0.0083,
+     "test_s": 0.12,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5303,
+    "S": {
+     "selected": 993,
+     "files": 11,
+     "time_share": 0.0324,
+     "test_s": 0.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_func.py",
+      "tests/test_guess.py",
+      "tests/test_markup.py",
+      "tests/test_mysql.py",
+      "tests/test_perllexer.py",
+      "tests/test_regexopt.py",
+      "tests/test_ruby.py",
+      "tests/test_sql.py",
+      "tests/test_templates.py",
+      "tests/test_terminal_formatter.py",
+      "tests/test_words.py"
+     ]
+    },
+    "F": {
+     "selected": 993,
+     "files": 11,
+     "time_share": 0.0324,
+     "test_s": 0.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_func.py",
+      "tests/test_guess.py",
+      "tests/test_markup.py",
+      "tests/test_mysql.py",
+      "tests/test_perllexer.py",
+      "tests/test_regexopt.py",
+      "tests/test_ruby.py",
+      "tests/test_sql.py",
+      "tests/test_templates.py",
+      "tests/test_terminal_formatter.py",
+      "tests/test_words.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.2,
+   "at": "2026-12-20T07:38:05Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/c97c0b54f58d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d496e34f4b37eb9d0c482e79e21b3",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 20.0,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_html_formatter.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.8,
+   "at": "2026-12-20T07:38:29Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/53750ec8def2": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "53750ec8def276668ce4ce6b565a70105b5085e3",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 22.7,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 20.0,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 25.0,
+   "at": "2026-12-20T07:38:54Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/2cad26420584": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "2cad2642058441b59782a6a18f03c98c42d081f1",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 25.3,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:39:17Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/5b198488bb33": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "5b198488bb338a82a309ea784323bd19f2336c79",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 27.7,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.2,
+   "at": "2026-12-20T07:39:40Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/dab45b6e440a": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 18.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.7,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:40:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/f7c11a0ff910": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "f7c11a0ff9103ab22e80890bebdb45628d9d3dc7",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.3,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.8,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 25.2,
+   "at": "2026-12-20T07:40:28Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/85ded1d005aa": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "85ded1d005aac61d5087b9c61cddf3ef91dcbb14",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.4,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.7,
+   "at": "2026-12-20T07:40:51Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/ba6c1d6d6c15": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 22.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.6,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.2,
+   "at": "2026-12-20T07:41:15Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/a21449839c91": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "a21449839c9165ef418241b3dc88018fee758520",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 23.6,
+    "universe": 5299,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.3,
+    "did_not_run": null,
+    "universe": 5299,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:41:38Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/a0204f6906bb": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "a0204f6906bbc512e2adfa17ffbf3b715ca90e6b",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 25.6,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 20.2,
+    "did_not_run": null,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 25.0,
+   "at": "2026-12-20T07:42:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/fa42af4eba48": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "fa42af4eba48fcc95343dfc8725a19dfb321a7de",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 24.9,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.8,
+   "at": "2026-12-20T07:42:26Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/4a8a7b2c28b4": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "4a8a7b2c28b4567fa124f7efb5272ab9403f9938",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 21.2,
+    "universe": 5299,
+    "S": {
+     "selected": 2498,
+     "files": 8,
+     "time_share": 0.1351,
+     "test_s": 1.69,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2498,
+     "files": 8,
+     "time_share": 0.1351,
+     "test_s": 1.69,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.2,
+    "did_not_run": null,
+    "universe": 5299,
+    "S": {
+     "selected": 2498,
+     "files": 8,
+     "time_share": 0.1351,
+     "test_s": 1.69,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/contrast/test_contrasts.py",
+      "tests/test_basic_api.py",
+      "tests/test_cmdline.py",
+      "tests/test_groff_formatter.py",
+      "tests/test_latex_formatter.py",
+      "tests/test_pangomarkup_formatter.py",
+      "tests/test_raw_token.py",
+      "tests/test_terminal_formatter.py"
+     ]
+    },
+    "F": {
+     "selected": 2498,
+     "files": 8,
+     "time_share": 0.1351,
+     "test_s": 1.69,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/contrast/test_contrasts.py",
+      "tests/test_basic_api.py",
+      "tests/test_cmdline.py",
+      "tests/test_groff_formatter.py",
+      "tests/test_latex_formatter.py",
+      "tests/test_pangomarkup_formatter.py",
+      "tests/test_raw_token.py",
+      "tests/test_terminal_formatter.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:42:49Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/28e58aa93c0d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "28e58aa93c0d30a61ba593ba94a009cca839fc29",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.3,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.1,
+   "at": "2026-12-20T07:43:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/312dd03fafbb": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "312dd03fafbbc3224cfa1277b6d7104b66d72e03",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.6,
+    "universe": 5296,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 19.8,
+    "did_not_run": null,
+    "universe": 5296,
+    "S": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markup.py"
+     ]
+    },
+    "F": {
+     "selected": 3,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markup.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.8,
+   "at": "2026-12-20T07:43:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/857e46ae5bf7": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "857e46ae5bf707c3a72c5fa68e57ac6f1b435dd4",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 20.5,
+    "universe": 5295,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.6,
+    "did_not_run": null,
+    "universe": 5295,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 23.0,
+   "at": "2026-12-20T07:44:00Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/760627e5455f": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "760627e5455f6593d9c98bb90b1231155f39632e",
+   "rank": 50,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 19.4,
+    "universe": 5294,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.6,
+    "did_not_run": null,
+    "universe": 5294,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T07:44:23Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/pygments/328319ca3481": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "328319ca34812c0bb4690d07797c3475b66b6bba",
+   "rank": 53,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "60"
+   },
+   "before": {
+    "init_s": 16.9,
+    "universe": 5291,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 18.5,
+    "did_not_run": null,
+    "universe": 5291,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 24.1,
+   "at": "2026-12-20T07:44:47Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
   }
  }
 }
