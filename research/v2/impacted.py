@@ -14,7 +14,10 @@ committed on top of P, and pytest-impacted runs in branch mode with P as the bas
 benchmark a difference stops the run. Its selected test files are expanded to the universe tests in those files.
 A pytest-impacted error, or no result, counts as did_not_run (never the full suite).
 
-  python impacted.py run BENCH PROJECT [--limit N] [--ids ID...]
+Two configurations (PLAN.md 11a): "default" (primary) and "no-dep-files" (dependency-file detection off: the
+plugin's --no-impacted-dep-files, this command's --no-dep-files). Every row carries `config`.
+
+  python impacted.py run BENCH PROJECT [--config default|no-dep-files] [--limit N] [--ids ID...]
   python impacted.py summary          results/impacted/SUMMARY.md"""
 from __future__ import annotations
 
@@ -40,6 +43,7 @@ SETTINGS = os.path.join(OUT, "settings.json")
 VERSION, WHEEL_SHA256 = "0.47.3", "2e6a6ddac30d29d1ae1a9cde9e66d2c10cc1fbc05db1f62d7e60b27400bf1f1a"
 GIT_ID = ["-c", "user.name=impacted-scenario", "-c", "user.email=impacted@localhost"]
 CHECK_PAIRS = 3
+CONFIGS = {"default": [], "no-dep-files": ["--no-dep-files"]}
 
 CHANGED = r'''
 import json, sys
@@ -75,14 +79,15 @@ def rows_of(bench, project):
 def done_keys():
     if not os.path.exists(ROWS):
         return set()
-    return {(r["bench"], r["project"], r["id"]) for r in map(json.loads, open(ROWS)) if r.get("machine") == "cloud"}
+    return {(r["bench"], r["project"], r["id"], r.get("config", "default")) for r in map(json.loads, open(ROWS))
+            if r.get("machine") == "cloud"}
 
 
-def select(tree, base, st):
+def select(tree, base, st, config="default"):
     """(test files relative to the tree, changed files it reports, seconds, error)"""
     py, cli = os.path.join(VENV, "bin", "python"), os.path.join(VENV, "bin", "impacted-tests")
     args = [cli, "--root-dir", tree, "--module", st["module"], "--git-mode", "branch", "--base-branch", base,
-            "--backend", "python"] + (["--tests-dir", st["tests_dir"]] if st.get("tests_dir") else [])
+            "--backend", "python"] + CONFIGS[config] + (["--tests-dir", st["tests_dir"]] if st.get("tests_dir") else [])
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "VIRTUAL_ENV"))}
     t = time.time()
     r = subprocess.run(args, capture_output=True, text=True, cwd=tree, env=env, timeout=3600)
@@ -112,7 +117,7 @@ def commit_state(tree):
                    check=True, capture_output=True)
 
 
-def run(bench, project, limit=None, ids=None):
+def run(bench, project, limit=None, ids=None, config="default"):
     info = tool_info()
     st = (json.load(open(SETTINGS)).get(f"{bench}/{project}") if os.path.exists(SETTINGS) else None)
     if not st:
@@ -124,14 +129,15 @@ def run(bench, project, limit=None, ids=None):
         rows = rows[:limit]
     done, os_ = done_keys(), os.makedirs(OUT, exist_ok=True)
     checked = sum(1 for r in (map(json.loads, open(ROWS)) if os.path.exists(ROWS) else [])
-                  if r.get("bench") == bench and r.get("changed_files_check") is not None)
+                  if r.get("bench") == bench and r.get("config", "default") == config
+                  and r.get("changed_files_check") is not None)
     for r in rows:
         p, c = r["parent"], r["id"]
-        if (bench, project, c) in done:
+        if (bench, project, c, config) in done:
             continue
         d = os.path.join(PL.WORK, "b1", c[:12])
         cov, base = PL.jload(os.path.join(d, "covmap.json")), PL.jload(os.path.join(d, "base_outcomes.json"))
-        rec = {"bench": bench, "project": project, "id": c, "parent": p, "machine": "cloud",
+        rec = {"bench": bench, "project": project, "id": c, "parent": p, "machine": "cloud", "config": config,
                "host": socket.gethostname(), "tool": info, "settings": st, "rows_from": "stored row (status ok)",
                "note": "selection seconds indicative only, not for any timing table (PLAN.md 11)"}
         if not cov or not base or (cov.get("__base__") or {}).get("commit") != p:
@@ -155,7 +161,7 @@ def run(bench, project, limit=None, ids=None):
                 edited = [f for f in stored if I._is_test_path(f) and f.endswith(".py")]
             ref, _ = b1.affected(tree, cov, universe)
             commit_state(tree)
-            files, changed, secs, err = select(tree, p, st)
+            files, changed, secs, err = select(tree, p, st, config)
             same = changed is not None and set(changed) == set(stored)
             if not same:
                 mism.append(sc)
@@ -201,7 +207,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["run"] and len(a) >= 3:
         lim = int(a[a.index("--limit") + 1]) if "--limit" in a else None
-        ids = a[a.index("--ids") + 1:] if "--ids" in a else None
-        run(a[1], a[2], lim, ids)
+        ids = [x for x in a[a.index("--ids") + 1:] if not x.startswith("--")] if "--ids" in a else None
+        cfg = a[a.index("--config") + 1] if "--config" in a else "default"
+        if cfg not in CONFIGS:
+            sys.exit(f"config: one of {sorted(CONFIGS)}")
+        run(a[1], a[2], lim, ids, cfg)
     else:
         sys.exit(__doc__)
