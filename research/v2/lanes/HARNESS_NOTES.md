@@ -1124,3 +1124,5 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   the rows); the earlier rows stay. Track F's datasette selection rows ran no tests (selection only; testmon's
   selection is `pytest --co`, collection only, and datasette's conftest writes nothing at collection), so none is redone.
   No other project had a temporary-folder or similar test-environment setting in B1 that Track F lacks.
+
+- 2026-12-20T09:35Z (user, 2026-12-20): NameRTS isolation release rule: the 20 GB condition withdrawn. After the datasette block, a compression pass (finished B1 logs; the case just ended), then the trace main part and both simulations BEFORE NameRTS isolation (priority: datasette, trace, NameRTS), then NameRTS one case at a time: each case its rows pushed, its own logs compressed (nrlog_compress.py case, d62672dc), C: and virtual-disk free space recorded (~/proviso-logs/nriso_disk.jsonl); hold if C: under 12.5 GB or C: fell more than 0.5 GB in a case. lanes/nriso_ctl.sh; night_queue.sh is stopped at its wait so the trace main part need not wait for nriso_full.done. 12 GB rule unchanged.
