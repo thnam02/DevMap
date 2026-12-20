@@ -24,8 +24,9 @@ case $1 in
   main) units="b1 dask|b1 sqlalchemy" ;;
   *) echo "side|main"; exit 2 ;;
 esac
-IFS='|'; for x in $units; do
-  IFS=' ' read -r b p <<< "$x"
+IFS='|' read -r -a list <<< "$units"   # (the loop body runs with the default IFS: the unit's properties are split on spaces)
+for x in "${list[@]}"; do
+  read -r b p <<< "$x"
   [ -e $W/overnight/trace10.$b.$p.done ] && { say "$1 unit $b $p: done before"; continue; }
   say "$1 unit $b $p"
   unit $1 trpc-$b-${p%%_*} $PY -u trace10.py $b $p; rc=$?
