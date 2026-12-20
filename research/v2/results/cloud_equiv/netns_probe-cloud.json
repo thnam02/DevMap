@@ -1,0 +1,49 @@
+{
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "machine": "cloud",
+ "at": "2026-12-20T10:01:05Z",
+ "gateway": "10.128.0.1",
+ "control (no namespace)": {
+  "dns pypi.org": "resolved 151.101.64.223",
+  "dns github.com": "resolved 140.82.114.4",
+  "dns google.com": "resolved 172.217.214.101",
+  "tcp 1.1.1.1:443": "connected",
+  "tcp 8.8.8.8:53": "connected",
+  "tcp 151.101.0.223:443": "connected",
+  "tcp 169.254.169.254:80": "connected",
+  "tcp 10.128.0.1:80": "failed: TimeoutError: timed out",
+  "https pypi.org": "fetched",
+  "localhost": "127.0.0.1",
+  "loopback server": "connected"
+ },
+ "NETNS (boto3)": {
+  "dns pypi.org": "failed: gaierror",
+  "dns github.com": "failed: gaierror",
+  "dns google.com": "failed: gaierror",
+  "tcp 1.1.1.1:443": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 8.8.8.8:53": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 151.101.0.223:443": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 169.254.169.254:80": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 10.128.0.1:80": "failed: OSError: [Errno 101] Network is unreachable",
+  "https pypi.org": "failed: URLError",
+  "localhost": "127.0.0.1",
+  "loopback server": "connected"
+ },
+ "NETNS2 (other held-out)": {
+  "dns pypi.org": "failed: gaierror",
+  "dns github.com": "failed: gaierror",
+  "dns google.com": "failed: gaierror",
+  "tcp 1.1.1.1:443": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 8.8.8.8:53": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 151.101.0.223:443": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 169.254.169.254:80": "failed: OSError: [Errno 101] Network is unreachable",
+  "tcp 10.128.0.1:80": "failed: OSError: [Errno 101] Network is unreachable",
+  "https pypi.org": "failed: URLError",
+  "localhost": "127.0.0.1",
+  "loopback server": "connected"
+ },
+ "control_reaches_network": true,
+ "NETNS offline": true,
+ "NETNS2 offline": true,
+ "ok": true
+}
