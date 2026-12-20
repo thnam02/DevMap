@@ -9,7 +9,12 @@ b=$1; p=$2; n=${3:-1}; H=/home/thnam; V=$H/proviso-dev/research/v2; W=$H/proviso
 PY=$H/proviso-work/venv-v26/bin/python
 case "$b $p" in "b1 sympy"|"b1 sqlalchemy"|"b1 dask"|"b1 xarray"|"b1b sympy__sympy"|"b3 sympy__sympy") res=6;; *) res=2;; esac
 if [ $b = b1 ]; then
-  ids=($(python3 -c "import json;print(' '.join(sorted({json.loads(l)['id'][:12] for l in open('$V/results/b1/$p/rerun-v2.6.0/rows.jsonl') if l.strip()})))"))
+  # (2026-12-20 night watch) pairs the PC already traced (results/trace10/rows-b1.jsonl, e.g. sqlalchemy's 3 identity
+  # pairs) are left out: never the same unit in both places
+  ids=($(python3 -c "
+import json, os
+pc = {(r['project'], r['id'][:12]) for r in map(json.loads, open('$V/results/trace10/rows-b1.jsonl')) if 1} if os.path.exists('$V/results/trace10/rows-b1.jsonl') else set()
+print(' '.join(sorted({json.loads(l)['id'][:12] for l in open('$V/results/b1/$p/rerun-v2.6.0/rows.jsonl') if l.strip()} - {i for q, i in pc if q == '$p'})))"))
 else ids=(); n=1; fi
 for k in $(seq 0 $((n - 1))); do
   sel=""; if [ $n -gt 1 ]; then sel=$(for i in "${!ids[@]}"; do [ $((i % n)) = $k ] && echo -n "${ids[$i]},"; done); fi
