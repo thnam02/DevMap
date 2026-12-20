@@ -60,6 +60,12 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# (2026-12-20) a selection child run from the v2.6.0 worktree (~/devmap-v26d), whose results folder is a copy without
+# results/heldout: it reads this checkout's results, as the v2.5.1 worktree (a link) and the testmon child already do
+_DEVR = os.path.expanduser("~/proviso-dev/research/v2")
+if "RESCORE_RESULTS" not in os.environ and os.path.realpath(HERE) != os.path.realpath(_DEVR) and \
+        not os.path.exists(os.path.join(HERE, "results", "heldout", "selection.json")):
+    os.environ["RESCORE_RESULTS"] = os.path.join(_DEVR, "results")
 RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 OUTD = os.path.join(RES, "trackf")
 W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
