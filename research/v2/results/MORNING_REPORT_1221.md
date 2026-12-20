@@ -16,6 +16,23 @@ None so far.
 - Checks passed tonight: datasette (on the PC's Python build), flask (normaliser).
 - Shared-state smoke: case 1 of 3 done (see 7).
 
+## 2a. Trace complete (20:46Z) and the two cost simulations (safety tables first)
+
+Trace rows by machine: results/trace10/MACHINES.md (all reproduced except: B3 sphinx-11503, kept aside; 8 B3 flask rows
+without a stored Track E selection). sim10.py over 1,884 scenarios, 8 left out (0.42%).
+
+Complete cases (missed_visible main; original rule in PRECISE_READERS_SAFETY.md):
+
+| Bench | Scenario | Breaking cases | v2.6.0 default | main | strict | line-level estimate |
+|---|---|---|---|---|---|---|
+| B1 | F | 18 | 18 | 18 | 18 | 18 |
+| B1 | S | 116 | 113 | 113 | 113 | 113 |
+| B1b | R | 175 | 175 | 175 | 175 | 175 |
+| B3 | A | 321 | 297 | 297 | 296 | 295 |
+
+Failing tests dropped against v2.6.0 default: main 0; strict 6 (B3 sphinx, test_domain_cpp); line-level estimate 17
+(all B3, testmon missed every one too). Reports: PRECISE_READERS.md, LINE_LEVEL_ESTIMATE.md.
+
 ## 3. Failed or retried
 
 - B1b sympy NameRTS isolation: stopped 19:47Z for the same reason (65 GiB after init, 0 records).
@@ -32,8 +49,7 @@ sympy, xarray; held-out all 6. Running again: sqlalchemy (PC Python build), dask
 
 ## 5. Running, estimates
 
-- B3 sympy trace complete on the cloud (123, all reproduced). B1 sqlalchemy trace on the cloud since 19:44Z (49 pairs,
-  3 chunks; its 3 PC pairs identical on the cloud). The trace merge and both cost simulations start when it ends.
+- Trace complete 20:46Z; merged; both cost simulations done (section 2a).
 - B1 sqlalchemy trace: after its check passes.
 - Cloud disk: 39 GB free (warning line 40 GB); finished logs compressed.
 - PC datasette re-record: its block waits for the miss-causes unit mc-b1b-251, which only waits behind the v2.5.1
