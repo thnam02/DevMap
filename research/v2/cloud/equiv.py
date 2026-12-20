@@ -24,6 +24,22 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 os.chdir(HERE)
 import trackf as T  # noqa: E402
+import pipeline as _PLM  # noqa: E402
+
+# (2026-12-20 night watch) pipeline.env() builds the test runs' environment from scratch: a project's unit setting
+# MALLOC_ARENA_MAX (sqlglot, dask: the PC's arena count, TOOL_ADJUSTMENTS.md) is passed on to pytest (cloud only)
+_PL_ENV = _PLM.env
+
+
+def _env_pass(*a, **k):
+    e = _PL_ENV(*a, **k)
+    for v in ("MALLOC_ARENA_MAX",):
+        if os.environ.get(v):
+            e.setdefault(v, os.environ[v])
+    return e
+
+
+_PLM.env = _env_pass
 
 OUT = os.path.join(HERE, "results", "cloud_equiv")
 
