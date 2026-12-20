@@ -7,6 +7,8 @@ export PROVISO_TEST_TIMEOUT=3600 HOME=$H PROVISO_WORK=$H/proviso-work/v2 PROVISO
 mkdir -p $L; rm -f $L/equiv-$b-$p.exit
 # (user, 2026-12-21) the open-file limit of the PC's B1 units (the 1024 default stopped datasette's suite)
 ulimit -n 65536
+# (user, 2026-12-21) per-project Python overrides (PROVISO_PY_<PROJECT>: the PC's build in a copy of a shared venv)
+[ -f /home/thnam/cloud-queue/py_override.env ] && set -a && . /home/thnam/cloud-queue/py_override.env && set +a
 cd $V
 if [ $b = heldout ] && ! $PY cloud/netns_probe.py > $L/netns_probe-$b-$p.log 2>&1; then
   echo "netns" > $L/equiv-$b-$p.exit; exit 1
