@@ -27,9 +27,8 @@ None so far.
 ## 4. Equivalence verdicts now
 
 sqlalchemy: ids match (identity rows identical, trace moved), 1 timing test differs.
-Passed: B1 pylint (19:00Z), B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
-sympy, xarray; held-out all 6. Running again: sqlglot (PC CPU count and memory for DuckDB), sqlalchemy (PC Python build), dask (alone).
-sqlglot: cause found (malloc arenas, see TOOL_ADJUSTMENTS.md), rerun with the PC's arena count. Still differs: SWE pylint 4175 (2 functional tests).
+Passed: B1 sqlglot (20:08Z, PC CPU count, memory and malloc arena count), B1 pylint (19:00Z), B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
+sympy, xarray; held-out all 6. Running again: sqlalchemy (PC Python build), dask (alone). Still differs: SWE pylint 4175 (2 functional tests).
 
 ## 5. Running, estimates
 
