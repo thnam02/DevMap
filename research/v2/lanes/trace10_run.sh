@@ -68,7 +68,8 @@ case $mode in
       if [ $rc != 0 ]; then
         $NW "trace unit $b $p exit $rc (a kill at the ${mode} cap or an error): rows written so far kept, the rest recorded as not traced"
       fi
-      touch $OV/trace10.$b.$p.done
+      # (2026-12-20) done only on exit 0: at 10:23Z every B1b/B3 unit failed at import and was marked done
+      [ $rc = 0 ] && touch $OV/trace10.$b.$p.done
       commit research/v2/results/trace10/rows-$b.jsonl "trace10/rows-$b.jsonl: traced scenarios to $b $p"
       r=$(rate_ok); if [ $? != 0 ]; then
         touch $OV/trace10.stop
