@@ -185,3 +185,9 @@ results/MORNING_REPORT_1221.md.
   list (99dc66de; a restart had emptied it). With 14 GiB free nothing thaws yet: B1 xarray's NameRTS waits frozen,
   nothing killed (no pair cut), the 15 GiB floor kept. Morning report: the four chunks cannot run together; running
   them one at a time (or with a lower floor) is your call if the dask check's end does not free enough.
+- 22:07Z dask check with the arena setting (8775572b): pair 001f4d0a now identical (17,458 tests, 0 differ); pair
+  0194ef49 ids match (17,429), 3 tests still fail only on the cloud with "can't start new thread" (test_threaded
+  interrupt / thread_safety, tokenize nested_sequence_thread_safe). Stack size, thread and map limits are the same on
+  both machines (8 MiB, no address-space limit outside the harness's own 10 GB cap); the cause is not found. Decision:
+  no further rerun tonight; dask stays on the PC (its trace is done there; no dask result rows are needed from the
+  cloud). Verdict stays DIFFERED.
