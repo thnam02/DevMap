@@ -5,6 +5,9 @@ running or queued job reads, so their space inside WSL's virtual disk is free fo
   python nrlog_compress.py run [GROUPS]           -> compress the candidates, smallest first within each group
 
 GROUPS (comma-separated, in this order by default): b1, heldout, b3-other, b3-sympy, b1b-sympy.
+          Named only (user, 2026-12-20, cleanup before a WSL restart): b1-rest (B1_LEFT's projects: sqlalchemy, sphinx,
+          xarray, dask; the reruns they were left for are no longer queued on the PC) and b1b-other (B1b's non-sympy
+          repositories). Same rules: 2 h old, not open, verified before the log is removed.
   b1        B1 projects that are complete and not queued to run again: pvlib pygments loguru datasette sqlglot pylint
             seaborn sympy. Left out: sqlalchemy (the option (b) rerun of ranks 0-14 runs on it), sphinx, xarray and dask
             (their 1800 s limit reruns are still queued in b1v251_queue.sh). B1b's other repositories are not a group.
@@ -57,6 +60,7 @@ B1_LEFT = {"sqlalchemy": "the option (b) rerun of ranks 0-14 runs on it",
            "xarray": "its 1800 s limit reruns are queued (b1v251_queue.sh)",
            "dask": "its 1800 s limit reruns are queued (b1v251_queue.sh)"}
 HELDOUT = "boto3 fsspec networkx packaging s3transfer urllib3".split()
+B1B_OTHER = "pydata__xarray sphinx-doc__sphinx pylint-dev__pylint mwaskom__seaborn pytest-dev__pytest pallets__flask".split()
 AGE = 7200
 GIB = 1 << 30
 TREE = re.compile(rb"trees/b1-(?:nr|ek)-w(\d+)\b")
@@ -200,6 +204,12 @@ def candidates(groups):
     if "heldout" in groups:
         for p in HELDOUT:
             take("heldout", p)
+    if "b1-rest" in groups:   # (user, 2026-12-20) B1_LEFT's projects: no rerun of them runs or is queued on the PC now
+        for p in B1_LEFT:
+            take("b1-rest", p)
+    if "b1b-other" in groups:   # (user, 2026-12-20) B1b's non-sympy repositories (no B1b job runs or is queued on the PC)
+        for r in B1B_OTHER:
+            take("b1b-other", f"b1b-{r}")
     if "b3-other" in groups or "b3-sympy" in groups:
         fin, claims, other = b3_state()
         if "b3-other" in groups:
