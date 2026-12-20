@@ -85,45 +85,35 @@ pushfile() {   # pushfile REL_PATH(research/v2/...) MESSAGE: copy back from the 
   return 0
 }
 
-watcher() {
+watcher() {   # (user, 2026-12-21) report only: the cloud decides (cloud/autodrive.sh); the PC copies back, verifies,
+  # commits, pushes, marks moved projects (overnight/cloud_moved) and tells the cloud which projects the PC holds
   while true; do
     for s in $(ls $ST/*.started 2>/dev/null); do
-      spec=$(basename $s .started); b=${spec%%-*}; p=${spec#*-}; [ -e $ST/$spec.verdict ] && continue
-      ex=$(ssh -o BatchMode=yes cloud "cat /home/thnam/cloud-logs/equiv-$b-$p.exit 2>/dev/null")
-      [ -z "$ex" ] && continue
-      if [ "$ex" = netns ]; then echo fault > $ST/$spec.verdict
-        log "REPORT $b $p: STOPPED: an offline namespace reached the network on the cloud; no check ran, nothing moves"; continue; fi
-      f=research/v2/results/cloud_equiv/$b-$p.json
-      if [ "$ex" != 0 ] || ! pushfile $f "cloud_equiv/$b-$p.json: equivalence check of the cloud environment ($b $p)"; then
-        echo fault > $ST/$spec.verdict
-        log "REPORT $b $p: CHECK FAULT (exit $ex): $(ssh -o BatchMode=yes cloud "tail -3 /home/thnam/cloud-logs/equiv-$b-$p.log" | tr '\n' ' ' | cut -c1-300); nothing moves"
-        continue
+      spec=$(basename $s .started); b=${spec%%-*}; p=${spec#*-}
+      # the PC holds a project while a PC unit of it runs: the cloud waits before starting its jobs
+      if [ ! -e $ST/$spec.verdict ] || [ "$(cat $ST/$spec.verdict)" = passed ]; then
+        if [ -n "$(units_of $b:$p)" ]; then ssh -o BatchMode=yes cloud "mkdir -p /home/thnam/cloud-queue/pc-hold && touch /home/thnam/cloud-queue/pc-hold/$spec"
+        else ssh -o BatchMode=yes cloud "rm -f /home/thnam/cloud-queue/pc-hold/$spec /home/thnam/cloud-queue/pc-hold/$spec.said"; fi
       fi
-      summ=$(python3 -c "import json;r=json.load(open('$DEV/$f'));print(('PASSED' if r['equal'] else 'DIFFERED'), '; '.join(f\"{x['id'][:24]}: tests PC {x['tests_pc']} / cloud {x['tests_cloud']}, only PC {x['only_pc_n']}, only cloud {x['only_cloud_n']}, pass/fail differs {x['pass_fail_differs_n']}\" for x in r['pairs']))")
-      if [ "${summ%% *}" != PASSED ]; then echo differed > $ST/$spec.verdict
-        log "REPORT $b $p: DIFFERED: $summ. Nothing moves; the PC keeps the project until the user answers"; continue; fi
-      echo passed > $ST/$spec.verdict
-      name=$p; touch $OV/cloud_moved/$name
-      log "$b $p: check passed; overnight/cloud_moved/$name written: the PC starts no new unit for it"
-      ( u=$(units_of $b:$p); [ -n "$u" ] && log "$b $p: waiting for the PC unit in progress: $u"
-        while [ -n "$(units_of $b:$p)" ]; do sleep 60; done
-        moved="the PC's remaining NameRTS isolation and trace units for it (they now skip it)"
-        started=""
-        while read -r nb nn; do
-          [ -z "$nb" ] && continue
-          # the PC's finished records go with it, so the cloud run does not redo them
-          ssh -o BatchMode=yes cloud "mkdir -p $CV/results/cloud/nriso"
-          [ -e $V/results/namerts_isolation_full.json ] && ssh -o BatchMode=yes cloud "test -e $CV/results/cloud/nriso/$nb-$nn.json" || \
-            rsync -a $V/results/namerts_isolation_full.json cloud:$CV/results/cloud/nriso/$nb-$nn.json
-          rsync -a --relative "${EXC[@]}" $(cd $H && echo proviso-dev/research/v2/*.py proviso-dev/research/v2/cloud proviso-dev/research/v2/dc_engine) cloud: 2>/dev/null
-          ssh -o BatchMode=yes cloud "tmux new-session -d -s nriso-$nb-$nn 'bash $CV/cloud/nriso_cloud.sh $nb $nn'"
-          echo "nriso-$nb-$nn" >> $ST/jobs; started="$started NameRTS isolation $nb $nn;"
-        done <<< "$(nriso_work $b:$p)"
-        ssh -o BatchMode=yes cloud "mkdir -p /home/thnam/cloud-queue/ready && touch /home/thnam/cloud-queue/ready/$b-$p"
-        log "REPORT $b $p: PASSED: $summ. Moved: $moved. Started on the cloud:${started:- nothing yet (no NameRTS isolation left)}; the rest of its work (trace rows, later queue items) waits in the cloud queue"
-      ) &
+      [ -e $ST/$spec.verdict ] && continue
+      v=$(ssh -o BatchMode=yes cloud "cat /home/thnam/cloud-queue/verdict/$spec 2>/dev/null")
+      [ -z "$v" ] && continue
+      f=research/v2/results/cloud_equiv/$b-$p.json
+      case $v in
+        netns) echo fault > $ST/$spec.verdict
+          log "REPORT $b $p: STOPPED: an offline namespace reached the network on the cloud; no check ran, nothing moves" ;;
+        fault) echo fault > $ST/$spec.verdict
+          log "REPORT $b $p: CHECK FAULT: $(ssh -o BatchMode=yes cloud "tail -3 /home/thnam/cloud-logs/equiv-$b-$p.log" | tr '\n' ' ' | cut -c1-300); nothing moves" ;;
+        differed|passed)
+          pushfile $f "cloud_equiv/$b-$p.json: equivalence check of the cloud environment ($b $p)" || continue
+          summ=$(python3 -c "import json;r=json.load(open('$DEV/$f'));print('; '.join(f\"{x['id'][:24]}: tests PC {x['tests_pc']} / cloud {x['tests_cloud']}, only PC {x['only_pc_n']}, only cloud {x['only_cloud_n']}, pass/fail differs {x['pass_fail_differs_n']}\" for x in r['pairs']))")
+          echo $v > $ST/$spec.verdict
+          if [ $v = differed ]; then log "REPORT $b $p: DIFFERED: $summ. Nothing moves; the PC keeps the project"
+          else touch $OV/cloud_moved/$p
+            log "REPORT $b $p: PASSED: $summ. overnight/cloud_moved/$p written (the PC starts no new unit for it); the cloud starts its NameRTS isolation and queues its trace (cloud/autodrive.sh)"; fi ;;
+      esac
     done
-    for k in $(cat $ST/jobs 2>/dev/null); do
+    for k in $(ssh -o BatchMode=yes cloud "cat /home/thnam/cloud-queue/jobs 2>/dev/null"; cat $ST/jobs 2>/dev/null); do
       [ -e $ST/$k.pushed ] && continue
       ssh -o BatchMode=yes cloud "test -e $CV/results/cloud/jobs/$k.json" || continue
       nb=$(echo $k | cut -d- -f2); nn=$(echo $k | cut -d- -f3-)
