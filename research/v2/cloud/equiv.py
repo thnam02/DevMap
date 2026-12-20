@@ -80,7 +80,7 @@ def _norm(d):
     regrtest ids) name the same test on both machines: the home folder (/home/thnam is a link to
     /home/cloud_valuerts on the cloud) and the worker tree (w0-w2 on the PC, w9 for the check) are not part of the
     test. Such ids are compared with that path part replaced by <tree>; every other id as it is."""
-    return {_TREE_RE.sub(r"<\1-tree>/", k): v for k, v in d.items()}
+    return {_TREE_RE.sub(r"<\1-tree>", k): v for k, v in d.items()}
 
 
 def _compare(i, parent, stored, got, secs):
