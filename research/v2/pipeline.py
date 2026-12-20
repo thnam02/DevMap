@@ -280,6 +280,7 @@ def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_
         r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *phases, *PYTEST, *CFG["pytest_args"],
                             *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
                            preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
+        LAST_PYTEST[0] = {"what": "run_tests", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
         got = jload(out, {})
         if got:
             break
@@ -304,6 +305,7 @@ def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_
     return got
 
 
+LAST_PYTEST = [None]   # (user, 2026-12-21) the last pytest run of run_tests / testmon: {"what", "rc", "stdout", "stderr"}
 LAST_NO_OUTCOMES = [None]   # the last run_tests that gave no outcomes: {"rc", "tail"} (its last 50 lines), "attempts"
 LAST_RETRY = [None]   # (2026-12-03) the last run_tests whose first attempt gave no outcomes and whose retry did
 
@@ -453,6 +455,7 @@ def testmon(tree=None, db=None):
                             "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                             *CFG["targets"]], cwd=tree,
                            env=env(tree, [PLUG]), capture_output=True, text=True, timeout=7200)
+        LAST_PYTEST[0] = {"what": "testmon", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
         shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
         made = os.path.join(tree, ".testmondata")
         if r.returncode < 0:   # (2026-12-06, user) recording killed by a signal: its database is cut short, never used
