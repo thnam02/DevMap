@@ -68,21 +68,22 @@ def run_swe(repo):
         t0 = time.time()
         got = PL.run_tests(tree, os.path.join(PL.WORK, "equiv_outcomes.json"))
         # (2026-12-21) the check keeps its pytest output (sqlglot: tests fail only in the check's run)
-        _keep_output(b, p, parent)
+        _keep_output(PL, "b1b", repo, x["instance_id"])
         res["pairs"].append(_compare(x["instance_id"], x["base_commit"], stored, got, round(time.time() - t0, 1)))
         res["pairs"][-1]["python"] = py
     _finish(res, "b1b", repo)
 
 
 
-def _keep_output(b, p, parent):
+def _keep_output(PL, b, p, case):
     """The last pytest run's exit code, stdout and stderr (pipeline.LAST_PYTEST) to ~/cloud-logs/equiv-out/."""
     lp = getattr(PL, "LAST_PYTEST", [None])[0]
     if not lp:
         return
     d = os.path.join(os.path.expanduser("~"), "cloud-logs", "equiv-out"); os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, f"{b}-{p}-{parent[:12]}.txt"), "w") as f:
-        f.write(f"exit {lp['rc']} ({lp['what']})\n== stdout\n{lp['stdout']}\n== stderr\n{lp['stderr']}\n")
+    txt = lambda x: x.decode("utf-8", "replace") if isinstance(x, bytes) else (x or "")
+    with open(os.path.join(d, f"{b}-{p}-{case}.txt"), "w") as f:
+        f.write(f"exit {lp['rc']} ({lp['what']})\n== stdout\n{txt(lp['stdout'])}\n== stderr\n{txt(lp['stderr'])}\n")
 
 # (2026-12-21) the tree name ends at "/", or at "-" / "]" when the id puts the path straight before the next
 # parameter (flask: test_prepare_import[test-/.../trees/w2-test]); the PC trees w0-w8 and the check's w9 hold no "-"
@@ -154,7 +155,7 @@ def run(bench, project):
         t0 = time.time()
         got = PL.run_tests(tree, os.path.join(PL.WORK, "equiv_outcomes.json"))
         # (2026-12-21) the check keeps its pytest output (sqlglot: tests fail only in the check's run)
-        _keep_output(b, p, parent)
+        _keep_output(PL, bench, project, parent[:12])
         secs = round(time.time() - t0, 1)
         res["pairs"].append(_compare(i, parent, stored, got, secs))
         b1m.to_parent(tree, parent)
