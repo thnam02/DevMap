@@ -44,7 +44,7 @@ skipped=""
 for p in $PROJ; do
   [ "$(complete $p)" = yes ] && continue
   u=trackfchk-$p; systemctl --user reset-failed $u 2>/dev/null
-  systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 \
+  systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 -p LimitNOFILE=65536 \
     -p WorkingDirectory=$V -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin -E PROVISO_WORK=$W \
     $PY $V/trackf.py tmcheck $p >> $B/trackf.log 2>&1
   rc=$?
