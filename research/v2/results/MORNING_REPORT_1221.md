@@ -36,7 +36,8 @@ sympy, xarray; held-out all 6. Running again: sqlalchemy (PC Python build), dask
   3 chunks; its 3 PC pairs identical on the cloud). The trace merge and both cost simulations start when it ends.
 - B1 sqlalchemy trace: after its check passes.
 - Cloud disk: 39 GB free (warning line 40 GB); finished logs compressed.
-- PC datasette re-record: waits for the miss-causes unit (mc-b1b-251, since 16:12Z) to end.
+- PC datasette re-record: its block waits for the miss-causes unit mc-b1b-251, which only waits behind the v2.5.1
+  ablation (not set up) and will not end by itself. Stopping that idle unit needs your go.
 
 ## 6. Cloud hours and credit
 
