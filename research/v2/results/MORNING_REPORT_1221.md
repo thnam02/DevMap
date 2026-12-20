@@ -31,7 +31,7 @@ sympy, xarray; held-out all 6. Running again: sqlglot (PC CPU count and memory f
 
 ## 5. Running, estimates
 
-- B3 sympy trace on the cloud: 42 of 123 rows at 18:14Z (6 chunks); about 19:30-20:00Z.
+- B3 sympy trace on the cloud: 82 of 123 rows at 18:44Z (6 chunks); about 20:15-20:45Z.
 - B1 sqlalchemy trace: after its check passes.
 - Cloud disk: 39 GB free (warning line 40 GB); finished logs compressed.
 - PC datasette re-record: waits for the miss-causes unit (mc-b1b-251, since 16:12Z) to end.
