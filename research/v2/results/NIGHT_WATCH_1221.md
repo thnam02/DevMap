@@ -195,3 +195,7 @@ results/MORNING_REPORT_1221.md.
   memory (24-27 GiB each, 64-72 processes each, all mid-pair); 15.7 GiB free, under memguard's 16 GiB thaw line, and
   no queued job fits beside them. Not done: lowering the 15 GiB floor (your rule) or stopping chunks (cuts pairs).
   Parked at the top of the morning report; nothing killed.
+- 22:14Z B3 flask NameRTS rerun (21:20-21:22Z): 8 of 8 records without error; the 6 earlier failures carry the
+  base_tree_equal_but note (only .dc-engine/ differs). Not yet on the PC: cloud_pull is paused while the datasette
+  block unit is active; the file stays on the cloud until the pull loop runs (no hand pull: nothing waits on it).
+  Cloud still idle behind the frozen xarray NameRTS (15.8 GiB free); PC unchanged; C: 30 GB free.
