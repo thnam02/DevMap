@@ -13,7 +13,7 @@ pc_f, cl_f, out, ids = sys.argv[1:]
 ids = set(ids.split(","))
 def strip(o):
     if isinstance(o, dict):
-        return {k: strip(v) for k, v in o.items() if not (k.endswith("_s") or k in ("s", "secs", "seconds", "at", "time", "wall", "elapsed"))}
+        return {k: strip(v) for k, v in o.items() if not (k.endswith("_s") or k in ("s", "secs", "seconds", "at", "time", "wall", "elapsed", "machine", "side"))}
     if isinstance(o, list):
         return [strip(x) for x in o]
     return o
