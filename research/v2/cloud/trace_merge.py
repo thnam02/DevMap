@@ -47,14 +47,24 @@ def main(mode):
         p = os.path.join(R, "trace10", f"rows-{bench}.jsonl")
         have = [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
         seen = {(r["id"], r["sc"]) for r in have}
-        new, skipped = [], 0
+        new, skipped, aside = [], 0, []
         for r in rows:
+            # (2026-12-20 night watch; user rule 10d.1) a row that does not reproduce its stored selection is kept
+            # aside and never used (a stored-missing row has no selection to reproduce: merged, as the PC's)
+            if r.get("reproduced") is False and not r.get("stored_missing"):
+                aside.append(r)
+                continue
             if (r["id"], r["sc"]) in seen:
                 skipped += 1
                 continue
             seen.add((r["id"], r["sc"]))
             new.append(r)
-        print(bench, "PC file", len(have), "cloud", len(rows), "to append", len(new), "already there", skipped)
+        print(bench, "PC file", len(have), "cloud", len(rows), "to append", len(new), "already there", skipped,
+              "kept aside (not reproduced)", len(aside))
+        if mode == "merge" and aside:
+            with open(os.path.join(R, "trace10", f"aside-not-reproduced-{bench}.jsonl"), "w") as fh:
+                for r in aside:
+                    fh.write(json.dumps(r) + "\n")
         if mode == "merge" and new:
             with open(p, "a") as fh:
                 for r in new:
