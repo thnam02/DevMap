@@ -66,7 +66,7 @@ OUTR = os.path.join(os.environ["TRACE10_OUT"], "results") if os.environ.get("TRA
 OUTW = os.path.join(os.environ["TRACE10_OUT"], "work") if os.environ.get("TRACE10_OUT") else os.path.join(W, "trace10")
 IDS = [x for x in os.environ.get("TRACE10_IDS", "").split(",") if x] or None   # row-id prefixes (smoke test)
 RES = R.RES
-R.TREE = "tr10"
+R.TREE = os.environ.get("TRACE10_TREE") or "tr10"   # (2026-12-20) a tree per process when rows run side by side
 MAIN_SLICE = {("b1", "sympy"), ("b1", "sqlalchemy"), ("b1", "dask"), ("b1", "xarray"), ("b1b", "sympy__sympy"),
               ("b3", "sympy__sympy")}
 CUR = {"bench": None, "proj": None}
