@@ -55,3 +55,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T11:15Z disk: C: 12.63 GB free at 11:11Z (vhdx log; 11.6 GiB by df), falling about 0.25 GB an hour while the NameRTS seaborn case runs. Not stopped mid-case; the next NameRTS case is already held by nriso_ctl.sh below 12.5 GB (user rule). The cloud copy only reads on the PC. No other writer to pause
 - 2026-12-20T12:04Z Track F recordings timed again (b1/datasette:suite,v2.5.1,testmon): exit 0, discarded False None; recordings.jsonl committed, push exit 0; loops continued, other lanes released
 - 2026-12-20T12:06Z compression pass done (b1 group and nrisof-seaborn.service case logs): C: 9.66 -> 13.88 GB free; free inside the virtual disk 627.8 -> 631.7 GB; the 9 unattributed sympy logs left
+- 2026-12-20T12:06Z night_queue.sh stopped while waiting (not mid-step): the trace main part and the cost simulations are cloud work (user, 2026-12-20)
