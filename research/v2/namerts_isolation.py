@@ -337,6 +337,7 @@ def run_b3(repo):
             py = os.path.join(dst, "bin", "python")
             b3.configure(x["repo"], x["version"], py)
             m = meta[inst]
+            b3.STEPS = b3.STEPS or b3.Steps()   # (2026-12-20) as b3's own entry points: base_tree records its steps
             tree, f, _inst = b3.base_tree(m, 8)
             if f != old0.get("base_commit_tree"):
                 raise RuntimeError(f"base tree commit {f} differs from the stored {old0.get('base_commit_tree')}")
