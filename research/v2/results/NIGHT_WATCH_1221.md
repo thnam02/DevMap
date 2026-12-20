@@ -133,3 +133,9 @@ results/MORNING_REPORT_1221.md.
   chunks (records being written, 20-24 GiB) thawed and continue. memguard can still stall the machine when the frozen
   jobs alone hold the memory; watched at each check.
 - 19:44Z B3 sympy trace complete on the cloud: 123 of 123 rows (c0 4, s1-s6 20/20/20/20/20/19), all reproduced.
+- 19:57Z sqlglot check fault again (3,600 s). Its full suite in the same unit with MALLOC_ARENA_MAX=96 ran in 148 s
+  (4 failed: test_max_nodes MemoryError beside the PC's 3). Cause of the fault: pipeline.env() builds the test runs'
+  environment from scratch, so the unit's MALLOC_ARENA_MAX never reached the check's pytest (my fault at 18:55Z).
+  cloud/equiv.py passes it on (8775572b, cloud only; pipeline.py unchanged; verified on the cloud). sqlglot check rerun
+  20:03Z (outputs kept as run5). The dask check started 19:31Z before this: it has dask's CPU count (12) but not the
+  arena setting; rerun if it faults or differs.
