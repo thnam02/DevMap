@@ -40,3 +40,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T10:23Z trace unit b1b mwaskom__seaborn exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
 - 2026-12-20T10:23Z trace unit b1b pallets__flask exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
 - 2026-12-20T10:23Z trace unit b1b pydata__xarray exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
+- 2026-12-20T10:23Z trace unit b1b pylint-dev__pylint exit 1 (a kill at the side cap or an error): rows written so far kept, the rest recorded as not traced
