@@ -34443,6 +34443,3736 @@
    "wall_s": 24.1,
    "at": "2026-12-20T07:44:47Z",
    "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/238603658164": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 354.1,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 165.4,
+    "did_not_run": null,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 168.7,
+    "did_not_run": null,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 341.6,
+   "at": "2026-12-20T09:14:49Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/af613f1db95e": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "af613f1db95e2ebc02810a985723f7fab19ff01c",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 353.4,
+    "universe": 2239,
+    "S": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 170.4,
+    "did_not_run": null,
+    "universe": 2239,
+    "S": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 174.6,
+   "at": "2026-12-20T09:17:44Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/58cf6285d729": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "58cf6285d7299ac6dda83bbd4af8dbd019c58058",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 360.5,
+    "universe": 2246,
+    "S": {
+     "selected": 1684,
+     "files": 15,
+     "time_share": 0.9153,
+     "test_s": 254.65,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1684,
+     "files": 15,
+     "time_share": 0.9153,
+     "test_s": 254.65,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 182.6,
+    "did_not_run": null,
+    "universe": 2246,
+    "S": {
+     "selected": 1684,
+     "files": 15,
+     "time_share": 0.9153,
+     "test_s": 254.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 1684,
+     "files": 15,
+     "time_share": 0.9153,
+     "test_s": 254.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 187.7,
+   "at": "2026-12-20T09:20:52Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/67a777a54dd1": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "67a777a54dd1064c3f9038733b1ed71c6d50a6af",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 254.0,
+    "universe": 2251,
+    "S": {
+     "selected": 1180,
+     "files": 5,
+     "time_share": 0.7419,
+     "test_s": 153.08,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1180,
+     "files": 5,
+     "time_share": 0.7419,
+     "test_s": 153.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 196.5,
+    "did_not_run": null,
+    "universe": 2251,
+    "S": {
+     "selected": 1180,
+     "files": 5,
+     "time_share": 0.7419,
+     "test_s": 153.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1180,
+     "files": 5,
+     "time_share": 0.7419,
+     "test_s": 153.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 202.8,
+   "at": "2026-12-20T09:24:15Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/b3e6b8d62194": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "b3e6b8d62194577deabebaa595520a13d55cf269",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 247.9,
+    "universe": 2261,
+    "S": {
+     "selected": 88,
+     "files": 1,
+     "time_share": 0.0292,
+     "test_s": 6.61,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 422,
+     "files": 3,
+     "time_share": 0.1584,
+     "test_s": 35.9,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 173.5,
+    "did_not_run": null,
+    "universe": 2261,
+    "S": {
+     "selected": 88,
+     "files": 1,
+     "time_share": 0.0292,
+     "test_s": 6.61,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_matrix.py"
+     ]
+    },
+    "F": {
+     "selected": 422,
+     "files": 3,
+     "time_share": 0.1584,
+     "test_s": 35.9,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_scales.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 177.8,
+   "at": "2026-12-20T09:27:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/9049ddd2e767": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "9049ddd2e7676660b61fc19b88e773230f52f521",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 224.3,
+    "universe": 2276,
+    "S": {
+     "selected": 1865,
+     "files": 16,
+     "time_share": 0.9027,
+     "test_s": 211.64,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1890,
+     "files": 17,
+     "time_share": 0.9109,
+     "test_s": 213.56,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 172.1,
+    "did_not_run": null,
+    "universe": 2276,
+    "S": {
+     "selected": 1865,
+     "files": 16,
+     "time_share": 0.9027,
+     "test_s": 211.64,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_counting.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 1890,
+     "files": 17,
+     "time_share": 0.9109,
+     "test_s": 213.56,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 176.2,
+   "at": "2026-12-20T09:30:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/3d3d715989d1": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "3d3d715989d1a9cecc2b08fb23c695b6bb686754",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 349.5,
+    "universe": 2288,
+    "S": {
+     "selected": 1829,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [
+      "tests/test_decorators.py"
+     ],
+     "missed_visible": [
+      "tests/test_decorators.py"
+     ]
+    },
+    "F": {
+     "selected": 1830,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 179.1,
+    "did_not_run": null,
+    "universe": 2288,
+    "S": {
+     "selected": 1829,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [
+      "tests/test_decorators.py"
+     ],
+     "missed_visible": [
+      "tests/test_decorators.py"
+     ],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_palettes.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 1830,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_palettes.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 183.4,
+   "at": "2026-12-20T09:33:12Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/20db4d4e14f9": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "20db4d4e14f962267dd1aab3f364cbf70b20d0c1",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 325.6,
+    "universe": 2284,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 29,
+     "files": 1,
+     "time_share": 0.0034,
+     "test_s": 1.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 196.4,
+    "did_not_run": null,
+    "universe": 2284,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 29,
+     "files": 1,
+     "time_share": 0.0034,
+     "test_s": 1.08,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_marks/test_line.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 199.2,
+   "at": "2026-12-20T09:36:31Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/07711372d1b7": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "07711372d1b7bdd2dd30a1546bbcd1de55232165",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 334.0,
+    "universe": 2284,
+    "S": {
+     "selected": 78,
+     "files": 1,
+     "time_share": 0.1319,
+     "test_s": 34.04,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 78,
+     "files": 1,
+     "time_share": 0.1319,
+     "test_s": 34.04,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 199.2,
+    "did_not_run": null,
+    "universe": 2284,
+    "S": {
+     "selected": 78,
+     "files": 1,
+     "time_share": 0.1319,
+     "test_s": 34.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 78,
+     "files": 1,
+     "time_share": 0.1319,
+     "test_s": 34.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 204.0,
+   "at": "2026-12-20T09:39:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/ce02525ef40f": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "ce02525ef40f8291165d705343c7cda87981484a",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 292.5,
+    "universe": 2285,
+    "S": {
+     "selected": 1213,
+     "files": 5,
+     "time_share": 0.7912,
+     "test_s": 230.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1213,
+     "files": 5,
+     "time_share": 0.7912,
+     "test_s": 230.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 198.2,
+    "did_not_run": null,
+    "universe": 2285,
+    "S": {
+     "selected": 1213,
+     "files": 5,
+     "time_share": 0.7912,
+     "test_s": 230.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1213,
+     "files": 5,
+     "time_share": 0.7912,
+     "test_s": 230.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 202.5,
+   "at": "2026-12-20T09:43:18Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/01fddcfa8724": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "01fddcfa8724ff0e9aea475d9370051a0f5ef73c",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 290.1,
+    "universe": 2286,
+    "S": {
+     "selected": 179,
+     "files": 2,
+     "time_share": 0.2244,
+     "test_s": 62.54,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 179,
+     "files": 2,
+     "time_share": 0.2244,
+     "test_s": 62.54,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 194.9,
+    "did_not_run": null,
+    "universe": 2286,
+    "S": {
+     "selected": 179,
+     "files": 2,
+     "time_share": 0.2244,
+     "test_s": 62.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_regression.py"
+     ]
+    },
+    "F": {
+     "selected": 179,
+     "files": 2,
+     "time_share": 0.2244,
+     "test_s": 62.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_regression.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 199.5,
+   "at": "2026-12-20T09:46:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/0a64c1aec2ec": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "0a64c1aec2ecabe8d7f9b3c616f4f793b0b74f94",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 274.2,
+    "universe": 2286,
+    "S": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0675,
+     "test_s": 19.81,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0675,
+     "test_s": 19.81,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 188.2,
+    "did_not_run": null,
+    "universe": 2286,
+    "S": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0675,
+     "test_s": 19.81,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0675,
+     "test_s": 19.81,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 192.7,
+   "at": "2026-12-20T09:49:50Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/082486d8505c": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "082486d8505cee37416a855da65ff6349c7259e2",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 340.7,
+    "universe": 2287,
+    "S": {
+     "selected": 268,
+     "files": 6,
+     "time_share": 0.0451,
+     "test_s": 12.42,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 268,
+     "files": 6,
+     "time_share": 0.0451,
+     "test_s": 12.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 200.2,
+    "did_not_run": null,
+    "universe": 2287,
+    "S": {
+     "selected": 268,
+     "files": 6,
+     "time_share": 0.0451,
+     "test_s": 12.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 268,
+     "files": 6,
+     "time_share": 0.0451,
+     "test_s": 12.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 205.6,
+   "at": "2026-12-20T09:53:16Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/74a83017fd41": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "74a83017fd4114c78854b492f8f1d252083f3146",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 277.7,
+    "universe": 2290,
+    "S": {
+     "selected": 271,
+     "files": 6,
+     "time_share": 0.0384,
+     "test_s": 9.37,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 271,
+     "files": 6,
+     "time_share": 0.0384,
+     "test_s": 9.37,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 198.9,
+    "did_not_run": null,
+    "universe": 2290,
+    "S": {
+     "selected": 271,
+     "files": 6,
+     "time_share": 0.0384,
+     "test_s": 9.37,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 271,
+     "files": 6,
+     "time_share": 0.0384,
+     "test_s": 9.37,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 203.6,
+   "at": "2026-12-20T09:56:39Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/ff446eef75f8": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "ff446eef75f87253c1e53f0e06f5307d2644ca00",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 333.8,
+    "universe": 2291,
+    "S": {
+     "selected": 272,
+     "files": 6,
+     "time_share": 0.0559,
+     "test_s": 14.94,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 272,
+     "files": 6,
+     "time_share": 0.0559,
+     "test_s": 14.94,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 204.2,
+    "did_not_run": null,
+    "universe": 2291,
+    "S": {
+     "selected": 272,
+     "files": 6,
+     "time_share": 0.0559,
+     "test_s": 14.94,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 272,
+     "files": 6,
+     "time_share": 0.0559,
+     "test_s": 14.94,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 209.6,
+   "at": "2026-12-20T10:00:09Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/e71d95b661a0": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "e71d95b661a069e85473ad347773d35317611486",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 304.1,
+    "universe": 2291,
+    "S": {
+     "selected": 592,
+     "files": 1,
+     "time_share": 0.2829,
+     "test_s": 76.97,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 592,
+     "files": 1,
+     "time_share": 0.2829,
+     "test_s": 76.97,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 202.4,
+    "did_not_run": null,
+    "universe": 2291,
+    "S": {
+     "selected": 592,
+     "files": 1,
+     "time_share": 0.2829,
+     "test_s": 76.97,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 592,
+     "files": 1,
+     "time_share": 0.2829,
+     "test_s": 76.97,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 208.2,
+   "at": "2026-12-20T10:03:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/fbc44d57b34d": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "fbc44d57b34dadbea765da3ae3d52cf4fa6effbf",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 272.5,
+    "universe": 2294,
+    "S": {
+     "selected": 845,
+     "files": 4,
+     "time_share": 0.6545,
+     "test_s": 179.81,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 845,
+     "files": 4,
+     "time_share": 0.6545,
+     "test_s": 179.81,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 199.7,
+    "did_not_run": null,
+    "universe": 2294,
+    "S": {
+     "selected": 845,
+     "files": 4,
+     "time_share": 0.6545,
+     "test_s": 179.81,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 845,
+     "files": 4,
+     "time_share": 0.6545,
+     "test_s": 179.81,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 206.0,
+   "at": "2026-12-20T10:07:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/1f7882018229": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "1f788201822941a3aca7fedf0bcd49d16ebc313b",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 294.2,
+    "universe": 2344,
+    "S": {
+     "selected": 287,
+     "files": 3,
+     "time_share": 0.3926,
+     "test_s": 106.65,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 287,
+     "files": 3,
+     "time_share": 0.3926,
+     "test_s": 106.65,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 203.3,
+    "did_not_run": null,
+    "universe": 2344,
+    "S": {
+     "selected": 287,
+     "files": 3,
+     "time_share": 0.3926,
+     "test_s": 106.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 287,
+     "files": 3,
+     "time_share": 0.3926,
+     "test_s": 106.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 207.7,
+   "at": "2026-12-20T10:10:31Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/c01e103d79de": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "c01e103d79de4f46313abc70df08c8c2ad54bf33",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 279.9,
+    "universe": 2345,
+    "S": {
+     "selected": 1345,
+     "files": 7,
+     "time_share": 0.8658,
+     "test_s": 212.56,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1345,
+     "files": 7,
+     "time_share": 0.8658,
+     "test_s": 212.56,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 205.2,
+    "did_not_run": null,
+    "universe": 2345,
+    "S": {
+     "selected": 1345,
+     "files": 7,
+     "time_share": 0.8658,
+     "test_s": 212.56,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_counting.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 1345,
+     "files": 7,
+     "time_share": 0.8658,
+     "test_s": 212.56,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_counting.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 210.3,
+   "at": "2026-12-20T10:14:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/65d8692070aa": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "65d8692070aa79fca8c29cc715e4ada1a8e8298d",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 293.2,
+    "universe": 2346,
+    "S": {
+     "selected": 408,
+     "files": 3,
+     "time_share": 0.3461,
+     "test_s": 93.64,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 408,
+     "files": 3,
+     "time_share": 0.3461,
+     "test_s": 93.64,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 215.9,
+    "did_not_run": null,
+    "universe": 2346,
+    "S": {
+     "selected": 408,
+     "files": 3,
+     "time_share": 0.3461,
+     "test_s": 93.64,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_counting.py",
+      "tests/test_axisgrid.py",
+      "tests/test_distributions.py"
+     ]
+    },
+    "F": {
+     "selected": 408,
+     "files": 3,
+     "time_share": 0.3461,
+     "test_s": 93.64,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_counting.py",
+      "tests/test_axisgrid.py",
+      "tests/test_distributions.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 220.8,
+   "at": "2026-12-20T10:17:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/cbac948ef6ee": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "cbac948ef6eed8a86b42e59b18ae5e1f6bd37d77",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 272.4,
+    "universe": 2346,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 199.6,
+    "did_not_run": null,
+    "universe": 2346,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 202.1,
+   "at": "2026-12-20T10:21:04Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/9af5cfe3cf4b": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "9af5cfe3cf4bf936aaadfaf42732e78562a04173",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 267.8,
+    "universe": 2346,
+    "S": {
+     "selected": 731,
+     "files": 2,
+     "time_share": 0.4297,
+     "test_s": 109.35,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 731,
+     "files": 2,
+     "time_share": 0.4297,
+     "test_s": 109.35,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 192.0,
+    "did_not_run": null,
+    "universe": 2346,
+    "S": {
+     "selected": 731,
+     "files": 2,
+     "time_share": 0.4297,
+     "test_s": 109.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 731,
+     "files": 2,
+     "time_share": 0.4297,
+     "test_s": 109.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 194.9,
+   "at": "2026-12-20T10:24:19Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/c8459c28da68": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "c8459c28da688d1817aaec8acdb564c7acd42a90",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 297.0,
+    "universe": 2346,
+    "S": {
+     "selected": 608,
+     "files": 1,
+     "time_share": 0.2516,
+     "test_s": 62.75,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 608,
+     "files": 1,
+     "time_share": 0.2516,
+     "test_s": 62.75,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 177.8,
+    "did_not_run": null,
+    "universe": 2346,
+    "S": {
+     "selected": 608,
+     "files": 1,
+     "time_share": 0.2516,
+     "test_s": 62.75,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 608,
+     "files": 1,
+     "time_share": 0.2516,
+     "test_s": 62.75,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 182.7,
+   "at": "2026-12-20T10:27:22Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/92c22bc69955": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "92c22bc69955536947a0f538ae9fb7360223db1c",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 265.9,
+    "universe": 2347,
+    "S": {
+     "selected": 732,
+     "files": 2,
+     "time_share": 0.4549,
+     "test_s": 113.38,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 732,
+     "files": 2,
+     "time_share": 0.4549,
+     "test_s": 113.38,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.4,
+    "did_not_run": null,
+    "universe": 2347,
+    "S": {
+     "selected": 732,
+     "files": 2,
+     "time_share": 0.4549,
+     "test_s": 113.38,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 732,
+     "files": 2,
+     "time_share": 0.4549,
+     "test_s": 113.38,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 179.1,
+   "at": "2026-12-20T10:30:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/6b9e2fb93ba3": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "6b9e2fb93ba3aa73e65a34c684c7cecd8382c749",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 276.4,
+    "universe": 2350,
+    "S": {
+     "selected": 991,
+     "files": 3,
+     "time_share": 0.6285,
+     "test_s": 177.65,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 991,
+     "files": 3,
+     "time_share": 0.6285,
+     "test_s": 177.65,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 175.3,
+    "did_not_run": null,
+    "universe": 2350,
+    "S": {
+     "selected": 991,
+     "files": 3,
+     "time_share": 0.6285,
+     "test_s": 177.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py"
+     ]
+    },
+    "F": {
+     "selected": 991,
+     "files": 3,
+     "time_share": 0.6285,
+     "test_s": 177.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 180.1,
+   "at": "2026-12-20T10:33:21Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/d657c54add9e": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "d657c54add9ebd45018fbe9a17a5eafa4bf1d1b0",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 287.5,
+    "universe": 2350,
+    "S": {
+     "selected": 1336,
+     "files": 12,
+     "time_share": 0.6514,
+     "test_s": 161.91,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1336,
+     "files": 12,
+     "time_share": 0.6514,
+     "test_s": 161.91,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.7,
+    "did_not_run": null,
+    "universe": 2350,
+    "S": {
+     "selected": 1336,
+     "files": 12,
+     "time_share": 0.6514,
+     "test_s": 161.91,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py"
+     ]
+    },
+    "F": {
+     "selected": 1336,
+     "files": 12,
+     "time_share": 0.6514,
+     "test_s": 161.91,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 179.1,
+   "at": "2026-12-20T10:36:20Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/782b71ee81ba": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "782b71ee81bae4c40f861d89f3ecc00d2c1c9543",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 270.1,
+    "universe": 2350,
+    "S": {
+     "selected": 468,
+     "files": 10,
+     "time_share": 0.2224,
+     "test_s": 52.65,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 468,
+     "files": 10,
+     "time_share": 0.2224,
+     "test_s": 52.65,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 175.3,
+    "did_not_run": null,
+    "universe": 2350,
+    "S": {
+     "selected": 468,
+     "files": 10,
+     "time_share": 0.2224,
+     "test_s": 52.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py"
+     ]
+    },
+    "F": {
+     "selected": 468,
+     "files": 10,
+     "time_share": 0.2224,
+     "test_s": 52.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 178.4,
+   "at": "2026-12-20T10:39:18Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/4888797c7aa9": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "4888797c7aa9e77915474d72bfbbe1dcfe196d45",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 267.4,
+    "universe": 2350,
+    "S": {
+     "selected": 612,
+     "files": 1,
+     "time_share": 0.2456,
+     "test_s": 60.48,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 612,
+     "files": 1,
+     "time_share": 0.2456,
+     "test_s": 60.48,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.3,
+    "did_not_run": null,
+    "universe": 2350,
+    "S": {
+     "selected": 612,
+     "files": 1,
+     "time_share": 0.2456,
+     "test_s": 60.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 612,
+     "files": 1,
+     "time_share": 0.2456,
+     "test_s": 60.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 179.2,
+   "at": "2026-12-20T10:42:18Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/d00a27df7501": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "d00a27df750130e28e4801caaedc782433863a37",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 324.5,
+    "universe": 2352,
+    "S": {
+     "selected": 2148,
+     "files": 26,
+     "time_share": 0.9592,
+     "test_s": 247.34,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2237,
+     "files": 27,
+     "time_share": 0.9885,
+     "test_s": 254.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.1,
+    "did_not_run": null,
+    "universe": 2352,
+    "S": {
+     "selected": 2148,
+     "files": 26,
+     "time_share": 0.9592,
+     "test_s": 247.34,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 2237,
+     "files": 27,
+     "time_share": 0.9885,
+     "test_s": 254.89,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 182.4,
+   "at": "2026-12-20T10:45:20Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/a8b6cac4c829": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "a8b6cac4c8293b10cd21586387832aa5cb5c3035",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 274.1,
+    "universe": 2352,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 172.0,
+    "did_not_run": null,
+    "universe": 2352,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 174.4,
+   "at": "2026-12-20T10:48:14Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/877ca7c0d516": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "877ca7c0d516bafa51118aceee01b8a7a251deb1",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 293.7,
+    "universe": 2366,
+    "S": {
+     "selected": 1556,
+     "files": 11,
+     "time_share": 0.7993,
+     "test_s": 226.69,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1581,
+     "files": 12,
+     "time_share": 0.8051,
+     "test_s": 228.32,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 175.1,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 1556,
+     "files": 11,
+     "time_share": 0.7993,
+     "test_s": 226.69,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1581,
+     "files": 12,
+     "time_share": 0.8051,
+     "test_s": 228.32,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_density.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 178.8,
+   "at": "2026-12-20T10:51:13Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/acbb9cf8d447": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "acbb9cf8d447266021d873e06b6c119dae966a9b",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 262.3,
+    "universe": 2352,
+    "S": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.2421,
+     "test_s": 66.3,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 662,
+     "files": 2,
+     "time_share": 0.3101,
+     "test_s": 84.92,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 182.6,
+    "did_not_run": null,
+    "universe": 2352,
+    "S": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.2421,
+     "test_s": 66.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 662,
+     "files": 2,
+     "time_share": 0.3101,
+     "test_s": 84.92,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 188.8,
+   "at": "2026-12-20T10:54:22Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/2a469a2f5f3b": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "2a469a2f5f3b7884536a7acca4c02a61e28628c3",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 285.1,
+    "universe": 2352,
+    "S": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.3065,
+     "test_s": 73.87,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.3065,
+     "test_s": 73.87,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 201.4,
+    "did_not_run": null,
+    "universe": 2352,
+    "S": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.3065,
+     "test_s": 73.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 614,
+     "files": 1,
+     "time_share": 0.3065,
+     "test_s": 73.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 206.5,
+   "at": "2026-12-20T10:57:49Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/ea51c41b51e3": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "ea51c41b51e3cd7da2d431688fce36f329c5b84d",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 276.8,
+    "universe": 2353,
+    "S": {
+     "selected": 2034,
+     "files": 23,
+     "time_share": 0.93,
+     "test_s": 216.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2034,
+     "files": 23,
+     "time_share": 0.93,
+     "test_s": 216.96,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 216.8,
+    "did_not_run": null,
+    "universe": 2353,
+    "S": {
+     "selected": 2034,
+     "files": 23,
+     "time_share": 0.93,
+     "test_s": 216.96,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 2034,
+     "files": 23,
+     "time_share": 0.93,
+     "test_s": 216.96,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 222.1,
+   "at": "2026-12-20T11:01:31Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/aa3da42a006e": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "aa3da42a006e11a858ffc841a02b183b588730dc",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 252.8,
+    "universe": 2353,
+    "S": {
+     "selected": 615,
+     "files": 1,
+     "time_share": 0.247,
+     "test_s": 63.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 615,
+     "files": 1,
+     "time_share": 0.247,
+     "test_s": 63.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 199.6,
+    "did_not_run": null,
+    "universe": 2353,
+    "S": {
+     "selected": 615,
+     "files": 1,
+     "time_share": 0.247,
+     "test_s": 63.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 615,
+     "files": 1,
+     "time_share": 0.247,
+     "test_s": 63.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 209.8,
+   "at": "2026-12-20T11:05:01Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/9a2196d42a53": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "9a2196d42a53272e135809f1b042130d0875739a",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 261.5,
+    "universe": 2353,
+    "S": {
+     "selected": 1276,
+     "files": 5,
+     "time_share": 0.7606,
+     "test_s": 205.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1276,
+     "files": 5,
+     "time_share": 0.7606,
+     "test_s": 205.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 196.3,
+    "did_not_run": null,
+    "universe": 2353,
+    "S": {
+     "selected": 1276,
+     "files": 5,
+     "time_share": 0.7606,
+     "test_s": 205.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1276,
+     "files": 5,
+     "time_share": 0.7606,
+     "test_s": 205.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 202.9,
+   "at": "2026-12-20T11:08:23Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/7e3da70b6b33": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "7e3da70b6b332673aa5f74cc8e03658d0ff990b0",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 268.6,
+    "universe": 2353,
+    "S": {
+     "selected": 411,
+     "files": 8,
+     "time_share": 0.0391,
+     "test_s": 10.27,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 626,
+     "files": 10,
+     "time_share": 0.0586,
+     "test_s": 15.4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 190.5,
+    "did_not_run": null,
+    "universe": 2353,
+    "S": {
+     "selected": 411,
+     "files": 8,
+     "time_share": 0.0391,
+     "test_s": 10.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 626,
+     "files": 10,
+     "time_share": 0.0586,
+     "test_s": 15.4,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_regression.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 198.2,
+   "at": "2026-12-20T11:11:42Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/2bb945c01ad0": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "2bb945c01ad0c18f4c9faa516f0a75e7b89043ec",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 285.9,
+    "universe": 2353,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0006,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 77,
+     "files": 2,
+     "time_share": 0.0236,
+     "test_s": 5.87,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 190.8,
+    "did_not_run": null,
+    "universe": 2353,
+    "S": {
+     "selected": 9,
+     "files": 1,
+     "time_share": 0.0006,
+     "test_s": 0.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py"
+     ]
+    },
+    "F": {
+     "selected": 77,
+     "files": 2,
+     "time_share": 0.0236,
+     "test_s": 5.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py",
+      "tests/test_statistics.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 194.0,
+   "at": "2026-12-20T11:14:56Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/03d703b80f0f": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "03d703b80f0fcc20a037d476af0d1fb25b5f3870",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 290.7,
+    "universe": 2358,
+    "S": {
+     "selected": 865,
+     "files": 4,
+     "time_share": 0.5881,
+     "test_s": 164.42,
+     "missed": [
+      "tests/test_statistics.py"
+     ],
+     "missed_visible": [
+      "tests/test_statistics.py"
+     ]
+    },
+    "F": {
+     "selected": 937,
+     "files": 5,
+     "time_share": 0.6097,
+     "test_s": 170.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 325.7,
+    "did_not_run": null,
+    "universe": 2358,
+    "S": {
+     "selected": 865,
+     "files": 4,
+     "time_share": 0.5881,
+     "test_s": 164.42,
+     "missed": [
+      "tests/test_statistics.py"
+     ],
+     "missed_visible": [
+      "tests/test_statistics.py"
+     ],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 937,
+     "files": 5,
+     "time_share": 0.6097,
+     "test_s": 170.45,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 338.0,
+   "at": "2026-12-20T11:20:34Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/056413d7393e": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "056413d7393e3daec597d430c076e45938d53376",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 286.6,
+    "universe": 2363,
+    "S": {
+     "selected": 308,
+     "files": 7,
+     "time_share": 0.0396,
+     "test_s": 9.88,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 308,
+     "files": 7,
+     "time_share": 0.0396,
+     "test_s": 9.88,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 203.4,
+    "did_not_run": null,
+    "universe": 2363,
+    "S": {
+     "selected": 308,
+     "files": 7,
+     "time_share": 0.0396,
+     "test_s": 9.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 308,
+     "files": 7,
+     "time_share": 0.0396,
+     "test_s": 9.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 208.8,
+   "at": "2026-12-20T11:24:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/cfa74b4c1ab0": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "cfa74b4c1ab0e17b074c21604073d3152a4a0018",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 291.3,
+    "universe": 2366,
+    "S": {
+     "selected": 435,
+     "files": 3,
+     "time_share": 0.381,
+     "test_s": 103.26,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 435,
+     "files": 3,
+     "time_share": 0.381,
+     "test_s": 103.26,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 192.7,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 435,
+     "files": 3,
+     "time_share": 0.381,
+     "test_s": 103.26,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py"
+     ]
+    },
+    "F": {
+     "selected": 435,
+     "files": 3,
+     "time_share": 0.381,
+     "test_s": 103.26,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 205.8,
+   "at": "2026-12-20T11:27:28Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/2c115ed7626a": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "2c115ed7626a236c772ee8a4eacdfa300c570e68",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 261.2,
+    "universe": 2367,
+    "S": {
+     "selected": 618,
+     "files": 1,
+     "time_share": 0.2964,
+     "test_s": 75.24,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 618,
+     "files": 1,
+     "time_share": 0.2964,
+     "test_s": 75.24,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 199.1,
+    "did_not_run": null,
+    "universe": 2367,
+    "S": {
+     "selected": 618,
+     "files": 1,
+     "time_share": 0.2964,
+     "test_s": 75.24,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 618,
+     "files": 1,
+     "time_share": 0.2964,
+     "test_s": 75.24,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 207.0,
+   "at": "2026-12-20T11:30:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/45a098fd254b": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "45a098fd254b6b7385e708b29a556017808ecd40",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 292.7,
+    "universe": 2368,
+    "S": {
+     "selected": 275,
+     "files": 6,
+     "time_share": 0.0392,
+     "test_s": 10.7,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 275,
+     "files": 6,
+     "time_share": 0.0392,
+     "test_s": 10.7,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 175.2,
+    "did_not_run": null,
+    "universe": 2368,
+    "S": {
+     "selected": 275,
+     "files": 6,
+     "time_share": 0.0392,
+     "test_s": 10.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "F": {
+     "selected": 275,
+     "files": 6,
+     "time_share": 0.0392,
+     "test_s": 10.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 179.8,
+   "at": "2026-12-20T11:33:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/785708f4a4b5": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "785708f4a4b5a4497958fa611df78da96b311879",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 280.1,
+    "universe": 2366,
+    "S": {
+     "selected": 1790,
+     "files": 15,
+     "time_share": 0.9107,
+     "test_s": 238.29,
+     "missed": [
+      "tests/_core/test_properties.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_properties.py"
+     ]
+    },
+    "F": {
+     "selected": 2038,
+     "files": 17,
+     "time_share": 0.9389,
+     "test_s": 245.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 180.7,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 1790,
+     "files": 15,
+     "time_share": 0.9107,
+     "test_s": 238.29,
+     "missed": [
+      "tests/_core/test_properties.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_properties.py"
+     ],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 2038,
+     "files": 17,
+     "time_share": 0.9389,
+     "test_s": 245.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 188.2,
+   "at": "2026-12-20T11:37:03Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/7aed2a044ce2": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "7aed2a044ce2754a53729251184d65b723ada892",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 276.9,
+    "universe": 2366,
+    "S": {
+     "selected": 1556,
+     "files": 11,
+     "time_share": 0.8384,
+     "test_s": 212.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1581,
+     "files": 12,
+     "time_share": 0.8445,
+     "test_s": 213.72,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 197.5,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 1556,
+     "files": 11,
+     "time_share": 0.8384,
+     "test_s": 212.17,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "F": {
+     "selected": 1581,
+     "files": 12,
+     "time_share": 0.8445,
+     "test_s": 213.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_density.py",
+      "tests/test_axisgrid.py",
+      "tests/test_base.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 201.8,
+   "at": "2026-12-20T11:40:25Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/d767578eceaf": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "d767578eceafe5feb84817fcdc56296bf2731a6d",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 276.3,
+    "universe": 2366,
+    "S": {
+     "selected": 229,
+     "files": 2,
+     "time_share": 0.0373,
+     "test_s": 9.84,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 486,
+     "files": 3,
+     "time_share": 0.1779,
+     "test_s": 46.9,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 186.7,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 229,
+     "files": 2,
+     "time_share": 0.0373,
+     "test_s": 9.84,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py"
+     ]
+    },
+    "F": {
+     "selected": 486,
+     "files": 3,
+     "time_share": 0.1779,
+     "test_s": 46.9,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_line.py",
+      "tests/test_distributions.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 191.7,
+   "at": "2026-12-20T11:43:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/f0b48e891a1b": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "f0b48e891a1bb573b7a46cfc9936dcd35d7d4f24",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 252.3,
+    "universe": 2367,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 189.5,
+    "did_not_run": null,
+    "universe": 2367,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 197.6,
+   "at": "2026-12-20T11:46:55Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/385e54676ca1": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "385e54676ca16d0132434bc9df6bc41ea8b2a0d4",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 255.7,
+    "universe": 2367,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 200,
+     "files": 1,
+     "time_share": 0.0348,
+     "test_s": 9.99,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 218.8,
+    "did_not_run": null,
+    "universe": 2367,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 200,
+     "files": 1,
+     "time_share": 0.0348,
+     "test_s": 9.99,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 220.9,
+   "at": "2026-12-20T11:50:36Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/5023f2ee885a": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "5023f2ee885a45200f5b63156a158ddf7272c29e",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 253.1,
+    "universe": 2369,
+    "S": {
+     "selected": 619,
+     "files": 1,
+     "time_share": 0.3089,
+     "test_s": 83.26,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 784,
+     "files": 2,
+     "time_share": 0.3242,
+     "test_s": 87.41,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 175.4,
+    "did_not_run": null,
+    "universe": 2369,
+    "S": {
+     "selected": 619,
+     "files": 1,
+     "time_share": 0.3089,
+     "test_s": 83.26,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_categorical.py"
+     ]
+    },
+    "F": {
+     "selected": 784,
+     "files": 2,
+     "time_share": 0.3242,
+     "test_s": 87.41,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_base.py",
+      "tests/test_categorical.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 181.7,
+   "at": "2026-12-20T11:53:37Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1/seaborn/eb0b5cc1c331": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "eb0b5cc1c331d8ef7358caeb5c85df2781f69bb1",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "30"
+   },
+   "before": {
+    "init_s": 214.5,
+    "universe": 2369,
+    "S": {
+     "selected": 89,
+     "files": 1,
+     "time_share": 0.0249,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 89,
+     "files": 1,
+     "time_share": 0.0249,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 169.3,
+    "did_not_run": null,
+    "universe": 2369,
+    "S": {
+     "selected": 89,
+     "files": 1,
+     "time_share": 0.0249,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_matrix.py"
+     ]
+    },
+    "F": {
+     "selected": 89,
+     "files": 1,
+     "time_share": 0.0249,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_matrix.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 173.2,
+   "at": "2026-12-20T11:56:31Z",
+   "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
   }
  }
 }
