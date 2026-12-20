@@ -1,0 +1,12 @@
+{
+ "key": "trace-b1-sqlalchemy-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T19:44:50Z",
+ "end": "2026-12-20T20:34:38Z",
+ "hours": 0.83,
+ "peak_gib": 11.97,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b1-sqlalchemy-c2 TRACE10_IDS=092caa5d1b80,1a0083657400,35d6f4a44537,3c689822e227,6721d16d5ff2,6e52e0f409f7,749086adb0cc,890d62f4337f,91c835abb27b,a4ceb755ab60,ad395ad4998d,b82b06649735,beed51293294,cab7d900f624,d1e074bd960d,f1693787ade6,f981f2edcc29, TRACE10_TREE=tr10c2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b1-sqlalchemy-c2 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b1 sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
