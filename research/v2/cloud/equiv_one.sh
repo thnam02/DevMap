@@ -10,6 +10,10 @@ if [ $b = heldout ] && ! $PY cloud/netns_probe.py > $L/netns_probe-$b-$p.log 2>&
   echo "netns" > $L/equiv-$b-$p.exit; exit 1
 fi
 bash $V/cloud/slot.sh 8 1 equiv equiv-$b-$p; trap "rm -f /tmp/cloudjobs/equiv-$b-$p" EXIT
-$PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
+# (2026-12-20) B1 xarray runs with B1_BIND_CORE on the PC (each worker and its pytest on one CPU); unbound, its suite
+# crashed in libhdf5 (SIGSEGV, 0 outcomes) on the cloud. EQUIV_CPU=N runs the check on CPU N, as the PC's B1 run does.
+if [ -n "${EQUIV_CPU:-}" ]; then taskset -c $EQUIV_CPU $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
+else $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
+fi
 r=$!
 wait $r; echo $? > $L/equiv-$b-$p.exit
