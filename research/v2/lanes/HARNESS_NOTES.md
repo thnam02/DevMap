@@ -1113,3 +1113,14 @@ try 2 (trackf-20261219T113251) with the fix, which settled and is measuring. das
   quiet re-recording block (lanes/trackf_rerec.sh) from ever finding no other unit. It was before a case, not in one;
   its loop was paused first (SIGSTOP) and is continued after the block; records are per pair, so the loop's next pass
   does the case.
+
+- 2026-12-20T09:24Z (user, 2026-12-20): datasette's temporary folder is B1's tmpfs one, `TMPDIR=/dev/shm/proviso-tmp-datasette`, for
+  every tool on datasette (also recorded in results/TOOL_ADJUSTMENTS.md). Every B1-side job set it (b1run.sh,
+  lane251.sh, e2e_main.sh, miss_causes_run.sh); Track F did not (trackf_block.sh passes only HOME and PATH), so its
+  datasette recordings wrote SQLite fixture databases to /tmp on the virtual disk: ValueRTS 1,431 s, repeated at
+  1,432 s on 12-20 (per-file sum 5,270 s; test_permissions.py 1,037 s against 17-42 s with tmpfs). trackf.py 5711929c
+  sets it in setup() for datasette, so every step and child inherits it, and rows name it (tmpdir). The suite, the
+  ValueRTS recording and the testmon recording are timed again in one quiet block (trackf_rerec.sh, reason given in
+  the rows); the earlier rows stay. Track F's datasette selection rows ran no tests (selection only; testmon's
+  selection is `pytest --co`, collection only, and datasette's conftest writes nothing at collection), so none is redone.
+  No other project had a temporary-folder or similar test-environment setting in B1 that Track F lacks.
