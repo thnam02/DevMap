@@ -27,6 +27,8 @@ def cloud_rows():
         if job.startswith("identity-"):
             continue
         bench = os.path.basename(f)[5:-6]
+        if "." in bench:   # a file kept aside (rows-b1b.stored-missing-1.jsonl): never read
+            continue
         for line in open(f):
             if line.strip():
                 r = json.loads(line)
