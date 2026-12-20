@@ -26,6 +26,9 @@ while true; do
     for f in /tmp/cloudjobs/*; do [ -e "$f" ] || continue; read c r t < $f; [ -n "$t" ] && [ $(( now - t )) -lt 120 ] && fresh=$(( fresh + c )); done
     room=0; [ $(( used + cpus )) -le 16 ] && room=1
     { [ "$kind" = trace ] || [ "$kind" = equiv ]; } && [ $(( load + fresh + cpus )) -le 16 ] && room=1
+    # (2026-12-20 night watch) declared CPUs over-count (a check declares 4, uses ~1 most of the time): other kinds
+    # (NameRTS) may also start by load, with 2 CPUs kept free for the trace and the checks
+    [ "$kind" != trace ] && [ "$kind" != equiv ] && [ $(( load + fresh + cpus )) -le 14 ] && room=1
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
