@@ -9,6 +9,8 @@ PY=$HOME/proviso-work/venv-v26/bin/python; NW="bash $V/lanes/nw_note.sh"
 export PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
 say() { echo "$(date -u +%FT%TZ) statedeps_loop: $*" >> $L; }
 quiet() {
+  # (2026-12-20 17:35Z) a Track F lane that is pausing loops before its block (the lock not yet taken) counts too
+  pgrep -f 'lanes/trackf_(rerec|block|gate2|gate3)\.sh' >/dev/null && return 1
   systemctl --user list-units --type=service --state=active,activating --no-legend 'trackf-*' 'trackfchk-*' 'trpc-*' | grep -q . && return 1
   ( flock -n 9 ) 9>>$OV/main_rerun.lock || return 1
   return 0
