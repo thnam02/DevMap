@@ -3,7 +3,7 @@
  "project": "datasette",
  "machine": "cloud",
  "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
- "python": "/home/thnam/proviso-work/venv/bin/python",
+ "python": "/home/thnam/proviso-work/venv-pcpy-datasette/bin/python",
  "offline_namespace": false,
  "tmpdir": "/dev/shm/proviso-tmp-datasette",
  "pairs": [
@@ -13,20 +13,14 @@
    "tests_pc": 2798,
    "tests_cloud": 2798,
    "failing_pc": 2,
-   "failing_cloud": 1,
+   "failing_cloud": 2,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
    "only_pc_n": 0,
-   "pass_fail_differs": [
-    [
-     "tests/test_allowed_many.py::test_allowed_many_more_than_sqlite_compound_select_limit",
-     false,
-     true
-    ]
-   ],
-   "pass_fail_differs_n": 1,
-   "cloud_suite_s": 250.6,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 224.3,
    "note": "time not for any timing table (machine cloud)"
   },
   {
@@ -35,23 +29,17 @@
    "tests_pc": 2547,
    "tests_cloud": 2547,
    "failing_pc": 2,
-   "failing_cloud": 1,
+   "failing_cloud": 2,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
    "only_pc_n": 0,
-   "pass_fail_differs": [
-    [
-     "tests/test_allowed_many.py::test_allowed_many_more_than_sqlite_compound_select_limit",
-     false,
-     true
-    ]
-   ],
-   "pass_fail_differs_n": 1,
-   "cloud_suite_s": 188.3,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 161.4,
    "note": "time not for any timing table (machine cloud)"
   }
  ],
- "at": "2026-12-20T17:17:18Z",
- "equal": false
+ "at": "2026-12-20T17:29:47Z",
+ "equal": true
 }
