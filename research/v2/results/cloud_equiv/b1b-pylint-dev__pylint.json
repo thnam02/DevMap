@@ -10,42 +10,12 @@
    "tests_pc": 1462,
    "tests_cloud": 1462,
    "failing_pc": 134,
-   "failing_cloud": 131,
-   "only_cloud": [
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/import_assign.py]",
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/special_attr_scope_lookup_crash.py]",
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/try_finally_disable_msg_crash]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/absimp/string.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/bad_package-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/classdoc_usage.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/decimal_inference.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/module_global.py-<lambda>]",
-    "tests/test_self.py::TestRunTC::test_stdin[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/mymodule.py-mymodule-/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/mymodule.py]"
-   ],
-   "only_cloud_n": 9,
-   "only_pc": [
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/import_assign.py]",
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/special_attr_scope_lookup_crash.py]",
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/try_finally_disable_msg_crash]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/absimp/string.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/bad_package-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/classdoc_usage.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/decimal_inference.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/regrtest_data/module_global.py-<lambda>]",
-    "tests/test_self.py::TestRunTC::test_stdin[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/mymodule.py-mymodule-/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w2/tests/mymodule.py]"
-   ],
-   "only_pc_n": 9,
+   "failing_cloud": 133,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
    "pass_fail_differs": [
-    [
-     "tests/test_epylint.py::test_epylint_good_command",
-     false,
-     true
-    ],
-    [
-     "tests/test_epylint.py::test_epylint_strange_command",
-     false,
-     true
-    ],
     [
      "tests/test_functional.py::test_functional[await_outside_async]",
      false,
@@ -62,8 +32,8 @@
      true
     ]
    ],
-   "pass_fail_differs_n": 5,
-   "cloud_suite_s": 102.1,
+   "pass_fail_differs_n": 3,
+   "cloud_suite_s": 163.9,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.10/bin/python"
   },
@@ -74,38 +44,18 @@
    "tests_cloud": 1265,
    "failing_pc": 98,
    "failing_cloud": 98,
-   "only_cloud": [
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/import_assign.py]",
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/special_attr_scope_lookup_crash.py]",
-    "tests/test_regr.py::test_crash[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/try_finally_disable_msg_crash]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/absimp/string.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/bad_package-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/classdoc_usage.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/decimal_inference.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/regrtest_data/module_global.py-<lambda>]",
-    "tests/test_self.py::TestRunTC::test_stdin[/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/mymodule.py-mymodule-/home/cloud_valuerts/proviso-work/v2/b1b-pylint-dev__pylint/trees/w9/tests/mymodule.py]"
-   ],
-   "only_cloud_n": 9,
-   "only_pc": [
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/import_assign.py]",
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/special_attr_scope_lookup_crash.py]",
-    "tests/test_regr.py::test_crash[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/try_finally_disable_msg_crash]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/absimp/string.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/bad_package-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/classdoc_usage.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/decimal_inference.py-<lambda>]",
-    "tests/test_regr.py::test_package[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/regrtest_data/module_global.py-<lambda>]",
-    "tests/test_self.py::TestRunTC::test_stdin[/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/mymodule.py-mymodule-/home/thnam/proviso-work/v2/b1b-pylint-dev__pylint/trees/w0/tests/mymodule.py]"
-   ],
-   "only_pc_n": 9,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
    "pass_fail_differs": [],
    "pass_fail_differs_n": 0,
-   "cloud_suite_s": 82.4,
+   "cloud_suite_s": 73.4,
    "note": "time not for any timing table (machine cloud)",
    "python": "/home/thnam/proviso-work/v2/swe/envs/pylint-dev__pylint__2.8/bin/python"
   }
  ],
  "covers": "the SWE environments B1b and B3 use",
- "at": "2026-12-20T11:36:14Z",
+ "at": "2026-12-20T11:45:24Z",
  "equal": false
 }
