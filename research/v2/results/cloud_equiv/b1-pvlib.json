@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "pvlib",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/pvlib/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "parent": "c18c79670528172194608ca60f84e517350fb94e",
+   "tests_pc": 1374,
+   "tests_cloud": 1374,
+   "failing_pc": 5,
+   "failing_cloud": 5,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 104.7,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "parent": "496b5681997792f736a75a62713021e7db62f444",
+   "tests_pc": 1378,
+   "tests_cloud": 1378,
+   "failing_pc": 4,
+   "failing_cloud": 4,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 151.1,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T11:43:04Z",
+ "equal": true
+}
