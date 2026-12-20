@@ -35,3 +35,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T08:19Z user chose: idle miss-causes unit mc-b1b-251 (waiting for the v2.5.1 ablation since 07:22Z, 0.16 s CPU) stopped before its case; its loop paused, continued after the re-recording block
 - 2026-12-20T09:08Z Track F recordings timed again (pvlib v2.5.1+testmon, xarray testmon, datasette v2.5.1): exit 0, discarded False None; recordings.jsonl committed, push exit 0; loops continued, other lanes released
 - 2026-12-20T09:09Z disk: C: 13.0 GB at 09:10Z; NameRTS isolation (seaborn case started 09:09Z, not stopped mid-case) would take C: under 12 GB; main.window set as a disk hold: its next case waits; for the user (nr-logs hold 33 GB in the four largest folders)
+- 2026-12-20T09:24Z datasette re-recording (suite, ValueRTS v2.5.1, testmon) with B1 tmpfs TMPDIR started as one quiet block (user, 2026-12-20); NameRTS isolation stays held (disk hold) until after it
