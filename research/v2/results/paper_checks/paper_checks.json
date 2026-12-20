@@ -1,0 +1,3434 @@
+{
+ "written": "2026-12-20T07:22:26Z",
+ "script": "research/v2/paper_checks.py",
+ "1": {
+  "regen_rows": {
+   "file": "audit/regen_rows.jsonl",
+   "rows": 190,
+   "result": {
+    "agrees": 186,
+    "not regenerable": 3,
+    "DISAGREES": 1
+   },
+   "distinct_targets": 41,
+   "distinct_latest": {
+    "agrees": 40,
+    "not regenerable": 1
+   }
+  },
+  "regen_rescore": {
+   "file": "audit/regen_rescore.jsonl",
+   "rows": 105,
+   "result": {
+    "agrees": 103,
+    "DISAGREES": 2
+   },
+   "distinct_targets": 38,
+   "distinct_latest": {
+    "agrees": 36,
+    "DISAGREES": 2
+   }
+  },
+  "both_files": {
+   "rows": 295,
+   "result": {
+    "agrees": 289,
+    "not regenerable": 3,
+    "DISAGREES": 3
+   }
+  },
+  "distinct_targets": {
+   "targets": 41,
+   "latest_result": {
+    "agrees": 38,
+    "not regenerable": 1,
+    "DISAGREES": 2
+   },
+   "in_both_files": 38,
+   "by_group_tool": {
+    "v2.5.1/proviso": 291,
+    "sample/testmon": 2,
+    "sample/namerts": 2
+   }
+  },
+  "v251_plan": {
+   "file": "audit/regen_v251.json",
+   "entries": 295,
+   "distinct": 137,
+   "with_map": 238,
+   "result": {
+    "agrees": 195,
+    "no result": 98,
+    "DISAGREES": 2
+   },
+   "no_result_examples": [
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "ae7de9738e97",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "432c3b32bb7f",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "c18c79670528",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "56911eea9905",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "cb8be876664c",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "2093264f6f5e",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "7b7e3c7b25c9",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "5be6b7f7a02f",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "d7023536c414",
+     "S",
+     "proviso"
+    ],
+    [
+     "B1 v2.5.1 redo",
+     "pvlib",
+     "ded286719f3e",
+     "S",
+     "proviso"
+    ]
+   ]
+  },
+  "disagreements": [
+   {
+    "file": "rows",
+    "group": "v2.5.1",
+    "bench": "B1b v2.5.1 redo",
+    "project": "pylint-dev__pylint",
+    "id": "pylint-dev__pylint-4175",
+    "scenario": "R",
+    "tool": "proviso",
+    "stored": {
+     "selected": 54,
+     "files": 3,
+     "missed": [],
+     "missed_visible": []
+    },
+    "regenerated": {
+     "selected": 63,
+     "files": 4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   {
+    "file": "rescore",
+    "group": "v2.5.1",
+    "bench": "B1 v2.5.1 redo",
+    "project": "pylint",
+    "id": "38b63ac1d9c1",
+    "scenario": "S",
+    "tool": "proviso",
+    "stored": {
+     "selected": 118,
+     "files": 9,
+     "missed": [],
+     "missed_visible": []
+    },
+    "regenerated": {
+     "selected": 107,
+     "files": 8,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   {
+    "file": "rescore",
+    "group": "v2.5.1",
+    "bench": "B1 v2.5.1 redo",
+    "project": "pylint",
+    "id": "c66868215665",
+    "scenario": "S",
+    "tool": "proviso",
+    "stored": {
+     "selected": 861,
+     "files": 16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "regenerated": {
+     "selected": 850,
+     "files": 14,
+     "missed": [],
+     "missed_visible": []
+    }
+   }
+  ],
+  "not_regenerable": [
+   {
+    "file": "rows",
+    "group": "sample",
+    "bench": "B1b v2.5.1 redo",
+    "project": "pydata__xarray",
+    "id": "pydata__xarray-7105",
+    "scenario": "R",
+    "tool": "testmon",
+    "why": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/regen_run.py\", line 383, in run\n    VO.redo_b1b(tag, ids=[rid], map_from=map_from)\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/valuerts_only.py\", line 588, in redo_b1b\n    _b1b_install_files("
+   },
+   {
+    "file": "rows",
+    "group": "sample",
+    "bench": "B1b v2.5.1 redo",
+    "project": "sphinx-doc__sphinx",
+    "id": "sphinx-doc__sphinx-10353",
+    "scenario": "R",
+    "tool": "namerts",
+    "why": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/regen_run.py\", line 255, in nr\n    return nr0(*a, **k)\n           ^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/pipeline.py\", line 577, in namerts\n    raise RuntimeError(\"NameRTS s"
+   },
+   {
+    "file": "rows",
+    "group": "sample",
+    "bench": "B1b v2.5.1 redo",
+    "project": "pydata__xarray",
+    "id": "pydata__xarray-7105",
+    "scenario": "R",
+    "tool": "testmon",
+    "why": "Traceback (most recent call last):\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/regen_run.py\", line 254, in tm\n    return tm0(*a, **k)\n           ^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/regen-root/research/v2/pipeline.py\", line 533, in testmon_select\n    raise RuntimeError(f\"t"
+   }
+  ]
+ },
+ "1_secs": 0.0,
+ "2": {
+  "cases": [
+   {
+    "id": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": false,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build.py::test_build_all[linkcheck]",
+     "tests/test_build.py::test_build_all[pseudoxml]",
+     "tests/test_build.py::test_build_all[singlehtml]",
+     "tests/test_build.py::test_build_all[text]",
+     "tests/test_build.py::test_build_all[xml]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6",
+    "missed": 21,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[index.html-expect142]",
+     "tests/test_build_html.py::test_html5_output[index.html-expect147]",
+     "tests/test_build_html.py::test_html5_output[index.html-expect148]",
+     "tests/test_environment_toctree.py::test_get_toc_for",
+     "tests/test_environment_toctree.py::test_get_toc_for_only"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[bom.html-expect150]",
+     "tests/test_build_html.py::test_html5_output[index.html-expect138]",
+     "tests/test_build_html.py::test_html5_output[index.html-expect139]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect106]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect107]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
+    "missed": 4,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[index.html-expect142]",
+     "tests/test_build_html.py::test_html5_output[index.html-expect143]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect106]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect107]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "missed": 27,
+    "v26_complete": false,
+    "order_complete": false,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[includes.html-expect12]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect16]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect17]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect18]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect19]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+    "missed": 1,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[includes.html-expect21]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": false,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build.py::test_build_all[linkcheck]",
+     "tests/test_build.py::test_build_all[pseudoxml]",
+     "tests/test_build.py::test_build_all[singlehtml]",
+     "tests/test_build.py::test_build_all[text]",
+     "tests/test_build.py::test_build_all[xml]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+    "missed": 1,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_intl.py::test_text_docfields"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+    "missed": 2,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[autodoc.html-expect26]",
+     "tests/test_build_html.py::test_html5_output[autodoc.html-expect27]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_gettext.py::test_build_single_pot",
+     "tests/test_build_gettext.py::test_msgfmt",
+     "tests/test_build_html.py::test_docutils_output[footnote.html-expect10]",
+     "tests/test_build_html.py::test_docutils_output[footnote.html-expect11]",
+     "tests/test_build_html.py::test_docutils_output[footnote.html-expect12]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-9902::test/20240820_honeycomb",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[genindex.html-expect156]",
+     "tests/test_build_html.py::test_html5_output[genindex.html-expect157]",
+     "tests/test_build_html.py::test_html5_output[genindex.html-expect158]",
+     "tests/test_build_html.py::test_html5_output[genindex.html-expect159]",
+     "tests/test_build_html.py::test_html5_output[genindex.html-expect160]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+    "missed": 27,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[includes.html-expect14]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect15]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect16]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect17]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect18]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+    "missed": 2,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[autodoc.html-expect26]",
+     "tests/test_build_html.py::test_html5_output[autodoc.html-expect27]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
+    "missed": 50,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build.py::test_build_all[linkcheck]",
+     "tests/test_build.py::test_build_all[pseudoxml]",
+     "tests/test_build.py::test_build_all[singlehtml]",
+     "tests/test_build.py::test_build_all[text]",
+     "tests/test_build.py::test_build_all[xml]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   },
+   {
+    "id": "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "missed": 1,
+    "v26_complete": false,
+    "order_complete": true,
+    "sources": [
+     "testmon_why.json (ValueRTS, an earlier version's misses)"
+    ],
+    "missed_tests": [
+     "tests/test_build_html.py::test_html5_output[autodoc.html-expect28]"
+    ],
+    "order_adds_missed": [],
+    "order_added_total": 0
+   }
+  ],
+  "n": 15,
+  "v26_complete": 0,
+  "order_complete": 12
+ },
+ "2_secs": 0.7,
+ "3": {
+  "counted": 322,
+  "not_matched": [],
+  "sample_resolved": {
+   "False": 322
+  },
+  "reg_resolved": {
+   "False": 322
+  },
+  "f2p_ok": {
+   "False": 268,
+   "True": 54
+  },
+  "f2p_ok_by_repo": {
+   "pytest-dev__pytest": 1,
+   "pydata__xarray": 13,
+   "mwaskom__seaborn": 1,
+   "pylint-dev__pylint": 4,
+   "sphinx-doc__sphinx": 12,
+   "sympy__sympy": 23
+  },
+  "rule": "swe_sample.py (results/swe/sample.json, seed proviso-swe-2026-11-06): every usable probe instance (some agent-broken tests pass at base under Python 3.12), in a fixed repository-balanced random order; per instance up to 5 cases, a case being one agent patch whose genuine broken pass-to-pass tests (p2p_failed_genuine), restricted to those passing at base here, form a set not seen for that instance yet. 181 instances, 449 cases. Counted (stats_ab.load): row status ok, reproduced (the patch breaks a test here, confirmed), and the instance included by B1b's inclusion rule (at most 10% of tests failing at base, universe at least 5 s)."
+ },
+ "3_secs": 0.7,
+ "4": {
+  "a": {
+   "file": "paper_checks/STATS.md",
+   "notes": {
+    "B1": {
+     "pvlib": "redo",
+     "pygments": "redo",
+     "loguru": "redo",
+     "datasette": "redo",
+     "sqlglot": "redo",
+     "pylint": "redo",
+     "seaborn": "redo",
+     "sympy": "redo",
+     "sphinx": "native",
+     "xarray": "native",
+     "dask": "native",
+     "sqlalchemy": "native"
+    },
+    "B1b": {
+     "redo_rows": 270,
+     "native_rows": 25,
+     "included": 184
+    },
+    "B3": {
+     "counted": 322,
+     "rows": 449
+    },
+    "v2.6.0": {
+     "rows": "Track E rerun-v2.6.0 (v2.6.0 default)",
+     "cases_without_v26_row": {},
+     "valuerts_not_valid": {}
+    }
+   },
+   "main": {
+    "A1 B1 ValueRTS vs testmon": {
+     "n": 116,
+     "valuerts_complete": 113,
+     "other_complete": 104,
+     "both_complete": 104,
+     "valuerts_only": 9,
+     "other_only": 0,
+     "neither": 3,
+     "diff": 0.0776,
+     "p": 0.00390625,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1 ValueRTS vs NameRTS": {
+     "n": 116,
+     "valuerts_complete": 113,
+     "other_complete": 95,
+     "both_complete": 95,
+     "valuerts_only": 18,
+     "other_only": 0,
+     "neither": 3,
+     "diff": 0.1552,
+     "p": 7.62939453125e-06,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1 ValueRTS vs EkstaP": {
+     "n": 116,
+     "valuerts_complete": 113,
+     "other_complete": 109,
+     "both_complete": 106,
+     "valuerts_only": 7,
+     "other_only": 3,
+     "neither": 0,
+     "diff": 0.0345,
+     "p": 0.34375,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1 ValueRTS vs traditional rule": {
+     "n": 116,
+     "valuerts_complete": 113,
+     "other_complete": 116,
+     "both_complete": 113,
+     "valuerts_only": 0,
+     "other_only": 3,
+     "neither": 0,
+     "diff": -0.0259,
+     "p": 0.25,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1b ValueRTS vs testmon": {
+     "n": 183,
+     "valuerts_complete": 183,
+     "other_complete": 180,
+     "both_complete": 180,
+     "valuerts_only": 3,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0164,
+     "p": 0.25,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1b ValueRTS vs NameRTS": {
+     "n": 143,
+     "valuerts_complete": 143,
+     "other_complete": 132,
+     "both_complete": 132,
+     "valuerts_only": 11,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0769,
+     "p": 0.0009765625,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1b ValueRTS vs EkstaP": {
+     "n": 184,
+     "valuerts_complete": 184,
+     "other_complete": 180,
+     "both_complete": 180,
+     "valuerts_only": 4,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0217,
+     "p": 0.125,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B1b ValueRTS vs traditional rule": {
+     "n": 184,
+     "valuerts_complete": 184,
+     "other_complete": 184,
+     "both_complete": 184,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 ValueRTS vs testmon": {
+     "n": 322,
+     "valuerts_complete": 298,
+     "other_complete": 264,
+     "both_complete": 255,
+     "valuerts_only": 43,
+     "other_only": 9,
+     "neither": 15,
+     "diff": 0.1056,
+     "p": 2.0377698612961126e-06,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 ValueRTS vs NameRTS": {
+     "n": 314,
+     "valuerts_complete": 290,
+     "other_complete": 253,
+     "both_complete": 238,
+     "valuerts_only": 52,
+     "other_only": 15,
+     "neither": 9,
+     "diff": 0.1178,
+     "p": 6.4590727912378805e-06,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 ValueRTS vs EkstaP": {
+     "n": 322,
+     "valuerts_complete": 298,
+     "other_complete": 317,
+     "both_complete": 293,
+     "valuerts_only": 5,
+     "other_only": 24,
+     "neither": 0,
+     "diff": -0.059,
+     "p": 0.0005461126565933228,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 ValueRTS vs traditional rule": {
+     "n": 322,
+     "valuerts_complete": 298,
+     "other_complete": 302,
+     "both_complete": 291,
+     "valuerts_only": 7,
+     "other_only": 11,
+     "neither": 13,
+     "diff": -0.0124,
+     "p": 0.480682373046875,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 mwaskom__seaborn ValueRTS vs testmon": {
+     "n": 15,
+     "valuerts_complete": 15,
+     "other_complete": 13,
+     "both_complete": 13,
+     "valuerts_only": 2,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.1333,
+     "p": 0.5,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 mwaskom__seaborn ValueRTS vs NameRTS": {
+     "n": 15,
+     "valuerts_complete": 15,
+     "other_complete": 14,
+     "both_complete": 14,
+     "valuerts_only": 1,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0667,
+     "p": 1.0,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 mwaskom__seaborn ValueRTS vs EkstaP": {
+     "n": 15,
+     "valuerts_complete": 15,
+     "other_complete": 15,
+     "both_complete": 15,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 mwaskom__seaborn ValueRTS vs traditional rule": {
+     "n": 15,
+     "valuerts_complete": 15,
+     "other_complete": 15,
+     "both_complete": 15,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pydata__xarray ValueRTS vs testmon": {
+     "n": 74,
+     "valuerts_complete": 74,
+     "other_complete": 73,
+     "both_complete": 73,
+     "valuerts_only": 1,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0135,
+     "p": 1.0,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pydata__xarray ValueRTS vs NameRTS": {
+     "n": 74,
+     "valuerts_complete": 74,
+     "other_complete": 69,
+     "both_complete": 69,
+     "valuerts_only": 5,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0676,
+     "p": 0.0625,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pydata__xarray ValueRTS vs EkstaP": {
+     "n": 74,
+     "valuerts_complete": 74,
+     "other_complete": 74,
+     "both_complete": 74,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pydata__xarray ValueRTS vs traditional rule": {
+     "n": 74,
+     "valuerts_complete": 74,
+     "other_complete": 74,
+     "both_complete": 74,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pylint-dev__pylint ValueRTS vs testmon": {
+     "n": 18,
+     "valuerts_complete": 18,
+     "other_complete": 16,
+     "both_complete": 16,
+     "valuerts_only": 2,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.1111,
+     "p": 0.5,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pylint-dev__pylint ValueRTS vs NameRTS": {
+     "n": 18,
+     "valuerts_complete": 18,
+     "other_complete": 11,
+     "both_complete": 11,
+     "valuerts_only": 7,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.3889,
+     "p": 0.015625,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pylint-dev__pylint ValueRTS vs EkstaP": {
+     "n": 18,
+     "valuerts_complete": 18,
+     "other_complete": 17,
+     "both_complete": 17,
+     "valuerts_only": 1,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0556,
+     "p": 1.0,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pylint-dev__pylint ValueRTS vs traditional rule": {
+     "n": 18,
+     "valuerts_complete": 18,
+     "other_complete": 18,
+     "both_complete": 18,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pytest-dev__pytest ValueRTS vs testmon": {
+     "n": 8,
+     "valuerts_complete": 8,
+     "other_complete": 6,
+     "both_complete": 6,
+     "valuerts_only": 2,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.25,
+     "p": 0.5,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pytest-dev__pytest ValueRTS vs NameRTS": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pytest-dev__pytest ValueRTS vs EkstaP": {
+     "n": 8,
+     "valuerts_complete": 8,
+     "other_complete": 6,
+     "both_complete": 6,
+     "valuerts_only": 2,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.25,
+     "p": 0.5,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 pytest-dev__pytest ValueRTS vs traditional rule": {
+     "n": 8,
+     "valuerts_complete": 8,
+     "other_complete": 8,
+     "both_complete": 8,
+     "valuerts_only": 0,
+     "other_only": 0,
+     "neither": 0,
+     "diff": 0.0,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sphinx-doc__sphinx ValueRTS vs testmon": {
+     "n": 84,
+     "valuerts_complete": 68,
+     "other_complete": 74,
+     "both_complete": 67,
+     "valuerts_only": 1,
+     "other_only": 7,
+     "neither": 9,
+     "diff": -0.0714,
+     "p": 0.0703125,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sphinx-doc__sphinx ValueRTS vs NameRTS": {
+     "n": 84,
+     "valuerts_complete": 68,
+     "other_complete": 62,
+     "both_complete": 52,
+     "valuerts_only": 16,
+     "other_only": 10,
+     "neither": 6,
+     "diff": 0.0714,
+     "p": 0.32693958282470703,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sphinx-doc__sphinx ValueRTS vs EkstaP": {
+     "n": 84,
+     "valuerts_complete": 68,
+     "other_complete": 84,
+     "both_complete": 68,
+     "valuerts_only": 0,
+     "other_only": 16,
+     "neither": 0,
+     "diff": -0.1905,
+     "p": 3.0517578125e-05,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sphinx-doc__sphinx ValueRTS vs traditional rule": {
+     "n": 84,
+     "valuerts_complete": 68,
+     "other_complete": 72,
+     "both_complete": 68,
+     "valuerts_only": 0,
+     "other_only": 4,
+     "neither": 12,
+     "diff": -0.0476,
+     "p": 0.125,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sympy__sympy ValueRTS vs testmon": {
+     "n": 123,
+     "valuerts_complete": 115,
+     "other_complete": 82,
+     "both_complete": 80,
+     "valuerts_only": 35,
+     "other_only": 2,
+     "neither": 6,
+     "diff": 0.2683,
+     "p": 1.0244548320770264e-08,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sympy__sympy ValueRTS vs NameRTS": {
+     "n": 123,
+     "valuerts_complete": 115,
+     "other_complete": 97,
+     "both_complete": 92,
+     "valuerts_only": 23,
+     "other_only": 5,
+     "neither": 3,
+     "diff": 0.1463,
+     "p": 0.0009122341871261597,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sympy__sympy ValueRTS vs EkstaP": {
+     "n": 123,
+     "valuerts_complete": 115,
+     "other_complete": 121,
+     "both_complete": 113,
+     "valuerts_only": 2,
+     "other_only": 8,
+     "neither": 0,
+     "diff": -0.0488,
+     "p": 0.109375,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A1 B3 sympy__sympy ValueRTS vs traditional rule": {
+     "n": 123,
+     "valuerts_complete": 115,
+     "other_complete": 115,
+     "both_complete": 108,
+     "valuerts_only": 7,
+     "other_only": 7,
+     "neither": 1,
+     "diff": 0.0,
+     "p": 1.0,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1 share ValueRTS vs testmon": {
+     "n": 608,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 0.32150748106997507,
+     "valuerts_median": 0.1508,
+     "valuerts_mean": 0.345,
+     "other_median": 0.2005,
+     "other_mean": 0.395,
+     "median_diff": 0.0,
+     "lower": 239,
+     "equal": 86,
+     "higher": 283
+    },
+    "A2 B1 share ValueRTS vs NameRTS": {
+     "n": 607,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 7.189013552384137e-10,
+     "valuerts_median": 0.1522,
+     "valuerts_mean": 0.3456,
+     "other_median": 0.3847,
+     "other_mean": 0.4495,
+     "median_diff": 0.0,
+     "lower": 294,
+     "equal": 72,
+     "higher": 241
+    },
+    "A2 B1 share ValueRTS vs EkstaP": {
+     "n": 608,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 1.2702249840513265e-71,
+     "valuerts_median": 0.1508,
+     "valuerts_mean": 0.345,
+     "other_median": 1.0,
+     "other_mean": 0.8412,
+     "median_diff": -0.638,
+     "lower": 448,
+     "equal": 97,
+     "higher": 63
+    },
+    "A2 B1 share ValueRTS vs traditional rule": {
+     "n": 608,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 1.5077438880418256e-62,
+     "valuerts_median": 0.1508,
+     "valuerts_mean": 0.345,
+     "other_median": 1.0,
+     "other_mean": 0.7411,
+     "median_diff": -0.1516,
+     "lower": 355,
+     "equal": 223,
+     "higher": 30
+    },
+    "A2 B1 e2e ValueRTS vs testmon": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1 e2e ValueRTS vs NameRTS": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1 e2e ValueRTS vs EkstaP": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1 e2e ValueRTS vs traditional rule": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1b share ValueRTS vs testmon": {
+     "n": 183,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 0.006822506266772664,
+     "valuerts_median": 0.2762,
+     "valuerts_mean": 0.4345,
+     "other_median": 0.3712,
+     "other_mean": 0.4613,
+     "median_diff": -0.0015,
+     "lower": 94,
+     "equal": 27,
+     "higher": 62
+    },
+    "A2 B1b share ValueRTS vs NameRTS": {
+     "n": 143,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 7.028131459934044e-08,
+     "valuerts_median": 0.2109,
+     "valuerts_mean": 0.3712,
+     "other_median": 0.4779,
+     "other_mean": 0.4903,
+     "median_diff": -0.0951,
+     "lower": 99,
+     "equal": 1,
+     "higher": 43
+    },
+    "A2 B1b share ValueRTS vs EkstaP": {
+     "n": 184,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 4.867684196411785e-25,
+     "valuerts_median": 0.2824,
+     "valuerts_mean": 0.4376,
+     "other_median": 1.0,
+     "other_mean": 0.9286,
+     "median_diff": -0.6135,
+     "lower": 160,
+     "equal": 11,
+     "higher": 13
+    },
+    "A2 B1b share ValueRTS vs traditional rule": {
+     "n": 184,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 1.7338892801042216e-12,
+     "valuerts_median": 0.2824,
+     "valuerts_mean": 0.4376,
+     "other_median": 0.9525,
+     "other_mean": 0.613,
+     "median_diff": 0.0,
+     "lower": 74,
+     "equal": 87,
+     "higher": 23
+    },
+    "A2 B1b e2e ValueRTS vs testmon": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1b e2e ValueRTS vs NameRTS": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1b e2e ValueRTS vs EkstaP": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B1b e2e ValueRTS vs traditional rule": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B3 share ValueRTS vs testmon": {
+     "n": 289,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 0.13795972543639282,
+     "valuerts_median": 0.242,
+     "valuerts_mean": 0.3991,
+     "other_median": 0.2492,
+     "other_mean": 0.372,
+     "median_diff": 0.0,
+     "lower": 110,
+     "equal": 41,
+     "higher": 138
+    },
+    "A2 B3 share ValueRTS vs NameRTS": {
+     "n": 314,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 1.4329775813157566e-09,
+     "valuerts_median": 0.2719,
+     "valuerts_mean": 0.4505,
+     "other_median": 0.6108,
+     "other_mean": 0.5587,
+     "median_diff": -0.081,
+     "lower": 194,
+     "equal": 25,
+     "higher": 95
+    },
+    "A2 B3 share ValueRTS vs EkstaP": {
+     "n": 322,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 1.528015914328501e-40,
+     "valuerts_median": 0.2873,
+     "valuerts_mean": 0.4554,
+     "other_median": 1.0,
+     "other_mean": 0.9468,
+     "median_diff": -0.5559,
+     "lower": 250,
+     "equal": 63,
+     "higher": 9
+    },
+    "A2 B3 share ValueRTS vs traditional rule": {
+     "n": 322,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 5.5113927225275355e-21,
+     "valuerts_median": 0.2873,
+     "valuerts_mean": 0.4554,
+     "other_median": 1.0,
+     "other_mean": 0.6886,
+     "median_diff": 0.0,
+     "lower": 138,
+     "equal": 135,
+     "higher": 49
+    },
+    "A2 B3 e2e ValueRTS vs testmon": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B3 e2e ValueRTS vs NameRTS": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B3 e2e ValueRTS vs EkstaP": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 B3 e2e ValueRTS vs traditional rule": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 held-out share ValueRTS vs testmon": {
+     "n": 300,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 4.402210067655058e-06,
+     "valuerts_median": 0.0624,
+     "valuerts_mean": 0.2802,
+     "other_median": 0.0382,
+     "other_mean": 0.2696,
+     "median_diff": 0.0,
+     "lower": 67,
+     "equal": 85,
+     "higher": 148
+    },
+    "A2 held-out share ValueRTS vs NameRTS": {
+     "n": 300,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 0.0014287023492602381,
+     "valuerts_median": 0.0624,
+     "valuerts_mean": 0.2802,
+     "other_median": 0.0,
+     "other_mean": 0.1428,
+     "median_diff": 0.0,
+     "lower": 99,
+     "equal": 65,
+     "higher": 136
+    },
+    "A2 held-out share ValueRTS vs EkstaP": {
+     "n": 299,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 9.1066404657448e-31,
+     "valuerts_median": 0.0622,
+     "valuerts_mean": 0.2793,
+     "other_median": 1.0,
+     "other_mean": 0.7426,
+     "median_diff": -0.4833,
+     "lower": 182,
+     "equal": 94,
+     "higher": 23
+    },
+    "A2 held-out share ValueRTS vs traditional rule": {
+     "n": 300,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": 3.190932846205714e-21,
+     "valuerts_median": 0.0624,
+     "valuerts_mean": 0.2802,
+     "other_median": 1.0,
+     "other_mean": 0.5596,
+     "median_diff": 0.0,
+     "lower": 116,
+     "equal": 175,
+     "higher": 9
+    },
+    "A2 held-out e2e ValueRTS vs testmon": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 held-out e2e ValueRTS vs NameRTS": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 held-out e2e ValueRTS vs EkstaP": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    },
+    "A2 held-out e2e ValueRTS vs traditional rule": {
+     "n": 0,
+     "valuerts_complete": null,
+     "other_complete": null,
+     "both_complete": null,
+     "valuerts_only": null,
+     "other_only": null,
+     "neither": null,
+     "diff": null,
+     "p": null,
+     "valuerts_median": null,
+     "valuerts_mean": null,
+     "other_median": null,
+     "other_mean": null,
+     "median_diff": null,
+     "lower": null,
+     "equal": null,
+     "higher": null
+    }
+   }
+  },
+  "d": {
+   "file": "paper_checks/classic.md",
+   "valuerts_b1_line": [
+    "| B1 | ValueRTS | 1216 | 3 (3) of 134 / of 1216 | 130 of 1166 (11.1%); 119,146 of 1,944,684 tests; 116 file-level | 702 of 1216 (57.7%); 4,145,240 of 6,936,463 tests; 700 file-level | 28.5% / 10.7% | 36.2% / 18.3% | 50.5% / 40.6% (408 provisional) |\n"
+   ]
+  },
+  "b": {
+   "both": {
+    "label": "B1 S both",
+    "n": 257,
+    "clusters": 12,
+    "few_clusters": true,
+    "valuerts_median": 0.3374,
+    "valuerts_mean": 0.4807,
+    "other_median": 0.5959,
+    "other_mean": 0.5508,
+    "median_diff": 0.0,
+    "median_diff_ci": [
+     -0.019,
+     0.0122
+    ],
+    "lower": 124,
+    "equal": 13,
+    "higher": 120,
+    "p": 0.027519107606017675,
+    "wilcoxon": {
+     "p": 0.027519107606017675,
+     "method": "approx",
+     "n_nonzero": 244,
+     "W+": 12512.5,
+     "W-": 17377.5,
+     "rank_biserial": -0.1628
+    },
+    "per_project": {
+     "dask": {
+      "n": 17,
+      "valuerts_median": 0.7032,
+      "other_median": 0.7309,
+      "lower": 9,
+      "equal": 0,
+      "higher": 8
+     },
+     "datasette": {
+      "n": 24,
+      "valuerts_median": 0.9234,
+      "other_median": 0.987,
+      "lower": 15,
+      "equal": 2,
+      "higher": 7
+     },
+     "loguru": {
+      "n": 15,
+      "valuerts_median": 0.5906,
+      "other_median": 0.8729,
+      "lower": 10,
+      "equal": 0,
+      "higher": 5
+     },
+     "pvlib": {
+      "n": 22,
+      "valuerts_median": 0.0149,
+      "other_median": 0.0503,
+      "lower": 15,
+      "equal": 6,
+      "higher": 1
+     },
+     "pygments": {
+      "n": 3,
+      "valuerts_median": 0.0346,
+      "other_median": 0.0455,
+      "lower": 2,
+      "equal": 0,
+      "higher": 1
+     },
+     "pylint": {
+      "n": 20,
+      "valuerts_median": 0.2408,
+      "other_median": 0.6995,
+      "lower": 8,
+      "equal": 0,
+      "higher": 12
+     },
+     "seaborn": {
+      "n": 25,
+      "valuerts_median": 0.3133,
+      "other_median": 0.4273,
+      "lower": 19,
+      "equal": 2,
+      "higher": 4
+     },
+     "sphinx": {
+      "n": 38,
+      "valuerts_median": 0.2091,
+      "other_median": 0.1912,
+      "lower": 8,
+      "equal": 0,
+      "higher": 30
+     },
+     "sqlalchemy": {
+      "n": 24,
+      "valuerts_median": 0.181,
+      "other_median": 0.7035,
+      "lower": 12,
+      "equal": 3,
+      "higher": 9
+     },
+     "sqlglot": {
+      "n": 30,
+      "valuerts_median": 0.8309,
+      "other_median": 0.9878,
+      "lower": 9,
+      "equal": 0,
+      "higher": 21
+     },
+     "sympy": {
+      "n": 23,
+      "valuerts_median": 0.0438,
+      "other_median": 0.036,
+      "lower": 8,
+      "equal": 0,
+      "higher": 15
+     },
+     "xarray": {
+      "n": 16,
+      "valuerts_median": 0.6052,
+      "other_median": 0.9353,
+      "lower": 9,
+      "equal": 0,
+      "higher": 7
+     }
+    }
+   },
+   "docstring/formatting only": {
+    "label": "B1 S docstring/formatting only",
+    "n": 11,
+    "clusters": 6,
+    "few_clusters": true,
+    "valuerts_median": 0.0002,
+    "valuerts_mean": 0.0244,
+    "other_median": 0.7078,
+    "other_mean": 0.5248,
+    "median_diff": -0.6872,
+    "median_diff_ci": [
+     -0.8499,
+     -0.0174
+    ],
+    "lower": 8,
+    "equal": 1,
+    "higher": 2,
+    "p": 0.013671875,
+    "wilcoxon": {
+     "p": 0.013671875,
+     "method": "exact",
+     "n_nonzero": 10,
+     "W+": 4.0,
+     "W-": 51.0,
+     "rank_biserial": -0.8545
+    },
+    "per_project": {
+     "datasette": {
+      "n": 1,
+      "valuerts_median": 0.0,
+      "other_median": 0.8637,
+      "lower": 1,
+      "equal": 0,
+      "higher": 0
+     },
+     "loguru": {
+      "n": 4,
+      "valuerts_median": 0.0523,
+      "other_median": 0.8496,
+      "lower": 3,
+      "equal": 0,
+      "higher": 1
+     },
+     "pygments": {
+      "n": 1,
+      "valuerts_median": 0.0002,
+      "other_median": 0.0349,
+      "lower": 1,
+      "equal": 0,
+      "higher": 0
+     },
+     "pylint": {
+      "n": 1,
+      "valuerts_median": 0.0048,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 0,
+      "higher": 1
+     },
+     "sqlalchemy": {
+      "n": 2,
+      "valuerts_median": 0.0215,
+      "other_median": 0.5845,
+      "lower": 2,
+      "equal": 0,
+      "higher": 0
+     },
+     "sqlglot": {
+      "n": 2,
+      "valuerts_median": 0.0,
+      "other_median": 0.4946,
+      "lower": 1,
+      "equal": 1,
+      "higher": 0
+     }
+    }
+   },
+   "function body only": {
+    "label": "B1 S function body only",
+    "n": 197,
+    "clusters": 12,
+    "few_clusters": true,
+    "valuerts_median": 0.1331,
+    "valuerts_mean": 0.2963,
+    "other_median": 0.0934,
+    "other_mean": 0.3127,
+    "median_diff": 0.0089,
+    "median_diff_ci": [
+     0.0,
+     0.0747
+    ],
+    "lower": 32,
+    "equal": 45,
+    "higher": 120,
+    "p": 4.3996759878432973e-05,
+    "wilcoxon": {
+     "p": 4.3996759878432973e-05,
+     "method": "approx",
+     "n_nonzero": 152,
+     "W+": 8035.0,
+     "W-": 3593.0,
+     "rank_biserial": 0.382
+    },
+    "per_project": {
+     "dask": {
+      "n": 31,
+      "valuerts_median": 0.1155,
+      "other_median": 0.0366,
+      "lower": 1,
+      "equal": 0,
+      "higher": 30
+     },
+     "datasette": {
+      "n": 17,
+      "valuerts_median": 0.2753,
+      "other_median": 0.9012,
+      "lower": 17,
+      "equal": 0,
+      "higher": 0
+     },
+     "loguru": {
+      "n": 17,
+      "valuerts_median": 0.3625,
+      "other_median": 0.8196,
+      "lower": 6,
+      "equal": 0,
+      "higher": 11
+     },
+     "pvlib": {
+      "n": 9,
+      "valuerts_median": 0.003,
+      "other_median": 0.003,
+      "lower": 1,
+      "equal": 6,
+      "higher": 2
+     },
+     "pygments": {
+      "n": 6,
+      "valuerts_median": 0.0284,
+      "other_median": 0.0535,
+      "lower": 5,
+      "equal": 0,
+      "higher": 1
+     },
+     "pylint": {
+      "n": 19,
+      "valuerts_median": 0.3492,
+      "other_median": 0.2569,
+      "lower": 0,
+      "equal": 0,
+      "higher": 19
+     },
+     "seaborn": {
+      "n": 19,
+      "valuerts_median": 0.0944,
+      "other_median": 0.0944,
+      "lower": 0,
+      "equal": 18,
+      "higher": 1
+     },
+     "sphinx": {
+      "n": 2,
+      "valuerts_median": 0.6113,
+      "other_median": 0.5805,
+      "lower": 0,
+      "equal": 0,
+      "higher": 2
+     },
+     "sqlalchemy": {
+      "n": 17,
+      "valuerts_median": 0.024,
+      "other_median": 0.0023,
+      "lower": 1,
+      "equal": 2,
+      "higher": 14
+     },
+     "sqlglot": {
+      "n": 9,
+      "valuerts_median": 0.0204,
+      "other_median": 0.0065,
+      "lower": 0,
+      "equal": 0,
+      "higher": 9
+     },
+     "sympy": {
+      "n": 22,
+      "valuerts_median": 0.0789,
+      "other_median": 0.07,
+      "lower": 0,
+      "equal": 0,
+      "higher": 22
+     },
+     "xarray": {
+      "n": 29,
+      "valuerts_median": 0.0593,
+      "other_median": 0.0512,
+      "lower": 1,
+      "equal": 19,
+      "higher": 9
+     }
+    }
+   },
+   "import-time only": {
+    "label": "B1 S import-time only",
+    "n": 115,
+    "clusters": 12,
+    "few_clusters": true,
+    "valuerts_median": 0.0268,
+    "valuerts_mean": 0.2214,
+    "other_median": 0.0593,
+    "other_mean": 0.2691,
+    "median_diff": -0.0201,
+    "median_diff_ci": [
+     -0.0294,
+     0.0129
+    ],
+    "lower": 72,
+    "equal": 5,
+    "higher": 38,
+    "p": 0.02089954200047684,
+    "wilcoxon": {
+     "p": 0.02089954200047684,
+     "method": "approx",
+     "n_nonzero": 110,
+     "W+": 2278.0,
+     "W-": 3827.0,
+     "rank_biserial": -0.2537
+    },
+    "per_project": {
+     "dask": {
+      "n": 2,
+      "valuerts_median": 0.5236,
+      "other_median": 0.9853,
+      "lower": 1,
+      "equal": 0,
+      "higher": 1
+     },
+     "datasette": {
+      "n": 10,
+      "valuerts_median": 0.9944,
+      "other_median": 0.9027,
+      "lower": 4,
+      "equal": 1,
+      "higher": 5
+     },
+     "loguru": {
+      "n": 3,
+      "valuerts_median": 0.1583,
+      "other_median": 0.812,
+      "lower": 2,
+      "equal": 0,
+      "higher": 1
+     },
+     "pvlib": {
+      "n": 14,
+      "valuerts_median": 0.0003,
+      "other_median": 0.1395,
+      "lower": 9,
+      "equal": 3,
+      "higher": 2
+     },
+     "pygments": {
+      "n": 42,
+      "valuerts_median": 0.0191,
+      "other_median": 0.0467,
+      "lower": 37,
+      "equal": 0,
+      "higher": 5
+     },
+     "pylint": {
+      "n": 6,
+      "valuerts_median": 0.1104,
+      "other_median": 0.3859,
+      "lower": 2,
+      "equal": 0,
+      "higher": 4
+     },
+     "seaborn": {
+      "n": 3,
+      "valuerts_median": 0.0,
+      "other_median": 0.2819,
+      "lower": 3,
+      "equal": 0,
+      "higher": 0
+     },
+     "sphinx": {
+      "n": 7,
+      "valuerts_median": 0.1213,
+      "other_median": 0.2441,
+      "lower": 4,
+      "equal": 0,
+      "higher": 3
+     },
+     "sqlalchemy": {
+      "n": 9,
+      "valuerts_median": 0.0177,
+      "other_median": 0.0,
+      "lower": 3,
+      "equal": 0,
+      "higher": 6
+     },
+     "sqlglot": {
+      "n": 11,
+      "valuerts_median": 0.2801,
+      "other_median": 0.1214,
+      "lower": 2,
+      "equal": 0,
+      "higher": 9
+     },
+     "sympy": {
+      "n": 4,
+      "valuerts_median": 0.506,
+      "other_median": 0.0162,
+      "lower": 2,
+      "equal": 0,
+      "higher": 2
+     },
+     "xarray": {
+      "n": 4,
+      "valuerts_median": 0.0001,
+      "other_median": 0.0008,
+      "lower": 3,
+      "equal": 1,
+      "higher": 0
+     }
+    }
+   },
+   "no package source file": {
+    "label": "B1 S no package source file",
+    "n": 28,
+    "clusters": 7,
+    "few_clusters": true,
+    "valuerts_median": 0.0,
+    "valuerts_mean": 0.0764,
+    "other_median": 0.0,
+    "other_mean": 0.0099,
+    "median_diff": 0.0,
+    "median_diff_ci": [
+     0.0,
+     0.0
+    ],
+    "lower": 3,
+    "equal": 22,
+    "higher": 3,
+    "p": 0.344118496135312,
+    "wilcoxon": {
+     "p": 0.344118496135312,
+     "method": "approx",
+     "n_nonzero": 6,
+     "W+": 15.0,
+     "W-": 6.0,
+     "rank_biserial": 0.4286
+    },
+    "per_project": {
+     "loguru": {
+      "n": 11,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 3,
+      "equal": 5,
+      "higher": 3
+     },
+     "pvlib": {
+      "n": 5,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 5,
+      "higher": 0
+     },
+     "pylint": {
+      "n": 4,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 4,
+      "higher": 0
+     },
+     "seaborn": {
+      "n": 3,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 3,
+      "higher": 0
+     },
+     "sphinx": {
+      "n": 3,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 3,
+      "higher": 0
+     },
+     "sympy": {
+      "n": 1,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 1,
+      "higher": 0
+     },
+     "xarray": {
+      "n": 1,
+      "valuerts_median": 0.0,
+      "other_median": 0.0,
+      "lower": 0,
+      "equal": 1,
+      "higher": 0
+     }
+    }
+   },
+   "all": {
+    "label": "B1 S all",
+    "n": 608,
+    "clusters": 12,
+    "few_clusters": true,
+    "valuerts_median": 0.1508,
+    "valuerts_mean": 0.345,
+    "other_median": 0.2005,
+    "other_mean": 0.395,
+    "median_diff": 0.0,
+    "median_diff_ci": [
+     -0.0049,
+     0.0102
+    ],
+    "lower": 239,
+    "equal": 86,
+    "higher": 283,
+    "p": 0.32150748106997507,
+    "wilcoxon": {
+     "p": 0.32150748106997507,
+     "method": "approx",
+     "n_nonzero": 522,
+     "W+": 64833.5,
+     "W-": 71669.5,
+     "rank_biserial": -0.0501
+    },
+    "per_project": {
+     "dask": {
+      "n": 50,
+      "valuerts_median": 0.2436,
+      "other_median": 0.2053,
+      "lower": 11,
+      "equal": 0,
+      "higher": 39
+     },
+     "datasette": {
+      "n": 52,
+      "valuerts_median": 0.8656,
+      "other_median": 0.9374,
+      "lower": 37,
+      "equal": 3,
+      "higher": 12
+     },
+     "loguru": {
+      "n": 50,
+      "valuerts_median": 0.1618,
+      "other_median": 0.8148,
+      "lower": 24,
+      "equal": 5,
+      "higher": 21
+     },
+     "pvlib": {
+      "n": 50,
+      "valuerts_median": 0.0029,
+      "other_median": 0.0176,
+      "lower": 25,
+      "equal": 20,
+      "higher": 5
+     },
+     "pygments": {
+      "n": 52,
+      "valuerts_median": 0.0195,
+      "other_median": 0.0467,
+      "lower": 45,
+      "equal": 0,
+      "higher": 7
+     },
+     "pylint": {
+      "n": 50,
+      "valuerts_median": 0.1884,
+      "other_median": 0.3935,
+      "lower": 10,
+      "equal": 4,
+      "higher": 36
+     },
+     "seaborn": {
+      "n": 50,
+      "valuerts_median": 0.1226,
+      "other_median": 0.2651,
+      "lower": 22,
+      "equal": 23,
+      "higher": 5
+     },
+     "sphinx": {
+      "n": 50,
+      "valuerts_median": 0.2034,
+      "other_median": 0.1912,
+      "lower": 12,
+      "equal": 3,
+      "higher": 35
+     },
+     "sqlalchemy": {
+      "n": 52,
+      "valuerts_median": 0.0256,
+      "other_median": 0.2848,
+      "lower": 18,
+      "equal": 5,
+      "higher": 29
+     },
+     "sqlglot": {
+      "n": 52,
+      "valuerts_median": 0.7087,
+      "other_median": 0.4544,
+      "lower": 12,
+      "equal": 1,
+      "higher": 39
+     },
+     "sympy": {
+      "n": 50,
+      "valuerts_median": 0.0423,
+      "other_median": 0.0324,
+      "lower": 10,
+      "equal": 1,
+      "higher": 39
+     },
+     "xarray": {
+      "n": 50,
+      "valuerts_median": 0.1581,
+      "other_median": 0.1832,
+      "lower": 13,
+      "equal": 21,
+      "higher": 16
+     }
+    }
+   }
+  },
+  "c": {
+   "rows": 608,
+   "mean_share": 0.345,
+   "shortcut_rows": 51,
+   "shortcut_share_sum": 51.0,
+   "part_of_mean": 0.2431,
+   "testmon_mean_on_them": 0.8897,
+   "testmon_median_on_them": 0.9795,
+   "list": [
+    {
+     "project": "loguru",
+     "id": "dcf42d962567",
+     "pct": 93,
+     "share": 1.0,
+     "testmon_share": 0.9382
+    },
+    {
+     "project": "loguru",
+     "id": "91e3646e8c0f",
+     "pct": 93,
+     "share": 1.0,
+     "testmon_share": 0.9512
+    },
+    {
+     "project": "loguru",
+     "id": "8c3c8e45448b",
+     "pct": 93,
+     "share": 1.0,
+     "testmon_share": 0.9527
+    },
+    {
+     "project": "loguru",
+     "id": "636666265c63",
+     "pct": 93,
+     "share": 1.0,
+     "testmon_share": 0.9538
+    },
+    {
+     "project": "loguru",
+     "id": "ed0daf8b6368",
+     "pct": 94,
+     "share": 1.0,
+     "testmon_share": 0.9485
+    },
+    {
+     "project": "datasette",
+     "id": "25886343588b",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.8825
+    },
+    {
+     "project": "datasette",
+     "id": "cca08d288640",
+     "pct": 91,
+     "share": 1.0,
+     "testmon_share": 0.9999
+    },
+    {
+     "project": "datasette",
+     "id": "0c317785806d",
+     "pct": 91,
+     "share": 1.0,
+     "testmon_share": 0.9999
+    },
+    {
+     "project": "datasette",
+     "id": "8614bb777992",
+     "pct": 92,
+     "share": 1.0,
+     "testmon_share": 0.9873
+    },
+    {
+     "project": "datasette",
+     "id": "daf1989ebe95",
+     "pct": 90,
+     "share": 1.0,
+     "testmon_share": 1.0
+    },
+    {
+     "project": "sqlglot",
+     "id": "e1e0d2e52f45",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9473
+    },
+    {
+     "project": "sqlglot",
+     "id": "6de29fdce762",
+     "pct": 98,
+     "share": 1.0,
+     "testmon_share": 0.9941
+    },
+    {
+     "project": "sqlglot",
+     "id": "e3ed74860fd5",
+     "pct": 98,
+     "share": 1.0,
+     "testmon_share": 0.9939
+    },
+    {
+     "project": "sqlglot",
+     "id": "a980f017130a",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9954
+    },
+    {
+     "project": "sqlglot",
+     "id": "bffcdefc16b0",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9609
+    },
+    {
+     "project": "sqlglot",
+     "id": "5fe5606b905f",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9908
+    },
+    {
+     "project": "sqlglot",
+     "id": "db3931c8bac7",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9947
+    },
+    {
+     "project": "sqlglot",
+     "id": "fdc0339b219d",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9937
+    },
+    {
+     "project": "sqlglot",
+     "id": "49d6ed436647",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9895
+    },
+    {
+     "project": "sqlglot",
+     "id": "15a77f1d89c3",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9903
+    },
+    {
+     "project": "pylint",
+     "id": "5f26f32c8eac",
+     "pct": 91,
+     "share": 1.0,
+     "testmon_share": 0.9056
+    },
+    {
+     "project": "pylint",
+     "id": "447124279d69",
+     "pct": 92,
+     "share": 1.0,
+     "testmon_share": 0.9096
+    },
+    {
+     "project": "pylint",
+     "id": "7422cf32b1cf",
+     "pct": 91,
+     "share": 1.0,
+     "testmon_share": 0.9322
+    },
+    {
+     "project": "pylint",
+     "id": "d9927e4c1471",
+     "pct": 90,
+     "share": 1.0,
+     "testmon_share": 0.937
+    },
+    {
+     "project": "sphinx",
+     "id": "44a98961b281",
+     "pct": 93,
+     "share": 1.0,
+     "testmon_share": 0.9878
+    },
+    {
+     "project": "sphinx",
+     "id": "11a0ddca44fe",
+     "pct": 92,
+     "share": 1.0,
+     "testmon_share": 0.9582
+    },
+    {
+     "project": "xarray",
+     "id": "97fb90b2711c",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9777
+    },
+    {
+     "project": "xarray",
+     "id": "99a1ad2144cf",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.0512
+    },
+    {
+     "project": "xarray",
+     "id": "5d5bc5b25739",
+     "pct": 92,
+     "share": 1.0,
+     "testmon_share": 0.9477
+    },
+    {
+     "project": "xarray",
+     "id": "7ea28b17bce0",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9665
+    },
+    {
+     "project": "xarray",
+     "id": "55dc766fbee1",
+     "pct": 92,
+     "share": 1.0,
+     "testmon_share": 0.9465
+    },
+    {
+     "project": "xarray",
+     "id": "4de728171e72",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.1983
+    },
+    {
+     "project": "xarray",
+     "id": "edf47aa3e3ed",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9795
+    },
+    {
+     "project": "xarray",
+     "id": "63b0742c4fc8",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9891
+    },
+    {
+     "project": "dask",
+     "id": "1e3bca3306f1",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9856
+    },
+    {
+     "project": "dask",
+     "id": "37f468772370",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9911
+    },
+    {
+     "project": "dask",
+     "id": "5e96d5f1b5bb",
+     "pct": 98,
+     "share": 1.0,
+     "testmon_share": 0.9603
+    },
+    {
+     "project": "dask",
+     "id": "7073bd348ab1",
+     "pct": 98,
+     "share": 1.0,
+     "testmon_share": 0.9787
+    },
+    {
+     "project": "dask",
+     "id": "ba63b71b6ae6",
+     "pct": 94,
+     "share": 1.0,
+     "testmon_share": 0.9998
+    },
+    {
+     "project": "dask",
+     "id": "8f730a3a395e",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9934
+    },
+    {
+     "project": "dask",
+     "id": "271d2ae36355",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.9852
+    },
+    {
+     "project": "dask",
+     "id": "46751674abfc",
+     "pct": 99,
+     "share": 1.0,
+     "testmon_share": 0.9817
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "c106d6c487b1",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 1.0
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "ac3deaea1e2f",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 1.0
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "ebce1a5165cd",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 1.0
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "cc5822a8e57c",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.1161
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "3c5e31f76855",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 1.0
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "ae11d4307920",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.4551
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "a9956b1ab725",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.4184
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "1c1e43c0e522",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 0.3583
+    },
+    {
+     "project": "sqlalchemy",
+     "id": "6f8998793074",
+     "pct": 100,
+     "share": 1.0,
+     "testmon_share": 1.0
+    }
+   ],
+   "mean_without_them": 0.2851
+  }
+ },
+ "4_secs": 25.9,
+ "5": {
+  "S": {
+   "label": "held-out S",
+   "n": 300,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0624,
+   "valuerts_mean": 0.2802,
+   "other_median": 0.0382,
+   "other_mean": 0.2696,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    0.0,
+    0.0648
+   ],
+   "lower": 67,
+   "equal": 85,
+   "higher": 148,
+   "p": 4.402210067655058e-06,
+   "wilcoxon": {
+    "p": 4.402210067655058e-06,
+    "method": "approx",
+    "n_nonzero": 215,
+    "W+": 15803.0,
+    "W-": 7417.0,
+    "rank_biserial": 0.3612
+   },
+   "per_project": {
+    "boto3": {
+     "n": 50,
+     "valuerts_median": 1.0,
+     "other_median": 0.9321,
+     "lower": 0,
+     "equal": 1,
+     "higher": 49
+    },
+    "fsspec": {
+     "n": 50,
+     "valuerts_median": 0.0571,
+     "other_median": 0.0007,
+     "lower": 4,
+     "equal": 0,
+     "higher": 46
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0001,
+     "lower": 14,
+     "equal": 30,
+     "higher": 6
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.0934,
+     "lower": 13,
+     "equal": 17,
+     "higher": 20
+    },
+    "s3transfer": {
+     "n": 50,
+     "valuerts_median": 0.0658,
+     "other_median": 0.0009,
+     "lower": 14,
+     "equal": 13,
+     "higher": 23
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2629,
+     "lower": 22,
+     "equal": 24,
+     "higher": 4
+    }
+   }
+  },
+  "S, without release merges": {
+   "label": "held-out S no release merges",
+   "n": 230,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0552,
+   "valuerts_mean": 0.1445,
+   "other_median": 0.0074,
+   "other_mean": 0.1501,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    0.0,
+    0.0552
+   ],
+   "lower": 65,
+   "equal": 85,
+   "higher": 80,
+   "p": 0.5129081592790727,
+   "wilcoxon": {
+    "p": 0.5129081592790727,
+    "method": "approx",
+    "n_nonzero": 145,
+    "W+": 5624.0,
+    "W-": 4961.0,
+    "rank_biserial": 0.0626
+   },
+   "per_project": {
+    "boto3": {
+     "n": 2,
+     "valuerts_median": 0.5,
+     "other_median": 0.0486,
+     "lower": 0,
+     "equal": 1,
+     "higher": 1
+    },
+    "fsspec": {
+     "n": 50,
+     "valuerts_median": 0.0571,
+     "other_median": 0.0007,
+     "lower": 4,
+     "equal": 0,
+     "higher": 46
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0001,
+     "lower": 14,
+     "equal": 30,
+     "higher": 6
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.0934,
+     "lower": 13,
+     "equal": 17,
+     "higher": 20
+    },
+    "s3transfer": {
+     "n": 28,
+     "valuerts_median": 0.0159,
+     "other_median": 0.0987,
+     "lower": 12,
+     "equal": 13,
+     "higher": 3
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2629,
+     "lower": 22,
+     "equal": 24,
+     "higher": 4
+    }
+   }
+  },
+  "S, release merges": 70,
+  "S, release merge undecided": 0,
+  "S and F": {
+   "label": "held-out S and F",
+   "n": 600,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0706,
+   "valuerts_mean": 0.2888,
+   "other_median": 0.0701,
+   "other_mean": 0.2795,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    0.0,
+    0.0653
+   ],
+   "lower": 136,
+   "equal": 172,
+   "higher": 292,
+   "p": 7.55321260291408e-12,
+   "wilcoxon": {
+    "p": 7.55321260291408e-12,
+    "method": "approx",
+    "n_nonzero": 428,
+    "W+": 63434.5,
+    "W-": 28371.5,
+    "rank_biserial": 0.3819
+   },
+   "per_project": {
+    "boto3": {
+     "n": 100,
+     "valuerts_median": 1.0,
+     "other_median": 0.9321,
+     "lower": 0,
+     "equal": 2,
+     "higher": 98
+    },
+    "fsspec": {
+     "n": 100,
+     "valuerts_median": 0.0626,
+     "other_median": 0.0036,
+     "lower": 7,
+     "equal": 0,
+     "higher": 93
+    },
+    "networkx": {
+     "n": 100,
+     "valuerts_median": 0.0001,
+     "other_median": 0.0001,
+     "lower": 28,
+     "equal": 60,
+     "higher": 12
+    },
+    "packaging": {
+     "n": 100,
+     "valuerts_median": 0.0842,
+     "other_median": 0.0965,
+     "lower": 26,
+     "equal": 37,
+     "higher": 37
+    },
+    "s3transfer": {
+     "n": 100,
+     "valuerts_median": 0.078,
+     "other_median": 0.0009,
+     "lower": 27,
+     "equal": 27,
+     "higher": 46
+    },
+    "urllib3": {
+     "n": 100,
+     "valuerts_median": 0.0274,
+     "other_median": 0.2691,
+     "lower": 48,
+     "equal": 46,
+     "higher": 6
+    }
+   }
+  },
+  "S and F, without release merges": {
+   "label": "held-out S and F no release merges",
+   "n": 460,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0563,
+   "valuerts_mean": 0.1558,
+   "other_median": 0.0149,
+   "other_mean": 0.163,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    0.0,
+    0.055
+   ],
+   "lower": 132,
+   "equal": 172,
+   "higher": 156,
+   "p": 0.2724172397830974,
+   "wilcoxon": {
+    "p": 0.2724172397830974,
+    "method": "approx",
+    "n_nonzero": 288,
+    "W+": 22360.5,
+    "W-": 19255.5,
+    "rank_biserial": 0.0746
+   },
+   "per_project": {
+    "boto3": {
+     "n": 4,
+     "valuerts_median": 0.5,
+     "other_median": 0.0486,
+     "lower": 0,
+     "equal": 2,
+     "higher": 2
+    },
+    "fsspec": {
+     "n": 100,
+     "valuerts_median": 0.0626,
+     "other_median": 0.0036,
+     "lower": 7,
+     "equal": 0,
+     "higher": 93
+    },
+    "networkx": {
+     "n": 100,
+     "valuerts_median": 0.0001,
+     "other_median": 0.0001,
+     "lower": 28,
+     "equal": 60,
+     "higher": 12
+    },
+    "packaging": {
+     "n": 100,
+     "valuerts_median": 0.0842,
+     "other_median": 0.0965,
+     "lower": 26,
+     "equal": 37,
+     "higher": 37
+    },
+    "s3transfer": {
+     "n": 56,
+     "valuerts_median": 0.0793,
+     "other_median": 0.1235,
+     "lower": 23,
+     "equal": 27,
+     "higher": 6
+    },
+    "urllib3": {
+     "n": 100,
+     "valuerts_median": 0.0274,
+     "other_median": 0.2691,
+     "lower": 48,
+     "equal": 46,
+     "higher": 6
+    }
+   }
+  },
+  "S and F, release merges": 140,
+  "S and F, release merge undecided": 0
+ },
+ "5_secs": -0.3,
+ "6": {
+  "one_process": {
+   "n": 607,
+   "mean": 0.4495,
+   "median": 0.3847
+  },
+  "isolated_substituted": {
+   "n": 607,
+   "mean": 0.4524,
+   "median": 0.3847
+  },
+  "isolated_rows": 254,
+  "projects": [
+   "datasette",
+   "loguru",
+   "pvlib",
+   "sphinx",
+   "sqlglot"
+  ],
+  "mark": "partly isolated; seaborn and pygments pending; sympy, dask, xarray, sqlalchemy in one process"
+ },
+ "6_secs": 0.5,
+ "7": {
+  "sqlalchemy-f6.json": {
+   "file": "valuerts_memory/sqlalchemy-f6.json",
+   "proviso": null,
+   "src_head": "72496f9be0",
+   "dc_engine": "/home/thnam/devmap-v26/src/dc_engine",
+   "started": "2026-12-17T19:49:15Z",
+   "tags_at_head": null,
+   "ancestor_of_proviso-v2.5.1": false,
+   "ancestor_of_proviso-v2.6.0": true,
+   "peaks": {
+    "load_largest_rss_mb|F6": {
+     "n": 10,
+     "max": 1557,
+     "median": 1550.5
+    },
+    "load_largest_rss_mb|off": {
+     "n": 10,
+     "max": 3595,
+     "median": 3557.0
+    },
+    "load_pss_sum_peak_mb|F6": {
+     "n": 10,
+     "max": 1549,
+     "median": 1541.5
+    },
+    "load_pss_sum_peak_mb|off": {
+     "n": 10,
+     "max": 3587,
+     "median": 3549.0
+    },
+    "load_rss_sum_peak_mb|F6": {
+     "n": 10,
+     "max": 1557,
+     "median": 1550.5
+    },
+    "load_rss_sum_peak_mb|off": {
+     "n": 10,
+     "max": 3595,
+     "median": 3557.0
+    },
+    "maxrss_self_mb|F6": {
+     "n": 10,
+     "max": 1713,
+     "median": 1552.0
+    },
+    "maxrss_self_mb|off": {
+     "n": 10,
+     "max": 4315,
+     "median": 4109.0
+    },
+    "rest_largest_rss_mb|F6": {
+     "n": 10,
+     "max": 1706,
+     "median": 1545.0
+    },
+    "rest_largest_rss_mb|off": {
+     "n": 10,
+     "max": 4304,
+     "median": 4109.0
+    },
+    "rest_pss_sum_peak_mb|F6": {
+     "n": 10,
+     "max": 3349,
+     "median": 1578.0
+    },
+    "rest_pss_sum_peak_mb|off": {
+     "n": 10,
+     "max": 4551,
+     "median": 4143.5
+    },
+    "rest_rss_sum_peak_mb|F6": {
+     "n": 10,
+     "max": 3386,
+     "median": 1598.0
+    },
+    "rest_rss_sum_peak_mb|off": {
+     "n": 10,
+     "max": 4607,
+     "median": 4163.0
+    },
+    "rss_after_imports_mb|F6": {
+     "n": 10,
+     "max": 21,
+     "median": 21.0
+    },
+    "rss_after_imports_mb|off": {
+     "n": 10,
+     "max": 21,
+     "median": 21.0
+    },
+    "vmhwm_after_load_mb|F6": {
+     "n": 10,
+     "max": 1567,
+     "median": 1552.0
+    },
+    "vmhwm_after_load_mb|off": {
+     "n": 10,
+     "max": 3597,
+     "median": 3559.0
+    },
+    "vmhwm_end_mb|F6": {
+     "n": 10,
+     "max": 1713,
+     "median": 1552.0
+    },
+    "vmhwm_end_mb|off": {
+     "n": 10,
+     "max": 4315,
+     "median": 4109.0
+    },
+    "vmrss_after_load_mb|F6": {
+     "n": 10,
+     "max": 761,
+     "median": 751.0
+    },
+    "vmrss_after_load_mb|off": {
+     "n": 10,
+     "max": 2829,
+     "median": 2798.0
+    },
+    "vmrss_end_mb|F6": {
+     "n": 10,
+     "max": 1490,
+     "median": 1384.0
+    },
+    "vmrss_end_mb|off": {
+     "n": 10,
+     "max": 3599,
+     "median": 3465.0
+    }
+   }
+  },
+  "sqlalchemy.json": {
+   "file": "valuerts_memory/sqlalchemy.json",
+   "proviso": "proviso-v2.5.1",
+   "src_head": null,
+   "dc_engine": null,
+   "started": "2026-12-16T06:09:20Z",
+   "peaks": {
+    "load_largest_rss_mb|": {
+     "n": 10,
+     "max": 3596,
+     "median": 3558.0
+    },
+    "load_pss_sum_peak_mb|": {
+     "n": 10,
+     "max": 3588,
+     "median": 3548.5
+    },
+    "load_rss_sum_peak_mb|": {
+     "n": 10,
+     "max": 3596,
+     "median": 3558.0
+    },
+    "maxrss_children_mb|": {
+     "n": 10,
+     "max": 4317,
+     "median": 4108.5
+    },
+    "maxrss_self_mb|": {
+     "n": 10,
+     "max": 4317,
+     "median": 4109.0
+    },
+    "rest_largest_rss_mb|": {
+     "n": 10,
+     "max": 4304,
+     "median": 4110.0
+    },
+    "rest_pss_sum_peak_mb|": {
+     "n": 10,
+     "max": 4540,
+     "median": 4142.0
+    },
+    "rest_rss_sum_peak_mb|": {
+     "n": 10,
+     "max": 4598,
+     "median": 4163.0
+    },
+    "rss_after_imports_mb|": {
+     "n": 10,
+     "max": 21,
+     "median": 21.0
+    },
+    "vmhwm_after_load_mb|": {
+     "n": 10,
+     "max": 3598,
+     "median": 3559.0
+    },
+    "vmhwm_end_mb|": {
+     "n": 10,
+     "max": 4317,
+     "median": 4109.0
+    },
+    "vmrss_after_load_mb|": {
+     "n": 10,
+     "max": 2829,
+     "median": 2798.5
+    },
+    "vmrss_end_mb|": {
+     "n": 10,
+     "max": 3606,
+     "median": 3465.5
+    }
+   }
+  }
+ },
+ "7_secs": 0.0
+}
