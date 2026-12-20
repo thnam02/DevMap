@@ -9,7 +9,7 @@
 #     ~/cloud-queue/pc_nriso_full.json) and it is marked ready for cloud/queue.sh (trace; a trace the PC owns is skipped).
 # The PC only copies back, verifies, commits and pushes (lanes/cloud_handover.sh reads the verdicts written here).
 H=/home/thnam; V=$H/proviso-dev/research/v2; Q=$H/cloud-queue; L=$H/cloud-logs; LOG=$L/autodrive.log
-mkdir -p $Q/verdict $Q/pc-hold $Q/pc-owns $Q/ready $V/results/cloud/nriso
+mkdir -p $Q/verdict $Q/pc-hold $Q/pc-owns $Q/ready $Q/nriso-started $V/results/cloud/nriso
 log() { echo "$(date -u +%FT%TZ) autodrive: $*" >> $LOG; }
 nriso_work() {   # as lanes/cloud_handover.sh: the NameRTS isolation still to run per spec
   case $1 in
@@ -34,7 +34,7 @@ while true; do
   done
   for vf in $(grep -l '^passed$' $Q/verdict/* 2>/dev/null); do
     spec=$(basename $vf)
-    [ -e $Q/ready/$spec ] && continue
+    [ -e $Q/nriso-started/$spec ] && continue
     if [ -e $Q/pc-hold/$spec ]; then
       [ -e $Q/pc-hold/$spec.said ] || { log "$spec: passed; waiting for the PC unit in progress (pc-hold)"; touch $Q/pc-hold/$spec.said; }
       continue
@@ -46,7 +46,29 @@ while true; do
       tmux new-session -d -s nriso-$nb-$nn "bash $V/cloud/nriso_cloud.sh $nb $nn"
       echo "nriso-$nb-$nn" >> $Q/jobs; log "$spec: NameRTS isolation $nb $nn started"
     done <<< "$(nriso_work $spec)"
-    touch $Q/ready/$spec; log "$spec: ready for the queue (trace)"
+    touch $Q/nriso-started/$spec
+    [ -e $Q/ready/$spec ] || { touch $Q/ready/$spec; log "$spec: ready for the queue (trace)"; }
+  done
+  # (user, 2026-12-21) trace before the check passes: ~/cloud-queue/trace-early/SPEC ("cond=any" or "cond=ids": the
+  # check's test ids equal on both machines). The PC's rows of the project must be here (results/trace10/rows-b1.jsonl,
+  # synced by the PC). 3 rows the PC traced are traced here and compared (cloud/trace_identity.sh); identical: the
+  # PC's ownership marker is removed and the project is marked ready (the queue traces the rest); differs: stopped.
+  for tf in $(ls $Q/trace-early 2>/dev/null); do
+    spec=$tf; [ -e $Q/trace-early.done/$spec ] && continue
+    cond=$(sed -n 's/^cond=//p' $Q/trace-early/$spec)
+    if [ "$cond" = ids ]; then
+      f=$V/results/cloud_equiv/$spec.json; [ -s $f ] || continue
+      python3 -c "import json,sys; r=json.load(open('$f')); sys.exit(0 if all(x['only_pc_n']==0 and x['only_cloud_n']==0 for x in r['pairs']) else 1)" || {
+        [ -e $Q/verdict/$spec ] && { mkdir -p $Q/trace-early.done; echo "ids differ" > $Q/trace-early.done/$spec; log "$spec: early trace STOPPED: the check's ids still differ"; }
+        continue; }
+    fi
+    mkdir -p $Q/trace-early.done; echo running > $Q/trace-early.done/$spec
+    p=${spec#b1-}; log "$spec: early trace: identity check of 3 rows the PC traced"
+    ( bash $V/cloud/trace_identity.sh $p > $L/identity-$p.log 2>&1
+      if python3 -c "import json,sys; sys.exit(0 if json.load(open('$V/results/cloud/trace10/identity-$p.json'))['identical'] else 1)"; then
+        rm -f $Q/pc-owns/$spec.trace; touch $Q/ready/$spec; echo identical > $Q/trace-early.done/$spec
+        log "$spec: identity identical: its trace is handed to the cloud (ready)"
+      else echo differs > $Q/trace-early.done/$spec; log "$spec: identity DIFFERS: early trace STOPPED (reported)"; fi ) &
   done
   sleep 60
 done
