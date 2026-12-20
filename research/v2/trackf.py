@@ -490,6 +490,20 @@ def step_record(version, job):
             info["longest_files"] = sorted(took.items(), key=lambda kv: -kv[1])[:15]
     info.update({"record_s": round(time.time() - t, 3), "record_mono_s": round(time.monotonic() - tm, 3),
                  "tmpdir": os.environ.get("TMPDIR")})
+    # (user, 2026-12-21) every recording keeps its pytest run's exit code and whole output (the datasette suite of
+    # block R20261220T115631Z was short and nothing of its run was kept) and the open-file limit it ran under. The
+    # folder is outside the block's work folder (which is removed after the block). v2.5.1/v2.6.0 maps are recorded by
+    # the tool's own recorder: their pytest output is not reachable here (their test count is in map_tests).
+    import resource
+    info["nofile"] = list(resource.getrlimit(resource.RLIMIT_NOFILE))
+    lp = getattr(PL, "LAST_PYTEST", [None])[0]
+    if lp and version in ("suite", "testmon"):
+        keep = os.path.join(WORKD, "pytest-out", j["bench"], j["project"])
+        os.makedirs(keep, exist_ok=True)
+        f = os.path.join(keep, f"{version}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.txt")
+        with open(f, "w") as fh:
+            fh.write(f"exit {lp['rc']} ({lp['what']})\n== stdout\n{lp['stdout'] or ''}\n== stderr\n{lp['stderr'] or ''}\n")
+        info.update({"pytest_rc": lp["rc"], "pytest_out": f})
     json.dump(info, open(j["result"], "w"))
 
 
