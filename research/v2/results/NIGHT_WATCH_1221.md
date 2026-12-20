@@ -139,3 +139,8 @@ results/MORNING_REPORT_1221.md.
   cloud/equiv.py passes it on (8775572b, cloud only; pipeline.py unchanged; verified on the cloud). sqlglot check rerun
   20:03Z (outputs kept as run5). The dask check started 19:31Z before this: it has dask's CPU count (12) but not the
   arena setting; rerun if it faults or differs.
+- 20:08Z sqlglot PASSED with the arena setting reaching pytest (1,324 / 1,301 tests, 0 differ); moved. Its trace was
+  complete on the PC. Its NameRTS isolation, started by autodrive at 20:07Z, would also have missed the setting
+  (NameRTS's test runs use pipeline.env too): held before any job ran (its chunk files still the PC's copies), then
+  restarted 20:10Z through cloud/envpass.py (3ce37d46, nriso_cloud.sh 3d3a2ff1; verified: the setting reaches
+  pipeline.env). Unset for every other project, so nothing else changes.
