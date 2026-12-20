@@ -67,6 +67,7 @@ if [ ! -e $OV/nq.trace.done ]; then
   q=$(pgrep -f "^bash $V/lanes/night_queue.sh" | head -1)
   if [ -n "$q" ]; then
     until grep -a 'trace main: waiting for nriso_full.done' $B/night_queue.log >/dev/null 2>&1; do sleep 30; done
+    touch $OV/nriso_ctl.owns   # nw_resume.sh does not start night_queue.sh again
     pkill -P $q sleep; kill $q; sleep 2
     log "night_queue.sh (pid $q) stopped in its wait for nriso_full.done: the trace's main part goes first (user, 2026-12-20)"
     $NW "night_queue.sh stopped while waiting (not mid-step): the trace's main part runs before NameRTS isolation (user, 2026-12-20); nriso_ctl.sh does its last steps"
