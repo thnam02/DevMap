@@ -20,7 +20,11 @@ pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
     *) echo "/usr/bin/env NAMERTS_DEPS=$W/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $W/nrbench-venvs/$1/bin/python" ;;
   esac
 }
-E="NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=$O/$b-$n.md"
+# the work folder by its real path (/home/thnam is a link to /home/cloud_valuerts on the cloud): NameRTS takes the
+# project root from the working directory, which the kernel gives as the real path; trees named under the link were
+# "not under project root" (2026-12-20, every pair of the first cloud jobs)
+WP=$(readlink -f $W)
+E="PROVISO_WORK=$WP NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=$O/$b-$n.md"
 sleep 90   # the queue starts the project's trace first (cloud/queue.sh polls every 30 s): it takes CPUs first
 s0=$(date +%s); start=$(date -u +%FT%TZ)
 case $b in
