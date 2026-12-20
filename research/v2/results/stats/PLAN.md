@@ -886,3 +886,82 @@ The user's text:
 - Order (user, 2026-12-20): the full run comes after NameRTS and the trace rows in the cloud queue. It reads source
   only, so it may start on a project before that project's equivalence check; the changed-files check stays on every
   pair.
+
+## 12. Exploratory: shared-state detection prototype (user, 2026-12-21; recorded before any number)
+
+**Label: exploratory, on development and agent/reversed-fix cases only (B1 commit pairs, B3 agent patches); reported
+whatever it shows.** No held-out case. Code: branch `redesign/state-deps` at b97bbacf (v2.6.0 at a7ebd14b plus one new
+file, `src/dc_engine/statedeps.py`; no file of the frozen tool changes), checked out in a separate worktree
+(~/statedeps-wt), never merged into eval-pc. Bugs in statedeps.py itself may be fixed on that branch, one commit per fix
+with the reason. Runs on the PC's side slice only (never the cloud), pauses during any timing block, and comes after the
+trace units. Demo (redesign/demo/README.md) checked first: 11 passed and rec.json written (2026-12-20 17:20Z).
+
+**Cases (40)**, from `statedeps_cases.py` (writes results/statedeps/cases.json): every missed case the cause table
+(results/stats/explore_part8_causes.json, section 8) labels as shared state ("state shared within a test file" or
+"state shared across test files") for any tool, as the main cause or among a mixed case's causes (35, all B3 scenario
+A), plus the 5 B1 sphinx order-dependence rows (results/ORDER_DEPENDENT.md). In brackets: the tests the cause table
+gives that label, per tool.
+
+1. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10323::verified/20250112_ugaiforge` A (shared-state tests: proviso 1, testmon 1)
+2. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20` A (shared-state tests: proviso 24)
+3. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano` A (shared-state tests: proviso 27, testmon 27)
+4. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b` A (shared-state tests: proviso 3)
+5. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10449::verified/20241120_artemis_agent` A (shared-state tests: proviso 2, testmon 2)
+6. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev` A (shared-state tests: proviso 2, testmon 2)
+7. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1` A (shared-state tests: proviso 4)
+8. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20250410_cortexa` A (shared-state tests: proviso 244, testmon 192)
+9. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6` A (shared-state tests: proviso 21, testmon 21)
+10. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet` A (shared-state tests: proviso 193)
+11. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022` A (shared-state tests: proviso 1)
+12. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5` A (shared-state tests: proviso 197)
+13. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR` A (shared-state tests: proviso 196, testmon 178)
+14. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16` A (shared-state tests: proviso 1, testmon 1)
+15. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b` A (shared-state tests: proviso 196, testmon 178)
+16. B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9902::test/20240820_honeycomb` A (shared-state tests: proviso 121)
+17. B3 sympy__sympy `sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B` A (shared-state tests: testmon 136)
+18. B3 sympy__sympy `sympy__sympy-21379::lite/20240806_SuperCoder2.0` A (shared-state tests: proviso 80, testmon 88)
+19. B3 sympy__sympy `sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev` A (shared-state tests: proviso 3, testmon 3)
+20. B3 sympy__sympy `sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro` A (shared-state tests: testmon 3)
+21. B3 sympy__sympy `sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet` A (shared-state tests: proviso 1)
+22. B3 sympy__sympy `sympy__sympy-22080::verified/20240728_sweagent_gpt4o` A (shared-state tests: testmon 1)
+23. B3 sympy__sympy `sympy__sympy-22098::test/20240820_honeycomb` A (shared-state tests: testmon 382)
+24. B3 sympy__sympy `sympy__sympy-22236::test/20240820_honeycomb` A (shared-state tests: testmon 1)
+25. B3 sympy__sympy `sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022` A (shared-state tests: proviso 16)
+26. B3 sympy__sympy `sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022` A (shared-state tests: proviso 292, testmon 264)
+27. B3 sympy__sympy `sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o` A (shared-state tests: testmon 126)
+28. B3 sympy__sympy `sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0` A (shared-state tests: testmon 407)
+29. B3 sympy__sympy `sympy__sympy-23534::verified/20240920_solver` A (shared-state tests: proviso 13, testmon 2)
+30. B3 sympy__sympy `sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b` A (shared-state tests: proviso 5, testmon 5)
+31. B3 sympy__sympy `sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o` A (shared-state tests: testmon 97)
+32. B3 sympy__sympy `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet` A (shared-state tests: proviso 19, testmon 18)
+33. B3 sympy__sympy `sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental` A (shared-state tests: testmon 12)
+34. B3 sympy__sympy `sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1` A (shared-state tests: testmon 12)
+35. B3 sympy__sympy `sympy__sympy-24909::test/20240728_sweagent_gpt4o` A (shared-state tests: testmon 148)
+36. B1 sphinx `1156555fcc63` S (order dependence: `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`)
+37. B1 sphinx `465b758a35f6` S (order dependence: `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`)
+38. B1 sphinx `dcfaa98e8072` S (order dependence: `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`)
+39. B1 sphinx `f7b98a03c631` S (order dependence: `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`)
+40. B1 sphinx `fdf5411c1c32` S (order dependence: `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`)
+
+**Recording.** At each case's base commit (B3: the instance's base with the reference tests, as the stored run; B1: the
+pair's parent), the tests are run with `-p statedeps` next to the normal recorder, in the same process layout and test
+order as the run in which the failure was observed. Recorded once with `STATEDEPS_SCOPE=touched` and once with
+`STATEDEPS_SCOPE=all`.
+
+**Selection.** `statedeps.closure(data, changed)`, where `changed` is the set of functions the patch changes as the tool
+(v2.6.0, default set) computes it. Selected = the default ValueRTS v2.6.0 selection plus what closure adds.
+
+**Measures per case.** (a) complete or not (every failing test selected, missed_visible main, original beside); (b)
+tests added beyond the default; (c) tests the order-in-file mode (v2.6.0 "default,F2") adds for the same case; (d)
+whether `touched` and `all` agree (same selection, same completeness).
+
+**Overhead per project** (sphinx, sympy): recording time with the plugin (`touched`) against the normal recorder alone,
+3 repeats each, same machine, never during a timing block. Indicative only; not for any timing table.
+
+**Stop rule (fixed now).** The extension passes only if it completes at least as many of these 40 cases as the
+order-in-file mode AND the `touched` overhead is at most 25% on the median project. Otherwise it is reported as not
+adopted.
+
+**Steps.** Smoke test on 3 cases (2 sphinx, 1 sympy) with the measures and any prototype fault reported before the rest;
+then all cases. Output: results/statedeps/rows.jsonl and SUMMARY.md (per-case table, totals against the order-in-file
+mode, the overhead table, the verdict by the stop rule). Trees removed in the 12-20 cleanup are regenerated as needed.
