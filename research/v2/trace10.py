@@ -629,6 +629,10 @@ def main():
         return units(a[1])
     if a[:1] == ["status"]:
         return status()
+    import cloud_moved as CM
+    if len(a) > 1 and CM.moved(a[1]):   # (user, 2026-12-20) its remaining rows are traced on the cloud machine
+        print(f"trace10 {a[0]} {a[1]}: moved to the cloud machine (overnight/cloud_moved); not run here", flush=True)
+        return
     install()
     if a[0] == "b1":
         R.rerun_b1(a[1], ids=IDS)
