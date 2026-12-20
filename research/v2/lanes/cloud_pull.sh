@@ -3,7 +3,7 @@
 # record results/cloud/jobs/trace-*.json on the cloud not yet taken, its rows file (results/cloud/trace10/<job>/
 # results/rows-<bench>.jsonl), its job record and, once written, the identity check
 # (results/cloud/trace10/identity-sqlglot.json) are copied back, verified by sha256, committed one file each and pushed.
-# Reports: ~/proviso-logs/cloud_handover.log ("REPORT trace ...").   Never deletes on either side.
+# Pauses while a timing block (trackf-*) runs on the PC. Reports: ~/proviso-logs/cloud_handover.log ("REPORT trace ...").   Never deletes on either side.
 H=$HOME; DEV=$H/proviso-dev; V=$DEV/research/v2; ST=$H/proviso-work/v2/cloud-handover; L=$H/proviso-logs/cloud_handover.log
 CV=/home/thnam/proviso-dev/research/v2; G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 log() { echo "$(date -u +%FT%TZ) cloud_pull: $*" >> $L; }
@@ -16,7 +16,9 @@ pushfile() {
    GIT_TERMINAL_PROMPT=0 git push -q origin eval-pc 2>&1 | grep -vE 'moved|new location|DevMap'); return 0
 }
 mkdir -p $ST
+timing() { systemctl --user list-units 'trackf-*' --state=active --no-legend 2>/dev/null | grep -q .; }
 while true; do
+  while timing; do sleep 60; done   # a timing block on the PC: no copy, no ssh (user rule, as cloud_handover.sh)
   for k in $(ssh -o BatchMode=yes cloud "cd $CV/results/cloud/jobs 2>/dev/null && ls trace-*.json 2>/dev/null" | sed 's/\.json$//'); do
     [ -e $ST/$k.pulled ] && continue
     d=${k#trace-}; b=${d%%-*}
