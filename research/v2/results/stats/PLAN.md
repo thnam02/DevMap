@@ -812,3 +812,41 @@ approved 6 GB cap (the rows Track E ran there: B1 sympy, sqlalchemy, dask, xarra
 - The side-slice rows run first; their safety tables go to the user as soon as they exist, marked "partial, large
   projects pending".
 - The 6 GB cap is not raised. A row that exceeds it is recorded as not traced, with the reason.
+
+## 11. Baseline: pytest-impacted (static import graph) (user, 2026-12-20; recorded before any selection runs)
+
+pytest-impacted is a third-party pytest plugin on PyPI that selects tests from the static import graph (git diff ->
+AST import parsing -> dependency graph -> impacted test files). It is a new baseline, not TDAD. The user's text:
+
+"Baseline: pytest-impacted (static import graph).
+ - Version: the latest release on PyPI on the day of the first run;
+   record the exact version and hash. Rust extension off.
+ - Invocation: its standalone `impacted-tests` command (or the
+   plugin's collect-only output) to obtain the selected tests.
+ - Per-project settings (package module name, tests directory) are
+   decided from each project's layout only, before any selection.
+ - How the change is given: commit pairs use its branch mode against
+   the base commit; reversed fixes and agent patches are applied to
+   the working tree and use its unstaged mode. On 3 pairs per
+   benchmark, check that the changed files it reports equal the files
+   in our stored diff; stop if they differ.
+ - Scoring: identical to the other tools (same universe, same
+   complete-case definition, same test-time share). Its file-level
+   selection is expanded to the tests in those files.
+ - Failures: if the tool errors or cannot analyse a project, the rows
+   count as 'did not run' with a reduced denominator, as for NameRTS
+   and TDAD. The full suite is never substituted.
+ - Scope: all four benchmarks, scenarios S and F. Held-out is run and
+   reported like every other tool; no setting is chosen by looking at
+   held-out results.
+ - Expectation recorded before the run: high completeness at a cost
+   near EkstaP's. The result is reported whatever it shows.
+ - Selection seconds from this run are indicative only and are not
+   used in a timing table."
+
+How it is run (user, 2026-12-20):
+- Installed in a copy of each environment, or in one separate environment used only for selection; no live
+  environment is changed.
+- Smoke test first: 5 pairs on B1 loguru, the selected counts beside testmon's and EkstaP's.
+- Output: `results/impacted/rows.jsonl` in the usual row format, and `results/impacted/SUMMARY.md`.
+- Runs on the cloud machine (rows carry machine="cloud"), after the work ahead of it in the cloud queue.
