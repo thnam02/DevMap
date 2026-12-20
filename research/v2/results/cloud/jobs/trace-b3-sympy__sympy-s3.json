@@ -1,0 +1,12 @@
+{
+ "key": "trace-b3-sympy__sympy-s3",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T17:52:25Z",
+ "end": "2026-12-20T19:12:46Z",
+ "hours": 1.34,
+ "peak_gib": 3.16,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b3-sympy__sympy-s3 TRACE10_IDS=sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507,sympy__sympy-21101::test/20250227_sweagent-claude-3-7-20250219,sympy__sympy-21286::test/20240820_honeycomb,sympy__sympy-21379::lite/20240806_SuperCoder2.0,sympy__sympy-21567::test/20240728_sweagent_gpt4o,sympy__sympy-21596::verified/20241030_nfactorial,sympy__sympy-21930::verified/20241212_epam-ai-run-claude-3-5-sonnet,sympy__sympy-21932::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022,sympy__sympy-22080::verified/20250930_zai_glm4-6,sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022,sympy__sympy-22773::test/20240728_sweagent_gpt4o,sympy__sympy-22914::verified/20241001_nfactorial,sympy__sympy-23191::lite/20241207_kodu_sonnet_v1,sympy__sympy-23296::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022,sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219,sympy__sympy-24066::verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor,sympy__sympy-24213::lite/20240728_sweagent_gpt4o,sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash, TRACE10_TREE=tr10s3 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b3-sympy__sympy-s3 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
