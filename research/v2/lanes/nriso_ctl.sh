@@ -60,28 +60,19 @@ compress run b1
 [ -n "${S1:-}" ] && compress case ${U1#nrisof-} $S1 $E1
 c1=$(cgb); v1=$(vgb)
 $NW "compression pass done (b1 group and ${U1:-no} case logs): C: $c0 -> $c1 GB free; free inside the virtual disk $v0 -> $v1 GB; the 9 unattributed sympy logs left"
-# 3
-if [ ! -e $OV/nq.trace.done ]; then
-  log "waiting for the trace's side part (nq.trace.side.done)"
-  until [ -e $OV/nq.trace.side.done ]; do sleep 120; done
+# 3 (user, 2026-12-20: non-timing work moves to the cloud machine) the trace's main part and both cost simulations are
+#   cloud work: not run here. night_queue.sh is stopped in its wait for nriso_full.done (never mid-step) so that it does
+#   not start them either; after_tag.done is not made (section 8 and the later queue items are cloud work too).
+if [ ! -e $OV/nriso_ctl.nq_stopped ]; then
   q=$(pgrep -f "^bash $V/lanes/night_queue.sh" | head -1)
   if [ -n "$q" ]; then
     until grep -a 'trace main: waiting for nriso_full.done' $B/night_queue.log >/dev/null 2>&1; do sleep 30; done
     touch $OV/nriso_ctl.owns   # nw_resume.sh does not start night_queue.sh again
     pkill -P $q sleep; kill $q; sleep 2
-    log "night_queue.sh (pid $q) stopped in its wait for nriso_full.done: the trace's main part goes first (user, 2026-12-20)"
-    $NW "night_queue.sh stopped while waiting (not mid-step): the trace's main part runs before NameRTS isolation (user, 2026-12-20); nriso_ctl.sh does its last steps"
+    log "night_queue.sh (pid $q) stopped in its wait for nriso_full.done: the trace main part and the simulations run on the cloud (user, 2026-12-20)"
+    $NW "night_queue.sh stopped while waiting (not mid-step): the trace main part and the cost simulations are cloud work (user, 2026-12-20)"
   fi
-  for mode in main sim; do
-    [ -e $OV/nq.trace.$mode.done ] && continue
-    log "trace $mode"; bash $V/lanes/trace10_run.sh $mode; rc=$?
-    $NW "trace step $mode exit $rc"; touch $OV/nq.trace.$mode.done
-  done
-  touch $OV/nq.trace.done
-  if [ ! -e $OV/nq.rest.done ]; then
-    touch $OV/after_tag.done; touch $OV/nq.rest.done
-    $NW "after_tag.done made: section 8 (part8_run.sh) and the rest of the earlier queue go on their own gates"
-  fi
+  touch $OV/nriso_ctl.nq_stopped
 fi
 # 4
 echo "nriso_ctl.sh $(date -u +%FT%TZ): NameRTS isolation one case at a time (user, 2026-12-20)" > $OV/main.window
