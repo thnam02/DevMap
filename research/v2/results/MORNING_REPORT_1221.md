@@ -18,6 +18,7 @@ None so far.
 
 ## 3. Failed or retried
 
+- B1b sympy NameRTS isolation: stopped 19:47Z for the same reason (65 GiB after init, 0 records).
 - B1 sympy NameRTS isolation: stopped, cannot run (each pair needs ~195 GB: one live process per test file); recorded
   as did not run, as on the PC on 12-05. Stored one-process rows unchanged.
 - False done markers (10:23Z trace units; nriso_full / nriso_full_b3 with 8 failed B3 flask cases): set aside, causes
@@ -25,13 +26,15 @@ None so far.
 
 ## 4. Equivalence verdicts now
 
+sqlalchemy: ids match (identity rows identical, trace moved), 1 timing test differs.
 Passed: B1 pylint (19:00Z), B1 datasette, loguru, pvlib, pygments, seaborn, sphinx, sympy, xarray; SWE flask, pytest, seaborn, sphinx,
 sympy, xarray; held-out all 6. Running again: sqlglot (PC CPU count and memory for DuckDB), sqlalchemy (PC Python build), dask (alone).
 sqlglot: cause found (malloc arenas, see TOOL_ADJUSTMENTS.md), rerun with the PC's arena count. Still differs: SWE pylint 4175 (2 functional tests).
 
 ## 5. Running, estimates
 
-- B3 sympy trace on the cloud: 103 of 123 rows at 19:15Z, all reproduced; last chunk (s2) ends about 19:30Z.
+- B3 sympy trace complete on the cloud (123, all reproduced). B1 sqlalchemy trace on the cloud since 19:44Z (49 pairs,
+  3 chunks; its 3 PC pairs identical on the cloud). The trace merge and both cost simulations start when it ends.
 - B1 sqlalchemy trace: after its check passes.
 - Cloud disk: 39 GB free (warning line 40 GB); finished logs compressed.
 - PC datasette re-record: waits for the miss-causes unit (mc-b1b-251, since 16:12Z) to end.
