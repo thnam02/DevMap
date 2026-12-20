@@ -69,3 +69,17 @@ are not options of NameRTS.
   (sha256 of every file equal). All other cloud environments keep the cloud build; their checks passed on it.
 - Spelling: the cloud has the PC's system spelling packages at the PC's versions (aspell, aspell-en, dictionaries-common,
   enchant-2, hunspell-en-us, libaspell15, libenchant-2-2, libhunspell-1.7-0); pylint's spelling tests depend on them.
+
+### 2026-12-20 19:00Z (night watch): sqlglot's check on the cloud runs with the PC's malloc arena count
+
+glibc reserves address space for up to 8 malloc arenas per online CPU: 128 on the cloud (16 CPUs), 96 on the PC (12).
+Under the per-run address-space cap (pipeline.mem_limit_gb, 10 GB on both machines) sqlglot's tests/test_executor.py
+(TPC-DS/TPC-H) raised MemoryError on the cloud only. With MALLOC_ARENA_MAX=96 (the PC's default) it gives the same
+result as without the cap (1 failed, 59 passed, 420 subtests). sqlglot's cloud units also get the PC's CPU quota (12)
+and memory (MemoryMax = the PC's MemTotal), from which DuckDB sizes its threads and memory limit (12, 19.4 GiB as on
+the PC). Set per project in ~/cloud-queue/unit_props/sqlglot (cloud/cjob.sh 2d9cce44, cloud/equiv_one.sh 53c55f75); no
+environment or package changed; other projects unaffected.
+
+Also (2026-12-20 17:38Z): datasette on the cloud runs from a copy of the shared venv switched to the PC's Python build
+(/home/thnam/proviso-work/venv-pcpy-datasette, PROVISO_PY_DATASETTE in ~/cloud-queue/py_override.env, trackf.py
+afc56944): the cloud's SQLite differed from the PC's in one test (compound select limit).
