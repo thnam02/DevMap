@@ -57,3 +57,15 @@ NameBDP), `README.md` and `build_env.md`.
 
 Our own additions (the rows above this section: file list, `compute_coverage`, `NAMERTS_SCOPE`, `NAMERTS_TEST_DIRS`)
 are not options of NameRTS.
+
+## 2026-12-21 (user): open-file limit, the PC's Python builds on the cloud, spelling packages
+
+- Open-file limit: Track F units on the PC and every cloud job unit and equivalence check run at LimitNOFILE=65536, as
+  the PC's B1 units did. Before this Track F ran at the systemd default 1024, which stopped datasette's plain-suite
+  recording after 842 of 2,798 tests (Errno 24); that recording is not valid and is re-recorded.
+- Python builds: the cloud's own uv builds (CPython 3.12.16 / 3.13.18 built 2026-12-15: SQLite 3.55.0, OpenSSL 3.5.10)
+  differ from the PC's (built 2026-11-24: SQLite 3.54.1, OpenSSL 3.5.9). For the projects whose check had not passed
+  (B1 sqlalchemy, B1 pylint, SWE pylint) the PC's exact builds are used on the cloud, copied to /home/thnam/pc-python
+  (sha256 of every file equal). All other cloud environments keep the cloud build; their checks passed on it.
+- Spelling: the cloud has the PC's system spelling packages at the PC's versions (aspell, aspell-en, dictionaries-common,
+  enchant-2, hunspell-en-us, libaspell15, libenchant-2-2, libhunspell-1.7-0); pylint's spelling tests depend on them.
