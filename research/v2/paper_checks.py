@@ -70,8 +70,14 @@ def lines(p):
     return [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
 
 
+def _id(i):
+    # a commit hash is compared on its first 12 characters (the plan stores 12); a B1b/B3 id is a name, kept whole
+    i = i or ""
+    return i[:12] if re.fullmatch(r"[0-9a-f]{12,40}", i) else i
+
+
 def tkey(t):
-    return (t.get("bench"), t.get("project"), (t.get("id") or "")[:12], t.get("scenario"), t.get("tool"))
+    return (t.get("bench"), t.get("project"), _id(t.get("id")), t.get("scenario"), t.get("tool"))
 
 
 # ------------------------------------------------------------------------------------------------ 1
@@ -102,7 +108,7 @@ def item1():
             d[tkey(r["target"])] = r.get("result")
         out[src]["distinct_targets"] = len(d)
         out[src]["distinct_latest"] = dict(collections.Counter(d.values()))
-    pk = [(t.get("bench"), t.get("project"), (t.get("id") or "")[:12], t.get("scenario"), t.get("tool")) for t in plan]
+    pk = [tkey(t) for t in plan]
     res = collections.Counter(last.get(k, "no result") for k in pk)
     out["v251_plan"] = {"file": "audit/regen_v251.json", "entries": len(plan), "distinct": len(set(pk)),
                         "with_map": sum(1 for t in plan if t.get("map_on_disk")),
