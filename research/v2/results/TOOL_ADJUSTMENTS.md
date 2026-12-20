@@ -83,3 +83,10 @@ environment or package changed; other projects unaffected.
 Also (2026-12-20 17:38Z): datasette on the cloud runs from a copy of the shared venv switched to the PC's Python build
 (/home/thnam/proviso-work/venv-pcpy-datasette, PROVISO_PY_DATASETTE in ~/cloud-queue/py_override.env, trackf.py
 afc56944): the cloud's SQLite differed from the PC's in one test (compound select limit).
+
+### 2026-12-20 19:31Z (night watch): dask's cloud units as sqlglot's
+
+~/cloud-queue/unit_props/dask = the PC's CPU quota (1200%), the PC's memory (MemoryMax = its MemTotal) and
+MALLOC_ARENA_MAX=96: dask.system.cpu_count reads the CPU quota (12, as on the PC; 16 without), and the cloud's larger
+arena and thread counts reached the 10 GB address-space cap ("can't start new thread"). No package or environment
+changed. Its equivalence check runs with a 7,200 s run limit (the cloud's suite took 2,696 s for one pair under load).
