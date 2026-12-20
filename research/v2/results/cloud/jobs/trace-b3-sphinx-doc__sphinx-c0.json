@@ -1,0 +1,12 @@
+{
+ "key": "trace-b3-sphinx-doc__sphinx-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T12:35:09Z",
+ "end": "2026-12-20T12:58:26Z",
+ "hours": 0.39,
+ "peak_gib": 1.71,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b3-sphinx-doc__sphinx-c0 TRACE10_IDS= TRACE10_TREE=tr10c0 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b3-sphinx-doc__sphinx-c0 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b3 sphinx-doc__sphinx",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
