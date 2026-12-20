@@ -850,3 +850,25 @@ How it is run (user, 2026-12-20):
 - Smoke test first: 5 pairs on B1 loguru, the selected counts beside testmon's and EkstaP's.
 - Output: `results/impacted/rows.jsonl` in the usual row format, and `results/impacted/SUMMARY.md`.
 - Runs on the cloud machine (rows carry machine="cloud"), after the work ahead of it in the cloud queue.
+
+### 11a. Second configuration (user, 2026-12-20; declared after the smoke test, before any other pytest-impacted result)
+
+The user's text:
+
+"Second configuration, declared on 20 December after the 5-pair
+ loguru smoke test and before any other pytest-impacted result:
+ the same tool with dependency-file detection off
+ (--no-impacted-dep-files). Reason: the default selects every test
+ when pyproject.toml or a similar file changes, which measures that
+ rule rather than the import graph. Both configurations are run on
+ all four benchmarks and both are reported. The default remains the
+ primary configuration. The smoke rows are kept and marked as seen
+ before this declaration."
+
+- Rows carry `config`: "default" or "no-dep-files". `--no-impacted-dep-files` is the plugin's option; the standalone
+  `impacted-tests` command used here spells the same setting `--no-dep-files`.
+- The 5 smoke rows (B1 loguru, 2026-12-20 10:08Z) get `config: "default"` and `seen_before_declaration: true` added;
+  no other field changes.
+- Order (user, 2026-12-20): the full run comes after NameRTS and the trace rows in the cloud queue. It reads source
+  only, so it may start on a project before that project's equivalence check; the changed-files check stays on every
+  pair.
