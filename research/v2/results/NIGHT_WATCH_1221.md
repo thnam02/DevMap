@@ -123,3 +123,13 @@ results/MORNING_REPORT_1221.md.
   1 pass/fail difference (test_reconnect RecycleTest::test_basic fails on the PC, passes on the cloud; a pool-recycle
   timing test). By the rule (ids match) the cloud repeats the PC's 3 identity rows (started 19:35Z). The cloud's trace
   then leaves out the pairs the PC traced (cloud/trace_cloud.sh 2a8cde31): 49 of 52 pairs, in 3 chunks.
+- 19:39Z sqlalchemy identity: the cloud's 3 rows identical to the PC's: its trace moved to the cloud (49 pairs, 3
+  chunks), started 19:44Z after memory was freed.
+- 19:44Z Cloud stalled since 19:26Z: memguard had frozen all three NameRTS jobs (B1b sympy 65 GiB, B1 xarray c0 20,
+  c2 24) at 14 GiB free; frozen jobs keep their memory, so nothing could start (load 0; sqlalchemy trace and dask check
+  waiting). B1b sympy's NameRTS had written 0 records after a 4,338 s NameRTS init and held 65 GiB: the same
+  one-process-per-test-file growth as B1 sympy. Stopped at 19:47Z (no record lost; marker
+  ~/cloud-queue/nriso-b1b-sympy__sympy.stopped); recorded as did not run (memory), stored rows unchanged. The xarray
+  chunks (records being written, 20-24 GiB) thawed and continue. memguard can still stall the machine when the frozen
+  jobs alone hold the memory; watched at each check.
+- 19:44Z B3 sympy trace complete on the cloud: 123 of 123 rows (c0 4, s1-s6 20/20/20/20/20/19), all reproduced.
