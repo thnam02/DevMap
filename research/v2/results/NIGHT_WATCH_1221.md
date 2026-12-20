@@ -46,3 +46,28 @@ results/MORNING_REPORT_1221.md.
   2.1-sonnet-20241022 (A). The selection rests on one changed import-time key, sphinx.util.requests:_session (a
   requests Session built at import). The row is kept aside. A PC re-trace of the row into a separate folder
   (trace10-check, not the rows) runs after the datasette block, to see whether it reproduces on the PC.
+- 17:44Z The B1 sympy NameRTS driver had started its last chunk (c1, 17:39Z): stopped with its driver (same memory
+  growth; no record written).
+- 17:45Z flask's check passed with the normaliser fix (464 / 471 tests, 0 differ): moved; its NameRTS isolation (B1b
+  and B3, the 8 B3 cases that failed on the PC included) started on the cloud. Its trace was already complete on the PC.
+- 17:45Z sqlglot still differed (158 / 155): the check's output shows MemoryError and "failed to map segment" in
+  test_executor: the run's address-space cap (10 GB, the same on both machines) is reached on the cloud because DuckDB
+  sizes itself from the machine (cloud 16 threads / 100.6 GiB memory limit, PC 12 / 19.4 GiB). A unit with the PC's CPU
+  quota (1200%) and memory (MemoryMax = the PC's MemTotal) gives DuckDB exactly the PC's values (12, 19.4 GiB). Applied
+  to sqlglot only, through per-project unit properties (cloud/cjob.sh 2d9cce44, cloud/equiv_one.sh 53c55f75,
+  ~/cloud-queue/unit_props/sqlglot); environment unchanged. Check rerun.
+- 17:45Z SWE pylint 4175: 2 tests still differ on the PC's Python build (await_outside_async fails on the PC and passes
+  on the cloud; stop_iteration_inside_generator the reverse); unbalanced_tuple_unpacking now agrees. astroid is
+  identical; the environments differ only in the editable pylint stamp (2.10.3.dev0 on the PC from a later instance,
+  2.10.0.dev0 on the cloud). Open. SWE pylint's trace is complete on the PC, so nothing waits on it tonight.
+- 17:47Z B3 sympy trace: 340 s a row in one process (123 rows, ~11.6 h). cloud/trace_split.sh (3b8d701a) stops it right
+  after its next row is written (no row lost) and runs the rest as 6 chunks (each its own tree; the B3 trace reads
+  trees only).
+- 17:50Z B1 dask trace on the PC: 50/50 pairs, 100 rows, all reproduced (unit ended 17:22Z, peak 6.0 GB = its cap, no
+  failure); its rows were committed in cdd01cbb (whose message names only sqlalchemy). Done marker written.
+- 17:50Z The PC's B1b and B3 trace rows (flask 10 + 8, pylint 40 + 27) had never been committed (new files the side
+  units wrote): committed (cd7a7295, c946e585).
+- 17:50Z Shared-state smoke case 1 (B3 sphinx-10435) ran without fault: base outcomes equal the stored ones in all
+  three runs (1,758). Default 350 selected, 27 missed (visible); order-in-file complete (1,017, +670); closure touched
+  complete (+1,112, 1,445 of 1,747), all complete (+1,106); touched and all do not agree (6 tests). Recorder alone
+  73.3 s, touched 95.8 s (+31%), all 106.4 s (+45%), indicative. Cases 2-3 wait for the datasette block.
