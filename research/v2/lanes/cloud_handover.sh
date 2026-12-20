@@ -12,6 +12,7 @@
 # pushed. Reports: ~/proviso-logs/cloud_handover.log.   Never deletes on either side.
 H=$HOME; W=$H/proviso-work/v2; DEV=$H/proviso-dev; V=$DEV/research/v2; OV=$W/overnight
 L=$H/proviso-logs/cloud_handover.log; ST=$W/cloud-handover; mkdir -p $ST $OV/cloud_moved
+cd $H   # rsync paths and anchored excludes are relative to the home folder (the same on both machines)
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"
 CV=/home/thnam/proviso-dev/research/v2
 log() { echo "$(date -u +%FT%TZ) cloud_handover: $*" >> $L; }
