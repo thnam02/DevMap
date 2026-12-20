@@ -199,3 +199,4 @@ results/MORNING_REPORT_1221.md.
   base_tree_equal_but note (only .dc-engine/ differs). Not yet on the PC: cloud_pull is paused while the datasette
   block unit is active; the file stays on the cloud until the pull loop runs (no hand pull: nothing waits on it).
   Cloud still idle behind the frozen xarray NameRTS (15.8 GiB free); PC unchanged; C: 30 GB free.
+- 22:44Z No change: cloud idle (load 0.0) behind the 4 frozen B1 xarray NameRTS chunks, 15.8 GiB free, disk 37 GB; PC: datasette block still settling behind mc-b1b-251; C: 30 GB free; in sync.
