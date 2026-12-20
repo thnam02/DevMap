@@ -1,16 +1,18 @@
 #!/bin/bash
-# cloud/cjob.sh KEY RESERVE_GIB CMD... (cloud, user 2026-12-20): one cloud job as a user unit cj-KEY, started when
-# cloud/slot.sh gives a slot (8 jobs, 15 GiB free). No memory limit (the job takes what it needs); its peak memory is
-# read from the unit's cgroup (memory.peak) while it runs. Every job runs with PROVISO_MACHINE=cloud. At the end it
-# writes results/cloud/jobs/KEY.json: exit status, start, end, hours, peak GiB. Log: ~/cloud-logs/KEY.log.
-key=$1; res=$2; shift 2
+# cloud/cjob.sh KEY RESERVE_GIB CPUS KIND CMD... (cloud, user 2026-12-20): one cloud job as a user unit cj-KEY, started
+# when cloud/slot.sh gives it room (16 CPUs, 15 GiB kept free, the trace first). No memory limit (the job takes what
+# it needs); its peak memory is read from the unit's cgroup (memory.peak) while it runs. Every job runs with
+# PROVISO_MACHINE=cloud. At the end: results/cloud/jobs/KEY.json (exit, start, end, hours, peak GiB); log
+# ~/cloud-logs/KEY.log. A job recorded with exit 0 is not run again.
+key=$1; res=$2; cpus=$3; kind=$4; shift 4
 H=/home/thnam; V=$H/proviso-dev/research/v2; L=$H/cloud-logs; J=$V/results/cloud/jobs
 export HOME=$H PATH=$H/.local/bin:/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=/run/user/$(id -u)
 mkdir -p $L $J
 u=cj-$key
-if [ -f $J/$key.json ] && grep -q '"exit": 0' $J/$key.json; then echo "$key: done before"; exit 0; fi
+if [ -f $J/$key.json ] && grep -q '"exit": 0,' $J/$key.json; then echo "$key: done before"; exit 0; fi
 exec 9>/tmp/cloudslot.lock; flock 9
-bash $V/cloud/slot.sh $res
+bash $V/cloud/slot.sh $res $cpus $kind $key
+trap 'rm -f /tmp/cloudjobs/'$key EXIT
 systemctl --user reset-failed $u 2>/dev/null
 start=$(date -u +%FT%TZ); s0=$(date +%s)
 systemd-run --user --unit=$u -p MemorySwapMax=0 -p WorkingDirectory=$V -p StandardOutput=append:$L/$key.log \
