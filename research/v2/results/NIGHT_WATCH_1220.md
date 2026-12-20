@@ -24,3 +24,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T05:01Z Track F boto3 try 1 (04:33-04:58Z): every v2.6.0 and v2.6.0+order selection failed (FileNotFoundError: results/heldout/selection.json missing in the v2.6.0 worktree ~/devmap-v26d; B1 never read it); 0/100 rows complete. Harness fix 0e0c5293 (research/ only, no src, no env): the child reads this checkout results; in place before try 2 timed its first row
 - 2026-12-20T07:12Z Track F ended: every project done or recorded (not timed: none); main.window, after_tag.done and the paused loops left to night_queue.sh
 - 2026-12-20T07:13Z make-up: environment copy /home/thnam/proviso-work/v2/regen-envs/venv-nohttpx ready (httpx and httpcore not importable; the live venv only read)
+- 2026-12-20T07:22Z make-up block done for pygments sqlglot (testmon timed in the environment copy venv-nohttpx)
