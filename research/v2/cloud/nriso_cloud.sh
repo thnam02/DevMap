@@ -2,10 +2,14 @@
 # cloud/nriso_cloud.sh BENCH NAME (cloud, user 2026-12-20): NameRTS isolated on the cloud machine, as nriso_full.sh runs
 # it on the PC (namerts_isolation.py, NRISO_FULL=1, the same Python and NameRTS settings per project: nriso_main.sh's
 # pyenv), pool 2 (NAMERTS_FULL_RERUN_PLAN.md: n = 2 everywhere; the pool sets only how many workers are pre-started),
-# no memory limit: peak memory recorded (cloud/cjob.sh). BENCH b1 (NAME a B1 project), b1b or b3 (NAME an SWE repo).
-# Output per job: results/cloud/nriso/BENCH-NAME.json (+ .md), every record machine="cloud".
+# no memory limit: peak memory recorded (cloud/cjob.sh). B1: the project's pairs in NRISO_CHUNKS (4) processes side by
+# side (pairs are independent: each its own tree, cache and output file; the as-is check in the first only).
+# B1b, B3: one process (they share the SWE environment copy). Jobs are KIND nriso: CPUs after the trace.
+# Output: results/cloud/nriso/BENCH-NAME[-cK].json; at the end merged into results/cloud/nriso/BENCH-NAME.json and the
+# job record results/cloud/jobs/nriso-BENCH-NAME.json (the PC's watcher copies both back).
 b=$1; n=$2; H=/home/thnam; W=$H/proviso-work/v2; V=$H/proviso-dev/research/v2; O=$V/results/cloud/nriso
-mkdir -p $O
+J=$V/results/cloud/jobs; C=${NRISO_CHUNKS:-4}
+mkdir -p $O $J
 pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
   case $1 in
     sqlalchemy) echo "/usr/bin/env -u NAMERTS_DEPS NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $W/nrbench-venvs/sqlalchemy/bin/python" ;;
@@ -16,9 +20,46 @@ pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
     *) echo "/usr/bin/env NAMERTS_DEPS=$W/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $W/nrbench-venvs/$1/bin/python" ;;
   esac
 }
-E="NRISO_FULL=1 NRISO_POOL=2 NRISO_OUT=$O/$b-$n.json NRISO_MD=$O/$b-$n.md"
+E="NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=$O/$b-$n.md"
+s0=$(date +%s); start=$(date -u +%FT%TZ)
 case $b in
-  b1)  exec bash $V/cloud/cjob.sh nriso-b1-$n 16 /usr/bin/env $E $(pyenv $n) -u namerts_isolation.py b1 $n ;;
-  b1b) exec bash $V/cloud/cjob.sh nriso-b1b-$n 16 /usr/bin/env $E NRISO_REPOS=$n $(pyenv b1b) -u namerts_isolation.py b1b ;;
-  b3)  exec bash $V/cloud/cjob.sh nriso-b3-$n 16 /usr/bin/env $E $(pyenv b3) -u namerts_isolation.py b3 $n ;;
+  b1)
+    ids=($(python3 -c "
+import json, sys
+sys.path.insert(0, '$V')
+" 2>/dev/null; cd $V && PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
+import namerts_isolation as M
+print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>/dev/null))
+    [ ${#ids[@]} -gt 0 ] || { echo "no pairs for $n"; exit 1; }
+    for k in $(seq 0 $((C - 1))); do
+      sel=$(for i in "${!ids[@]}"; do [ $((i % C)) = $k ] && echo -n "${ids[$i]},"; done); [ -n "$sel" ] || continue
+      [ -e $O/$b-$n-c$k.json ] || cp $O/$b-$n.json $O/$b-$n-c$k.json 2>/dev/null   # the PC's finished records
+      asis=0; [ $k = 0 ] && asis=1
+      bash $V/cloud/cjob.sh nriso-$b-$n-c$k 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
+        NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u namerts_isolation.py b1 $n &
+      sleep 30
+    done
+    wait
+    parts="$O/$b-$n-c*.json" ;;
+  b1b) bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json NRISO_REPOS=$n $(pyenv b1b) -u namerts_isolation.py b1b
+       parts="$O/$b-$n-c0.json" ;;
+  b3)  bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json $(pyenv b3) -u namerts_isolation.py b3 $n
+       parts="$O/$b-$n-c0.json" ;;
 esac
+python3 - $O/$b-$n.json $J/nriso-$b-$n.json "$start" $s0 $parts <<'X'
+import glob, json, os, sys, time
+out, job, start, s0, *parts = sys.argv[1:]
+res = json.load(open(out)) if os.path.exists(out) else {"pairs": {}}
+for p in parts:
+    for k, v in json.load(open(p)).get("pairs", {}).items():
+        if v.get("machine") == "cloud":
+            res["pairs"][k] = v
+json.dump(res, open(out + ".new", "w"), indent=1, default=str); os.replace(out + ".new", out)
+jobs = [json.load(open(p.replace("/nriso/", "/jobs/nriso-").replace(".json", ".json"))) for p in []]
+cj = [json.load(open(f)) for f in sorted(glob.glob(os.path.dirname(job) + "/" + os.path.basename(job)[:-5] + "-c*.json"))]
+json.dump({"key": os.path.basename(job)[:-5], "machine": "cloud", "exit": max([j["exit"] for j in cj] or [-1]),
+           "start": start, "end": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "hours": round((time.time() - int(s0)) / 3600, 2), "peak_gib": max([j["peak_gib"] for j in cj] or [0]),
+           "chunks": cj, "note": "cloud figures: for the user's report only, not for any timing table"},
+          open(job, "w"), indent=1)
+X
