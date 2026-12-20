@@ -567,7 +567,8 @@ def traced_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_uni
         side = os.path.join(OUTW, bench, pj, re.sub(r"[^A-Za-z0-9_.-]+", "_", row["id"]) + f"_{sc}.json")
         os.makedirs(os.path.dirname(side), exist_ok=True)
         json.dump({"reasons": an.get("reasons"), "only_func": an.get("only_func")}, open(side, "w"))
-        out = {"at": now(), "bench": bench, "project": pj, "id": row["id"], "sc": sc,
+        out = {"at": now(), **({"machine": "cloud"} if os.environ.get("PROVISO_MACHINE") == "cloud" else {}),
+               "bench": bench, "project": pj, "id": row["id"], "sc": sc,
                "reproduced": None if st == "missing" else st == rec["raw"],
                "stored_missing": st == "missing", "recon_equal": an.get("recon_equal"), "full": an.get("full"),
                "error": an.get("error"), "keys": an.get("keys", [])[:400], "n_keys": len(an.get("keys") or []),
