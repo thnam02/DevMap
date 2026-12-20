@@ -1,5 +1,5 @@
 {
- "written": "2026-12-20T07:22:26Z",
+ "written": "2026-12-20T07:23:25Z",
  "script": "research/v2/paper_checks.py",
  "1": {
   "regen_rows": {
@@ -10,10 +10,11 @@
     "not regenerable": 3,
     "DISAGREES": 1
    },
-   "distinct_targets": 41,
+   "distinct_targets": 186,
    "distinct_latest": {
-    "agrees": 40,
-    "not regenerable": 1
+    "agrees": 184,
+    "not regenerable": 1,
+    "DISAGREES": 1
    }
   },
   "regen_rescore": {
@@ -23,9 +24,9 @@
     "agrees": 103,
     "DISAGREES": 2
    },
-   "distinct_targets": 38,
+   "distinct_targets": 105,
    "distinct_latest": {
-    "agrees": 36,
+    "agrees": 103,
     "DISAGREES": 2
    }
   },
@@ -38,13 +39,13 @@
    }
   },
   "distinct_targets": {
-   "targets": 41,
+   "targets": 186,
    "latest_result": {
-    "agrees": 38,
+    "agrees": 183,
     "not regenerable": 1,
     "DISAGREES": 2
    },
-   "in_both_files": 38,
+   "in_both_files": 105,
    "by_group_tool": {
     "v2.5.1/proviso": 291,
     "sample/testmon": 2,
@@ -54,11 +55,11 @@
   "v251_plan": {
    "file": "audit/regen_v251.json",
    "entries": 295,
-   "distinct": 137,
+   "distinct": 295,
    "with_map": 238,
    "result": {
-    "agrees": 195,
-    "no result": 98,
+    "agrees": 182,
+    "no result": 111,
     "DISAGREES": 2
    },
    "no_result_examples": [
@@ -491,7 +492,7 @@
   "v26_complete": 0,
   "order_complete": 12
  },
- "2_secs": 0.7,
+ "2_secs": 0.5,
  "3": {
   "counted": 322,
   "not_matched": [],
@@ -515,7 +516,7 @@
   },
   "rule": "swe_sample.py (results/swe/sample.json, seed proviso-swe-2026-11-06): every usable probe instance (some agent-broken tests pass at base under Python 3.12), in a fixed repository-balanced random order; per instance up to 5 cases, a case being one agent patch whose genuine broken pass-to-pass tests (p2p_failed_genuine), restricted to those passing at base here, form a set not seen for that instance yet. 181 instances, 449 cases. Counted (stats_ab.load): row status ok, reproduced (the patch breaks a test here, confirmed), and the instance included by B1b's inclusion rule (at most 10% of tests failing at base, universe at least 5 s)."
  },
- "3_secs": 0.7,
+ "3_secs": 0.6,
  "4": {
   "a": {
    "file": "paper_checks/STATS.md",
@@ -2884,7 +2885,7 @@
    "mean_without_them": 0.2851
   }
  },
- "4_secs": 25.9,
+ "4_secs": 27.7,
  "5": {
   "S": {
    "label": "held-out S",
@@ -3199,7 +3200,7 @@
   "S and F, release merges": 140,
   "S and F, release merge undecided": 0
  },
- "5_secs": -0.3,
+ "5_secs": 1.1,
  "6": {
   "one_process": {
    "n": 607,
@@ -3221,7 +3222,7 @@
   ],
   "mark": "partly isolated; seaborn and pygments pending; sympy, dask, xarray, sqlalchemy in one process"
  },
- "6_secs": 0.5,
+ "6_secs": 0.6,
  "7": {
   "sqlalchemy-f6.json": {
    "file": "valuerts_memory/sqlalchemy-f6.json",
