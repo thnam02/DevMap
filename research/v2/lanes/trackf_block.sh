@@ -24,7 +24,7 @@ say "waiting for main_rerun.lock: $*"
 flock 8
 say "block start: $*"
 u=trackf-$(date -u +%Y%m%dT%H%M%S)
-systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 \
+systemd-run --user --wait --collect --quiet --unit=$u --slice=app.slice -p MemoryMax=16G -p MemorySwapMax=0 -p LimitNOFILE=65536 \
   -p WorkingDirectory=$V -E HOME=$HOME -E PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin \
   $PY $V/trackf.py block "$@" >> $LOG 2>&1
 rc=$?
