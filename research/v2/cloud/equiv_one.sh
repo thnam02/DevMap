@@ -10,7 +10,7 @@ if [ $b = heldout ] && ! $PY cloud/netns_probe.py > $L/netns_probe-$b-$p.log 2>&
   echo "netns" > $L/equiv-$b-$p.exit; exit 1
 fi
 exec 9>/tmp/cloudslot.lock; flock 9
-bash $V/cloud/slot.sh 8
+bash $V/cloud/slot.sh 8 1 equiv equiv-$b-$p; trap "rm -f /tmp/cloudjobs/equiv-$b-$p" EXIT
 $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
 r=$!; sleep 10; flock -u 9; exec 9>&-
 wait $r; echo $? > $L/equiv-$b-$p.exit
