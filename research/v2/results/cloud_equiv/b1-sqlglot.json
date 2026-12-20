@@ -13,7 +13,7 @@
    "tests_pc": 1324,
    "tests_cloud": 1324,
    "failing_pc": 3,
-   "failing_cloud": 172,
+   "failing_cloud": 161,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
@@ -306,26 +306,6 @@
     ],
     [
      "tests/test_executor.py::TestExecutor::test_typed_division_of_null_is_null",
-     true,
-     false
-    ],
-    [
-     "tests/test_expressions.py::TestExprs::test_unnest",
-     true,
-     false
-    ],
-    [
-     "tests/test_lineage.py::TestLineage::test_subquery",
-     true,
-     false
-    ],
-    [
-     "tests/test_lineage.py::TestLineage::test_table_udtfs",
-     true,
-     false
-    ],
-    [
-     "tests/test_lineage.py::TestLineage::test_unnest",
      true,
      false
     ],
@@ -828,45 +808,10 @@
      "tests/test_optimizer.py::TestOptimizer::test_validate_columns",
      true,
      false
-    ],
-    [
-     "tests/test_serde.py::TestSerde::test_serde",
-     true,
-     false
-    ],
-    [
-     "tests/test_transforms.py::TestTransforms::test_eliminate_join_marks",
-     true,
-     false
-    ],
-    [
-     "tests/test_transforms.py::TestTransforms::test_eliminate_qualify",
-     true,
-     false
-    ],
-    [
-     "tests/test_transforms.py::TestTransforms::test_inherit_struct_field_names",
-     true,
-     false
-    ],
-    [
-     "tests/test_transpile.py::TestTranspile::test_error_level",
-     true,
-     false
-    ],
-    [
-     "tests/test_transpile.py::TestTranspile::test_identity",
-     true,
-     false
-    ],
-    [
-     "tests/test_transpile.py::TestTranspile::test_pretty",
-     true,
-     false
     ]
    ],
-   "pass_fail_differs_n": 169,
-   "cloud_suite_s": 45.8,
+   "pass_fail_differs_n": 158,
+   "cloud_suite_s": 31.4,
    "note": "time not for any timing table (machine cloud)"
   },
   {
@@ -875,7 +820,7 @@
    "tests_pc": 1301,
    "tests_cloud": 1301,
    "failing_pc": 3,
-   "failing_cloud": 159,
+   "failing_cloud": 158,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
@@ -1158,11 +1103,6 @@
     ],
     [
      "tests/test_executor.py::TestExecutor::test_typed_division_of_null_is_null",
-     true,
-     false
-    ],
-    [
-     "tests/test_expressions.py::TestExprs::test_unnest",
      true,
      false
     ],
@@ -1662,11 +1602,11 @@
      false
     ]
    ],
-   "pass_fail_differs_n": 156,
-   "cloud_suite_s": 46.4,
+   "pass_fail_differs_n": 155,
+   "cloud_suite_s": 34.2,
    "note": "time not for any timing table (machine cloud)"
   }
  ],
- "at": "2026-12-20T11:45:14Z",
+ "at": "2026-12-20T12:02:40Z",
  "equal": false
 }
