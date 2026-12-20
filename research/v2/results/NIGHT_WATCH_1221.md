@@ -119,3 +119,7 @@ results/MORNING_REPORT_1221.md.
   MALLOC_ARENA_MAX=96; dask.system.cpu_count now 12 as on the PC) and its check a 7,200 s limit (cloud/equiv_one.sh
   3f28d890; the night-watch rule allows raising a check's limit; the 3,600 s suite limit of result rows is unchanged).
   Check rerun; old outputs kept as run4.
+- 19:35Z sqlalchemy check on the PC's Python build: test ids match (27,648 / 27,562 tests, 0 only-PC, 0 only-cloud);
+  1 pass/fail difference (test_reconnect RecycleTest::test_basic fails on the PC, passes on the cloud; a pool-recycle
+  timing test). By the rule (ids match) the cloud repeats the PC's 3 identity rows (started 19:35Z). The cloud's trace
+  then leaves out the pairs the PC traced (cloud/trace_cloud.sh 2a8cde31): 49 of 52 pairs, in 3 chunks.
