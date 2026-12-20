@@ -25,3 +25,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T07:12Z Track F ended: every project done or recorded (not timed: none); main.window, after_tag.done and the paused loops left to night_queue.sh
 - 2026-12-20T07:13Z make-up: environment copy /home/thnam/proviso-work/v2/regen-envs/venv-nohttpx ready (httpx and httpcore not importable; the live venv only read)
 - 2026-12-20T07:22Z make-up block done for pygments sqlglot (testmon timed in the environment copy venv-nohttpx)
+- 2026-12-20T07:22Z Track F and its make-up block over: the paused side loops continued (standing rule of 2026-12-19)
