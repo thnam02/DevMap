@@ -400,3 +400,13 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   (~/proviso-work/v2/trace10/te-test-out/heldout, rows marked test; kept, not used); no stored row was touched
   (results/heldout clean, tag worktree unchanged). Fixed (design_audit.py enters the namespace itself); the 5 projects
   rerun from 06:06Z (tmux dapcho2), O2 rows confirmed.
+- 06:20Z Check. Cloud: ssh ok. Failed: nriso-b1-dask-c3, oom-kill at 06:11Z (machine-wide OOM killer, unit peak 24.2
+  GiB, while B1b sympy NameRTS started; memguard had frozen/thawed it at 05:58Z): transient, retried once (tmux
+  retry-dask-c3, reserve 24 GiB instead of 16; old record kept as nriso-b1-dask.aside-oom-0611-c3.json; to check: the
+  dask merge includes the retried chunk). The known sympy unit of 12-20 remains. Audit units finished, exit 0: B1
+  sqlalchemy c0 (36 rows), B1 sympy c0 (26), B1b sympy (25); pulled, checked, committed; only B3 sympy runs (61 of 123).
+  DESIGN_AUDIT.md regenerated (f9f16a03, b7fb9115, 84fab309): 1752 rows equal, no candidate passes; figures moved
+  under 0.5 pts (MANAGER on B1b 2.8 -> 2.5). B1b sympy NameRTS running since 05:46Z (set-up, quiet log). 6.7-9.5 of
+  16 CPUs busy, 73-79 GiB free, disk 267 GB free; loadguard keeps 4 NameRTS units paused (5-min demand 13.6 > 12);
+  left so after the OOM: memory, not CPU, is the limit now. dask c0, c2 starting.
+  PC: C: 29 GB; held-out O2 rerun: boto3, fsspec done (O2 rows written), packaging running; loops up.
