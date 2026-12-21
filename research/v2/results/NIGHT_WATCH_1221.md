@@ -265,3 +265,14 @@ results/MORNING_REPORT_1221.md.
 - 02:53Z Cloud: load 14.5, 63 GiB free, disk 276 GB free of 484G. 7 NameRTS units running (B1 xarray c0 and c1, B1b seaborn and sphinx, B3 xarray, seaborn, sphinx; B3 sphinx waits for the sphinx 5.0 environment lock); memguard froze xarray c1 for 21 s at 02:49Z and thawed it. dask check running. No failures. PC: idle (shared-state round done, no trace unit); C: 30 GB free; repo in sync.
 - 03:04Z dask equivalence check PASSED on the cloud (rerun at 01:51Z with the 12-CPU affinity, TOOL_ADJUSTMENTS.md fd53f1f9): both pairs equal in test sets and pass/fail (17,458 and 17,429 tests, 0 differences). overnight/cloud_moved/dask written; the cloud's autodrive starts dask's NameRTS isolation and queues its trace. Cloud result rows for dask are allowed from now (check passed).
 - 03:10Z User decision: shared-state case 3 (sympy-23950) is not rerun with a higher memory limit; the verdict by rule 12a stands (not adopted), results/statedeps/SUMMARY.md is the record. The PC stays idle apart from pulling, verifying and pushing cloud results, and timing blocks.
+- 03:25Z Datasette re-record (user ~03:10Z), block R20261221T031333Z, quiet, exit 0, not discarded; open files 65,536,
+  tmpfs TMPDIR, as the suite run R20261220T191943Z. Test counts: plain suite 2,798 (2 failing, 73.9 s, one process);
+  ValueRTS v2.5.1 map 2,798 tests, recorded in 4 processes in parallel (171.8 s of per-file time in 50.0 s), so not the
+  suite's one-process layout; testmon stopped with pytest INTERNALERROR (exit 3) after 500 tests (1 failed, 494
+  passed, 2 skipped, 3 xpassed, 31.2 s): testmon's coverage restart calls os.path.abspath after a test left the
+  process in a removed working directory (FileNotFoundError). The earlier 29.3 s testmon recording is of the same kind.
+  Old rows of R20261220T115631Z (testmon, v2.5.1) marked superseded in results/trackf/recordings_superseded.jsonl (both
+  kept). Datasette stays out of the overhead table: no full testmon recording exists, and ValueRTS's is parallel.
+- 03:20Z Design audit (PLAN.md 9f d06d4cff, design_audit.py 066ac600): cloud smoke B1b pytest 7/7 reproduced (kept as
+  results/cloud/design_audit/smoke1-*); 14 cloud units started (cloud/da_cloud.sh, kind audit, beside NameRTS); PC units
+  in tmux dapc (lanes/da_pc.sh, side slice between timing blocks), datasette first.
