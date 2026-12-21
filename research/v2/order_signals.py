@@ -90,7 +90,31 @@ def conftest_fixtures(repo, commit):
     return out
 
 
-def defined_where(base, name, test_file, conf):
+_PKGFX: dict = {}
+
+
+def package_fixture_file(repo, commit, name):
+    """The repository file outside any conftest.py that defines fixture NAME at the commit (a pytest plugin module of
+    the project's own package, such as sphinx/testing/fixtures.py), or None."""
+    k = (repo, commit, name)
+    if k not in _PKGFX:
+        root = os.path.join(REPOS, repo)
+        g = subprocess.run(["git", "-C", root, "grep", "-l", "-E", rf"def {re.escape(name)}\(", commit, "--", "*.py"],
+                           capture_output=True, text=True).stdout
+        hit = None
+        for line in g.splitlines():
+            path = line.split(":", 1)[1] if ":" in line else line
+            if os.path.basename(path) == "conftest.py":
+                continue
+            src = subprocess.run(["git", "-C", root, "show", f"{commit}:{path}"], capture_output=True, text=True).stdout
+            if re.search(rf"@(?:pytest\.)?fixture[^\n]*\n(?:\s*@[^\n]*\n)*\s*(?:async\s+)?def\s+{re.escape(name)}\(", src):
+                hit = path
+                break
+        _PKGFX[k] = hit
+    return _PKGFX[k]
+
+
+def defined_where(base, name, test_file, conf, repo=None, commit=None):
     if base:
         return "project (" + ("test module" if base.endswith(".py") or "::" in base else f"conftest in {base}/") + ")"
     # BASEID "": a root conftest.py, or a plugin / pytest itself
@@ -101,10 +125,13 @@ def defined_where(base, name, test_file, conf):
         if d == "":
             break
         d = os.path.dirname(d)
-    return "outside the project (plugin or pytest)"
+    f = package_fixture_file(repo, commit, name) if repo else None
+    if f:
+        return f"project package, not the test tree ({f})"
+    return "outside the project (pytest or a third-party plugin)"
 
 
-def file_signals(m, f, missed, conf):
+def file_signals(m, f, missed, conf, repo=None, commit=None):
     tests = [t for t in m if not t.startswith("__") and t.split("::", 1)[0] == f]
     fx = m.get("__fixtures__") or {}
     first_use = {}
@@ -125,7 +152,7 @@ def file_signals(m, f, missed, conf):
             dirs |= set(rec.get("dirs") or [])
             if kind == "fixture":
                 sc = scope_of(node, t)
-                d = fixtures.setdefault(name, {"scopes": collections.Counter(), "defined": defined_where(base, name, f, conf),
+                d = fixtures.setdefault(name, {"scopes": collections.Counter(), "defined": defined_where(base, name, f, conf, repo, commit),
                                                "instances": set(), "with_code": False})
                 d["scopes"][sc] += 1
                 d["instances"].add(k)
@@ -134,20 +161,25 @@ def file_signals(m, f, missed, conf):
                 setup[node] = len(rec.get("funcs") or [])
             if k in first_use and t in missed:
                 if kind == "fixture":
-                    where = "project" if fixtures[name]["defined"].startswith("project") else "outside"
+                    dw = fixtures[name]["defined"]
+                    where = "project" if dw.startswith("project (") else "package" if dw.startswith("project package") else "outside"
                     shared_into_missed[(where, name)] += 1
                 elif kind == "setup" and (rec.get("funcs") or rec.get("classes")):
                     shared_into_missed[("setup", node)] += 1
             first_use.setdefault(k, i)
-    proj = {n: d for n, d in fixtures.items() if d["defined"].startswith("project")}
+    proj = {n: d for n, d in fixtures.items() if d["defined"].startswith("project (")}
+    pkg = {n: d for n, d in fixtures.items() if d["defined"].startswith("project package")}
     nonfun = {n: d for n, d in fixtures.items() if set(d["scopes"]) - {"function"}}
     return {
         "file": f, "tests": len(tests), "missed": len([t for t in tests if t in missed]),
         "first_missed_position": min((i for i, t in enumerate(tests) if t in missed), default=None),
-        "fixtures": len(fixtures), "fixtures_project": sorted(proj), "fixtures_outside": sorted(set(fixtures) - set(proj)),
+        "fixtures": len(fixtures), "fixtures_project": sorted(proj), "fixtures_package": sorted(pkg),
+        "fixtures_outside": sorted(set(fixtures) - set(proj) - set(pkg)),
+        "defined": {n: d["defined"] for n, d in fixtures.items()},
         "fixtures_nonfunction_scope": {n: dict(d["scopes"]) for n, d in nonfun.items()},
         "fixtures_project_nonfunction": sorted(n for n in nonfun if n in proj),
         "shared_into_missed_project": sorted(k[1] for k in shared_into_missed if k[0] == "project"),
+        "shared_into_missed_package": sorted(k[1] for k in shared_into_missed if k[0] == "package"),
         "shared_into_missed_outside": sorted(k[1] for k in shared_into_missed if k[0] == "outside"),
         "shared_setup_into_missed": sorted(k[1] for k in shared_into_missed if k[0] == "setup"),
         "setup_with_code": setup,
@@ -176,7 +208,7 @@ def main():
                       "order_in_file_missed_visible": len(o.get("missed_visible") or []),
                       "order_in_file_completes": not o.get("missed_visible"),
                       "missed_not_in_map": len([t for t in missed if t not in m]),
-                      "files": [file_signals(m, f, missed, conf) for f in files]})
+                      "files": [file_signals(m, f, missed, conf, r["repo"], commit) for f in files]})
         del m
     general = {
         "fixtures": "per test, every fixture instance it used (fx keys BASEID::NAME@SCOPENODE[PARAM]), also instances "
@@ -203,21 +235,24 @@ def main():
     for k, v in general.items():
         L.append(f"- **{k}**: {v}.")
     L += ["", "## The 24 B3 cases v2.6.0's default misses (visible rule, included cases)", "",
-          "Per case, over the files of its missed tests. Fixtures: project-defined fixtures used in the file; "
+          "Per case, over the files of its missed tests. Fixtures: fixtures defined in the project's test tree (a test module or "
+          "a conftest.py) used in the file; package-plugin fixtures: defined in the project's own package outside the test "
+          "tree (sphinx/testing/fixtures.py); "
           "non-function scope: project-defined fixtures used there with a class, module, package or session scope; "
           "shared into a missed test: a fixture instance or class/module set-up record a missed test used after an "
           "earlier test of the same file (pytest set it up once for both). Reads: files read under the root (any under "
           "build or temporary folders). Writes: never recorded.", "",
           "| Case | Repo | Missed (visible) | Order-in-file completes | Files | Project fixtures | Non-function-scope "
-          "project fixtures | Project instances shared into a missed test | Outside-project instances shared into a "
-          "missed test | Set-up with code shared into a missed test | Reads (under build/tmp-named folders) | "
-          "Always / unrecorded |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "project fixtures | Test-tree instances shared into a missed test | Package-plugin instances shared into a "
+          "missed test | Outside-project instances shared into a missed test | Set-up with code shared into a missed test | Reads (under build/tmp-named folders) | "
+          "Always / unrecorded |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for c in cases:
         fs = c["files"]
         pf = sorted({n for f in fs for n in f["fixtures_project"]})
         nf = sorted({n for f in fs for n in f["fixtures_project_nonfunction"]})
         sh = sorted({n for f in fs for n in f["shared_into_missed_project"]})
         so = sorted({n for f in fs for n in f["shared_into_missed_outside"]})
+        sp = sorted({n for f in fs for n in f["shared_into_missed_package"]})
         su = sorted({n for f in fs for n in f["shared_setup_into_missed"]})
         rd = sum(f["reads"] for f in fs)
         rt = sorted({p for f in fs for p in f["reads_tmp_or_build"]})
@@ -227,6 +262,7 @@ def main():
                  f"{'yes' if c['order_in_file_completes'] else 'no (' + str(c['order_in_file_missed_visible']) + ')'} | "
                  f"{len(fs)} | {', '.join(pf[:6]) + (' …' if len(pf) > 6 else '') or '—'} | {', '.join(nf[:6]) or '—'} | "
                  f"{', '.join(sh[:5]) + (' …' if len(sh) > 5 else '') or '—'} | "
+                 f"{', '.join(sp[:4]) + (' …' if len(sp) > 4 else '') or '—'} | "
                  f"{', '.join(so[:4]) + (' …' if len(so) > 4 else '') or '—'} | {len(su)} of {len(fs)} files | "
                  f"{rd} ({', '.join(rt) or 'none'}) | {al} / {un} |")
     open(os.path.join(RES, "stats", "ORDER_SIGNALS.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
