@@ -498,12 +498,30 @@ def install():
     R._summary = lambda *a, **k: ""
 
 
+def _netns(name):
+    """(2026-12-21 06:10Z) A held-out project selects inside the network namespace its rows ran in (all but networkx).
+    v26_rerun._heldout_netns enters it by re-executing v26_rerun.py, which drops this script's hooks (05:07-06:03Z:
+    boto3, fsspec, packaging, s3transfer and urllib3 ran Track E's plain rerun into the trace's test-output folder and
+    wrote no O2 row). This script enters the namespace itself, re-executing design_audit.py; inside it HELDOUT_NETNS is
+    set and v26_rerun does not re-execute."""
+    import heldout_b1 as H
+    if name in H.ONLINE or os.environ.get("HELDOUT_NETNS") in ("1", "2"):
+        return
+    ns = H.netns(name)
+    if ns is H.NETNS2:
+        H.netns_hosts()
+    os.environ["HELDOUT_NETNS"] = "2" if ns is H.NETNS2 else "1"
+    R._log(f"design_audit heldout {name}: selecting inside the network namespace (NETNS{os.environ['HELDOUT_NETNS']})")
+    os.execvp(ns[0], ns + [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] not in ("b1", "b1b", "b3", "heldout"):
         sys.exit(__doc__)
     install()
     if a[0] == "heldout":
+        _netns(a[1])
         MODE["m"] = "heldout"
         return R.rerun_b1(a[1], bench="heldout", ids=T.IDS)
     if a[0] == "b1":
