@@ -1,40 +1,40 @@
 {
- "at": "2026-12-21T17:06:45Z",
+ "at": "2026-12-21T17:27:19Z",
  "projects": {
   "datasette": {
-   "examined": 1,
-   "eligible": 1,
-   "core": 1,
-   "breaking": 0,
+   "examined": 4,
+   "eligible": 4,
+   "core": 4,
+   "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "loguru": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
-   "breaking": 0,
+   "examined": 2,
+   "eligible": 2,
+   "core": 2,
+   "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pvlib": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
-   "breaking": 0,
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
+   "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pygments": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
    "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -42,9 +42,9 @@
    "stop": null
   },
   "pylint": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
    "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -52,9 +52,9 @@
    "stop": null
   },
   "seaborn": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
    "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -62,9 +62,9 @@
    "stop": null
   },
   "sqlglot": {
-   "examined": 1,
-   "eligible": 1,
-   "core": 1,
+   "examined": 3,
+   "eligible": 3,
+   "core": 3,
    "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -82,9 +82,9 @@
    "stop": null
   },
   "sphinx": {
-   "examined": 0,
-   "eligible": 0,
-   "core": 0,
+   "examined": 2,
+   "eligible": 2,
+   "core": 2,
    "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
