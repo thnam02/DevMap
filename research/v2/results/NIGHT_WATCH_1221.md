@@ -922,3 +922,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Evidence b, d: warm_pairs2.py on the PC (unit side-warmpairs2), 18 pairs; the first two: all four files identical.
 - Evidence c: cloud/wr2_sched.py (tmux wr2), 43 units, 1,577 items. It starts a unit only when B1c leaves 2 of the 16 cores
   free; B1c uses all 16 now, so nothing has started. B1 pylint waits for B1c's pylint walk (shared environment).
+
+## 18:50Z — cloud utilisation rules (user)
+
+- 18:44Z: B1c up to 24 runs at once: short suites (median base suite under 300 s here) fill the places past 16; long ones
+  (xarray, sqlalchemy, any at 300 s or more) keep to 16 among themselves.
+- 18:49Z: back to 16 by the user's rule: b1c-sqlalchemy-r0-a3's suite was at 1,828 s of 3,600. Its suites already took about
+  1,700-1,755 s with 16 runs. The runs above 16 finish; none is stopped. It stays at 16 (~/cloud-queue/b1c.cap16) until the user says otherwise.
+- Candidates of a project run several at once also near the stop (up to 6 past the need). pylint stays one at a time: each run
+  installs its commit's astroid into the shared environment.
+- NameRTS: cloud/nr_fill.py hands the queued jobs over when B1c and the round-2 replay (which goes first) leave 3 of the 16
+  cores and 41 GiB (25 kept free, 16 for the job). memguard stops and requeues the youngest one within about 10 s of a B1c run
+  waiting; nothing is frozen. Not yet seen live: no core has been free.
+- Log every 5 minutes: ~/cloud-logs/util.log (cloud/util.py). Now: 2026-12-21T18:50:06Z busy: 16 of 16 cores, 25.5 CPUs; available 108 GiB; B1c 23 of 16 (14 long) [16: b1c-sqlalchemy-r0-a3: the suite running now is at 1828 s of 3600], 1 waiting for a slot; B1c candidates waiting: datasette 39 (23 of 16 places taken); loguru 50 (23 of 16 places taken); pvlib 53 (23 of 16 places taken); pygments 55 (23 of 16 places taken); pylint 47 (one at a time (shared environment)); seaborn 40 (23 of 16 places taken); sqlglot 49 (23 of 16 places taken); xarray 43 (23 of 16 places taken); sqlalchemy 46 (23 of 16 places taken); sphinx 50 (23 of 16 places taken); replay: 0 running, 43 units waiting (cores free of the 16 after B1c: 0); NameRTS: 0 running, 0 waiting, 7 jobs not handed over (cores free of the 16 after B1c: 0, replay first)
