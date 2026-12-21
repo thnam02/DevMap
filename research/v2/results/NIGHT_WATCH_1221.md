@@ -515,3 +515,19 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   wb-b1b-sphinx, wb-b1b-sympy. Done: 6 units, every row identical.
 - PC: replays of the 8 PC B1 projects under way (pygments 48/52 at 10:44Z), every row identical, 0 base samples.
   C: 23 GB free.
+
+## 11:00Z — C: writes; warm-base replay moved to the cloud; B1c declared
+
+- User: C: fell from 30 to 23 GB today. Cause: the WSL disk (ext4.vhdx on C:, 348 GB file, grows on new writes and
+  never shrinks; no compaction per the user's rule). Files written today in WSL: ~4.5 GB, mostly my warm-base lane
+  (warm_base/rec 1.5 GB this morning; the replay lane then wrote ~105 MB/min: tree checkouts and base-snapshot exports),
+  then trace10 test output (0.3 GB), statedeps (0.3 GB), design-audit side files and checkout trees; /tmp 0.4 GB.
+  Windows-side Temp and Research: ~1 MB. A 2-minute sample showed the replay lane as the only heavy writer.
+- Decision: the PC replay lane moved to the cloud (cloud/wb_cloud_moved.sh ce7b3f6e: B1 seaborn's 22 pairs without a PC
+  row, B1 sphinx, B1 pylint, B1b/B3 pylint and flask). Held-out stays on the PC (selections in the PC's network
+  namespace): lanes/wb_pc_ho.sh 5f2bd260 in tmux wbpcho.
+- Fault (mine): ending lanes/wb_pc.sh closed its tmux pane and the hangup stopped the B1 seaborn replay at pair 28 of 50,
+  mid-pair. Selection replay only (no test run); every row file ends on a whole line; the interrupted pair has no row
+  and is among the 22 the cloud replays. Rule kept from now on: stop a lane only between projects, without closing the
+  pane of a running job.
+- B1c: B1C_PREREG.md 4f16d9fe (user's text and addition verbatim; history rule for all 12 projects, user's choice).
