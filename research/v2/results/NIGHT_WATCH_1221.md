@@ -615,3 +615,25 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - User: before NameRTS results are merged into any table, check that each job recorded as success has as many rows as
   cases given. cloud/nriso_verify.py (committed); run 12:29Z on the 5 merged jobs on the PC: none short
   (results/cloud/nriso/VERIFY.md). It is run again before every merge.
+
+## 12:50Z — check; B1c new starts stopped (user's 3-day rule), runs in flight continue
+
+- Cloud (ssh ok): CPU 99% busy; MemAvailable 93 GiB; disk 260 GB free; no new failed unit (only the known b1 sympy
+  NameRTS c1). NameRTS: all requeued, none running (B1c rule).
+- B1c candidates with an outcome: 12, none usable for timing: sympy ranks 0-2 and dask ranks 0-2 timed out at the
+  parent at 1,800 s (superseded); sqlalchemy ranks 0-2 timed out at the parent at 3,600 s (first timeouts: due a
+  second run at 4 active); xarray rank 0 crashed twice (signal 11, same test). B1's PC runs of these suites: sqlalchemy
+  median 1,271 s, max 1,733 s; dask max 1,137 s; sympy max 1,709 s. So the cloud, as loaded, is at least 2.1 times
+  slower per run than the PC (sqlalchemy: over 3,600 s against at most 1,733 s).
+- CPU per unit over 20 s at 12:45Z: the 6 warm-base replays used 11.1 of 16 CPUs; the 4 B1c runs then active 4.2
+  (the other 4 waiting for CPU). The machine has 8 physical cores (16 threads).
+- Projection: B1c's plain runs were estimated at ~389 run-hours at PC speed (core ~214, extension ~175); at 2.1 times
+  slower and 8 at once that is at least ~100 h on the clock (4.2 days), over the user's 3-day line, and more while the
+  warm-base replays hold most of the CPU. Per the user's rule 3: stopped and reported with the numbers. The
+  scheduler (tmux b1c2) ended 12:47Z, so no new B1c run starts; the 8 runs in flight continue to their end (their job
+  wrappers run in their own sessions; checked: 8 before and after). The frozen old scheduler keeps the B1c-first rule
+  for NameRTS until the user decides.
+- Found: the scheduler would start a timeout's second run only when 3 or fewer runs were in flight, while it kept
+  filling 8: the second runs would have waited indefinitely. To be fixed (stop new runs while one is due) before
+  restart.
+- PC: idle; loops present; monitors re-armed; C: 22 GB free.
