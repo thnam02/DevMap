@@ -876,3 +876,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   changed). NameRTS held. Guards, scheduler up.
 - PC: 6 B1c units active, no trace unit (trace complete), no timing block; loops up; C: 25 GB free; pulls verified and
   pushed; no new alert since 06:23Z. Warm base: waits for the user's decision; nothing merged or tagged.
+
+## 17:55Z — warm base adopted, sqlalchemy to the cloud, timing block queued (user)
+
+- **Tag** `proviso-v2.6.1` (annotated, thnam02) at 534ba2341b7a, pushed; v2.5.1 and v2.6.0 tags unchanged. The name is mine.
+  The tool's VERSION string still reads 2.6.0 (no src change), so rows carry the tag and commit. B1C_PREREG.md names it.
+- **sqlalchemy** moved: amendment committed before any tool ran. Its two PC runs in flight (r6, r7) stopped under the
+  standing permission, marker first, partial rows kept; its PC rows superseded (6 finished, 2 partial). The cloud
+  runs it from 17:46Z with the PC's Python build, 3,600 s, 65,536 open files (checked on the running process).
+- **Cloud check of sqlalchemy:** not fully equal: test ids equal on both pairs, one timing test (RecycleTest::test_basic)
+  differs on one. The move is the user's order; stated in the amendment.
+- **Recording and selection environment:** results/warm_base/env/ENV_COMPARE.md. Nothing found that affects B1c when both
+  steps run in one process.
+- **Timing block:** lanes/warm_timing.sh (tmux warmtiming). From 17:54Z no new B1c run starts on the PC; the 6 in flight
+  end by themselves (about 18:50Z), then the block. They are not frozen: a pause would sit in their stored durations.
+- Warm-base replays are all finished, so no timing-independent warm-base work is left; NameRTS stays held.
