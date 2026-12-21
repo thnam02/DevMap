@@ -85,8 +85,11 @@ def report():
     known = set()
     try:
         k = json.load(open(KNOWN))
-        for x in (k.get("trace_check") or {}).get("differs", []) + (k.get("trace_check") or {}).get("no_stored", []):
-            known.add((x.get("bench"), x.get("project"), x.get("id"), x.get("sc")))
+        # design_audit.json (9a): trace_check.not_equal and no_stored_selection, and rows_not_counted, each a list of
+        # [bench, project, id, scenario]
+        tc = k.get("trace_check") or {}
+        for x in tc.get("not_equal", []) + tc.get("no_stored_selection", []) + k.get("rows_not_counted", []):
+            known.add(tuple(x))
     except (OSError, ValueError, AttributeError):
         pass
     L += ["", "## (c) Selection identity against Track E's stored v2.6.0 selections", "",
@@ -107,7 +110,7 @@ def report():
         kn = (r["bench"], r["project"], r["id"], r["sc"]) in known
         L.append(f"- {r['bench']} {r['project']} {r['id']} {r['sc']}: "
                  + (f"error {r['error']}" if r.get("error") else f"selected {r.get('n_new')} vs stored {r.get('n_stored')}")
-                 + (" â€” known not to reproduce" if kn else " â€” **not explained**"))
+                 + (" — known not to reproduce" if kn else " — **not explained**"))
     # (d)
     L += ["", "## (d) Seconds the recording step gains, per project", "",
           "Warming seconds per item (one warm per pair or instance), from the replay; the machine is named. The first "
