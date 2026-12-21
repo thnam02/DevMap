@@ -226,3 +226,10 @@ results/MORNING_REPORT_1221.md.
 - B3 321 / 297: the 322nd case, sphinx-doc__sphinx-11503 (OpenHands), is the cloud trace row that did not reproduce
   (kept aside); it was complete under v2.6.0 default (0 missed visible), so with it B3 reads 298 of 322. The reports'
   "left out: 8 of 1884" omits it: 9 of 1885 left out (0.48%, under the 1% stop line).
+- 01:54Z Cloud: load 10.4, 112 GiB free, disk 36 GB (warning kept). Running: B1 xarray NameRTS c0 (c1 waits in
+  slot.sh for CPU room; NRISO_PAR=2), B1b sphinx and B3 sphinx (init done), B1b seaborn (holds the seaborn environment
+  lock) with B3 seaborn waiting for it, B3 xarray, the dask check (12 CPUs). No deadlock.
+- 01:55Z PC: the shared-state smoke cases resumed after the datasette block (case 2 sphinx-9591 exit 0; case 3 sympy
+  running). The sphinx-11503 re-trace (fault 6b) had been refused by trace10's moved-project guard (B3 sphinx is on the
+  cloud). trace10.py 0eefaa24: a check run (TRACE10_CHECK=1 with its own TRACE10_OUT, never the rows) runs on the PC;
+  waiter restarted (runs after the smoke units). C: 30 GB free.
