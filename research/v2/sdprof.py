@@ -1,5 +1,5 @@
 """sdprof.py (PLAN.md 12a D): a pytest plugin loaded after `-p statedeps` that times where the prototype's time goes,
-without changing what it records. Output: JSON at SDPROF_OUT at the end of the session.
+without changing what it records. Output: JSON at SDPROF_OUT, else beside the record (STATEDEPS_OUT.sdprof.json), at the end of the session.
 
   scan            statedeps._scan in total, split into
     fingerprint     _module_cells (module globals and class attributes fingerprinted)
@@ -70,7 +70,7 @@ def _per_call(f, args, n=20000):
 
 
 def pytest_sessionfinish(session, exitstatus):
-    out = os.environ.get("SDPROF_OUT")
+    out = os.environ.get("SDPROF_OUT") or (S.OUT + ".sdprof.json" if S.OUT else None)   # the harness builds the test env
     if not out:
         return
     on = S._on[0]
