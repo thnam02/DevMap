@@ -19,6 +19,7 @@ Partial: projects whose isolation runs are still in progress count only through 
 | B1 | sqlglot | 52 | 52 | 0 | 104 | 15 | 13 (13) → 14 (14) | 1 (1) → 1 (1) | 1 | 64.7 → 66.1 | 97.7 → 99.4 | +1.43 |
 | B1b | mwaskom__seaborn | 9 | 9 | 0 | 9 | 9 | 9 (9) → 9 (9) | 0 (0) → 0 (0) | 0 | 25.2 → 25.2 | 8.1 → 8.1 | +0.00 |
 | B1b | pydata__xarray | 37 | 34 | 0 | 34 | 32 | 32 (32) → 32 (32) | 0 (0) → 0 (0) | 0 | 46.6 → 46.6 | 36.5 → 36.5 | +0.00 |
+| B3 | mwaskom__seaborn | 31 | 31 | 0 | 31 | 15 | 14 (14) → 14 (14) | 1 (1) → 1 (1) | 0 | 27.8 → 27.8 | 4.4 → 4.4 | +0.00 |
 | B3 | pallets__flask | 8 | 8 | 0 | 8 | 0 | 0 (0) → 0 (0) | 0 (0) → 0 (0) | 0 | 6.4 → 6.4 | 0.0 → 0.0 | +0.00 |
 
 Pooled per benchmark:
@@ -27,8 +28,8 @@ Pooled per benchmark:
 |---|---|---|---|---|---|---|---|
 | B1 | 712 | 81 | 59 (59) → 60 (60) | 16 (16) → 16 (16) | 1 | 41.8 → 42.3 | +0.48 (-62.6, +95.3) |
 | B1b | 43 | 41 | 41 (41) → 41 (41) | 0 (0) → 0 (0) | 0 | 42.1 → 42.1 | +0.00 (+0.0, +0.0) |
-| B3 | 8 | 0 | 0 (0) → 0 (0) | 0 (0) → 0 (0) | 0 | 6.4 → 6.4 | +0.00 (+0.0, +0.0) |
+| B3 | 39 | 15 | 14 (14) → 14 (14) | 1 (1) → 1 (1) | 0 | 23.4 → 23.4 | +0.00 (+0.0, +0.0) |
 
-Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 pallets__flask 8 (not a counted B3 project).
+Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 mwaskom__seaborn 16; B3 pallets__flask 8 (not a counted B3 project).
 
-Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sphinx-doc__sphinx; B1b sympy__sympy; B3 mwaskom__seaborn; B3 pydata__xarray; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sphinx-doc__sphinx; B3 sympy__sympy.
+Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sphinx-doc__sphinx; B1b sympy__sympy; B3 pydata__xarray; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sphinx-doc__sphinx; B3 sympy__sympy.
