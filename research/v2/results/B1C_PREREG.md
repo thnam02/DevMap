@@ -196,6 +196,13 @@ CPU; sqlglot: malloc arena count not passed on, no run started; 12 visible CPUs 
 to c2d-standard-32 (16 physical cores); replays plus B1c runs together then use at most 16 busy cores. Rows from then on
 carry the CPU model (`settings.cpu_model`); rows without it were run on the 8-core machine.
 
+**Amendment of 21 December 2026 (~16:50Z), machine type (user's decision), before any tool has run on any B1c pair:**
+every B1c pair's plain run and all its tools come from the same machine type. PC projects (sqlalchemy, dask, sympy): the
+PC (Intel i5-14400F, 6 cores with 12 threads as WSL sees them). The nine cloud projects: Google Cloud c2d-standard-32
+(32 vCPU, 16 physical cores); the CPU model read on the machine is in every row (`settings.cpu_model`). The 21 plain runs
+finished on the earlier cloud machine (seaborn 8, pylint 7, xarray 6) are kept, marked superseded (machine type changed),
+and run again on the new one, whatever they showed.
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
