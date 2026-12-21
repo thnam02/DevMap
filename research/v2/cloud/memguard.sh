@@ -33,6 +33,9 @@ while true; do
     # (user, 2026-12-21 ~18:40Z) NameRTS runs on what B1c leaves of the 16 cores: stopped too when the declared CPUs pass 16
     used=$(cat /tmp/cloudjobs/* 2>/dev/null | awk '{s += $1} END {print s + 0}')
     [ -z "$why" ] && [ $used -gt 16 ] && why="B1c, replay and NameRTS declare $used CPUs, over 16"
+    bs=$(cut -d' ' -f1 /home/thnam/cloud-queue/b1c.state 2>/dev/null)
+    [ -z "$why" ] && [ "${bs:-0}" != 0 ] && why="$bs B1c candidates wait for a place"
+    [ -z "$why" ] && grep -q waiting /home/thnam/cloud-queue/wr2.state 2>/dev/null && why="a replay unit waits"
     if [ -n "$why" ]; then
       young=; yt=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
