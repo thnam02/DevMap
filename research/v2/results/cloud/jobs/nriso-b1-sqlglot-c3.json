@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-sqlglot-c3",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T20:13:42Z",
+ "end": "2026-12-20T20:13:57Z",
+ "hours": 0.0,
+ "peak_gib": 0.0,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sqlglot.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sqlglot-c3.json NRISO_IDS=aa64321744bc,f8606fe8f97a,af9915fa4cc1,5b7b413451e2,ee7567c86d9a,c7957e8c867e,7fb054f17f0b,fc4964bbe8a8,bffcdefc16b0,1d2a99b9cc0a,06fdfb4d20b0,49d6ed436647,cb5d8da1bac8, NRISO_TREE=nriso-c3 NRISO_ASIS=0 /usr/bin/env -u NAMERTS_DEPS NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/venv/bin/python -u cloud/envpass.py namerts_isolation.py b1 sqlglot",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
