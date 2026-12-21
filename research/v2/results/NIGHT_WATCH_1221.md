@@ -497,3 +497,21 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   memory-bound. Disk 261 GB free; ssh fine.
 - PC: all 12 B1 recordings done (sympy last), held-out started (networkx done); every one key equal, 0 base samples.
   C: 24 GB free. Monitors re-armed (b0tdu7rpx, bdscqeif6).
+
+## 10:45Z check — environment locks held by frozen NameRTS jobs
+
+- Found: wb-b1b-sphinx had waited from 10:12Z for the sphinx 3.5 environment lock, held by cj-nriso-b1b-sphinx-c0
+  (frozen by memguard; while audits wait nothing is thawed, so it would never be released). wb-b1b-sympy waited the same
+  way for sympy 1.8 (held by frozen cj-nriso-b1b-sympy-c0). The B3 units already ran in the environment copy root
+  (v2-swecopy2, cloud/envcopy.sh); the B1b units did not.
+- Decision (wb_cloud.sh a62dc4b7): every B1b unit also runs in the copy root. wb-b1b-sphinx (44 rows) and wb-b1b-sympy
+  (0 rows) stopped while waiting for the lock, between cases, and relaunched in the copy root (tmux wbcloud2); rows
+  already written are kept and skipped. wb-b1b-sphinx's job record, written by cjob.sh as "exit 0 success" after the
+  stop, is set aside as jobs/wb-b1b-sphinx-doc__sphinx.stopped-lockwait.json with a note; it is not a completed run.
+  Next time a unit is stopped by hand: cloud-queue/stopped/KEY first (cjob.sh records the stop).
+- My withdrawal of the queued copy-root waiters raced: wb-b1b-xarray started at 10:45:32Z in the first root before I
+  moved it; it holds xarray 0.12 itself, no frozen job holds an xarray lock, so it continues there (15 rows).
+- Running: wb-b1-dask, wb-b1-sympy, wb-b1-xarray, wb-b1b-xarray; waiting: wb-b1-sqlalchemy, wb-b3-xarray, wb-b3-sympy,
+  wb-b1b-sphinx, wb-b1b-sympy. Done: 6 units, every row identical.
+- PC: replays of the 8 PC B1 projects under way (pygments 48/52 at 10:44Z), every row identical, 0 base samples.
+  C: 23 GB free.
