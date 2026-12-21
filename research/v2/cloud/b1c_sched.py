@@ -1,9 +1,10 @@
 """cloud/b1c_sched.py (user, 2026-12-21; results/B1C_PREREG.md): B1c's plain runs on the cloud. No tool runs.
 
   (user, 2026-12-21 ~13:00Z) the nine cloud projects only (sqlalchemy, dask, sympy run on the PC: lanes/b1c_pc.py);
-  replays plus B1c runs together use at most 8 busy cores (the replays' CPUs measured from their cgroups, each B1c
-  run counted as one), the replays first (no B1c run starts while a replay waits); xarray runs pinned to one CPU each;
-  up to MAXRUN (8) pair runs at once (waiting for a slot included), each
+  replays plus B1c runs together use at most 16 busy cores (c2d-standard-32's physical cores; the replays' CPUs
+  measured from their cgroups, each B1c run counted as one), the replays first (no B1c run starts while a replay
+  waits); xarray runs pinned to one CPU each; the others see 12 CPUs, as on B1's PC;
+  up to that many pair runs at once (waiting for a slot included), each
   its own cloud job (cloud/cjob.sh, unit cj-b1c-<project>-r<rank>-a<n>, kind "audit": cloud/slot.sh keeps 15 GiB free;
   NameRTS starts only after the B1c runs and the warm-base replays and memguard stops it at once for them), each pair
   in its own tree (b1c.py);
@@ -32,8 +33,22 @@ import b1c as C  # noqa: E402
 
 H = "/home/thnam"
 W = f"{H}/proviso-work"
-MAXRUN = int(os.environ.get("B1C_MAXRUN", "8"))
-CORES = 8         # (user, 2026-12-21 ~13:00Z) replays plus B1c runs together use at most 8 busy cores
+# (user, 2026-12-21 ~16:35Z) c2d-standard-32: replays plus B1c runs together use at most 16 busy cores (the physical
+# cores; 8 on the earlier n2d machine)
+CORES = int(os.environ.get("B1C_CORES", "16"))
+
+
+def physical():
+    """One CPU number per physical core, and each core's CPUs."""
+    seen = {}
+    for c in range(os.cpu_count()):
+        s = open(f"/sys/devices/system/cpu/cpu{c}/topology/thread_siblings_list").read().strip()
+        seen.setdefault(s, []).append(c)
+    return sorted(seen.values())
+
+
+PHYS = physical()
+CORES = min(CORES, len(PHYS))
 CG = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service/app.slice"
 RETRY_MAX = 4     # (user, 2026-12-21) a timeout's second run: at most 4 plain runs active
 # the interpreter per project: B1's environment (package-set hash checked by b1c.py at every pair)
@@ -94,12 +109,26 @@ def replay_waiting():
 
 
 def free_cpu(fl):
-    """(user, 2026-12-21) xarray as B1 ran it: one CPU per run; a physical core (CPUs 0-7) no other pinned run holds."""
-    held = {c for c in PIN.values()}
-    for c in range(CORES):
-        if c not in held:
-            return c
+    """(user, 2026-12-21) xarray as B1 ran it: one CPU per run, on a physical core no other pinned run holds. The CPUs
+    held are read from the running job wrappers' own command lines (fix, 2026-12-21: kept in memory before, so after a
+    restart of this scheduler xarray r3 and r6 were both on CPU 0)."""
+    held = set(PIN.values())
+    r = subprocess.run(["pgrep", "-af", "cloud/cjob.sh b1c-"], capture_output=True, text=True)
+    held |= {int(x) for x in re.findall(r"B1C_CPU=(\d+)", r.stdout)}
+    for core in PHYS[:CORES]:
+        if core[0] not in held:
+            return core[0]
     return None
+
+
+_win = [0]
+
+
+def twelve():
+    """12 CPUs (6 physical cores, two threads each) for an unpinned run: what B1's PC has. The window moves by 3 cores."""
+    k = _win[0]
+    _win[0] = (k + 3) % len(PHYS)
+    return ",".join(str(c) for j in range(6) for c in PHYS[(k + j) % len(PHYS)])
 
 
 ONE_AT_A_TIME = {"pylint"}
@@ -139,6 +168,8 @@ def launch(p, r, kind, n, fl=None):
         cpu = free_cpu(fl or {})
         env.append(f"B1C_CPU={cpu}")
         PIN[key] = cpu
+    else:
+        env.append(f"B1C_CPUS={twelve()}")
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, PY[p], "-u",
            f"{V}/b1c.py", "pair", p, str(r)]
     # a new session: the run's job wrapper is not tied to this scheduler's terminal (a restart leaves it running)
@@ -181,7 +212,7 @@ def main():
         running = {}
         for p, r, _ in fl.values():
             running.setdefault(p, []).append(r)
-        # room: 8 busy cores less the replays' CPUs less the B1c runs in flight (each one process, waiting included);
+        # room: CORES busy cores less the replays' CPUs less the B1c runs in flight (each one process, waiting included);
         # nothing starts while a replay waits for a slot (the replays first)
         rc = replay_cpus()
         room = CORES - rc - len(fl)   # every B1c run in flight, also those of the projects now on the PC
