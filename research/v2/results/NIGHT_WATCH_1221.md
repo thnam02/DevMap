@@ -1038,3 +1038,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   itself (a test that does not end), not to sharing a core. It will reach the 3,600 s limit and be handled by the timeout rule.
 - No effect now: while four cores are reserved for the replay, B1c has 16 places anyway. From the replay's end (about 00:45Z) it keeps
   B1c at 16 instead of 24 until the user decides. Left as the rule says.
+
+## 22:16Z — night watch
+
+- Cloud: 16 B1c runs (cap 16 since 22:04Z, sqlglot rank 25), 4 replay units, 0 failed units, 0 error rows since 17:00Z; 14 of 16 cores busy, 109 GiB available, 260 GB of disk.
+- Fixed: B1c starts were held one to two minutes each by slot.sh's CPU-demand test (demand 22-35 with the replay running); removed for B1c runs, places
+  are bounded by cores. Waiting runs pick up the new file at their next check.
+- Round-2 replay: 9 of 43 units done; 362 rows, all identical, no step left to a first selection. B3 sympy's last unit and B1 dask running. End about 00:45Z.
+- PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
+- Pinned: sqlalchemy ranks 15-17 base 1,665-1,740 s; xarray ranks 19-20 717-719 s.
+- Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 14:20Z (breaking rates so far), 23 Dec 22:15Z (200 each); PC 22 Dec 07:10Z, 07:20Z, 24 Dec 06:45Z.
