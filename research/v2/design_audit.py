@@ -40,6 +40,10 @@ OUTR = os.environ.get("DA_OUT") and os.path.join(os.environ["DA_OUT"], "results"
 OUTW = os.environ.get("DA_OUT") and os.path.join(os.environ["DA_OUT"], "work") or os.path.join(W, "design_audit")
 R.TREE = os.environ.get("DA_TREE") or "da"
 MODE = {"m": "audit"}
+# (user, 2026-12-21 ~05:55Z) held-out trace rows exist only for section 13's ordering: their own folder, marked heldout;
+# the cost audit (section 9, 9f), its counterfactuals and its candidate rules never read them
+HOUTR = os.path.join(HERE, "results", "ordering_heldout")
+HOUTW = os.path.join(W, "ordering_heldout")
 STASH: list = []
 LINES: set = set()
 TOOL = 5
@@ -420,7 +424,7 @@ def audit_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_univ
         st = T.stored_v26("heldout" if bench == "heldout" else bench, proj, row["id"], sc) if bench != "heldout" \
             else _stored_heldout(proj, row["id"], sc)
         reproduced = None if st == "missing" else st == rec["raw"]
-        side = os.path.join(OUTW, bench, pj, re.sub(r"[^A-Za-z0-9_.-]+", "_", row["id"]) + f"_{sc}.json")
+        side = os.path.join(HOUTW if bench == "heldout" else OUTW, bench, pj, re.sub(r"[^A-Za-z0-9_.-]+", "_", row["id"]) + f"_{sc}.json")
         os.makedirs(os.path.dirname(side), exist_ok=True)
         s = stash.get(sc) or {}
         att = s.get("att") or {}
@@ -431,7 +435,8 @@ def audit_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_univ
         if MODE["m"] == "heldout":
             out = {"at": now(), "machine": MACHINE, "bench": bench, "project": pj, "id": row["id"], "sc": sc,
                    "reproduced": reproduced, "stored_missing": st == "missing", "full": rec["raw"] is None,
-                   "side": os.path.relpath(side, W), "secs": rec["secs"], "use": "section 13 O2 only"}
+                   "side": os.path.relpath(side, W), "secs": rec["secs"], "use": "section 13 O2 only",
+                   "heldout": True}
             fn = "o2-heldout.jsonl"
         else:
             out = {"at": now(), "machine": MACHINE, "bench": bench, "project": pj, "id": row["id"], "sc": sc,
@@ -446,8 +451,9 @@ def audit_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_univ
             except Exception as e:  # noqa: BLE001
                 out["gap"] = {"error": repr(e)[:300]}
             fn = f"rows-{bench}.jsonl"
-        os.makedirs(OUTR, exist_ok=True)
-        with open(os.path.join(OUTR, fn), "a") as fh:
+        od = HOUTR if bench == "heldout" else OUTR
+        os.makedirs(od, exist_ok=True)
+        with open(os.path.join(od, fn), "a") as fh:
             fh.write(json.dumps(out, default=sorted) + "\n")
         R._log("design_audit", bench, pj, row["id"][:10], sc, "reproduced" if reproduced else
                f"NOT REPRODUCED ({'stored missing' if st == 'missing' else 'differs'})", f"{rec['secs']} s")
@@ -477,7 +483,7 @@ def _stored_heldout(proj, rid, sc):
 
 def done(bench, proj):
     fn = "o2-heldout.jsonl" if bench == "heldout" else f"rows-{bench}.jsonl"
-    p = os.path.join(OUTR, fn)
+    p = os.path.join(HOUTR if bench == "heldout" else OUTR, fn)
     if not os.path.exists(p):
         return set()
     return {json.loads(l)["id"] for l in open(p) if l.strip()
