@@ -1010,18 +1010,32 @@ def _measured_from(base: str):
 
 
 def warm_base(root: str, covmap: dict, python: str | None = None) -> dict | None:
-    """(perf/warm-base) Take, at recording time, the base snapshot the first selection after this recording reads: the
-    same call as _import_state_effect makes (same root, files, interpreter, cache path and base revision, hence the same
-    cache key, _snapshot_fixes included). The snapshot code itself is not changed; None when it could not be taken (the
-    selection then takes it as before)."""
+    """(perf/warm-base) Do, at recording time, the work on the base commit that the first selection after this recording
+    would do once and cache: the base snapshot (as _import_state_effect calls it), and (round 2) the import-only pass
+    (as _selection calls it) and the two per-base analyses, the computed-lookup patterns and the name index. Each is the
+    selection's own call (same root, files, interpreter, cache path and base revision, hence the same cache key); their
+    code is not changed. A step that fails leaves no cache and does not stop the others: the selection then does it as
+    before. Returns the base snapshot (None when it could not be taken)."""
     from . import importstate
     python = python or sys.executable
     base, _ = map_base(root, covmap)
     if base is None:
         return None
+    files = _snapshot_files(covmap)
+    steps = (lambda: importstate.base_snapshot(root, files, python,
+                                               os.path.join(root, STATE_DIR, "importstate_base.json"), rev=_BASE),
+             lambda: importstate.import_funcs_of(root, files, python,
+                                                 os.path.join(root, STATE_DIR, "import_funcs.json"), rev=_BASE),
+             lambda: _computed_lookup_patterns(root, files),
+             lambda: _name_index(root, sorted(map_files(covmap))))
+    got = []
     with _measured_from(base):
-        return importstate.base_snapshot(root, _snapshot_files(covmap), python,
-                                         os.path.join(root, STATE_DIR, "importstate_base.json"), rev=_BASE)
+        for step in steps:
+            try:
+                got.append(step())
+            except Exception:  # noqa: BLE001
+                got.append(None)
+    return got[0]
 
 
 def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
