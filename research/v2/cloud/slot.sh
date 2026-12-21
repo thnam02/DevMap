@@ -29,6 +29,11 @@ while true; do
     # (2026-12-20 night watch) declared CPUs over-count (a check declares 4, uses ~1 most of the time): other kinds
     # (NameRTS) may also start by load, with 2 CPUs kept free for the trace and the checks
     [ "$kind" != trace ] && [ "$kind" != equiv ] && [ $(( load + fresh + cpus )) -le 14 ] && room=1
+    # (user, 2026-12-21 ~03:40Z) "Keep the load at or below 16" and the audit before NameRTS: no job starts when the
+    # 1-minute load plus the CPUs of jobs started in the last 2 minutes plus its own CPUs exceed 16; NameRTS does not
+    # start while ~/cloud-queue/prio.hold exists (cloud/loadguard.sh: an audit or ordering job waits)
+    [ $(( load + fresh + cpus )) -le 16 ] || room=0
+    [ -e /home/thnam/cloud-queue/prio.hold ] && [ "$kind" = nriso ] && room=0
     # (user, 2026-12-21) disk: while the root filesystem has under 25 GB free (cloud/diskgrow.sh writes
     # ~/cloud-queue/disk.hold), log-heavy jobs (NameRTS, which writes nr-logs) do not start; the trace and checks may
     [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && room=0
