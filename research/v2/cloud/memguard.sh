@@ -18,6 +18,16 @@ while true; do
       u=$(basename $d .service); [ -e /home/thnam/cloud-queue/loadpause/$u ] && continue; [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] || continue
       x=$(( $(cat $d/memory.current) / 1073741824 )); [ $x -gt $bm ] && { bm=$x; big=$u; }
     done
+    # (2026-12-21 ~03:50Z) a unit in ~/cloud-queue/memlast/ (cloud/sympy_next.sh) is frozen only when no other runs
+    if [ -n "$big" ] && [ -e /home/thnam/cloud-queue/memlast/$big ]; then
+      alt=; am=0
+      for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service); [ "$u" = "$big" ] && continue
+        [ -e /home/thnam/cloud-queue/loadpause/$u ] && continue
+        [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] || continue
+        x=$(( $(cat $d/memory.current) / 1073741824 )); [ $x -ge $am ] && { am=$x; alt=$u; }
+      done
+      [ -n "$alt" ] && { big=$alt; bm=$am; }
+    fi
     [ -n "$big" ] && { systemctl --user freeze $big.service; since[$big]=$(date +%s); log "MemAvailable ${m} GiB: $big (${bm} GiB) frozen"; }
   elif [ $m -gt 25 ]; then
     # frozen units found from systemd (not only this run's list: a restart of memguard forgets it)
