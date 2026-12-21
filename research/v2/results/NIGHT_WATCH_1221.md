@@ -341,3 +341,7 @@ results/MORNING_REPORT_1221.md.
   waiting or held: 21
 - 04:08Z loadguard: a paused NameRTS unit is resumed at CPU demand 12 also when the waiting audit jobs are held by memory (04:02Z: 11 of 16 CPUs busy, audits waiting for memory, paused units keep theirs).
 - 04:08Z Design audit B3 flask rows: NOT REPRODUCED (stored missing), as in the trace (all 8 B3 flask trace rows were stored_missing: Track E keeps no stored selection for them). Kept aside by the audit's rule (9a); no action.
+- 04:15Z Check. Cloud: ssh ok; no new failed unit; finished: da-b3-seaborn c0 and da-b3-pytest c0, exit 0 (B3 seaborn
+  31 rows, B3 pytest 8 rows; the copy root). 18 audit units ran or run; loadguard paused da-b1-xarray c1 and c0 (CPU
+  demand 23-32: the audit units use ~3 CPUs each), all six NameRTS units still paused; 16 of 16 CPUs busy, 63 GiB free,
+  disk 269 GB free. B3 sympy audit 6 rows. PC: C: 30 GB; design audit at b1 pvlib 39/50, no failed unit; loops up.
