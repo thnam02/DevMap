@@ -903,3 +903,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Expected before the block, from Track F's own stored parts: the warmed figure will be higher than the stored one where the
   import-only pass and the per-base analyses take time (sympy 17.7 s, dask 5.1 s, sphinx and networkx 2.7 s): warming takes only the base
   snapshot, and Track F's per-change figure leaves those two steps out.
+
+## 18:25Z — check
+
+- Cloud: 16 B1c units active (9 sqlalchemy, 4 xarray, 2 seaborn, 1 pylint), 0 failed units, about 16 CPUs busy (the full
+  budget), 112 GiB available, 261 GB disk free. Trace complete; NameRTS held. No error or skip row on the current machine.
+- First xarray pairs finished on this machine: 7, base 788 s (B1 on the PC 543 s), whole pair about 2,420 s; no crash.
+- sqlalchemy: no pair finished yet (first started 17:46Z).
+- PC: two B1c runs left (dask r12, sympy r10); the hold is on and the timing block starts when they end. C: 25 GB free.
+  Loops up; pulls verified, committed, pushed; no new alert. B1c monitor armed again.
