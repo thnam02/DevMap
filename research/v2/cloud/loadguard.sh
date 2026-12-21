@@ -7,7 +7,7 @@
 #           (cloud/diskgrow.sh does not lift disk.hold while prio.hold exists). Lifted when no audit job waits.
 #   pause   the youngest running NameRTS unit (cj-nriso-*) is frozen (systemctl freeze: nothing killed, it continues
 #           where it stopped; ~/cloud-queue/loadpause/UNIT marks it, cloud/memguard.sh leaves it alone) when
-#           (a) the 1- and 5-minute load are both over 16, or
+#           (a) the 1- and 5-minute CPU demand (tasks running or ready) are both over 16, or
 #           (b) an audit job has waited 30 minutes with no NameRTS job finished in that time, and the 1-minute load
 #               leaves the audit jobs no room (over 13: a waiting job needs load + its CPUs within 14 or 16)
 #   resume  the earliest paused unit is thawed when no audit job waits and the 1- and 5-minute load are at most 12
@@ -19,9 +19,13 @@ mkdir -p $LP
 log() { echo "$(date -u +%FT%TZ) loadguard: $*" >> $L; }
 exec 9>/tmp/loadguard.lock; flock -n 9 || exit 0
 log start
-last=0; wsince=; nr_prev=$(ls $C | grep -c '^cj-nriso-.*\.service$'); fin=$(date +%s)
+last=$(date +%s); wsince=; nr_prev=$(ls $C | grep -c '^cj-nriso-.*\.service$'); fin=$(date +%s)
 while true; do
-  now=$(date +%s); read l1 l5 _ < /proc/loadavg; l1=${l1%.*}; l5=${l5%.*}
+  # (2026-12-21 ~03:55Z) l1: tasks running or ready to run (procs_running), mean over the last minute (12 samples);
+  # l5: the mean of the last 5 such minutes. The load average also counts tasks waiting for the disk.
+  now=$(date +%s); l1=$(awk '{s += $1} END {print int(s / NR + 0.5)}' /tmp/loadguard.samples 2>/dev/null || echo 0)
+  echo $l1 >> /tmp/loadguard.minutes; tail -n 5 /tmp/loadguard.minutes > /tmp/loadguard.m5; mv /tmp/loadguard.m5 /tmp/loadguard.minutes
+  l5=$(awk '{s += $1} END {print int(s / NR + 0.5)}' /tmp/loadguard.minutes); : > /tmp/loadguard.samples
   w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
   nr=$(ls $C | grep -c '^cj-nriso-.*\.service$'); [ $nr -lt $nr_prev ] && fin=$now; nr_prev=$nr
   # (user, 2026-12-21 ~03:50Z) also while cloud/sympy_next.sh lists a sympy NameRTS job first (~/cloud-queue/nriso-first)
@@ -57,5 +61,5 @@ while true; do
   fi
   # a paused unit that ended (stopped from outside) is forgotten
   for f in $LP/*; do [ -e "$f" ] || continue; [ -d $C/$(basename $f).service ] || { rm -f $f; log "$(basename $f) ended while paused"; }; done
-  sleep 60
+  for i in $(seq 12); do awk '/^procs_running/{print $2 - 1}' /proc/stat >> /tmp/loadguard.samples; sleep 5; done
 done
