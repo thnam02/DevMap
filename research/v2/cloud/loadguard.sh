@@ -48,6 +48,9 @@ while true; do
     [ $l1 -gt 16 ] && [ $l5 -gt 16 ] && why="load $l1/$l5 over 16"
     [ -z "$why" ] && [ -n "$wsince" ] && [ $(( now - wsince )) -ge 1800 ] && [ $(( now - fin )) -ge 1800 ] && [ $l1 -gt 13 ] && \
       why="audit jobs waiting 30 min, no NameRTS job finished, load $l1"
+    # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end, no unit is frozen to wait: cloud/memguard.sh stops and
+    # requeues NameRTS instead, and NameRTS starts only after the B1c runs and warm-base replays (cloud/slot.sh)
+    pgrep -f 'cloud/b1c_sched.py' > /dev/null && why=
     if [ -n "$why" ]; then
       young=; yt=0
       # (2026-12-21 ~04:00Z) when every NameRTS unit is paused and the demand still exceeds 16 (an audit unit declares 1
