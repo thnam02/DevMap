@@ -797,3 +797,25 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
   that. B3 sphinx 1: sphinx-11503 / 20241103_OpenHands-CodeAct-2.1: 36 tests selected against 135 stored. The last two are
   UNEXPLAINED and open; by the user's rule one unexplained difference means the change is not adopted. Earlier entries
   here that called the replays "finished, exit 0" did not look at this.
+
+## 16:55Z — user decisions; the two differing warm-base rows (times in the entry before this one ran ~6 min ahead)
+
+- User: the 21 plain runs of the old cloud machine (seaborn 8, pylint 7, xarray 6) are superseded and run again on
+  c2d-standard-32; a pair's plain run and tools come from one machine type (B1C_PREREG.md amendment). Four test runs
+  (xarray pinning, sqlglot allocator, 12 visible CPUs, datasette tmpfs) come before the queue resumes.
+- Rule from now on (user): a replay is reported finished only after its rows are compared.
+- warm_onoff.py (three times off, three times on, PC, same stored inputs), results/warm_base/ONOFF.md:
+  - B3 sphinx-11503 (OpenHands): all six runs 36 tests, the same set; stored 135. Off differs from the stored row too:
+    a KNOWN NON-REPRODUCING ROW of v2.6.0 (the two traces, PC and cloud, did not reproduce it either). Nothing varies
+    between runs now: one changed import-time name, sphinx.util.requests:_session. The stored run counted three; it did
+    not store which two more, so what made them differ that once cannot be recovered from the stored files.
+  - B1b pylint-4492: all six runs 1,199 tests, equal to the stored row. The cloud's difference is not the switch: the
+    cloud replay ran in a copied work folder (PROVISO_WORK=v2-swecopy2), so the harness's rename of the tree path in the
+    stored map (v26_rerun.retree matches the work folder's own path) did not apply. That moves the edited functions'
+    share from 89.74% to 90.36%, over the 90% full-suite shortcut (V26_GATE.md, closed 2026-12-18). Shown on the PC: with
+    another folder path, off and on both give the full suite (results/warm_base/altpath/).
+  - pylint-4492 is not one of the 2 differing rows of the 183-of-186 check. Those are the B1 v2.5.1 redo rows
+    38b63ac1d9c1 S (118 / 107) and c66868215665 S (861 / 850), both pylint. Correction: PAPER_CHECKS.md's list also names a B1b pylint
+    row from its earlier attempt; that is pylint-4175 (54 / 63), whose latest result agrees.
+  - B1b pylint, 19 rows: identical after normalising the tree's folder name (same missing cause). All 20 are being
+    replayed from the original path on the PC for a direct comparison (unit warm-pylint20).
