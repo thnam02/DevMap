@@ -595,3 +595,23 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - B1c rows so far: sympy ranks 0 and 1, both "the suite timed out at the parent" at 1,800 s (held; user's decision on
   the cloud suite limit asked). No other row yet (sqlalchemy r1 running 45 min). No 3-day projection possible yet.
 - PC: idle; loops present; monitors re-armed 12:08Z; C: 22 GB free.
+
+## 12:30Z — user: B1c suite limit 3,600 s; 8 at once; NameRTS row check
+
+- B1C_PREREG.md eeec25a5 (pushed before the hold was released): the change of 21 December, before any tool ran:
+  3,600 s for every project (reason: the cloud runs several suites at once and is slower per run; eligibility must not
+  depend on machine load); a 3,600 s timeout reruns once with at most 4 plain runs active, a second is final ("timeout
+  twice"); rows timed out under 1,800 s superseded and rerun; 8 at once; RESULTS.md to state that test-time shares come
+  from plain runs on a loaded machine, each tool against the same plain run of the same pair.
+- b1c.py 90c62f4b, cloud/b1c_sched.py a4456f21. The old scheduler is frozen in its own scope (b1c-sched-old.scope; its
+  job wrappers are its children, so ending it would hang them up); the new one (tmux b1c2) reads the runs in flight
+  from the job wrappers and adopted the 9 then running. Sympy hold released 12:25:44Z. Superseded (kept, listed in
+  superseded.jsonl): sympy ranks 0, 1, 2 and dask ranks 0, 1 (all "timed out at the parent" under 1,800 s): dask too
+  exceeds 1,800 s on the cloud. Runs started before the change keep 1,800 s (sqlalchemy 3,600 s); a timeout among them
+  is superseded the same way.
+- xarray rank 0 (95a37d95fbc6): "does not build here": the plain run at the parent crashed (signal 11) twice, in the
+  same test both times (xarray/tests/test_duck_array_ops.py::test_push_dask), after ~1,000 s each. B1's rule, applied
+  unchanged: ineligible (reported to the user).
+- User: before NameRTS results are merged into any table, check that each job recorded as success has as many rows as
+  cases given. cloud/nriso_verify.py (committed); run 12:29Z on the 5 merged jobs on the PC: none short
+  (results/cloud/nriso/VERIFY.md). It is run again before every merge.
