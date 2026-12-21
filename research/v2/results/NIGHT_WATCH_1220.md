@@ -74,3 +74,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-21T03:19Z Track F recordings timed again (b1/datasette:testmon,v2.5.1): exit 0, discarded False None; recordings.jsonl committed, push exit 0; loops continued, other lanes released
 - 2026-12-21T05:06Z design_audit PC units finished
 - 2026-12-21T06:03Z design_audit PC units finished
+- 2026-12-21T06:23Z design_audit PC units finished
