@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-sympy-c2",
+ "machine": "cloud",
+ "exit": 9,
+ "result": "signal",
+ "start": "2026-12-20T16:41:47Z",
+ "end": "2026-12-20T17:39:36Z",
+ "hours": 0.96,
+ "peak_gib": 57.61,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sympy.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sympy-c2.json NRISO_IDS=77dde9dddd5c,6ad5ad51ba07,16872fde0eca,a72317f519ff,4a092029634b,bc241b0cfb6d,d3efb6dd3d1b,8fcd3ac17435,4e6ac53cf8e2,1c03ff526461,f340d66ac765,a9129a848fa7, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python -u namerts_isolation.py b1 sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
