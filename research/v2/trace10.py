@@ -638,7 +638,9 @@ def main():
         _sp = importlib.util.spec_from_file_location("cloud_moved", _f)
         CM = importlib.util.module_from_spec(_sp)
         _sp.loader.exec_module(CM)
-    if CM and len(a) > 1 and CM.moved(a[1]):   # (user, 2026-12-20) its remaining rows are traced on the cloud machine
+    # (night watch 2026-12-21) a check run (TRACE10_CHECK=1 with TRACE10_OUT, a folder apart from the rows: e.g. the
+    # PC re-trace of a cloud row that did not reproduce) is not a unit of the moved project and runs here
+    if CM and len(a) > 1 and CM.moved(a[1]) and not (os.environ.get("TRACE10_CHECK") and os.environ.get("TRACE10_OUT")):
         print(f"trace10 {a[0]} {a[1]}: moved to the cloud machine (overnight/cloud_moved); not run here", flush=True)
         return
     install()
