@@ -65,7 +65,9 @@ while true; do
     case $key in b1c-*)
       top=$(cat /home/thnam/cloud-queue/b1c.cap 2>/dev/null); top=${top:-16}
       nb=$(ls /tmp/cloudjobs | grep -c '^b1c-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
-      room=0; [ $(( nb + cpus )) -le $top ] && [ $(( load + cpus )) -le $(( top + 8 )) ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
+      # (22:15Z) no CPU-demand test: places are bounded by cores and placement (cloud/b1c_sched.py); demand peaks of
+      # 22-35 with the replay running held starts for one to two minutes each
+      room=0; [ $(( nb + cpus )) -le $top ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
     esac
     # (user, 2026-12-21 ~18:52Z) the warm-base round-2 work runs on four cores of its own (cloud/b1c_sched.py): memory only
     case $key in wr2-*|wp2-*) room=1 ;; esac
