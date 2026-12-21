@@ -131,3 +131,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 11:25Z: B1c (confirmation set) declared (B1C_PREREG.md, pushed before any run); its plain runs started on the cloud
   11:20Z (10 units, waiting for NameRTS's memory to be released). Warm-base: PC replays done (1,168 rows, all
   identical); cloud replays running. C: 22 GB free; the PC's heavy writer (the replay lane) moved to the cloud.
+- 11:50Z: B1c 5 of 10 cloud units running (memory held by frozen NameRTS); no row yet. Warm-base: B1b pylint and flask replays done on the cloud.
