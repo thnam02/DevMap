@@ -75,10 +75,12 @@ def report():
     # (b)
     L += ["## (b) Cache hit after recording, one pair per project", "",
           "| Bench | Project | Pair | Machine | Recorded (s) | of which warming (s) | Cache file key = first selection's key | "
-          "Base samples taken by the first selection | First selection (s) |", "|---|---|---|---|---|---|---|---|---|"]
+          "Base samples taken by the first selection | import_funcs_of passes (s) | First selection (s) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rec, key=lambda r: (r["bench"], r["project"])):
         L.append(f"| {r['bench']} | {r['project']} | {r['id'][:10]} | {r['machine']} | {r.get('record_s')} | "
-                 f"{r.get('warm_s')} | {r.get('key_equal')} | {r.get('base_samples')} | {r.get('selection_s')} |")
+                 f"{r.get('warm_s')} | {r.get('key_equal')} | {r.get('base_samples')} | "
+                 f"{r.get('import_funcs_passes')} ({r.get('import_funcs_s')}) | {r.get('selection_s')} |")
     # (c)
     known = set()
     try:
@@ -105,15 +107,17 @@ def report():
         kn = (r["bench"], r["project"], r["id"], r["sc"]) in known
         L.append(f"- {r['bench']} {r['project']} {r['id']} {r['sc']}: "
                  + (f"error {r['error']}" if r.get("error") else f"selected {r.get('n_new')} vs stored {r.get('n_stored')}")
-                 + (" — known not to reproduce" if kn else " — **not explained**"))
+                 + (" â€” known not to reproduce" if kn else " â€” **not explained**"))
     # (d)
     L += ["", "## (d) Seconds the recording step gains, per project", "",
           "Warming seconds per item (one warm per pair or instance), from the replay; the machine is named. The first "
           "selection after recording no longer takes these seconds when its import-time comparison runs; when it does not "
           "run (no module-level edit), they are spent at recording and not saved.", "",
-          "| Bench | Project | Machine | Items | Warm s median | mean | max | Selections that needed the base |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| Bench | Project | Machine | Items | Warm s median | mean | max | Selections that needed the base | "
+          "import_funcs_of s per item, median (not warmed) |",
+          "|---|---|---|---|---|---|---|---|---|"]
     per = collections.defaultdict(list)
+    fun = collections.defaultdict(list)
     need = collections.Counter()
     for b, rs in rows.items():
         seen = set()
@@ -121,13 +125,15 @@ def report():
             k = (b, r["project"], r["machine"])
             if r.get("needed_base"):
                 need[k] += 1
+            if r.get("import_funcs_passes"):
+                fun[k].append(r.get("import_funcs_s") or 0)
             if r["id"] in seen or r.get("warm_s") is None:
                 continue
             seen.add(r["id"])
             per[k].append(r["warm_s"])
     for k, v in sorted(per.items()):
         L.append(f"| {k[0]} | {k[1]} | {k[2]} | {len(v)} | {statistics.median(v):.1f} | {statistics.mean(v):.1f} | "
-                 f"{max(v):.1f} | {need[k]} |")
+                 f"{max(v):.1f} | {need[k]} | " + (f"{statistics.median(fun[k]):.1f} ({len(fun[k])})" if fun[k] else "—") + " |")
     os.makedirs(OUTR, exist_ok=True)
     open(os.path.join(OUTR, "WARM_BASE.md"), "w").write("\n".join(L) + "\n")
     json.dump({"rec": rec, "replay_counts": {b: len(rs) for b, rs in rows.items()},
@@ -158,27 +164,55 @@ SRC_COMMIT = os.popen(f"git -C {os.path.dirname(SRC)} rev-parse --short=12 HEAD"
 
 
 class Watch:
-    """The selection's base_snapshot calls (their cache keys) and every snapshot taken outside the tree (base samples)."""
+    """The selection's base_snapshot calls (their cache keys) and the snapshots taken inside them (base samples: the
+    ones the warm step takes instead). Beside them, importstate.import_funcs_of (a separate import-only pass over the
+    base, with its own cache file, import_funcs.json, which the change does not warm): its seconds and its own pass."""
 
     def __init__(self, tree):
         self.tree, self.keys, self.base_samples = os.path.realpath(tree), [], 0
-        self._b, self._s = S.base_snapshot, S.snapshot
+        self.funcs_calls, self.funcs_passes, self.funcs_s, self.other = 0, 0, 0.0, 0
+        self.where = None
+        self._b, self._s, self._f = S.base_snapshot, S.snapshot, S.import_funcs_of
 
     def __enter__(self):
         def b(root, files, python, cache_path, rev="HEAD"):
             tops = sorted({f.split("/", 1)[0] for f in files})
             self.keys.append(S.cache_key(root, tops, python, files, rev) + S._snapshot_fixes())
-            return self._b(root, files, python, cache_path, rev)
+            self.where = "base"
+            try:
+                return self._b(root, files, python, cache_path, rev)
+            finally:
+                self.where = None
+
+        def f(*a, **k):
+            self.funcs_calls += 1
+            self.where = "funcs"
+            t = time.time()
+            try:
+                return self._f(*a, **k)
+            finally:
+                self.funcs_s += time.time() - t
+                self.where = None
 
         def s(root, *a, **k):
             if os.path.realpath(root) != self.tree:
-                self.base_samples += 1
+                if self.where == "base":
+                    self.base_samples += 1
+                elif self.where == "funcs":
+                    self.funcs_passes += 1
+                else:
+                    self.other += 1
             return self._s(root, *a, **k)
-        S.base_snapshot, S.snapshot = b, s
+        S.base_snapshot, S.snapshot, S.import_funcs_of = b, s, f
         return self
 
     def __exit__(self, *a):
-        S.base_snapshot, S.snapshot = self._b, self._s
+        S.base_snapshot, S.snapshot, S.import_funcs_of = self._b, self._s, self._f
+
+    def fields(self):
+        return {"base_samples": self.base_samples, "import_funcs_calls": self.funcs_calls,
+                "import_funcs_passes": self.funcs_passes, "import_funcs_s": round(self.funcs_s, 2),
+                "other_outside_snapshots": self.other}
 
 
 def cache_file(tree):
@@ -219,7 +253,7 @@ def warm_redo(tree, cov, ctx, caches, rel):
             sel, why = I.selection(tree, cov, PL.PY)
         rec["selection_s"] = round(time.time() - t, 2)
     rec.update({"raw": None if sel is None else sorted(sel), "reason": why.get("reason"), "keys": w.keys,
-                "base_samples": w.base_samples, "warm_s": FRESH["warm_s"], "warm_ok": FRESH.get("warm_ok"),
+                **w.fields(), "warm_s": FRESH["warm_s"], "warm_ok": FRESH.get("warm_ok"),
                 "head": FRESH["head"], "renamed": renamed})
     return {"v2.6.0": rec}, {"equal": True}
 
@@ -258,8 +292,9 @@ def warm_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_unive
                "n_stored": None if st in ("missing", None) else len(st), "reason": rec["reason"],
                "warm_s": rec["warm_s"], "warm_ok": rec["warm_ok"], "warm_error": rec.get("warm_error"),
                "key_equal": bool(rec["keys"]) and all(k == rec["head"] for k in rec["keys"]),
-               "needed_base": bool(rec["keys"]), "base_samples": rec["base_samples"],
-               "selection_s": rec["selection_s"]}
+               "needed_base": bool(rec["keys"]), "selection_s": rec["selection_s"],
+               **{k: rec[k] for k in ("base_samples", "import_funcs_calls", "import_funcs_passes", "import_funcs_s",
+                                      "other_outside_snapshots")}}
         if not rec["keys"]:
             out["key_equal"] = None   # the selection did not need the base snapshot (no module-level edit)
         if out["identical"] is False:
@@ -365,7 +400,7 @@ def rec_one(name, heldout=False):
            "record_s": record_s, "warm_s": spent.get("warm_s"), "cache_written": head is not None,
            "needed_base": bool(w.keys), "key_equal": (bool(w.keys) and all(k == head for k in w.keys)) if w.keys else
            (head is not None and head == _expected_key(tree, cov, PL.PY)),
-           "base_samples": w.base_samples, "selection_s": sel_s, "full": sel is None, "reason": why.get("reason"),
+           **w.fields(), "selection_s": sel_s, "full": sel is None, "reason": why.get("reason"),
            "map": os.path.relpath(out, W)}
     os.makedirs(OUTR, exist_ok=True)
     with open(os.path.join(OUTR, "rec.jsonl"), "a") as fh:
