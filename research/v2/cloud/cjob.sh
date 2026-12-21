@@ -31,6 +31,8 @@ while systemctl --user is-active -q $u; do
   sleep 15
 done
 rc=$(systemctl --user show -p ExecMainStatus --value $u); result=$(systemctl --user show -p Result --value $u)
+# (2026-12-21 08:50Z) a unit stopped by memguard's deadlock rule ends "exit 0, success" (systemctl stop): say so
+if [ -e $H/cloud-queue/stopped/$key ]; then result="stopped by memguard (deadlock rule) at $(cat $H/cloud-queue/stopped/$key); requeued"; rc=-2; rm -f $H/cloud-queue/stopped/$key; fi
 systemctl --user reset-failed $u 2>/dev/null; systemctl --user stop $u 2>/dev/null
 python3 - "$J/$key.json" "$key" "$rc" "$result" "$start" "$s0" "$peak" "$*" <<'X'
 import json, sys, time
