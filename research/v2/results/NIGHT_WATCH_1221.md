@@ -375,3 +375,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   waiting); waiting jobs counted from slot.sh processes only. Hold lifted 05:48Z: the dask NameRTS waiters and the
   paused units now go by the load (16) and memory (15 GiB) rules; memguard freezes other NameRTS units before sympy.
   waittable.sh: same process filter; audit jobs waiting counted at the time of the table.
+- 06:00Z Decisions (user, ~05:55Z):
+  1. B1 sympy NameRTS isolation: recorded as "did not run (memory)". Measured need: NameRTS's isolation keeps one
+     live process per test file, 610 test files x ~320 MB = ~195 GB per pair; the cloud machine has 125 GiB. No larger
+     machine. NameRTS's B1 sympy result stays the stored single-process rows, labelled as such wherever reported. B1b
+     sympy and B3 sympy isolation run on the cloud as planned (they fit). For the paper: on the projects where both
+     modes ran, how isolated and single-process differ (complete cases, cases with no failing test selected, test-time
+     share), so the single-process rows on B1 sympy are supported by data.
+  2. Held-out trace rows (the "held-out O2" runs) exist only for section 13's ordering: their own folder, marked
+     heldout; the cost audit (section 9, 9f), its counterfactuals and its candidate rules never read them; the audit
+     report confirms this in one line.
+  3. Part B, 9f-1 and candidates report now, from the rows that are in, pending projects marked; sent with the
+     ordering smoke test.
