@@ -1060,3 +1060,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   this row exactly (cloud, 11:11Z). Being checked now: the same row with the round-2 source, warming off and on (~/wbcheck on the cloud,
   outside the results).
 - PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
+
+## 22:49Z — the differing B1 dask row, first checks
+
+- B1 dask 279448836b98 alone, round-2 source fb7ac59b, in a scratch folder (~/wbcheck on the cloud, not in the results): warming off
+  22:47Z identical (S and F), warming on 22:48Z identical (S and F, key equal, 0 base samples). So the row is not changed by the warming
+  as such; it differed only inside its unit (wr2-b1-dask-c1, 20th of 25 commits).
+- Now: the whole unit again in scratch, warming off (tmux wbu0) and on (wbu1), same order, to see whether the difference returns and
+  whether it depends on the switch. About 25 minutes. Nothing is decided on this row until then.
+- Git: commits warn of reflog entries pointing at pruned objects (gc.log of 13:16Z). git fsck without the reflogs reports nothing;
+  local and pushed heads are equal. Reflog not touched.
