@@ -29,6 +29,9 @@ while true; do
     # (2026-12-20 night watch) declared CPUs over-count (a check declares 4, uses ~1 most of the time): other kinds
     # (NameRTS) may also start by load, with 2 CPUs kept free for the trace and the checks
     [ "$kind" != trace ] && [ "$kind" != equiv ] && [ $(( load + fresh + cpus )) -le 14 ] && room=1
+    # (user, 2026-12-21) disk: while the root filesystem has under 25 GB free (cloud/diskgrow.sh writes
+    # ~/cloud-queue/disk.hold), log-heavy jobs (NameRTS, which writes nr-logs) do not start; the trace and checks may
+    [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && room=0
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
