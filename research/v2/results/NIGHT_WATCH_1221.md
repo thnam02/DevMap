@@ -700,3 +700,13 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   machine).
 - Cloud B1c of the nine started (13:49-13:58Z): seaborn r1, xarray r0-a2, r1-a2 (the two pinned reruns of the crashes,
   CPUs 0 and 1) and xarray r2 (CPU 2). Replays running: b1 sqlalchemy, b1b sympy, b3 sympy (b1 sympy done).
+
+## 14:20Z — check
+
+- Cloud (ssh ok): CPU ~71% busy, MemAvailable 32 GiB (b1 sqlalchemy replay 21 GiB), disk 260 GB free; failed: only the
+  known b1 sympy NameRTS c1; NameRTS held (none running). Replays running: b1 sqlalchemy, b3 sympy (b1b sympy done).
+  B1c cloud, 6 runs: seaborn r1, xarray r0-a2, r1-a2, r2 (pinned, CPUs 0-2), pylint r0, datasette r0. Finished
+  candidates of the nine: 1 (seaborn r0).
+- PC: B1c 6 runs; first rows (machine pc): sympy r0 ok (base 1,204 s, breaking), sympy r1 ok (1,210 s), dask r0 ok
+  (1,011 s), dask r1 ok (1,008 s). B1's PC medians: sympy 1,141 s, dask 971 s (6 runs at once now: +4-6%). Load ~6,
+  MemAvailable 16 GiB, C: 22 GB, no timing block, loops present, monitors re-armed.
