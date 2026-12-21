@@ -683,3 +683,20 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   the amendment, unpinned: superseded (load), runs again pinned. The same test failing at two commits suggests the
   cloud's environment, not the commits; the pinned runs will show it.
 - PC: 6 B1c runs (no row yet: started 12:59Z), load ~7, MemAvailable 16 GiB, C: 22 GB; no timing block; loops present.
+
+## 14:05Z — user: leftover cloud runs stopped; standing permission; xarray rule
+
+- User (13:55Z): stop the four leftover cloud runs of the moved projects; standing permission to stop, without
+  asking, any run whose rows will be superseded or discarded whatever it shows (stop marker first, partial rows kept
+  and marked, a line here); not for runs whose results we intend to use. xarray: if the pinned runs still crash in
+  test_duck_array_ops.py::test_push_dask at two different commits, it is the cloud environment: move xarray whole to
+  the PC (amend B1C_PREREG.md before any tool runs on it), never mark commits ineligible for a machine-specific crash.
+- Done 13:56Z: sympy r0-a2 and r1-a2 stopped (marker first); partial rows kept, status "stopped", why "stopped:
+  project moved to the PC"; trees removed; note files beside the job records (cjob.sh's fixed text says "deadlock rule").
+- Error (mine), corrected: sqlalchemy r3 and r4 had already ended by themselves at 13:49Z (timed out at the parent,
+  3,600 s; rows written). My stop step wrote "stopped" rows for them too without checking; those two rows are
+  superseded ("written in error ... it was not stopped") and their note files corrected. Nothing else touched.
+- All cloud rows of sqlalchemy, dask and sympy copied into the PC's plain.jsonl (superseded there by b1c_pc.py: wrong
+  machine).
+- Cloud B1c of the nine started (13:49-13:58Z): seaborn r1, xarray r0-a2, r1-a2 (the two pinned reruns of the crashes,
+  CPUs 0 and 1) and xarray r2 (CPU 2). Replays running: b1 sqlalchemy, b1b sympy, b3 sympy (b1 sympy done).
