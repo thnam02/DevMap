@@ -553,3 +553,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - PC: idle (load 0.6); trace complete (12-20 20:46Z, merged); loops present (statedeps, aftertrmain, cloudhandover2,
   cloudpull); monitors armed; C: 22 GB free. Held-out warm-base replays finished 11:21Z: 600 rows, all identical.
   Committed: warm_base/rec.jsonl, replay-b1.jsonl (568 PC rows, all identical), replay-heldout.jsonl.
+
+## 11:50Z — check
+
+- Cloud (ssh ok): B1c 5 of 10 units running (sqlalchemy r0-r2, sympy r0-r1), 5 waiting (dask r0-r1, xarray r0, sympy
+  r2 and one more) beside 6 warm-base units waiting (reserves 4-8 GiB); 3 warm-base replays running (b1 sphinx, b1
+  sympy, b3 sympy); b1b pylint and flask finished (exit 0). CPU ~12.6 of 16 busy. MemAvailable 10-20 GiB: the 5 frozen
+  NameRTS units hold ~95 GiB. memguard's deadlock rule has not fired because MemAvailable keeps returning above its
+  18 GiB line (each time a unit ends; the timer restarts); it fires once the waiting units hold the memory under the
+  line for 10 min. Decision: left to the rule (a NameRTS unit stopped by hand would lose its case in flight; the rule
+  is the one the user accepted). Disk 260 GB free. No new failed unit. No B1c row yet (first sqlalchemy/sympy suites
+  take 20-60 min per pair with S and F).
+- PC: idle (load 0.0); loops present; monitors re-armed 11:36Z; C: 22 GB free; nothing to pull.
