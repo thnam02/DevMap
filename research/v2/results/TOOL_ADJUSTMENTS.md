@@ -117,3 +117,11 @@ results/cloud/envcopy_check.json): on one B3 pair per repository both roots' env
 (sphinx 4.4: 75, seaborn 0.12: 57, xarray 0.12: 2,364, sympy 1.8: 135, pytest 8.0: 115; all equal). Used by: the design
 audit's B3 pytest, seaborn, xarray, sympy units and B1b sphinx (cloud/da_envcopy_launch.sh); B1b of those repositories
 and B3 sphinx run in the first root. NameRTS isolation copies environments per instance as before.
+
+### 2026-12-21 16:45Z (user): B1c on the cloud, B1's settings for the project
+
+B1c's plain runs of datasette on the cloud (ranks 0 and 1) ran with TMPDIR on the disk; B1's setting is
+`TMPDIR=/dev/shm/proviso-tmp-datasette` (first table, "Every tool"). A harness fault of `b1c.py`, corrected: the setting
+now applies to datasette's plain runs and every tool alike, so no tool gains from it. The rows are superseded and run
+again. sqlglot's `MALLOC_ARENA_MAX=96` now reaches its test runs in B1c too, and unpinned cloud runs may use 12 CPUs, as
+on the PC. Full comparison: `b1c/SETTINGS_AUDIT.md`.
