@@ -233,3 +233,17 @@ results/MORNING_REPORT_1221.md.
   running). The sphinx-11503 re-trace (fault 6b) had been refused by trace10's moved-project guard (B3 sphinx is on the
   cloud). trace10.py 0eefaa24: a check run (TRACE10_CHECK=1 with its own TRACE10_OUT, never the rows) runs on the PC;
   waiter restarted (runs after the smoke units). C: 30 GB free.
+
+### User decisions 2026-12-21 ~02:00Z
+- Cost simulations: no verdict for main / strict / line-level; recorded as stats/PLAN.md 10e (368d6810).
+- Cloud disk: the user enlarges it to 500 GB. cloud/diskgrow.sh (644e4a97, tmux diskgrow, from 02:08Z) grows sda1 and
+  the filesystem online (growpart, resize2fs) once lsblk shows the new size, and logs df; below 25 GB free it holds new
+  NameRTS jobs (cloud/slot.sh 9a0f9fbe, disk.hold) and gzips finished nr-logs. At 02:08Z: 250 GiB disk, 36 GB free.
+  What uses the 206 GB (du): copied per-pair inputs from the PC 155 GiB (B1 115: sqlalchemy 46, sympy 20, xarray 12,
+  dask 9; B1b 26; B3 15), environments 15 GiB (SWE envs, nrbench venvs, trajectories 5.8), job trees 8.7 GiB,
+  NameRTS logs 3.9 GiB (compressed), proviso-dev 1 GiB, cloud-logs 3 MB, system ~6 GiB.
+- PC disk: C: was 67.8 GB free at the user's reading (17:13Z) and 30 GB at the first night-watch check (17:48Z); it
+  stayed at 29.6-30 GB all night. The WSL disk (sdd) has had 5.0 GiB written since WSL started (15:34Z). On C: no file
+  over 200 MB was written in the last 20 h except the WSL virtual disk (ext4.vhdx 319.9 GiB, not sparse, holding 262
+  GiB of files: about 58 GiB inside it is free and only a compaction returns it) and the Claude app's VM disk (7.0 GB,
+  unchanged). Not explained by the night's jobs; see the morning report.
