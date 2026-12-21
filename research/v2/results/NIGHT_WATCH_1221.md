@@ -710,3 +710,13 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - PC: B1c 6 runs; first rows (machine pc): sympy r0 ok (base 1,204 s, breaking), sympy r1 ok (1,210 s), dask r0 ok
   (1,011 s), dask r1 ok (1,008 s). B1's PC medians: sympy 1,141 s, dask 971 s (6 runs at once now: +4-6%). Load ~6,
   MemAvailable 16 GiB, C: 22 GB, no timing block, loops present, monitors re-armed.
+
+## 14:50Z — check
+
+- Cloud (ssh ok): CPU ~68% busy, MemAvailable 117 GiB, disk 259 GB free; failed: only the known b1 sympy NameRTS c1;
+  NameRTS held. Replays: only b3 sympy still running (b1 sqlalchemy and b1b sympy ended). B1c cloud, 7 runs: datasette
+  r0, pylint r2, seaborn r2, r3, xarray r0-a2, r1-a2, r2 (pinned). Finished of the nine: 4 (seaborn r0, r1; pylint r0,
+  r1, all ok). The xarray pinned reruns have not finished (started 13:49Z).
+- PC: 8 rows, all ok (sympy r0 breaking): sympy 1,204/1,210 s, dask 1,008-1,028 s, sqlalchemy 1,571/1,592 s base
+  (B1 PC medians 1,141 / 971 / 1,271 s: +5% / +5% / +24% with 6 at once). Load ~11 (6 pytest + their workers?
+  plain runs are single-process: other lanes), MemAvailable 17 GiB, C: 21 GB, no timing block, loops present.
