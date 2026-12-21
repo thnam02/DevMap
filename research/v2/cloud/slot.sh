@@ -53,7 +53,7 @@ while true; do
     fi
     # (user, 2026-12-21 ~13:00Z) "NameRTS stays held on the cloud until the replays and B1c's plain runs no longer need
     # the cores": no NameRTS job starts while the B1c scheduler runs or any warm-base replay runs or waits
-    if [ "$kind" = nriso ] && { pgrep -f 'cloud/b1c_sched.py' > /dev/null || ls /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice | grep -q '^cj-wb-' || \
+    if [ "$kind" = nriso ] && { pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null || ls /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice | grep -q '^cj-wb-' || \
          pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ wb-' | grep -q .; }; then room=0; fi
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
