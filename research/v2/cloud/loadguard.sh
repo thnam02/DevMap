@@ -24,13 +24,14 @@ while true; do
   now=$(date +%s); read l1 l5 _ < /proc/loadavg; l1=${l1%.*}; l5=${l5%.*}
   w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
   nr=$(ls $C | grep -c '^cj-nriso-.*\.service$'); [ $nr -lt $nr_prev ] && fin=$now; nr_prev=$nr
-  if [ $w -gt 0 ]; then
+  # (user, 2026-12-21 ~03:50Z) also while cloud/sympy_next.sh lists a sympy NameRTS job first (~/cloud-queue/nriso-first)
+  if [ $w -gt 0 ] || [ -s $Q/nriso-first ]; then
     [ -n "$wsince" ] || wsince=$now
-    [ -e $Q/prio.hold ] || { echo "$(date -u +%FT%TZ) $w audit jobs waiting" > $Q/prio.hold; log "hold: $w audit jobs waiting, no new NameRTS job"; }
+    [ -e $Q/prio.hold ] || { echo "$(date -u +%FT%TZ) $w audit jobs waiting; first: $(cat $Q/nriso-first 2>/dev/null)" > $Q/prio.hold; log "hold: $w audit jobs waiting, first: $(cat $Q/nriso-first 2>/dev/null); no other new NameRTS job"; }
     [ -e $Q/disk.hold ] || { touch $Q/disk.hold; echo prio > $Q/disk.hold.by; }
   else
     wsince=
-    if [ -e $Q/prio.hold ]; then rm -f $Q/prio.hold; log "hold lifted: no audit job waits"
+    if [ -e $Q/prio.hold ]; then rm -f $Q/prio.hold; log "hold lifted: no audit job waits, no NameRTS job listed first"
       [ "$(cat $Q/disk.hold.by 2>/dev/null)" = prio ] && rm -f $Q/disk.hold $Q/disk.hold.by; fi
   fi
   if [ $(( now - last )) -ge 240 ]; then
