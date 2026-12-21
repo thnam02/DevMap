@@ -955,3 +955,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   on the PC: B1c's pylint runs change the environment it needs here.
 - NameRTS only when neither a B1c candidate nor a replay unit waits.
 - b1c-sqlalchemy-r9-a1 had waited since 18:42Z in the slot script of before; let through by hand.
+
+## 19:10Z — 18-pair check: sqlglot's difference explained, check run again with equal paths
+
+- sqlglot's importstate_base.json differed in one entry (sqlglot.optimizer.canonicalize:_CANONICALIZE_TYPES = tuple of a set of classes: its
+  order follows memory addresses). 17 further snapshots of the same pair and 14 from other folders: the value depends only on
+  the length of the path of the tool's folder, not on the version, nor on recording against selection. The branch in a folder as long as
+  v2.6.1's writes v2.6.1's value. The selection was equal all along. My check had the two versions in folders of 27 and 28 characters.
+- Now both versions run from equally long folders (the script refuses otherwise). sqlglot's row kept in pairs_superseded.jsonl and
+  run again; the cloud's four checks (no row yet) stopped, marker first, and started again. In use, recording and selection
+  run from one installation, so the order is the same for both.
