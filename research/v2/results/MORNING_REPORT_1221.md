@@ -137,3 +137,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 13:05Z: B1c split (user): sqlalchemy, dask, sympy on the PC (6 at once), the nine others on the cloud (after the replays, 8 busy cores); earlier timeout/crash rows superseded.
 - 13:20Z: NameRTS restarted through a gap in the cloud hold (3 jobs, 13:01-13:14Z); gap closed, stopped and requeued. B1c: PC 6 runs; cloud waiting for the replays.
 - 13:50Z: cloud B1c blocked by 4 void runs of the moved projects (asked the user); xarray test_push_dask crashes at two commits on the cloud; PC 6 runs, no row yet.
+- 14:05Z: leftover cloud runs stopped (sympy r0, r1; sqlalchemy r3, r4 had already timed out); nine cloud projects started (seaborn, xarray pinned).
