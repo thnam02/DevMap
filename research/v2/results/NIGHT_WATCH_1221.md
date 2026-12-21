@@ -772,3 +772,13 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
 - Asked the user about datasette (stay on the cloud at 14.5x, or move to the PC).
 - Checks: cloud ssh ok, CPU ~70%, MemAvailable 117 GiB, disk 260 GB, failed only the known b1 sympy NameRTS c1,
   NameRTS held, b3 sympy replay running; PC 6 runs, MemAvailable 15 GiB, C: 21 GB, no timing block, loops present.
+
+## 16:20Z — check
+
+- Cloud (ssh ok): CPU ~43% busy (the 8-core budget: 7 B1c runs + b3 sympy replay), MemAvailable 116 GiB, disk 259 GB;
+  failed: only the known b1 sympy NameRTS c1; NameRTS held. Eligible rows of the nine: seaborn 7 (3 breaking), pylint
+  5 (1), xarray 3 (1), datasette 1; loguru, pvlib, pygments, sqlglot, sphinx not started (the scheduler starts the
+  longest suites first). pylint reruns after the fix pass the environment check. Datasette: still on the cloud,
+  waiting for the user.
+- PC: eligible rows sympy 6 (1 breaking), dask 6 (1), sqlalchemy 4 (0); 6 runs; MemAvailable 16 GiB, C: 21 GB; no
+  timing block; loops present; monitors re-armed.
