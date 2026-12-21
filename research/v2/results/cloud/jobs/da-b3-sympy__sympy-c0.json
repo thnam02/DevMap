@@ -1,0 +1,12 @@
+{
+ "key": "da-b3-sympy__sympy-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T03:55:50Z",
+ "end": "2026-12-21T07:36:50Z",
+ "hours": 3.68,
+ "peak_gib": 4.65,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/thnam/proviso-work/v2-swecopy2 DA_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/design_audit/b3-sympy__sympy-c0 TRACE10_IDS= DA_TREE=dac0 V26E_TEST_OUT=/home/thnam/proviso-work/v2/design_audit/te-test-out-b3-sympy__sympy-c0 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/design_audit.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
