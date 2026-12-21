@@ -23,23 +23,24 @@ while true; do
   # wait; the youngest NameRTS unit is stopped and requeued at once (its pair in flight reruns later) when a B1c run or a
   # warm-base replay waits for a slot, or when MemAvailable is under 25 GiB. One stop per 30 s, so a stop's memory is
   # seen before the next. The rules below apply again once B1c's plain runs end.
-  if pgrep -f 'cloud/b1c_sched.py' > /dev/null; then
+  # (user, 2026-12-21 ~18:40Z) also while the round-2 replay runs (cloud/wr2_sched.py); looked at every 5 s
+  if pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null; then
     m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-    # a waiter counts after 45 s (slot.sh checks every 20 s: a run that has room is through by then)
-    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
-         while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 45 ] 2>/dev/null && echo $k; done | head -1)
+    # a waiter counts after 5 s: slot.sh's first check takes 2 s, so it found no room (user: "the moment a B1c run waits")
+    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
+         while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 5 ] 2>/dev/null && echo $k; done | head -1)
     why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
-    # (user, 2026-12-21 ~13:00Z) NameRTS held while the replays and B1c's plain runs need the cores: any NameRTS unit
-    # running while the B1c scheduler runs is stopped and requeued (one per round)
-    [ -z "$why" ] && why="NameRTS held while B1c's plain runs and the replays need the cores (user, 2026-12-21)"
+    # (user, 2026-12-21 ~18:40Z) NameRTS runs on what B1c leaves of the 16 cores: stopped too when the declared CPUs pass 16
+    used=$(cat /tmp/cloudjobs/* 2>/dev/null | awk '{s += $1} END {print s + 0}')
+    [ -z "$why" ] && [ $used -gt 16 ] && why="B1c, replay and NameRTS declare $used CPUs, over 16"
     if [ -n "$why" ]; then
       young=; yt=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
         t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "${t:-0}" -gt $yt ] && { yt=$t; young=$u; }
       done
-      [ -n "$young" ] && { nrstop $young "$why"; sleep 30; continue; }
+      [ -n "$young" ] && { nrstop $young "$why"; sleep 25; continue; }
     fi
-    sleep 20; continue
+    sleep 5; continue
   fi
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   # (night watch 2026-12-21 09:30Z / 09:50Z; user: audit before NameRTS) while an audit or order job waits in slot.sh,
