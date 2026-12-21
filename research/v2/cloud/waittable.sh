@@ -9,7 +9,7 @@ read -r _ a1 b1 c1 d1 e1 f1 g1 h1 _ < /proc/stat; sleep 5; read -r _ a2 b2 c2 d2
 tot=$(( (a2+b2+c2+d2+e2+f2+g2+h2) - (a1+b1+c1+d1+e1+f1+g1+h1) )); idle=$(( (d2+e2) - (d1+e1) ))
 busy=$(awk -v t=$tot -v i=$idle 'BEGIN{printf "%.1f", 16 * (t - i) / t}')
 read l1 l5 l15 _ < /proc/loadavg; m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-load=$(awk '{print int($1 + 0.999)}' /proc/loadavg); now=$(date +%s); fresh=0; young=0
+load=$(for i in 1 2 3 4 5; do awk '/^procs_running/{print $2 - 1}' /proc/stat; sleep 0.4; done | awk '{s += $1} END {print int(s / NR + 0.999)}'); now=$(date +%s); fresh=0; young=0
 for f in /tmp/cloudjobs/*; do [ -e "$f" ] || continue; read c r t < $f
   [ -n "$t" ] && [ $(( now - t )) -lt 120 ] && fresh=$(( fresh + c )); [ -n "$t" ] && [ $(( now - t )) -lt 600 ] && young=$(( young + r )); done
 nrun=$(systemctl --user list-units 'cj-*' --state=running --no-legend --plain | wc -l)
@@ -17,14 +17,14 @@ tw=$(ls /tmp/cloudwait 2>/dev/null | wc -l)
 {
 echo "### Cloud $(date -u +%FT%H:%MZ)"
 echo
-echo "busy CPUs $busy of 16; load $l1 / $l5 / $l15; MemAvailable $m GiB (15 kept free); units running $nrun"
+echo "busy CPUs $busy of 16; CPU demand (running or ready) $load; load average $l1 / $l5 / $l15; MemAvailable $m GiB (15 kept free); units running $nrun"
 echo
 echo "| waiting | kind | CPUs | reason |"
 echo "|---|---|---|---|"
 n=0
 while read -r pid res cpus kind key; do
   [ -n "$key" ] || continue; n=$((n + 1)); why=
-  [ $(( load + fresh + cpus )) -gt 16 ] && why="load $load + started in 2 min $fresh + $cpus > 16"
+  [ $(( load + fresh + cpus )) -gt 16 ] && why="demand $load + started in 2 min $fresh + $cpus > 16"
   [ "$kind" != trace ] && [ "$kind" != equiv ] && [ $tw -gt 0 ] && why="${why:+$why; }trace jobs wait first"
   [ $(( m - young )) -lt $(( 15 + res )) ] && why="${why:+$why; }memory $m - $young reserved < 15 + $res"
   if [ "$kind" = nriso ] && [ -e $Q/prio.hold ] && ! grep -qx "${key%-c*}" $Q/nriso-first 2>/dev/null; then
