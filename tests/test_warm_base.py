@@ -1,4 +1,5 @@
-"""(perf/warm-base) The first selection's base snapshot is taken at the end of recording.
+"""(perf/warm-base) The first selection's one-time work on the base commit is done at the end of recording: the base
+snapshot, and (round 2) the import-only pass and the per-base analyses.
 
 a) after a recording the cache file exists and its key ("head") is the key the first selection computes, and that
    selection reads it: it takes no base snapshot of its own;
@@ -32,6 +33,8 @@ FILES = {
     "tests/test_limits.py": "from pkg.limits import limit\n\n\ndef test_limit():\n    assert limit() == 3\n",
 }
 CACHE = os.path.join(I.STATE_DIR, "importstate_base.json")
+CACHES = [os.path.join(I.STATE_DIR, f) for f in ("import_funcs.json", "importstate_base.json", "lookup_patterns.json",
+                                                "names_index3.json")]
 TAG = "proviso-v2.6.0"
 
 
@@ -154,6 +157,72 @@ print(json.dumps({"map": m, "left": left, "sel": sel, "why": why}))
 '''
 
 
+def change_all(root):
+    """A change whose selection needs every step: an edited function (import-only pass), a changed module value (base
+    snapshot, name index) and a class that gains an attribute (computed-lookup patterns)."""
+    open(os.path.join(root, "pkg/a.py"), "w").write("def f(x):\n    return 1 + x\n")
+    open(os.path.join(root, "pkg/limits.py"), "w").write(
+        "LIMIT = 4\n\n\ndef limit():\n    return LIMIT\n\n\nclass Box:\n    size = 1\n    big_size = 2\n")
+
+
+class WarmAll(unittest.TestCase):
+    """(round 2) every cache the first selection writes for the base commit is there after recording, as it writes it."""
+
+    def setUp(self):
+        self.root = make_repo()
+        self.addCleanup(shutil.rmtree, self.root, True)
+        open(os.path.join(self.root, "pkg/limits.py"), "a").write("\n\nclass Box:\n    size = 1\n")
+        git(self.root, "commit", "-qam", "box")
+        self.state = os.path.join(self.root, I.STATE_DIR)
+
+    def record(self, switch):
+        shutil.rmtree(self.state, ignore_errors=True)
+        git(self.root, "checkout", "-q", "--", ".")
+        with mock.patch.dict(os.environ, {"PROVISO_WARM_BASE": switch}):
+            return REC.record(self.root, "pkg", os.path.join(self.root, ".map.json"), sys.executable, workers=1)
+
+    def files(self):
+        return {c: open(os.path.join(self.root, c), "rb").read() for c in CACHES if os.path.exists(os.path.join(self.root, c))}
+
+    def test_caches_are_the_ones_the_first_selection_writes_and_it_does_no_step(self):
+        m = self.record("0")
+        self.assertEqual(self.files(), {})
+        change_all(self.root)
+        sel0, why0 = I.selection(self.root, m, sys.executable)
+        cold = self.files()
+        self.assertEqual(sorted(cold), CACHES)           # this change needs all of them
+        m = self.record("1")
+        self.assertEqual(self.files(), cold)             # byte for byte: same keys, same content
+        change_all(self.root)
+        with Spy(self.root) as spy, mock.patch.object(I, "_name_index_uncached", side_effect=AssertionError), \
+                mock.patch.object(I, "_computed_lookup_patterns_uncached", side_effect=AssertionError):
+            sel1, why1 = I.selection(self.root, m, sys.executable)
+        self.assertEqual(spy.base_samples, 0)            # no base sample and no import-only pass over the base
+        self.assertEqual((sel1, why1), (sel0, why0))
+        self.assertEqual(self.files(), cold)
+
+    def test_one_failing_step_leaves_the_others_and_the_recording(self):
+        steps = {"importstate_base.json": (S, "base_snapshot"), "import_funcs.json": (S, "import_funcs_of"),
+                 "lookup_patterns.json": (I, "_computed_lookup_patterns_uncached"),
+                 "names_index3.json": (I, "_name_index_uncached")}
+        ref = None
+        for name, (mod, fn) in steps.items():
+            with mock.patch.object(mod, fn, side_effect=RuntimeError("boom")):
+                m = self.record("1")
+            self.assertIn("tests/test_limits.py::test_limit", m)
+            self.assertEqual(sorted(self.files()), [c for c in CACHES if os.path.basename(c) != name])
+            change_all(self.root)
+            got = I.selection(self.root, m, sys.executable)      # does the missing step itself
+            self.assertEqual(sorted(self.files()), CACHES)
+            ref = ref or got
+            self.assertEqual(got, ref)
+
+    def test_partial_recording_of_an_update_is_not_warmed(self):
+        shutil.rmtree(self.state, ignore_errors=True)
+        REC.record(self.root, "pkg", os.path.join(self.root, ".map.json"), sys.executable, workers=1, warm_base=False)
+        self.assertEqual(self.files(), {})
+
+
 class SwitchOffIsV260(unittest.TestCase):
     """With PROVISO_WARM_BASE=0 the branch's code records and selects as the tag's code does."""
 
@@ -174,15 +243,15 @@ class SwitchOffIsV260(unittest.TestCase):
         old = self.run_with(os.path.join(tag_src, "src"), {})
         new = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "0"})
         self.assertEqual(new["left"], old["left"])
-        self.assertNotIn(CACHE, new["left"])        # nothing cached at recording time, as with v2.6.0
+        self.assertFalse(set(CACHES) & set(new["left"]))   # nothing cached at recording time, as with v2.6.0
         self.assertEqual(strip_times(new["map"]), strip_times(old["map"]))
         self.assertEqual(new["sel"], old["sel"])
         self.assertEqual(strip_times(new["why"]), strip_times(old["why"]))
 
-    def test_switch_on_differs_only_by_the_cache_file(self):
+    def test_switch_on_differs_only_by_the_cache_files(self):
         on = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "1"})
         off = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "0"})
-        self.assertEqual(sorted(set(on["left"]) - set(off["left"])), [CACHE])
+        self.assertEqual(sorted(set(on["left"]) - set(off["left"])), CACHES)
         self.assertEqual(strip_times(on["map"]), strip_times(off["map"]))
         self.assertEqual(on["sel"], off["sel"])
 
