@@ -449,3 +449,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   "exit 0, success" job records until the requeued runs end. Fixed: memguard marks the stop and cjob.sh records
   "stopped by memguard (deadlock rule); requeued", exit -2 (memguard.sh, cjob.sh committed; memguard restarted).
   Disk 263 GB free. PC: C: 29 GB; loops up.
+
+## 09:25Z — cloud memory deadlock; warm-base evidence started
+
+- Cloud: from 09:01Z memguard froze all 8 NameRTS jobs (MemAvailable 4 GiB; B1b sympy 57 GiB, B1 xarray c0 24 GiB and
+  c1 13 GiB). At 09:15Z the deadlock rule stopped and requeued the youngest, B1 dask c1, which held 1 GiB, so nothing
+  was freed; the next stops would have been dask c2 (5 GiB) and c0 (1 GiB), each losing its pair. Decision (b36993c0):
+  the deadlock stop now takes the youngest frozen job whose memory reaches the 16 GiB line, passing over the sympy job
+  listed first (nriso-first); if none is large enough, the youngest as before. Next stop expected ~09:35Z: B1 xarray
+  c1 (13 GiB), requeued, its unfinished pair reruns. memguard restarted in tmux memguard (09:24:56Z).
+- ITEM 1 (perf/warm-base, 534ba234): PC lane wbpc started 09:18Z (recordings first; pvlib and loguru done, key equal,
+  0 base samples). Cloud wbcloud: 14 audit units queued behind the memory hold.
+- ITEM 2: order_signals.py (492e016a) → ORDER_SIGNALS.md aa8a99c9, order_signals.json 583434e7.
