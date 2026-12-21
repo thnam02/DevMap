@@ -742,3 +742,4 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   sympy NameRTS c1; NameRTS held. Replays b1 sqlalchemy, b1 sympy, b1b sympy ended exit 0; b3 sympy running.
   Finished of the nine: 7 (seaborn 0-2, pylint 0-2, xarray 0-1 pinned; xarray 0, 1 earlier rows superseded).
 - PC: 10 rows, all ok (sympy r0 breaking); 6 runs; MemAvailable 15 GiB, C: 21 GB; no timing block; loops present.
+- Correction (15:25Z): finished candidates of the nine at 15:20Z were 8 (seaborn 0-2, pylint 0-2, xarray 0-1), not 7.
