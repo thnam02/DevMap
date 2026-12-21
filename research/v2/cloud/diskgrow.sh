@@ -1,4 +1,5 @@
 #!/bin/bash
+# (2026-12-21) disk.hold is not lifted while ~/cloud-queue/prio.hold exists (cloud/loadguard.sh).
 # cloud/diskgrow.sh (user, 2026-12-21): the user enlarges the cloud disk to 500 GB in the console. Every minute:
 #   - when the disk (lsblk) is larger than the root partition by more than 10 GiB: grow the partition and the
 #     filesystem online (growpart DISK 1, resize2fs PART), confirm with df, log, and stop growing (once);
@@ -22,6 +23,6 @@ while true; do
   if [ $f -lt 25 ]; then
     [ -e $Q/disk.hold ] || { touch $Q/disk.hold; log "free ${f} GB (under 25): new NameRTS jobs held; compressing finished logs"; }
     find $NR -type f ! -name '*.gz' -mmin +30 -size +1M 2>/dev/null | while read -r x; do gzip -q "$x"; done
-  elif [ $f -ge 30 ] && [ -e $Q/disk.hold ]; then rm -f $Q/disk.hold; log "free ${f} GB: hold lifted"; fi
+  elif [ $f -ge 30 ] && [ -e $Q/disk.hold ] && [ ! -e $Q/prio.hold ]; then rm -f $Q/disk.hold; log "free ${f} GB: hold lifted"; fi
   sleep 60
 done
