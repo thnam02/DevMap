@@ -1080,3 +1080,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Standing: four later runs of this row identical (alone off/on, unit off/on); one replay run differs. The stored replay row is kept as
   it is (results/cloud/warm_base2/wr2-b1-dask-c1). It goes to the user as a second non-reproducing row beside B3 sphinx-11503: the
   acceptance rule ("identical except the known non-reproducing row") is the user's to apply. The scratch rows stay on the cloud only.
+
+## 23:14Z — night watch
+
+- Cloud: 6 B1c runs (all sqlalchemy), 4 replay units, 0 failed units; 10 of 16 cores busy, 117 GiB available, 260 GB of disk.
+- Under 12 cores busy, left so: B1c is draining to 3 plain runs for sqlglot rank 25's second run (timeout rule, B1C_PREREG.md);
+  NameRTS stays out (it would load the machine the rule keeps quiet, and B1c candidates wait). The sqlalchemy runs end from about 23:40Z.
+- Round-2 replay: 16 of 43 units done; 753 rows, 752 identical, the B1 dask row as recorded (not reproduced in 4 reruns). About 01:30Z.
+- PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
+- Projection: cloud 22 Dec 06:35Z (50 each), 23 Dec 05:50Z (breaking rates so far), 23 Dec 22:15Z (200 each); PC 22 Dec 07:00Z, 08:05Z, 24 Dec 06:00Z.
