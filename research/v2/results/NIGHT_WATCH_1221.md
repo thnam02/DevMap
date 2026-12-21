@@ -1030,3 +1030,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Round-2 replay: 8 of 43 units done; 298 rows, all identical, no step left to a first selection. B3 sympy 73 of 123 rows. End about 00:45Z.
 - PC: 6 B1c runs, 0 failed units, C: 23 GB free, no timing block.
 - Projection: cloud 22 Dec 06:40Z (50 each), 23 Dec 17:40Z (breaking rates so far), 23 Dec 22:30Z (200 each); PC 22 Dec 07:10Z, 07:10Z, 24 Dec 07:00Z.
+
+## 22:04Z — back to 16 by the user's rule: sqlglot rank 25
+
+- 22:04Z: cloud/b1c_sched.py went back to 16 runs: b1c-sqlglot-r25-a1's suite in scenario S (its change applied) at 1,816 s of 3,600.
+  sqlglot's suites otherwise take 80-120 s; this one is a single pytest process at 97% of one CPU since 21:34Z. That points to the change
+  itself (a test that does not end), not to sharing a core. It will reach the 3,600 s limit and be handled by the timeout rule.
+- No effect now: while four cores are reserved for the replay, B1c has 16 places anyway. From the replay's end (about 00:45Z) it keeps
+  B1c at 16 instead of 24 until the user decides. Left as the rule says.
