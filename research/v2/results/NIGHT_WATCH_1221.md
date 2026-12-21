@@ -1070,3 +1070,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   whether it depends on the switch. About 25 minutes. Nothing is decided on this row until then.
 - Git: commits warn of reflog entries pointing at pruned objects (gc.log of 13:16Z). git fsck without the reflogs reports nothing;
   local and pushed heads are equal. Reflog not touched.
+
+## 23:09Z — the differing B1 dask row: not reproduced
+
+- The whole unit wr2-b1-dask-c1 again in scratch (~/wbcheck/u0, u1 on the cloud), same 25 commits in the same order, round-2 source
+  fb7ac59b: warming off 50 of 50 rows identical (22:59Z), warming on 50 of 50 identical (23:07Z), 279448836b98 F included.
+- In the replay unit, S of that commit was identical and only F differed (17,156 tests against 1,737), with the same warming (36.8 s,
+  key equal, 0 base samples). The other dask unit had ended 14 minutes before, so they did not overlap. Cause not found.
+- Standing: four later runs of this row identical (alone off/on, unit off/on); one replay run differs. The stored replay row is kept as
+  it is (results/cloud/warm_base2/wr2-b1-dask-c1). It goes to the user as a second non-reproducing row beside B3 sphinx-11503: the
+  acceptance rule ("identical except the known non-reproducing row") is the user's to apply. The scratch rows stay on the cloud only.
