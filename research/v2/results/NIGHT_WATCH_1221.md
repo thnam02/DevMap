@@ -461,3 +461,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - ITEM 1 (perf/warm-base, 534ba234): PC lane wbpc started 09:18Z (recordings first; pvlib and loguru done, key equal,
   0 base samples). Cloud wbcloud: 14 audit units queued behind the memory hold.
 - ITEM 2: order_signals.py (492e016a) → ORDER_SIGNALS.md aa8a99c9, order_signals.json 583434e7.
+
+## 09:35Z check
+
+- Cloud (ssh fine): 8 NameRTS jobs all frozen by memguard, MemAvailable 4-6 GiB (B1b sympy 57 GiB, B1 xarray c0 24 and
+  c1 13 GiB); load ~0; disk 262 GB free. B1 sympy c1 stays failed (memory, user decision). Requeued: B1 dask c1.
+  14 warm-base audit units (wb-*) wait in slot.sh for memory (15 GiB + 4 or 8).
+- Decision (065e26b2, user rule "audit before NameRTS"): while an audit job waits, memguard's line for thawing a
+  NameRTS job alone and for the deadlock stop is 15 GiB + the smallest waiting reserve (19 GiB now), not 16. With
+  b36993c0 the deadlock stop takes the youngest frozen job large enough to reach that line (not the sympy job listed
+  first). Expected next: B1 xarray c1 (13 GiB) stopped and requeued; its unfinished pair reruns. memguard restarted.
+- PC: wbpc recordings at datasette (IO-bound on sqlite fsync, progressing); C: 27 GB free; monitors re-armed
+  (blha0qi33, bke21ik8c); timing blocks quiet; trace/statedeps/aftertrmain/cloudhandover2/cloudpull sessions present.
