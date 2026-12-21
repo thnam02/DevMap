@@ -47,6 +47,7 @@ OUT = os.path.join(HERE, "results", "b1c")
 CORE, BREAK, CAP = 50, 15, 200
 RETRY = os.environ.get("B1C_RETRY") == "1"
 LIMIT = 3600
+AHEAD = 6
 # (user, 2026-12-21 ~13:00Z) one machine per project; the PC keeps B1's limits (sqlalchemy 3,600 s, dask and sympy
 # 1,800 s) and B1's timeout handling (final); the cloud 3,600 s with the rerun-once rule
 # (user, 2026-12-21 ~17:45Z) sqlalchemy moved to the cloud (amendment in B1C_PREREG.md)
@@ -400,7 +401,9 @@ def to_run(name, running):
     brk_left = max(0, BREAK - s["breaking"])
     # assume every candidate already run or in flight from the walk's front on is eligible (and, past the core,
     # breaking): start only what would still be needed then
-    need = max(1, core_left + (brk_left if core_left == 0 else 0))
+    # (user, 2026-12-21) several candidates of a project at once also near the end of the core or of the extension: up to
+    # AHEAD past the need; an overshoot past BREAK is fine, the frozen list still takes the walk in rank order (state)
+    need = max(1, core_left + (min(brk_left, AHEAD) if core_left else max(brk_left, AHEAD)))
     hi = len(cs) if len(s["core"]) < CORE else min(len(cs), CAP)
     out = []
     for k in range(s["next"], hi):
