@@ -354,3 +354,9 @@ results/MORNING_REPORT_1221.md.
   (pylint 40, flask 10, all reproduced), B3 35 (pylint 27 reproduced; flask 8 stored missing, kept aside as in the
   trace). Rows committed (results/design_audit/rows-b1/b1b/b3.jsonl). Held-out O2 runs started on the PC side slice
   (tmux dapcho, boto3 first); stored held-out rows unchanged (checked).
+- 05:15Z Check. Cloud: no new failed unit; 14 audit units done, all exit 0 (since 04:45Z: B1 xarray c1, sqlalchemy c1
+  and c2, sympy c2, dask c0 and c1, B3 xarray, B1b xarray and seaborn). Running: B1 sqlalchemy c0, sympy c0, xarray
+  c0, B1b pytest, sphinx, sympy, B3 sympy (33 rows). No audit job waits; 6.3 of 16 CPUs busy, 71 GiB free: resumed by
+  hand cj-nriso-b1-xarray-c1 cj-nriso-b1-xarray-c0
+cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-pydata__xarray-c0 cj-nriso-b3-sphinx-doc__sphinx-c0  (still paused after: the rest, resumed by loadguard one per 4 min). B1b sympy NameRTS still first (needs 80
+  GiB). Disk 268 GB free. PC: C: 30 GB; held-out O2 at fsspec (boto3 done).
