@@ -1,7 +1,8 @@
 #!/bin/bash
 # lanes/wp_gate.sh (user, 2026-12-21): the round-2 replay starts after the 18-pair cache check. Every 60 s: the rows of the
 # PC and of the cloud; when all 18 projects have passed (four files byte-identical, no step left to the first selection,
-# selection equal) ~/cloud-queue/wr2.go is made on the cloud and B1 pylint's replay runs here; a pair that fails holds
+# selection equal; a file may differ only in entries in which v2.6.1 differs from itself between its own takes: counted
+# apart in PAIRS.md) ~/cloud-queue/wr2.go is made on the cloud and B1 pylint's replay runs here; a pair that fails holds
 # the gate and is logged. Log ~/proviso-logs/wp_gate.log
 V=$HOME/proviso-dev/research/v2; L=$HOME/proviso-logs/wp_gate.log; PY=$HOME/proviso-work/venv-v26/bin/python; said=
 while true; do
@@ -13,7 +14,7 @@ ok, bad = set(), set()
 for f in sys.argv[1:]:
     for l in open(f):
         r = json.loads(l); s = r["first_selection"]
-        good = len(r["files"]) == 4 and all(x["identical"] for x in r["files"].values()) and r["selection_equal"] and \
+        good = len(r["files"]) == 4 and all(x["identical"] or x["present"] and x["v261_differs_from_itself"] and not x["only_with_warmed"] for x in r["files"].values()) and r["selection_equal"] and \
             not (s["base_samples"] or s["import_passes"] or s["analyses"])
         (ok if good else bad).add(r["project"])
 print("GO" if len(ok) == 18 and not bad else "WAIT", len(ok), "passed; failed:", ",".join(sorted(bad)) or "none")
