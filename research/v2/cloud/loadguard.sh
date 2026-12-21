@@ -1,0 +1,60 @@
+#!/bin/bash
+# cloud/loadguard.sh (user, 2026-12-21 ~03:40Z): "the cost audit and the ordering analysis come BEFORE NameRTS ...
+# Reserve 6 CPUs for them ... If nothing finishes within 30 minutes, pause the youngest NameRTS job (it resumes
+# afterwards). Keep the load at or below 16 on the 16 CPUs." Every 60 s, at most one action per 4 minutes:
+#   hold    while any audit (or ordering) job waits for a slot: ~/cloud-queue/prio.hold, so no new NameRTS job starts
+#           (cloud/slot.sh); disk.hold is set beside it for NameRTS waiters that run the slot.sh of before this rule
+#           (cloud/diskgrow.sh does not lift disk.hold while prio.hold exists). Lifted when no audit job waits.
+#   pause   the youngest running NameRTS unit (cj-nriso-*) is frozen (systemctl freeze: nothing killed, it continues
+#           where it stopped; ~/cloud-queue/loadpause/UNIT marks it, cloud/memguard.sh leaves it alone) when
+#           (a) the 1- and 5-minute load are both over 16, or
+#           (b) an audit job has waited 30 minutes with no NameRTS job finished in that time, and the 1-minute load
+#               leaves the audit jobs no room (over 13: a waiting job needs load + its CPUs within 14 or 16)
+#   resume  the earliest paused unit is thawed when no audit job waits and the 1- and 5-minute load are at most 11
+#           (a NameRTS job adds about 4).
+# Timing measured on the cloud enters no timing table; a pause shows in the job's wall time only.
+Q=/home/thnam/cloud-queue; LP=$Q/loadpause; L=/home/thnam/cloud-logs/loadguard.log
+C=/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice
+mkdir -p $LP
+log() { echo "$(date -u +%FT%TZ) loadguard: $*" >> $L; }
+exec 9>/tmp/loadguard.lock; flock -n 9 || exit 0
+log start
+last=0; wsince=; nr_prev=$(ls $C | grep -c '^cj-nriso-.*\.service$'); fin=$(date +%s)
+while true; do
+  now=$(date +%s); read l1 l5 _ < /proc/loadavg; l1=${l1%.*}; l5=${l5%.*}
+  w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
+  nr=$(ls $C | grep -c '^cj-nriso-.*\.service$'); [ $nr -lt $nr_prev ] && fin=$now; nr_prev=$nr
+  if [ $w -gt 0 ]; then
+    [ -n "$wsince" ] || wsince=$now
+    [ -e $Q/prio.hold ] || { echo "$(date -u +%FT%TZ) $w audit jobs waiting" > $Q/prio.hold; log "hold: $w audit jobs waiting, no new NameRTS job"; }
+    [ -e $Q/disk.hold ] || { touch $Q/disk.hold; echo prio > $Q/disk.hold.by; }
+  else
+    wsince=
+    if [ -e $Q/prio.hold ]; then rm -f $Q/prio.hold; log "hold lifted: no audit job waits"
+      [ "$(cat $Q/disk.hold.by 2>/dev/null)" = prio ] && rm -f $Q/disk.hold $Q/disk.hold.by; fi
+  fi
+  if [ $(( now - last )) -ge 240 ]; then
+    why=
+    [ $l1 -gt 16 ] && [ $l5 -gt 16 ] && why="load $l1/$l5 over 16"
+    [ -z "$why" ] && [ -n "$wsince" ] && [ $(( now - wsince )) -ge 1800 ] && [ $(( now - fin )) -ge 1800 ] && [ $l1 -gt 13 ] && \
+      why="audit jobs waiting 30 min, no NameRTS job finished, load $l1"
+    if [ -n "$why" ]; then
+      young=; yt=0
+      for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
+        [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] || continue
+        t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $yt ] && { yt=$t; young=$u; }
+      done
+      if [ -n "$young" ]; then
+        systemctl --user freeze $young.service && { date -u +%FT%TZ > $LP/$young; log "PAUSE $young (youngest NameRTS): $why"; last=$now; }
+      fi
+    elif [ $w = 0 ] && [ $l1 -le 11 ] && [ $l5 -le 11 ]; then
+      first=$(ls -tr $LP 2>/dev/null | head -1)
+      if [ -n "$first" ]; then
+        systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first: no audit job waits, load $l1/$l5"; last=$now
+      fi
+    fi
+  fi
+  # a paused unit that ended (stopped from outside) is forgotten
+  for f in $LP/*; do [ -e "$f" ] || continue; [ -d $C/$(basename $f).service ] || { rm -f $f; log "$(basename $f) ended while paused"; }; done
+  sleep 60
+done
