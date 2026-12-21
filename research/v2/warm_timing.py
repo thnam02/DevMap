@@ -3,14 +3,24 @@
 block rules (trackf.settle: 5 quiet minutes first; trackf.Watch: discarded if another unit ran) and settings
 (trackf.setup: interpreter, datasette's tmpfs; 4 recording processes; held-out in their network namespace).
 
-Per project, on Track F's recording pair (the project's first recordings.jsonl row), each step in a fresh process:
+Pair per project (user, 2026-12-21: a pair Track F timed): Track F's recording pair if its change reads the base snapshot
+(Track F timed a base snapshot there), else the project's first pair in Track F's order that does; on a pair that does
+not read it, warming could not show. Per pair, each step in a fresh process:
   record     one recording at the pair's parent, warming on; the warming (impact.warm_base) is timed inside it, so
              record_s = with warming, warm_s = the added seconds, record_s - warm_s = without warming (warming runs
              after the map is written and changes nothing before it). Both clocks.
   selection  the pair's change (scenario S) applied, then 3 x 2 selections, alternating:
              warm  .dc-engine as the recording left it (the first selection a user makes);
              cold  .dc-engine removed first (Track F's definition: the selection takes the base snapshot itself).
-             All six selections must be equal; needs_base says whether this change reads the base snapshot at all.
+             second  right after each warm one, in another fresh process, everything the first left in place: the state
+                   Track F's per-change figure stands for, measured (not asked for; a control).
+             All selections must be equal; needs_base says whether this change reads the base snapshot at all.
+Report (rules fixed before the block, 2026-12-21): Track F's stored per_change_s of v2.6.0 for that pair ("base already
+analysed": the call without the base snapshot, the import-only pass and the per-base analyses) beside the medians of warm
+and cold. "Matches" = the warm median is within 10% of the stored figure or within 0.1 s of it, whichever is wider. The
+same rule compares two controls: cold against Track F's whole call (does this block reproduce Track F?), and warm against
+per_change_s + import-only pass + per-base analyses (warming takes the base snapshot only, so a first selection still
+does those two).
 testmon's times are not touched. Rows: results/warm_base/timing.jsonl; blocks: timing_blocks.jsonl. Written before its
 numbers.
   warm_timing.py block [--dry DIR PROJECT...]   (dry: no settling, rows to DIR; to test the script, never reported)
@@ -144,9 +154,10 @@ def project(bench, name, rid, row, bid, outdir):
                 shutil.rmtree(state, ignore_errors=True)
                 if how == "warm":
                     shutil.copytree(kept, state)
-                s = child("select", doc, d)
-                sels.append(s.pop("selected", "none"))
-                rec["selections"].append({"how": how, "rep": i, "selected": len(sels[-1]) if isinstance(sels[-1], list) else None, **s})
+                for h in (how, "second") if how == "warm" else (how,):
+                    s = child("select", doc, d)
+                    sels.append(s.pop("selected", "none"))
+                    rec["selections"].append({"how": h, "rep": i, "selected": len(sels[-1]) if isinstance(sels[-1], list) else None, **s})
         rec["selections_equal"] = all(x == sels[0] for x in sels)
         rec["needs_base"] = any(s.get("parts", {}).get("a_base_snapshot", 0) > 0.0 for s in rec["selections"] if s["how"] == "cold")
         b1m.to_parent(tree, row["parent"])
@@ -159,6 +170,28 @@ def project(bench, name, rid, row, bid, outdir):
     os.environ.pop("TMPDIR", None)
 
 
+def stored():
+    """{(bench, project): {id: v2.6.0's stored S selection}} of Track F, kept blocks, in its order."""
+    disc = {b["block"] for b in T.lines("blocks.jsonl") if b.get("end") and b.get("discarded")}
+    out = {}
+    for r in sorted(T.lines("rows.jsonl"), key=lambda r: (r["k"], r["at"])):
+        v = r["settings"].get("v2.6.0") or {}
+        if r["block"] not in disc and r["sc"] == "S" and v.get("rc") == 0 and "per_change_s" in v:
+            out.setdefault((r["bench"], r["project"]), {})[r["id"]] = {**v, "block": r["block"]}
+    return out
+
+
+def pick():
+    """{(bench, project): (id, is it Track F's recording pair)}"""
+    first, st, out = {}, stored(), {}
+    for r in T.lines("recordings.jsonl"):
+        first.setdefault((r["bench"], r["project"]), r["id"])
+    for k, i in first.items():
+        need = [x for x, v in st[k].items() if v["parts"]["a_base_snapshot"] > 0]
+        out[k] = (i, True) if i in need else (need[0], False)
+    return out
+
+
 def block(a):
     dry = a[0] == "--dry" if a else False
     outdir = a[1] if dry else OUT
@@ -166,9 +199,7 @@ def block(a):
     tag = T.git(T.DEV, "rev-parse", TAG + "^{commit}")
     if T.git(WT, "rev-parse", "HEAD") != tag or T.git(WT, "status", "--porcelain", "--", "src"):
         sys.exit(f"{WT} is not a clean checkout of {TAG}")
-    first = {}
-    for r in T.lines("recordings.jsonl"):
-        first.setdefault((r["bench"], r["project"]), r["id"])
+    first = {k: v[0] for k, v in pick().items()}
     rows = {(b, p, i): r for b, p, i, sc, r, st in T.items()}
     bid = time.strftime("W%Y%m%dT%H%M%SZ", time.gmtime())
     os.makedirs(outdir, exist_ok=True)
@@ -206,31 +237,53 @@ def report():
     for r in rd("timing.jsonl"):
         if r["block"] in kept and r["record"]["rc"] == 0 and all(s["rc"] == 0 for s in r["selections"]):
             rows[r["project"]] = r
-    old = {}
+    old, st, pk = {}, stored(), pick()
     for r in T.lines("recordings.jsonl"):
         if r["version"] == "v2.5.1" and r["rc"] == 0 and (r.get("result") or {}).get("record_s"):
             old[r["project"]] = r["result"]["record_s"]
-    L = [f"# Recording and first selection with `{TAG}` (warm_timing.py)", "",
-         f"One quiet block on the PC ({', '.join(sorted({r['block'] for r in rows.values()}))}), Track F's rules and recording pairs, 4 recording "
-         f"processes. {len(rows)} of 18 projects. The added time is measured inside the same recording (warming runs after the map is "
-         "written). First selection: median of 3, one pair per project (scenario S). \"No\" under *needs base*: this pair's change does "
-         "not read the base snapshot, so warming cannot shorten its selection.", "",
-         "| project | recording without warming, s | added by warming, s | with warming, s | added, % | Track F recording (v2.5.1), s | "
-         "first selection, warmed, s | not warmed, s | needs base | selections equal |", "|---|---|---|---|---|---|---|---|---|---|"]
-    tot = [0, 0]
+    ok = lambda x, ref: abs(x - ref) <= max(0.1 * ref, 0.1)  # noqa: E731
+    med = lambda r, h, k="selection_s": statistics.median(s[k] for s in r["selections"] if s["how"] == h)  # noqa: E731
+    yn = lambda b: "yes" if b else "NO"  # noqa: E731
+    A, B_, C, n, tot = [], [], [], [0, 0, 0, 0], [0, 0]
     for p in B1 + HO:
+        k = ("heldout" if p in HO else "b1", p)
         if p not in rows:
-            L.append(f"| {p} | missing |" + " |" * 8)
+            for t, w in ((A, 9), (B_, 6), (C, 5)):
+                t.append(f"| {p} | missing |" + " |" * (w - 2))
             continue
-        r = rows[p]
-        a, w = r["record"]["record_s"], r["record"]["warm_s"]
-        m = {h: statistics.median(s["selection_s"] for s in r["selections"] if s["how"] == h) for h in ("warm", "cold")}
-        tot[0] += a - w
-        tot[1] += w
-        L.append(f"| {p} | {a - w:.1f} | {w:.1f} | {a:.1f} | {100 * w / (a - w):.1f} | {old.get(p, 0):.1f} | {m['warm']:.2f} | "
-                 f"{m['cold']:.2f} | {'yes' if r['needs_base'] else 'no'} | {'yes' if r['selections_equal'] else 'NO'} |")
+        r, v = rows[p], st[k][rows[p]["id"]]
+        q = v["parts"]
+        rest = v["per_change_s"] + q["a_import_funcs"] + q["a_base_analyses"]
+        w, c, s2 = med(r, "warm"), med(r, "cold"), med(r, "second")
+        m = [ok(w, v["per_change_s"]), ok(w, rest), ok(c, v["incl_base_s"]), ok(s2, v["per_change_s"])]
+        n = [a + b for a, b in zip(n, m)]
+        runs = lambda h: ", ".join(f"{s['selection_s']:.2f}" for s in r["selections"] if s["how"] == h)  # noqa: E731,B023
+        A.append(f"| {p} | {r['id'][:10]} | {v['per_change_s']:.2f} | {w:.2f} ({runs('warm')}) | {c:.2f} ({runs('cold')}) | "
+                 f"{'matches' if m[0] else 'DOES NOT MATCH'} | {w - v['per_change_s']:+.2f} | {yn(r['selections_equal'])} | "
+                 f"{yn(all(s['parts']['a_base_snapshot'] < 0.5 * statistics.median(x['parts']['a_base_snapshot'] for x in r['selections'] if x['how'] == 'cold') for s in r['selections'] if s['how'] == 'warm') and r['cache_written'])} |")
+        B_.append(f"| {p} | {rest:.2f} | {w:.2f}: {'matches' if m[1] else 'does not match'} | {v['incl_base_s']:.2f} | "
+                  f"{c:.2f}: {'matches' if m[2] else 'does not match'} | {s2:.2f}: {'matches' if m[3] else 'does not match'} |")
+        a, ws = r["record"]["record_s"], r["record"]["warm_s"]
+        tot = [tot[0] + a - ws, tot[1] + ws]
+        C.append(f"| {p} | {a - ws:.1f} | {ws:.1f} | {a:.1f} | {100 * ws / (a - ws):.1f} | " +
+                 (f"{old.get(p, 0):.1f} |" if pk[k][1] else "other pair |"))
+    L = [f"# Recording and first selection with `{TAG}` (warm_timing.py)", "",
+         f"Quiet block on the PC ({', '.join(sorted({r['block'] for r in rows.values()}))}), Track F's rules, 4 recording processes; {len(rows)} of 18 "
+         "projects, one pair each, a pair Track F timed whose change reads the base snapshot. Seconds; medians of 3, the runs in brackets. "
+         "Matches: within 10% or 0.1 s of the stored figure (rule fixed before the block).", "",
+         f"## 1. Does the first selection with the warmed base match Track F's stored figure? {n[0]} of {len(rows)} projects", "",
+         "| project | pair | Track F, base already analysed | first selection, warmed base | first selection, no warming | warmed against stored | "
+         "difference, s | selections equal | read the cached base |", "|---|---|---|---|---|---|---|---|---|", *A, "",
+         f"## 2. Controls: warmed against stored + the two steps warming does not do {n[1]}, no warming against Track F's whole call {n[2]}, "
+         f"second selection against stored {n[3]} (of {len(rows)})", "",
+         "Warming takes the base snapshot. A first selection still runs the import-only pass over the base and the per-base analyses; Track F's "
+         "per-change figure leaves them out, its stored parts hold them.", "",
+         "| project | stored + import-only pass + base analyses | warmed | Track F, whole call | no warming | second selection, against stored per-change |",
+         "|---|---|---|---|---|---|", *B_, "",
+         "## 3. Recording", "", "The added time is measured inside the same recording (warming runs after the map is written).", "",
+         "| project | without warming | added by warming | with warming | added, % | Track F recording (v2.5.1) |", "|---|---|---|---|---|---|", *C]
     if rows:
-        L.append(f"| sum | {tot[0]:.1f} | {tot[1]:.1f} | {sum(tot):.1f} | {100 * tot[1] / tot[0]:.1f} | | | | | |")
+        L.append(f"| sum | {tot[0]:.1f} | {tot[1]:.1f} | {sum(tot):.1f} | {100 * tot[1] / tot[0]:.1f} | |")
     p = os.path.join(OUT, "TIMING.md")
     open(p + ".new", "w").write("\n".join(L) + "\n")
     os.replace(p + ".new", p)
