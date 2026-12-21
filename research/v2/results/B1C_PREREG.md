@@ -202,6 +202,8 @@ PC (Intel i5-14400F, 6 cores with 12 threads as WSL sees them). The nine cloud p
 (32 vCPU, 16 physical cores); the CPU model read on the machine is in every row (`settings.cpu_model`). The 21 plain runs
 finished on the earlier cloud machine (seaborn 8, pylint 7, xarray 6) are kept, marked superseded (machine type changed),
 and run again on the new one, whatever they showed.
+Confirmed on the machine (17:00Z): 32 CPUs, 16 cores, CPU model AMD EPYC 7B13, 125 GiB; the 21 runs started again from
+17:01Z. No tool has run.
 
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
