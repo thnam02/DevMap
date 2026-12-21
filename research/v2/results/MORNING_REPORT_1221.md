@@ -145,3 +145,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 15:55Z: slowdown cloud vs PC 1.8-2.8x (datasette 14.5x, asked); projection plain runs PC 27-108 h (~69 h at current breaking rates), cloud 27-108 h; step-3 estimate pending.
 - 16:20Z: rows PC 16 (2 breaking), cloud 16 of the nine (5 breaking); datasette question open.
 - 16:50Z: cloud stopped cleanly for c2d-standard-32 (RESUME_C2D.md); datasette TMPDIR fault fixed; 21 old-machine plain runs superseded. Warm-base: the two differing rows are explained (sphinx-11503 does not reproduce in v2.6.0 itself; pylint-4492 was a harness path fault of the cloud replay); 20 pylint rows being replayed; B3 sympy 10 rows left.
+- 17:45Z: cloud runs again (c2d-standard-32, NameRTS held); warm-base evidence complete, waits for the user's decision; projection in NIGHT_WATCH_1221.md 17:45Z.
