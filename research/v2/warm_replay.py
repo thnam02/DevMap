@@ -63,6 +63,12 @@ def report():
         for f in sorted(os.listdir(p)) if os.path.isdir(p) else []:
             if f.startswith("replay-") and f.endswith(".jsonl"):
                 rows.setdefault(f[7:-6], []).extend(json.loads(l) for l in open(os.path.join(p, f)) if l.strip())
+    # (2026-12-21) B1b pylint's 20 rows whose cloud replay ran in a copied work folder (the harness's tree-path rename did
+    # not apply: NIGHT_WATCH_1221.md, 16:55Z) were replayed from the original path: those rows count instead
+    p20 = os.path.join(RES, "warm_base", "pylint20", "replay-b1b.jsonl")
+    if os.path.exists(p20):
+        new = {(r["id"], r["sc"]): r for r in (json.loads(l) for l in open(p20) if l.strip())}
+        rows["b1b"] = [new.pop((r["id"], r["sc"]), r) for r in rows.get("b1b", [])]
     rec = []
     for p in [os.path.join(OUTR, "rec.jsonl")] + [os.path.join(RES, "cloud", "warm_base", d, "results", "rec.jsonl")
                                                    for d in (os.listdir(os.path.join(RES, "cloud", "warm_base"))
