@@ -132,6 +132,66 @@ def twelve():
 
 
 ONE_AT_A_TIME = {"pylint"}
+# (user, 2026-12-21 ~18:40Z) short-suite projects (median base suite on this machine under 300 s) may bring the B1c runs
+# to 24 processes machine-wide; long-suite projects (xarray, sqlalchemy, any at 300 s or more) keep to 16 processes among
+# themselves. If any suite of a run that started or was in flight after the change reaches half its limit, back to 16
+# for all (CAP16 file: stays until removed by hand); runs in flight finish, none is stopped.
+CAP_HIGH, SHORT_S = 24, 300
+LONG = {"xarray", "sqlalchemy"}
+C2D = "2026-12-21T16:50"         # rows of this machine type
+CAPF, CAP16 = f"{H}/cloud-queue/b1c.cap", f"{H}/cloud-queue/b1c.cap16"
+CAP_SINCE = "2026-12-21T18:40"   # suites that ended after this count for the way back
+
+
+def is_long(p):
+    if p in LONG:
+        return True
+    b = sorted(r["base_s"] for r in C.rows(p).values() if r["status"] == "ok" and r.get("base_s") and r["start"] >= C2D)
+    return (b[len(b) // 2] if b else SUITE[p]) >= SHORT_S
+
+
+def near_limit(fl):
+    """The first suite at or past half its limit: in a row that ended after CAP_SINCE, or running now (time since the
+    run's last finished suite; the first suite's time includes making the tree)."""
+    for p in {v[0] for v in fl.values()} | LONG:
+        for r in C.all_rows(p):
+            half = (r.get("suite_limit_s") or C.LIMIT) / 2
+            if r["status"] == "error" or time.strftime("%Y-%m-%dT%H:%M", time.gmtime(
+                    time.mktime(time.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ")) - time.timezone + (r.get("secs") or 0))) < CAP_SINCE:
+                continue
+            for w, s in (("base", r.get("base_s")), ("S", (r.get("S") or {}).get("run_s")), ("F", (r.get("F") or {}).get("run_s"))):
+                if s and s >= half:
+                    return f"{p} rank {r['rank']} {w}: {s:.0f} s of {2 * half:.0f}"
+            if C.timed_out(r):
+                return f"{p} rank {r['rank']}: timed out"
+    for key, (p, rank, _) in fl.items():
+        r = subprocess.run(["systemctl", "--user", "show", "-p", "ActiveEnterTimestamp", "--value", f"cj-{key}.service"],
+                           capture_output=True, text=True).stdout.strip()
+        if not r:
+            continue
+        t = time.mktime(time.strptime(" ".join(r.split()[1:3]), "%Y-%m-%d %H:%M:%S"))
+        cs = C.cands(p)
+        d = os.path.join(W, "v2", p, "b1c", cs[rank]["id"][:12])
+        done = [os.path.getmtime(os.path.join(d, f"{w}_outcomes.json")) for w in ("base", "S", "F")
+                if os.path.exists(os.path.join(d, f"{w}_outcomes.json"))]
+        run = time.time() - max([t] + done)
+        if len(done) < 3 and run >= C.LIMIT / 2:
+            return f"{key}: the suite running now is at {run:.0f} s of {C.LIMIT}"
+    return None
+
+
+def cap(fl):
+    if not os.path.exists(CAP16):
+        why = near_limit(fl)
+        if why:
+            open(CAP16, "w").write(why + "\n")
+            log("CAP 16 again (user's rule: a suite within 50% of its limit):", why)
+    n = CORES if os.path.exists(CAP16) else CAP_HIGH
+    open(CAPF + ".new", "w").write(f"{n}\n")
+    os.replace(CAPF + ".new", CAPF)
+    return n
+
+
 PIN = {}   # key -> CPU of the pinned runs this scheduler started
 
 
@@ -216,7 +276,8 @@ def main():
         # room: CORES busy cores less the replays' CPUs less the B1c runs in flight (each one process, waiting included);
         # nothing starts while a replay waits for a slot (the replays first)
         rc = replay_cpus()
-        room = CORES - rc - len(fl)   # every B1c run in flight, also those of the projects now on the PC
+        top = cap(fl)
+        room = top - rc - len(fl)   # every B1c run in flight, also those of the projects now on the PC
         if replay_waiting():
             room = 0
         retry_on = any(k == "t" for _, _, k in mine.values())
@@ -246,14 +307,18 @@ def main():
                 want[p] = (ks, prog[p]["core"] < C.CORE)
         core_waiting = any(c for _, c in want.values())
         while room > 0 and want:
-            cand = [(p, ks, c) for p, (ks, c) in want.items() if c or not core_waiting]
+            nlong = sum(len(v) for q, v in running.items() if is_long(q))
+            cand = [(p, ks, c) for p, (ks, c) in want.items() if (c or not core_waiting) and
+                    (not is_long(p) or nlong + rc < CORES)]
             if not cand:
                 break
 
             def left(x):
                 p, ks, _ = x
                 return SUITE[p] * len(ks) / (1 + len(running.get(p, [])))
-            p, ks, c = max(cand, key=left)
+            # past 16 runs, the places are for short suites first
+            short = [x for x in cand if not is_long(x[0])]
+            p, ks, c = max(short if len(fl) >= CORES and short else cand, key=left)
             r = ks.pop(0)
             if not ks:
                 del want[p]
