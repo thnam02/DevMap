@@ -571,13 +571,6 @@
   "ids": null
  },
  {
-  "key": "wr2-b1-pylint",
-  "bench": "b1",
-  "project": "pylint",
-  "n": 50,
-  "ids": null
- },
- {
   "key": "wr2-b1-seaborn",
   "bench": "b1",
   "project": "seaborn",
