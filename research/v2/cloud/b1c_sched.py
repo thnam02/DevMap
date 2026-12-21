@@ -368,9 +368,12 @@ def main():
             # the long and the short runs have places of their own; in each, the cores of the projects before extensions
             pins, short, res = zones(fl)
             nshort = len(fl) - len(pins)
+            # (19:16Z) when no short run waits, a further long run may take a whole core the short runs in flight do not
+            # need (one core is always left): otherwise cores stand empty while only long suites are left
+            spare = not any(not is_long(q) for q in want) and len(short) - 2 >= max(nshort, 2)
             cand = [(p, ks, c) for p, (ks, c) in want.items()
                     if (c or not any(c2 for q, (_, c2) in want.items() if is_long(q) == is_long(p))) and
-                    (len(pins) < LONG_MAX if is_long(p) else nshort < len(short))]
+                    (len(pins) < LONG_MAX or spare if is_long(p) else nshort < len(short))]
             if not cand:
                 break
 
