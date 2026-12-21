@@ -350,3 +350,7 @@ results/MORNING_REPORT_1221.md.
   30+30, B3 sympy 21. 9.5 of 16 CPUs busy with 7 audit units and all 6 NameRTS units paused: resumed cj-da-b1-xarray-c1 by hand
   (loadguard resumes one unit per 4 min). 63 GiB free, disk 269 GB free. PC: C: 30 GB; design audit at b1 seaborn
   23/50, no failed unit; loops up.
+- 05:10Z PC design audit units finished (05:06Z), all 12 exit 0: B1 812 rows (8 projects, all reproduced), B1b 50
+  (pylint 40, flask 10, all reproduced), B3 35 (pylint 27 reproduced; flask 8 stored missing, kept aside as in the
+  trace). Rows committed (results/design_audit/rows-b1/b1b/b3.jsonl). Held-out O2 runs started on the PC side slice
+  (tmux dapcho, boto3 first); stored held-out rows unchanged (checked).
