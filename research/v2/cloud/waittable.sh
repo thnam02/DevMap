@@ -14,6 +14,8 @@ for f in /tmp/cloudjobs/*; do [ -e "$f" ] || continue; read c r t < $f
   [ -n "$t" ] && [ $(( now - t )) -lt 120 ] && fresh=$(( fresh + c )); [ -n "$t" ] && [ $(( now - t )) -lt 600 ] && young=$(( young + r )); done
 nrun=$(systemctl --user list-units 'cj-*' --state=running --no-legend --plain | wc -l)
 tw=$(ls /tmp/cloudwait 2>/dev/null | wc -l)
+# (05:50Z) waiting audit jobs counted now (prio.hold keeps the count loadguard saw when it set the hold)
+aw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | awk '$3 ~ /cloud\/slot\.sh$/ && !seen[$7]++' | wc -l); pf=$(cat $Q/nriso-first 2>/dev/null)
 {
 echo "### Cloud $(date -u +%FT%H:%MZ)"
 echo
@@ -28,10 +30,10 @@ while read -r pid res cpus kind key; do
   [ "$kind" != trace ] && [ "$kind" != equiv ] && [ $tw -gt 0 ] && why="${why:+$why; }trace jobs wait first"
   [ $(( m - young )) -lt $(( 15 + res )) ] && why="${why:+$why; }memory $m - $young reserved < 15 + $res"
   if [ "$kind" = nriso ] && [ -e $Q/prio.hold ] && ! grep -qx "${key%-c*}" $Q/nriso-first 2>/dev/null; then
-    why="${why:+$why; }NameRTS hold: $(cut -c22- $Q/prio.hold)"; fi
+    why="${why:+$why; }NameRTS hold: $aw audit jobs waiting${pf:+, $pf listed first}"; fi
   [ "$kind" = nriso ] && [ -e $Q/disk.hold ] && [ ! -e $Q/prio.hold ] && why="${why:+$why; }disk.hold"
   echo "| $key | $kind | $cpus | ${why:-room now (starts within 20 s)} |"
-done < <(pgrep -af 'cloud/slot.sh' | awk '!seen[$7]++ {print $1, $4, $5, $6, $7}')  # one row per key (slot.sh's lock subshell has the same command line)
+done < <(pgrep -af 'cloud/slot.sh' | awk '$3 ~ /cloud\/slot\.sh$/ && !seen[$7]++ {print $1, $4, $5, $6, $7}')  # one row per key (slot.sh's lock subshell has the same command line)
 if [ -s $Q/nriso-first ] && ! tmux has-session -t "=$(cat $Q/nriso-first)" 2>/dev/null; then n=$((n + 1))
   w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
   echo "| $(cat $Q/nriso-first) | nriso (first) | 3 | cloud/sympy_next.sh: needs no audit job waiting ($w wait) and 80 GiB available ($m) |"; fi
