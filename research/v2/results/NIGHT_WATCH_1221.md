@@ -442,3 +442,10 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   that note, and the chunk is requeued (tmux requeue-dask-c1, the finished pair skipped). remerge-dask restarted to wait
   for it. The deadlock rule frees memory one unit at a time; NameRTS progress is slow until the large units finish.
   Disk 263 GB free. PC: C: 29 GB; `ordering.py all` running 29 min (CPU-bound); loops up.
+- 08:45Z Check. `ordering.py all` ended 08:32Z exit 0 (47 min): ORDERING.md 8ee94c27, ordering.json 05b25437; sent to
+  the user (D tables B1, B1b, B3, held-out; primary comparison). Cloud: memory recovered (62 GiB available, B1b sympy
+  NameRTS running at 40 GiB); 10.5 of 16 CPUs busy, CPU demand 24, loadguard paused dask c1 and c2. memguard's deadlock
+  rule also stopped dask c0 (08:14Z) and c2 (08:26Z); nriso_cloud.sh requeued both (running again), but their stop left
+  "exit 0, success" job records until the requeued runs end. Fixed: memguard marks the stop and cjob.sh records
+  "stopped by memguard (deadlock rule); requeued", exit -2 (memguard.sh, cjob.sh committed; memguard restarted).
+  Disk 263 GB free. PC: C: 29 GB; loops up.
