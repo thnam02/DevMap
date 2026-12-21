@@ -160,7 +160,7 @@ assert os.path.realpath(I.__file__).startswith(os.path.realpath(SRC)), I.__file_
 assert hasattr(I, "warm_base"), "the branch's src is not the one imported"
 R.TREE = os.environ.get("WB_TREE") or "wb"
 FRESH = {"item": True, "warm_s": None, "head": None}
-SRC_COMMIT = os.popen(f"git -C {os.path.dirname(SRC)} rev-parse --short=12 HEAD").read().strip()
+SRC_COMMIT = os.environ.get("WARM_SRC_COMMIT") or os.popen(f"git -C {os.path.dirname(SRC)} rev-parse --short=12 HEAD").read().strip()
 
 
 class Watch:
