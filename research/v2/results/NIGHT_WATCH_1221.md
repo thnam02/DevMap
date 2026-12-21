@@ -966,3 +966,6 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   run again; the cloud's four checks (no row yet) stopped, marker first, and started again. In use, recording and selection
   run from one installation, so the order is the same for both.
 - Fault of mine: from 19:05Z to 19:12Z no short B1c run started (the scheduler waited for the long runs to fall to 8): 2 places empty. Fixed.
+- sphinx's first row (also from unequal paths) differed in 2 entries of the base snapshot in which v2.6.1 also differs from itself between
+  three takes of its own; none differs only with the warmed file, and the selection was equal. Superseded and run again. A pair whose only
+  differences are of this kind counts as finished for the gate and is named in the evidence, not called byte-identical.
