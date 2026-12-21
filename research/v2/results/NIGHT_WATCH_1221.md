@@ -836,7 +836,7 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
 - B1b pylint's 20 rows replayed from the original path (PC): 20 of 20 identical to the stored selections. They replace the
   cloud's 20 in the warm-base report (both kept).
 
-## 17:45Z — warm-base evidence complete; base times and projection
+## 17:39Z — warm-base evidence complete; base times and projection
 
 - Every replay row compared (results/warm_base/WARM_BASE.md): B1 1,216 of 1,216, B1b 295 of 295, held-out 600 of 600, B3
   365 of 366 identical; the one is sphinx-11503 (does not reproduce in v2.6.0; off = on, 3 + 3 runs). The 8 B3 flask rows
@@ -868,3 +868,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   100 candidates each:   15.1 h -> 22 Dec 08:43Z  (pylint alone 15.1 h; the others together 9.6 h)
   200 candidates each:   30.4 h -> 23 Dec 00:06Z  (pylint alone 30.4 h; the others together 19.5 h)
 ```
+
+## 17:41Z — check
+
+- Cloud: 12 B1c units active, more waiting for room, 0 failed, no error or skip row since the restart; about 12 CPUs busy
+  of the 16-core budget, 113 GiB available, 260 GB disk free. Seaborn's runs use up to 2 CPUs each (B1's setting, not
+  changed). NameRTS held. Guards, scheduler up.
+- PC: 6 B1c units active, no trace unit (trace complete), no timing block; loops up; C: 25 GB free; pulls verified and
+  pushed; no new alert since 06:23Z. Warm base: waits for the user's decision; nothing merged or tagged.
