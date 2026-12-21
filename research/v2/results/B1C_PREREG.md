@@ -165,6 +165,25 @@ Changes and cloud settings (listed 2026-12-21, before the first plain run):
 - Reporting: RESULTS.md states that test-time shares come from plain runs measured on a loaded machine, each tool's
   share being computed against the same plain run of the same pair.
 
+**Amendment of 21 December 2026 (~13:00Z), before any tool has run on any B1c pair and with no breaking count known
+(user's decision, text verbatim):**
+
+Machine. Each project runs entirely on one machine, plain runs and all tools: sqlalchemy, dask and sympy on the PC, the
+other nine on the cloud. Reason: the cloud has 8 physical cores and ran these suites more than twice as slowly under
+load. Rows carry the machine. No comparison is made across machines.
+
+Details of this amendment (user's instructions of the same message):
+- PC (sqlalchemy, dask, sympy): B1's limits and settings for those projects: sqlalchemy 3,600 s, dask and sympy
+  1,800 s, as in B1 (the PC met them); a timeout is handled as in B1 (the rerun-once rule above is the cloud's). The
+  PC's runs pause during any timing block; a run paused by a block that then times out is run again.
+- Cloud (the other nine): the suite limit stays 3,600 s with the rerun-once rule. Replays plus B1c runs together use
+  at most 8 busy cores (counted as processes, not jobs); the warm-base replays keep priority. xarray runs as B1 ran it:
+  each run pinned to one CPU. If the same test still crashes at the parent, eligibility follows the declared rule.
+- Rows written so far that timed out (sympy, dask, sqlalchemy) or crashed (xarray rank 0) under the earlier
+  arrangement are kept and marked superseded (reason: load), and those candidates are run again under this one. Rows of
+  sqlalchemy, dask and sympy written on the cloud are superseded the same way (the project runs on the PC).
+- Rows that this amendment's machines write carry `machine` ("pc" or "cloud").
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
