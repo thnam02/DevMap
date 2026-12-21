@@ -108,27 +108,89 @@ def replay_waiting():
     return any(len(l.split()) > 2 and l.split()[2].endswith("cloud/slot.sh") for l in r.stdout.splitlines())
 
 
-def free_cpu(fl):
-    """(user, 2026-12-21) xarray as B1 ran it: one CPU per run, on a physical core no other pinned run holds. The CPUs
-    held are read from the running job wrappers' own command lines (fix, 2026-12-21: kept in memory before, so after a
-    restart of this scheduler xarray r3 and r6 were both on CPU 0)."""
-    held = set(PIN.values())
-    r = subprocess.run(["pgrep", "-af", "cloud/cjob.sh b1c-"], capture_output=True, text=True)
-    held |= {int(x) for x in re.findall(r"B1C_CPU=(\d+)", r.stdout)}
-    for core in PHYS[:CORES]:
-        if core[0] not in held:
-            return core[0]
-    return None
+# (user, 2026-12-21 ~18:52Z) placement. Each sqlalchemy and xarray run has a physical core to itself, both threads
+# reserved (sqlalchemy may use both, xarray one, as B1's setting); at most LONG_MAX of them, so that with 24 runs the
+# 16 short ones have one logical processor each of the other 8 cores. Four cores are reserved for the warm-base round-2
+# work (units cj-wr2-*, cj-wp2-*) while ~/cloud-queue/wr2.reserve exists, taken from the short runs' share. Everything
+# else of this user (short runs, NameRTS, the schedulers) is kept off the long runs' cores. No cpuset controller is
+# delegated here, so the placement is by affinity, applied to every process of a unit in every round (30 s) and to the
+# runs in flight when it began (listed in results/b1c/repinned.jsonl). While more than LONG_MAX long runs from before
+# are in flight, the reserve and the short runs share what is left (at least one core for the short runs).
+LONG_MAX, RESERVE = 8, 4
+PINF, RESF, WRC = f"{H}/cloud-queue/pins.json", f"{H}/cloud-queue/wr2.reserve", f"{H}/cloud-queue/wr2.cpus"
 
 
-_win = [0]
+def zones(fl):
+    """({long key: core index}, short runs' CPUs, reserve's CPUs)"""
+    try:
+        old = json.load(open(PINF))
+    except (OSError, ValueError):
+        old = {}
+    pins = {k: c for k, c in old.items() if k in fl}
+    for k in sorted(k for k, v in fl.items() if v[0] in LONG and k not in pins):
+        r = subprocess.run(["pgrep", "-af", f"cloud/cjob.sh {k} "], capture_output=True, text=True).stdout
+        m = re.search(r"B1C_CPU=(\d+)", r)
+        want = next((i for i, c in enumerate(PHYS) if m and int(m.group(1)) in c), None)
+        free = [i for i in range(len(PHYS)) if i not in pins.values()]
+        if free:
+            pins[k] = want if want in free else free[0]
+    json.dump(pins, open(PINF + ".new", "w"))
+    os.replace(PINF + ".new", PINF)
+    free = [i for i in range(len(PHYS)) if i not in pins.values()]
+    n = max(0, min(RESERVE, len(free) - 1)) if os.path.exists(RESF) else 0
+    res, short = free[len(free) - n:], free[:len(free) - n]
+    if len(pins) < LONG_MAX:      # the next long run's core is kept free only for the moment it starts
+        short = short or free
+    cpus = lambda ix: sorted(c for i in ix for c in PHYS[i])  # noqa: E731
+    open(WRC + ".new", "w").write(",".join(map(str, cpus(res))) + "\n")
+    os.replace(WRC + ".new", WRC)
+    return pins, cpus(short), cpus(res)
 
 
-def twelve():
-    """12 CPUs (6 physical cores, two threads each) for an unpinned run: what B1's PC has. The window moves by 3 cores."""
-    k = _win[0]
-    _win[0] = (k + 3) % len(PHYS)
-    return ",".join(str(c) for j in range(6) for c in PHYS[(k + j) % len(PHYS)])
+def long_cpus(p, core):
+    return [PHYS[core][0]] if p == "xarray" else list(PHYS[core])
+
+
+def enforce(fl, pins, short, res):
+    """Every process of this user on its CPUs."""
+    import glob
+    inside = set()
+    for d in glob.glob(f"{CG}/cj-*.service"):
+        key = os.path.basename(d)[3:-8]
+        want = set(long_cpus(fl[key][0], pins[key])) if key in pins and key in fl else \
+            set(res or short) if key.startswith(("wr2-", "wp2-")) else set(short)
+        was = None
+        try:
+            pids = open(f"{d}/cgroup.procs").read().split()
+        except OSError:
+            continue
+        for pid in pids:
+            inside.add(pid)
+            was = repin(pid, want) or was
+        if was and key.startswith("b1c-"):
+            with open(os.path.join(C.OUT, "repinned.jsonl"), "a") as fh:
+                fh.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "key": key,
+                                     "cpus_before": was, "cpus": sorted(want)}) + "\n")
+    rest = set(short) | set(res)
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            if pid not in inside and os.stat(f"/proc/{pid}").st_uid == os.getuid() and "/cj-" not in open(f"/proc/{pid}/cgroup").read():
+                repin(pid, rest)
+        except OSError:
+            pass
+
+
+def repin(pid, want):
+    was = None
+    try:
+        for t in os.listdir(f"/proc/{pid}/task"):
+            now = os.sched_getaffinity(int(t))
+            if now != want:
+                os.sched_setaffinity(int(t), want)
+                was = sorted(now)
+    except OSError:
+        pass
+    return was
 
 
 ONE_AT_A_TIME = {"pylint"}
@@ -136,18 +198,19 @@ ONE_AT_A_TIME = {"pylint"}
 # to 24 processes machine-wide; long-suite projects (xarray, sqlalchemy, any at 300 s or more) keep to 16 processes among
 # themselves. If any suite of a run that started or was in flight after the change reaches half its limit, back to 16
 # for all (CAP16 file: stays until removed by hand); runs in flight finish, none is stopped.
-CAP_HIGH, SHORT_S = 24, 300
+CAP_HIGH = 24
 LONG = {"xarray", "sqlalchemy"}
-C2D = "2026-12-21T16:50"         # rows of this machine type
 CAPF, CAP16 = f"{H}/cloud-queue/b1c.cap", f"{H}/cloud-queue/b1c.cap16"
-CAP_SINCE = "2026-12-21T18:40"   # suites that ended after this count for the way back
+CAP_SINCE = "2026-12-21T18:52"   # suites that ended after this count for the way back
 
 
 def is_long(p):
-    if p in LONG:
-        return True
-    b = sorted(r["base_s"] for r in C.rows(p).values() if r["status"] == "ok" and r.get("base_s") and r["start"] >= C2D)
-    return (b[len(b) // 2] if b else SUITE[p]) >= SHORT_S
+    return p in LONG
+
+
+def line_of(p, limit):
+    """(user, 2026-12-21 ~18:52Z) the suite time that brings the cap back to 16: sqlalchemy 2,700 s, others half the limit."""
+    return 0.75 * limit if p == "sqlalchemy" else limit / 2
 
 
 def near_limit(fl):
@@ -155,13 +218,14 @@ def near_limit(fl):
     run's last finished suite; the first suite's time includes making the tree)."""
     for p in {v[0] for v in fl.values()} | LONG:
         for r in C.all_rows(p):
-            half = (r.get("suite_limit_s") or C.LIMIT) / 2
+            limit = r.get("suite_limit_s") or C.LIMIT
+            half = line_of(p, limit)
             if r["status"] == "error" or time.strftime("%Y-%m-%dT%H:%M", time.gmtime(
                     time.mktime(time.strptime(r["start"], "%Y-%m-%dT%H:%M:%SZ")) - time.timezone + (r.get("secs") or 0))) < CAP_SINCE:
                 continue
             for w, s in (("base", r.get("base_s")), ("S", (r.get("S") or {}).get("run_s")), ("F", (r.get("F") or {}).get("run_s"))):
                 if s and s >= half:
-                    return f"{p} rank {r['rank']} {w}: {s:.0f} s of {2 * half:.0f}"
+                    return f"{p} rank {r['rank']} {w}: {s:.0f} s of {limit}"
             if C.timed_out(r):
                 return f"{p} rank {r['rank']}: timed out"
     for key, (p, rank, _) in fl.items():
@@ -175,7 +239,7 @@ def near_limit(fl):
         done = [os.path.getmtime(os.path.join(d, f"{w}_outcomes.json")) for w in ("base", "S", "F")
                 if os.path.exists(os.path.join(d, f"{w}_outcomes.json"))]
         run = time.time() - max([t] + done)
-        if len(done) < 3 and run >= C.LIMIT / 2:
+        if len(done) < 3 and run >= line_of(p, C.LIMIT):
             return f"{key}: the suite running now is at {run:.0f} s of {C.LIMIT}"
     return None
 
@@ -185,14 +249,13 @@ def cap(fl):
         why = near_limit(fl)
         if why:
             open(CAP16, "w").write(why + "\n")
-            log("CAP 16 again (user's rule: a suite within 50% of its limit):", why)
+            log("CAP 16 again (user's rule: a suite past half its limit, sqlalchemy past 2,700 s):", why)
     n = CORES if os.path.exists(CAP16) else CAP_HIGH
     open(CAPF + ".new", "w").write(f"{n}\n")
     os.replace(CAPF + ".new", CAPF)
     return n
 
 
-PIN = {}   # key -> CPU of the pinned runs this scheduler started
 
 
 def errors(p):
@@ -221,15 +284,15 @@ def progress(projects, fname="progress-cloud.json"):
     return out
 
 
-def launch(p, r, kind, n, fl=None):
+def launch(p, r, kind, n, fl):
     key = f"b1c-{p}-r{r}-{kind}{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}"] + (["B1C_RETRY=1"] if kind == "t" else [])
+    pins, short, res = zones({**fl, key: (p, r, kind)})
+    enforce(fl, pins, short, res)      # a new long run's core is cleared first
     if p == "xarray":
-        cpu = free_cpu(fl or {})
-        env.append(f"B1C_CPU={cpu}")
-        PIN[key] = cpu
+        env.append(f"B1C_CPU={long_cpus(p, pins[key])[0]}")
     else:
-        env.append(f"B1C_CPUS={twelve()}")
+        env.append("B1C_CPUS=" + ",".join(map(str, long_cpus(p, pins[key]) if p in LONG else short)))
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, PY[p], "-u",
            # sqlglot: MALLOC_ARENA_MAX (~/cloud-queue/unit_props/sqlglot) reaches pytest only through envpass.py
            *([f"{V}/cloud/envpass.py"] if p == "sqlglot" else []), f"{V}/b1c.py", "pair", p, str(r)]
@@ -252,10 +315,6 @@ def main():
         fl = inflight()
         for k in seen - set(fl):
             log(f"end {k}")
-            PIN.pop(k, None)
-        for k in list(PIN):
-            if k not in fl:
-                PIN.pop(k, None)
         seen = set(fl)
         mine = {k: v for k, v in fl.items() if v[0] in projects}
         for p in C.START:
@@ -305,20 +364,20 @@ def main():
                 ks = []
             if ks:
                 want[p] = (ks, prog[p]["core"] < C.CORE)
-        core_waiting = any(c for _, c in want.values())
         while room > 0 and want:
-            nlong = sum(len(v) for q, v in running.items() if is_long(q))
-            cand = [(p, ks, c) for p, (ks, c) in want.items() if (c or not core_waiting) and
-                    (not is_long(p) or nlong + rc < CORES)]
+            # the long and the short runs have places of their own; in each, the cores of the projects before extensions
+            pins, short, res = zones(fl)
+            nshort = len(fl) - len(pins)
+            cand = [(p, ks, c) for p, (ks, c) in want.items()
+                    if (c or not any(c2 for q, (_, c2) in want.items() if is_long(q) == is_long(p))) and
+                    (len(pins) < LONG_MAX if is_long(p) else nshort < len(short) and (len(pins) <= LONG_MAX))]
             if not cand:
                 break
 
             def left(x):
                 p, ks, _ = x
                 return SUITE[p] * len(ks) / (1 + len(running.get(p, [])))
-            # past 16 runs, the places are for short suites first
-            short = [x for x in cand if not is_long(x[0])]
-            p, ks, c = max(short if len(fl) >= CORES and short else cand, key=left)
+            p, ks, c = max(cand, key=left)
             r = ks.pop(0)
             if not ks:
                 del want[p]
@@ -326,6 +385,9 @@ def main():
             fl[k] = mine[k] = (p, r, "a")
             running.setdefault(p, []).append(r)
             room -= 1
+        enforce(fl, *zones(fl))
+        # for cloud/slot.sh, memguard.sh, nr_fill.py: candidates that wait for a place (NameRTS runs only when none does)
+        open(f"{H}/cloud-queue/b1c.state", "w").write(f"{sum(len(ks) for ks, _ in want.values())} waiting\n")
         seen = set(fl)
 
 
