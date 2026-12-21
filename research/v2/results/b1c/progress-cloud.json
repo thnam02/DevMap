@@ -1,10 +1,10 @@
 {
- "at": "2026-12-21T18:15:05Z",
+ "at": "2026-12-21T18:35:09Z",
  "projects": {
   "datasette": {
-   "examined": 12,
-   "eligible": 12,
-   "core": 12,
+   "examined": 14,
+   "eligible": 14,
+   "core": 14,
    "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -42,9 +42,9 @@
    "stop": null
   },
   "pylint": {
-   "examined": 5,
-   "eligible": 5,
-   "core": 5,
+   "examined": 7,
+   "eligible": 7,
+   "core": 7,
    "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -52,9 +52,9 @@
    "stop": null
   },
   "seaborn": {
-   "examined": 10,
-   "eligible": 10,
-   "core": 10,
+   "examined": 11,
+   "eligible": 11,
+   "core": 11,
    "breaking": 4,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -72,9 +72,9 @@
    "stop": null
   },
   "xarray": {
-   "examined": 7,
-   "eligible": 7,
-   "core": 7,
+   "examined": 9,
+   "eligible": 9,
+   "core": 9,
    "breaking": 1,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
