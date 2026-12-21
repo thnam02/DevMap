@@ -49,6 +49,9 @@ def pairs():
     return out, src
 
 
+COUNTED: set = set()
+
+
 def failing_map():
     import paper_checks as PC
     import stats_ab as SA
@@ -56,6 +59,7 @@ def failing_map():
     cs = SA.load()
     cs = cs[0] if isinstance(cs, tuple) else cs
     m = {}
+    COUNTED.update((c["bench"], c["project"]) for c in cs if c["bench"] in ("B1", "B1b", "B3"))
     for c in cs:
         r = c["row"]
         for sc in ("S", "F", "R", "A"):   # the loader gives B1 as S cases; F's failing tests are on the same row
@@ -139,9 +143,9 @@ def main():
          "Definitions, per pair-scenario with a result in both modes: *breaking* = the stored run has a failing test; "
          "*complete* = no failing test missed; *no failing test selected* = every failing test missed; test-time share = "
          "the selected tests' share of the plain-run test time.", "",
-         "Partial: the cloud's isolation runs still in progress (B1 dask, xarray, sphinx; B1b sphinx, sympy; B3 seaborn, "
-         "xarray, sphinx, sympy) count only through pairs already in the files read; the per-project table shows how many "
-         "pairs have both.", "",
+         "Partial: projects whose isolation runs are still in progress count only through the pairs already in the files "
+         "read; the table shows how many pairs have both modes, and the list after it names the counted projects with no "
+         "isolated result yet.", "",
          "| Bench | Project | Pairs | Both modes | Errors | Scenarios | Breaking | Complete 1-proc → iso | No failing selected "
          "1-proc → iso | Visible misses differ | Mean share % 1-proc → iso | Median share % 1-proc → iso | Mean diff pts |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -165,9 +169,15 @@ def main():
                  f"{a['complete_iso']} ({a['complete_iso_o']}) | {a['none_1p']} ({a['none_1p_o']}) → {a['none_iso']} "
                  f"({a['none_iso_o']}) | {a['differ']} | {pct(mean(a['ts_1p']))} → {pct(mean(a['ts_iso']))} | "
                  + ("—" if not d else f"{100 * mean(d):+.2f} ({100 * min(d):+.1f}, {100 * max(d):+.1f})") + " |")
-    nf = sum(a["no_failing_data"] for a in acc.values())
+    nf = {f"{b} {p}": a["no_failing_data"] for (b, p), a in sorted(acc.items()) if a["no_failing_data"]}
     if nf:
-        L += ["", f"Scenarios with no stored failing-test list found (left out of breaking, complete, none-selected): {nf}."]
+        L += ["", "Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, "
+              "complete and none-selected): " + "; ".join(f"{k} {v}" + (" (not a counted B3 project)"
+              if k.split()[0] == "B3" and (k.split()[0], k.split()[1]) not in COUNTED else "") for k, v in nf.items()) + "."]
+    have = {bp for bp, a in acc.items() if a["both"]}
+    miss = sorted(bp for bp in COUNTED if bp not in have)
+    L += ["", "Counted projects with no isolated result in the files read: " + "; ".join(
+        f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else " (not yet)") for b, p in miss) + "."]
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "NAMERTS_ISOLATED_VS_ONEPROCESS.md"), "w").write("\n".join(L) + "\n")
     json.dump({"sources": sources(), "b1_sympy": SYMPY, "per_project": {f"{b} {p}": {k: v for k, v in a.items()}
