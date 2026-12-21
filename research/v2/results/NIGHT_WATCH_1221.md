@@ -935,3 +935,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cores and 41 GiB (25 kept free, 16 for the job). memguard stops and requeues the youngest one within about 10 s of a B1c run
   waiting; nothing is frozen. Not yet seen live: no core has been free.
 - Log every 5 minutes: ~/cloud-logs/util.log (cloud/util.py). Now: 2026-12-21T18:50:06Z busy: 16 of 16 cores, 25.5 CPUs; available 108 GiB; B1c 23 of 16 (14 long) [16: b1c-sqlalchemy-r0-a3: the suite running now is at 1828 s of 3600], 1 waiting for a slot; B1c candidates waiting: datasette 39 (23 of 16 places taken); loguru 50 (23 of 16 places taken); pvlib 53 (23 of 16 places taken); pygments 55 (23 of 16 places taken); pylint 47 (one at a time (shared environment)); seaborn 40 (23 of 16 places taken); sqlglot 49 (23 of 16 places taken); xarray 43 (23 of 16 places taken); sqlalchemy 46 (23 of 16 places taken); sphinx 50 (23 of 16 places taken); replay: 0 running, 43 units waiting (cores free of the 16 after B1c: 0); NameRTS: 0 running, 0 waiting, 7 jobs not handed over (cores free of the 16 after B1c: 0, replay first)
+
+## 18:51Z — night watch
+
+- Cloud: 21 B1c runs in flight, settling to 16; 0 failed units, no error rows; 16 of 16 cores busy; 111 GiB available; 261 GB of disk free.
+  43 replay units and 7 NameRTS jobs wait: no core is free of B1c.
+- PC: 6 B1c runs, pair check 5 of 18 (all identical), 0 failed units; trace work complete; no timing block runs (held by the user); C: 25 GB free.
+- Pulled rows committed; the PC's dask and sympy rows committed. Monitor re-armed.
