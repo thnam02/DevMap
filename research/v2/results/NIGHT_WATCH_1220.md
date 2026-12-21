@@ -65,3 +65,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-20T16:48Z trace_pc_rest side unit b3 pylint-dev__pylint exit 0
 - 2026-12-20T17:25Z trace_pc_identity sqlalchemy: early trace marked on the cloud (cond=ids)
 - 2026-12-21T01:48Z Track F recordings timed again (b1/datasette:suite): exit 0, discarded False None; recordings.jsonl committed, push exit 0; loops continued, other lanes released
+- 2026-12-21T01:48Z datasette suite re-recorded (quiet block); see recordings.jsonl
