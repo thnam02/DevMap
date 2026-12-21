@@ -1,9 +1,15 @@
 {
- "at": "2026-12-21T16:35:40Z",
+ "at": "2026-12-21T17:06:45Z",
  "projects": {
   "datasette": {
-   "held": true,
-   "done": false
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
   },
   "loguru": {
    "examined": 0,
@@ -36,26 +42,6 @@
    "stop": null
   },
   "pylint": {
-   "examined": 7,
-   "eligible": 7,
-   "core": 7,
-   "breaking": 1,
-   "extension_breaking": 0,
-   "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
-  },
-  "seaborn": {
-   "examined": 8,
-   "eligible": 8,
-   "core": 8,
-   "breaking": 4,
-   "extension_breaking": 0,
-   "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
-  },
-  "sqlglot": {
    "examined": 0,
    "eligible": 0,
    "core": 0,
@@ -65,11 +51,31 @@
    "done": false,
    "stop": null
   },
+  "seaborn": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "sqlglot": {
+   "examined": 1,
+   "eligible": 1,
+   "core": 1,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
   "xarray": {
-   "examined": 3,
-   "eligible": 3,
-   "core": 3,
-   "breaking": 1,
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
