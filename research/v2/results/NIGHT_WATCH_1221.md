@@ -339,3 +339,4 @@ results/MORNING_REPORT_1221.md.
   | cj-nriso-b3-sphinx-doc__sphinx-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:50:36Z; resumes when no audit job waits and load is at most 12 |
   
   waiting or held: 21
+- 04:08Z loadguard: a paused NameRTS unit is resumed at CPU demand 12 also when the waiting audit jobs are held by memory (04:02Z: 11 of 16 CPUs busy, audits waiting for memory, paused units keep theirs).
