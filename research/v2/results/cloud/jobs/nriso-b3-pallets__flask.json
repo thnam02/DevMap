@@ -2,11 +2,23 @@
  "key": "nriso-b3-pallets__flask",
  "machine": "cloud",
  "exit": 0,
- "start": "2026-12-20T19:17:19Z",
- "end": "2026-12-20T19:20:59Z",
- "hours": 0.06,
- "peak_gib": 1.29,
+ "start": "2026-12-20T21:16:32Z",
+ "end": "2026-12-20T21:22:18Z",
+ "hours": 0.1,
+ "peak_gib": 1.37,
  "chunks": [
+  {
+   "key": "nriso-b3-pallets__flask-c0",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-20T21:18:32Z",
+   "end": "2026-12-20T21:22:18Z",
+   "hours": 0.06,
+   "peak_gib": 1.37,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b3-pallets__flask.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b3-pallets__flask-c0.json /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/venv/bin/python -u cloud/envpass.py namerts_isolation.py b3 pallets__flask",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
   {
    "key": "nriso-b3-pallets__flask-c0",
    "machine": "cloud",
