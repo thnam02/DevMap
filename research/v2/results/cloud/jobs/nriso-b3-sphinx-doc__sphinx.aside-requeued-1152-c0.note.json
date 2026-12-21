@@ -1,0 +1,4 @@
+{
+ "record": "nriso-b3-sphinx-doc__sphinx.aside-requeued-1152-c0.json",
+ "note": "stopped at 11:51-11:52Z (user overrule, 2026-12-21: the frozen NameRTS jobs stopped and requeued for B1c) and requeued; the record's exit 0 / success is systemctl stop's: its cjob.sh started before the stop-marker check (08:50Z), so it could not record the stop. Not a finished job; its pair in progress reruns."
+}
