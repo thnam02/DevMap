@@ -283,3 +283,24 @@ results/MORNING_REPORT_1221.md.
   and monitors up. Found: Track E's v2.6.0+order rows (rerun-v2.6.0-orderinfile) were never committed, for any
   project. Each was checked against its v2.6.0 file (same row ids, 20 of 20) and committed, one file per commit, as
   written; pushed (GitHub warns that the B3 file is 72.5 MB; the limit is 100 MB).
+- 03:40-04:10Z User (~03:40Z): audit and ordering before NameRTS, 6 CPUs reserved, load at or below 16; (~03:50Z)
+  environment copies, sympy NameRTS now, no empty slot, a wait table every check. Done:
+  - cloud/loadguard.sh (new, tmux loadguard): NameRTS hold (~/cloud-queue/prio.hold; disk.hold mirrored for waiters of
+    the old slot.sh) while an audit job waits or a sympy job is listed first; pauses the youngest NameRTS unit (systemd
+    freeze, nothing killed) when CPU demand stays over 16, or after 30 min of audit waiting with no NameRTS finish;
+    resumes at demand 12. Paused 03:42-03:50Z: b1 xarray c1, c0, b3 seaborn, b3 sphinx (two of them by restarts of
+    loadguard before its start delay was added).
+  - cloud/slot.sh: no job starts over CPU demand 16 (tasks running or ready: /proc/stat procs_running; the load
+    average also counts disk waits: 03:50Z load 17.6 with 12 of 16 CPUs busy); NameRTS waits during the hold.
+    memguard.sh leaves paused units alone and freezes the sympy unit last; diskgrow.sh keeps disk.hold during the hold.
+  - Waiting audit chains of the old slot.sh (none had started anything) stopped and started again under the new rules
+    (da_cloud.sh DA_ONLY). B3 pytest, seaborn, xarray, sympy and B1b sphinx audit units run in the environment copy
+    root (TOOL_ADJUSTMENTS.md; check equal on all five repositories).
+  - Sympy NameRTS: B1 sympy not started: NameRTS's init keeps one process per test file (610 x ~320 MB, ~195 GB per
+    pair; the machine has 125 GiB), blocked by memory. B1b sympy (25 instances), then B3 sympy (123 cases), are first
+    among NameRTS jobs (cloud/sympy_next.sh, tmux sympynext): each starts when no audit job waits and 80 GiB is free
+    (it held 65 GiB after init on 12-20); no other NameRTS job starts before it.
+  - Held-out O2 audit runs queued on the PC after the PC audit units (tmux dapcho).
+  - Ordering (PLAN 13): O2 from the trace rows and stored maps (edited functions rebuilt as the tag's _selection does:
+    95 of 100 traced B1 cases equal to the trace's count; the other 5 wait for the audit); 5-case smoke (all pvlib,
+    the first eligible B1 cases) run and sent; OR at test level fixed to a failing test first.
