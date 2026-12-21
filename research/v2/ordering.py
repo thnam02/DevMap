@@ -313,6 +313,12 @@ def order(sel, ordering, dur, gran, o2=None, fail=()):
         return (pos[n],)
     if ordering == "O0":
         return list(sel)
+    if gran == "test" and ordering == "OR":
+        # PLAN 13 "a failing test first": the failing entries (a failing test; a test of a file that fails as a whole)
+        # first, the shortest of them first; then collection order
+        whole = {f for f in fail if "::" not in f}
+        hit = lambda n: n in fail or n.split("::", 1)[0] in whole
+        return sorted(sel, key=lambda n: (0, d(n), pos[n]) if hit(n) else (1, 0, pos[n]))
     if gran == "test":
         return sorted(sel, key=key)
     fk = {f: min(key(n) for n in ns) for f, ns in files.items()}
