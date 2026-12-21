@@ -2345,6 +2345,216 @@ Companion to DESIGN_AUDIT.md (exploratory; held-out not read). Tests / seconds /
 | `f:sphinx/ext/autodoc/directive.py:49` | 245 | 13.415 | 0 | 0.0 | 0 |
 | `f:sphinx/ext/autodoc/_documenters.py:139` | 245 | 13.415 | 0 | 0.0 | 0 |
 
+## b1 sqlalchemy `2f1c80e3cde1d6aa4e32f36409a1f2039378c9e5` F: 57.2% of test time, 3 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.sql.dml:Insert._traverse_internals` | 10385 | 455.49 | 2846 | 22.7 | 0 |
+| `k:sqlalchemy.sql.dml:Delete._traverse_internals` | 8837 | 273.265 | 1338 | 1.2 | 0 |
+| `k:sqlalchemy.sql.dml:Update._traverse_internals` | 4765 | 241.061 | 107 | 0.0 | 0 |
+
+## b1 sqlalchemy `2f1c80e3cde1d6aa4e32f36409a1f2039378c9e5` S: 57.2% of test time, 3 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.sql.dml:Insert._traverse_internals` | 10385 | 455.49 | 2846 | 22.7 | 0 |
+| `k:sqlalchemy.sql.dml:Delete._traverse_internals` | 8837 | 273.265 | 1338 | 1.2 | 0 |
+| `k:sqlalchemy.sql.dml:Update._traverse_internals` | 4765 | 241.061 | 107 | 0.0 | 0 |
+
+## b1 sqlalchemy `3c689822e2273ff44d394221931db6e962304559` F: 100.0% of test time, 12 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.sql.expression:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.sql:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.sql._elements_constructors:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.dialects.mssql.base:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+
+## b1 sqlalchemy `3c689822e2273ff44d394221931db6e962304559` S: 100.0% of test time, 12 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.sql.expression:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.sql:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.sql._elements_constructors:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.dialects.mssql.base:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+| `k:sqlalchemy:text.__doc__` | 27431 | 1160.43 | 0 | 0.0 | 0 |
+
+## b1 sqlalchemy `beed5129329480632ace20c70d5f1bbef917ccc6` F: 53.5% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:lib/sqlalchemy/sql/elements.py:2782` | 10 | 0.021 | 10 | 0.0 | 0 |
+
+## b1 sqlalchemy `beed5129329480632ace20c70d5f1bbef917ccc6` S: 53.5% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:lib/sqlalchemy/sql/elements.py:2782` | 10 | 0.021 | 10 | 0.0 | 0 |
+
+## b1 sqlalchemy `f46ead8007f8f814f0639b785c637b29afdaec79` F: 75.4% of test time, 24 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.util.langhelpers:_warning_tags` | 15139 | 739.062 | 3328 | 6.3 | 0 |
+| `f:lib/sqlalchemy/orm/mapper.py:1639` | 11457 | 671.767 | 0 | 0.0 | 0 |
+| `f:lib/sqlalchemy/orm/mapper.py:3280` | 11445 | 671.65 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.orm.decl_base:_DeclarativeMapperConfig.__slots__` | 8855 | 512.834 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.orm.util:de_stringify_annotation` | 5053 | 114.57 | 0 | 0.0 | 0 |
+
+## b1 sqlalchemy `f46ead8007f8f814f0639b785c637b29afdaec79` S: 75.4% of test time, 24 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sqlalchemy.util.langhelpers:_warning_tags` | 15139 | 739.062 | 3328 | 6.3 | 0 |
+| `f:lib/sqlalchemy/orm/mapper.py:1639` | 11457 | 671.767 | 0 | 0.0 | 0 |
+| `f:lib/sqlalchemy/orm/mapper.py:3280` | 11445 | 671.65 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.orm.decl_base:_DeclarativeMapperConfig.__slots__` | 8855 | 512.834 | 0 | 0.0 | 0 |
+| `k:sqlalchemy.orm.util:de_stringify_annotation` | 5053 | 114.57 | 0 | 0.0 | 0 |
+
+## b1 sympy `09f466791138546881871bdeee2c352d03f7abba` F: 100.0% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.core.evalf:evalf_table` | 13362 | 963.485 | 13164 | 89.3 | 0 |
+| `f:sympy/core/evalf.py:896` | 194 | 94.472 | 0 | 0.0 | 0 |
+
+## b1 sympy `09f466791138546881871bdeee2c352d03f7abba` S: 100.0% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.core.evalf:evalf_table` | 13362 | 963.485 | 13164 | 89.5 | 0 |
+| `f:sympy/core/evalf.py:896` | 194 | 94.472 | 0 | 0.0 | 0 |
+
+## b1 sympy `13bb6ab638b2c81a47c3f588130993730d54dd2b` F: 54.7% of test time, 4 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:26` | 1587 | 642.65 | 0 | 0.0 | 0 |
+| `f:sympy/functions/elementary/integers.py:302` | 1318 | 597.341 | 0 | 0.0 | 0 |
+| `f:sympy/functions/elementary/integers.py:134` | 589 | 253.043 | 0 | 0.0 | 0 |
+| `f:sympy/core/evalf.py:363` | 106 | 13.127 | 1 | 0.0 | 0 |
+
+## b1 sympy `13bb6ab638b2c81a47c3f588130993730d54dd2b` S: 54.0% of test time, 4 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:26` | 1587 | 642.65 | 0 | 0.0 | 0 |
+| `f:sympy/functions/elementary/integers.py:302` | 1318 | 597.341 | 0 | 0.0 | 0 |
+| `f:sympy/functions/elementary/integers.py:134` | 589 | 253.043 | 0 | 0.0 | 0 |
+| `f:sympy/core/evalf.py:363` | 106 | 13.127 | 1 | 0.0 | 0 |
+
+## b1 sympy `16872fde0eca364c7855f5dadc0a9ae61c8827e3` F: 100.0% of test time, 71 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.assumptions.handlers.sets:_` | 13362 | 1021.18 | 13127 | 96.1 | 0 |
+| `k:sympy.assumptions.predicates.sets:TranscendentalPredicate.handler` | 231 | 30.41 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:240` | 56 | 22.995 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:49` | 38 | 17.319 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:201` | 33 | 15.501 | 0 | 0.0 | 0 |
+
+## b1 sympy `16872fde0eca364c7855f5dadc0a9ae61c8827e3` S: 100.0% of test time, 71 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.assumptions.handlers.sets:_` | 13362 | 1021.18 | 13127 | 96.1 | 0 |
+| `k:sympy.assumptions.predicates.sets:TranscendentalPredicate.handler` | 231 | 30.41 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:240` | 56 | 22.995 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:49` | 38 | 17.319 | 0 | 0.0 | 0 |
+| `f:sympy/assumptions/handlers/sets.py:201` | 33 | 15.501 | 0 | 0.0 | 0 |
+
+## b1 sympy `1bc499bbceab1b3f58ad4ab64454d3bf01441258` F: 65.1% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/function.py:1260` | 2469 | 682.287 | 2469 | 63.9 | 0 |
+
+## b1 sympy `1bc499bbceab1b3f58ad4ab64454d3bf01441258` S: 65.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/function.py:1260` | 2469 | 682.287 | 2469 | 64.1 | 0 |
+
+## b1 sympy `363f2937d49fb9ab3cc2bf8ce36731f697049d84` F: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.core.evalf:evalf_table` | 13361 | 1139.026 | 13357 | 98.8 | 0 |
+
+## b1 sympy `363f2937d49fb9ab3cc2bf8ce36731f697049d84` S: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.core.evalf:evalf_table` | 13361 | 1139.026 | 13357 | 99.0 | 0 |
+
+## b1 sympy `77dde9dddd5cc5cc5f3aca40c59f475a18469cec` F: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.printing.rust:known_functions` | 13361 | 1069.293 | 13357 | 99.0 | 0 |
+
+## b1 sympy `77dde9dddd5cc5cc5f3aca40c59f475a18469cec` S: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.printing.rust:known_functions` | 13361 | 1069.293 | 13357 | 99.0 | 1 |
+
+## b1 sympy `8e48eb8dfb4dcaccc42c93e98dfd1ebcf5d8eb4a` F: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.printing.rust:known_functions` | 13362 | 970.98 | 13358 | 99.3 | 0 |
+
+## b1 sympy `8e48eb8dfb4dcaccc42c93e98dfd1ebcf5d8eb4a` S: 100.0% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.printing.rust:known_functions` | 13362 | 970.98 | 13358 | 99.3 | 1 |
+
+## b1 sympy `a96ca753d2064264e7e3e8b13810fc15ed611b3e` F: 67.0% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:26` | 1587 | 505.436 | 1212 | 28.1 | 2 |
+| `f:sympy/core/mod.py:54` | 628 | 353.021 | 253 | 12.0 | 1 |
+
+## b1 sympy `a96ca753d2064264e7e3e8b13810fc15ed611b3e` S: 66.6% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:26` | 1587 | 505.436 | 1212 | 28.2 | 2 |
+| `f:sympy/core/mod.py:54` | 628 | 353.021 | 253 | 12.0 | 1 |
+
+## b1 sympy `d8c57107dfde59840716efc0b50f636a57ad91e9` F: 59.1% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:338` | 1317 | 636.984 | 909 | 22.0 | 0 |
+| `f:sympy/functions/elementary/integers.py:135` | 818 | 376.052 | 410 | 6.5 | 1 |
+
+## b1 sympy `d8c57107dfde59840716efc0b50f636a57ad91e9` S: 58.4% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:338` | 1317 | 636.984 | 909 | 27.5 | 0 |
+| `f:sympy/functions/elementary/integers.py:135` | 818 | 376.052 | 410 | 6.5 | 1 |
+
+## b1 sympy `fe5acc309a24b24d39e4687b9bb3746f401d69a5` F: 58.2% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:335` | 1314 | 516.099 | 906 | 21.8 | 0 |
+| `f:sympy/functions/elementary/integers.py:135` | 818 | 303.237 | 410 | 6.2 | 0 |
+
+## b1 sympy `fe5acc309a24b24d39e4687b9bb3746f401d69a5` S: 57.6% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/integers.py:335` | 1314 | 516.099 | 906 | 27.1 | 0 |
+| `f:sympy/functions/elementary/integers.py:135` | 818 | 303.237 | 410 | 6.3 | 0 |
+
 ## b1 xarray `24e83ac253d21ba4f896c67d73918676e7c69e59` F: 94.5% of test time, 27 entities
 
 | Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
@@ -2924,6 +3134,37 @@ Companion to DESIGN_AUDIT.md (exploratory; held-out not read). Tests / seconds /
 | `f:sphinx/domains/python.py:128` | 39 | 8.341 | 0 | 0.0 | 0 |
 | `f:sphinx/domains/python.py:83` | 39 | 8.341 | 0 | 0.0 | 0 |
 | `f:sphinx/util/typing.py:302` | 72 | 2.384 | 14 | 0.0 | 0 |
+
+## b1b sympy__sympy `sympy__sympy-21432` R: 84.5% of test time, 3 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/functions/elementary/complexes.py:528` | 1336 | 1254.695 | 534 | 7.7 | 0 |
+| `f:sympy/simplify/powsimp.py:487` | 1035 | 1187.375 | 325 | 4.1 | 0 |
+| `f:sympy/functions/elementary/complexes.py:747` | 630 | 949.731 | 121 | 0.7 | 1 |
+
+## b1b sympy__sympy `sympy__sympy-21586` R: 59.8% of test time, 7 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/assumptions.py:352` | 1012 | 840.989 | 917 | 32.2 | 1 |
+| `f:sympy/parsing/sympy_parser.py:540` | 523 | 430.005 | 0 | 0.0 | 0 |
+| `f:sympy/parsing/sympy_parser.py:916` | 524 | 430.005 | 1 | 0.0 | 0 |
+| `k:sympy.parsing.sympy_parser:Function` | 523 | 430.005 | 0 | 0.0 | 0 |
+| `k:sympy.abc:_clash2` | 51 | 0.083 | 0 | 0.0 | 0 |
+
+## b1b sympy__sympy `sympy__sympy-21614` R: 72.1% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.core.function:Derivative.kind` | 1921 | 1184.658 | 1918 | 71.9 | 0 |
+| `f:sympy/core/function.py:1710` | 2 | 0.007 | 0 | 0.0 | 0 |
+
+## b1b sympy__sympy `sympy__sympy-22706` R: 76.9% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/printing/str.py:265` | 1382 | 1222.516 | 1382 | 75.7 | 1 |
 
 ## b3 pydata__xarray `pydata__xarray-4759::test/20250131_amazon-q-developer-agent-` A: 62.9% of test time, 2 entities
 
