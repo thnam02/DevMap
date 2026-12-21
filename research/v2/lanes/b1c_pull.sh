@@ -18,8 +18,7 @@ while true; do
     mkdir -p $T/in
     [ -s $T/need ] && rsync -az --files-from=$T/need cloud:$CR/ $T/in/
     while read -r f; do
-      # a file still being appended to may be longer than when hashed: accept it when the hashed part is its beginning
-      # is not checked here; it is simply taken in the next round
+      # such a file is taken in the next round
       if [ "$(sha256sum < "$T/in/$f" | cut -d' ' -f1)" = "$(grep -F "  $f" $T/cl | cut -d' ' -f1)" ]; then
         mkdir -p "$(dirname "$R/$f")"; cp "$T/in/$f" "$R/$f.new" && mv "$R/$f.new" "$R/$f"
         (cd $D && git add -- "research/v2/results/$f" && $G commit -q -m "$f: pulled from the cloud, sha256 equal" -- "research/v2/results/$f") && n=$((n + 1))
