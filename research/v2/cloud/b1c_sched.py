@@ -171,7 +171,8 @@ def launch(p, r, kind, n, fl=None):
     else:
         env.append(f"B1C_CPUS={twelve()}")
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, PY[p], "-u",
-           f"{V}/b1c.py", "pair", p, str(r)]
+           # sqlglot: MALLOC_ARENA_MAX (~/cloud-queue/unit_props/sqlglot) reaches pytest only through envpass.py
+           *([f"{V}/cloud/envpass.py"] if p == "sqlglot" else []), f"{V}/b1c.py", "pair", p, str(r)]
     # a new session: the run's job wrapper is not tied to this scheduler's terminal (a restart leaves it running)
     subprocess.Popen(cmd, stdout=open(f"{H}/cloud-logs/b1c-cjob.log", "a"), stderr=subprocess.STDOUT,
                      start_new_session=True)
