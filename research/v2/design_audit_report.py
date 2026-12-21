@@ -80,6 +80,35 @@ def counted():
     return c
 
 
+W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
+
+
+def side_path(r):
+    """The row's side file on this PC: PC rows under W/design_audit, cloud rows pulled to W/design_audit_cloud/<unit>."""
+    s = r.get("side") or ""
+    m = re.search(r"design_audit/([^/]+)/work/(.+)$", s)
+    if m:
+        return os.path.join(W, "design_audit_cloud", m.group(1), m.group(2))
+    return os.path.join(W, s)
+
+
+_ENT: dict = {}
+
+
+def row_entities(r):
+    """Every entity the row changed (from the side file's per-test attribution, as design_audit.entities builds it), or
+    None when the side file is missing."""
+    p = side_path(r)
+    if p not in _ENT:
+        try:
+            att = json.load(open(p)).get("att") or {}
+            _ENT[p] = {("f:" + x) for a in att.values() for x in a["own"] + a["linked"]} | \
+                {("k:" + x) for a in att.values() for x in a["keys"] + a["tkeys"]}
+        except (OSError, ValueError):
+            _ENT[p] = None
+    return _ENT[p]
+
+
 def mv(e):
     return set((e or {}).get("missed_visible") or [])
 
@@ -95,9 +124,10 @@ def share(e):
 def main():
     rows, pend, pending_units, files = load()
     cnt = counted()
-    used = {k: r for k, r in rows.items() if (k[0], k[1]) not in pend}
+    used = {k: r for k, r in rows.items() if (k[0], k[1]) not in pend and k in cnt}
     ok = {k: r for k, r in used.items() if r.get("reproduced") is True and not r.get("error")}
-    notrep = sorted((k for k, r in used.items() if r.get("reproduced") is not True), key=str)
+    notrep = sorted((k for k, r in used.items() if r.get("reproduced") is False), key=str)
+    nostored = sorted((k for k, r in used.items() if r.get("reproduced") is None), key=str)
     extra = sorted(k for k in rows if k not in cnt)
     projects = sorted({(k[0], k[1]) for k in cnt})
     cov = []
@@ -107,7 +137,10 @@ def main():
         cov.append({"bench": b, "project": p, "counted": n, "audited": a,
                     "reproduced": sum(1 for k in ok if k[:2] == (b, p)),
                     "status": "pending (audit unit running)" if (b, p) in pend else
-                    ("no row audited" if a == 0 else ("complete" if a == n else f"{n - a} rows not audited"))})
+                    ("no row audited" if a == 0 else ("complete" if sum(1 for k in rows if k[:2] == (b, p) and k in cnt) == n
+                     else f"{n - sum(1 for k in rows if k[:2] == (b, p) and k in cnt)} rows not audited"))
+                    + (f"; {sum(1 for k in rows if k[:2] == (b, p) and k not in cnt)} audited row(s) outside the counted set, not used"
+                       if any(k[:2] == (b, p) and k not in cnt for k in rows) else "")})
     N = {(b, sc): sum(1 for k in ok if k[0] == b and k[3] == sc) for b, sc, _ in SCEN}
 
     # ---------------------------------------------------------------- Part B: full-suite selections
@@ -225,7 +258,10 @@ def main():
             es = {e["entity"]: e for e in (r.get("entities") or [])}
             e = es.get(ent)
             if e is None:
-                return "unknown" if (r.get("n_entities") or 0) > len(es) else None
+                if (r.get("n_entities") or 0) <= len(es):
+                    return None
+                re_ = row_entities(r)
+                return "unknown" if re_ is None or ent in re_ else None
             if not e.get("alone"):
                 return (0.0, set(), set(), False)
             if not isinstance(e.get("without"), dict):
@@ -237,13 +273,14 @@ def main():
     js = {"label": "Exploratory design audit (PLAN.md section 9, 9a, 9f); first part: Part B, 9f-1, 9f-3",
           "heldout": "no held-out row is read, computed or shown (PLAN 9a)", "files": [os.path.relpath(f, HERE) for f in files],
           "pending_projects": sorted("%s %s" % p for p in pend), "pending_units": pending_units,
-          "coverage": cov, "rows_used": N, "trace_check": {"equal": len(ok), "not_equal_or_missing": [list(k) for k in notrep]},
+          "coverage": cov, "rows_used": N, "trace_check": {"equal": len(ok), "not_equal": [list(k) for k in notrep],
+                                                          "no_stored_selection": [list(k) for k in nostored]},
           "rows_not_counted": [list(k) for k in extra], "part_b": partb, "f1_hub": hub, "f1_rows_entity_share_over_1": over1,
           "candidates": cands, "passing": [c["candidate"] for c in passing]}
     js["rows_used"] = {f"{b}:{sc}": n for (b, sc), n in N.items()}
     os.makedirs(OUT, exist_ok=True)
     json.dump(js, open(os.path.join(OUT, "design_audit.json"), "w"), indent=1, default=sorted)
-    write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1)
+    write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1, nostored, extra)
 
 
 def pct(x):
@@ -259,7 +296,7 @@ def tool_cell(e):
                                   len(e.get("missed") or []))
 
 
-def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1):
+def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1, nostored, extra):
     L = []
     a = L.append
     a("# Design audit of ValueRTS v2.6.0: Part B, 9f-1 and the candidate rules (9f-3)")
@@ -287,20 +324,25 @@ def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1):
     a("Rows used per benchmark: " + ", ".join(f"{lbl} {N[(b, sc)]}" for b, sc, lbl in SCEN) + ".")
     a("")
     a(f"**Trace check (9a): {js['trace_check']['equal']} rows equal** to Track E's stored v2.6.0 selection "
-      f"(projects not pending). Not equal, listed and left out: {len(notrep)}.")
+      f"(counted rows of the projects not pending). Not equal, listed and left out: {len(notrep)}. "
+      f"No stored v2.6.0 selection to compare (Track E keeps none), left out: {len(nostored)}.")
     for k in notrep:
-        a(f"- {k[0]} {k[1]} `{k[2]}` {k[3]}")
+        a(f"- differs: {k[0]} {k[1]} `{k[2]}` {k[3]}")
+    if nostored:
+        a("- no stored selection: " + ", ".join(sorted({f"{k[0]} {k[1]}" for k in nostored})) + f" ({len(nostored)} rows)")
+    for k in extra:
+        a(f"- audited but not a counted row (not used): {k[0]} {k[1]} `{k[2]}` {k[3]}")
     a("")
     a("## Part B. Full-suite selections")
     a("")
     kinds = collections.Counter((d["bench"], d["reason_kind"]) for d in partb)
-    a("| Bench | Reason | Rows | Failing tests in those rows | Without the fallback: median share % | Rows still full without it |")
+    a("| Bench | Reason | Rows | Rows with failing tests | Without the fallback: median share % | Rows still full without it |")
     a("|---|---|---|---|---|---|")
     for (b, kd), n in sorted(kinds.items()):
         ds = [d for d in partb if d["bench"] == b and d["reason_kind"] == kd]
         sh = [share(d["without"]["entry"]) for d in ds if isinstance(d["without"], dict) and d["without"].get("entry")]
         still = sum(1 for d in ds if isinstance(d["without"], dict) and d["without"].get("full"))
-        a(f"| {b} | {kd} | {n} | {sum(d['failing'] for d in ds)} | "
+        a(f"| {b} | {kd} | {n} | {sum(1 for d in ds if d['failing'])} | "
           f"{pct(statistics.median(sh)) if sh else '—'} | {still if isinstance(ds[0]['without'], dict) else 'no switch'} |")
     a("")
     nos = collections.Counter(d["reason_text"] for d in partb if d["reason_kind"] == "no switch")
@@ -387,7 +429,8 @@ def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1):
     a("")
     a(f"Shown: the {sum(1 for c in cands if c['kind'] == 'fallback')} fallback candidates and the 25 hub candidates with "
       f"the largest saving on B1 S or B3 A, of {nh}; all in design_audit.json (`candidates`). \"Not checked\": rows whose "
-      "stored entity list (first 60 by time) does not include the entity although the row changed more entities.")
+      "stored entity list (first 60 by time) leaves the entity out although the row's side file shows it changed there "
+      "(its saving there is not scored).")
     a("")
     a("Not in this part: Part A (waits for the user's go on its hours), Part C, Part D, Part E and 9f-2 (next).")
     open(os.path.join(OUT, "DESIGN_AUDIT.md"), "w").write("\n".join(L) + "\n")
