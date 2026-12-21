@@ -9,6 +9,17 @@
 # job record results/cloud/jobs/nriso-BENCH-NAME.json (the PC's watcher copies both back).
 b=$1; n=$2; H=/home/thnam; W=$H/proviso-work/v2; V=$H/proviso-dev/research/v2; O=$V/results/cloud/nriso
 J=$V/results/cloud/jobs; C=${NRISO_CHUNKS:-4}
+Q=$H/cloud-queue; P=${NRISO_PAR:-$C}   # (user, 2026-12-21) NRISO_PAR: at most this many chunks at a time
+# (user, 2026-12-21) a job that cloud/memguard.sh stopped for a memory deadlock (marker ~/cloud-queue/requeue/KEY) runs
+# again (its unfinished pair reruns; finished pairs are kept in its output); the stopped job's record is set aside as
+# nriso-BENCH-NAME.aside-requeued-HHMM-cK.json (outside the -c* glob of the merge below)
+runjob() { local key=$1; shift
+  while true; do
+    bash $V/cloud/cjob.sh $key 16 3 nriso "$@"
+    [ -e $Q/requeue/$key ] || return 0
+    rm -f $Q/requeue/$key; mv $J/$key.json $J/${key%-c*}.aside-requeued-$(date -u +%H%M)-${key##*-}.json 2>/dev/null
+    sleep 120
+  done; }
 mkdir -p $O $J
 pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
   case $1 in
@@ -38,15 +49,16 @@ print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/
       sel=$(for i in "${!ids[@]}"; do [ $((i % C)) = $k ] && echo -n "${ids[$i]},"; done); [ -n "$sel" ] || continue
       [ -e $O/$b-$n-c$k.json ] || cp $O/$b-$n.json $O/$b-$n-c$k.json 2>/dev/null   # the PC's finished records
       asis=0; [ $k = 0 ] && asis=1
-      bash $V/cloud/cjob.sh nriso-$b-$n-c$k 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
+      while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n; done
+      runjob nriso-$b-$n-c$k /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
         NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u cloud/envpass.py namerts_isolation.py b1 $n &
       sleep 30
     done
     wait
     parts="$O/$b-$n-c*.json" ;;
-  b1b) bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json NRISO_REPOS=$n $(pyenv b1b) -u cloud/envpass.py namerts_isolation.py b1b
+  b1b) runjob nriso-$b-$n-c0 /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json NRISO_REPOS=$n $(pyenv b1b) -u cloud/envpass.py namerts_isolation.py b1b
        parts="$O/$b-$n-c0.json" ;;
-  b3)  bash $V/cloud/cjob.sh nriso-$b-$n-c0 16 3 nriso /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json $(pyenv b3) -u cloud/envpass.py namerts_isolation.py b3 $n
+  b3)  runjob nriso-$b-$n-c0 /usr/bin/env $E NRISO_OUT=$O/$b-$n-c0.json $(pyenv b3) -u cloud/envpass.py namerts_isolation.py b3 $n
        parts="$O/$b-$n-c0.json" ;;
 esac
 python3 - $O/$b-$n.json $J/nriso-$b-$n.json "$start" $s0 $parts <<'X'
