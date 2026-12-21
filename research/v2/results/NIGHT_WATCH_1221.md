@@ -531,3 +531,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   and is among the 22 the cloud replays. Rule kept from now on: stop a lane only between projects, without closing the
   pane of a running job.
 - B1c: B1C_PREREG.md 4f16d9fe (user's text and addition verbatim; history rule for all 12 projects, user's choice).
+
+## 11:21Z — B1c plain runs started on the cloud
+
+- User (≈11:10Z): cap 200 kept (the 4 days meant wall-clock); plain runs of core and extension in parallel on the cloud,
+  up to 10 at once, 15 GiB free, cores of all 12 first, longest suites spread; B1c before NameRTS (NameRTS paused as
+  needed, resumes afterwards); warm-base replays keep their slots; stop and report if the plain runs project to more
+  than 3 days on the clock after the first 20 candidates.
+- Driver b1c.py d7b9068e, scheduler cloud/b1c_sched.py cb9ecff4, candidate lists (12 commits), B1C_PREREG.md 23f454c5
+  (driver commit and environment copies listed before the first run). pygments/sqlglot run in venv-b1c-86 (a copy
+  without httpx/httpcore: B1's hash 7c1d39129f10abf7); the shared environments are unchanged.
+- Started 11:20Z in cloud tmux b1c: 10 units (kind audit), waiting for memory: the 5 frozen NameRTS units hold ~95 GiB;
+  memguard's deadlock rule requeues them one by one (never nriso-first), loadguard's hold keeps new NameRTS back.
