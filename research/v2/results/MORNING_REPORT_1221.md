@@ -90,3 +90,18 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - Overhead: +31-33% against the 25% limit. About 20% looks reachable on sphinx with three changes that keep the
   record the same.
 - Case 3 (sympy) hit the OOM limit at 2G during the normal recorder's run. Running it needs a higher limit.
+
+## 10. Cloud priority, environment copies, sympy NameRTS, ordering (04:05Z)
+
+- Audit and ordering before NameRTS (user ~03:40Z): cloud/loadguard.sh holds new NameRTS jobs while an audit job
+  waits, pauses (freezes, nothing killed) the youngest NameRTS unit, then the youngest audit unit, while CPU demand
+  stays over 16, and resumes audit units first. slot.sh gates on CPU demand (tasks running or ready), not the load
+  average, which also counts disk waits. At 04:00Z all six NameRTS units were paused and the audit units alone made a
+  demand of ~32 (each declares 1 CPU and uses about 3).
+- Environment copies: second work root on the cloud, test ids equal on one pair per repository (TOOL_ADJUSTMENTS.md).
+- Sympy NameRTS: B1 sympy blocked by memory (~195 GB per pair, 125 GiB machine). B1b sympy, then B3 sympy, first
+  among NameRTS jobs once no audit job waits and 80 GiB is free; ~1.5 h per instance (72-min init measured once):
+  B1b ~1.5-2 days, B3 sympy several days.
+- Estimates: audit Part B and 9f-1: all but B3 sympy ~07:00Z, complete ~10:00-11:00Z. Ordering D table: B1 now, all
+  but B3 sympy ~07:30Z, complete with the audit. NameRTS without sympy: ~20:00Z 12-21 to ~02:00Z 12-22.
+- Ordering smoke (5 B1 cases, pvlib) sent; O2 from the trace and the stored maps for B1 (95 of 100 cases).
