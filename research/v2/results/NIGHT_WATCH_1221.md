@@ -1048,3 +1048,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
 - Pinned: sqlalchemy ranks 15-17 base 1,665-1,740 s; xarray ranks 19-20 717-719 s.
 - Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 14:20Z (breaking rates so far), 23 Dec 22:15Z (200 each); PC 22 Dec 07:10Z, 07:20Z, 24 Dec 06:45Z.
+
+## 22:47Z — night watch
+
+- Cloud: 9 B1c runs (6 sqlalchemy, 2 xarray, 1 seaborn), 4 replay units, 0 failed units; 13 of 16 cores busy, 112 GiB available, 260 GB of disk.
+- B1c starts paused by the declared timeout rule (B1C_PREREG.md, 21 December): sqlglot rank 25 timed out at 3,600 s in S at 22:36Z; its
+  second run waits until 3 or fewer plain runs are in flight, then runs with at most 4. The long sqlalchemy runs in flight (about 1.5 h a
+  pair) set when that is: cores stand partly empty meanwhile. Not changed: the user's rule.
+- Round-2 replay: 12 of 43 units done (B1 dask, B1 sqlalchemy part, B1 xarray started). 499 rows; 498 identical, 1 differs:
+  B1 dask 279448836b98 (F): 17,156 tests selected against 1,737 stored (only extra tests, dask/array/_array_expr/...). Round 1 reproduced
+  this row exactly (cloud, 11:11Z). Being checked now: the same row with the round-2 source, warming off and on (~/wbcheck on the cloud,
+  outside the results).
+- PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
