@@ -6,8 +6,8 @@ Last updated: see the commit time. Details and the time of every decision: resul
 
 - Final tool so far: proviso-v2.6.1. No tool has run on B1c; no pair list is frozen yet.
 - Timing block: held by the user (18:27Z) until warm base round 2 is reviewed. The PC runs B1c (dask, sympy).
-- Warm base round 2: unit tests pass; pair check 17 of 18 passed (sqlalchemy left) (sqlglot and sphinx run again: tool folders of unequal path length, not the
-  warming); then the replay (42 units on four reserved cloud cores, B1 pylint on the PC). No tag.
+- Warm base round 2: unit tests pass; pair check finished, 18 of 18 (13 fully byte-identical, 5 up to entries v2.6.1 itself varies in) (sqlglot and sphinx run again: tool folders of unequal path length, not the
+  warming); the replay started 19:46Z (42 units on four reserved cloud cores, B1 pylint on the PC). No tag.
 - B1c cloud: up to 24 runs; every sqlalchemy and xarray run on its own core. Projected end 22 Dec 06:30Z (50 candidates each), 23 Dec 22:50Z (200 each).
 - NameRTS (7 jobs) waits until no B1c run and no replay unit waits.
 
