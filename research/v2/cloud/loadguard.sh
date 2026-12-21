@@ -61,7 +61,12 @@ while true; do
     elif [ $l1 -le 12 ] && [ $l5 -le 12 ] && ls $LP | grep -q '^cj-da-'; then
       first=$(ls -tr $LP | grep '^cj-da-' | head -1)
       systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first (audit first): load $l1/$l5"; last=$now
-    elif [ $w = 0 ] && [ $l1 -le 12 ] && [ $l5 -le 12 ]; then
+    # (2026-12-21 04:05Z, user: "never leave a slot empty while work is queued") also when audit jobs wait but memory,
+    # not CPU, holds them (MemAvailable under 15 GiB + an audit unit's 6): a paused unit keeps its memory, so resuming it
+    # takes none from them and uses the idle CPUs
+    elif { [ $w = 0 ] || [ $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) -lt 21 ] || \
+           [ $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) -lt $(( 21 + $(cat /tmp/cloudjobs/da-* 2>/dev/null | awk -v n=$(date +%s) '$3 && n - $3 < 600 {s += $2} END {print s + 0}') )) ]; } && \
+         [ $l1 -le 12 ] && [ $l5 -le 12 ]; then
       first=$(ls -tr $LP 2>/dev/null | head -1)
       if [ -n "$first" ]; then
         systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first: no audit job waits, load $l1/$l5"; last=$now
