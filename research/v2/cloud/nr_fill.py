@@ -35,9 +35,10 @@ def main():
         waits = sh("pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ nriso ' | awk '$3 ~ /slot.sh$/' | wc -l")
         used = int(sh("cat /tmp/cloudjobs/* 2>/dev/null | awk '{s += $1} END {print s + 0}'") or 0)
         mem = int(sh("awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo"))
-        replay = sh("pgrep -fc 'cloud/wr2_sched.py'") != "0" and "waiting" in (open(f"{H}/cloud-queue/wr2.state").read()
+        replay = "waiting" in (open(f"{H}/cloud-queue/wr2.state").read()
                                                                              if os.path.exists(f"{H}/cloud-queue/wr2.state") else "")
-        if waits == "0" and used + 3 <= 16 and mem >= 41 and not replay:
+        b1c_waits = not (os.path.exists(f"{H}/cloud-queue/b1c.state") and open(f"{H}/cloud-queue/b1c.state").read().startswith("0 "))
+        if waits == "0" and not b1c_waits and used + 3 <= 16 and mem >= 41 and not replay:
             b, n, only = todo[0]
             log(f"start {b} {n} chunks {only or 'all'}: {used} CPUs declared, {mem} GiB available")
             subprocess.run(["tmux", "new-session", "-d", "-s", f"nriso-{b}-{n}", "NRISO_PAR=2 " +
