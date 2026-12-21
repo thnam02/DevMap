@@ -10,6 +10,8 @@ log() { echo "$(date -u +%FT%TZ) b1c_pull: $*" >> $L; }
 exec 9>/tmp/b1c_pull.lock; flock -n 9 || exit 0
 log start
 while true; do
+  # a timing block (a trackf-* unit) on the PC: no transfer, no commit until it ends
+  while systemctl --user list-units 'trackf-*' --state=active --no-legend | grep -q .; do sleep 30; done
   T=$(mktemp -d); n=0; bad=0
   if ssh -o BatchMode=yes -o ConnectTimeout=20 cloud "cd $CR && ls b1c/progress-cloud.json cloud/jobs/b1c-*.json cloud/jobs/wb-*.json cloud/warm_base/*/results/*.jsonl $(for p in $P; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl "; done) 2>/dev/null | xargs sha256sum" > $T/cl 2>/dev/null; [ -s $T/cl ]; then
     while read -r h f; do
