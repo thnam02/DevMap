@@ -819,3 +819,19 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
     row from its earlier attempt; that is pylint-4175 (54 / 63), whose latest result agrees.
   - B1b pylint, 19 rows: identical after normalising the tree's folder name (same missing cause). All 20 are being
     replayed from the original path on the PC for a direct comparison (unit warm-pylint20).
+
+## 17:10Z — cloud back as c2d-standard-32; settings tests; queue restarted
+
+- Alias updated (user's address); host key equal to the saved one. 32 CPUs, 16 cores (AMD EPYC 7B13), 125 GiB, disk 484 GB
+  with 262 GB free; the 13 environments equal the baseline taken before the stop; queue folders intact; offline
+  namespaces checked again (netns_probe ok); siblings are CPU n and n + 16.
+- One test run each, through the scheduler's own launch path: xarray r0 and r1 started by separate processes got CPUs 0
+  and 1; sqlglot r0's pytest has MALLOC_ARENA_MAX=96; seaborn, sqlglot and datasette runs see 12 CPUs; datasette r0's
+  TMPDIR is tmpfs. sqlglot r0 (base 68 s) and datasette r0 (base 78 s; 1,726 s on the disk) finished, exit 0. These runs
+  count (the settings were right); the xarray and seaborn ones went on under the scheduler.
+- Restarted 17:05-17:06Z: guards, wbcloud (B3 sympy 10 left, B1b xarray's job record), b1c3 (16 busy cores with the
+  replays). slot.sh's and loadguard's limit was already 16 running tasks, which is the new core budget: not changed.
+  NameRTS stays held. The runs' stored outputs from the old machine: moved to <project>/b1c-old-machine on both sides.
+- New PC loop b1cpull (lanes/b1c_pull.sh): every 20 min the cloud's B1c and replay rows, sha256, commit, push.
+- B1b pylint's 20 rows replayed from the original path (PC): 20 of 20 identical to the stored selections. They replace the
+  cloud's 20 in the warm-base report (both kept).
