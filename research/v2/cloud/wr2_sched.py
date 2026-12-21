@@ -104,6 +104,8 @@ def main():
             log("REPORT replay units finished;", "all exit 0" if not bad else f"FAILED {bad}")
             break
         room = CORES - b - CPUS * len(active)
+        # for cloud/nr_fill.py: NameRTS is handed over only when no replay unit is left to start
+        open(f"{H}/cloud-queue/wr2.state", "w").write(f"{len(left)} units {'waiting' if left else 'left'}\n")
         calm = calm + 1 if room >= CPUS else 0
         if calm >= 2:
             if frozen:
