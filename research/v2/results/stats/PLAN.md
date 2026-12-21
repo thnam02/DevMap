@@ -827,6 +827,17 @@ rows still needs the project's full equivalence check. On the cloud all 16 CPUs 
 rest, 15 GiB of memory kept free). The PC keeps timing blocks, pulling, verifying and pushing, and the side-slice
 shared-state experiment.
 
+#### 10e. No verdict for the variants (user, 2026-12-21, recorded after the results)
+
+No stop rule for the main, strict and line-level variants was fixed before their results (sections 10 to 10d fix the
+definitions, the reports and the 1% reproduction stop only). They therefore stay exploratory, without a pass or a fail.
+Neither the v2.6 fix round's ship rule nor the design audit's new bar is applied to them. Reasons (user): none of the
+three is built; main saves 0 to 0.3 points of mean test-time share against v2.6.0 default; strict and line-level drop
+6 and 17 failing tests that v2.6.0 default selects. The reports give the numbers only (PRECISE_READERS.md,
+LINE_LEVEL_ESTIMATE.md, and the comparison against v2.6.0 default in the night-watch log of 2026-12-21). Rows left out:
+9 of 1,885 (0.48%), counting the B3 sphinx-doc__sphinx-11503 row whose cloud trace did not reproduce (kept aside; it
+was complete under v2.6.0 default, so B3 reads 297 of 321 traced instead of 298 of 322).
+
 ## 11. Baseline: pytest-impacted (static import graph) (user, 2026-12-20; recorded before any selection runs)
 
 pytest-impacted is a third-party pytest plugin on PyPI that selects tests from the static import graph (git diff ->
