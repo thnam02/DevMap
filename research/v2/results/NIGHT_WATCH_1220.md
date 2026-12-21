@@ -68,3 +68,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-21T01:48Z datasette suite re-recorded (quiet block); see recordings.jsonl
 - 2026-12-21T02:39Z statedeps smoke: case sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b exit 1
 - 2026-12-21T02:39Z statedeps smoke finished (results/statedeps/rows.jsonl)
+- 2026-12-21T02:43Z statedeps variants exit 0
