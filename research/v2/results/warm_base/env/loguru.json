@@ -1,0 +1,147 @@
+{
+ "project": "loguru",
+ "pair": "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+ "src": "/home/thnam/proviso-warm/src",
+ "commit": "534ba2341b7aa9121c016873616fe9357a64e929",
+ "processes": {
+  "recording collect": 1,
+  "recording forkrec": 1,
+  "recording snapshot": 11,
+  "recording version": 1,
+  "selection snapshot": 2,
+  "selection version": 2
+ },
+ "interpreters": {
+  "recording": [
+   "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin/python"
+  ],
+  "selection": [
+   "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin/python"
+  ]
+ },
+ "harness_env_changed_between_steps": [],
+ "snapshot_env": {
+  "DC_CLOCK_SHIFT": {
+   "recording": [
+    "34585997"
+   ],
+   "selection": null
+  },
+  "DC_DUNDERS": {
+   "recording": [
+    "1"
+   ],
+   "selection": [
+    "1"
+   ]
+  },
+  "DC_HEAP_PAD": {
+   "recording": [
+    "0",
+    "20011",
+    "30011",
+    "5003",
+    "7919"
+   ],
+   "selection": [
+    "0"
+   ]
+  },
+  "DC_IMPORT_ONLY": {
+   "recording": [
+    "0"
+   ],
+   "selection": [
+    "0",
+    "1"
+   ]
+  },
+  "DC_VALUE_BUDGET": {
+   "recording": [
+    "200000"
+   ],
+   "selection": [
+    "200000"
+   ]
+  },
+  "HOME": {
+   "recording": [
+    "/home/thnam"
+   ],
+   "selection": [
+    "/home/thnam"
+   ]
+  },
+  "PATH": {
+   "recording": [
+    "/home/thnam/.local/bin:/usr/local/bin:/usr/bin:/bin"
+   ],
+   "selection": [
+    "/home/thnam/.local/bin:/usr/local/bin:/usr/bin:/bin"
+   ]
+  },
+  "PYTHONDONTWRITEBYTECODE": {
+   "recording": [
+    "1"
+   ],
+   "selection": [
+    "1"
+   ]
+  },
+  "PYTHONHASHSEED": {
+   "recording": [
+    "0",
+    "29",
+    "38",
+    "56",
+    "62"
+   ],
+   "selection": [
+    "0"
+   ]
+  },
+  "PYTHONPATH": {
+   "recording": [
+    "/tmp/dc-b3-bhgj2x1_",
+    "/tmp/dc-base-0nl289iq",
+    "/tmp/dc-base-location-two-pfuy1_gz",
+    "/tmp/dc-git-3j8resea"
+   ],
+   "selection": [
+    "/home/thnam/proviso-work/v2/loguru/trees/envcmp",
+    "/tmp/dc-base-cv2tgir9"
+   ]
+  }
+ },
+ "snapshot_names_only_in_one_step": [
+  "DC_CLOCK_SHIFT"
+ ],
+ "test_run_env": {
+  "PATH": "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin:/home/thnam/.local/bin:/usr/local/bin:/usr/bin:/bin",
+  "HOME": "/home/thnam",
+  "PROVISO_PY": "/home/thnam/proviso-work/v2/nrbench-venvs/loguru/bin/python",
+  "PYTHONPATH": "/home/thnam/proviso-warm/src:/home/thnam/proviso-work/v2/loguru/trees/envcmp:/home/thnam/proviso-dev/src:/home/thnam/proviso-dev/research/v2/plug",
+  "PYTHONPYCACHEPREFIX": "/tmp/dc-pyc-5zla5lq2"
+ },
+ "harness_names": [
+  "DBUS_SESSION_BUS_ADDRESS",
+  "ENVCMP_SRC",
+  "GSM_SKIP_SSH_AGENT_WORKAROUND",
+  "HOME",
+  "INVOCATION_ID",
+  "LANG",
+  "LOGNAME",
+  "MANAGERPID",
+  "MEMORY_PRESSURE_WATCH",
+  "MEMORY_PRESSURE_WRITE",
+  "PATH",
+  "PROVISO_TEST_TIMEOUT",
+  "QT_ACCESSIBILITY",
+  "SHELL",
+  "SSH_AUTH_SOCK",
+  "SYSTEMD_EXEC_PID",
+  "USER",
+  "XDG_DATA_DIRS",
+  "XDG_RUNTIME_DIR"
+ ]
+}
