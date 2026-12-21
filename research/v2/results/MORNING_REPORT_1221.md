@@ -132,3 +132,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   11:20Z (10 units, waiting for NameRTS's memory to be released). Warm-base: PC replays done (1,168 rows, all
   identical); cloud replays running. C: 22 GB free; the PC's heavy writer (the replay lane) moved to the cloud.
 - 11:50Z: B1c 5 of 10 cloud units running (memory held by frozen NameRTS); no row yet. Warm-base: B1b pylint and flask replays done on the cloud.
+- 12:15Z: NameRTS stopped for B1c (user); B1c 8 of 10 running, CPU-bound; sympy B1c held (suite limit question to the user); no finished B1c pair yet besides 2 sympy timeouts.
