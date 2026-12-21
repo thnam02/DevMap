@@ -1,11 +1,11 @@
 #!/bin/bash
 # lanes/b1c_pull.sh (PC, user 2026-12-21): every 20 minutes the cloud's B1c plain-run rows, warm-base replay rows and
 # their job records come to the PC by rsync, are verified by sha256, committed one file each and pushed; the runs'
-# stored outputs (not in git) are copied beside. Only the nine cloud projects' files: never the PC's own.
+# stored outputs (not in git) are copied beside. Only the cloud projects' (sqlalchemy too from 2026-12-21) files: never the PC's own.
 # Nothing is deleted on either side. Log: ~/proviso-logs/b1c_pull.log
 D=$HOME/proviso-dev; R=$D/research/v2/results; W=$HOME/proviso-work/v2; L=$HOME/proviso-logs/b1c_pull.log
 G="git -c user.name=thnam02 -c user.email=tranhainam187@gmail.com"; CR=proviso-dev/research/v2/results
-P="datasette loguru pvlib pygments pylint seaborn sqlglot xarray sphinx"
+P="datasette loguru pvlib pygments pylint seaborn sqlglot xarray sphinx sqlalchemy"
 log() { echo "$(date -u +%FT%TZ) b1c_pull: $*" >> $L; }
 exec 9>/tmp/b1c_pull.lock; flock -n 9 || exit 0
 log start
