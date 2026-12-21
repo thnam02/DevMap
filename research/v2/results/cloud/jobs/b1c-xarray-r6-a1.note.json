@@ -1,0 +1,4 @@
+{
+ "record": "b1c-xarray-r6-a1.json",
+ "note": "stopped: the cloud machine's type changes (n2d, 8 cores -> c2d-standard-32; user, 2026-12-21); runs again. The record's 'memguard (deadlock rule)' wording is cjob.sh's fixed text."
+}
