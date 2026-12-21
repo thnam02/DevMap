@@ -637,3 +637,20 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   filling 8: the second runs would have waited indefinitely. To be fixed (stop new runs while one is due) before
   restart.
 - PC: idle; loops present; monitors re-armed; C: 22 GB free.
+
+## 13:05Z — user: B1c on both machines, one machine per project
+
+- B1C_PREREG.md ea9e37b5 (amendment "Machine", verbatim, with its details; pushed before the restart).
+- b1c.py e4a14ac3 (one machine per project; PC: B1's limits, a timeout final as in B1; rows on the other machine
+  superseded; xarray pinned to one CPU; outputs gzipped after each row, tree removed), cloud/b1c_sched.py b12cf80f +
+  room fix (8 busy cores with the replays, measured from their cgroups; no B1c start while a replay waits; a timeout's
+  second run: no new run until 3 or fewer are in flight, then it starts, at most 4 while it runs), lanes/b1c_pc.py
+  60749810 (6 at once = the PC's physical cores; timing block: start nothing, freeze runs, a paused run that times out
+  is superseded and rerun; C: under 14 GB: hold and alert).
+- Superseded (kept, reason in superseded.jsonl): sympy ranks 0-2, dask 0-2 and 4, sqlalchemy 0-2 (timeouts, cloud;
+  10) and xarray rank 0 (crash, cloud): reason load / project moved. The user's count was 12 timeouts; the rows show 10
+  timeouts and 1 crash at 13:00Z. Cloud runs of the moved projects still in flight (started before) finish; their rows
+  are superseded the same way and copied to the PC.
+- PC: tmux b1cpc, started 12:59Z: sqlalchemy r0-r1, dask r0-r1, sympy r0-r1 (6). Cloud: tmux b1c3 (12:58Z), the nine
+  projects; no new run yet: the replays use the cores (replays first). NameRTS held on the cloud (rules unchanged).
+- Projection: from the first 10 finished candidates on each machine (watch running).
