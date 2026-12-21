@@ -134,15 +134,35 @@ arguments, sympy's `-p noslow` and cache clearing, the 3,600 s suite limit). On 
 package set (hash checked against B1's before the first plain run). Any change, including an environment rebuilt on
 the cloud, is listed below before the first plain run of that project.
 
-Changes: none yet.
+Changes and cloud settings (listed 2026-12-21, before the first plain run):
+- pygments, sqlglot: B1 ran them with the shared environment's 86 packages (hash 7c1d39129f10abf7); httpx and httpcore
+  were added to that environment on 2026-11-28 for datasette (hash 83a6ccb73a54c1cd). B1c runs them in a copy without
+  those two (`venv-b1c-86`, a copy of the cloud's copy of the shared environment on the PC's Python build): hash
+  7c1d39129f10abf7, B1's. The shared environment itself is not changed.
+- datasette: the cloud's copy of the shared environment with the PC's Python build (`venv-pcpy-datasette`, as the cloud's
+  B1 checks use it): hash 83a6ccb73a54c1cd, B1's.
+- The other 9: their `nrbench-venvs/<project>` on the cloud; hashes equal to B1's (checked 2026-12-21).
+- dask and sqlglot carry the cloud's unit settings that make them see the PC's 12 CPUs and memory (CPUQuota 12 CPUs,
+  MemoryMax = the PC's, MALLOC_ARENA_MAX=96; dask also CPUAffinity 0-11), as their cloud B1 checks.
+- Suite limit 1,800 s, sqlalchemy 3,600 s (B1's). Plain runs are single-process pytest, as B1.
+- sympy: every candidate the rule yields is a merge commit (sympy merges pull requests on its first-parent line), so each
+  sympy pair is a whole pull request; the rule is applied unchanged.
 
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
 
-**Harness.** `research/v2` at eval-pc 5f2bd260026c975266fcafa331d388051570311f (this file is the next commit). The
-B1c driver, B1's `b1.py` with the walk start, the two parts and the output folder `results/b1c/` as its only changes,
-is committed before the pair list; its commit is added here before step 2's first run.
+**Harness.** `research/v2` at eval-pc 5f2bd260026c975266fcafa331d388051570311f when this file was first committed
+(4f16d9fe). The B1c driver: `research/v2/b1c.py` at d7b9068e8da5d3dd2fdab4116f1a8928ccade285. It imports B1's code
+unchanged (`b1.py` and `pipeline.py`, the same files on the cloud) for the walk (`candidates()`), the tree, the plain
+suite run and its "builds" test, scenarios S and F, and the 3 + 3 confirmation re-runs; its only additions are the walk
+start, the two parts, the exclusion of B1's commits, and the output folder `results/b1c/`. Without the coverage map
+(no tool runs in step 2), "new in S" means absent from the plain run at P. The cloud scheduler:
+`research/v2/cloud/b1c_sched.py` at cb9ecff4 (up to 10 pairs at once, each in its own tree; the cores of all 12
+projects first, an extension pair only when no core pair waits; a pair whose run ends in a harness error is run once
+more, then reported). Pairs run in parallel, so a candidate past a project's stop point may have run: it is listed as
+such and is not in the set. Candidate lists (400 per project, walk order): `results/b1c/<project>/candidates.json`,
+committed before the first run.
 
 **Order of work.** 1 this file; 2 the pair walk with plain runs (core, then extension), the list with hashes committed
 per project, and per project the eligible pairs and the replaced ones with reasons; 3 the estimate from the first two
