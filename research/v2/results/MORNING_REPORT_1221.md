@@ -2,6 +2,11 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
+## 0. Now (17:55Z, 21 December)
+
+Final tool: `proviso-v2.6.1`. B1c plain runs: sqlalchemy now on the cloud; the PC keeps sympy and dask and pauses for the
+quiet timing block of ValueRTS's recording and first selection (results/warm_base/TIMING.md when done). No tool has run.
+
 ## 1. Stop items waiting for you
 
 None. Your 01:40Z decisions are carried out (night-watch log, "User decisions 2026-12-21"): mc-b1b-251 stopped and the
