@@ -111,9 +111,32 @@ def do_list(name):
     print(name, len(got), "candidates")
 
 
+# (fix, 2026-12-21) B1's harness installs, for each pylint commit, the astroid version the commit pins for its own
+# tests (nrbench.sync_pinned_test_deps), in the project's environment. After one pair the environment's astroid is
+# that commit's pin, and B1's hash no longer matches although nothing else changed. The check now compares the
+# environment with the synced package set back to B1's version (B1's environment had astroid 4.0.0a0); every other
+# distribution must still match B1's hash exactly. The astroid version found is recorded in the row.
+SYNCED_AT_B1 = {"pylint": {"astroid": "4.0.0a0"}}
+
+
 def fingerprint_ok(name):
     fp = B.fingerprint()
-    return fp, fp.get("hash") == ENV_HASH[name]
+    if fp.get("hash") == ENV_HASH[name] or name not in SYNCED_AT_B1:
+        return fp, fp.get("hash") == ENV_HASH[name]
+    import hashlib
+    r = subprocess.run([PL.PY, "-c", "import sys,importlib.metadata as m;print(sys.version.split()[0]);"
+                        "print('\\n'.join(sorted(f'{d.metadata[\"Name\"]}=={d.version}' for d in m.distributions()"
+                        " if d.metadata['Name'])))"], capture_output=True, text=True)
+    lines, found = [], {}
+    for line in r.stdout.splitlines():
+        n = line.split("==")[0]
+        if n in SYNCED_AT_B1[name]:
+            found[n] = line.split("==", 1)[1]
+            line = f"{n}=={SYNCED_AT_B1[name][n]}"
+        lines.append(line)
+    h = hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()[:16]
+    fp = dict(fp, synced_now=found, hash_with_b1_synced=h)
+    return fp, h == ENV_HASH[name]
 
 
 def plain_scenario(tree, p, c, which, base_fail, base, d):
