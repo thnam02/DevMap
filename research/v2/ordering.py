@@ -140,7 +140,9 @@ def changed_funcs_b1(c):
     repo = os.path.join(W, c["project"], "src")
     parent, commit = row.get("parent"), row["id"]
     hit = set()
-    for f in row[c["sc"]].get("changed") or []:
+    names = subprocess.run(["git", "-C", repo, "diff", "--name-only", parent, commit], capture_output=True,
+                           text=True).stdout.split()
+    for f in names:
         if not f.endswith(".py"):
             continue
         old, new = _git_show(repo, parent, f), _git_show(repo, commit, f)
