@@ -58,6 +58,8 @@ while true; do
       [ $nn = 0 ] && case "$why" in load*) pat=cj-da- ;; esac
       for d in $C/$pat*.service; do [ -d $d ] || continue; u=$(basename $d .service)
         [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] || continue
+        # (06:45Z) never the NameRTS job listed first (user: sympy "must not wait at the back"; paused 06:40Z as youngest)
+        [ -s $Q/nriso-first ] && [ "$u" = "cj-$(cat $Q/nriso-first)-c0" ] && continue
         t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $yt ] && { yt=$t; young=$u; }
       done
       if [ -n "$young" ]; then
