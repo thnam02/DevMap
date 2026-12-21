@@ -247,3 +247,4 @@ results/MORNING_REPORT_1221.md.
   over 200 MB was written in the last 20 h except the WSL virtual disk (ext4.vhdx 319.9 GiB, not sparse, holding 262
   GiB of files: about 58 GiB inside it is free and only a compaction returns it) and the Claude app's VM disk (7.0 GB,
   unchanged). Not explained by the night's jobs; see the morning report.
+- 02:14Z Cloud: load 15 (all CPUs busy), 85 GiB free, disk 35 GB (250 GiB disk, enlargement not yet visible). NameRTS records coming in for B1b seaborn and sphinx, B3 xarray and sphinx; B1 xarray c0 on its first pair, c1 waits for CPU room; B3 seaborn waits for the seaborn environment lock; dask check running. PC: shared-state case 3 (sympy) running; C: 30 GB free.
