@@ -127,3 +127,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 06:50Z: held-out O2 rows complete (600); B1 dask NameRTS chunks 1 and 3 OOM-killed, each retried once; B3 sympy audit 84/123.
 - 07:45Z: cost audit complete for Part B, 9f-1, 9f-3: no candidate passes. B1 dask NameRTS chunk 3 OOM-killed twice: failed, kept aside. ORDERING (all) running.
 - 08:15Z: cloud NameRTS memory-bound (all 8 units frozen, 111 GiB held); dask chunk 1 stopped by the deadlock rule and requeued; ordering (all) still running.
+- 08:45Z: ORDERING.md done and sent (primary: B1b and B3 significant after Holm, B1 and held-out not). Cloud memory recovered; NameRTS running.
