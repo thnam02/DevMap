@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b3-sympy__sympy-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T20:29:55Z",
+ "end": "2026-12-21T21:43:13Z",
+ "hours": 1.22,
+ "peak_gib": 3.46,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b3-sympy__sympy-c0 WB_TREE=wr2-b3-sympy__sympy-c0 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b3-sympy__sympy-c0 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-20741::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022,sympy__sympy-20801::verified/20241120_artemis_agent,sympy__sympy-20801::verified/20250520_openhands_devstral_small,sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B,sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B,sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507,sympy__sympy-21055::lite/20240725_opendevin_codeact_v1.8_claude35sonnet,sympy__sympy-21101::test/20240728_sweagent_gpt4o,sympy__sympy-21101::test/20240820_honeycomb,sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022,sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev,sympy__sympy-21101::test/20250227_sweagent-claude-3-7-20250219,sympy__sympy-21171::lite/20240829_Isoform,sympy__sympy-21171::lite/20241111_codeshelltester_gpt4o,sympy__sympy-21271::test/20240820_honeycomb,sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219,sympy__sympy-21286::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-21286::test/20240820_honeycomb,sympy__sympy-21286::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev,sympy__sympy-21313::test/20240820_honeycomb,sympy__sympy-21370::test/20240728_sweagent_gpt4o,sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-21379::lite/20240806_SuperCoder2.0 /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
