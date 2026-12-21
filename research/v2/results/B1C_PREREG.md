@@ -184,6 +184,18 @@ Details of this amendment (user's instructions of the same message):
   sqlalchemy, dask and sympy written on the cloud are superseded the same way (the project runs on the PC).
 - Rows that this amendment's machines write carry `machine` ("pc" or "cloud").
 
+**B1's settings for the project (harness fault corrected, 21 December 2026 ~16:45Z; not a change of design; before any
+tool has run on any B1c pair):** datasette's plain runs on the cloud used a temporary folder on the disk, not tmpfs as
+in every B1 run (`TMPDIR=/dev/shm/proviso-tmp-datasette`); its base suite took 14.5 times B1's. B1's setting now applies
+to datasette's plain runs and to every tool alike. Its 2 rows so far are kept, marked superseded, and those candidates
+run again. The same comparison for all nine cloud projects, with the other corrections (xarray: two runs shared one
+CPU; sqlglot: malloc arena count not passed on, no run started; 12 visible CPUs as on the PC), is in
+`results/b1c/SETTINGS_AUDIT.md`.
+
+**Cloud machine type (user, 21 December 2026 ~16:35Z):** the cloud machine changes from 8 physical cores (AMD EPYC 7B12)
+to c2d-standard-32 (16 physical cores); replays plus B1c runs together then use at most 16 busy cores. Rows from then on
+carry the CPU model (`settings.cpu_model`); rows without it were run on the 8-core machine.
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
