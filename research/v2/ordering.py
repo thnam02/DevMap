@@ -207,6 +207,10 @@ def o2_from_trace(c, cov=None):
     reasons = (side or {}).get("reasons") or {}
     if c["bench"] not in ("B1", "held-out"):
         return None   # B1b/B3: O2 comes from the audit's side files (section 9 pass)
+    if tr.get("full"):
+        # a full-suite fallback: every test is selected by the fallback, none by a changed function or key, so all
+        # score 0 (PLAN 13) and O2 orders by the ties: shortest first
+        return {"counts": {}, "changed": None, "changed_trace": tr.get("changed_functions"), "keys": 0, "full": True}
     if cov is None:
         cov = jl(map_path(c))
     if not cov:
