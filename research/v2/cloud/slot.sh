@@ -44,6 +44,13 @@ while true; do
     # prio.hold (disk.hold.by = prio): the mirror holds the waiters started before the prio rule, not the job listed first
     [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && \
       ! { [ "$(cat /home/thnam/cloud-queue/disk.hold.by 2>/dev/null)" = prio ] && grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null; } && room=0
+    # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end (cloud/b1c_sched.py running): NameRTS gets only what is left
+    # after the B1c runs and the warm-base replays: it starts only when none of them waits for a slot, and only with
+    # 25 GiB kept free (MemAvailable less young reserves >= 25 + its reserve)
+    if [ "$kind" = nriso ] && pgrep -f 'cloud/b1c_sched.py' > /dev/null; then
+      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
+      [ $(( m - young )) -ge $(( 25 + res )) ] || room=0
+    fi
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
