@@ -135,3 +135,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 12:15Z: NameRTS stopped for B1c (user); B1c 8 of 10 running, CPU-bound; sympy B1c held (suite limit question to the user); no finished B1c pair yet besides 2 sympy timeouts.
 - 12:50Z: B1c new starts stopped (projection over 3 days: cloud at least 2.1x slower per run as loaded; warm-base replays use 11 of 16 CPUs); 8 runs in flight continue; user asked.
 - 13:05Z: B1c split (user): sqlalchemy, dask, sympy on the PC (6 at once), the nine others on the cloud (after the replays, 8 busy cores); earlier timeout/crash rows superseded.
+- 13:20Z: NameRTS restarted through a gap in the cloud hold (3 jobs, 13:01-13:14Z); gap closed, stopped and requeued. B1c: PC 6 runs; cloud waiting for the replays.
