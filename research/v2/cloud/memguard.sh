@@ -46,19 +46,23 @@ while true; do
     elif [ $x -lt $sm ]; then sm=$x; small=$u; fi
   done
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge 16 ]; then
+  # (night watch 2026-12-21 09:30Z; user: audit before NameRTS) while an audit or order job waits in slot.sh, the line
+  # for thawing a NameRTS job alone and for the deadlock stop is 15 GiB + the smallest waiting job's reserve, not 16
+  aw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | awk '$3 ~ /cloud\/slot\.sh$/ {print $4}' | sort -n | head -1)
+  line=16; [ -n "$aw" ] && [ $(( 15 + aw )) -gt 16 ] && line=$(( 15 + aw ))
+  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge $line ]; then
     systemctl --user thaw $small.service; unset since[$small]; log "all NameRTS jobs frozen, MemAvailable ${m} GiB: $small (${sm} GiB) thawed alone"
   fi
   # (user, 2026-12-21) deadlock: every NameRTS job frozen and none can be thawed (under 16 GiB free) for 10 minutes:
   # the youngest frozen job is stopped and requeued (~/cloud-queue/requeue/KEY: cloud/nriso_cloud.sh runs it again; its
   # unfinished pair reruns), instead of leaving all of them frozen
-  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -lt 16 ]; then
+  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -lt $line ]; then
     [ -n "$dl" ] || dl=$(date +%s)
     if [ $(( $(date +%s) - dl )) -ge 600 ]; then
       # (night watch 2026-12-21 09:25Z) the youngest frozen job WHOSE MEMORY reaches the 16 GiB line when released;
       # the sympy job listed first (~/cloud-queue/nriso-first) is passed over while another can go; if none is large
       # enough, the youngest as before. (09:15Z: the youngest held 1 GiB at 4 GiB free: stopping it freed nothing.)
-      need=$(( 16 - m )); first=cj-$(cat /home/thnam/cloud-queue/nriso-first 2>/dev/null)-c0
+      need=$(( line - m )); first=cj-$(cat /home/thnam/cloud-queue/nriso-first 2>/dev/null)-c0
       young=; yt=0; any=; at=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service); [ -e /home/thnam/cloud-queue/loadpause/$u ] && continue
         [ "$(systemctl --user show -p FreezerState --value $u.service)" = frozen ] || continue
@@ -72,7 +76,7 @@ while true; do
         mkdir -p /home/thnam/cloud-queue/requeue; touch /home/thnam/cloud-queue/requeue/${young#cj-}
         mkdir -p /home/thnam/cloud-queue/stopped; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${young#cj-}   # cjob.sh records it
         systemctl --user thaw $young.service; systemctl --user stop $young.service; unset since[$young]
-        log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB for 10 min: $young (youngest) stopped and requeued"
+        log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB (line ${line}) for 10 min: $young stopped and requeued"
       fi
       dl=
     fi
