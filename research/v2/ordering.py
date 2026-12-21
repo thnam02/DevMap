@@ -129,37 +129,68 @@ def _git_show(repo, commit, path):
     return p.stdout if p.returncode == 0 else None
 
 
-def changed_funcs_b1(c):
-    """(path, first line at the parent) of the functions the change edits, from the project's clone: the tag's own
-    by-name comparison (impact._changed_by_name) plus every base function whose lines the diff touches (its
-    line-based mapping). The tool's code is read, not changed."""
+def map_path(c):
+    """Track E's map for a B1 row (v26_rerun.py: abl251.map_of; held-out: the pair's own map)."""
+    d = os.path.join(W, c["project"], "b1", c["row"]["id"][:12])
+    if c["bench"] == "held-out" or c["project"] in ("sphinx", "xarray", "dask", "sqlalchemy"):
+        return os.path.join(d, "covmap.json")
+    if str(c["row"].get("record_s", "")).startswith("map from valuerts-v2.5"):
+        return os.path.join(d, "valuerts-v2.5", "covmap.json")
+    return os.path.join(d, "valuerts-v2.5.1", "covmap.json")
+
+
+def changed_funcs_b1(c, cov):
+    """The edited functions as the tag's _selection computes them (impact.py at proviso-v2.6.0, lines 1177-1250),
+    with the parent and the change read from the project's clone instead of a worktree: the -U0 diff of the package
+    files, each changed old line credited to the innermost function holding it, test-support files' functions as run by
+    the map's tests, plus the by-name comparison, less docstring-only and format-only edits. The tool's code is called,
+    not changed. Its count is checked against the trace row's changed_functions."""
     import subprocess
     sys.path.insert(0, os.path.expanduser("~/devmap-v26/src"))
     from dc_engine import impact as I
     row = c["row"]
     repo = os.path.join(W, c["project"], "src")
     parent, commit = row.get("parent"), row["id"]
-    hit = set()
-    names = subprocess.run(["git", "-C", repo, "diff", "--name-only", parent, commit], capture_output=True,
-                           text=True).stdout.split()
-    for f in names:
-        if not f.endswith(".py"):
+    names = subprocess.run(["git", "-C", repo, "diff", "--name-only", "--no-renames", parent, commit],
+                           capture_output=True, text=True).stdout.split()
+    pk = [f for f in names if f.endswith(".py") and not I._is_test_path(f)]
+    if not pk:
+        return set()
+    diff = subprocess.run(["git", "-C", repo, "diff", "-U0", parent, commit, "--", *pk], capture_output=True,
+                          text=True).stdout
+    funcs = set()
+    tests = I.tests_of(cov)
+    fxs = cov.get("__fixtures__") or {}
+    for f, lines in I._changed_old_lines(diff).items():
+        if I._is_test_path(f):
             continue
-        old, new = _git_show(repo, parent, f), _git_show(repo, commit, f)
-        if old is None:
-            continue
-        if new is not None:
-            hit |= I._changed_by_name(f, old, new)
-        d = subprocess.run(["git", "-C", repo, "diff", "-U0", parent, commit, "--", f], capture_output=True, text=True).stdout
-        lines = set()
-        for m in re.finditer(r"^@@ -(\d+)(?:,(\d+))? ", d, re.M):
-            a, n = int(m.group(1)), int(m.group(2) if m.group(2) is not None else 1)
-            lines |= set(range(a, a + n)) if n else {a, a + 1}
-        units, _ = I._units(f, old)
-        for name, start, end, is_func in units or []:
-            if is_func and any(start <= x <= end for x in lines):
-                hit.add((f, start))
-    return hit
+        src = _git_show(repo, parent, f) or ""
+        units, _ = I._units(f, src)
+        units = units or []
+        for ln in lines:
+            inner = [u for u in units if u[1] <= ln <= u[2]]
+            best = min(inner, key=lambda u: u[2] - u[1]) if inner else None
+            if best is not None and best[3]:
+                funcs.add((f, best[1]))
+                continue
+            if I._is_test_support(f):
+                funcs |= {tuple(x) for v in tests.values() for x in v.get("funcs", []) if x[0] == f} | \
+                    {tuple(x) for r in fxs.values() for x in (r.get("funcs") or []) if x[0] == f}
+        cur = _git_show(repo, commit, f)
+        if cur is not None:
+            funcs |= I._changed_by_name(f, src, cur)
+    drop = set()
+    for f in {f for f, _ in funcs}:
+        old, new = I._func_code(_git_show(repo, parent, f) or ""), I._func_code(_git_show(repo, commit, f) or "")
+        by_start = {v[0]: (key, v) for key, v in old.items()}
+        n_old = collections.Counter(q for q, _ in old)
+        n_new = collections.Counter(q for q, _ in new)
+        for g, ln in funcs:
+            if g == f and ln in by_start:
+                key, (_, code, full) = by_start[ln]
+                if n_old[key[0]] == n_new[key[0]] and key in new and new[key][1] == code:
+                    drop.add((g, ln))
+    return {(p, int(l)) for p, l in funcs - drop}
 
 
 def o2_from_trace(c, cov=None):
@@ -174,12 +205,15 @@ def o2_from_trace(c, cov=None):
         return None
     side = jl(os.path.join(W, tr["side"])) if tr.get("side") else None
     reasons = (side or {}).get("reasons") or {}
+    if c["bench"] not in ("B1", "held-out"):
+        return None   # B1b/B3: O2 comes from the audit's side files (section 9 pass)
     if cov is None:
-        f = (c["row"][c["sc"]].get("selections") or {}).get("file")
-        cov = jl(os.path.join(os.path.dirname(os.path.join(W, f)), "covmap.json")) if f else None
+        cov = jl(map_path(c))
     if not cov:
         return None
-    ch = {(p, int(l)) for p, l in changed_funcs_b1(c)} if c["bench"] in ("B1", "held-out") else set()
+    ch = changed_funcs_b1(c, cov)
+    if len(ch) != tr.get("changed_functions"):
+        return None   # not the trace's set: no trace-based O2 (the audit's exact counts fill it)
     fxs = cov.get("__fixtures__") or {}
     nk = len(tr.get("keys") or [])
     out = {}
@@ -402,9 +436,31 @@ def report(rows):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("smoke", "all"):
+    if not a or a[0] not in ("smoke", "all", "checkfuncs"):
         sys.exit(__doc__)
     cs = cases()
+    if a[0] == "checkfuncs":
+        # the edited-function sets rebuilt from git against the trace's count, every traced B1 breaking case that
+        # reached the function step (not a full-suite fallback); a case whose count differs gets no trace-based O2
+        n = ok = 0
+        bad = []
+        for c in cs:
+            tr = trace_row(c) if c["bench"] == "B1" else None
+            if not tr or tr.get("full") or tr.get("error") or tr.get("reproduced") is False:
+                continue
+            cov = jl(map_path(c))
+            if not cov:
+                bad.append((c["project"], c["row"]["id"][:12], "no map")); n += 1; continue
+            k = len(changed_funcs_b1(c, cov))
+            n += 1
+            if k == tr.get("changed_functions"):
+                ok += 1
+            else:
+                bad.append((c["project"], c["row"]["id"][:12], k, tr.get("changed_functions")))
+        print(f"edited functions rebuilt: {ok} of {n} equal to the trace's count")
+        for b in bad:
+            print("  differs:", b)
+        return
     if a[0] == "smoke":
         # the first 5 B1 breaking cases (stats_ab's order) whose trace row is reproduced and not a full-suite fallback,
         # so that O2 has scores to order by
