@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b1-sympy-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T19:47:21Z",
+ "end": "2026-12-21T20:32:08Z",
+ "hours": 0.75,
+ "peak_gib": 4.4,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b1-sympy-c1 WB_TREE=wr2-b1-sympy-c1 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b1-sympy-c1 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=5aed8933df46,a72317f519ff,c9ae67e4219e,51eae550327c,d9f3ccf17f38,4a092029634b,d5d4d8e4ddf2,ec45be7510a4,44a481f368ef,bc241b0cfb6d,a96ca753d206,93dae60ec52b,4bbd566c7646 /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b1 sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
