@@ -344,7 +344,9 @@ def audit_redo(tree, cov, ctx, caches, rel):
         rec["entities"] = es
     rec.update({"raw": raw, "why_reason": why.get("reason"), "universe": len(U), "failing": sorted(ctx.truth),
                 "secs": None})
-    STASH.append({"att": att, "U": U, "plain": {t: plain.get(t) for t in U}})
+    ed = set(ctx.edited or ())
+    STASH.append({"att": att, "U": U, "plain": {t: plain.get(t) for t in U},
+                  "edited": {t for t in U if t.split("::", 1)[0] in ed}})
     rec["secs"] = round(time.time() - t0, 1)
     return {"v2.6.0": rec}, {"equal": True}
 
@@ -365,10 +367,12 @@ def gap(row, sc, rec, st):
     tot = sum(v or 0 for v in plain.values()) or 1.0
     have = set(U) if tm["testmon"] is None else set(tm["testmon"]) | set(tm.get("testmon_always_added") or [])
     sel = set(rec["raw"])
-    E = sorted(sel - have)
-    vs, ts = sum(plain.get(t) or 0 for t in sel) / tot, sum(plain.get(t) or 0 for t in have & set(U)) / tot
-    if vs <= ts:
-        return {"testmon_valid": True, "more": False}
+    # both entries are scored with the edited test files' tests added (b1.score): compare the scored shares, and leave
+    # those tests out of the extra set
+    E = sorted(sel - have - set(st.get("edited") or ()))
+    vs, ts = rec["default"].get("time_share"), tme.get("time_share")
+    if vs is None or ts is None or vs <= ts:
+        return {"testmon_valid": True, "more": False, "share_v26": vs, "share_testmon": ts}
     by_file = {}
     for t in U:
         by_file.setdefault(t.split("::", 1)[0], set()).add(t)
