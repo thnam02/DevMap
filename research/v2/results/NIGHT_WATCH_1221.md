@@ -969,3 +969,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - sphinx's first row (also from unequal paths) differed in 2 entries of the base snapshot in which v2.6.1 also differs from itself between
   three takes of its own; none differs only with the warmed file, and the selection was equal. Superseded and run again. A pair whose only
   differences are of this kind counts as finished for the gate and is named in the evidence, not called byte-identical.
+
+## 19:16Z — night watch
+
+- Cloud: 13 B1c runs (11 long), 2 pair-check units, 0 failed units, 0 error rows since 17:00Z; 15 of 16 cores busy; 111 GiB available; 261 GB of disk.
+- PC: 6 B1c runs, pair check on boto3; 0 failed units; C: 24 GB free; no timing block.
+- Suite times with pinning (since 18:56Z): xarray's five latest base suites 801-873 s, all started before it; none after. sqlalchemy: no base suite yet; the first
+  suite to end after it (a69c5c40, scenario F, 18 of its 29 minutes pinned) took about 1,734 s against 1,720 s for the same pair's S before.
+- Replay: 0 of 43 units; it waits for the pair check (8 of 18 finished).
+- Projection: PC 22 Dec 07:20Z (50 each), 24 Dec 07:10Z (200 each). Cloud with 8 long places: 22 Dec 07:40Z (50 each), 23 Dec 22:20Z at the
+  breaking rates so far, 24 Dec 00:00Z (200 each). The long suites decide it. Changed: they take over cores once no short run waits.
