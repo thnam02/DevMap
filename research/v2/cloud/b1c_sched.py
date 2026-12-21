@@ -1,6 +1,9 @@
 """cloud/b1c_sched.py (user, 2026-12-21; results/B1C_PREREG.md): B1c's plain runs on the cloud. No tool runs.
 
-  up to MAXRUN (8: the machine's physical cores, user 2026-12-21) pair runs at once (waiting for a slot included), each
+  (user, 2026-12-21 ~13:00Z) the nine cloud projects only (sqlalchemy, dask, sympy run on the PC: lanes/b1c_pc.py);
+  replays plus B1c runs together use at most 8 busy cores (the replays' CPUs measured from their cgroups, each B1c
+  run counted as one), the replays first (no B1c run starts while a replay waits); xarray runs pinned to one CPU each;
+  up to MAXRUN (8) pair runs at once (waiting for a slot included), each
   its own cloud job (cloud/cjob.sh, unit cj-b1c-<project>-r<rank>-a<n>, kind "audit": cloud/slot.sh keeps 15 GiB free;
   NameRTS starts only after the B1c runs and the warm-base replays and memguard stops it at once for them), each pair
   in its own tree (b1c.py);
@@ -30,6 +33,8 @@ import b1c as C  # noqa: E402
 H = "/home/thnam"
 W = f"{H}/proviso-work"
 MAXRUN = int(os.environ.get("B1C_MAXRUN", "8"))
+CORES = 8         # (user, 2026-12-21 ~13:00Z) replays plus B1c runs together use at most 8 busy cores
+CG = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service/app.slice"
 RETRY_MAX = 4     # (user, 2026-12-21) a timeout's second run: at most 4 plain runs active
 # the interpreter per project: B1's environment (package-set hash checked by b1c.py at every pair)
 PY = {p: f"{W}/v2/nrbench-venvs/{p}/bin/python" for p in
@@ -63,6 +68,43 @@ def inflight():
     return out
 
 
+_last = {}
+
+
+def replay_cpus():
+    """CPUs the warm-base replays (cj-wb-*) used since the last call (cgroup cpu.stat), rounded up."""
+    import glob
+    import math
+    now, tot = time.time(), 0.0
+    for d in glob.glob(f"{CG}/cj-wb-*.service"):
+        try:
+            u = int(next(l.split()[1] for l in open(f"{d}/cpu.stat") if l.startswith("usage_usec")))
+        except (OSError, StopIteration):
+            continue
+        if d in _last:
+            t0, u0 = _last[d]
+            tot += (u - u0) / 1e6 / max(1.0, now - t0)
+        _last[d] = (now, u)
+    return math.ceil(tot - 0.2)
+
+
+def replay_waiting():
+    r = subprocess.run(["pgrep", "-af", "cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ wb-"], capture_output=True, text=True)
+    return any(len(l.split()) > 2 and l.split()[2].endswith("cloud/slot.sh") for l in r.stdout.splitlines())
+
+
+def free_cpu(fl):
+    """(user, 2026-12-21) xarray as B1 ran it: one CPU per run; a physical core (CPUs 0-7) no other pinned run holds."""
+    held = {c for c in PIN.values()}
+    for c in range(CORES):
+        if c not in held:
+            return c
+    return None
+
+
+PIN = {}   # key -> CPU of the pinned runs this scheduler started
+
+
 def errors(p):
     n = {}
     for r in C.all_rows(p):
@@ -71,7 +113,7 @@ def errors(p):
     return n
 
 
-def progress(projects):
+def progress(projects, fname="progress-cloud.json"):
     out = {}
     for p in projects:
         if C.cands(p) is None:
@@ -84,13 +126,17 @@ def progress(projects):
                   "core": len(s["core"]), "breaking": s["breaking"], "extension_breaking": len(s["extension"]),
                   "pending_timeout_rerun": C.pending_retry(p), "done": s["done"], "stop": s["stop"]}
     json.dump({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "projects": out,
-               "note": "plain runs only; no tool has run"}, open(os.path.join(C.OUT, "progress.json"), "w"), indent=1)
+               "note": "plain runs only; no tool has run"}, open(os.path.join(C.OUT, fname), "w"), indent=1)
     return out
 
 
-def launch(p, r, kind, n):
+def launch(p, r, kind, n, fl=None):
     key = f"b1c-{p}-r{r}-{kind}{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}"] + (["B1C_RETRY=1"] if kind == "t" else [])
+    if p == "xarray":
+        cpu = free_cpu(fl or {})
+        env.append(f"B1C_CPU={cpu}")
+        PIN[key] = cpu
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, PY[p], "-u",
            f"{V}/b1c.py", "pair", p, str(r)]
     # a new session: the run's job wrapper is not tied to this scheduler's terminal (a restart leaves it running)
@@ -101,55 +147,67 @@ def launch(p, r, kind, n):
 
 
 def main():
-    projects = list(C.START)
+    projects = [p for p in C.START if C.machine_of(p) == "cloud"]
     given_up = set()
     seen = set(inflight())
-    log("start (adopting", len(seen), "runs in flight);", MAXRUN, "at most")
+    log("start (adopting", len(seen), "runs in flight); cloud projects", projects, f"; at most {CORES} busy cores with "
+        "the replays, the replays first")
+    replay_cpus()
     while True:
+        time.sleep(30)
         fl = inflight()
         for k in seen - set(fl):
             log(f"end {k}")
+            PIN.pop(k, None)
+        for k in list(PIN):
+            if k not in fl:
+                PIN.pop(k, None)
         seen = set(fl)
-        for p in projects:
+        mine = {k: v for k, v in fl.items() if v[0] in projects}
+        for p in C.START:
             if C.cands(p) is not None and C.mark_superseded(p):
-                log(f"{p}: rows timed out under the earlier limit listed as superseded")
+                log(f"{p}: rows superseded (other machine, or timed out under the earlier limit)")
         prog = progress(projects)
-        if all(prog[p].get("done") for p in projects) and not fl:
+        if all(prog[p].get("done") for p in projects) and not mine:
             log("all walks complete")
             break
-        running = {}
-        for p, r, _ in fl.values():
-            running.setdefault(p, []).append(r)
-        retry_on = any(k == "t" for _, _, k in fl.values())
-        cap = RETRY_MAX if retry_on else MAXRUN
-        # a timeout's second run first, when at most RETRY_MAX - 1 runs are in flight
-        for p in projects:
-            if C.cands(p) is None:
-                continue
-            for r in C.pending_retry(p):
-                if r in running.get(p, []):
-                    continue
-                if len(fl) <= RETRY_MAX - 1:
-                    k = launch(p, r, "t", sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("timeout_retry")) + 1)
-                    fl[k] = (p, r, "t")
-                    running.setdefault(p, []).append(r)
-                    retry_on, cap = True, RETRY_MAX
-        want = {}
-        for p in projects:
-            if C.cands(p) is None:
-                continue
-            pend = set(C.pending_retry(p))
-            ks = [k for k in C.to_run(p, running.get(p, [])) if (p, k) not in given_up and k not in pend]
-            if ks:
-                want[p] = (ks, prog[p]["core"] < C.CORE)
         for p, rs in [(p, errors(p)) for p in projects]:
             for r, e in rs.items():
                 if e >= 2 and r not in C.rows(p) and (p, r) not in given_up:
                     given_up.add((p, r))
                     log(f"FAULT {p} rank {r}: two error rows; left out (listed)")
+        running = {}
+        for p, r, _ in fl.values():
+            running.setdefault(p, []).append(r)
+        # room: 8 busy cores less the replays' CPUs less the B1c runs in flight (each one process, waiting included);
+        # nothing starts while a replay waits for a slot (the replays first)
+        rc = replay_cpus()
+        room = CORES - rc - len(mine)
+        if replay_waiting():
+            room = 0
+        retry_on = any(k == "t" for _, _, k in mine.values())
+        if retry_on:
+            room = min(room, RETRY_MAX - len(mine))
+        pend = [(p, r) for p in projects if C.cands(p) is not None for r in C.pending_retry(p)
+                if r not in running.get(p, [])]
+        if pend:
+            # (fix, 2026-12-21) a timeout's second run first: no new run starts until 3 or fewer are in flight, then
+            # the second run starts and at most 4 run while it does
+            if len(mine) <= RETRY_MAX - 1 and room > 0:
+                p, r = pend[0]
+                k = launch(p, r, "t", sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("timeout_retry")) + 1, fl)
+                fl[k] = mine[k] = (p, r, "t")
+            seen = set(fl)
+            continue
+        want = {}
+        for p in projects:
+            if C.cands(p) is None:
+                continue
+            ks = [k for k in C.to_run(p, running.get(p, [])) if (p, k) not in given_up]
+            if ks:
+                want[p] = (ks, prog[p]["core"] < C.CORE)
         core_waiting = any(c for _, c in want.values())
-        free = cap - len(fl)
-        while free > 0 and want:
+        while room > 0 and want:
             cand = [(p, ks, c) for p, (ks, c) in want.items() if c or not core_waiting]
             if not cand:
                 break
@@ -161,13 +219,11 @@ def main():
             r = ks.pop(0)
             if not ks:
                 del want[p]
-            # a new key per run of a rank (cloud/cjob.sh runs a key recorded with exit 0 only once)
-            k = launch(p, r, "a", sum(1 for x in C.all_rows(p) if x["rank"] == r) + 1)
-            fl[k] = (p, r, "a")
+            k = launch(p, r, "a", sum(1 for x in C.all_rows(p) if x["rank"] == r) + 1, fl)
+            fl[k] = mine[k] = (p, r, "a")
             running.setdefault(p, []).append(r)
-            free -= 1
+            room -= 1
         seen = set(fl)
-        time.sleep(30)
 
 
 if __name__ == "__main__":
