@@ -140,3 +140,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 14:05Z: leftover cloud runs stopped (sympy r0, r1; sqlalchemy r3, r4 had already timed out); nine cloud projects started (seaborn, xarray pinned).
 - 14:20Z: PC B1c 4 rows (sympy 2 ok, 1 breaking; dask 2 ok), base times within 6% of B1; cloud 6 B1c runs, 1 candidate finished.
 - 14:50Z: B1c rows: PC 8 (all eligible, 1 breaking), cloud 4 of the nine (all eligible); xarray pinned reruns still running.
+- 15:20Z: xarray pinned reruns pass (crash was load; xarray stays on the cloud). pylint env-check fault (B1's astroid sync) fixed, 13 error rows superseded, pylint one at a time. Rows: PC 10, cloud 9-project 9.
