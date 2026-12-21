@@ -45,13 +45,22 @@ while true; do
       why="audit jobs waiting 30 min, no NameRTS job finished, load $l1"
     if [ -n "$why" ]; then
       young=; yt=0
+      # (2026-12-21 ~04:00Z) when every NameRTS unit is paused and the demand still exceeds 16 (an audit unit declares 1
+      # CPU and uses about 3), the youngest audit unit (cj-da-*) is paused instead, by rule (a) only
+      pat=cj-nriso-; nn=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
+        [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] && nn=$((nn + 1)); done
+      [ $nn = 0 ] && case "$why" in load*) pat=cj-da- ;; esac
+      for d in $C/$pat*.service; do [ -d $d ] || continue; u=$(basename $d .service)
         [ "$(systemctl --user show -p FreezerState --value $u.service)" = running ] || continue
         t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $yt ] && { yt=$t; young=$u; }
       done
       if [ -n "$young" ]; then
-        systemctl --user freeze $young.service && { date -u +%FT%TZ > $LP/$young; log "PAUSE $young (youngest NameRTS): $why"; last=$now; }
+        systemctl --user freeze $young.service && { date -u +%FT%TZ > $LP/$young; log "PAUSE $young (youngest ${pat%-}): $why"; last=$now; }
       fi
+    elif [ $l1 -le 12 ] && [ $l5 -le 12 ] && ls $LP | grep -q '^cj-da-'; then
+      first=$(ls -tr $LP | grep '^cj-da-' | head -1)
+      systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first (audit first): load $l1/$l5"; last=$now
     elif [ $w = 0 ] && [ $l1 -le 12 ] && [ $l5 -le 12 ]; then
       first=$(ls -tr $LP 2>/dev/null | head -1)
       if [ -n "$first" ]; then
