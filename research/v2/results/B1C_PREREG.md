@@ -241,6 +241,15 @@ more, then reported). Pairs run in parallel, so a candidate past a project's sto
 such and is not in the set. Candidate lists (400 per project, walk order): `results/b1c/<project>/candidates.json`,
 committed before the first run.
 
+**Placement of the cloud's plain runs (user, 21 December 2026, in force from 18:56Z; no tool had run).** Each sqlalchemy
+and xarray run has a physical core to itself, with both threads reserved: sqlalchemy may use both, xarray is pinned to one as
+in B1. At most 8 such runs at once. The other projects' runs share the remaining cores, at most one run per logical
+processor and 24 runs in all; they see the processors of that share (8 while four cores are reserved for the warm-base
+replay, 16 after it) instead of 12. The runs in flight at the change were moved to their cores without a restart
+(results/b1c/repinned.jsonl); each row holds the number of processors allowed at its start (`settings.cpus_allowed`).
+Reason: a sqlalchemy suite had reached 1,828 s of its 3,600 s limit. If a sqlalchemy suite passes 2,700 s, or any other
+project's half its limit, at most 16 runs go on. The eligibility and breaking rules do not change.
+
 **Order of work.** 1 this file; 2 the pair walk with plain runs (core, then extension), the list with hashes committed
 per project, and per project the eligible pairs and the replaced ones with reasons; 3 the estimate from the first two
 pairs of each project, including the plain-run cost of the extension, and the NameRTS inclusion decision; 4 after the
