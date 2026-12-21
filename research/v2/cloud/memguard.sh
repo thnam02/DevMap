@@ -55,11 +55,19 @@ while true; do
   if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -lt 16 ]; then
     [ -n "$dl" ] || dl=$(date +%s)
     if [ $(( $(date +%s) - dl )) -ge 600 ]; then
-      young=; yt=0
+      # (night watch 2026-12-21 09:25Z) the youngest frozen job WHOSE MEMORY reaches the 16 GiB line when released;
+      # the sympy job listed first (~/cloud-queue/nriso-first) is passed over while another can go; if none is large
+      # enough, the youngest as before. (09:15Z: the youngest held 1 GiB at 4 GiB free: stopping it freed nothing.)
+      need=$(( 16 - m )); first=cj-$(cat /home/thnam/cloud-queue/nriso-first 2>/dev/null)-c0
+      young=; yt=0; any=; at=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service); [ -e /home/thnam/cloud-queue/loadpause/$u ] && continue
         [ "$(systemctl --user show -p FreezerState --value $u.service)" = frozen ] || continue
-        t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $yt ] && { yt=$t; young=$u; }
+        t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $at ] && { at=$t; any=$u; }
+        [ "$u" = "$first" ] && continue
+        x=$(( $(cat $d/memory.current) / 1073741824 )); [ $x -ge $need ] || continue
+        [ "$t" -gt $yt ] && { yt=$t; young=$u; }
       done
+      [ -n "$young" ] || young=$any
       if [ -n "$young" ]; then
         mkdir -p /home/thnam/cloud-queue/requeue; touch /home/thnam/cloud-queue/requeue/${young#cj-}
         mkdir -p /home/thnam/cloud-queue/stopped; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${young#cj-}   # cjob.sh records it
