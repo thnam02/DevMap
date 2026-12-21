@@ -142,3 +142,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 14:50Z: B1c rows: PC 8 (all eligible, 1 breaking), cloud 4 of the nine (all eligible); xarray pinned reruns still running.
 - 15:20Z: xarray pinned reruns pass (crash was load; xarray stays on the cloud). pylint env-check fault (B1's astroid sync) fixed, 13 error rows superseded, pylint one at a time. Rows: PC 10, cloud 9-project 9.
 - Correction 15:25Z: cloud rows of the nine at 15:20Z: 8, not 9.
+- 15:55Z: slowdown cloud vs PC 1.8-2.8x (datasette 14.5x, asked); projection plain runs PC 27-108 h (~69 h at current breaking rates), cloud 27-108 h; step-3 estimate pending.
