@@ -9,8 +9,10 @@ UNITS="b1:sympy b1:xarray b1:dask b1:sqlalchemy b1b:pydata__xarray b3:pydata__xa
 b1b:sphinx-doc__sphinx b3:sphinx-doc__sphinx b1b:mwaskom__seaborn b3:mwaskom__seaborn b1b:pytest-dev__pytest b3:pytest-dev__pytest"
 for u in $UNITS; do b=${u%%:*}; p=${u#*:}; key=wb-$b-$p; out=$T/$b-$p; mkdir -p $out
   case "$p" in sympy|sympy__sympy|xarray|pydata__xarray|dask|sqlalchemy) res=8;; *) res=4;; esac
-  # SWE environments shared by B1b and B3 of one repository: the B3 unit runs in the copy root (cloud/envcopy.sh)
-  wk=; [ $b = b3 ] && [ -d $H/proviso-work/v2-swecopy2 ] && wk=PROVISO_WORK=$H/proviso-work/v2-swecopy2
+  # SWE environments: every B1b and B3 unit runs in the copy root (cloud/envcopy.sh). (2026-12-21 10:50Z) a NameRTS job
+  # frozen by memguard keeps its environment's lock in the first root: wb-b1b-sphinx waited on it from 10:12Z
+  wk=; [ $b != b1 ] && [ -d $H/proviso-work/v2-swecopy2 ] && wk=PROVISO_WORK=$H/proviso-work/v2-swecopy2
+  [ -n "${WB_ONLY:-}" ] && { case " $WB_ONLY " in *" $b:$p "*) ;; *) continue;; esac; }
   bash $V/cloud/cjob.sh $key $res 2 audit /usr/bin/env $wk WB_OUT=$out WB_TREE=wbc WARM_SRC=$H/proviso-warm/src \
     WARM_SRC_COMMIT=$SC V26E_TEST_OUT=$W/warm_base/te-test-out-$b-$p RESCORE_RESULTS=$V/results \
     $PY -u $V/warm_replay.py $b $p &
