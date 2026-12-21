@@ -487,3 +487,13 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   ordering.json).
 
 - 09:50Z: the memguard change above is commit bae9e7e1 (09:45Z attempt did not apply; memguard ran unchanged meanwhile).
+
+## 10:15Z check
+
+- Cloud: warm-base units done with exit 0: wb-b1b-seaborn, wb-b3-seaborn, wb-b3-pytest (rows all identical, no base
+  sample; key equal on every row whose selection needed the base snapshot). Running: wb-b1b-sphinx, wb-b3-sphinx. 8 wait
+  (the 8 GiB units: sympy, xarray, dask, sqlalchemy need 23 GiB free). memguard's 09:55Z deadlock stop requeued B1 dask
+  c2; the next stop, at most one per 10 min, frees room for the 8 GiB units. NameRTS: 6 jobs frozen. Load 4.6 of 16,
+  memory-bound. Disk 261 GB free; ssh fine.
+- PC: all 12 B1 recordings done (sympy last), held-out started (networkx done); every one key equal, 0 base samples.
+  C: 24 GB free. Monitors re-armed (b0tdu7rpx, bdscqeif6).
