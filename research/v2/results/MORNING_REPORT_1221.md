@@ -70,3 +70,12 @@ To be filled.
 ## 7. Decisions taken for you
 
 See results/NIGHT_WATCH_1221.md (each with its time and commit).
+
+## 8. Disks (user's questions, 2026-12-21 ~02:00Z)
+
+- Cloud: enlargement to 500 GB pending in the console; cloud/diskgrow.sh grows the partition and filesystem online as
+  soon as lsblk shows it. Use of the 206 GB: copied per-pair inputs 155 GiB, environments 15 GiB, job trees 8.7 GiB,
+  NameRTS logs 3.9 GiB, the rest small.
+- PC: C: went from 67.8 GB (your 17:13Z reading) to 30 GB by 17:48Z and stayed there. The WSL disk had only 5 GiB
+  written since 15:34Z, and no other large file on C: changed. The WSL virtual disk is 319.9 GiB for 262 GiB of files
+  (about 58 GiB free inside it). Removing files inside WSL would not return space to C: without a compaction.
