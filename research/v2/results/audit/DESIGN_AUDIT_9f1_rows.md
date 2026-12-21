@@ -3573,3 +3573,128 @@ Companion to DESIGN_AUDIT.md (exploratory; held-out not read). Tests / seconds /
 | `k:sphinx.util.logging:COLOR_MAP` | 1427 | 44.143 | 110 | 5.0 | 0 |
 | `f:sphinx/util/logging.py:533` | 1317 | 41.845 | 0 | 0.0 | 0 |
 
+## b3 sympy__sympy `sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet` A: 99.6% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.matrices.expressions.matadd:rules` | 6563 | 1465.7 | 3671 | 9.9 | 0 |
+| `k:sympy.matrices.expressions.matadd:canonicalize` | 2894 | 1320.113 | 3 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-20741::test/20241103_OpenHands-CodeAct-2.1-sonn` A: 99.6% of test time, 4 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.matrices.expressions.matadd:rules` | 6563 | 1465.7 | 3671 | 9.9 | 0 |
+| `k:sympy.matrices.expressions.matadd:canonicalize` | 2894 | 1320.113 | 3 | 0.0 | 0 |
+| `f:sympy/matrices/expressions/matexpr.py:99` | 62 | 4.343 | 0 | 0.0 | 0 |
+| `f:sympy/matrices/expressions/matexpr.py:203` | 4 | 0.057 | 0 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-21379::lite/20240806_SuperCoder2.0` A: 57.8% of test time, 21 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.functions.elementary.hyperbolic:cosh.eval` | 452 | 850.653 | 1 | 0.0 | 1 |
+| `k:sympy.functions.elementary.hyperbolic:cosh._nargs` | 439 | 850.617 | 0 | 0.0 | 0 |
+| `f:sympy/functions/elementary/hyperbolic.py:107` | 429 | 848.681 | 7 | 0.0 | 0 |
+| `f:sympy/functions/elementary/hyperbolic.py:301` | 420 | 846.756 | 0 | 0.0 | 0 |
+| `k:sympy.functions.elementary.hyperbolic:tanh.eval` | 239 | 226.011 | 157 | 0.3 | 1 |
+
+## b3 sympy__sympy `sympy__sympy-21379::verified/20241202_amazon-q-developer-age` A: 86.0% of test time, 3 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/polys/polyutils.py:180` | 1884 | 1298.126 | 975 | 13.1 | 1 |
+| `f:sympy/polys/polytools.py:4343` | 1071 | 1160.81 | 60 | 0.6 | 36 |
+| `f:sympy/polys/polytools.py:5280` | 598 | 975.733 | 12 | 0.2 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-21432::test/20240728_sweagent_gpt4o` A: 82.9% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/simplify/powsimp.py:595` | 1583 | 1313.477 | 1583 | 82.7 | 9 |
+
+## b3 sympy__sympy `sympy__sympy-21596::verified/20241030_nfactorial` A: 96.3% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.sets.fancysets:Tuple` | 4587 | 1523.065 | 4565 | 95.9 | 0 |
+| `f:sympy/sets/fancysets.py:416` | 21 | 3.732 | 0 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-21596::verified/20250117_wandb_programmer_o1_cr` A: 95.6% of test time, 26 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.multipledispatch.core:global_namespace` | 3903 | 1511.02 | 3298 | 74.9 | 0 |
+| `k:sympy.sets.handlers.intersection:intersection_sets` | 603 | 314.753 | 0 | 0.0 | 0 |
+| `k:sympy.geometry.entity:intersection_sets` | 603 | 314.753 | 0 | 0.0 | 0 |
+| `f:sympy/sets/handlers/intersection.py:392` | 384 | 249.475 | 0 | 0.0 | 0 |
+| `f:sympy/sets/handlers/intersection.py:458` | 107 | 77.237 | 0 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-22236::test/20240820_honeycomb` A: 75.6% of test time, 2 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/printing/str.py:265` | 1384 | 876.174 | 1381 | 74.6 | 37 |
+| `f:sympy/printing/str.py:381` | 20 | 0.035 | 17 | 0.0 | 11 |
+
+## b3 sympy__sympy `sympy__sympy-22456::verified/20250522_tools_claude-4-opus` A: 100.0% of test time, 96 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.codegen.ast:real` | 10228 | 1106.516 | 0 | 0.0 | 0 |
+| `k:sympy.printing.fortran:real` | 10228 | 1106.516 | 0 | 0.0 | 0 |
+| `k:sympy.printing.c:real` | 10228 | 1106.516 | 0 | 0.0 | 0 |
+| `k:sympy.printing.c:integer` | 10228 | 1106.516 | 0 | 0.0 | 0 |
+| `k:sympy.codegen.ast:stderr` | 10228 | 1106.516 | 0 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-22706::test/20240820_honeycomb` A: 76.2% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/printing/str.py:265` | 1382 | 881.262 | 1382 | 75.2 | 1 |
+
+## b3 sympy__sympy `sympy__sympy-23534::verified/20240920_solver` A: 78.8% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/symbol.py:586` | 2919 | 821.141 | 2919 | 77.7 | 761 |
+
+## b3 sympy__sympy `sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet` A: 100.0% of test time, 34 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.physics.quantum.tensorproduct:__doc__` | 10638 | 1258.644 | 10324 | 97.7 | 0 |
+| `k:sympy.physics.quantum.tensorproduct:TensorProduct.doit` | 269 | 11.428 | 0 | 0.0 | 0 |
+| `k:sympy.physics.quantum.tensorproduct:Tr` | 46 | 5.584 | 0 | 0.0 | 0 |
+| `k:sympy.physics.quantum.tensorproduct:TensorProduct.flatten` | 208 | 5.361 | 0 | 0.0 | 0 |
+| `k:sympy.physics.quantum.tensorproduct:TensorProduct._latex` | 40 | 3.776 | 0 | 0.0 | 0 |
+
+## b3 sympy__sympy `sympy__sympy-24562::verified/20241113_nebius-search-open-wei` A: 82.1% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/numbers.py:1588` | 3053 | 953.302 | 3052 | 81.4 | 7 |
+
+## b3 sympy__sympy `sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1` A: 82.1% of test time, 1 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/numbers.py:1588` | 3053 | 953.302 | 3052 | 81.4 | 2 |
+
+## b3 sympy__sympy `sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet` A: 82.4% of test time, 3 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `f:sympy/core/relational.py:612` | 2606 | 869.578 | 1361 | 28.8 | 29 |
+| `f:sympy/core/relational.py:150` | 1564 | 544.545 | 375 | 1.7 | 311 |
+| `f:sympy/core/relational.py:763` | 412 | 271.309 | 18 | 0.1 | 2 |
+
+## b3 sympy__sympy `sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1` A: 99.4% of test time, 4 entities
+
+| Entity | Tests | Seconds | Alone | Saving pts | Lost if dropped |
+|---|---|---|---|---|---|
+| `k:sympy.parsing.sympy_parser:standard_transformations` | 9120 | 1074.348 | 5788 | 13.9 | 32 |
+| `k:sympy.core.relational:StrictLessThan.__new__` | 2728 | 857.781 | 28 | 0.0 | 0 |
+| `f:sympy/core/relational.py:150` | 1564 | 544.545 | 0 | 0.0 | 0 |
+| `f:sympy/parsing/sympy_parser.py:911` | 604 | 270.878 | 0 | 0.0 | 0 |
+
