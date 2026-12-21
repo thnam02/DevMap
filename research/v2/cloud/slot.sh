@@ -47,14 +47,26 @@ while true; do
     # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end (cloud/b1c_sched.py running): NameRTS gets only what is left
     # after the B1c runs and the warm-base replays: it starts only when none of them waits for a slot, and only with
     # 25 GiB kept free (MemAvailable less young reserves >= 25 + its reserve)
-    if [ "$kind" = nriso ] && pgrep -f 'cloud/b1c_sched.py' > /dev/null; then
-      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
+    if [ "$kind" = nriso ] && pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null; then
+      # (user, 2026-12-21 ~18:40Z) NameRTS takes the cores B1c's plain runs (and the round-2 replay) leave free of the 16:
+      # by declared CPUs only (B1c run 1, replay unit 2, NameRTS job 3), not by the load
+      [ $(( used + cpus )) -le 16 ] || room=0
+      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
       [ $(( m - young )) -ge $(( 25 + res )) ] || room=0
     fi
     # (user, 2026-12-21 ~13:00Z) "NameRTS stays held on the cloud until the replays and B1c's plain runs no longer need
     # the cores": no NameRTS job starts while the B1c scheduler runs or any warm-base replay runs or waits
-    if [ "$kind" = nriso ] && { pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null || ls /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice | grep -q '^cj-wb-' || \
+    # (superseded for B1c and the round-2 replay by the user's rule of ~18:40Z above; round 1's replays are done)
+    if [ "$kind" = nriso ] && { ls /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice | grep -q '^cj-wb-' || \
          pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ wb-' | grep -q .; }; then room=0; fi
+    # (user, 2026-12-21 ~18:40Z) a B1c run: up to ~/cloud-queue/b1c.cap runs (24 or 16, set by cloud/b1c_sched.py), CPU
+    # demand within the same number; beside NameRTS only while all declared CPUs stay within 16, else it waits and
+    # cloud/memguard.sh stops NameRTS
+    case $key in b1c-*)
+      top=$(cat /home/thnam/cloud-queue/b1c.cap 2>/dev/null); top=${top:-16}
+      nb=$(ls /tmp/cloudjobs | grep -c '^b1c-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
+      room=0; [ $(( nb + cpus )) -le $top ] && [ $(( load + cpus )) -le $top ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
+    esac
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
