@@ -79,7 +79,7 @@ def failing_map():
     m = {}
     for c in cs:
         if c["bench"] in ("B1", "B1b", "B3"):
-            CASES.setdefault((c["bench"], c["project"]), set()).add(str(c["id"])[:12])
+            CASES.setdefault((c["bench"], c["project"]), set()).add(str(c["id"]))
     COUNTED.update((c["bench"], c["project"]) for c in cs if c["bench"] in ("B1", "B1b", "B3"))
     for c in cs:
         r = c["row"]
@@ -186,35 +186,52 @@ def main():
         for k, v in a.items():
             t[k] = t[k] + v
     # per counted project: pairs isolated (both modes, no error) and single-process (memory / not yet run / error)
-    iso_ids = {}
+    iso_ids, err_ids, iso_only = {}, {}, {}
     for k, r in ps.items():
-        rb, rp, rid = r.get("bench"), r.get("project"), str(r.get("id"))[:12]
-        if r.get("error") or rid in skip_ids.get((rb, rp), ()):
+        rb, rp, rid = r.get("bench"), r.get("project"), str(r.get("id"))
+        if rid[:12] in skip_ids.get((rb, rp), ()):
+            continue
+        if r.get("error"):
+            err_ids.setdefault((rb, rp), set()).add(rid)
             continue
         bef, iso = r.get("before") or {}, r.get("isolated") or {}
-        if any(bef.get(sc) and iso.get(sc) and not bef[sc].get("did_not_run") and not iso[sc].get("did_not_run")
-               for sc in ("S", "F", "R", "A")):
+        if any(iso.get(sc) and not iso[sc].get("did_not_run") for sc in ("S", "F", "R", "A")):
             iso_ids.setdefault((rb, rp), set()).add(rid)
+            if not any(bef.get(sc) and iso.get(sc) and not bef[sc].get("did_not_run") and not iso[sc].get("did_not_run")
+                       for sc in ("S", "F", "R", "A")):
+                iso_only.setdefault((rb, rp), set()).add(rid)
     cov = {}
     L += ["", "Pairs per counted project: isolated, or NameRTS's stored single-process rows (labelled by why). Every "
           "table that uses NameRTS's result takes the isolated row where there is one and the single-process row "
           "otherwise.", "",
-          "| Bench | Project | Counted pairs | Isolated | Single-process: memory | Single-process: not yet run | Note |",
-          "|---|---|---|---|---|---|---|"]
+          "Isolated counts every pair with an isolated result; in brackets, those whose stored single-process run did not "
+          "run (so they are not in the comparison above).", "",
+          "| Bench | Project | Counted pairs | Isolated | Single-process: memory | Single-process: isolated run failed | "
+          "Single-process: not yet run | Note |",
+          "|---|---|---|---|---|---|---|---|"]
     for (b, p), ids in sorted(CASES.items()):
-        got = set().union(*[v for (rb, rp), v in iso_ids.items() if rb == b and same_project(rp, p)] or [set()]) & ids
+        def pick(rids):   # isolation files key B1 pairs by the first 12 characters of the commit id
+            return {i for i in ids if any(i.startswith(x) or x.startswith(i) for x in rids)}
+        got = pick(set().union(*[v for (rb, rp), v in iso_ids.items() if rb == b and same_project(rp, p)] or [set()]))
         if (b, p) == ("B1", "sympy"):
             m_ids, note = set(ids), "did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine"
         else:
             recs = [d for (rb, rp), v in mem.items() if rb == b and same_project(rp, p) for d in v]
-            m_ids = {i for d in recs for i in d["pair_ids"]} & ids
+            m_ids = pick({i for d in recs for i in d["pair_ids"]})
             note = "; ".join(f"chunk {d['chunk']}: did not run in isolation (memory), peak {d['peak_gib_seen']} GiB "
                              f"in {len(d['runs'])} runs" for d in recs)
         got -= m_ids
+        e_ids = pick(set().union(*[v for (rb, rp), v in err_ids.items() if rb == b and same_project(rp, p)] or [set()]))
+        e_ids -= got | m_ids
+        o_ids = got & pick(set().union(*[v for (rb, rp), v in iso_only.items() if rb == b and same_project(rp, p)]
+                                       or [set()]))
         cov[f"{b} {p}"] = {"counted": len(ids), "isolated": len(got), "single_memory": len(m_ids),
-                           "single_pending": len(ids) - len(got) - len(m_ids), "note": note}
+                           "isolated_single_did_not_run": len(o_ids), "single_failed": len(e_ids), "single_pending": len(ids) - len(got) - len(m_ids) - len(e_ids),
+                           "note": note}
         c = cov[f"{b} {p}"]
-        L.append(f"| {b} | {p} | {c['counted']} | {c['isolated']} | {c['single_memory']} | {c['single_pending']} | "
+        L.append(f"| {b} | {p} | {c['counted']} | {c['isolated']}" + (f" ({len(o_ids)})" if o_ids else "")
+                 + f" | {c['single_memory']} | {c['single_failed']} | "
+                 f"{c['single_pending']} | "
                  f"{note or '—'} |")
     L += ["", "Pooled per benchmark:", "",
           "| Bench | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | "
