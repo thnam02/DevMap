@@ -667,6 +667,57 @@ source line at the tag.
    the count of rows equal. A row that differs is listed and left out of the attribution (Parts A, C and E), and the
    user is told.
 
+**9f. Three additions (user, 2026-12-21 ~03:30Z; recorded before any number of section 9).** Held-out is left out of
+all three (9a). Each row's traced selection must equal Track E's v2.6.0 selection (9a, point 2); a row that does not
+reproduce is listed and left out.
+
+*How (one traced pass for Part B, 9f and section 13's O2; Part A's own pass waits for the user's go on its hours).*
+`design_audit.py` walks each row as trace10.py does (the tag's harness, Track E's tree, map, universe and scoring;
+`impact._selection`'s locals taken at its return). For every selected test of a row it keeps: the changed functions
+its own record holds (`own`), those it reaches only through a linked fixture, set-up or import record (`linked`); each
+changed import-time key whose readers it reaches (each key's reader set rebuilt with the tool's own `readers_of` and
+import-binding rule from the captured locals, as `_selection` builds the union) or whose name its test file or a
+test-side import names; and the rule categories of trace10 (import, data, always, shared, agent). A full-suite row is
+also selected again with the one fallback that fired turned off, everything else unchanged: the 90% shortcut with
+`EARLY_FULL_SHARE` above 1, the 200-name cap with `IMPORT_STATE_MAX_NAMES` unbounded, a pytest configuration change
+with `PROVISO_OFF=config`, a changed data file with `PROVISO_OFF=data`, a file that no longer parses with
+`PROVISO_OFF=syntax` (module constants and the tool's own switches, set in the audit process only: no change under
+src). A fallback with no switch ("could not compare import-time state", "module ... no longer imports", "empty
+coverage map", "no coverage map", "could not list the tests") gets no counterfactual and is listed as such. Each
+selection is scored as Track E scores a row (b1.score, visible.annotate_sc, B3's session rule; missed_visible main,
+original beside). Runs where the trace ran (results/trace10/MACHINES.md): the cloud for its projects, beside NameRTS;
+the PC's side slice between timing blocks for the rest.
+
+**9f-1 Hub keys.** Rows whose v2.6.0 selection takes 50% or more of the test time (time_share >= 0.50, full-suite rows
+excluded: they are Part B's), in this order: B1 datasette, sqlglot, loguru; B1b and B3 pylint-dev__pylint,
+pytest-dev__pytest, pallets__flask; then every other project. Per row: the top 5 changed keys or changed functions by
+the test time of the tests they select (a test counted for every key or function that selects it), and for each how
+many tests it selects alone (no other key, function or rule selects them) and their test time.
+
+**9f-2 The function-body gap.** Rows whose change is to function bodies only (changed functions > 0, no import-time
+key changed, no module-level or class-body edit, no new or deleted source file, no edited test file) and where v2.6.0
+selects more test time than testmon (testmon's stored entry valid). The extra tests E = v2.6.0's selection minus
+testmon's (its list plus the tests it always adds). Each test of E gets one cause, first match in this order:
+(a) fallback: the row is a full-suite selection; (b) fixture or session target: the test reaches a changed function
+only through a linked record, or is always-run; (c) whole test file: every test of its file is selected by v2.6.0 and
+testmon selects some but not all of that file; (d) function-level against line-level: its own record holds a changed
+function and testmon does not select it; (e) other. The row's cause is the one with the largest share of E's test
+time. Reported: rows per cause, and E's test time per cause pooled.
+
+**9f-3 Counterfactuals.** For each fallback reason of Part B (with a switch) and each hub key or function of 9f-1:
+the selection without it, on every row of the benchmarks where it applies (a fallback reason: every row where it
+fired; a hub key or function: every traced row where that key or function is changed, the tests it alone selects
+dropped). Measures: mean test-time share saved per benchmark (B1 S, B1 F, B1b R, B3 A; over all counted rows of the
+benchmark, rows where it does not apply saving 0), failing tests lost (visible rule; original beside), complete cases
+lost.
+
+**Bar for a candidate rule (fixed now).** A candidate passes only if it loses no failing test on B1 (S and F), B1b and
+B3, AND saves at least 3 points of mean test-time share on B1 S (development) or on B3 A (agent patches). If none
+passes, the report says so plainly.
+
+**Order of reporting (user).** Part B, 9f-1 and the candidates (9f-3) first; then Part E and 9f-2. Part A waits: its
+hours estimate goes to the user first.
+
 ## 10. Precise readers of a changed import-time value (exploratory, decided after results were seen)
 
 Added 2026-12-19 (user). A simulation on stored data: no change under src, no test runs, no environment change.
@@ -1032,3 +1083,52 @@ case 2 (sphinx-9591) at its base with the plugin in touched mode and a timing wr
 cache checks; per-function byte-code analysis; the PY_START callback; the file audit hook; the rest), on the side slice
 under the same rules as the smoke runs. Its record is not used for any selection; indicative only, not for any timing
 table. Then: whether 25% is within reach, and by what change to the prototype (on its branch only).
+
+## 13. Exploratory: failure-first ordering (user, 2026-12-21; added after the main results were seen; recorded before any number)
+
+**Label: exploratory.** Stored data only: each tool's stored selection, the per-test base durations of the plain run,
+the failing tests, and the trace (section 9f's pass for O2). No test runs, no change under src. No ordering is tuned on
+any result; the list below is final. Runs on the PC side slice or the cloud, wherever the data is.
+
+**Cases.** Every breaking case (at least one failing test at the change) of B1 scenario S, B1b, B3 (A, counted rows)
+and held-out. Held-out is reported like the others and was not used to define anything here. Held-out rows are traced
+for O2 only (section 9's audit does not use them, 9a).
+
+**Tools.** ValueRTS v2.6.0 default; ValueRTS v2.6.0 with order in file ("default,F2"); testmon; NameRTS; EkstaP; the
+traditional rule; the full suite (no selection). Each from its stored selection for the case (Track E's
+selections_rerun for v2.6.0 and v2.6.0+order; the benchmark's stored selections for the others); a tool that ran the
+full suite, or whose entry is not valid, is the full suite for this purpose and marked.
+
+**Orderings of a tool's selected tests.**
+- O0 collection order: the plain run's order (what each tool gives as it is).
+- O1 shortest first, by stored base duration (the plain run's per-test time). Every tool.
+- O2 ValueRTS only, from the trace: score = (distinct changed functions + distinct changed import-time keys the test's
+  record reaches, own or linked, as 9f counts them) / base duration; highest first. Ties: tests that reach a changed
+  function through their own record before those reached only through a fixture, file import or session target; then
+  shortest first. A test selected by another rule only (data, always, shared, agent) has score 0. Duration 0 or
+  missing: the project's smallest positive duration.
+- OR oracle: a failing test first. A bound, not a tool.
+- O2 for testmon: only if testmon's stored data gives, per test, the changed blocks it depends on; otherwise said so.
+
+**Granularity (fixed now).** Primary: whole test files are ordered; a file's score is the best score of its selected
+tests (O1: a file's key is its shortest selected test; OR: files holding a failing test first, then collection order),
+tests inside a file keep collection order; this respects the one-process-per-file layout. Secondary: individual tests
+ordered across files. Ties between files and tests not broken above keep collection order.
+
+**Measures per case and tool-ordering.** T1: share of the full suite's test time (summed base durations of the
+universe) spent up to and including the first failing test reached; failing tests = the case's confirmed failing tests
+(visible rule; original beside). No failing test selected: not detected. D: detected within a budget of 1%, 5%, 10%
+and 25% of the full suite's test time (yes/no). Selection seconds are not included (said with the results).
+
+**Report per benchmark (B1 S, B1b, B3, held-out).** D at each budget as a count and share of cases; median and mean T1
+over detected cases, with the number not detected.
+
+**Primary comparison (fixed now).** ValueRTS default with O2 against testmon with O1, primary granularity, D at the 5%
+budget: exact McNemar per benchmark, Holm over the four benchmarks. Everything else is descriptive.
+
+**Stated with the results.** Ordering does not reduce the time needed to confirm that a change breaks nothing; that
+cost is the test-time share already reported.
+
+**Steps.** Smoke: 5 B1 cases, all tools and orderings, with the per-test order printed for one case to check by eye.
+Then all cases. Output: results/stats/ORDERING.md and results/stats/ordering.json. D table and the primary comparison
+sent to the user first.
