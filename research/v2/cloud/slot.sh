@@ -22,7 +22,10 @@ while true; do
     ne=$(pgrep -fc "cloud/equiv.py run"); nr=$(ls /tmp/cloudjobs | grep -c '^equiv-'); [ $ne -gt $nr ] && used=$(( used + ne - nr ))
     m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
     tw=$(ls /tmp/cloudwait | grep -vxc "$key"); te=$(ls /tmp/cloudwait-eq | grep -vxc "$key")
-    load=$(awk '{print int($1 + 0.999)}' /proc/loadavg); fresh=0
+    # (2026-12-21 ~03:55Z) CPU demand, not the load average: the load average also counts tasks waiting for the disk
+    # (03:50Z: load 17.6 with 12 of 16 CPUs busy, audit jobs waiting with CPUs idle). load = tasks running or ready
+    # to run (/proc/stat procs_running, less this check's own), the mean of 5 samples over 2 s, rounded up
+    load=$(for i in 1 2 3 4 5; do awk '/^procs_running/{print $2 - 1}' /proc/stat; sleep 0.4; done | awk '{s += $1} END {print int(s / NR + 0.999)}'); fresh=0
     for f in /tmp/cloudjobs/*; do [ -e "$f" ] || continue; read c r t < $f; [ -n "$t" ] && [ $(( now - t )) -lt 120 ] && fresh=$(( fresh + c )); done
     room=0; [ $(( used + cpus )) -le 16 ] && room=1
     { [ "$kind" = trace ] || [ "$kind" = equiv ]; } && [ $(( load + fresh + cpus )) -le 16 ] && room=1
