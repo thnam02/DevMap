@@ -70,3 +70,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-21T02:39Z statedeps smoke finished (results/statedeps/rows.jsonl)
 - 2026-12-21T02:43Z statedeps variants exit 0
 - 2026-12-21T02:48Z statedeps profile exit 0
+- 2026-12-21T02:51Z statedeps profile exit 0
