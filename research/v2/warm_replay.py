@@ -162,6 +162,7 @@ from dc_engine import importstate as S  # noqa: E402
 assert os.path.realpath(I.__file__).startswith(os.path.realpath(SRC)), I.__file__
 assert hasattr(I, "warm_base"), "the branch's src is not the one imported"
 R.TREE = os.environ.get("WB_TREE") or "wb"
+SWITCH = "off" if os.environ.get("PROVISO_WARM_BASE", "1").strip() == "0" else "on"
 FRESH = {"item": True, "warm_s": None, "head": None}
 SRC_COMMIT = os.environ.get("WARM_SRC_COMMIT") or os.popen(f"git -C {os.path.dirname(SRC)} rev-parse --short=12 HEAD").read().strip()
 
@@ -240,8 +241,9 @@ def warm_redo(tree, cov, ctx, caches, rel):
             clear_caches(tree)
             t = time.time()
             try:
-                snap = I.warm_base(tree, cov, PL.PY)
-                FRESH["warm_ok"] = snap is not None
+                # (user, 2026-12-21, warm_onoff.py) PROVISO_WARM_BASE=0: the switch off, nothing taken at recording
+                snap = I.warm_base(tree, cov, PL.PY) if SWITCH == "on" else None
+                FRESH["warm_ok"] = snap is not None if SWITCH == "on" else None
             except Exception as e:  # noqa: BLE001
                 FRESH["warm_ok"] = False
                 rec["warm_error"] = repr(e)[:300]
@@ -298,6 +300,8 @@ def warm_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_unive
                "needed_base": bool(rec["keys"]), "selection_s": rec["selection_s"],
                **{k: rec[k] for k in ("base_samples", "import_funcs_calls", "import_funcs_passes", "import_funcs_s",
                                       "other_outside_snapshots")}}
+        if os.environ.get("WB_RAW"):
+            out.update({"switch": SWITCH, "raw": rec["raw"], "stored": st, "keys": rec["keys"], "head": rec["head"]})
         if not rec["keys"]:
             out["key_equal"] = None   # the selection did not need the base snapshot (no module-level edit)
         if out["identical"] is False:
