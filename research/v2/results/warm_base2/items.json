@@ -1,0 +1,92 @@
+{
+ "dask": [
+  "b1",
+  "0194ef495f500af130426f5cc547ce79008e3f89",
+  "8639b6e7edbb75f92218e35a8b4292a0b2485b0c"
+ ],
+ "datasette": [
+  "b1",
+  "05ca128c028627c2c43261832377b14ed2b23898",
+  "8614bb7779924d41148a676ea8f71ac77f3e72fc"
+ ],
+ "loguru": [
+  "b1",
+  "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+  "296af975d8548883bd0fa081be9e228ed426382e"
+ ],
+ "pvlib": [
+  "b1",
+  "1428b6b33b6554a00d131237879235da0dab44da",
+  "496b5681997792f736a75a62713021e7db62f444"
+ ],
+ "pygments": [
+  "b1",
+  "19c581704c466cde59fd1a49e04c3424449110f3",
+  "9992e0992ad273565f19ffb1b4c9cae96cd8dd00"
+ ],
+ "pylint": [
+  "b1",
+  "0e406c1fa7a97db5ba68e48bbb7a633449b2d7e1",
+  "a0c180dbb02be891000bf25a475d71432c45ef76"
+ ],
+ "seaborn": [
+  "b1",
+  "01fddcfa8724ff0e9aea475d9370051a0f5ef73c",
+  "ce02525ef40f8291165d705343c7cda87981484a"
+ ],
+ "sphinx": [
+  "b1",
+  "08c7ee36cf567fd8429d0d1b4066d2219f215097",
+  "bb6b79b6716082cb28e5e1c3e741d413e8318673"
+ ],
+ "sqlalchemy": [
+  "b1",
+  "049ed1db162ac36e35a40ce887d2cdbc27a962e0",
+  "e8d9f495b637fa46de0fe324def2238a26617d43"
+ ],
+ "sqlglot": [
+  "b1",
+  "022bb41fc5f9b35ab303a5989edd1f9544ec11bb",
+  "aa64321744bcb38828146b33ead1c0529dd64652"
+ ],
+ "sympy": [
+  "b1",
+  "09f466791138546881871bdeee2c352d03f7abba",
+  "8e48eb8dfb4dcaccc42c93e98dfd1ebcf5d8eb4a"
+ ],
+ "xarray": [
+  "b1",
+  "02e3ca2d0f6b6447d21c4fe20169d6c4dbd1fd36",
+  "30743945538ca2d276fc28eb221afa7bcb03978a"
+ ],
+ "boto3": [
+  "heldout",
+  "024beed3da4a8d86dd8d5b89eb18d7924da748ae",
+  "cad6fc24790294a409d84a0dc69be2209894f674"
+ ],
+ "fsspec": [
+  "heldout",
+  "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+  "601d6221e20ea09e5b6824fbcb6178d3b09b7d4e"
+ ],
+ "networkx": [
+  "heldout",
+  "083e47255d7087340e97ec13d256e9241ec25e77",
+  "8977f1cfbae61ed7f33a33d19a40fd2c3f16c05c"
+ ],
+ "packaging": [
+  "heldout",
+  "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+  "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db"
+ ],
+ "s3transfer": [
+  "heldout",
+  "077dddd830f7d4424c60369e9d5e4da4d6cab0a0",
+  "43e29784c05d5769bfac7bed3c2eed3d52da600a"
+ ],
+ "urllib3": [
+  "heldout",
+  "01cd60b539f808a65e9c5aa93db1c48292432176",
+  "e349d97f2bf234b95d5dd9e689d056a521dfc3b0"
+ ]
+}
