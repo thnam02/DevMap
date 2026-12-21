@@ -654,3 +654,17 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - PC: tmux b1cpc, started 12:59Z: sqlalchemy r0-r1, dask r0-r1, sympy r0-r1 (6). Cloud: tmux b1c3 (12:58Z), the nine
   projects; no new run yet: the replays use the cores (replays first). NameRTS held on the cloud (rules unchanged).
 - Projection: from the first 10 finished candidates on each machine (watch running).
+
+## 13:20Z — check; NameRTS restarted on the cloud through a gap in the hold: closed
+
+- Cloud (ssh ok): CPU 77% busy, MemAvailable 77 GiB, disk 260 GB free; failed units: only the known b1 sympy NameRTS c1.
+  Replays running: b1 sqlalchemy, b1 sympy, b1b sympy, b3 sympy (b1 pylint, b1 seaborn, b1 sphinx, b3 pylint, b3 xarray
+  finished since 12:45Z, exit 0). B1c cloud: no run of the nine started yet (replays plus the 5 earlier runs in flight
+  fill the 8 cores); in flight from before: xarray r1 and the moved projects' sqlalchemy r3, r4, sympy r0, r1.
+- Fault (mine): three requeued NameRTS jobs (b1 xarray c0, b1b sphinx, b1b sympy) started 13:01-13:14Z. The slot rule
+  held NameRTS back only while a B1c run or a replay waited in the slot queue; the new B1c scheduler holds its runs
+  itself, so nothing waited. Closed: cloud/slot.sh (no NameRTS start while the B1c scheduler runs or any replay runs
+  or waits) and cloud/memguard.sh (a NameRTS unit running then is stopped and requeued); restarted 13:14Z; the three
+  stopped 13:14-13:15Z and requeued, records read "stopped ... requeued" (cjob.sh's wording says "deadlock rule").
+- PC: B1c 6 runs (sqlalchemy r0-r1, dask r0-r1, sympy r0-r1), load ~6, MemAvailable 15 GiB, C: 22 GB free; no timing
+  block; loops present; monitors re-armed.
