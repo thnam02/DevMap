@@ -835,3 +835,36 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
 - New PC loop b1cpull (lanes/b1c_pull.sh): every 20 min the cloud's B1c and replay rows, sha256, commit, push.
 - B1b pylint's 20 rows replayed from the original path (PC): 20 of 20 identical to the stored selections. They replace the
   cloud's 20 in the warm-base report (both kept).
+
+## 17:45Z — warm-base evidence complete; base times and projection
+
+- Every replay row compared (results/warm_base/WARM_BASE.md): B1 1,216 of 1,216, B1b 295 of 295, held-out 600 of 600, B3
+  365 of 366 identical; the one is sphinx-11503 (does not reproduce in v2.6.0; off = on, 3 + 3 runs). The 8 B3 flask rows
+  have no stored selection: off and on give the same result on all 8 (flask8/). Unit tests on the branch: 390 passed, 3
+  skipped. Not adopted by me: the diff and the evidence go to the user; no tag.
+- Base times and projection (b1c_projection.py):
+
+```
+== PC at 2026-12-21T17:39:45Z
+sympy       eligible  8/ 8  base   1210 s  B1 on the PC  1141 s  x1.06  pair  3690 s  breaking 2
+dask        eligible 10/10  base   1030 s  B1 on the PC   970 s  x1.06  pair  3108 s  breaking 3
+sqlalchemy  eligible  6/ 6  base   1702 s  B1 on the PC  1256 s  x1.36  pair  5095 s  breaking 0
+  50 candidates each:   23.3 h -> 22 Dec 16:58Z
+  100 candidates each:   50.8 h -> 23 Dec 20:30Z
+  200 candidates each:  105.9 h -> 26 Dec 03:33Z
+  sympy 60, dask 50, sqlalchemy 200: 60.4 h -> 24 Dec 06:03Z
+== cloud at 2026-12-21T17:39:45Z
+datasette   eligible  8/ 8  base     80 s  B1 on the PC   119 s  x0.68  pair   252 s  breaking 1
+loguru      eligible  4/ 4  base     92 s  B1 on the PC    78 s  x1.17  pair   258 s  breaking 1
+pvlib       eligible  1/ 1  base     87 s  B1 on the PC    58 s  x1.51  pair   282 s  breaking 1
+pygments    eligible  1/ 1  base     19 s  B1 on the PC    20 s  x0.97  pair    61 s  breaking 0
+pylint      eligible  2/ 2  base    183 s  B1 on the PC   147 s  x1.25  pair   553 s  breaking 0
+seaborn     eligible  3/ 3  base    243 s  B1 on the PC   284 s  x0.86  pair   985 s  breaking 2
+sqlglot     eligible  4/ 4  base     93 s  B1 on the PC    75 s  x1.25  pair   314 s  breaking 0
+xarray      no finished pair
+sphinx      eligible  4/ 4  base    115 s  B1 on the PC   100 s  x1.15  pair   349 s  breaking 0
+xarray      pair taken as 2600 s (base about 780 s from the runs' files)
+  50 candidates each:    7.4 h -> 22 Dec 01:02Z  (pylint alone 7.4 h; the others together 4.7 h)
+  100 candidates each:   15.1 h -> 22 Dec 08:43Z  (pylint alone 15.1 h; the others together 9.6 h)
+  200 candidates each:   30.4 h -> 23 Dec 00:06Z  (pylint alone 30.4 h; the others together 19.5 h)
+```
