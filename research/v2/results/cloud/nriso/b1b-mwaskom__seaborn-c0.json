@@ -1,0 +1,479 @@
+{
+ "pool": "2",
+ "pairs": {
+  "B1b/mwaskom__seaborn-3180": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3180",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 226.8,
+    "universe": 1876,
+    "R": {
+     "selected": 75,
+     "files": 1,
+     "time_share": 0.15,
+     "test_s": 51.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 353.3,
+    "did_not_run": null,
+    "universe": 1876,
+    "R": {
+     "selected": 75,
+     "files": 1,
+     "time_share": 0.15,
+     "test_s": 51.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 524.2,
+    "did_not_run": null,
+    "universe": 1876,
+    "R": {
+     "selected": 75,
+     "files": 1,
+     "time_share": 0.15,
+     "test_s": 51.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_relational.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 885.5,
+   "at": "2026-12-21T02:03:52Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3187": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3187",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 359.0,
+    "universe": 1878,
+    "R": {
+     "selected": 749,
+     "files": 10,
+     "time_share": 0.6718,
+     "test_s": 283.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 365.8,
+    "did_not_run": null,
+    "universe": 1878,
+    "R": {
+     "selected": 749,
+     "files": 10,
+     "time_share": 0.6718,
+     "test_s": 283.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 370.0,
+   "at": "2026-12-21T02:10:02Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3190": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3190",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 197.4,
+    "universe": 1883,
+    "R": {
+     "selected": 339,
+     "files": 7,
+     "time_share": 0.055,
+     "test_s": 19.9,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 470.9,
+    "did_not_run": null,
+    "universe": 1883,
+    "R": {
+     "selected": 339,
+     "files": 7,
+     "time_share": 0.055,
+     "test_s": 19.9,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 475.8,
+   "at": "2026-12-21T02:17:58Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3202": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3202",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 257.2,
+    "universe": 1879,
+    "R": {
+     "selected": 335,
+     "files": 7,
+     "time_share": 0.0299,
+     "test_s": 12.54,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 474.7,
+    "did_not_run": null,
+    "universe": 1879,
+    "R": {
+     "selected": 335,
+     "files": 7,
+     "time_share": 0.0299,
+     "test_s": 12.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 479.0,
+   "at": "2026-12-21T02:25:57Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3216": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3216",
+   "version": "0.13",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 330.0,
+    "universe": 1927,
+    "R": {
+     "selected": 255,
+     "files": 6,
+     "time_share": 0.0806,
+     "test_s": 39.58,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 415.3,
+    "did_not_run": null,
+    "universe": 1927,
+    "R": {
+     "selected": 255,
+     "files": 6,
+     "time_share": 0.0806,
+     "test_s": 39.58,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 419.4,
+   "at": "2026-12-21T02:32:57Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3217": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3217",
+   "version": "0.13",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 254.7,
+    "universe": 1928,
+    "R": {
+     "selected": 256,
+     "files": 6,
+     "time_share": 0.0329,
+     "test_s": 13.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 394.9,
+    "did_not_run": null,
+    "universe": 1928,
+    "R": {
+     "selected": 256,
+     "files": 6,
+     "time_share": 0.0329,
+     "test_s": 13.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 399.0,
+   "at": "2026-12-21T02:39:36Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3276": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3276",
+   "version": "0.13",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 262.1,
+    "universe": 2098,
+    "R": {
+     "selected": 88,
+     "files": 1,
+     "time_share": 0.0649,
+     "test_s": 19.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 548.2,
+    "did_not_run": null,
+    "universe": 2098,
+    "R": {
+     "selected": 88,
+     "files": 1,
+     "time_share": 0.0649,
+     "test_s": 19.45,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_matrix.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 553.5,
+   "at": "2026-12-21T02:48:49Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3394": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3394",
+   "version": "0.13",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 276.8,
+    "universe": 2225,
+    "R": {
+     "selected": 1915,
+     "files": 23,
+     "time_share": 0.9364,
+     "test_s": 252.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 453.1,
+    "did_not_run": null,
+    "universe": 2225,
+    "R": {
+     "selected": 1915,
+     "files": 23,
+     "time_share": 0.9364,
+     "test_s": 252.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 456.8,
+   "at": "2026-12-21T02:56:26Z",
+   "machine": "cloud"
+  },
+  "B1b/mwaskom__seaborn-3407": {
+   "bench": "B1b",
+   "project": "mwaskom__seaborn",
+   "id": "mwaskom__seaborn-3407",
+   "version": "0.13",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 355.0,
+    "universe": 2226,
+    "R": {
+     "selected": 121,
+     "files": 1,
+     "time_share": 0.2441,
+     "test_s": 68.35,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 449.7,
+    "did_not_run": null,
+    "universe": 2226,
+    "R": {
+     "selected": 121,
+     "files": 1,
+     "time_share": 0.2441,
+     "test_s": 68.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 455.6,
+   "at": "2026-12-21T03:04:02Z",
+   "machine": "cloud"
+  }
+ }
+}
