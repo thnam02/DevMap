@@ -1,0 +1,12 @@
+{
+ "key": "b1c-seaborn-r14-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T18:44:31Z",
+ "end": "2026-12-21T18:58:32Z",
+ "hours": 0.23,
+ "peak_gib": 1.4,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_CPUS=12,28,13,29,14,30,15,31,0,16,1,17 /home/thnam/proviso-work/v2/nrbench-venvs/seaborn/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c.py pair seaborn 14",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
