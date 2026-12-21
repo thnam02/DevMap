@@ -40,7 +40,10 @@ while true; do
     [ -e /home/thnam/cloud-queue/prio.hold ] && [ "$kind" = nriso ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
     # (user, 2026-12-21) disk: while the root filesystem has under 25 GB free (cloud/diskgrow.sh writes
     # ~/cloud-queue/disk.hold), log-heavy jobs (NameRTS, which writes nr-logs) do not start; the trace and checks may
-    [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && room=0
+    # (2026-12-21 05:50Z) except the job ~/cloud-queue/nriso-first lists while the hold is only loadguard's mirror of
+    # prio.hold (disk.hold.by = prio): the mirror holds the waiters started before the prio rule, not the job listed first
+    [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && \
+      ! { [ "$(cat /home/thnam/cloud-queue/disk.hold.by 2>/dev/null)" = prio ] && grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null; } && room=0
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
