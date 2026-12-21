@@ -565,3 +565,22 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   is the one the user accepted). Disk 260 GB free. No new failed unit. No B1c row yet (first sqlalchemy/sympy suites
   take 20-60 min per pair with S and F).
 - PC: idle (load 0.0); loops present; monitors re-armed 11:36Z; C: 22 GB free; nothing to pull.
+
+## 11:52Z — user overrule: NameRTS stopped for B1c; guards changed; sympy B1c held
+
+- User: stop the five frozen NameRTS jobs now and requeue them (stop marker first); until B1c's plain runs end,
+  NameRTS only after all 10 B1c slots and the warm-base replays run, with 25 GiB kept free; never frozen to wait,
+  stopped and requeued at once; the guard stops the youngest NameRTS at once when a B1c run or warm-base replay waits.
+- Done: cloud/slot.sh 3505bfce, cloud/memguard.sh fffaefb4, cloud/loadguard.sh 08b29639 (both guards restarted
+  11:51Z). The five stopped 11:51-11:52Z (b1b sympy by the new memguard rule, the other four by hand); MemAvailable
+  104 GiB after. Their runners requeue them (cloud/nriso_cloud.sh); they start again only under the new slot rule.
+- Fault found: the stopped jobs' records read "exit 0, success": their cjob.sh had started before the stop-marker check
+  (08:50Z), so the marker was never read. The same holds for the deadlock stops of 08:14, 08:27, 09:38, 09:55, 10:22Z.
+  Records kept as they are, each with a .note.json beside it ("stopped and requeued, not a finished job"); the 9
+  unconsumed markers set aside (stopped-consumed-*), so the relaunched jobs (new cjob.sh) are not recorded as stopped
+  when they finish.
+- B1c sympy: rank 1's plain run at the parent timed out at 1,800 s on the cloud (B1's PC run of sympy's suite: median
+  ~1,150 s, max 1,709 s). The cloud runs slower; at B1's 1,800 s most sympy pairs would be marked ineligible for a
+  reason of the machine, not the commit. New sympy runs held 11:54Z (its candidates.json set aside as
+  candidates.json.held on the cloud; restored when decided); ranks 0, 2 run to their end (not stopped mid-pair); rank
+  3, started before the hold, ends without a row. Question to the user: the suite limit on the cloud.
