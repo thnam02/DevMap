@@ -49,8 +49,9 @@ RETRY = os.environ.get("B1C_RETRY") == "1"
 LIMIT = 3600
 # (user, 2026-12-21 ~13:00Z) one machine per project; the PC keeps B1's limits (sqlalchemy 3,600 s, dask and sympy
 # 1,800 s) and B1's timeout handling (final); the cloud 3,600 s with the rerun-once rule
-MACHINE_OF = {p: "pc" for p in ("sqlalchemy", "dask", "sympy")}
-PC_LIMIT = {"sqlalchemy": 3600, "dask": 1800, "sympy": 1800}
+# (user, 2026-12-21 ~17:45Z) sqlalchemy moved to the cloud (amendment in B1C_PREREG.md)
+MACHINE_OF = {p: "pc" for p in ("dask", "sympy")}
+PC_LIMIT = {"dask": 1800, "sympy": 1800}
 
 
 def machine_of(name):
