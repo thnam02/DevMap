@@ -13,6 +13,8 @@ import json
 print(' '.join(sorted({json.loads(l)['id'][:12] for l in open('$V/results/b1/$p/rerun-v2.6.0/rows.jsonl') if l.strip()})))"))
 else ids=(); n=1; fi
 for k in $(seq 0 $((n - 1))); do
+  # (2026-12-21) DA_ONLY=K: launch chunk K only (a waiting unit started again)
+  [ -n "$DA_ONLY" ] && [ $k != $DA_ONLY ] && continue
   sel=""; if [ $n -gt 1 ]; then sel=$(for i in "${!ids[@]}"; do [ $((i % n)) = $k ] && echo -n "${ids[$i]},"; done); fi
   key=da-$b-$p-c$k; out=$T/$b-$p-c$k; mkdir -p $out
   bash $V/cloud/cjob.sh $key $res 1 audit /usr/bin/env ${DA_WORK:+PROVISO_WORK=$DA_WORK} DA_OUT=$out TRACE10_IDS=$sel DA_TREE=dac$k \
