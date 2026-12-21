@@ -2,10 +2,10 @@
  "key": "nriso-b1b-pydata__xarray",
  "machine": "cloud",
  "exit": 0,
- "start": "2026-12-20T11:40:06Z",
- "end": "2026-12-20T11:57:37Z",
- "hours": 0.29,
- "peak_gib": 3.8,
+ "start": "2026-12-20T12:03:57Z",
+ "end": "2026-12-20T16:41:42Z",
+ "hours": 4.63,
+ "peak_gib": 12.65,
  "chunks": [
   {
    "key": "nriso-b1b-pydata__xarray-c0",
@@ -17,6 +17,18 @@
    "hours": 0.29,
    "peak_gib": 3.8,
    "cmd": "/usr/bin/env NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1b-pydata__xarray.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1b-pydata__xarray-c0.json NRISO_REPOS=pydata__xarray /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/venv/bin/python -u namerts_isolation.py b1b",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-b1b-pydata__xarray-c0",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-20T12:03:57Z",
+   "end": "2026-12-20T16:41:42Z",
+   "hours": 4.63,
+   "peak_gib": 12.65,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1b-pydata__xarray.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1b-pydata__xarray-c0.json NRISO_REPOS=pydata__xarray /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/venv/bin/python -u namerts_isolation.py b1b",
    "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
   }
  ],
