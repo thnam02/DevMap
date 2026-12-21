@@ -262,3 +262,4 @@ results/MORNING_REPORT_1221.md.
   The first profile run wrote no profile (env not passed; fixed b0cb535a/976cdb88; kept as profile.run1-noprofile.json).
 - 02:39Z sphinx-11503 PC re-trace (trace10 check, TRACE10_CHECK): NOT REPRODUCED on the PC too (differs, 22.1 s). The
   cloud's result is not a cloud fault; the row stays aside as on the cloud.
+- 02:53Z Cloud: load 14.5, 63 GiB free, disk 276 GB free of 484G. 7 NameRTS units running (B1 xarray c0 and c1, B1b seaborn and sphinx, B3 xarray, seaborn, sphinx; B3 sphinx waits for the sphinx 5.0 environment lock); memguard froze xarray c1 for 21 s at 02:49Z and thawed it. dask check running. No failures. PC: idle (shared-state round done, no trace unit); C: 30 GB free; repo in sync.
