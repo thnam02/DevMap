@@ -345,3 +345,8 @@ results/MORNING_REPORT_1221.md.
   31 rows, B3 pytest 8 rows; the copy root). 18 audit units ran or run; loadguard paused da-b1-xarray c1 and c0 (CPU
   demand 23-32: the audit units use ~3 CPUs each), all six NameRTS units still paused; 16 of 16 CPUs busy, 63 GiB free,
   disk 269 GB free. B3 sympy audit 6 rows. PC: C: 30 GB; design audit at b1 pvlib 39/50, no failed unit; loops up.
+- 04:45Z Check. Cloud: ssh ok; no new failed unit; finished with exit 0 since 04:15Z: da-b1-sympy c1 (0.71 h) and c3
+  (0.89 h), da-b3-sphinx c0 (0.51 h, 83 rows). Rows so far: B1b xarray 90, B3 xarray 71, B1 dask 30+38, B1 sqlalchemy
+  30+30, B3 sympy 21. 9.5 of 16 CPUs busy with 7 audit units and all 6 NameRTS units paused: resumed cj-da-b1-xarray-c1 by hand
+  (loadguard resumes one unit per 4 min). 63 GiB free, disk 269 GB free. PC: C: 30 GB; design audit at b1 seaborn
+  23/50, no failed unit; loops up.
