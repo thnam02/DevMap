@@ -979,3 +979,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Replay: 0 of 43 units; it waits for the pair check (8 of 18 finished).
 - Projection: PC 22 Dec 07:20Z (50 each), 24 Dec 07:10Z (200 each). Cloud with 8 long places: 22 Dec 07:40Z (50 each), 23 Dec 22:20Z at the
   breaking rates so far, 24 Dec 00:00Z (200 each). The long suites decide it. Changed: they take over cores once no short run waits.
+
+## 19:44Z — night watch
+
+- Cloud: 16 B1c runs (8 long, 8 short: every place taken), 1 pair-check unit, 0 failed units, 0 error rows since 17:00Z; 110 GiB available, 260 GB of disk.
+- PC: 6 B1c runs, 0 failed units, C: 23 GB free, no timing block.
+- sqlalchemy's first base suite pinned from its start (rank 9): about 1,712 s (unit start to outcomes). The nine unpinned ones: 1,661-1,905 s,
+  median 1,728 s. The user's 2,700 s line is far, but the slowness against the PC (B1 median 1,256 s) does not come from sharing a core.
+- Pair check: 17 of 18 passed; sqlalchemy's runs on the cloud. Replay 0 of 43.
+- Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 14:10Z (breaking rates so far), 23 Dec 22:50Z (200 each); PC 22 Dec 07:10Z, 09:50Z, 24 Dec 07:20Z.
