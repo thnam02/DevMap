@@ -976,3 +976,59 @@ adopted.
 **Steps.** Smoke test on 3 cases (2 sphinx, 1 sympy) with the measures and any prototype fault reported before the rest;
 then all cases. Output: results/statedeps/rows.jsonl and SUMMARY.md (per-case table, totals against the order-in-file
 mode, the overhead table, the verdict by the stop rule). Trees removed in the 12-20 cleanup are regenerated as needed.
+
+### 12a. Diagnostic and refinement round (user, 2026-12-21 ~02:40Z; declared after smoke cases 1-2 were seen, before any number of this round)
+
+**Why.** On smoke cases 1-2 the closure was complete but selected 95.5% of the test time (order in file: 84.2% and
+62.6%), and the plugin took +31% / +33% (touched) over the recorder alone, beyond the 25% limit of section 12. Smoke
+case 3 (B3 sympy__sympy-23950) left no recording: its first run (recorder alone) was killed by the OOM killer at the
+side slice's 2G limit (2026-12-21 02:39Z). **"Every smoke case" below therefore means cases 1-2**, the two with
+recordings; case 3 is reported as a prototype fault (memory) and is not scored.
+
+**No new recording** for A-C: everything comes from the recordings already made (touched.json and all.json of cases
+1-2), with the harness walk (v26_rerun.redo) redone for the scoring only. Script: research/v2/statedeps_variants.py,
+committed before its numbers. Output: results/statedeps/variants.json and the tables in results/statedeps/SUMMARY.md.
+
+**A. Diagnostic (both scopes, touched main).**
+1. Seed tests (those that run a changed function) and the cells they write, counted by kind: `g:` (module global),
+   `c:` (class attribute), `cache:` (lru_cache), `file:` (file still present after the test).
+2. Hub cells: the 10 written cells (written by any test of the recording) with the most reader tests, a reader being
+   a test whose read keys match the cell as `statedeps.read_keys` matches it; with how many of the closure's added
+   tests each one brings in (as the first cell of a test's `why`).
+3. Chains: for each failing test (ctx.truth) not run as a seed, the shortest chain of cells from a seed to it in the
+   closure's own graph (test t2 reached from an earlier selected test t1 when a cell t1 wrote matches a read key of
+   t2), and its number of hops (1 = read a cell a seed wrote). A failing test the closure never reaches: "none".
+
+**B. Variants** (selected = v2.6.0 default + the variant's added tests, scored as section 12 scores the closure:
+complete or not by missed_visible, original beside; share of test time; against order in file).
+- **V1 one hop:** added = later tests (same recording, recorded order) that read a cell a seed wrote; the added tests'
+  own writes do not spread.
+- **V2 static seed cells:** the seed tests' written cells are kept only when the changed functions can write them.
+  "Can write" is taken from byte-code at the base commit (the code the recording ran; the patched code is not read):
+  the changed functions and the package functions they call, transitively. A call is followed when it names a
+  function or class of the package directly (a global of the same module, a name imported from a package module, or
+  `module.name` on an imported package module) or as a method of the same class (`self.name`); a class called stands
+  for its `__init__`/`__new__`/`__call__`. Write targets in those functions: `STORE_GLOBAL x` / `DELETE_GLOBAL x`
+  (cell `g:MOD:x`); `STORE_ATTR a` / `DELETE_ATTR a` (any `c:*.a` and `g:*:a`); an item store or delete
+  (`STORE_SUBSCR`, `DELETE_SUBSCR`) or a call of a mutating method (append, extend, insert, add, update, setdefault,
+  pop, popitem, remove, discard, clear, register, `__setitem__`) on an object reached from a global `x` or an attribute
+  `a` (`g:MOD:x`, or `c:*.a` / `g:*:a`); a function of the closure decorated with `lru_cache`/`cache` (its
+  `cache:` cell); `file:` cells are kept when some function of the closure names a file-writing call (open, write,
+  write_text, write_bytes, dump, mkdir, makedirs, copy, copyfile, copy2, copytree, move, rename, replace, save).
+  The seed cells are the recorded writes of the seed tests that match one of these targets; from there the closure
+  spreads as before (the added tests' writes spread in full).
+- **V3:** V2 with one hop only (V1's rule on V2's seed cells).
+- **V4:** V2 without `file:` cells under a temporary or build directory (a path with a component `tmp`, `temp`,
+  `pytest-of-*`, `_build`, `build`, or under the system temporary directory), at the seeds and at every hop.
+
+**C. Rule for the 40 cases (fixed now).** A variant goes on to the full 40 cases only if, on each of smoke cases 1-2,
+it is complete (missed_visible empty) AND selects less test time than order in file. If none qualifies: stop, write
+results/statedeps/SUMMARY.md with "not adopted", the smoke table and the diagnostic, and do not run the 40 cases. The
+overhead limit of section 12 still applies to any variant that goes on.
+
+**D. Overhead.** Where the plugin's time goes in touched mode: (1) from the recordings: the fingerprint scan time the
+plugin writes (`scan_seconds`) against the measured extra time over the recorder alone; (2) one profiling run of smoke
+case 2 (sphinx-9591) at its base with the plugin in touched mode and a timing wrapper (scan: module fingerprints and
+cache checks; per-function byte-code analysis; the PY_START callback; the file audit hook; the rest), on the side slice
+under the same rules as the smoke runs. Its record is not used for any selection; indicative only, not for any timing
+table. Then: whether 25% is within reach, and by what change to the prototype (on its branch only).
