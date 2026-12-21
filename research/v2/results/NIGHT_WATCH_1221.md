@@ -255,3 +255,10 @@ results/MORNING_REPORT_1221.md.
   OOM killer at its 2G limit (side slice, MemoryMax=2G, standing rule) during the first run (recorder alone), after
   45 min CPU. No row was written; only alone.covmap.json.mp exists. A fault of the prototype's run on sympy (memory),
   not a test result. Not rerun: a higher limit needs the user's go. Smoke finished with 2 of 3 cases.
+- 02:52Z Shared-state round (user ~02:40Z): PLAN.md 12a declared (32b469b7) before any number. variants.json (e89dc309):
+  no variant complete on both recorded smoke cases with less time than order in file, so **not adopted**, the 40 cases
+  not run (SUMMARY.md). Profile (profile.json): fingerprint scan 12.8 s, sys.modules walk 2.1 s, PY_START 5.7 s, audit
+  hook >= 1.9 s. Correction to 02:39Z: case 3's OOM was in the normal recorder's run (alone), before the plugin ran.
+  The first profile run wrote no profile (env not passed; fixed b0cb535a/976cdb88; kept as profile.run1-noprofile.json).
+- 02:39Z sphinx-11503 PC re-trace (trace10 check, TRACE10_CHECK): NOT REPRODUCED on the PC too (differs, 22.1 s). The
+  cloud's result is not a cloud fault; the row stays aside as on the cloud.
