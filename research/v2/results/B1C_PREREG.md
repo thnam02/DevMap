@@ -219,6 +219,12 @@ from v2.6.0, as in the tag message: "selection-identical to v2.6.0 on 2,476 of 2
 row, B3 sphinx-11503, does not reproduce in v2.6.0 either; adds base-snapshot warming at recording, PROVISO_WARM_BASE=0
 turns it off". (The tool's own VERSION string at this tag still reads 2.6.0; rows carry the tag and the commit.)
 
+**Condition on step 4 (user, 21 December 2026), before any tool has run:** the base snapshot warmed at recording is used by
+a pair's selection only if both ran with the same interpreter, HOME, PATH and value budget. The step-4 runner
+(`research/v2/b1c_tools.py`, check in `warm_check.py`) compares them before every selection and writes the result in the
+row; if they differ it deletes the cached base, the selection takes a fresh one, and the row is marked. The row also says
+whether the first selection read the cached base. The pair's plain runs are read back from step 2, not repeated.
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
