@@ -421,3 +421,11 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   CPU demand of 39 and ~24 GiB each: loadguard paused dask c0-c3 and B1 xarray c1 (demand over 16), memguard froze
   B1 xarray c0 at 14 GiB available (07:13Z); they resume by the rules. 8.1 of 16 CPUs busy, 45 GiB available, disk
   264 GB free. Retries of dask c1 and c3 running; remerge-dask waits. PC: C: 29 GB; no unit running; loops up.
+- 07:45Z Check. Cloud: B3 sympy audit unit exit 0 (123 rows, all reproduced): pulled and committed; the cost audit is
+  complete for Part B, 9f-1 and 9f-3 (DESIGN_AUDIT.md 73225d7a, design_audit.json cf58a7c8, 9f1 rows 3d9629d2):
+  1875 rows equal, no candidate passes. Moved over 0.5 pts since 06:20Z (B3 sympy added): drop MANAGER on B3 A
+  2.6 -> 1.8; fallback off: syntax on B3 A 1.2 -> 1.6 (lost visible unchanged at 1984). Told the user. ordering.py reads
+  the cloud audit side files (32902f3f); `ordering.py all` started 07:45Z (tmux orderall). The dask c3 retry was
+  OOM-killed again at 07:38Z (peak 24.2 GiB): kept aside, marked failed, not retried again; remerge-dask still waits for
+  the c1 retry and will merge without c3. B3 seaborn NameRTS exit 0 (31 records), comparison regenerated (99529ec0,
+  71a0bd47). 13.9 of 16 CPUs busy, 24 GiB available, disk 263 GB free. PC: C: 29 GB; loops up.
