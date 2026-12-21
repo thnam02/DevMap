@@ -24,10 +24,24 @@ import trackf as T  # noqa: E402
 import warm_timing as WT  # noqa: E402
 
 BRANCH = os.environ.get("WARM_SRC") or os.path.expanduser("~/proviso-warm/src")
-V261 = os.path.join(WT.WT, "src")
-OUT = os.path.join(HERE, "results", "warm_base2")
+V261 = os.environ.get("V261_SRC") or os.path.join(WT.WT, "src")
+OUT = os.environ.get("WP_OUT") or os.path.join(HERE, "results", "warm_base2")
 WORKD = os.path.join(T.W, "warm_pairs2")
 CACHES = ("importstate_base.json", "import_funcs.json", "lookup_patterns.json", "names_index3.json")
+
+
+def commit(src):
+    """The commit a src folder is of: git, or the COMMIT file beside a copy without git (cloud)."""
+    c = os.path.join(os.path.dirname(src), "COMMIT")
+    return open(c).read().strip() if os.path.exists(c) else T.git(os.path.dirname(src), "rev-parse", "HEAD")
+
+
+def pairs():
+    """{project: (bench, id, parent)}: warm_timing.pick's pairs; WP_ITEMS: the list written on the PC (`items`)."""
+    if os.environ.get("WP_ITEMS"):
+        return json.load(open(os.environ["WP_ITEMS"]))
+    pk = {k: v[0] for k, v in WT.pick().items()}
+    return {p: (b, i, r["parent"]) for b, p, i, sc, r, st in T.items() if pk.get((b, p)) == i}
 
 
 def step(kind, job):
@@ -158,8 +172,8 @@ def project(bench, name, rid, row):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     doc = {"bench": bench, "project": name, "tree": tree, "parent": row["parent"], "map": os.path.join(d, "covmap.json")}
-    rec = {"at": T.now(), "bench": bench, "project": name, "id": rid, "branch": T.git(os.path.dirname(BRANCH), "rev-parse", "HEAD"),
-           "against": T.git(WT.WT, "rev-parse", "HEAD"), "load": os.getloadavg()[0]}
+    rec = {"at": T.now(), "bench": bench, "project": name, "id": rid, "branch": commit(BRANCH), "machine": os.environ.get("PROVISO_MACHINE", "pc"),
+           "against": commit(V261), "load": os.getloadavg()[0]}
     rec["record"] = child("record", doc, d, BRANCH)
     warm, kept = rd(st), os.path.join(d, "kept")
     shutil.copytree(st, kept)
@@ -204,24 +218,23 @@ def project(bench, name, rid, row):
 
 def run(names):
     os.makedirs(OUT, exist_ok=True)
-    pk = {k: v[0] for k, v in WT.pick().items()}
-    rows = {(b, p, i): r for b, p, i, sc, r, st in T.items()}
-    head = T.git(os.path.dirname(BRANCH), "rev-parse", "HEAD")
-    p = os.path.join(OUT, "pairs.jsonl")
-    done = {r["project"] for r in map(json.loads, open(p)) if r["branch"] == head} if os.path.exists(p) else set()
+    pk, p = pairs(), os.path.join(OUT, "pairs.jsonl")
+    done = {r["project"] for r in map(json.loads, open(p))} if os.path.exists(p) else set()     # (test-only commits differ)
     for n in names or WT.B1 + WT.HO:
-        b = "heldout" if n in WT.HO else "b1"
         if n in done:
             continue
+        b, i, parent = pk[n]
         try:
-            project(b, n, pk[(b, n)], rows[(b, n, pk[(b, n)])])
+            project(b, n, i, {"parent": parent})
         except Exception as e:  # noqa: BLE001
             T.log("FAIL", n, repr(e)[:1500])
     report()
 
 
 def report():
-    rows = {r["project"]: r for r in map(json.loads, open(os.path.join(OUT, "pairs.jsonl")))}
+    import glob
+    rows = {r["project"]: r for f in [*glob.glob(os.path.join(HERE, "results", "cloud", "warm_pairs2", "*", "pairs.jsonl")),
+                                      os.path.join(OUT, "pairs.jsonl")] if os.path.exists(f) for r in map(json.loads, open(f))}
     order = [p for p in WT.B1 + WT.HO if p in rows]
     same = sum(all(x["identical"] for x in rows[p]["files"].values()) for p in order)
     none = sum(not any(rows[p]["first_selection"][k] for k in ("base_samples", "import_passes", "analyses")) for p in order)
@@ -236,11 +249,11 @@ def report():
              for x in r["files"].values()]
         f = r["first_selection"]
         L.append(f"| {p} | {r['id'][:10]} | " + " | ".join(c) + f" | {f['base_samples']} | {f['import_passes']} | {f['analyses']} | {'yes' if r['selection_equal'] else 'NO'} |")
-    L += ["", "## Seconds added to recording, per step (PC, loaded with B1c runs; the paper's figures come from the quiet block)", "",
+    L += ["", "## Seconds added to recording, per step (PC loaded with B1c runs; cloud where marked, never in a timing table; the paper's figures come from the quiet block)", "",
           "| project | recording with warming | base snapshot | import-only pass | per-base analyses | all three | first selection |", "|---" * 7 + "|"]
     for p in order:
         r, w = rows[p], rows[p]["record"]["warm"]
-        L.append(f"| {p} | {r['record']['record_s']:.1f} | {w.get('base_snapshot', 0):.2f} | {w.get('import_only_pass', 0):.2f} | "
+        L.append(f"| {p}{' (cloud)' if r.get('machine') == 'cloud' else ''} | {r['record']['record_s']:.1f} | {w.get('base_snapshot', 0):.2f} | {w.get('import_only_pass', 0):.2f} | "
                  f"{w.get('lookup_patterns', 0) + w.get('name_index', 0):.2f} | {w.get('all', 0):.2f} | {r['first_selection']['selection_s']:.2f} |")
     if order:
         L.append(f"\nMedian of all three: {statistics.median(rows[p]['record']['warm'].get('all', 0) for p in order):.1f} s.")
@@ -250,4 +263,4 @@ def report():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    step(a[1], a[2]) if a[:1] == ["step"] else run(a[1:]) if a[:1] == ["run"] else report() if a[:1] == ["report"] else sys.exit(__doc__)
+    step(a[1], a[2]) if a[:1] == ["step"] else run(a[1:]) if a[:1] == ["run"] else report() if a[:1] == ["report"] else print(json.dumps(pairs(), indent=1)) if a[:1] == ["items"] else sys.exit(__doc__)
