@@ -205,3 +205,24 @@ results/MORNING_REPORT_1221.md.
 - 12-21 00:14Z No change: cloud idle behind the 4 frozen B1 xarray NameRTS chunks (15.8 GiB free, disk 37 GB); PC: datasette block settling behind mc-b1b-251; C: 30 GB free.
 - 00:44Z No change: cloud idle behind the 4 frozen B1 xarray NameRTS chunks (15.8 GiB free, disk 37 GB); PC: datasette block settling behind mc-b1b-251; C: 30 GB free.
 - 01:14Z No change: cloud idle behind the 4 frozen B1 xarray NameRTS chunks (15.8 GiB free, disk 37 GB); PC: datasette block settling behind mc-b1b-251; C: 30 GB free.
+
+### User decisions 2026-12-21 ~01:40Z, carried out
+- 01:42Z PC: mc-b1b-251 stopped (user's go). The datasette re-record block then settled and ran: exit 0, not discarded
+  (01:48:55Z); recordings.jsonl committed. lanes/miss_causes_run.sh (809216d4): a unit that would wait (v2.5.1
+  ablation, v2.5.1 validation, the redos) or would run in a Track F timing block is skipped and tried again every 2 h;
+  loop restarted 01:48Z (mc-b1b-23/25/251 skipped: the v2.5.1 ablation is still pending).
+- 01:47Z Cloud: the four frozen B1 xarray NameRTS chunks stopped (user's option a; 12 pairs had finished on the cloud,
+  c0 1 with an error, rerun). cloud/nriso_cloud.sh c86b35bc: NRISO_PAR chunks at a time, and a job memguard stops for a
+  deadlock runs again. cloud/memguard.sh 1a762ee8: when every NameRTS job is frozen and none can thaw for 10 min, the
+  youngest is stopped and requeued. B1 xarray restarted with NRISO_PAR=2.
+- Other cleared work started at once: NameRTS isolation of B1b seaborn, B1b sphinx, B3 xarray, B3 seaborn, B3 sphinx.
+  These had never rerun after the 12-20 home-link fault (their specs were marked started). B3 sympy not started (sympy
+  NameRTS isolation cannot fit in memory: B1 and B1b sympy were stopped for that). Pull markers of the two jobs whose
+  later results were never copied (b1b xarray 16:41Z, b3 flask 21:22Z) set aside: both pulled 01:48-01:49Z.
+- dask "can't start new thread": the cloud's task and process limits are higher than the PC's (unit pids.max 144,028
+  vs 29,802; ulimit -u 480,094 vs 99,341). Cause: the harness's 10 GB address-space cap with 16 CPUs (numpy, pyarrow,
+  dask size thread pools by CPUs): thread room 158-161 on the cloud vs 201 on the PC; with CPUAffinity=0-11, 231 in all
+  as on the PC. unit_props/dask adds CPUAffinity=0-11 (TOOL_ADJUSTMENTS.md fd53f1f9); dask check rerun 01:51Z.
+- B3 321 / 297: the 322nd case, sphinx-doc__sphinx-11503 (OpenHands), is the cloud trace row that did not reproduce
+  (kept aside); it was complete under v2.6.0 default (0 missed visible), so with it B3 reads 298 of 322. The reports'
+  "left out: 8 of 1884" omits it: 9 of 1885 left out (0.48%, under the 1% stop line).
