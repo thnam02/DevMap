@@ -151,3 +151,11 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 16:20Z: rows PC 16 (2 breaking), cloud 16 of the nine (5 breaking); datasette question open.
 - 16:50Z: cloud stopped cleanly for c2d-standard-32 (RESUME_C2D.md); datasette TMPDIR fault fixed; 21 old-machine plain runs superseded. Warm-base: the two differing rows are explained (sphinx-11503 does not reproduce in v2.6.0 itself; pylint-4492 was a harness path fault of the cloud replay); 20 pylint rows being replayed; B3 sympy 10 rows left.
 - 17:45Z: cloud runs again (c2d-standard-32, NameRTS held); warm-base evidence complete, waits for the user's decision; projection in NIGHT_WATCH_1221.md 17:45Z.
+
+## 18:51Z: state
+
+- Timing block: held by the user (18:27Z) until warm base round 2 is reviewed. The PC runs B1c.
+- Warm base round 2 (perf/warm-base): recording also does the import-only pass and the per-base analyses. Unit tests pass (393, 3 skipped);
+  pair check 5 of 18 done, all cache files byte-identical to v2.6.1's. Full replay (43 units) queued, not started. No tag.
+- B1c cloud: 24 runs at 18:44Z, back to 16 at 18:49Z by the user's half-limit rule (sqlalchemy suite 1,828 s of 3,600). No pair list is frozen yet.
+- NameRTS (7 jobs) waits for free cores.
