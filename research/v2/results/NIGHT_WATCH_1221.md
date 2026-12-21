@@ -1023,3 +1023,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: 6 B1c runs, 0 failed units, C: 23 GB free, no timing block.
 - sqlalchemy pinned from the start, ranks 9-14: base 1,634-1,805 s (median 1,720; unpinned 1,728). First breaking pair: 1 of 15.
 - Projection: cloud 22 Dec 06:10Z (50 each), 23 Dec 17:10Z (breaking rates so far), 23 Dec 22:00Z (200 each); PC 22 Dec 07:10Z, 07:20Z, 24 Dec 07:10Z.
+
+## 21:44Z — night watch
+
+- Cloud: 16 B1c runs (every place taken), 4 replay units, 0 failed units, 0 error rows since 17:00Z; 15 of 16 cores busy, 107 GiB available, 260 GB of disk.
+- Round-2 replay: 8 of 43 units done; 298 rows, all identical, no step left to a first selection. B3 sympy 73 of 123 rows. End about 00:45Z.
+- PC: 6 B1c runs, 0 failed units, C: 23 GB free, no timing block.
+- Projection: cloud 22 Dec 06:40Z (50 each), 23 Dec 17:40Z (breaking rates so far), 23 Dec 22:30Z (200 each); PC 22 Dec 07:10Z, 07:10Z, 24 Dec 07:00Z.
