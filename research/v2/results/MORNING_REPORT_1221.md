@@ -144,3 +144,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - Correction 15:25Z: cloud rows of the nine at 15:20Z: 8, not 9.
 - 15:55Z: slowdown cloud vs PC 1.8-2.8x (datasette 14.5x, asked); projection plain runs PC 27-108 h (~69 h at current breaking rates), cloud 27-108 h; step-3 estimate pending.
 - 16:20Z: rows PC 16 (2 breaking), cloud 16 of the nine (5 breaking); datasette question open.
+- 16:50Z: cloud stopped cleanly for c2d-standard-32 (RESUME_C2D.md); datasette TMPDIR fault fixed; warm-base replays: 2 unexplained differences (B3 sphinx 1, B1b pylint 1), under investigation.
