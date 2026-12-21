@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T23:20:19Z",
+ "at": "2026-12-21T23:40:23Z",
  "projects": {
   "datasette": {
    "examined": 45,
@@ -84,9 +84,9 @@
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 21,
-   "eligible": 21,
-   "core": 21,
+   "examined": 25,
+   "eligible": 25,
+   "core": 25,
    "breaking": 2,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
