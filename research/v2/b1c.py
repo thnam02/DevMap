@@ -23,7 +23,11 @@ the stop point and is not in the set.
   python b1c.py freeze PROJECT        the frozen pair list: results/b1c/PROJECT/pairs.json and PAIRS.md
 Run with the project's interpreter (as b1.py): its package-set hash must equal B1's (B1C_PREREG.md).
   python b1c.py torun PROJECT [RANK..]  ranks to start now, given the ranks in flight
-Env: PROVISO_WORK; PROVISO_TEST_TIMEOUT as B1 (1800, sqlalchemy 3600); B1C_MACHINE=cloud on the cloud."""
+Env: PROVISO_WORK; PROVISO_TEST_TIMEOUT 3600 (user, 2026-12-21: every project); B1C_MACHINE=cloud on the cloud;
+B1C_RETRY=1: the second run of a pair whose suite timed out at 3,600 s (run with at most 4 plain runs active); a
+second timeout is final ("timeout twice").
+(user, 2026-12-21) Rows that timed out under the earlier 1,800 s limit are superseded (kept, listed in
+results/b1c/PROJECT/superseded.jsonl) and their pairs run again."""
 from __future__ import annotations
 
 import json
@@ -35,12 +39,14 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-os.environ.setdefault("PROVISO_TEST_TIMEOUT", "1800")
+os.environ.setdefault("PROVISO_TEST_TIMEOUT", "3600")   # (user, 2026-12-21) 3,600 s for every project
 import b1 as B  # noqa: E402
 import pipeline as PL  # noqa: E402
 
 OUT = os.path.join(HERE, "results", "b1c")
 CORE, BREAK, CAP = 50, 15, 200
+RETRY = os.environ.get("B1C_RETRY") == "1"
+LIMIT = 3600
 LIST = 400   # candidates listed: the core continues past CAP if it needs to (the cap is the extension's)
 START = {
     "datasette": "158c88f259f5f811bd767c9ca101c636548260b9", "loguru": "27821402e1e228b096dd8b4d05ce5d116d19e93b",
@@ -129,7 +135,7 @@ def do_pair(name, rank):
     p, c = x["parent"], x["id"]
     fp, ok_env = fingerprint_ok(name)
     row = {"id": c, "parent": p, "rank": rank, "merge": x.get("merge"), "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
-           "suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"]), "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+           "suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"]), "timeout_retry": RETRY, "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not ok_env:
         row.update({"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's {ENV_HASH[name]}"})
         return write(name, row)
@@ -149,7 +155,8 @@ def do_pair(name, rank):
         try:
             base = PL.run_tests(tree, os.path.join(d, "base_outcomes.json"))
         except subprocess.TimeoutExpired:
-            row.update({"status": "skip", "why": "the suite timed out at the parent"})
+            row.update({"status": "skip", "why": "timeout twice (at the parent)" if RETRY else
+                        "the suite timed out at the parent"})
             base = None
         if base is not None:
             base_s = round(time.time() - t, 1)
@@ -177,6 +184,10 @@ def do_pair(name, rank):
                 finally:
                     B.to_parent(tree, p)
                 row["breaking_S"] = bool(row["S"].get("failing"))
+                if RETRY:
+                    for sc in ("S", "F"):
+                        if row[sc].get("timeout"):
+                            row[sc]["timeout_twice"] = True
     except Exception as e:  # noqa: BLE001
         row.update({"status": "error", "error": repr(e)[:500]})
     row["secs"] = round(time.time() - t0, 1)
@@ -194,18 +205,62 @@ def write(name, row):
     return row
 
 
-def rows(name):
+def timed_out(r):
+    return (r.get("status") == "skip" and str(r.get("why", "")).startswith("the suite timed out")) or \
+        (r.get("status") == "ok" and any((r.get(sc) or {}).get("timeout") for sc in ("S", "F")))
+
+
+def all_rows(name):
     p = os.path.join(OUT, name, "plain.jsonl")
-    out = {}
+    out = []
     if os.path.exists(p):
         for line in open(p):
             try:
-                r = json.loads(line)
+                out.append(json.loads(line))
             except ValueError:
-                continue
-            if r.get("status") in ("ok", "skip"):
-                out[r["rank"]] = r   # the last row of a rank wins (an error row is retried, never counted)
+                pass
     return out
+
+
+def superseded(name):
+    p = os.path.join(OUT, name, "superseded.jsonl")
+    return {(x["rank"], x["start"]) for x in (json.loads(l) for l in open(p))} if os.path.exists(p) else set()
+
+
+def mark_superseded(name):
+    """(user, 2026-12-21) a row that timed out under a limit below 3,600 s is superseded: kept, listed here."""
+    sup = superseded(name)
+    new = [r for r in all_rows(name) if timed_out(r) and (r.get("suite_limit_s") or 0) < LIMIT
+           and (r["rank"], r["start"]) not in sup]
+    if new:
+        with open(os.path.join(OUT, name, "superseded.jsonl"), "a") as fh:
+            for r in new:
+                fh.write(json.dumps({"rank": r["rank"], "id": r["id"], "start": r["start"],
+                                     "superseded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                     "why": f"timed out under the {r.get('suite_limit_s')} s limit; the limit is "
+                                            f"{LIMIT} s from 2026-12-21 (user): the pair runs again"}) + "\n")
+    return len(new)
+
+
+def rows(name):
+    """Counted rows per rank: ok and skip rows, not superseded, and not a first timeout at 3,600 s (that pair runs
+    once more: pending_retry); the last such row of a rank wins (an error row is retried, never counted)."""
+    sup = superseded(name)
+    out = {}
+    for r in all_rows(name):
+        if r.get("status") not in ("ok", "skip") or (r["rank"], r.get("start")) in sup:
+            continue
+        if timed_out(r) and ((r.get("suite_limit_s") or 0) < LIMIT or not r.get("timeout_retry")):
+            continue
+        out[r["rank"]] = r
+    return out
+
+
+def pending_retry(name):
+    """Ranks whose run timed out at 3,600 s once and that have no counted row: their second run is due."""
+    counted = rows(name)
+    return sorted({r["rank"] for r in all_rows(name) if timed_out(r) and (r.get("suite_limit_s") or 0) >= LIMIT
+                   and not r.get("timeout_retry") and r["rank"] not in counted})
 
 
 def state(name):
