@@ -1,0 +1,1236 @@
+{
+ "pool": "2",
+ "pairs": {
+  "B1b/pydata__xarray-4879": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-4879",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11747,
+    "R": {
+     "selected": 6264,
+     "files": 19,
+     "time_share": 0.7042,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 276, in run_b1b\n    rec[\"as_is_check\"] = summary(b1b_one(B, P, r, meta[i], {}, \"nr-cache-isocheck\", excl))\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 388.3,
+   "at": "2026-12-20T11:46:35Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6386": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6386",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6830,
+    "R": {
+     "selected": 660,
+     "files": 4,
+     "time_share": 0.4209,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T11:46:57Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6394": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6394",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6831,
+    "R": {
+     "selected": 1228,
+     "files": 5,
+     "time_share": 0.2146,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.1,
+   "at": "2026-12-20T11:47:19Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6400": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6400",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6987,
+    "R": {
+     "selected": 4484,
+     "files": 23,
+     "time_share": 0.9711,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.6,
+   "at": "2026-12-20T11:47:37Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6461": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6461",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 7011,
+    "R": {
+     "selected": 330,
+     "files": 2,
+     "time_share": 0.1675,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 19.5,
+   "at": "2026-12-20T11:47:57Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6548": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6548",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6969,
+    "R": {
+     "selected": 263,
+     "files": 1,
+     "time_share": 0.1595,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.9,
+   "at": "2026-12-20T11:48:11Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6598": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6598",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6975,
+    "R": {
+     "selected": 477,
+     "files": 2,
+     "time_share": 0.0459,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.1,
+   "at": "2026-12-20T11:48:24Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6599": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6599",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.1584,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.8,
+   "at": "2026-12-20T11:48:37Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6601": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6601",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.123,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 15.4,
+   "at": "2026-12-20T11:48:53Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6721": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6721",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 24.7,
+    "universe": 11644,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data"
+     ],
+     "missed_visible": [
+      "xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.4,
+   "at": "2026-12-20T11:49:10Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6744": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6744",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11672,
+    "R": {
+     "selected": 1826,
+     "files": 1,
+     "time_share": 0.323,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.8,
+   "at": "2026-12-20T11:49:25Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6798": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6798",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11688,
+    "R": {
+     "selected": 5144,
+     "files": 20,
+     "time_share": 0.4156,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.1,
+   "at": "2026-12-20T11:49:41Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6804": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6804",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 21.9,
+    "universe": 11685,
+    "R": {
+     "selected": 11592,
+     "files": 43,
+     "time_share": 0.9941,
+     "test_s": 125.3,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.3,
+   "at": "2026-12-20T11:49:58Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6823": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6823",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11689,
+    "R": {
+     "selected": 1081,
+     "files": 5,
+     "time_share": 0.1136,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.2,
+   "at": "2026-12-20T11:50:14Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6857": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6857",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11697,
+    "R": {
+     "selected": 8037,
+     "files": 23,
+     "time_share": 0.9588,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 15.7,
+   "at": "2026-12-20T11:50:30Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6882": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6882",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11691,
+    "R": {
+     "selected": 1786,
+     "files": 4,
+     "time_share": 0.2464,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.0,
+   "at": "2026-12-20T11:50:47Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6889": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11695,
+    "R": {
+     "selected": 4980,
+     "files": 13,
+     "time_share": 0.4538,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.2,
+   "at": "2026-12-20T11:51:04Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6938": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6938",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11694,
+    "R": {
+     "selected": 11557,
+     "files": 40,
+     "time_share": 0.9943,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.5,
+   "at": "2026-12-20T11:51:21Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6971": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6971",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11728,
+    "R": {
+     "selected": 11591,
+     "files": 40,
+     "time_share": 0.9944,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.4,
+   "at": "2026-12-20T11:51:38Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6992": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6992",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11723,
+    "R": {
+     "selected": 2122,
+     "files": 6,
+     "time_share": 0.2569,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.3,
+   "at": "2026-12-20T11:51:56Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6999": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6999",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11703,
+    "R": {
+     "selected": 1572,
+     "files": 8,
+     "time_share": 0.1595,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.7,
+   "at": "2026-12-20T11:52:15Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7003": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7003",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11710,
+    "R": {
+     "selected": 9239,
+     "files": 33,
+     "time_share": 0.99,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 15.9,
+   "at": "2026-12-20T11:52:31Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7052": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7052",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11742,
+    "R": {
+     "selected": 9332,
+     "files": 38,
+     "time_share": 0.9916,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.8,
+   "at": "2026-12-20T11:52:50Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7089": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7089",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 27.4,
+    "universe": 11731,
+    "R": {
+     "selected": 11594,
+     "files": 41,
+     "time_share": 0.9945,
+     "test_s": 133.22,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.5,
+   "at": "2026-12-20T11:53:07Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7101": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7101",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11728,
+    "R": {
+     "selected": 5164,
+     "files": 20,
+     "time_share": 0.5627,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 20.6,
+   "at": "2026-12-20T11:53:28Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7105": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11739,
+    "R": {
+     "selected": 11605,
+     "files": 40,
+     "time_share": 0.9936,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.4,
+   "at": "2026-12-20T11:53:46Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7112": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7112",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11738,
+    "R": {
+     "selected": 9323,
+     "files": 33,
+     "time_share": 0.9889,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.5,
+   "at": "2026-12-20T11:54:05Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7120": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7120",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11732,
+    "R": {
+     "selected": 487,
+     "files": 2,
+     "time_share": 0.0311,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 19.2,
+   "at": "2026-12-20T11:54:24Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7147": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7147",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11740,
+    "R": {
+     "selected": 2200,
+     "files": 6,
+     "time_share": 0.2438,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.5,
+   "at": "2026-12-20T11:54:42Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7150": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7150",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11741,
+    "R": {
+     "selected": 1717,
+     "files": 5,
+     "time_share": 0.2175,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.0,
+   "at": "2026-12-20T11:55:03Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7203": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11753,
+    "R": {
+     "selected": 4096,
+     "files": 14,
+     "time_share": 0.4071,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.2,
+   "at": "2026-12-20T11:55:25Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7229": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7229",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11826,
+    "R": {
+     "selected": 827,
+     "files": 4,
+     "time_share": 0.0739,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.7,
+   "at": "2026-12-20T11:55:43Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7233": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7233",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11812,
+    "R": {
+     "selected": 198,
+     "files": 1,
+     "time_share": 0.0076,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 19.9,
+   "at": "2026-12-20T11:56:03Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7347": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7347",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11848,
+    "R": {
+     "selected": 9262,
+     "files": 30,
+     "time_share": 0.9837,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 20.0,
+   "at": "2026-12-20T11:56:23Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7391": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7391",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11968,
+    "R": {
+     "selected": 4323,
+     "files": 8,
+     "time_share": 0.7291,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 20.6,
+   "at": "2026-12-20T11:56:44Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7393": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7393",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11950,
+    "R": {
+     "selected": 2475,
+     "files": 9,
+     "time_share": 0.245,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.6,
+   "at": "2026-12-20T11:57:05Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7400": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7400",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11966,
+    "R": {
+     "selected": 5159,
+     "files": 14,
+     "time_share": 0.4827,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-pydata__xarray/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-pydata__xarray/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.8,
+   "at": "2026-12-20T11:57:22Z",
+   "machine": "cloud"
+  }
+ }
+}
