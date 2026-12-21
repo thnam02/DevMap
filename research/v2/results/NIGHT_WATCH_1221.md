@@ -965,3 +965,4 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Now both versions run from equally long folders (the script refuses otherwise). sqlglot's row kept in pairs_superseded.jsonl and
   run again; the cloud's four checks (no row yet) stopped, marker first, and started again. In use, recording and selection
   run from one installation, so the order is the same for both.
+- Fault of mine: from 19:05Z to 19:12Z no short B1c run started (the scheduler waited for the long runs to fall to 8): 2 places empty. Fixed.
