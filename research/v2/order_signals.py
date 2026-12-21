@@ -44,12 +44,11 @@ def parse_fx(key):
         return "setup", "", "<setup/teardown>", key.split("@", 1)[1], ""
     if key.startswith("<import>@"):
         return "import", "", "<import>", key.split("@", 1)[1], ""
-    m = re.match(r"^(.*)::([^:@]+)@(.*)\[(\d+)\]$", key)
+    # BASEID may hold "::" (a class) and the scope node may hold brackets and newlines (parameter ids): the name is the
+    # first "::IDENTIFIER@" and the parameter index the last "[N]"
+    m = re.match(r"^(.*?)::([A-Za-z_]\w*)@(.*)\[(\d+)\]$", key, re.S)
     if not m:
-        m2 = re.match(r"^([^:@]*)::([^:@]+)@(.*)\[(\d+)\]$", key)
-        if not m2:
-            return "unknown", "", key, "", ""
-        m = m2
+        return "unknown", "", key, "", ""
     return "fixture", m.group(1), m.group(2), m.group(3), m.group(4)
 
 
@@ -133,8 +132,12 @@ def file_signals(m, f, missed, conf):
                 d["with_code"] = d["with_code"] or bool(rec.get("funcs") or rec.get("classes"))
             elif kind == "setup" and (rec.get("funcs") or rec.get("classes")):
                 setup[node] = len(rec.get("funcs") or [])
-            if k in first_use and t in missed and kind in ("fixture", "setup"):
-                shared_into_missed[(kind, name if kind == "fixture" else node)] += 1
+            if k in first_use and t in missed:
+                if kind == "fixture":
+                    where = "project" if fixtures[name]["defined"].startswith("project") else "outside"
+                    shared_into_missed[(where, name)] += 1
+                elif kind == "setup" and (rec.get("funcs") or rec.get("classes")):
+                    shared_into_missed[("setup", node)] += 1
             first_use.setdefault(k, i)
     proj = {n: d for n, d in fixtures.items() if d["defined"].startswith("project")}
     nonfun = {n: d for n, d in fixtures.items() if set(d["scopes"]) - {"function"}}
@@ -144,7 +147,9 @@ def file_signals(m, f, missed, conf):
         "fixtures": len(fixtures), "fixtures_project": sorted(proj), "fixtures_outside": sorted(set(fixtures) - set(proj)),
         "fixtures_nonfunction_scope": {n: dict(d["scopes"]) for n, d in nonfun.items()},
         "fixtures_project_nonfunction": sorted(n for n in nonfun if n in proj),
-        "shared_instances_into_missed": sorted(f"{k[0]}:{k[1]}" for k in shared_into_missed),
+        "shared_into_missed_project": sorted(k[1] for k in shared_into_missed if k[0] == "project"),
+        "shared_into_missed_outside": sorted(k[1] for k in shared_into_missed if k[0] == "outside"),
+        "shared_setup_into_missed": sorted(k[1] for k in shared_into_missed if k[0] == "setup"),
         "setup_with_code": setup,
         "reads": len(reads), "reads_tmp_or_build": sorted(p for p in reads if TMPLIKE.search(p))[:10],
         "dirs": len(dirs), "always": always, "unrecorded": unrecorded,
@@ -204,14 +209,16 @@ def main():
           "earlier test of the same file (pytest set it up once for both). Reads: files read under the root (any under "
           "build or temporary folders). Writes: never recorded.", "",
           "| Case | Repo | Missed (visible) | Order-in-file completes | Files | Project fixtures | Non-function-scope "
-          "project fixtures | Instances shared into a missed test | Shared set-up with code | Reads (tmp/build) | "
-          "Always / unrecorded |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "project fixtures | Project instances shared into a missed test | Outside-project instances shared into a "
+          "missed test | Set-up with code shared into a missed test | Reads (under build/tmp-named folders) | "
+          "Always / unrecorded |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for c in cases:
         fs = c["files"]
         pf = sorted({n for f in fs for n in f["fixtures_project"]})
         nf = sorted({n for f in fs for n in f["fixtures_project_nonfunction"]})
-        sh = sorted({n for f in fs for n in f["shared_instances_into_missed"]})
-        su = sum(len(f["setup_with_code"]) for f in fs)
+        sh = sorted({n for f in fs for n in f["shared_into_missed_project"]})
+        so = sorted({n for f in fs for n in f["shared_into_missed_outside"]})
+        su = sorted({n for f in fs for n in f["shared_setup_into_missed"]})
         rd = sum(f["reads"] for f in fs)
         rt = sorted({p for f in fs for p in f["reads_tmp_or_build"]})
         al = sum(f["always"] for f in fs)
@@ -219,7 +226,9 @@ def main():
         L.append(f"| {c['id']} | {c['repo'].split('__')[1]} | {c['missed_visible']} | "
                  f"{'yes' if c['order_in_file_completes'] else 'no (' + str(c['order_in_file_missed_visible']) + ')'} | "
                  f"{len(fs)} | {', '.join(pf[:6]) + (' …' if len(pf) > 6 else '') or '—'} | {', '.join(nf[:6]) or '—'} | "
-                 f"{', '.join(sh[:5]) + (' …' if len(sh) > 5 else '') or '—'} | {su} | {rd} ({len(rt)}) | {al} / {un} |")
+                 f"{', '.join(sh[:5]) + (' …' if len(sh) > 5 else '') or '—'} | "
+                 f"{', '.join(so[:4]) + (' …' if len(so) > 4 else '') or '—'} | {len(su)} of {len(fs)} files | "
+                 f"{rd} ({', '.join(rt) or 'none'}) | {al} / {un} |")
     open(os.path.join(RES, "stats", "ORDER_SIGNALS.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L))
 
