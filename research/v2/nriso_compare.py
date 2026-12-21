@@ -11,6 +11,8 @@ entry (`before`) and its isolated entry have a result and the pair has no error.
 Measures per bench and project: breaking scenarios; complete (no failing test missed); no failing test selected (every
 failing test missed); test-time share (mean, median; paired difference isolated minus single-process).
 B1 sympy: did not run in isolation (memory); its NameRTS result is the stored single-process rows, labelled so.
+B1 dask chunk 3 (12 of 50 pairs): the same, after two oom-kills (results/cloud/nriso_memory/b1-dask-c3.json; user
+2026-12-21 ~07:55Z). Every table shows per project how many pairs are isolated and how many single-process.
 Output: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md and .json.
 """
 import glob
@@ -27,6 +29,21 @@ OUT = os.path.join(RES, "stats")
 SYMPY = ("B1 sympy: **did not run in isolation (memory)**. NameRTS's isolation keeps one live process per test file; "
          "measured 610 test files x ~320 MB = ~195 GB per pair, on a machine with 125 GiB. NameRTS's B1 sympy result in "
          "every table is the stored single-process rows, labelled as such.")
+MEMDIR = os.path.join(RES, "cloud", "nriso_memory")
+
+
+def memory_skipped():
+    """{(bench, project): record} for pairs that did not run in isolation (memory), besides B1 sympy (all pairs)."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(MEMDIR, "*.json"))):
+        d = json.load(open(f))
+        d["file"] = os.path.relpath(f, HERE)
+        out.setdefault((d["bench"], d["project"]), []).append(d)
+    return out
+
+
+def same_project(p, q):
+    return p == q or p in q or q in p
 
 
 def sources():
@@ -50,6 +67,7 @@ def pairs():
 
 
 COUNTED: set = set()
+CASES: dict = {}
 
 
 def failing_map():
@@ -59,6 +77,9 @@ def failing_map():
     cs = SA.load()
     cs = cs[0] if isinstance(cs, tuple) else cs
     m = {}
+    for c in cs:
+        if c["bench"] in ("B1", "B1b", "B3"):
+            CASES.setdefault((c["bench"], c["project"]), set()).add(str(c["id"])[:12])
     COUNTED.update((c["bench"], c["project"]) for c in cs if c["bench"] in ("B1", "B1b", "B3"))
     for c in cs:
         r = c["row"]
@@ -82,9 +103,13 @@ def find_failing(fm, bench, proj, rid, sc):
 def main():
     ps, src = pairs()
     fm = failing_map()
+    mem = memory_skipped()
+    skip_ids = {(b, p): {i for d in v for i in d["pair_ids"]} for (b, p), v in mem.items()}
     acc, rows = {}, []
     for k, r in ps.items():
         bench, proj = r.get("bench"), r.get("project")
+        if str(r.get("id"))[:12] in skip_ids.get((bench, proj), ()):
+            continue   # did not run in isolation (memory): any record here is a copy of the PC's file, not an isolated run
         a = acc.setdefault((bench, proj), {"pairs": 0, "both": 0, "errors": 0, "no_failing_data": 0, "scen": 0,
                                            "breaking": 0, "complete_1p": 0, "complete_iso": 0, "complete_1p_o": 0,
                                            "complete_iso_o": 0, "none_1p": 0, "none_iso": 0, "none_1p_o": 0,
@@ -160,6 +185,37 @@ def main():
         t = tot.setdefault(bench, {k: (0 if not isinstance(v, list) else []) for k, v in a.items()})
         for k, v in a.items():
             t[k] = t[k] + v
+    # per counted project: pairs isolated (both modes, no error) and single-process (memory / not yet run / error)
+    iso_ids = {}
+    for k, r in ps.items():
+        rb, rp, rid = r.get("bench"), r.get("project"), str(r.get("id"))[:12]
+        if r.get("error") or rid in skip_ids.get((rb, rp), ()):
+            continue
+        bef, iso = r.get("before") or {}, r.get("isolated") or {}
+        if any(bef.get(sc) and iso.get(sc) and not bef[sc].get("did_not_run") and not iso[sc].get("did_not_run")
+               for sc in ("S", "F", "R", "A")):
+            iso_ids.setdefault((rb, rp), set()).add(rid)
+    cov = {}
+    L += ["", "Pairs per counted project: isolated, or NameRTS's stored single-process rows (labelled by why). Every "
+          "table that uses NameRTS's result takes the isolated row where there is one and the single-process row "
+          "otherwise.", "",
+          "| Bench | Project | Counted pairs | Isolated | Single-process: memory | Single-process: not yet run | Note |",
+          "|---|---|---|---|---|---|---|"]
+    for (b, p), ids in sorted(CASES.items()):
+        got = set().union(*[v for (rb, rp), v in iso_ids.items() if rb == b and same_project(rp, p)] or [set()]) & ids
+        if (b, p) == ("B1", "sympy"):
+            m_ids, note = set(ids), "did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine"
+        else:
+            recs = [d for (rb, rp), v in mem.items() if rb == b and same_project(rp, p) for d in v]
+            m_ids = {i for d in recs for i in d["pair_ids"]} & ids
+            note = "; ".join(f"chunk {d['chunk']}: did not run in isolation (memory), peak {d['peak_gib_seen']} GiB "
+                             f"in {len(d['runs'])} runs" for d in recs)
+        got -= m_ids
+        cov[f"{b} {p}"] = {"counted": len(ids), "isolated": len(got), "single_memory": len(m_ids),
+                           "single_pending": len(ids) - len(got) - len(m_ids), "note": note}
+        c = cov[f"{b} {p}"]
+        L.append(f"| {b} | {p} | {c['counted']} | {c['isolated']} | {c['single_memory']} | {c['single_pending']} | "
+                 f"{note or '—'} |")
     L += ["", "Pooled per benchmark:", "",
           "| Bench | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | "
           "Mean share % 1-proc → iso | Mean diff pts (min, max) |", "|---|---|---|---|---|---|---|---|"]
@@ -178,9 +234,15 @@ def main():
     miss = sorted(bp for bp in COUNTED if bp not in have)
     L += ["", "Counted projects with no isolated result in the files read: " + "; ".join(
         f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else "") for b, p in miss) + "."]
+    for (b, p), v in sorted(mem.items()):
+        for d in v:
+            L += ["", f"{b} {p} chunk {d['chunk']} ({len(d['pair_ids'])} pairs): **did not run in isolation (memory)**; "
+                  f"oom-killed in each of {len(d['runs'])} runs, peak {d['peak_gib_seen']} GiB; NameRTS's result for "
+                  f"these pairs is the stored single-process rows, labelled as such ({d['file']})."]
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "NAMERTS_ISOLATED_VS_ONEPROCESS.md"), "w").write("\n".join(L) + "\n")
-    json.dump({"sources": sources(), "b1_sympy": SYMPY, "per_project": {f"{b} {p}": {k: v for k, v in a.items()}
+    json.dump({"sources": sources(), "b1_sympy": SYMPY, "memory_skipped": {f"{b} {p}": v for (b, p), v in mem.items()},
+               "pairs_per_project": cov, "per_project": {f"{b} {p}": {k: v for k, v in a.items()}
                                                                          for (b, p), a in acc.items()},
                "breaking_rows": rows}, open(os.path.join(OUT, "namerts_isolated_vs_oneprocess.json"), "w"), indent=1)
     print("\n".join(L))
