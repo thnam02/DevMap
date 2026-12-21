@@ -782,3 +782,18 @@ datasette 1). Base suite (median) against B1's PC median for the same project; p
   waiting for the user.
 - PC: eligible rows sympy 6 (1 breaking), dask 6 (1), sqlalchemy 4 (0); 6 runs; MemAvailable 16 GiB, C: 21 GB; no
   timing block; loops present; monitors re-armed.
+
+## 16:50Z — cloud stopped for the machine type change; datasette's temporary folder; warm-base differences
+
+- User (16:3xZ): datasette stays on the cloud, check TMPDIR; then: machine type to c2d-standard-32, stop at clean points.
+- Stopped 16:35-16:41Z, marker first: xarray r6, r7, r8, seaborn r8, r9, pylint r7, datasette r1 (partial rows kept);
+  xarray r3 finished; the B3 sympy replay stopped after a finished row (113 of 123). Pulled and pushed: 260 files, sha256
+  equal. Note: results/cloud/RESUME_C2D.md. The PC's 6 runs continue.
+- datasette: confirmed, TMPDIR was on the disk (harness fault of b1c.py). Fixed; both rows superseded. Settings audit of
+  the nine projects: results/b1c/SETTINGS_AUDIT.md (also fixed: xarray r3 and r6 shared CPU 0, my restart of the
+  scheduler at 15:16Z; sqlglot's malloc setting; 12 visible CPUs; the PC's open-file limit).
+- Warm-base replays (evidence c), found while verifying: 29 cloud rows not marked identical. B3 flask 8: no stored
+  selection to compare with. B1b pylint 20: 19 differ only in the tree's folder name inside test ids; 1 does not reduce to
+  that. B3 sphinx 1: sphinx-11503 / 20241103_OpenHands-CodeAct-2.1: 36 tests selected against 135 stored. The last two are
+  UNEXPLAINED and open; by the user's rule one unexplained difference means the change is not adopted. Earlier entries
+  here that called the replays "finished, exit 0" did not look at this.
