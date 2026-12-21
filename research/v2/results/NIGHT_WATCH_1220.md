@@ -71,3 +71,4 @@ isolation runs; 5 the shared trace (side rows first), then both simulations; 6 s
 - 2026-12-21T02:43Z statedeps variants exit 0
 - 2026-12-21T02:48Z statedeps profile exit 0
 - 2026-12-21T02:51Z statedeps profile exit 0
+- 2026-12-21T03:19Z Track F recordings timed again (b1/datasette:testmon,v2.5.1): exit 0, discarded False None; recordings.jsonl committed, push exit 0; loops continued, other lanes released
