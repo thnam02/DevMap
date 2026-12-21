@@ -10,7 +10,7 @@
 #           (a) the 1- and 5-minute load are both over 16, or
 #           (b) an audit job has waited 30 minutes with no NameRTS job finished in that time, and the 1-minute load
 #               leaves the audit jobs no room (over 13: a waiting job needs load + its CPUs within 14 or 16)
-#   resume  the earliest paused unit is thawed when no audit job waits and the 1- and 5-minute load are at most 11
+#   resume  the earliest paused unit is thawed when no audit job waits and the 1- and 5-minute load are at most 12
 #           (a NameRTS job adds about 4).
 # Timing measured on the cloud enters no timing table; a pause shows in the job's wall time only.
 Q=/home/thnam/cloud-queue; LP=$Q/loadpause; L=/home/thnam/cloud-logs/loadguard.log
@@ -48,7 +48,7 @@ while true; do
       if [ -n "$young" ]; then
         systemctl --user freeze $young.service && { date -u +%FT%TZ > $LP/$young; log "PAUSE $young (youngest NameRTS): $why"; last=$now; }
       fi
-    elif [ $w = 0 ] && [ $l1 -le 11 ] && [ $l5 -le 11 ]; then
+    elif [ $w = 0 ] && [ $l1 -le 12 ] && [ $l5 -le 12 ]; then
       first=$(ls -tr $LP 2>/dev/null | head -1)
       if [ -n "$first" ]; then
         systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first: no audit job waits, load $l1/$l5"; last=$now
