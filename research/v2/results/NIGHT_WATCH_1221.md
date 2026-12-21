@@ -942,3 +942,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   43 replay units and 7 NameRTS jobs wait: no core is free of B1c.
 - PC: 6 B1c runs, pair check 5 of 18 (all identical), 0 failed units; trace work complete; no timing block runs (held by the user); C: 25 GB free.
 - Pulled rows committed; the PC's dask and sympy rows committed. Monitor re-armed.
+
+## 18:58Z — B1c at 24 with the long suites on their own cores; 4 cores for round 2 (user)
+
+- In force from 18:56Z (cloud/b1c_sched.py). Every sqlalchemy and xarray run has its own physical core; at most 8 at once, so
+  that 16 short runs have one logical processor each of the other 8 cores (24 runs). While four cores are reserved for
+  round 2, that is 8 long and 8 short runs. 12 long runs from before are in flight: until they are 8, the short runs have less room.
+- Placement is by affinity, set again every 30 s, on runs in flight too; checked on every unit. No unit of another job is on a
+  long run's core.
+- The 18-pair check goes first: sympy, sqlalchemy, dask and xarray on the reserved cores (cj-wp2-a, cj-wp2-b), the rest on the PC.
+  The replay (42 units, up to 4 at once) starts when all 18 have passed (~/cloud-queue/wr2.go). B1 pylint's replay unit runs
+  on the PC: B1c's pylint runs change the environment it needs here.
+- NameRTS only when neither a B1c candidate nor a replay unit waits.
+- b1c-sqlalchemy-r9-a1 had waited since 18:42Z in the slot script of before; let through by hand.
