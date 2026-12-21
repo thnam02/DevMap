@@ -416,3 +416,8 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   retries end. loadguard paused B1b sympy NameRTS at 06:40Z as the youngest unit: resumed by hand, and loadguard now
   never pauses the job listed first. No new audit unit finished; B3 sympy audit 84 of 123 rows. 10.7 of 16 CPUs busy,
   53 GiB free, disk 266 GB free. PC: C: 29 GB; held-out O2 rows complete and committed (c22acc39, 600 rows); loops up.
+- 07:15Z Check. Cloud: ssh ok; no new failed unit; nothing finished since 06:45Z. B1b sympy NameRTS past its set-up
+  (07:04Z, init 4685 s), running its pairs, not paused. B3 sympy audit 107 of 123 rows. dask isolation chunks reach a
+  CPU demand of 39 and ~24 GiB each: loadguard paused dask c0-c3 and B1 xarray c1 (demand over 16), memguard froze
+  B1 xarray c0 at 14 GiB available (07:13Z); they resume by the rules. 8.1 of 16 CPUs busy, 45 GiB available, disk
+  264 GB free. Retries of dask c1 and c3 running; remerge-dask waits. PC: C: 29 GB; no unit running; loops up.
