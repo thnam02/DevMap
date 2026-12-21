@@ -485,3 +485,5 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   pylint: every one key equal, 0 base samples. C: 26 GB free. Monitors live (blha0qi33, bke21ik8c). Nothing unpushed.
 - Ordering follow-up committed and sent (ORDERING_FOLLOWUP.md c9bb63b9, json 8f2b4537; 0 of 700 T1 differ from
   ordering.json).
+
+- 09:50Z: the memguard change above is commit bae9e7e1 (09:45Z attempt did not apply; memguard ran unchanged meanwhile).
