@@ -23,11 +23,17 @@ sys.path.insert(0, HERE)
 import trackf as T  # noqa: E402
 import warm_timing as WT  # noqa: E402
 
-BRANCH = os.environ.get("WARM_SRC") or os.path.expanduser("~/proviso-warm/src")
-V261 = os.environ.get("V261_SRC") or os.path.join(WT.WT, "src")
+BRANCH = os.environ.get("WARM_SRC") or os.path.expanduser("~/wp-warm/src")
+V261 = os.environ.get("V261_SRC") or os.path.expanduser("~/wp-v261/src")
 OUT = os.environ.get("WP_OUT") or os.path.join(HERE, "results", "warm_base2")
 WORKD = os.path.join(T.W, "warm_pairs2")
 CACHES = ("importstate_base.json", "import_funcs.json", "lookup_patterns.json", "names_index3.json")
+
+
+# (2026-12-21 ~19:15Z) both versions run from folders whose paths are equally long: a value whose order follows memory
+# addresses (sqlglot's _CANONICALIZE_TYPES = tuple({classes})) comes out differently when the tool's path has another
+# length, whatever the version (sqlglot's first row, pairs_superseded.jsonl: branch 28 characters, v2.6.1 27)
+assert len(BRANCH) == len(V261) or sys.argv[1:2] in (["report"], ["items"]), (BRANCH, V261)
 
 
 def commit(src):
