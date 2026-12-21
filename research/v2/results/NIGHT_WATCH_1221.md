@@ -988,3 +988,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   median 1,728 s. The user's 2,700 s line is far, but the slowness against the PC (B1 median 1,256 s) does not come from sharing a core.
 - Pair check: 17 of 18 passed; sqlalchemy's runs on the cloud. Replay 0 of 43.
 - Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 14:10Z (breaking rates so far), 23 Dec 22:50Z (200 each); PC 22 Dec 07:10Z, 09:50Z, 24 Dec 07:20Z.
+
+## 19:50Z — 18-pair check finished, round-2 replay started
+
+- 18 of 18 pairs: the first selection after recording does none of the three steps and equals v2.6.1's. import_funcs.json, lookup_patterns.json and
+  names_index3.json byte-identical in all 18; importstate_base.json in 13. In the other 5 v2.6.1 differs from itself in the same entries and
+  nothing else differs: process ids (fsspec), import time (sphinx), locks (xarray), three module values (dask), registries and
+  instrumentation attributes keyed by objects (sqlalchemy). For the user's review.
+- Replay: started 19:46Z on the four reserved cores (4 units at once, B1 sympy first); B1 pylint on the PC. First rows identical.
