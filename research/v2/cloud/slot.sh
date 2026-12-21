@@ -33,7 +33,8 @@ while true; do
     # 1-minute load plus the CPUs of jobs started in the last 2 minutes plus its own CPUs exceed 16; NameRTS does not
     # start while ~/cloud-queue/prio.hold exists (cloud/loadguard.sh: an audit or ordering job waits)
     [ $(( load + fresh + cpus )) -le 16 ] || room=0
-    [ -e /home/thnam/cloud-queue/prio.hold ] && [ "$kind" = nriso ] && room=0
+    # (2026-12-21 ~03:50Z) except a NameRTS job cloud/sympy_next.sh lists first (~/cloud-queue/nriso-first)
+    [ -e /home/thnam/cloud-queue/prio.hold ] && [ "$kind" = nriso ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
     # (user, 2026-12-21) disk: while the root filesystem has under 25 GB free (cloud/diskgrow.sh writes
     # ~/cloud-queue/disk.hold), log-heavy jobs (NameRTS, which writes nr-logs) do not start; the trace and checks may
     [ -e /home/thnam/cloud-queue/disk.hold ] && [ "$kind" = nriso ] && room=0
