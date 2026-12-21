@@ -29,6 +29,9 @@ while true; do
     bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
          while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 45 ] 2>/dev/null && echo $k; done | head -1)
     why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
+    # (user, 2026-12-21 ~13:00Z) NameRTS held while the replays and B1c's plain runs need the cores: any NameRTS unit
+    # running while the B1c scheduler runs is stopped and requeued (one per round)
+    [ -z "$why" ] && why="NameRTS held while B1c's plain runs and the replays need the cores (user, 2026-12-21)"
     if [ -n "$why" ]; then
       young=; yt=0
       for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
