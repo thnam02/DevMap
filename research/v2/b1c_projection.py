@@ -4,8 +4,8 @@ reach N, times the median pair seconds, over the machine's slots; a project that
 floor of its own.  python b1c_projection.py CLOUD_B1C_DIR"""
 import json, glob, os, statistics as st, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-PC = ["sympy", "dask", "sqlalchemy"]
-CL = ["datasette", "loguru", "pvlib", "pygments", "pylint", "seaborn", "sqlglot", "xarray", "sphinx"]
+PC = ["sympy", "dask"]
+CL = ["datasette", "loguru", "pvlib", "pygments", "pylint", "seaborn", "sqlglot", "xarray", "sphinx", "sqlalchemy"]
 def rows(base, p, m):
     f, s = f"{base}/{p}/plain.jsonl", f"{base}/{p}/superseded.jsonl"
     if not os.path.exists(f): return []
@@ -29,6 +29,6 @@ for m, ps, base, slots in (("PC", PC, f"{HERE}/results/b1c", 6), ("cloud", CL, s
         h = max(sum(left.values()) / slots, floor) / 3600
         print(f"  {n} candidates each: {h:6.1f} h -> {time.strftime('%d %b %H:%MZ', time.gmtime(time.time() + h * 3600))}" + (f"  (pylint alone {floor / 3600:.1f} h; the others together {sum(left.values()) / slots / 3600:.1f} h)" if floor else ""))
     if m == "PC":
-        left = {"sympy": 60 - N["sympy"], "dask": 50 - N["dask"], "sqlalchemy": 200 - N["sqlalchemy"]}
+        left = {"sympy": 60 - N["sympy"], "dask": 50 - N["dask"]}
         h = sum(left[p] * W[p] for p in ps) / slots / 3600
-        print(f"  sympy 60, dask 50, sqlalchemy 200: {h:.1f} h -> {time.strftime('%d %b %H:%MZ', time.gmtime(time.time() + h * 3600))}")
+        print(f"  sympy 60, dask 50: {h:.1f} h -> {time.strftime('%d %b %H:%MZ', time.gmtime(time.time() + h * 3600))}")
