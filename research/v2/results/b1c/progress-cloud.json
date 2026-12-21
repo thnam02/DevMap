@@ -1,10 +1,10 @@
 {
- "at": "2026-12-21T22:19:01Z",
+ "at": "2026-12-21T22:39:40Z",
  "projects": {
   "datasette": {
-   "examined": 41,
-   "eligible": 41,
-   "core": 41,
+   "examined": 44,
+   "eligible": 44,
+   "core": 44,
    "breaking": 8,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -12,9 +12,9 @@
    "stop": null
   },
   "loguru": {
-   "examined": 36,
-   "eligible": 36,
-   "core": 36,
+   "examined": 39,
+   "eligible": 39,
+   "core": 39,
    "breaking": 6,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -22,9 +22,9 @@
    "stop": null
   },
   "pvlib": {
-   "examined": 29,
-   "eligible": 29,
-   "core": 29,
+   "examined": 33,
+   "eligible": 33,
+   "core": 33,
    "breaking": 5,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -42,9 +42,9 @@
    "stop": null
   },
   "pylint": {
-   "examined": 23,
-   "eligible": 23,
-   "core": 23,
+   "examined": 24,
+   "eligible": 24,
+   "core": 24,
    "breaking": 6,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -52,9 +52,9 @@
    "stop": null
   },
   "seaborn": {
-   "examined": 37,
-   "eligible": 37,
-   "core": 37,
+   "examined": 39,
+   "eligible": 39,
+   "core": 39,
    "breaking": 11,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -67,34 +67,36 @@
    "core": 25,
    "breaking": 4,
    "extension_breaking": 0,
-   "pending_timeout_rerun": [],
+   "pending_timeout_rerun": [
+    25
+   ],
    "done": false,
    "stop": null
   },
   "xarray": {
-   "examined": 21,
-   "eligible": 21,
-   "core": 21,
-   "breaking": 3,
+   "examined": 23,
+   "eligible": 23,
+   "core": 23,
+   "breaking": 4,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 20,
-   "eligible": 20,
-   "core": 20,
-   "breaking": 1,
+   "examined": 21,
+   "eligible": 21,
+   "core": 21,
+   "breaking": 2,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sphinx": {
-   "examined": 24,
-   "eligible": 24,
-   "core": 24,
+   "examined": 28,
+   "eligible": 28,
+   "core": 28,
    "breaking": 9,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
