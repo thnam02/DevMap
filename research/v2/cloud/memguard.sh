@@ -12,6 +12,11 @@ log start
 declare -A since; dl=
 while true; do
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+  # (night watch 2026-12-21 09:30Z / 09:50Z; user: audit before NameRTS) while an audit or order job waits in slot.sh,
+  # no NameRTS job is thawed (09:39Z: a thaw took the memory the waiting audits needed), and the line for the deadlock
+  # stop is 15 GiB + the smallest waiting job's reserve, not 16
+  aw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | awk '$3 ~ /cloud\/slot\.sh$/ {print $4}' | sort -n | head -1)
+  line=16; [ -n "$aw" ] && [ $(( 15 + aw )) -gt 16 ] && line=$(( 15 + aw ))
   if [ $m -lt 15 ]; then
     big=; bm=0
     for d in $C/cj-nriso-*.service; do [ -d $d ] || continue
@@ -29,7 +34,7 @@ while true; do
       [ -n "$alt" ] && { big=$alt; bm=$am; }
     fi
     [ -n "$big" ] && { systemctl --user freeze $big.service; since[$big]=$(date +%s); log "MemAvailable ${m} GiB: $big (${bm} GiB) frozen"; }
-  elif [ $m -gt 25 ]; then
+  elif [ $m -gt 25 ] && [ -z "$aw" ]; then
     # frozen units found from systemd (not only this run's list: a restart of memguard forgets it)
     for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service); [ -e /home/thnam/cloud-queue/loadpause/$u ] && continue
       [ "$(systemctl --user show -p FreezerState --value $u.service)" = frozen ] || continue
@@ -46,11 +51,7 @@ while true; do
     elif [ $x -lt $sm ]; then sm=$x; small=$u; fi
   done
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-  # (night watch 2026-12-21 09:30Z; user: audit before NameRTS) while an audit or order job waits in slot.sh, the line
-  # for thawing a NameRTS job alone and for the deadlock stop is 15 GiB + the smallest waiting job's reserve, not 16
-  aw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | awk '$3 ~ /cloud\/slot\.sh$/ {print $4}' | sort -n | head -1)
-  line=16; [ -n "$aw" ] && [ $(( 15 + aw )) -gt 16 ] && line=$(( 15 + aw ))
-  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge $line ]; then
+  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge $line ] && [ -z "$aw" ]; then
     systemctl --user thaw $small.service; unset since[$small]; log "all NameRTS jobs frozen, MemAvailable ${m} GiB: $small (${sm} GiB) thawed alone"
   fi
   # (user, 2026-12-21) deadlock: every NameRTS job frozen and none can be thawed (under 16 GiB free) for 10 minutes:
