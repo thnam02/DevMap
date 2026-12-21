@@ -1,5 +1,5 @@
 """lanes/b1c_pc.py (user, 2026-12-21 ~13:00Z; results/B1C_PREREG.md, amendment "Machine"): B1c's plain runs on the PC
-for sqlalchemy, dask and sympy. No tool runs.
+for dask and sympy (sqlalchemy moved to the cloud, 2026-12-21). No tool runs.
 
   B1's limits and settings: sqlalchemy 3,600 s, dask and sympy 1,800 s; a timeout is final as in B1;
   up to RUNS (6: the PC's physical cores) runs at once, each a user unit b1c-pc-<project>-r<rank>-a<n> (b1c.py pair),
@@ -11,6 +11,7 @@ for sqlalchemy, dask and sympy. No tool runs.
   timing blocks (a trackf-* unit active): nothing starts and every run in flight is frozen (systemctl freeze) until
   the block ends; a run that was frozen and then timed out is superseded (reason: paused for a timing block) and run
   again (its pause is in results/b1c/pc_paused.jsonl);
+  while ~/proviso-work/v2/overnight/b1c_pc.hold exists nothing starts; the runs in flight end (lanes/warm_timing.sh);
   a run that ends with an error row is retried once, then left out and listed.
 The runs in flight are read from the active units each round, so a restart adopts them.
 Log ~/proviso-logs/b1c_pc.log; results/b1c/progress-pc.json."""
@@ -159,6 +160,9 @@ def main():
                 if e >= 2 and r not in C.rows(p) and (p, r) not in given_up:
                     given_up.add((p, r))
                     log(f"FAULT {p} rank {r}: two error rows; left out (listed)")
+        if os.path.exists(f"{W}/overnight/b1c_pc.hold"):
+            time.sleep(20)
+            continue
         cg = c_free_gb()
         if cg < CDISK_GB:
             if not held:
