@@ -62,6 +62,7 @@ while true; do
       done
       if [ -n "$young" ]; then
         mkdir -p /home/thnam/cloud-queue/requeue; touch /home/thnam/cloud-queue/requeue/${young#cj-}
+        mkdir -p /home/thnam/cloud-queue/stopped; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${young#cj-}   # cjob.sh records it
         systemctl --user thaw $young.service; systemctl --user stop $young.service; unset since[$young]
         log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB for 10 min: $young (youngest) stopped and requeued"
       fi
