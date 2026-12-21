@@ -182,18 +182,18 @@ def main():
         # room: 8 busy cores less the replays' CPUs less the B1c runs in flight (each one process, waiting included);
         # nothing starts while a replay waits for a slot (the replays first)
         rc = replay_cpus()
-        room = CORES - rc - len(mine)
+        room = CORES - rc - len(fl)   # every B1c run in flight, also those of the projects now on the PC
         if replay_waiting():
             room = 0
         retry_on = any(k == "t" for _, _, k in mine.values())
         if retry_on:
-            room = min(room, RETRY_MAX - len(mine))
+            room = min(room, RETRY_MAX - len(fl))
         pend = [(p, r) for p in projects if C.cands(p) is not None for r in C.pending_retry(p)
                 if r not in running.get(p, [])]
         if pend:
             # (fix, 2026-12-21) a timeout's second run first: no new run starts until 3 or fewer are in flight, then
             # the second run starts and at most 4 run while it does
-            if len(mine) <= RETRY_MAX - 1 and room > 0:
+            if len(fl) <= RETRY_MAX - 1 and room > 0:
                 p, r = pend[0]
                 k = launch(p, r, "t", sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("timeout_retry")) + 1, fl)
                 fl[k] = mine[k] = (p, r, "t")
