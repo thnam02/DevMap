@@ -584,3 +584,14 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   reason of the machine, not the commit. New sympy runs held 11:54Z (its candidates.json set aside as
   candidates.json.held on the cloud; restored when decided); ranks 0, 2 run to their end (not stopped mid-pair); rank
   3, started before the hold, ends without a row. Question to the user: the suite limit on the cloud.
+
+## 12:15Z — check
+
+- Cloud (ssh ok): B1c 8 of 10 running (sqlalchemy r0-r2, dask r0-r2, xarray r0, sympy r2), 2 waiting for CPU
+  (sqlalchemy r3; sympy r3, which ends without a row: sympy held). CPU 100% busy (16 of 16): CPU, not memory, is the
+  limit now (dask's units see 12 CPUs as in B1's checks). MemAvailable 99 GiB. No NameRTS unit running (all requeued,
+  waiting under the B1c rule); warm-base replays running: b1 sympy, b1 seaborn, b3 sympy, b3 xarray; waiting: b1
+  sqlalchemy, b1 pylint, b1b sympy, b3 pylint. Disk 260 GB free. Failed units: only the known b1 sympy NameRTS c1.
+- B1c rows so far: sympy ranks 0 and 1, both "the suite timed out at the parent" at 1,800 s (held; user's decision on
+  the cloud suite limit asked). No other row yet (sqlalchemy r1 running 45 min). No 3-day projection possible yet.
+- PC: idle; loops present; monitors re-armed 12:08Z; C: 22 GB free.
