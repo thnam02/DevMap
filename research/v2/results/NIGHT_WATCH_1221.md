@@ -912,3 +912,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - sqlalchemy: no pair finished yet (first started 17:46Z).
 - PC: two B1c runs left (dask r12, sympy r10); the hold is on and the timing block starts when they end. C: 25 GB free.
   Loops up; pulls verified, committed, pushed; no new alert. B1c monitor armed again.
+
+## 18:39Z — timing block held, warm base round 2 started (user)
+
+- Timing block held before it started (18:27Z); the PC's B1c runs go on (6 at once).
+- Round 2 on perf/warm-base: recording also does the import-only pass and the per-base analyses. Both are cached per base
+  commit and can be warmed by the selection's own calls (results/warm_base2/CACHES.md). Whole unit suite: 393 passed, 3 skipped.
+  No tag; the user reviews first.
+- Evidence b, d: warm_pairs2.py on the PC (unit side-warmpairs2), 18 pairs; the first two: all four files identical.
+- Evidence c: cloud/wr2_sched.py (tmux wr2), 43 units, 1,577 items. It starts a unit only when B1c leaves 2 of the 16 cores
+  free; B1c uses all 16 now, so nothing has started. B1 pylint waits for B1c's pylint walk (shared environment).
