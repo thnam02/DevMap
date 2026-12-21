@@ -122,3 +122,5 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   pending). NameRTS isolated vs single-process: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md (partial).
 - Held-out O2 rows: own folder results/ordering_heldout; 5 offline projects rerun after a hook fault (no stored row
   touched).
+- 06:20Z: design audit regenerated with all projects but B3 sympy; still no candidate passes. NameRTS B1 dask chunk 3
+  OOM-killed (machine-wide), retried once with a 24 GiB reserve.
