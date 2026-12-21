@@ -119,11 +119,31 @@ def _unrecorded(root: str, python: str, f: str, env: dict, spent: int) -> dict:
             for nid in ids}
 
 
+def warm_base_on() -> bool:
+    """(perf/warm-base) The switch: on unless PROVISO_WARM_BASE is "0"."""
+    return os.environ.get("PROVISO_WARM_BASE", "1").strip() != "0"
+
+
+def _warm_base(root: str, m: dict, python: str, commit: str) -> None:
+    """(perf/warm-base) After a successful recording whose working tree is the recorded commit (no edits to tracked
+    files, HEAD not moved), take the base snapshot the first selection will need (impact.warm_base). A failure here
+    never fails the recording: the selection then takes the snapshot as before."""
+    try:
+        head = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        if not commit or head != commit:
+            return
+        from . import impact
+        impact.warm_base(root, m, python)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def record(root: str, pkg: str, out: str, python: str | None = None, targets: list[str] | None = None,
            workers: int | None = None, before_test: str = "", extra_args: list[str] | None = None,
-           env: dict | None = None, nodes: dict[str, list[str]] | None = None) -> dict:
+           env: dict | None = None, nodes: dict[str, list[str]] | None = None, warm_base: bool = True) -> dict:
     """(v2.4) nodes: {test file: [test ids]} records only those tests of that file (still one interpreter per file);
-    files not in nodes are recorded whole."""
+    files not in nodes are recorded whole. (perf/warm-base) warm_base: take the first selection's base snapshot at the
+    end (see _warm_base; also off with PROVISO_WARM_BASE=0); incremental recording turns it off for its partial maps."""
     python = python or sys.executable
     base_commit = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     base_dirty = bool(subprocess.run(["git", "-C", root, "status", "--porcelain", "--untracked-files=no"],
@@ -234,6 +254,8 @@ def record(root: str, pkg: str, out: str, python: str | None = None, targets: li
     # take them for new test files at every update
     m["__collected__"] = files
     json.dump(m, open(out, "w"))
+    if warm_base and warm_base_on() and not base_dirty:
+        _warm_base(root, m, python, base_commit)
     return m
 
 
