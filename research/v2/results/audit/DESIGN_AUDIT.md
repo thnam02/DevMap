@@ -6,7 +6,7 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 
 **Scoring: missed_visible is the main rule** (failing tests missed under the visible rule); the original rule is given beside it in brackets.
 
-**Status: partial.** Pending projects (their audit units still run; none of their rows is used): b3 sympy__sympy. Every number below may move when they finish.
+**Status: complete** for Part B, 9f-1 and 9f-3: every counted row of B1, B1b and B3 was audited.
 
 ## Rows
 
@@ -37,11 +37,11 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 | b3 | pylint-dev__pylint | 27 | 27 | 27 | complete |
 | b3 | pytest-dev__pytest | 8 | 8 | 8 | complete |
 | b3 | sphinx-doc__sphinx | 83 | 84 | 83 | complete; 1 audited row(s) outside the counted set, not used |
-| b3 | sympy__sympy | 123 | 0 | 0 | pending (audit unit running) |
+| b3 | sympy__sympy | 123 | 123 | 123 | complete |
 
-Rows used per benchmark: B1 S (development) 608, B1 F 608, B1b R 294, B3 A (agent patches) 242.
+Rows used per benchmark: B1 S (development) 608, B1 F 608, B1b R 294, B3 A (agent patches) 365.
 
-**Trace check (9a): 1752 rows equal** to Track E's stored v2.6.0 selection (counted rows of the projects not pending). Not equal, listed and left out: 1. No stored v2.6.0 selection to compare (Track E keeps none), left out: 8.
+**Trace check (9a): 1875 rows equal** to Track E's stored v2.6.0 selection (counted rows of the projects not pending). Not equal, listed and left out: 1. No stored v2.6.0 selection to compare (Track E keeps none), left out: 8.
 - differs: b1b sphinx-doc__sphinx `sphinx-doc__sphinx-10673` R
 - no stored selection: b3 pallets__flask (8 rows)
 - audited but not a counted row (not used): b3 sphinx-doc__sphinx `sphinx-doc__sphinx-11503::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022` A
@@ -54,15 +54,15 @@ Rows used per benchmark: B1 S (development) 608, B1 F 608, B1b R 294, B3 A (agen
 | b1 | data | 9 | 0 | 1.1 | 0 |
 | b1 | shortcut | 102 | 16 | 99.9 | 0 |
 | b1b | shortcut | 21 | 21 | 100.0 | 0 |
-| b3 | no switch | 13 | 13 | — | no switch |
-| b3 | shortcut | 13 | 13 | 100.0 | 2 |
-| b3 | syntax | 10 | 10 | 100.0 | 6 |
+| b3 | no switch | 29 | 29 | — | no switch |
+| b3 | shortcut | 22 | 22 | 100.0 | 6 |
+| b3 | syntax | 15 | 15 | 100.0 | 8 |
 
-Fallbacks with no switch (no counterfactual): "module xarray no longer imports" 7; "module sphinx.ext.autodoc.typehints no longer imports" 2; "module seaborn no longer imports" 1; "module pylint.checkers.base no longer imports" 1; "module sphinx.application no longer imports" 1; "module sphinx.builders.linkcheck no longer imports" 1.
+Fallbacks with no switch (no counterfactual): "module xarray no longer imports" 7; "module sympy no longer imports" 7; "module sphinx.ext.autodoc.typehints no longer imports" 2; "module sympy.parsing.latex._parse_latex_antlr no longer imports" 2; "module sympy.combinatorics.fp_groups no longer imports" 2; "module sympy.core.trace no longer imports" 2; "module seaborn no longer imports" 1; "module pylint.checkers.base no longer imports" 1; "module sphinx.application no longer imports" 1; "module sphinx.builders.linkcheck no longer imports" 1; "could not compare import-time state" 1; "module sympy.codegen.cutils no longer imports" 1; "module sympy.codegen no longer imports" 1.
 
 pytest configuration changed: 20 rows; the diff touches a pytest section in 18, not in 2 (diffs in design_audit.json, `part_b[].config` and the rows' `fallback.config`).
 
-90% shortcut with share in [0.90, 0.99]: 61 rows; the explicit selection (shortcut not taken) would take a median of 98.2% of the test time (min 92.0, max 100.0).
+90% shortcut with share in [0.90, 0.99]: 68 rows; the explicit selection (shortcut not taken) would take a median of 98.2% of the test time (min 92.0, max 100.0).
 
 Per row (tests / share of test time % / missed visible (original)):
 
@@ -256,10 +256,40 @@ Per row (tests / share of test time % / missed visible (original)):
 | b3 | sphinx-doc__sphinx | sphinx-doc__sphinx-9591::verified/202507 | A | module sphinx.ext.autodoc.typehints no longer imports | — | 569 | no switch | 702 / 44.4 / 0 (0) | 1283 / 70.9 / 5 (5) |
 | b3 | sphinx-doc__sphinx | sphinx-doc__sphinx-9602::verified/202409 | A | module sphinx.ext.autodoc.typehints no longer imports | — | 570 | no switch | 703 / 44.1 / 0 (0) | 1284 / 70.7 / 5 (5) |
 | b3 | sphinx-doc__sphinx | sphinx-doc__sphinx-9602::verified/202507 | A | sphinx/util/typing.py no longer parses: every test that imports it fails | — | 1650 | 25 / 11.2 / 0 (1625) | invalid | 0 / 0.0 / 1650 (1650) |
+| b3 | sympy__sympy | sympy__sympy-20801::verified/20241120_ar | A | your edited functions run in 97% of the test time | share 97.3 | 9693 | 9693 / 100.0 / 0 (0) (still full: module sympy no longer imports) | invalid | 9693 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-20801::verified/20250520_op | A | your edited functions run in 92% of the test time | share 91.8 | 6 | 3048 / 92.5 / 0 (0) | 3018 / 90.9 / 0 (0) | 9693 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-20801::verified/20250627_ag | A | your edited functions run in 92% of the test time | share 91.8 | 2066 | 9693 / 100.0 / 0 (0) (still full: module sympy.parsing.latex._parse_latex_antlr no longer imports) | 2011 / 45.1 / 182 (250) | 9693 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-20801::verified/20250901_en | A | your edited functions run in 98% of the test time | share 98.0 | 1 | 5507 / 98.4 / 0 (0) | 5490 / 98.0 / 0 (0) | 9693 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-20916::verified/20250725_sw | A | module sympy no longer imports | — | 9712 | no switch | invalid | 9712 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-21379::verified/20240820_ep | A | your edited functions run in 92% of the test time | share 92.4 | 9848 | 9848 / 100.0 / 0 (0) (still full: module sympy no longer imports) | invalid | 9848 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-21379::verified/20250726_mi | A | your edited functions run in 90% of the test time | share 90.3 | 298 | 3781 / 93.4 / 2 (2) | 2808 / 91.8 / 4 (4) | 9848 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-21567::test/20240728_sweage | A | could not compare import-time state | — | 9906 | no switch | invalid | 9906 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-21596::verified/20241023_em | A | module sympy no longer imports | — | 9912 | no switch | invalid | 340 / 2.7 / 0 (9572) |
+| b3 | sympy__sympy | sympy__sympy-21614::lite/20241117_reprod | A | module sympy no longer imports | — | 9915 | no switch | invalid | 0 / 0.0 / 9915 (9915) |
+| b3 | sympy__sympy | sympy__sympy-21627::lite/20250104_patche | A | module sympy no longer imports | — | 9916 | no switch | invalid | 6950 / 91.2 / 0 (2966) |
+| b3 | sympy__sympy | sympy__sympy-21930::verified/20250720_mi | A | sympy/printing/latex.py no longer parses: every test that imports it fails | — | 10088 | 46 / 0.4 / 0 (10042) | invalid | 0 / 0.0 / 10088 (10088) |
+| b3 | sympy__sympy | sympy__sympy-21952::test/20241103_OpenHa | A | your edited functions run in 95% of the test time | share 94.8 | 2 | 3991 / 94.7 / 0 (0) | 3973 / 94.3 / 1 (1) | 5709 / 63.7 / 2 (2) |
+| b3 | sympy__sympy | sympy__sympy-22098::test/20240820_honeyc | A | module sympy.parsing.latex._parse_latex_antlr no longer imports | — | 1182 | no switch | 287 / 7.6 / 876 (902) | 10151 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-22456::verified/20240620_sw | A | module sympy.codegen.cutils no longer imports | — | 36 | no switch | 165 / 0.0 / 4 (15) | 10220 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-22456::verified/20241016_ep | A | module sympy.codegen no longer imports | — | 311 | no switch | 97 / 0.0 / 194 (214) | 10220 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-22714::verified/20250527_am | A | module sympy.parsing.latex._parse_latex_antlr no longer imports | — | 1163 | no switch | 307 / 9.8 / 842 (865) | 10333 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-22773::test/20240728_sweage | A | your edited functions run in 100% of the test time | share 100.0 | 1 | 10421 / 100.0 / 0 (0) | 5181 / 94.1 / 0 (0) | 10421 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-22840::lite/20241203_Kortix | A | module sympy no longer imports | — | 10346 | no switch | invalid | 949 / 20.9 / 0 (9397) |
+| b3 | sympy__sympy | sympy__sympy-22914::verified/20241001_nf | A | sympy/printing/pycode.py no longer parses: every test that imports it fails | — | 10353 | 4 / 1.1 / 0 (10349) | invalid | 0 / 0.0 / 10353 (10353) |
+| b3 | sympy__sympy | sympy__sympy-23117::lite/20250207_aegis_ | A | sympy/tensor/array/ndim_array.py no longer parses: every test that imports it fails | — | 10395 | 81 / 1.7 / 0 (10314) | invalid | 0 / 0.0 / 10395 (10395) |
+| b3 | sympy__sympy | sympy__sympy-23262::verified/20241105_nf | A | sympy/utilities/lambdify.py no longer parses: every test that imports it fails | — | 10409 | 10409 / 100.0 / 0 (0) (still full: module sympy no longer imports) | invalid | 4040 / 47.1 / 0 (6369) |
+| b3 | sympy__sympy | sympy__sympy-23413::test/20240820_honeyc | A | module sympy.combinatorics.fp_groups no longer imports | — | 28 | no switch | 17 / 0.1 / 5 (11) | 238 / 0.2 / 9 (9) |
+| b3 | sympy__sympy | sympy__sympy-23413::verified/20240728_sw | A | module sympy.combinatorics.fp_groups no longer imports | — | 9 | no switch | 0 / 0.0 / 4 (9) | 10438 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-23534::verified/20240918_li | A | module sympy no longer imports | — | 10460 | no switch | invalid | 10460 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-24213::verified/20241016_ep | A | module sympy.core.trace no longer imports | — | 911 | no switch | 2 / 0.0 / 893 (909) | 10640 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-24370::test/20240728_sweage | A | module sympy no longer imports | — | 10635 | no switch | invalid | 10635 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-24539::verified/20250720_mi | A | sympy/polys/rings.py no longer parses: every test that imports it fails | — | 10654 | 10654 / 100.0 / 0 (0) (still full: module sympy no longer imports) | invalid | 0 / 0.0 / 10654 (10654) |
+| b3 | sympy__sympy | sympy__sympy-24661::verified/20241212_go | A | your edited functions run in 99% of the test time | share 99.1 | 924 | 10677 / 100.0 / 0 (0) (still full: module sympy.abc no longer imports) | 4255 / 37.3 / 18 (240) | 10677 / 100.0 / 0 (0) |
+| b3 | sympy__sympy | sympy__sympy-24909::test/20240728_sweage | A | module sympy.core.trace no longer imports | — | 911 | no switch | 2 / 0.0 / 889 (911) | 10732 / 100.0 / 0 (0) |
 
 ## 9f-1. Hub keys
 
-432 rows select 50% or more of the test time (full-suite rows excluded). Per project: rows, and the entities (changed keys `k:`, changed functions `f:`) most often among a row's top 5 by selected test time. "Alone" = tests no other key, function or rule selects; the saving is the row's scored test-time share minus the share without those tests (Track E's scoring). Every row's top 5: `DESIGN_AUDIT_9f1_rows.md`.
+448 rows select 50% or more of the test time (full-suite rows excluded). Per project: rows, and the entities (changed keys `k:`, changed functions `f:`) most often among a row's top 5 by selected test time. "Alone" = tests no other key, function or rule selects; the saving is the row's scored test-time share minus the share without those tests (Track E's scoring). Every row's top 5: `DESIGN_AUDIT_9f1_rows.md`.
 (The audit's per-entity share of the universe time is not used: on 92 rows it exceeds 1, because tests outside the run's universe are counted in it; seconds and the scored saving are used instead.)
 
 | Bench | Project | Hub rows | Most frequent top-5 entities (rows; median tests; rows where it selects tests alone) |
@@ -287,46 +317,47 @@ Per row (tests / share of test time % / missed visible (original)):
 | b1b | sympy__sympy | 4 | `f:sympy/functions/elementary/complexes.py:528` (1; 1336; 1); `f:sympy/simplify/powsimp.py:487` (1; 1035; 1); `f:sympy/functions/elementary/complexes.py:747` (1; 630; 1) |
 | b3 | pydata__xarray | 23 | `f:xarray/core/computation.py:285` (3; 2779; 2); `f:xarray/core/indexes.py:686` (3; 49; 0); `f:xarray/core/alignment.py:181` (2; 5694; 0) |
 | b3 | sphinx-doc__sphinx | 27 | `f:sphinx/domains/python.py:1509` (4; 1367; 4); `f:sphinx/domains/python.py:131` (4; 46; 0); `k:sphinx.config:Config.config_values` (3; 1360; 3) |
+| b3 | sympy__sympy | 16 | `k:sympy.matrices.expressions.matadd:rules` (2; 6563; 2); `k:sympy.matrices.expressions.matadd:canonicalize` (2; 2894; 2); `f:sympy/printing/str.py:265` (2; 1383; 2) |
 
 ## 9f-3. Candidate rules against the bar
 
 Bar (fixed in PLAN 9f before any number): a candidate passes only if it loses no failing test on B1 (S and F), B1b and B3 (visible rule), and saves at least 3 points of mean test-time share on B1 S or on B3 A. Mean over all rows used of the benchmark; rows where the candidate does not apply save 0. Candidates: each fallback with a switch, turned off where it fired; each entity in some hub row's top 5, its alone tests dropped on every audited row where it is changed.
 
-**No candidate passes the bar.** (Provisional while projects are pending.)
+**No candidate passes the bar.**
 
 | Candidate | Rows applied | B1 S saved pts / lost (orig) | B1 F | B1b R | B3 A | Complete cases lost | Passes | Why not |
 |---|---|---|---|---|---|---|---|---|
-| `fallback off: shortcut` | 136 | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 1 (1) | 1 | no | loses 1 failing test(s) (visible rule); saves 0.1 points at most on B1 S / B3 A (bar 3) |
+| `fallback off: shortcut` | 145 | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 3 (3) | 2 | no | loses 3 failing test(s) (visible rule); saves 0.1 points at most on B1 S / B3 A (bar 3) |
 | `fallback off: names_cap` | 0 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.0 points at most on B1 S / B3 A (bar 3) |
 | `fallback off: config` | 20 | 0.9 / 17 (17) | 0.7 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1 | no | loses 17 failing test(s) (visible rule); saves 0.9 points at most on B1 S / B3 A (bar 3) |
 | `fallback off: data` | 9 | 0.3 / 0 (0) | 1.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `fallback off: syntax` | 10 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1.2 / 1984 (16222) | 1 | no | loses 1984 failing test(s) (visible rule); saves 1.2 points at most on B1 S / B3 A (bar 3) |
-| `drop k:pylint.lint.pylinter:MANAGER` | 38 | 0.0 / 0 (0) | 0.0 / 0 (0) | 2.5 / 0 (0) | 2.6 / 0 (502) | 0 | no | saves 2.6 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sphinx/domains/python.py:1509` | 4 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1.2 / 0 (0) | 0 | no | saves 1.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/indexes.py:158` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.7 / 111 (111) | 2 | no | loses 111 failing test(s) (visible rule); saves 0.7 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sphinx/util/rst.py:78` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.6 / 3 (3) | 2 | no | loses 3 failing test(s) (visible rule); saves 0.6 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/computation.py:285` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 19 (19) | 2 | no | loses 19 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
-| `drop k:xarray.core.dataset:xr` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 8 (8) | 1 | no | loses 8 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sphinx/transforms/post_transforms/__init__.py:239` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 0 (0) | 0 | no | saves 0.4 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/dataset.py:187` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `fallback off: syntax` | 15 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1.6 / 1984 (46927) | 1 | no | loses 1984 failing test(s) (visible rule); saves 1.6 points at most on B1 S / B3 A (bar 3) |
+| `drop k:pylint.lint.pylinter:MANAGER` | 38 | 0.0 / 0 (0) | 0.0 / 0 (0) | 2.5 / 0 (0) | 1.8 / 0 (502) | 0 | no | saves 1.8 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sphinx/domains/python.py:1509` | 4 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.8 / 0 (0) | 0 | no | saves 0.8 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/indexes.py:158` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 111 (111) | 2 | no | loses 111 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sympy/core/numbers.py:1588` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 9 (9) | 2 | no | loses 9 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sympy/printing/str.py:265` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 1 (1) | 0.4 / 38 (38) | 3 | no | loses 39 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sphinx/util/rst.py:78` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 3 (3) | 2 | no | loses 3 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
 | `drop k:sympy.printing.rust:known_functions` | 4 | 0.3 / 2 (2) | 0.3 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 2 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/dataarray.py:447` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 5034 (5034) | 1 | no | loses 5034 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop k:sympy.core.evalf:evalf_table` | 4 | 0.3 / 0 (0) | 0.3 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/indexing.py:1396` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/variable.py:547` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 3187 (3187) | 1 | no | loses 3187 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/indexes.py:290` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 5 (5) | 1 | no | loses 5 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop k:_pytest.config:import_path` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 0 (3214) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop k:sphinx.util.rst:docinfo_re` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 2 (2) | 1 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop k:sphinx.domains.python:PythonDomain.directives` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 2 (2) | 1 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop f:pylint/checkers/similar.py:193` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 1 (1) | 0.3 / 1 (1) | 2 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/computation.py:285` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 19 (19) | 2 | no | loses 19 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sympy.physics.quantum.tensorproduct:__doc__` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop k:xarray.core.dataset:xr` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 8 (8) | 1 | no | loses 8 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sympy.sets.fancysets:Tuple` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop k:seaborn:__version__` | 6 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/dataset.py:576` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop k:sphinx.domains.c:_macroKeywords` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sphinx/transforms/post_transforms/__init__.py:239` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/dataset.py:187` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sympy/simplify/powsimp.py:595` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 9 (9) | 1 | no | loses 9 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sympy/core/mod.py:54` | 12 | 0.2 / 6 (6) | 0.2 / 2 (2) | 0.0 / 0 (0) | 0.0 / 0 (0) | 8 | no | loses 8 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sphinx/application.py:272` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 39 (39) | 1 | no | loses 39 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:xarray/core/dataarray.py:1104` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 2744 (2744) | 1 | no | loses 2744 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/dataarray.py:447` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 5034 (5034) | 1 | no | loses 5034 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sympy.multipledispatch.core:global_namespace` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sympy/core/symbol.py:586` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 761 (761) | 0 | no | loses 761 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sqlglot/optimizer/qualify_tables.py:16` | 6 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/indexing.py:1396` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/variable.py:547` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 3187 (3187) | 1 | no | loses 3187 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:xarray/core/indexes.py:290` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 5 (5) | 1 | no | loses 5 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sphinx.util.rst:docinfo_re` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 2 (2) | 1 | no | loses 2 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
 
-Shown: the 5 fallback candidates and the 25 hub candidates with the largest saving on B1 S or B3 A, of 851; all in design_audit.json (`candidates`). "Not checked": rows whose stored entity list (first 60 by time) leaves the entity out although the row's side file shows it changed there (its saving there is not scored).
+Shown: the 5 fallback candidates and the 25 hub candidates with the largest saving on B1 S or B3 A, of 890; all in design_audit.json (`candidates`). "Not checked": rows whose stored entity list (first 60 by time) leaves the entity out although the row's side file shows it changed there (its saving there is not scored).
 
 Not in this part: Part A (waits for the user's go on its hours), Part C, Part D, Part E and 9f-2 (next).
