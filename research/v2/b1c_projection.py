@@ -23,6 +23,8 @@ for m, ps, base, slots in (("PC", PC, f"{HERE}/results/b1c", 6), ("cloud", CL, s
         print(f"{p:11s} eligible {len(ok):2d}/{len(a):2d}  base {b:6.0f} s  B1 on the PC {st.median(b1):5.0f} s  x{b / st.median(b1):4.2f}  pair {W[p]:5.0f} s  breaking {sum(1 for r in ok if r.get('breaking_S'))}")
     if "xarray" in ps and "xarray" not in W:
         W["xarray"] = 2600; print("xarray      pair taken as 2600 s (base about 780 s from the runs' files)")
+    if "sqlalchemy" in ps and "sqlalchemy" not in W:
+        W["sqlalchemy"] = 6100; print("sqlalchemy  pair taken as 6100 s (5095 s on the PC, x1.2)")
     for n in (50, 100, 200):
         left = {p: max(0, n - N[p]) * W[p] for p in ps}
         floor = max((left[p] if p == "pylint" else 0) for p in ps)
