@@ -1,5 +1,5 @@
 #!/bin/bash
-# statedeps_loop.sh smoke|all|overhead (user, 2026-12-21; PLAN.md 12): the shared-state prototype's cases, one unit per
+# statedeps_loop.sh smoke|all|overhead|variants (user, 2026-12-21; PLAN.md 12): the shared-state prototype's cases, one unit per
 # case (statedeps_run.py one STAGE CASE), on the side slice (CPU 5, idle, nice 19, 2G, as the side trace units). Before
 # each unit it waits while a timing block runs or waits to start (trackf-*/trackfchk-* active, or main_rerun.lock held)
 # and while a PC trace unit runs (trpc-*: the trace comes first). A unit in progress is not stopped. The PC only; never
@@ -27,6 +27,10 @@ unit() {   # unit NAME ARGS...
 }
 stage=$1; n=0
 say "start $stage"
+if [ "$stage" = variants ]; then
+  # (user, 2026-12-21; PLAN.md 12a) diagnostic and variants V1-V4 from the smoke recordings: no test run
+  unit sd-variants $PY -u statedeps_variants.py; rc=$?; say "variants exit $rc"; $NW "statedeps variants exit $rc"; exit $rc
+fi
 if [ "$stage" = overhead ]; then
   for p in sphinx sphinx-doc__sphinx sympy__sympy; do
     unit sd-overhead-$p $PY -u statedeps_run.py overhead $p; say "overhead $p exit $?"
