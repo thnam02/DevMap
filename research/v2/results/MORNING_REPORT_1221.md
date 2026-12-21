@@ -139,3 +139,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 13:50Z: cloud B1c blocked by 4 void runs of the moved projects (asked the user); xarray test_push_dask crashes at two commits on the cloud; PC 6 runs, no row yet.
 - 14:05Z: leftover cloud runs stopped (sympy r0, r1; sqlalchemy r3, r4 had already timed out); nine cloud projects started (seaborn, xarray pinned).
 - 14:20Z: PC B1c 4 rows (sympy 2 ok, 1 breaking; dask 2 ok), base times within 6% of B1; cloud 6 B1c runs, 1 candidate finished.
+- 14:50Z: B1c rows: PC 8 (all eligible, 1 breaking), cloud 4 of the nine (all eligible); xarray pinned reruns still running.
