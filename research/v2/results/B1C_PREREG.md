@@ -1,0 +1,150 @@
+# B1c: confirmation set, declared in advance
+
+Written 2026-12-21 at the user's request (text from the user, verbatim, followed by the details the user asked to be
+filled in). Committed and pushed before any pair is listed and before any run.
+
+## Declaration (user's text)
+
+Purpose. Confirm, on commits never used before, two results first
+observed on B1. Declared 21 December 2026, after the B1 results were
+known. Reported whatever it shows.
+
+Commits. The 12 B1 projects. For each, 50 commit pairs chosen by B1's
+own selection rule, applied unchanged to the commits immediately
+before B1's window in history (state the rule and the window). No
+pair of B1. If the rule yields fewer than 50, take what it yields.
+The full list of pairs is committed before any tool runs.
+
+Eligibility, decided from the plain runs only, before any tool runs:
+the pair installs and collects in the project's existing environment
+(environment rule unchanged; any change listed), and its base suite
+runs. An ineligible pair is replaced by the next pair the rule
+yields. After the first tool run on a project, no pair is replaced.
+
+Tools. The final ValueRTS, tagged before step 4; any difference in
+selection from v2.6.0 is listed in this file before step 4. testmon
+2.2.0. These two carry the hypotheses.
+Descriptive rows, no test: the traditional rule; pytest-impacted
+(both configurations of PLAN.md section 11); EkstaP; NameRTS in
+single-process mode; ValueRTS with order-in-file.
+NameRTS inclusion rule, fixed now and applied before any tool runs:
+after the step-3 estimate, NameRTS is run on every project for which
+it fits in the machine's memory and its projected time is at most
+twice the combined projected time of ValueRTS and testmon on that
+project. Projects that fail the rule are listed as "NameRTS not run
+(cost)" with the projection. The rule is not revisited after results.
+No change under src after the tag. Harness at the commit recorded
+here; a harness fix is allowed only if it applies to all tools, is
+listed, and the affected rows are rerun for all.
+
+Scoring. Identical to B1 (PLAN.md sections 2 and 4): the same
+scenarios, the same definition of a breaking case and of a complete
+case, the same handling of tool errors and fallbacks, the same
+test-time share from the plain run of the same pair on the same
+machine. The kind-of-change classifier is B1's, unchanged.
+
+H1, primary. Among breaking cases in scenario S, ValueRTS is complete
+in more cases than testmon. Test: exact McNemar on the discordant
+cases, two-sided.
+H2, secondary. On commits that change import-time code (classes
+"import-time only" and "both"), scenario S, ValueRTS's test-time
+share is lower than testmon's. Test: the paired test B1 used
+(PLAN.md A2), two-sided.
+Both at alpha 0.05 with Holm over the two.
+Descriptive only: cases with no failing test selected per tool;
+test-time share over all commits; all other tools; per-project
+tables.
+
+Stopping. The set is fixed; there is no interim analysis. No one
+computes or reports any comparison between the tools until every
+eligible pair has rows for every tool. Progress reports give only:
+pairs done per project, harness faults, hours used.
+
+Machine. The cloud machine; rows carry machine="cloud". No timing
+claim is made from this set.
+
+## Addition (user's text, 2026-12-21, before this file was committed)
+
+Size. Two parts per project, both from the history rule, walking
+back from the commit before the project's oldest B1 pair:
+(a) Core: the first 50 eligible pairs. All tools run on these. H2
+    and every descriptive table use the core only.
+(b) Breaking extension: continue the walk with PLAIN RUNS ONLY (base
+    and head suites, no tool) until the project has 15 pairs that are
+    breaking in scenario S, counting those in the core, or until 200
+    candidates have been examined, whichever comes first. The extra
+    breaking pairs found are added; all tools run on them.
+H1 is tested on every breaking pair of (a) and (b) together.
+Whether a pair is breaking is decided from the plain runs alone,
+before any tool runs on that project. The list is then frozen.
+
+B1 took the pairs of 8 projects (loguru, pvlib, pylint, seaborn, sympy, xarray, dask, sphinx) from NameRTS's published
+list (its 50 RQ1 pairs per project, not reselected); only datasette, pygments, sqlglot and sqlalchemy were chosen by B1's
+history rule. That published list follows no rule that can be applied again (its pairs span months, many lie off the
+first-parent history, and many skip commits). This set uses B1's history rule for all 12 projects (user's choice,
+2026-12-21).
+
+## Details filled in
+
+**The rule (B1's history rule, `research/v2/b1.py` `candidates()`, unchanged).** Walk the default branch's first-parent
+history from the start commit below, newest first (`git log --first-parent`). A commit C with first parent P is a
+candidate when the diff P..C (`--no-renames`) changes at least one Python file under the project's package directory
+that is not a test path (`dc_engine.impact._is_test_path`). Merge commits are candidates like any other (P is the first
+parent; marked merge). The pair is (P, C). The package directory is the one B1 uses: datasette, loguru, pvlib, pygments,
+pylint, seaborn, sqlglot, sympy, xarray, dask, lib/sqlalchemy, sphinx.
+
+**Eligibility, as B1 decides it.** At P the project installs and the suite collects in the environment below, and the
+suite runs at P: B1's "builds" test, outcomes for at least half of the test files. Candidates are taken in walk order;
+an ineligible candidate is skipped (reason recorded) and the next one is taken.
+
+**Breaking in scenario S, as B1.** S is the commit's non-test changes applied to P with P's tests. A test is a confirmed
+failure when it fails in all 3 re-runs of S and passes in all 3 re-runs at P (otherwise flaky: excluded and counted);
+tests new in S are excluded (counted). A pair is breaking when S has a confirmed failure. These are plain runs (no tool).
+
+**The windows.** B1's window per project: from the oldest to the newest commit among B1's pairs (both P and C), by
+committer date. The walk starts at the newest first-parent commit of the default branch dated before the oldest commit
+of any B1 pair (`git rev-list -1 --first-parent --before=<that date minus 1 s> <branch>`), so every B1c commit is older
+than every commit of B1. Any candidate that shares a commit with a B1 pair is skipped (none is expected).
+
+| project | B1 source | branch | B1 pairs | B1 window (committer dates) | B1c walk starts at |
+|---|---|---|---|---|---|
+| datasette | B1 history rule | origin/main | 52 | 2026-09-08 .. 2026-10-22 | 158c88f259f5 (2026-09-08) |
+| loguru | NameRTS list | origin/master | 50 | 2023-10-27 .. 2025-09-13 | 27821402e1e2 (2023-10-27) |
+| pvlib | NameRTS list | origin/main | 50 | 2025-03-11 .. 2025-11-03 | 72ced3c8f2d3 (2025-03-09) |
+| pygments | B1 history rule | origin/master | 52 | 2026-07-05 .. 2026-08-17 | 0200c3c0e35b (2026-07-05) |
+| pylint | NameRTS list | origin/main | 50 | 2025-02-24 .. 2025-08-07 | 3b7729105e65 (2025-02-24) |
+| seaborn | NameRTS list | origin/master | 50 | 2023-08-08 .. 2025-01-26 | 54aeb181a1aa (2023-08-01) |
+| sqlglot | B1 history rule | origin/main | 52 | 2026-09-30 .. 2026-10-07 | 735aa250ef75 (2026-09-30) |
+| sympy | NameRTS list | origin/master | 50 | 2025-03-09 .. 2025-05-02 | 4d8872f0cb9b (2025-03-09) |
+| xarray | NameRTS list | origin/main | 50 | 2025-06-11 .. 2025-07-29 | f1a2c08f21a8 (2025-06-10) |
+| dask | NameRTS list | origin/main | 50 | 2025-04-14 .. 2025-09-08 | 062b249d88e7 (2025-04-14) |
+| sqlalchemy | B1 history rule | origin/main | 52 | 2026-09-25 .. 2026-10-23 | ffc3b6dd2e6e (2026-09-25) |
+| sphinx | NameRTS list | origin/master | 50 | 2025-09-01 .. 2025-11-05 | 463fae68e573 (2025-09-01) |
+
+Full start hashes: datasette 158c88f259f5f811bd767c9ca101c636548260b9, loguru 27821402e1e228b096dd8b4d05ce5d116d19e93b,
+pvlib 72ced3c8f2d349ab4f32279da9393f266d4af180, pygments 0200c3c0e35b1590bb917710fe90ae0000db3f82,
+pylint 3b7729105e6566587a67204d9f36789f468c87ed, seaborn 54aeb181a1aae54f8bba1c5c79604783956dc198,
+sqlglot 735aa250ef75684f2dfd666d398b858206a53bec, sympy 4d8872f0cb9b5a32db80a80d98c8c4b9d11e3b37,
+xarray f1a2c08f21a8237c082913fcad2d77469448cf4c, dask 062b249d88e77aed4b3d86da35b2db8d1485278e,
+sqlalchemy ffc3b6dd2e6ec55c66cb36e9bf494106a5a6ba5a, sphinx 463fae68e573bed20276007bb89b28d36a8d0069.
+
+**Environment rule (unchanged from B1).** Each project runs in the environment its B1 rows record (`env`: Python
+version, package count, package-set hash), with the same B1 settings (targets, pytest
+arguments, sympy's `-p noslow` and cache clearing, the 3,600 s suite limit). On the cloud each environment is the same
+package set (hash checked against B1's before the first plain run). Any change, including an environment rebuilt on
+the cloud, is listed below before the first plain run of that project.
+
+Changes: none yet.
+
+**Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
+differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
+as B1.
+
+**Harness.** `research/v2` at eval-pc 5f2bd260026c975266fcafa331d388051570311f (this file is the next commit). The
+B1c driver, B1's `b1.py` with the walk start, the two parts and the output folder `results/b1c/` as its only changes,
+is committed before the pair list; its commit is added here before step 2's first run.
+
+**Order of work.** 1 this file; 2 the pair walk with plain runs (core, then extension), the list with hashes committed
+per project, and per project the eligible pairs and the replaced ones with reasons; 3 the estimate from the first two
+pairs of each project, including the plain-run cost of the extension, and the NameRTS inclusion decision; 4 after the
+tag, all tools, ValueRTS and testmon first; 5 scoring once, H1 and H2 once, `results/b1c/RESULTS.md`.
