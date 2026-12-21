@@ -304,3 +304,38 @@ results/MORNING_REPORT_1221.md.
   - Ordering (PLAN 13): O2 from the trace rows and stored maps (edited functions rebuilt as the tag's _selection does:
     95 of 100 traced B1 cases equal to the trace's count; the other 5 wait for the audit); 5-case smoke (all pvlib,
     the first eligible B1 cases) run and sent; OR at test level fixed to a failing test first.
+- 04:05Z Check. Cloud: ssh ok; no new failed unit (the two sympy NameRTS units of 12-20 remain, known); finished since
+  03:30Z: da-b1b-pytest c0 exit 0 (0.03 h); 11 audit units running (B3 seaborn 29 rows, B3 sphinx 32, B1 sympy c3 16,
+  B1b xarray 18, B3 sympy 0 so far); all six NameRTS units paused by loadguard; disk 269 GB free. Memory is the
+  binding limit now (paused units keep their memory; audits started in the last 10 min reserve theirs), not CPUs.
+  The table's repeated rows were slot.sh's lock subshell (one chain per key, checked); fixed. PC: C: 30 GB free, design
+  audit b1b pylint 32/40, no timing block, loops up; held-out O2 queued (dapcho).
+  ### Cloud 2026-12-21T04:02Z
+  
+  busy CPUs 11.3 of 16; CPU demand (running or ready) 10; load average 17.07 / 20.57 / 19.09; MemAvailable 30 GiB (15 kept free); units running 15
+  
+  | waiting | kind | CPUs | reason |
+  |---|---|---|---|
+  | nriso-b1-dask-c0 | nriso | 3 | memory 30 - 18 reserved < 15 + 16; NameRTS hold: 19 audit jobs waiting |
+  | nriso-b1-dask-c1 | nriso | 3 | memory 30 - 18 reserved < 15 + 16; NameRTS hold: 19 audit jobs waiting |
+  | nriso-b1-dask-c2 | nriso | 3 | memory 30 - 18 reserved < 15 + 16; NameRTS hold: 19 audit jobs waiting |
+  | nriso-b1-dask-c3 | nriso | 3 | memory 30 - 18 reserved < 15 + 16; NameRTS hold: 19 audit jobs waiting |
+  | da-b1-sqlalchemy-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b1-sympy-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b1-sympy-c2 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b1-xarray-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b1-xarray-c1 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b1b-mwaskom__seaborn-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 2 |
+  | da-b1b-sympy__sympy-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 6 |
+  | da-b3-pytest-dev__pytest-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 2 |
+  | da-b3-pydata__xarray-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 2 |
+  | da-b1b-sphinx-doc__sphinx-c0 | audit | 1 | memory 30 - 18 reserved < 15 + 2 |
+  | nriso-b1b-sympy__sympy | nriso (first) | 3 | cloud/sympy_next.sh: needs no audit job waiting (11 wait) and 80 GiB available (30) |
+  | cj-nriso-b1-xarray-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:47:30Z; resumes when no audit job waits and load is at most 12 |
+  | cj-nriso-b1-xarray-c1 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:42:29Z; resumes when no audit job waits and load is at most 12 |
+  | cj-nriso-b1b-sphinx-doc__sphinx-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:59:42Z; resumes when no audit job waits and load is at most 12 |
+  | cj-nriso-b3-mwaskom__seaborn-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:50:39Z; resumes when no audit job waits and load is at most 12 |
+  | cj-nriso-b3-pydata__xarray-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:55:41Z; resumes when no audit job waits and load is at most 12 |
+  | cj-nriso-b3-sphinx-doc__sphinx-c0 | nriso (paused) | 3 | paused by loadguard since 2026-12-21T03:50:36Z; resumes when no audit job waits and load is at most 12 |
+  
+  waiting or held: 21
