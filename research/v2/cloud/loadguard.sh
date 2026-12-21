@@ -26,16 +26,21 @@ while true; do
   now=$(date +%s); l1=$(awk '{s += $1} END {print int(s / NR + 0.5)}' /tmp/loadguard.samples 2>/dev/null || echo 0)
   echo $l1 >> /tmp/loadguard.minutes; tail -n 5 /tmp/loadguard.minutes > /tmp/loadguard.m5; mv /tmp/loadguard.m5 /tmp/loadguard.minutes
   l5=$(awk '{s += $1} END {print int(s / NR + 0.5)}' /tmp/loadguard.minutes); : > /tmp/loadguard.samples
-  w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
+  # (05:55Z) real slot.sh processes only, one per key (a command line that merely mentions slot.sh is not a waiter)
+  w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | awk '$3 ~ /cloud\/slot\.sh$/ && !seen[$7]++' | wc -l)
+  # (05:55Z) the job listed first holds the others only until its unit runs (B1b sympy waited 05:20-05:46Z, then the
+  # hold would have kept every other NameRTS job back for its whole run)
+  pf=0; [ -s $Q/nriso-first ] && ! systemctl --user is-active -q cj-$(cat $Q/nriso-first)-c0.service && pf=1
   nr=$(ls $C | grep -c '^cj-nriso-.*\.service$'); [ $nr -lt $nr_prev ] && fin=$now; nr_prev=$nr
   # (user, 2026-12-21 ~03:50Z) also while cloud/sympy_next.sh lists a sympy NameRTS job first (~/cloud-queue/nriso-first)
-  if [ $w -gt 0 ] || [ -s $Q/nriso-first ]; then
-    [ -n "$wsince" ] || wsince=$now
+  if [ $w -gt 0 ] || [ $pf = 1 ]; then
+    # (05:55Z) rule (b) times audit waits only, not a job listed first
+    if [ $w -gt 0 ]; then [ -n "$wsince" ] || wsince=$now; else wsince=; fi
     [ -e $Q/prio.hold ] || { echo "$(date -u +%FT%TZ) $w audit jobs waiting; first: $(cat $Q/nriso-first 2>/dev/null)" > $Q/prio.hold; log "hold: $w audit jobs waiting, first: $(cat $Q/nriso-first 2>/dev/null); no other new NameRTS job"; }
     [ -e $Q/disk.hold ] || { touch $Q/disk.hold; echo prio > $Q/disk.hold.by; }
   else
     wsince=
-    if [ -e $Q/prio.hold ]; then rm -f $Q/prio.hold; log "hold lifted: no audit job waits, no NameRTS job listed first"
+    if [ -e $Q/prio.hold ]; then rm -f $Q/prio.hold; log "hold lifted: no audit job waits, no NameRTS job listed first waiting"
       [ "$(cat $Q/disk.hold.by 2>/dev/null)" = prio ] && rm -f $Q/disk.hold $Q/disk.hold.by; fi
   fi
   if [ $(( now - last )) -ge 240 ]; then
