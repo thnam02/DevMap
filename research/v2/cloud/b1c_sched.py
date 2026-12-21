@@ -102,13 +102,15 @@ def free_cpu(fl):
     return None
 
 
+ONE_AT_A_TIME = {"pylint"}
 PIN = {}   # key -> CPU of the pinned runs this scheduler started
 
 
 def errors(p):
     n = {}
+    sup = C.superseded(p)
     for r in C.all_rows(p):
-        if r.get("status") == "error":
+        if r.get("status") == "error" and (r["rank"], r["start"]) not in sup:
             n[r["rank"]] = n.get(r["rank"], 0) + 1
     return n
 
@@ -204,6 +206,10 @@ def main():
             if C.cands(p) is None:
                 continue
             ks = [k for k in C.to_run(p, running.get(p, [])) if (p, k) not in given_up]
+            # (fix, 2026-12-21) pylint: B1's harness installs each commit's pinned astroid into the shared
+            # environment, so two pylint runs at once would change the environment under each other: one at a time
+            if p in ONE_AT_A_TIME and running.get(p):
+                ks = []
             if ks:
                 want[p] = (ks, prog[p]["core"] < C.CORE)
         core_waiting = any(c for _, c in want.values())
