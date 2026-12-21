@@ -435,3 +435,10 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   are isolated and how many single-process (memory / isolated run failed / not yet run); regenerated (ffe9c4a0,
   9614d5f6). The ordering D table and primary comparison go to the user as soon as `ordering.py all` ends; progress
   report at 09:45Z if it has not.
+- 08:15Z Check. Cloud: ssh ok; no new failed unit. Memory: all 8 NameRTS units frozen by memguard (they hold 111 GiB:
+  B1b sympy 35, B1 xarray c0 26 / c1 19, dask c2 14, others 1-7), MemAvailable 14 GiB, 0.1 of 16 CPUs busy. memguard's
+  deadlock rule (user 12-21) stopped and requeued the youngest at 08:01Z: the dask c1 retry, after 1 of its pairs; its
+  record said exit 0 "success" (systemctl stop), so it is set aside as nriso-b1-dask.aside-memguard-0801-c1.json with
+  that note, and the chunk is requeued (tmux requeue-dask-c1, the finished pair skipped). remerge-dask restarted to wait
+  for it. The deadlock rule frees memory one unit at a time; NameRTS progress is slow until the large units finish.
+  Disk 263 GB free. PC: C: 29 GB; `ordering.py all` running 29 min (CPU-bound); loops up.
