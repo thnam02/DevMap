@@ -57,7 +57,7 @@ def first_hit(seq, dur, fails):
         acc += d
         if n in fs or f in whole:
             return acc, before, in_file, f
-    return None
+    return 0.0, 0.0, 0.0, None   # caught at collection, before any test (as ordering.t1)
 
 
 def part1():
@@ -104,7 +104,9 @@ def part1():
                 seq = O.order(sel, ordg, dur, g, o2)
                 h = first_hit(seq, dur, fl) if fl else None
                 e = {"T1": None if h is None else h[0] / total}
-                if h is not None and g == "file":
+                if h is not None and h[3] is None:
+                    e["collection_catch"] = True
+                if h is not None and h[3] is not None and g == "file":
                     e.update({"before_files_s": h[1], "in_file_s": h[2], "file": h[3]})
                     pos = {n: i for i, n in enumerate(seq)}
                     first_f = min(i for n, i in pos.items() if n.split("::", 1)[0] == h[3])
