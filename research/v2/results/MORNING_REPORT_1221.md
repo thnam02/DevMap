@@ -113,3 +113,6 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   follows it (cloud/sympy_next.sh). B1 sympy NameRTS: not started (memory, ~195 GB per pair vs 125 GiB); waits for
   your answer.
 - NameRTS hold lifted 05:48Z (no audit job waits): the dask chunks and paused units resume by the load/memory rules.
+- (user, ~05:55Z) B1 sympy NameRTS isolation: did not run (memory: 610 test files x ~320 MB, ~195 GB per pair, machine
+  125 GiB); NameRTS's B1 sympy result is the stored single-process rows, labelled so. The paper reports isolated vs
+  single-process where both ran (complete cases, no-failing-test-selected cases, test-time share).
