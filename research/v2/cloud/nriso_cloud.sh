@@ -49,6 +49,7 @@ print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/
       sel=$(for i in "${!ids[@]}"; do [ $((i % C)) = $k ] && echo -n "${ids[$i]},"; done); [ -n "$sel" ] || continue
       [ -e $O/$b-$n-c$k.json ] || cp $O/$b-$n.json $O/$b-$n-c$k.json 2>/dev/null   # the PC's finished records
       asis=0; [ $k = 0 ] && asis=1
+      case " ${NRISO_ONLY:-$k} " in *" $k "*) ;; *) continue ;; esac   # (2026-12-21) NRISO_ONLY: these chunks only
       while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n; done
       runjob nriso-$b-$n-c$k /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
         NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u cloud/envpass.py namerts_isolation.py b1 $n &
