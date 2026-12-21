@@ -4,8 +4,8 @@ cases v2.6.0's default misses (visible rule; included cases), which of these sig
 missed tests. No trigger is defined and nothing is scored.
 
 Sources: the stored maps (Track E's rows name them: rerun.map, under PROVISO_WORK), the recorder that wrote them
-(src/dc_engine/covplugin.py at tag proviso-v2.6.0) and the repository at each map's base commit (conftest.py files, for
-where a fixture is defined). Output: results/stats/ORDER_SIGNALS.md and order_signals.json. Read-only.
+(src/dc_engine/covplugin.py at tag proviso-v2.6.0) and the repository at each instance's SWE-bench base commit (conftest.py files and the
+package's own plugin modules, for where a fixture is defined). Output: results/stats/ORDER_SIGNALS.md and order_signals.json. Read-only.
 
 Signals, per file of a missed test (all tests of that file in the map, in the map's order, which is the order they ran):
   F  fixtures: every fixture instance key a test used ("BASEID::NAME@SCOPENODE[PARAM]"); scope from the scope node
@@ -128,7 +128,7 @@ def defined_where(base, name, test_file, conf, repo=None, commit=None):
     f = package_fixture_file(repo, commit, name) if repo else None
     if f:
         return f"project package, not the test tree ({f})"
-    return "outside the project (pytest or a third-party plugin)"
+    return "outside the project (pytest, a third-party plugin, or a parametrize argument)"
 
 
 def file_signals(m, f, missed, conf, repo=None, commit=None):
@@ -188,7 +188,18 @@ def file_signals(m, f, missed, conf, repo=None, commit=None):
     }
 
 
+def instance_commits():
+    """{instance id: SWE-bench base commit}: the maps' own base commit is the work tree's commit (the instance's set-up
+    made on top of it) and is not in the repository clone; the conftest and package sources are read at this one."""
+    out = {}
+    for line in open(os.path.join(W, "swe", "instances.jsonl")):
+        d = json.loads(line)
+        out[d["instance_id"]] = d["base_commit"]
+    return out
+
+
 def main():
+    IC = instance_commits()
     A = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(RES, "b3", "rerun-v2.6.0", "rows.jsonl"))}
     B = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(RES, "b3", "rerun-v2.6.0-orderinfile", "rows.jsonl"))}
     cases = []
@@ -200,7 +211,7 @@ def main():
         o = B[i]["A"]["tools"]["proviso"]
         mp = os.path.join(W, r["rerun"]["map"])
         m = json.load(open(mp))
-        commit = (m.get("__base__") or {}).get("commit")
+        commit = IC[r["instance"]]
         conf = conftest_fixtures(r["repo"], commit)
         missed = set(e["missed_visible"])
         files = sorted({t.split("::", 1)[0] for t in missed})
