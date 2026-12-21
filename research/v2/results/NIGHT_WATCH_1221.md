@@ -891,3 +891,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - **Timing block:** lanes/warm_timing.sh (tmux warmtiming). From 17:54Z no new B1c run starts on the PC; the 6 in flight
   end by themselves (about 18:50Z), then the block. They are not frozen: a pause would sit in their stored durations.
 - Warm-base replays are all finished, so no timing-independent warm-base work is left; NameRTS stays held.
+
+## 18:25Z — step-4 check and the timing block's comparison (user)
+
+- warm_check.py and b1c_tools.py: the per-pair check. Test on one B1 pair of loguru (results/warm_base/env/check_test.json):
+  nothing changed: cache read; HOME, PATH, value budget or interpreter changed after the recording: base deleted, taken fresh,
+  row marked, selections equal in every case. The runner refuses to start without a frozen list and a go file; NameRTS,
+  EkstaP, pytest-impacted and order-in-file are not wired yet.
+- warm_timing.py: 18 pairs that Track F timed and whose change reads the base (6 are not Track F's recording pair: dask, pvlib,
+  pylint, sphinx, networkx, fsspec). Match rule, fixed before the block: within 10% or 0.1 s, whichever is wider.
+- Expected before the block, from Track F's own stored parts: the warmed figure will be higher than the stored one where the
+  import-only pass and the per-base analyses take time (sympy 17.7 s, dask 5.1 s, sphinx and networkx 2.7 s): warming takes only the base
+  snapshot, and Track F's per-change figure leaves those two steps out.
