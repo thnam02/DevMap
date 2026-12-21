@@ -31,4 +31,4 @@ Pooled per benchmark:
 
 Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 pallets__flask 8 (not a counted B3 project).
 
-Counted projects with no isolated result in the files read: B1 dask (not yet); B1 pylint (not yet); B1 sqlalchemy (not yet); B1 sympy (did not run: memory); B1 xarray (not yet); B1b pylint-dev__pylint (not yet); B1b pytest-dev__pytest (not yet); B1b sphinx-doc__sphinx (not yet); B1b sympy__sympy (not yet); B3 mwaskom__seaborn (not yet); B3 pydata__xarray (not yet); B3 pylint-dev__pylint (not yet); B3 pytest-dev__pytest (not yet); B3 sphinx-doc__sphinx (not yet); B3 sympy__sympy (not yet).
+Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sphinx-doc__sphinx; B1b sympy__sympy; B3 mwaskom__seaborn; B3 pydata__xarray; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sphinx-doc__sphinx; B3 sympy__sympy.
