@@ -1089,3 +1089,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Round-2 replay: 16 of 43 units done; 753 rows, 752 identical, the B1 dask row as recorded (not reproduced in 4 reruns). About 01:30Z.
 - PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
 - Projection: cloud 22 Dec 06:35Z (50 each), 23 Dec 05:50Z (breaking rates so far), 23 Dec 22:15Z (200 each); PC 22 Dec 07:00Z, 08:05Z, 24 Dec 06:00Z.
+
+## 23:44Z — night watch
+
+- sqlglot rank 25's second run (23:37-23:41Z, at most 4 plain runs): S ended without a timeout, the whole pair in about 4 minutes; its row
+  counts (timeout_retry), the first row stands beside it. Correction of 22:04Z: the first run's 3,600 s in S was a hang, not a test the
+  change makes endless. The cap went to 16 on that run.
+- Cloud: 16 B1c runs again (8 long), 4 replay units, 0 failed units; 12 of 16 cores busy, 114 GiB available, 260 GB of disk.
+- Round-2 replay: 21 of 43 units done; 1,253 rows, 1,252 identical (the B1 dask row as recorded). B1 done but seaborn, sphinx, sqlglot; about 01:30Z.
+- PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
+- Projection: cloud 22 Dec 06:10Z (50 each), 23 Dec 00:15Z (breaking rates so far), 23 Dec 21:45Z (200 each); PC 22 Dec 06:50Z, 08:30Z, 24 Dec 05:40Z.
