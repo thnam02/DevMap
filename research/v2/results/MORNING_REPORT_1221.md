@@ -143,3 +143,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 15:20Z: xarray pinned reruns pass (crash was load; xarray stays on the cloud). pylint env-check fault (B1's astroid sync) fixed, 13 error rows superseded, pylint one at a time. Rows: PC 10, cloud 9-project 9.
 - Correction 15:25Z: cloud rows of the nine at 15:20Z: 8, not 9.
 - 15:55Z: slowdown cloud vs PC 1.8-2.8x (datasette 14.5x, asked); projection plain runs PC 27-108 h (~69 h at current breaking rates), cloud 27-108 h; step-3 estimate pending.
+- 16:20Z: rows PC 16 (2 breaking), cloud 16 of the nine (5 breaking); datasette question open.
