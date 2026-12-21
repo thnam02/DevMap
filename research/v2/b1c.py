@@ -163,6 +163,34 @@ def plain_scenario(tree, p, c, which, base_fail, base, d):
             "test_s": round(sum(v[1] or 0 for v in outc.values() if isinstance(v, (list, tuple)) and len(v) > 1), 2)}
 
 
+# (user, 2026-12-21) B1's settings per project, checked against B1's launchers (b1run.sh, b1run_v25.sh, capped.sh;
+# results/b1c/SETTINGS_AUDIT.md): datasette's temporary files on tmpfs (b1run.sh), every other project's under /tmp
+# (b1._worker_tmpdir); 65,536 open files (capped.sh). For the plain runs and every tool alike.
+TMP_BASE = {"datasette": "/dev/shm/proviso-tmp-datasette"}
+NOFILE = 65536
+
+
+def b1_settings(name, rank):
+    """Set B1's settings for this process and all it starts; returns what is in force (stored in the row)."""
+    import resource
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    if soft < NOFILE:
+        resource.setrlimit(resource.RLIMIT_NOFILE, (min(NOFILE, hard) if hard > 0 else NOFILE, hard))
+    if os.environ.get("B1C_CPU"):    # xarray as B1 ran it (B1_BIND_CORE): this run and its processes on one CPU
+        os.sched_setaffinity(0, {int(os.environ["B1C_CPU"])})
+    elif os.environ.get("B1C_CPUS"):   # the others: 12 CPUs visible to the run, as on B1's PC
+        os.sched_setaffinity(0, {int(x) for x in os.environ["B1C_CPUS"].split(",")})
+    tmp = os.path.join(TMP_BASE.get(name) or f"/tmp/proviso-tmp-b1c-{name}", f"r{rank}")
+    os.makedirs(tmp, exist_ok=True)
+    os.environ["TMPDIR"] = tmp       # pipeline.env passes it to every test run
+    fs = subprocess.run(["stat", "-f", "-c", "%T", tmp], capture_output=True, text=True).stdout.strip()
+    if name in TMP_BASE and fs != "tmpfs":
+        sys.exit(f"{name}: {tmp} is on {fs}, not tmpfs as in B1: not run")
+    model = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?")
+    return tmp, {"tmpdir": tmp, "tmpdir_fs": fs, "nofile": resource.getrlimit(resource.RLIMIT_NOFILE)[0],
+                 "cpus_allowed": len(os.sched_getaffinity(0)), "cpu_model": model, "cpus_machine": os.cpu_count()}
+
+
 def do_pair(name, rank):
     use(name)
     cs = cands(name)
@@ -170,20 +198,17 @@ def do_pair(name, rank):
     p, c = x["parent"], x["id"]
     if os.environ.get("B1C_MACHINE", "pc") != machine_of(name):
         sys.exit(f"{name} runs on the {machine_of(name)} (B1C_PREREG.md, amendment of 2026-12-21), not here")
-    if os.environ.get("B1C_CPU"):   # (user, 2026-12-21) xarray as B1 ran it: this run and its processes on one CPU
-        os.sched_setaffinity(0, {int(os.environ["B1C_CPU"])})
+    tmp, settings = b1_settings(name, rank)
     fp, ok_env = fingerprint_ok(name)
     row = {"id": c, "parent": p, "rank": rank, "merge": x.get("merge"), "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
            "suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"]), "timeout_retry": RETRY,
-           "cpu": int(os.environ["B1C_CPU"]) if os.environ.get("B1C_CPU") else None, "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+           "cpu": int(os.environ["B1C_CPU"]) if os.environ.get("B1C_CPU") else None, "settings": settings,
+           "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not ok_env:
         row.update({"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's {ENV_HASH[name]}"})
         return write(name, row)
     d = os.path.join(PL.WORK, "b1c", c[:12])
     os.makedirs(d, exist_ok=True)
-    tmp = os.path.join("/tmp", f"proviso-tmp-b1c-{name}", f"r{rank}")
-    os.makedirs(tmp, exist_ok=True)
-    os.environ["TMPDIR"] = tmp
     tree_name = f"b1c-r{rank}"
     t0 = time.time()
     try:
