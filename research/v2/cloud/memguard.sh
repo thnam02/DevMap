@@ -10,7 +10,34 @@ log() { echo "$(date -u +%FT%TZ) memguard: $*" >> $L; }
 exec 9>/tmp/memguard.lock; flock -n 9 || exit 0
 log start
 declare -A since; dl=
+nrstop() {   # stop and requeue one NameRTS unit: the stop marker first, so cjob.sh records it as stopped, not a success
+  local u=$1 why=$2
+  mkdir -p /home/thnam/cloud-queue/requeue /home/thnam/cloud-queue/stopped
+  touch /home/thnam/cloud-queue/requeue/${u#cj-}; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${u#cj-}
+  rm -f /home/thnam/cloud-queue/loadpause/$u
+  systemctl --user thaw $u.service 2>/dev/null; systemctl --user stop $u.service; unset since[$u]
+  log "B1C RULE: $u stopped and requeued: $why"
+}
 while true; do
+  # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end (cloud/b1c_sched.py running): no NameRTS unit is frozen to
+  # wait; the youngest NameRTS unit is stopped and requeued at once (its pair in flight reruns later) when a B1c run or a
+  # warm-base replay waits for a slot, or when MemAvailable is under 25 GiB. One stop per 30 s, so a stop's memory is
+  # seen before the next. The rules below apply again once B1c's plain runs end.
+  if pgrep -f 'cloud/b1c_sched.py' > /dev/null; then
+    m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+    # a waiter counts after 45 s (slot.sh checks every 20 s: a run that has room is through by then)
+    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
+         while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 45 ] 2>/dev/null && echo $k; done | head -1)
+    why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
+    if [ -n "$why" ]; then
+      young=; yt=0
+      for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
+        t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "${t:-0}" -gt $yt ] && { yt=$t; young=$u; }
+      done
+      [ -n "$young" ] && { nrstop $young "$why"; sleep 30; continue; }
+    fi
+    sleep 20; continue
+  fi
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   # (night watch 2026-12-21 09:30Z / 09:50Z; user: audit before NameRTS) while an audit or order job waits in slot.sh,
   # no NameRTS job is thawed (09:39Z: a thaw took the memory the waiting audits needed), and the line for the deadlock
