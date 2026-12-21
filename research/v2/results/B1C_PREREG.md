@@ -205,6 +205,20 @@ and run again on the new one, whatever they showed.
 Confirmed on the machine (17:00Z): 32 CPUs, 16 cores, CPU model AMD EPYC 7B13, 125 GiB; the 21 runs started again from
 17:01Z. No tool has run.
 
+**Amendment of 21 December 2026 (~17:55Z), sqlalchemy (user's decision), before any tool has run on any B1c pair:**
+sqlalchemy's B1c moves from the PC to the cloud, plain runs and all tools. Reason: the new cloud machine runs at about the
+PC's speed, and the PC would need until 26 December for its plain runs. Its PC rows (6 eligible, none breaking, when this
+was decided) are kept, marked superseded, and its candidates run again on the cloud, with B1's settings for sqlalchemy:
+the PC's Python build (3.12.16, SQLite 3.54.1) in its environment copy, the 3,600 s suite limit, 65,536 open files. A
+timeout follows the cloud's declared rerun-once rule. The cloud check of 2026-12-20 on two B1 pairs: the same test ids
+(27,648 and 27,562); one test differs in pass/fail on one pair (test_reconnect RecycleTest::test_basic, a timing test).
+The PC keeps sympy and dask.
+
+**ValueRTS's tag (user, 21 December 2026), before step 4:** `proviso-v2.6.1` (commit 534ba2341b7a). Selection differences
+from v2.6.0, as in the tag message: "selection-identical to v2.6.0 on 2,476 of 2,477 replayed rows; the one differing
+row, B3 sphinx-11503, does not reproduce in v2.6.0 either; adds base-snapshot warming at recording, PROVISO_WARM_BASE=0
+turns it off". (The tool's own VERSION string at this tag still reads 2.6.0; rows carry the tag and the commit.)
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
