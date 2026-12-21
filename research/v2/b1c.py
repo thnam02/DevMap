@@ -47,6 +47,18 @@ OUT = os.path.join(HERE, "results", "b1c")
 CORE, BREAK, CAP = 50, 15, 200
 RETRY = os.environ.get("B1C_RETRY") == "1"
 LIMIT = 3600
+# (user, 2026-12-21 ~13:00Z) one machine per project; the PC keeps B1's limits (sqlalchemy 3,600 s, dask and sympy
+# 1,800 s) and B1's timeout handling (final); the cloud 3,600 s with the rerun-once rule
+MACHINE_OF = {p: "pc" for p in ("sqlalchemy", "dask", "sympy")}
+PC_LIMIT = {"sqlalchemy": 3600, "dask": 1800, "sympy": 1800}
+
+
+def machine_of(name):
+    return MACHINE_OF.get(name, "cloud")
+
+
+def limit_of(name):
+    return PC_LIMIT[name] if machine_of(name) == "pc" else LIMIT
 LIST = 400   # candidates listed: the core continues past CAP if it needs to (the cap is the extension's)
 START = {
     "datasette": "158c88f259f5f811bd767c9ca101c636548260b9", "loguru": "27821402e1e228b096dd8b4d05ce5d116d19e93b",
@@ -133,9 +145,14 @@ def do_pair(name, rank):
     cs = cands(name)
     x = cs[rank]
     p, c = x["parent"], x["id"]
+    if os.environ.get("B1C_MACHINE", "pc") != machine_of(name):
+        sys.exit(f"{name} runs on the {machine_of(name)} (B1C_PREREG.md, amendment of 2026-12-21), not here")
+    if os.environ.get("B1C_CPU"):   # (user, 2026-12-21) xarray as B1 ran it: this run and its processes on one CPU
+        os.sched_setaffinity(0, {int(os.environ["B1C_CPU"])})
     fp, ok_env = fingerprint_ok(name)
     row = {"id": c, "parent": p, "rank": rank, "merge": x.get("merge"), "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
-           "suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"]), "timeout_retry": RETRY, "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+           "suite_limit_s": int(os.environ["PROVISO_TEST_TIMEOUT"]), "timeout_retry": RETRY,
+           "cpu": int(os.environ["B1C_CPU"]) if os.environ.get("B1C_CPU") else None, "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not ok_env:
         row.update({"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's {ENV_HASH[name]}"})
         return write(name, row)
@@ -195,12 +212,17 @@ def do_pair(name, rank):
     # each pair has its own tree and temporary folder: both removed after the pair (the outcomes stay in d)
     shutil.rmtree(tmp, ignore_errors=True)
     shutil.rmtree(os.path.join(PL.WORK, "trees", tree_name), ignore_errors=True)
+    # (user, 2026-12-21) outputs compressed once the row is written (below), so the disk does not fill
+    row["outputs_compressed"] = True
     return write(name, row)
 
 
 def write(name, row):
     with open(os.path.join(OUT, name, "plain.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
+    if row.get("outputs_compressed") and row.get("outcomes_dir"):
+        d = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), row["outcomes_dir"])
+        subprocess.run(f"gzip -f -q {d}/*.json {d}/*.txt 2>/dev/null", shell=True)
     print(json.dumps({k: row.get(k) for k in ("id", "rank", "status", "why", "error", "breaking_S", "secs")}))
     return row
 
@@ -227,19 +249,30 @@ def superseded(name):
     return {(x["rank"], x["start"]) for x in (json.loads(l) for l in open(p))} if os.path.exists(p) else set()
 
 
+def supersede(name, r, why):
+    with open(os.path.join(OUT, name, "superseded.jsonl"), "a") as fh:
+        fh.write(json.dumps({"rank": r["rank"], "id": r["id"], "start": r["start"], "machine": r.get("machine"),
+                             "superseded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "why": why}) + "\n")
+
+
 def mark_superseded(name):
-    """(user, 2026-12-21) a row that timed out under a limit below 3,600 s is superseded: kept, listed here."""
+    """(user, 2026-12-21) rows written on the other machine than the project's (amendment: one machine per project),
+    and cloud rows that timed out under a limit below 3,600 s, are superseded: kept, listed here."""
     sup = superseded(name)
-    new = [r for r in all_rows(name) if timed_out(r) and (r.get("suite_limit_s") or 0) < LIMIT
-           and (r["rank"], r["start"]) not in sup]
-    if new:
-        with open(os.path.join(OUT, name, "superseded.jsonl"), "a") as fh:
-            for r in new:
-                fh.write(json.dumps({"rank": r["rank"], "id": r["id"], "start": r["start"],
-                                     "superseded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                     "why": f"timed out under the {r.get('suite_limit_s')} s limit; the limit is "
-                                            f"{LIMIT} s from 2026-12-21 (user): the pair runs again"}) + "\n")
-    return len(new)
+    n = 0
+    for r in all_rows(name):
+        if (r["rank"], r["start"]) in sup:
+            continue
+        if r.get("machine") != machine_of(name):
+            supersede(name, r, f"written on the {r.get('machine')}; the project runs on the {machine_of(name)} "
+                               f"(B1C_PREREG.md, amendment of 2026-12-21: load); the pair runs again there")
+        elif machine_of(name) == "cloud" and timed_out(r) and (r.get("suite_limit_s") or 0) < LIMIT:
+            supersede(name, r, f"timed out under the {r.get('suite_limit_s')} s limit; the limit is {LIMIT} s from "
+                               f"2026-12-21 (user): the pair runs again")
+        else:
+            continue
+        n += 1
+    return n
 
 
 def rows(name):
@@ -250,7 +283,10 @@ def rows(name):
     for r in all_rows(name):
         if r.get("status") not in ("ok", "skip") or (r["rank"], r.get("start")) in sup:
             continue
-        if timed_out(r) and ((r.get("suite_limit_s") or 0) < LIMIT or not r.get("timeout_retry")):
+        if r.get("machine") != machine_of(name):
+            continue
+        if machine_of(name) == "cloud" and timed_out(r) and ((r.get("suite_limit_s") or 0) < LIMIT
+                                                             or not r.get("timeout_retry")):
             continue
         out[r["rank"]] = r
     return out
@@ -258,8 +294,11 @@ def rows(name):
 
 def pending_retry(name):
     """Ranks whose run timed out at 3,600 s once and that have no counted row: their second run is due."""
-    counted = rows(name)
+    if machine_of(name) != "cloud":
+        return []
+    counted, sup = rows(name), superseded(name)
     return sorted({r["rank"] for r in all_rows(name) if timed_out(r) and (r.get("suite_limit_s") or 0) >= LIMIT
+                   and r.get("machine") == "cloud" and (r["rank"], r["start"]) not in sup
                    and not r.get("timeout_retry") and r["rank"] not in counted})
 
 
