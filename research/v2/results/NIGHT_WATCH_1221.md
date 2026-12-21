@@ -473,3 +473,15 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   first). Expected next: B1 xarray c1 (13 GiB) stopped and requeued; its unfinished pair reruns. memguard restarted.
 - PC: wbpc recordings at datasette (IO-bound on sqlite fsync, progressing); C: 27 GB free; monitors re-armed
   (blha0qi33, bke21ik8c); timing blocks quiet; trace/statedeps/aftertrmain/cloudhandover2/cloudpull sessions present.
+
+## 09:45Z check
+
+- Cloud: 09:38:48Z deadlock stop took B1 xarray c1 (13 GiB, requeued); one audit unit started (wb-b3-seaborn), but at
+  09:39Z memguard also thawed B1 dask c0 alone, which grew to 6 GiB and took the waiting audits' memory (14 GiB free,
+  12 wb units waiting). Decision (this commit of cloud/memguard.sh): no NameRTS thaw of any kind while an audit job
+  waits for memory; the deadlock stop (line 15 + reserve) frees room for the next audit. Load 4.6 of 16: memory-bound,
+  nothing cleared to start. Disk 261 GB free. B1 sympy c1 failed (decided). Requeued: dask c1, xarray c1.
+- PC: wbpc recordings done for pvlib, loguru, datasette (1027 s, IO-bound), pygments, sqlglot, seaborn, sphinx,
+  pylint: every one key equal, 0 base samples. C: 26 GB free. Monitors live (blha0qi33, bke21ik8c). Nothing unpushed.
+- Ordering follow-up committed and sent (ORDERING_FOLLOWUP.md c9bb63b9, json 8f2b4537; 0 of 700 T1 differ from
+  ordering.json).
