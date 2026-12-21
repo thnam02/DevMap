@@ -116,3 +116,9 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - (user, ~05:55Z) B1 sympy NameRTS isolation: did not run (memory: 610 test files x ~320 MB, ~195 GB per pair, machine
   125 GiB); NameRTS's B1 sympy result is the stored single-process rows, labelled so. The paper reports isolated vs
   single-process where both ran (complete cases, no-failing-test-selected cases, test-time share).
+
+### Update 06:15Z
+- Design audit first part sent (results/audit/DESIGN_AUDIT.md): no candidate passes the bar (provisional, 4 projects
+  pending). NameRTS isolated vs single-process: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md (partial).
+- Held-out O2 rows: own folder results/ordering_heldout; 5 offline projects rerun after a hook fault (no stored row
+  touched).
