@@ -21,6 +21,11 @@ Rows: results/warm_base/replay-<bench>.jsonl, rec.jsonl (WB_OUT=<dir>: under <di
 Every row carries machine ("pc" or "cloud"); no figure here enters a timing table (if the change is adopted, the timing
 block reruns ValueRTS's recording and first-selection rows).
 
+(user, 2026-12-21, round 2) WB_ROUND=2: the branch also does the import-only pass and the per-base analyses at recording
+(impact.warm_base). All four caches are emptied before warming, each step's seconds and what the first selection still
+does itself (base samples, import-only passes, analyses computed) go to the row; rows under results/warm_base2 and
+results/cloud/warm_base2; report -> results/warm_base2/REPLAY.md. Unset: round 1, as before.
+
   python warm_replay.py b1 PROJECT | heldout PROJECT | b1b [REPO] | b3 [REPO]
   python warm_replay.py rec PROJECT [--heldout]
   python warm_replay.py report
@@ -40,8 +45,11 @@ SRC = os.environ.get("WARM_SRC") or os.path.expanduser("~/proviso-warm/src")
 W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 MACHINE = "cloud" if os.environ.get("PROVISO_MACHINE") == "cloud" else "pc"
 RES = os.path.join(HERE, "results")
-OUTR = os.path.join(os.environ["WB_OUT"], "results") if os.environ.get("WB_OUT") else os.path.join(RES, "warm_base")
+OUTR = os.path.join(os.environ["WB_OUT"], "results") if os.environ.get("WB_OUT") else \
+    os.path.join(RES, "warm_base2" if os.environ.get("WB_ROUND") == "2" else "warm_base")
 OUTW = os.path.join(os.environ["WB_OUT"], "work") if os.environ.get("WB_OUT") else os.path.join(W, "warm_base")
+ROUND2 = os.environ.get("WB_ROUND") == "2"
+DIRN = "warm_base2" if ROUND2 else "warm_base"
 IDS = [x for x in os.environ.get("WB_IDS", "").split(",") if x] or None
 KNOWN = os.path.join(RES, "audit", "design_audit.json")   # the rows known not to reproduce (9a)
 
@@ -58,21 +66,23 @@ def report():
     for f in sorted(os.listdir(OUTR)) if os.path.isdir(OUTR) else []:
         if f.startswith("replay-") and f.endswith(".jsonl"):
             rows[f[7:-6]] = [json.loads(l) for l in open(os.path.join(OUTR, f)) if l.strip()]
-    for d in sorted(os.listdir(os.path.join(RES, "cloud", "warm_base"))) if os.path.isdir(os.path.join(RES, "cloud", "warm_base")) else []:
-        p = os.path.join(RES, "cloud", "warm_base", d, "results")
+    for d in sorted(os.listdir(os.path.join(RES, "cloud", DIRN))) if os.path.isdir(os.path.join(RES, "cloud", DIRN)) else []:
+        p = os.path.join(RES, "cloud", DIRN, d, "results")
         for f in sorted(os.listdir(p)) if os.path.isdir(p) else []:
             if f.startswith("replay-") and f.endswith(".jsonl"):
                 rows.setdefault(f[7:-6], []).extend(json.loads(l) for l in open(os.path.join(p, f)) if l.strip())
     # (2026-12-21) B1b pylint's 20 rows whose cloud replay ran in a copied work folder (the harness's tree-path rename did
     # not apply: NIGHT_WATCH_1221.md, 16:55Z) were replayed from the original path: those rows count instead
     p20 = os.path.join(RES, "warm_base", "pylint20", "replay-b1b.jsonl")
-    if os.path.exists(p20):
+    if os.path.exists(p20) and not ROUND2:
         new = {(r["id"], r["sc"]): r for r in (json.loads(l) for l in open(p20) if l.strip())}
         rows["b1b"] = [new.pop((r["id"], r["sc"]), r) for r in rows.get("b1b", [])]
+    if ROUND2:
+        return report2(rows)
     rec = []
-    for p in [os.path.join(OUTR, "rec.jsonl")] + [os.path.join(RES, "cloud", "warm_base", d, "results", "rec.jsonl")
-                                                   for d in (os.listdir(os.path.join(RES, "cloud", "warm_base"))
-                                                             if os.path.isdir(os.path.join(RES, "cloud", "warm_base")) else [])]:
+    for p in [os.path.join(OUTR, "rec.jsonl")] + [os.path.join(RES, "cloud", DIRN, d, "results", "rec.jsonl")
+                                                   for d in (os.listdir(os.path.join(RES, "cloud", DIRN))
+                                                             if os.path.isdir(os.path.join(RES, "cloud", DIRN)) else [])]:
         if os.path.exists(p):
             rec += [json.loads(l) for l in open(p) if l.strip()]
     L = ["# Warm base snapshot at recording time (branch perf/warm-base): evidence", "",
@@ -151,6 +161,39 @@ def report():
     print("\n".join(L))
 
 
+def report2(rows):
+    """(round 2) REPLAY.md: identity per benchmark against round 1's expected counts, steps left to the selection, seconds."""
+    import collections
+    import statistics
+    want = {"b1": 1216, "b1b": 295, "b3": 374, "heldout": 600}    # round 1's rows (B3: 366 stored, 8 without a stored selection)
+    uniq = {b: {(r["project"], r["id"], r["sc"]): r for r in rs} for b, rs in rows.items()}
+    L = ["# Warm base round 2: full replay against the stored v2.6.0 selections (warm_replay.py, WB_ROUND=2)", "",
+         f"Branch src: {', '.join(sorted({r['src'] for u in uniq.values() for r in u.values()}))}. No figure here is a timing-table figure.", "",
+         "| Benchmark | rows | of | identical | differ | no stored selection | errors | first selection did none of the three steps |", "|---" * 8 + "|"]
+    diffs = []
+    for b, n in want.items():
+        rs = list(uniq.get(b, {}).values())
+        bad = [r for r in rs if r.get("error") or r.get("warm_error") or r["identical"] is False]
+        diffs += bad
+        L.append(f"| {b} | {len(rs)} | {n} | {sum(r['identical'] is True for r in rs)} | {sum(r['identical'] is False for r in rs)} | "
+                 f"{sum(bool(r['stored_missing']) for r in rs)} | {sum(bool(r.get('error') or r.get('warm_error')) for r in rs)} | "
+                 f"{sum(not (r['base_samples'] or r['import_funcs_passes'] or r['analyses']) for r in rs)} |")
+    L += ["", "Rows that differ or failed:", ""] + [f"- {r['bench']} {r['project']} {r['id']} {r['sc']}: selected {r['n_new']}, stored {r['n_stored']}" for r in diffs]
+    L += [] if diffs else ["None."]
+    L += ["", "| Benchmark | project | machine | items | base snapshot, median s | import-only pass | per-base analyses | all three |", "|---" * 8 + "|"]
+    per = collections.defaultdict(dict)
+    for b, u in uniq.items():
+        for r in u.values():
+            per[(b, r["project"], r["machine"])][r["id"]] = r
+    for k, u in sorted(per.items()):
+        m = lambda f: statistics.median(f(r["warm_steps"]) for r in u.values())  # noqa: E731,B023
+        L.append(f"| {k[0]} | {k[1]} | {k[2]} | {len(u)} | {m(lambda x: x.get('base', 0)):.1f} | {m(lambda x: x.get('import', 0)):.1f} | "
+                 f"{m(lambda x: x.get('patterns', 0) + x.get('names', 0)):.1f} | {m(lambda x: sum(x.values())):.1f} |")
+    os.makedirs(OUTR, exist_ok=True)
+    open(os.path.join(OUTR, "REPLAY.md"), "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if len(sys.argv) > 1 and sys.argv[1] == "report":
     report()
     sys.exit(0)
@@ -181,8 +224,9 @@ class Watch:
     def __init__(self, tree):
         self.tree, self.keys, self.base_samples = os.path.realpath(tree), [], 0
         self.funcs_calls, self.funcs_passes, self.funcs_s, self.other = 0, 0, 0.0, 0
-        self.where = None
+        self.where, self.analyses = None, 0
         self._b, self._s, self._f = S.base_snapshot, S.snapshot, S.import_funcs_of
+        self._n, self._p = I._name_index_uncached, I._computed_lookup_patterns_uncached
 
     def __enter__(self):
         def b(root, files, python, cache_path, rev="HEAD"):
@@ -214,15 +258,23 @@ class Watch:
                     self.other += 1
             return self._s(root, *a, **k)
         S.base_snapshot, S.snapshot, S.import_funcs_of = b, s, f
+
+        def count(g):
+            def w(*a, **k):
+                self.analyses += 1
+                return g(*a, **k)
+            return w
+        I._name_index_uncached, I._computed_lookup_patterns_uncached = count(self._n), count(self._p)
         return self
 
     def __exit__(self, *a):
         S.base_snapshot, S.snapshot, S.import_funcs_of = self._b, self._s, self._f
+        I._name_index_uncached, I._computed_lookup_patterns_uncached = self._n, self._p
 
     def fields(self):
         return {"base_samples": self.base_samples, "import_funcs_calls": self.funcs_calls,
                 "import_funcs_passes": self.funcs_passes, "import_funcs_s": round(self.funcs_s, 2),
-                "other_outside_snapshots": self.other}
+                "other_outside_snapshots": self.other, "analyses": self.analyses}
 
 
 def cache_file(tree):
@@ -230,10 +282,32 @@ def cache_file(tree):
 
 
 def clear_caches(tree):
-    for f in V.CACHE_FILES:
+    for f in V.CACHE_FILES + (("lookup_patterns.json", "names_index3.json", "importstate_cur.json") if ROUND2 else ()):
         p = os.path.join(tree, I.STATE_DIR, f)
         if os.path.exists(p):
             os.remove(p)
+
+
+def warm_timed(tree, cov, py):
+    """impact.warm_base with the seconds of each of its steps (outermost calls)."""
+    steps, saved = {}, []
+    for mod, name, key in ((S, "base_snapshot", "base"), (S, "import_funcs_of", "import"),
+                           (I, "_computed_lookup_patterns", "patterns"), (I, "_name_index", "names")):
+        f = getattr(mod, name)
+        saved.append((mod, name, f))
+
+        def w(*a, _f=f, _k=key, **k):
+            t = time.time()
+            try:
+                return _f(*a, **k)
+            finally:
+                steps[_k] = round(steps.get(_k, 0) + time.time() - t, 2)
+        setattr(mod, name, w)
+    try:
+        return I.warm_base(tree, cov, py), steps
+    finally:
+        for mod, name, f in saved:
+            setattr(mod, name, f)
 
 
 def warm_redo(tree, cov, ctx, caches, rel):
@@ -248,7 +322,7 @@ def warm_redo(tree, cov, ctx, caches, rel):
             t = time.time()
             try:
                 # (user, 2026-12-21, warm_onoff.py) PROVISO_WARM_BASE=0: the switch off, nothing taken at recording
-                snap = I.warm_base(tree, cov, PL.PY) if SWITCH == "on" else None
+                snap, FRESH["steps"] = warm_timed(tree, cov, PL.PY) if SWITCH == "on" else (None, {})
                 FRESH["warm_ok"] = snap is not None if SWITCH == "on" else None
             except Exception as e:  # noqa: BLE001
                 FRESH["warm_ok"] = False
@@ -264,7 +338,7 @@ def warm_redo(tree, cov, ctx, caches, rel):
             sel, why = I.selection(tree, cov, PL.PY)
         rec["selection_s"] = round(time.time() - t, 2)
     rec.update({"raw": None if sel is None else sorted(sel), "reason": why.get("reason"), "keys": w.keys,
-                **w.fields(), "warm_s": FRESH["warm_s"], "warm_ok": FRESH.get("warm_ok"),
+                **w.fields(), "warm_steps": FRESH.get("steps"), "warm_s": FRESH["warm_s"], "warm_ok": FRESH.get("warm_ok"),
                 "head": FRESH["head"], "renamed": renamed})
     return {"v2.6.0": rec}, {"equal": True}
 
@@ -305,7 +379,7 @@ def warm_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_unive
                "key_equal": bool(rec["keys"]) and all(k == rec["head"] for k in rec["keys"]),
                "needed_base": bool(rec["keys"]), "selection_s": rec["selection_s"],
                **{k: rec[k] for k in ("base_samples", "import_funcs_calls", "import_funcs_passes", "import_funcs_s",
-                                      "other_outside_snapshots")}}
+                                      "other_outside_snapshots", "analyses", "warm_steps")}}
         if os.environ.get("WB_RAW"):
             out.update({"switch": SWITCH, "raw": rec["raw"], "stored": st, "keys": rec["keys"], "head": rec["head"]})
         if not rec["keys"]:
