@@ -248,3 +248,10 @@ results/MORNING_REPORT_1221.md.
   GiB of files: about 58 GiB inside it is free and only a compaction returns it) and the Claude app's VM disk (7.0 GB,
   unchanged). Not explained by the night's jobs; see the morning report.
 - 02:14Z Cloud: load 15 (all CPUs busy), 85 GiB free, disk 35 GB (250 GiB disk, enlargement not yet visible). NameRTS records coming in for B1b seaborn and sphinx, B3 xarray and sphinx; B1 xarray c0 on its first pair, c1 waits for CPU room; B3 seaborn waits for the seaborn environment lock; dask check running. PC: shared-state case 3 (sympy) running; C: 30 GB free.
+- 02:36Z Cloud disk: the user enlarged it to 500 GB; cloud/diskgrow.sh saw it at 02:36:35Z and grew it online
+  (growpart: partition 1 522,188,767 -> 1,046,476,767 sectors; resize2fs: 130,809,595 4k blocks). df at 02:40Z:
+  /dev/root 484G, 208G used, 276G free. No NameRTS hold was ever set (free never fell under 25 GB); nothing to release.
+- 02:39Z Shared-state smoke case 3 (B3 sympy__sympy-23950, lingma) ended exit 1: the unit sd-smoke-2 was killed by the
+  OOM killer at its 2G limit (side slice, MemoryMax=2G, standing rule) during the first run (recorder alone), after
+  45 min CPU. No row was written; only alone.covmap.json.mp exists. A fault of the prototype's run on sympy (memory),
+  not a test result. Not rerun: a higher limit needs the user's go. Smoke finished with 2 of 3 cases.
