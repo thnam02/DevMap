@@ -1,6 +1,6 @@
 """cloud/b1c_sched.py (user, 2026-12-21; results/B1C_PREREG.md): B1c's plain runs on the cloud. No tool runs.
 
-  (user, 2026-12-21 ~13:00Z) the nine cloud projects only (sqlalchemy, dask, sympy run on the PC: lanes/b1c_pc.py);
+  (user, 2026-12-21 ~13:00Z) the cloud projects only (dask, sympy run on the PC: lanes/b1c_pc.py; sqlalchemy moved here ~17:45Z);
   replays plus B1c runs together use at most 16 busy cores (c2d-standard-32's physical cores; the replays' CPUs
   measured from their cgroups, each B1c run counted as one), the replays first (no B1c run starts while a replay
   waits); xarray runs pinned to one CPU each; the others see 12 CPUs, as on B1's PC;
