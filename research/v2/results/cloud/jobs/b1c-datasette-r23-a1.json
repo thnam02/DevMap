@@ -1,0 +1,12 @@
+{
+ "key": "b1c-datasette-r23-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T20:00:33Z",
+ "end": "2026-12-21T20:07:19Z",
+ "hours": 0.11,
+ "peak_gib": 1.53,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_CPUS=7,8,10,11,23,24,26,27 /home/thnam/proviso-work/venv-pcpy-datasette/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c.py pair datasette 23",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
