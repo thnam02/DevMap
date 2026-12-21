@@ -6,7 +6,7 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 
 **Scoring: missed_visible is the main rule** (failing tests missed under the visible rule); the original rule is given beside it in brackets.
 
-**Status: partial.** Pending projects (their audit units still run; none of their rows is used): b1 sqlalchemy, b1 sympy, b1b sympy__sympy, b3 sympy__sympy. Every number below may move when they finish.
+**Status: partial.** Pending projects (their audit units still run; none of their rows is used): b3 sympy__sympy. Every number below may move when they finish.
 
 ## Rows
 
@@ -20,9 +20,9 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 | b1 | pylint | 100 | 100 | 100 | complete |
 | b1 | seaborn | 100 | 100 | 100 | complete |
 | b1 | sphinx | 100 | 100 | 100 | complete |
-| b1 | sqlalchemy | 104 | 68 | 0 | pending (audit unit running) |
+| b1 | sqlalchemy | 104 | 104 | 104 | complete |
 | b1 | sqlglot | 104 | 104 | 104 | complete |
-| b1 | sympy | 100 | 74 | 0 | pending (audit unit running) |
+| b1 | sympy | 100 | 100 | 100 | complete |
 | b1 | xarray | 100 | 100 | 100 | complete |
 | b1b | mwaskom__seaborn | 21 | 21 | 21 | complete |
 | b1b | pallets__flask | 10 | 10 | 10 | complete |
@@ -30,7 +30,7 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 | b1b | pylint-dev__pylint | 40 | 40 | 40 | complete |
 | b1b | pytest-dev__pytest | 7 | 7 | 7 | complete |
 | b1b | sphinx-doc__sphinx | 85 | 85 | 84 | complete |
-| b1b | sympy__sympy | 25 | 0 | 0 | pending (audit unit running) |
+| b1b | sympy__sympy | 25 | 25 | 25 | complete |
 | b3 | mwaskom__seaborn | 31 | 31 | 31 | complete |
 | b3 | pallets__flask | 8 | 8 | 0 | complete |
 | b3 | pydata__xarray | 93 | 93 | 93 | complete |
@@ -39,9 +39,9 @@ Exploratory, reporting only (PLAN.md section 9, amendments 9a and 9f): nothing a
 | b3 | sphinx-doc__sphinx | 83 | 84 | 83 | complete; 1 audited row(s) outside the counted set, not used |
 | b3 | sympy__sympy | 123 | 0 | 0 | pending (audit unit running) |
 
-Rows used per benchmark: B1 S (development) 506, B1 F 506, B1b R 269, B3 A (agent patches) 242.
+Rows used per benchmark: B1 S (development) 608, B1 F 608, B1b R 294, B3 A (agent patches) 242.
 
-**Trace check (9a): 1523 rows equal** to Track E's stored v2.6.0 selection (counted rows of the projects not pending). Not equal, listed and left out: 1. No stored v2.6.0 selection to compare (Track E keeps none), left out: 8.
+**Trace check (9a): 1752 rows equal** to Track E's stored v2.6.0 selection (counted rows of the projects not pending). Not equal, listed and left out: 1. No stored v2.6.0 selection to compare (Track E keeps none), left out: 8.
 - differs: b1b sphinx-doc__sphinx `sphinx-doc__sphinx-10673` R
 - no stored selection: b3 pallets__flask (8 rows)
 - audited but not a counted row (not used): b3 sphinx-doc__sphinx `sphinx-doc__sphinx-11503::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022` A
@@ -52,7 +52,7 @@ Rows used per benchmark: B1 S (development) 506, B1 F 506, B1b R 269, B3 A (agen
 |---|---|---|---|---|---|
 | b1 | config | 20 | 3 | 67.1 | 2 |
 | b1 | data | 9 | 0 | 1.1 | 0 |
-| b1 | shortcut | 84 | 15 | 99.3 | 0 |
+| b1 | shortcut | 102 | 16 | 99.9 | 0 |
 | b1b | shortcut | 21 | 21 | 100.0 | 0 |
 | b3 | no switch | 13 | 13 | — | no switch |
 | b3 | shortcut | 13 | 13 | 100.0 | 2 |
@@ -145,6 +145,24 @@ Per row (tests / share of test time % / missed visible (original)):
 | b1 | sphinx | 44a98961b2811c9be117fa9a5508e1b8908d3d60 | S | your edited functions run in 93% of the test time | share 92.6 | 0 | 1640 / 95.5 / 0 (0) | 1713 / 98.8 / 0 (0) | 1983 / 96.5 / 0 (0) |
 | b1 | sphinx | f265d50a14e90435a66f8ff1b793fc211b8263be | F | a file in the package changed that no recorded test read (sphinx/search/_stopwords/da.txt) | — | 0 | 0 / 0.0 / 0 (0) | 0 / 0.0 / 0 (0) | 0 / 0.0 / 0 (0) |
 | b1 | sphinx | f265d50a14e90435a66f8ff1b793fc211b8263be | S | a file in the package changed that no recorded test read (sphinx/search/_stopwords/da.txt) | — | 0 | 0 / 0.0 / 0 (0) | 0 / 0.0 / 0 (0) | 0 / 0.0 / 0 (0) |
+| b1 | sqlalchemy | 1c1e43c0e5224c39750d8294eb72f3a9d7c0026a | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27488 / 100.0 / 0 (0) | 10429 / 35.8 / 0 (0) | 17284 / 92.0 / 0 (0) |
+| b1 | sqlalchemy | 1c1e43c0e5224c39750d8294eb72f3a9d7c0026a | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27488 / 100.0 / 0 (0) | 10409 / 35.8 / 0 (0) | 17284 / 92.0 / 0 (0) |
+| b1 | sqlalchemy | 3c5e31f76855d14c32ff5c3c4439420a94965a55 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27654 / 100.0 / 0 (0) | 27654 / 100.0 / 0 (0) | 19219 / 95.7 / 0 (0) |
+| b1 | sqlalchemy | 3c5e31f76855d14c32ff5c3c4439420a94965a55 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27654 / 100.0 / 0 (0) | 27654 / 100.0 / 0 (0) | 19219 / 95.7 / 0 (0) |
+| b1 | sqlalchemy | 6f8998793074ffdafe2c867cbc05509056d32c17 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27482 / 100.0 / 0 (0) | 27482 / 100.0 / 0 (0) | 5845 / 86.9 / 0 (0) |
+| b1 | sqlalchemy | 6f8998793074ffdafe2c867cbc05509056d32c17 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27482 / 100.0 / 0 (0) | 27482 / 100.0 / 0 (0) | 5845 / 86.9 / 0 (0) |
+| b1 | sqlalchemy | a9956b1ab72561c4642ff9dfdf9ae52f3eb5d307 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27615 / 100.0 / 0 (0) | 13625 / 92.8 / 0 (0) | 18574 / 95.4 / 0 (0) |
+| b1 | sqlalchemy | a9956b1ab72561c4642ff9dfdf9ae52f3eb5d307 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27615 / 100.0 / 0 (0) | 13585 / 41.8 / 0 (0) | 18574 / 95.4 / 0 (0) |
+| b1 | sqlalchemy | ac3deaea1e2fd9538896cc553a434dc16a600d07 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27792 / 100.0 / 0 (0) | 27792 / 100.0 / 0 (0) | 19513 / 94.5 / 0 (0) |
+| b1 | sqlalchemy | ac3deaea1e2fd9538896cc553a434dc16a600d07 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27792 / 100.0 / 0 (0) | 27792 / 100.0 / 0 (0) | 19513 / 94.5 / 0 (0) |
+| b1 | sqlalchemy | ae11d43079207e159f3ba00f3c0e5188e2ccfe45 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27629 / 100.0 / 0 (0) | 14333 / 45.5 / 0 (0) | 25156 / 98.8 / 0 (0) |
+| b1 | sqlalchemy | ae11d43079207e159f3ba00f3c0e5188e2ccfe45 | S | your edited functions run in 100% of the test time | share 100.0 | 1 | 27629 / 100.0 / 0 (0) | 14050 / 45.5 / 0 (0) | 25156 / 98.8 / 0 (0) |
+| b1 | sqlalchemy | c106d6c487b1bdc5c2284b27ffe51f7e04ba6335 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27794 / 100.0 / 0 (0) | 27794 / 100.0 / 0 (0) | 17898 / 93.8 / 0 (0) |
+| b1 | sqlalchemy | c106d6c487b1bdc5c2284b27ffe51f7e04ba6335 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27794 / 100.0 / 0 (0) | 27794 / 100.0 / 0 (0) | 17898 / 93.8 / 0 (0) |
+| b1 | sqlalchemy | cc5822a8e57cb211fb42193d896155ddc5ba7ed5 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27658 / 100.0 / 0 (0) | 2372 / 12.3 / 0 (0) | 137 / 3.7 / 0 (0) |
+| b1 | sqlalchemy | cc5822a8e57cb211fb42193d896155ddc5ba7ed5 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27658 / 100.0 / 0 (0) | 2298 / 11.6 / 0 (0) | 4 / 0.0 / 0 (0) |
+| b1 | sqlalchemy | ebce1a5165cdd19d59d9a5573b856eed9061f526 | F | your edited functions run in 100% of the test time | share 100.0 | 0 | 27759 / 100.0 / 0 (0) | 27759 / 100.0 / 0 (0) | 5921 / 81.0 / 0 (0) |
+| b1 | sqlalchemy | ebce1a5165cdd19d59d9a5573b856eed9061f526 | S | your edited functions run in 100% of the test time | share 100.0 | 0 | 27759 / 100.0 / 0 (0) | 27759 / 100.0 / 0 (0) | 5921 / 81.0 / 0 (0) |
 | b1 | sqlglot | 15a77f1d89c3c6baac93230173e48b626497027d | F | your edited functions run in 100% of the test time | share 99.9 | 0 | 1259 / 100.0 / 0 (0) | 1251 / 99.0 / 0 (0) | 1234 / 99.4 / 0 (0) |
 | b1 | sqlglot | 15a77f1d89c3c6baac93230173e48b626497027d | S | your edited functions run in 100% of the test time | share 99.9 | 2 | 1257 / 100.0 / 0 (0) | 1249 / 99.0 / 0 (0) | 1234 / 99.4 / 0 (0) |
 | b1 | sqlglot | 49d6ed436647447a775f4bba5f1af94702f31055 | F | your edited functions run in 100% of the test time | share 99.9 | 0 | 1254 / 99.9 / 0 (0) | 1250 / 99.0 / 0 (0) | 1220 / 99.3 / 0 (0) |
@@ -241,8 +259,8 @@ Per row (tests / share of test time % / missed visible (original)):
 
 ## 9f-1. Hub keys
 
-400 rows select 50% or more of the test time (full-suite rows excluded). Per project: rows, and the entities (changed keys `k:`, changed functions `f:`) most often among a row's top 5 by selected test time. "Alone" = tests no other key, function or rule selects; the saving is the row's scored test-time share minus the share without those tests (Track E's scoring). Every row's top 5: `DESIGN_AUDIT_9f1_rows.md`.
-(The audit's per-entity share of the universe time is not used: on 82 rows it exceeds 1, because tests outside the run's universe are counted in it; seconds and the scored saving are used instead.)
+432 rows select 50% or more of the test time (full-suite rows excluded). Per project: rows, and the entities (changed keys `k:`, changed functions `f:`) most often among a row's top 5 by selected test time. "Alone" = tests no other key, function or rule selects; the saving is the row's scored test-time share minus the share without those tests (Track E's scoring). Every row's top 5: `DESIGN_AUDIT_9f1_rows.md`.
+(The audit's per-entity share of the universe time is not used: on 92 rows it exceeds 1, because tests outside the run's universe are counted in it; seconds and the scored saving are used instead.)
 
 | Bench | Project | Hub rows | Most frequent top-5 entities (rows; median tests; rows where it selects tests alone) |
 |---|---|---|---|
@@ -260,10 +278,13 @@ Per row (tests / share of test time % / missed visible (original)):
 | b1 | pylint | 33 | `f:pylint/checkers/variables.py:2435` (2; 424; 2); `k:pylint.pyreverse.main:OPTIONS` (2; 1556; 2); `k:pylint.pyreverse.main:Run.options` (2; 37; 0) |
 | b1 | seaborn | 28 | `k:seaborn:__version__` (6; 1831; 6); `f:seaborn/_base.py:1099` (4; 875; 2); `k:seaborn.utils:_normalize_kwargs` (4; 1081; 0) |
 | b1 | sphinx | 27 | `k:sphinx.ext.autodoc:__all__` (6; 1704; 5); `k:sphinx.ext.autodoc.importer:py_ext_sig_re` (4; 1707; 2); `k:sphinx.ext.autodoc._documenters:autodoc_attrgetter` (2; 1701; 0) |
+| b1 | sqlalchemy | 8 | `k:sqlalchemy.sql.dml:Insert._traverse_internals` (2; 10385; 2); `k:sqlalchemy.sql.dml:Delete._traverse_internals` (2; 8837; 2); `k:sqlalchemy.sql.dml:Update._traverse_internals` (2; 4765; 2) |
+| b1 | sympy | 20 | `k:sympy.core.evalf:evalf_table` (4; 13361; 4); `f:sympy/functions/elementary/integers.py:26` (4; 1587; 2); `k:sympy.printing.rust:known_functions` (4; 13361; 4) |
 | b1 | xarray | 15 | `f:xarray/structure/alignment.py:613` (2; 10776; 2); `f:xarray/namedarray/core.py:757` (2; 3550; 2); `f:xarray/core/indexes.py:1945` (2; 4353; 2) |
 | b1b | mwaskom__seaborn | 1 | `f:seaborn/_oldcore.py:1475` (1; 1133; 1); `f:seaborn/_oldcore.py:1099` (1; 810; 0); `f:seaborn/_core/plot.py:1277` (1; 231; 1) |
 | b1b | pydata__xarray | 21 | `k:xarray.core.dataset:OPTIONS` (3; 7421; 0); `k:xarray.core.computation:OPTIONS` (3; 7421; 0); `k:xarray.core.arithmetic:OPTIONS` (3; 7421; 0) |
 | b1b | sphinx-doc__sphinx | 32 | `k:sphinx.config:Config.config_values` (3; 1369; 3); `f:sphinx/config.py:158` (2; 1338; 2); `f:sphinx/writers/html5.py:386` (1; 166; 1) |
+| b1b | sympy__sympy | 4 | `f:sympy/functions/elementary/complexes.py:528` (1; 1336; 1); `f:sympy/simplify/powsimp.py:487` (1; 1035; 1); `f:sympy/functions/elementary/complexes.py:747` (1; 630; 1) |
 | b3 | pydata__xarray | 23 | `f:xarray/core/computation.py:285` (3; 2779; 2); `f:xarray/core/indexes.py:686` (3; 49; 0); `f:xarray/core/alignment.py:181` (2; 5694; 0) |
 | b3 | sphinx-doc__sphinx | 27 | `f:sphinx/domains/python.py:1509` (4; 1367; 4); `f:sphinx/domains/python.py:131` (4; 46; 0); `k:sphinx.config:Config.config_values` (3; 1360; 3) |
 
@@ -275,12 +296,12 @@ Bar (fixed in PLAN 9f before any number): a candidate passes only if it loses no
 
 | Candidate | Rows applied | B1 S saved pts / lost (orig) | B1 F | B1b R | B3 A | Complete cases lost | Passes | Why not |
 |---|---|---|---|---|---|---|---|---|
-| `fallback off: shortcut` | 118 | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 1 (1) | 1 | no | loses 1 failing test(s) (visible rule); saves 0.1 points at most on B1 S / B3 A (bar 3) |
+| `fallback off: shortcut` | 136 | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 0 (0) | 0.1 / 1 (1) | 1 | no | loses 1 failing test(s) (visible rule); saves 0.1 points at most on B1 S / B3 A (bar 3) |
 | `fallback off: names_cap` | 0 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.0 points at most on B1 S / B3 A (bar 3) |
-| `fallback off: config` | 20 | 1.0 / 17 (17) | 0.8 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1 | no | loses 17 failing test(s) (visible rule); saves 1.0 points at most on B1 S / B3 A (bar 3) |
-| `fallback off: data` | 9 | 0.4 / 0 (0) | 1.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `fallback off: config` | 20 | 0.9 / 17 (17) | 0.7 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1 | no | loses 17 failing test(s) (visible rule); saves 0.9 points at most on B1 S / B3 A (bar 3) |
+| `fallback off: data` | 9 | 0.3 / 0 (0) | 1.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `fallback off: syntax` | 10 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1.2 / 1984 (16222) | 1 | no | loses 1984 failing test(s) (visible rule); saves 1.2 points at most on B1 S / B3 A (bar 3) |
-| `drop k:pylint.lint.pylinter:MANAGER` | 38 | 0.0 / 0 (0) | 0.0 / 0 (0) | 2.8 / 0 (0) | 2.6 / 0 (502) | 0 | no | saves 2.6 points at most on B1 S / B3 A (bar 3) |
+| `drop k:pylint.lint.pylinter:MANAGER` | 38 | 0.0 / 0 (0) | 0.0 / 0 (0) | 2.5 / 0 (0) | 2.6 / 0 (502) | 0 | no | saves 2.6 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sphinx/domains/python.py:1509` | 4 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 1.2 / 0 (0) | 0 | no | saves 1.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/indexes.py:158` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.7 / 111 (111) | 2 | no | loses 111 failing test(s) (visible rule); saves 0.7 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sphinx/util/rst.py:78` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.6 / 3 (3) | 2 | no | loses 3 failing test(s) (visible rule); saves 0.6 points at most on B1 S / B3 A (bar 3) |
@@ -288,8 +309,9 @@ Bar (fixed in PLAN 9f before any number): a candidate passes only if it loses no
 | `drop k:xarray.core.dataset:xr` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 8 (8) | 1 | no | loses 8 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sphinx/transforms/post_transforms/__init__.py:239` | 2 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 0 (0) | 0 | no | saves 0.4 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/dataset.py:187` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.4 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.4 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sympy.printing.rust:known_functions` | 4 | 0.3 / 2 (2) | 0.3 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 2 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/dataarray.py:447` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 5034 (5034) | 1 | no | loses 5034 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
-| `drop k:seaborn:__version__` | 6 | 0.3 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop k:sympy.core.evalf:evalf_table` | 4 | 0.3 / 0 (0) | 0.3 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/indexing.py:1396` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 4 (4) | 1 | no | loses 4 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/variable.py:547` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 3187 (3187) | 1 | no | loses 3187 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/indexes.py:290` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 5 (5) | 1 | no | loses 5 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
@@ -297,15 +319,14 @@ Bar (fixed in PLAN 9f before any number): a candidate passes only if it loses no
 | `drop k:sphinx.util.rst:docinfo_re` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 2 (2) | 1 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop k:sphinx.domains.python:PythonDomain.directives` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.3 / 2 (2) | 1 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
 | `drop f:pylint/checkers/similar.py:193` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 1 (1) | 0.3 / 1 (1) | 2 | no | loses 2 failing test(s) (visible rule); saves 0.3 points at most on B1 S / B3 A (bar 3) |
+| `drop k:seaborn:__version__` | 6 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/dataset.py:576` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop k:sphinx.domains.c:_macroKeywords` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sqlglot/optimizer/qualify_tables.py:16` | 6 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sympy/core/mod.py:54` | 12 | 0.2 / 6 (6) | 0.2 / 2 (2) | 0.0 / 0 (0) | 0.0 / 0 (0) | 8 | no | loses 8 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:sphinx/application.py:272` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 39 (39) | 1 | no | loses 39 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
 | `drop f:xarray/core/dataarray.py:1104` | 1 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 2744 (2744) | 1 | no | loses 2744 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop k:xarray.indexes.range_index:normalize_slice` | 2 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop f:sphinx/directives/other.py:79` | 3 | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0.2 / 35 (35) | 0 | no | loses 35 failing test(s) (visible rule); saves 0.2 points at most on B1 S / B3 A (bar 3) |
-| `drop k:pygments.lexers.kusto:KUSTO_PUNCTUATION` | 2 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
+| `drop f:sqlglot/optimizer/qualify_tables.py:16` | 6 | 0.2 / 0 (0) | 0.2 / 0 (0) | 0.0 / 0 (0) | 0.0 / 0 (0) | 0 | no | saves 0.2 points at most on B1 S / B3 A (bar 3) |
 
-Shown: the 5 fallback candidates and the 25 hub candidates with the largest saving on B1 S or B3 A, of 809; all in design_audit.json (`candidates`). "Not checked": rows whose stored entity list (first 60 by time) leaves the entity out although the row's side file shows it changed there (its saving there is not scored).
+Shown: the 5 fallback candidates and the 25 hub candidates with the largest saving on B1 S or B3 A, of 851; all in design_audit.json (`candidates`). "Not checked": rows whose stored entity list (first 60 by time) leaves the entity out although the row's side file shows it changed there (its saving there is not scored).
 
 Not in this part: Part A (waits for the user's go on its hours), Part C, Part D, Part E and 9f-2 (next).
