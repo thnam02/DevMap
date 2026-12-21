@@ -103,3 +103,17 @@ on the PC), so more address space is reserved before a test starts. Measured in 
 cloud 158-161 (196-199 in all); with the cloud unit pinned to 12 CPUs, 231 in all, numpy 12 threads, address space as
 the PC's. Applied: ~/cloud-queue/unit_props/dask adds -p CPUAffinity=0-11 (with the earlier CPUQuota=1200%,
 MemoryMax and MALLOC_ARENA_MAX=96); dask's check rerun 2026-12-21. No other project and no limit changed.
+
+## Copies of SWE environments on the cloud (user, 2026-12-21 ~03:50Z)
+
+"Where two jobs of the same repository wait for one environment ..., make a copy of the environment so both can run at
+once. Copies are allowed." cloud/envcopy.sh (0ba05b2c) built a second work root /home/thnam/proviso-work/v2-swecopy2 on
+the cloud: every entry a symlink to the first root except swe/envs and swe/repos of five repositories, which are copies
+(cp -a, each environment copied under its lock with no process running from it), and private swe/envlocks, trees,
+envcopies. Copied environments: sphinx-doc__sphinx (all versions), mwaskom__seaborn 0.12 and 0.13, pydata__xarray (6
+versions), sympy__sympy (6 versions), pytest-dev__pytest (6 versions); clones of the same five repositories. Nothing
+in the first root changed; no package installed or changed. Check (cloud/envcopy_check.py, a6dfc584;
+results/cloud/envcopy_check.json): on one B3 pair per repository both roots' environments collect the same test ids
+(sphinx 4.4: 75, seaborn 0.12: 57, xarray 0.12: 2,364, sympy 1.8: 135, pytest 8.0: 115; all equal). Used by: the design
+audit's B3 pytest, seaborn, xarray, sympy units and B1b sphinx (cloud/da_envcopy_launch.sh); B1b of those repositories
+and B3 sphinx run in the first root. NameRTS isolation copies environments per instance as before.
