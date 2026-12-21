@@ -31,7 +31,7 @@ while read -r pid res cpus kind key; do
     why="${why:+$why; }NameRTS hold: $(cut -c22- $Q/prio.hold)"; fi
   [ "$kind" = nriso ] && [ -e $Q/disk.hold ] && [ ! -e $Q/prio.hold ] && why="${why:+$why; }disk.hold"
   echo "| $key | $kind | $cpus | ${why:-room now (starts within 20 s)} |"
-done < <(pgrep -af 'cloud/slot.sh' | awk '{print $1, $4, $5, $6, $7}')
+done < <(pgrep -af 'cloud/slot.sh' | awk '!seen[$7]++ {print $1, $4, $5, $6, $7}')  # one row per key (slot.sh's lock subshell has the same command line)
 if [ -s $Q/nriso-first ] && ! tmux has-session -t "=$(cat $Q/nriso-first)" 2>/dev/null; then n=$((n + 1))
   w=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ (audit|order) ' | grep -vc '^$')
   echo "| $(cat $Q/nriso-first) | nriso (first) | 3 | cloud/sympy_next.sh: needs no audit job waiting ($w wait) and 80 GiB available ($m) |"; fi
