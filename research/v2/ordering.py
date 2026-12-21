@@ -106,6 +106,92 @@ def o2_side(c):
     return None
 
 
+_TRACE: dict = {}
+
+
+def trace_row(c):
+    """The trace row (results/trace10/rows-<bench>.jsonl) of the case, or None. Held-out has none (section 9's audit
+    traces held-out for O2 only)."""
+    b = BKEY[c["bench"]]
+    if b not in _TRACE:
+        p = os.path.join(RES, "trace10", f"rows-{b}.jsonl")
+        _TRACE[b] = {}
+        if os.path.exists(p):
+            for l in open(p):
+                r = json.loads(l)
+                _TRACE[b][(r["id"], r["sc"])] = r
+    return _TRACE[b].get((c["row"]["id"], c["sc"]))
+
+
+def _git_show(repo, commit, path):
+    import subprocess
+    p = subprocess.run(["git", "-C", repo, "show", f"{commit}:{path}"], capture_output=True, text=True)
+    return p.stdout if p.returncode == 0 else None
+
+
+def changed_funcs_b1(c):
+    """(path, first line at the parent) of the functions the change edits, from the project's clone: the tag's own
+    by-name comparison (impact._changed_by_name) plus every base function whose lines the diff touches (its
+    line-based mapping). The tool's code is read, not changed."""
+    import subprocess
+    sys.path.insert(0, os.path.expanduser("~/devmap-v26/src"))
+    from dc_engine import impact as I
+    row = c["row"]
+    repo = os.path.join(W, c["project"], "src")
+    parent, commit = row.get("parent"), row["id"]
+    hit = set()
+    for f in row[c["sc"]].get("changed") or []:
+        if not f.endswith(".py"):
+            continue
+        old, new = _git_show(repo, parent, f), _git_show(repo, commit, f)
+        if old is None:
+            continue
+        if new is not None:
+            hit |= I._changed_by_name(f, old, new)
+        d = subprocess.run(["git", "-C", repo, "diff", "-U0", parent, commit, "--", f], capture_output=True, text=True).stdout
+        lines = set()
+        for m in re.finditer(r"^@@ -(\d+)(?:,(\d+))? ", d, re.M):
+            a, n = int(m.group(1)), int(m.group(2) if m.group(2) is not None else 1)
+            lines |= set(range(a, a + n)) if n else {a, a + 1}
+        units, _ = I._units(f, old)
+        for name, start, end, is_func in units or []:
+            if is_func and any(start <= x <= end for x in lines):
+                hit.add((f, start))
+    return hit
+
+
+def o2_from_trace(c, cov=None):
+    """O2's per-test counts from stored data when section 9's audit has not reached the case (user, 2026-12-21:
+    "reads the stored selections, base durations, failing tests and trace rows directly"): changed functions in the
+    test's own record (own) and in the records of its fixtures (linked), from the stored map; changed import-time
+    keys: the trace row's keys, counted for a test whose trace reasons include "import" (the trace does not keep which
+    key each test reads, so every such test is given all of them; the audit's exact count replaces this when it is
+    there). A test with neither a "func" nor an "import" reason scores 0. Returns {test: [n_funcs, n_keys, own]}."""
+    tr = trace_row(c)
+    if tr is None or tr.get("error") or tr.get("reproduced") is False:
+        return None
+    side = jl(os.path.join(W, tr["side"])) if tr.get("side") else None
+    reasons = (side or {}).get("reasons") or {}
+    if cov is None:
+        f = (c["row"][c["sc"]].get("selections") or {}).get("file")
+        cov = jl(os.path.join(os.path.dirname(os.path.join(W, f)), "covmap.json")) if f else None
+    if not cov:
+        return None
+    ch = {(p, int(l)) for p, l in changed_funcs_b1(c)} if c["bench"] in ("B1", "held-out") else set()
+    fxs = cov.get("__fixtures__") or {}
+    nk = len(tr.get("keys") or [])
+    out = {}
+    for t, why in reasons.items():
+        rec = cov.get(t) or {}
+        own = {(p, int(l)) for p, l in rec.get("funcs") or []} & ch
+        linked = set()
+        for fx in rec.get("fx") or []:
+            linked |= {(p, int(l)) for p, l in (fxs.get(fx) or {}).get("funcs") or []} & ch
+        nf = len(own | linked) if "func" in why else 0
+        out[t] = [nf, nk if "import" in why else 0, bool(own) and "func" in why]
+    return {"counts": out, "changed": len(ch), "changed_trace": tr.get("changed_functions"), "keys": nk}
+
+
 def tool_lists(c, U):
     """tool -> (ordered-agnostic set of selected tests, marks)."""
     sc = c["row"][c["sc"]]
@@ -222,9 +308,12 @@ def measure(c):
     ra = tools.get("run_all") or {}
     total = ra.get("test_s") or sum(dur.get(n) or 0 for n in U) or 1e-9
     lists = tool_lists(c, U)
-    o2 = o2_side(c)
+    o2, o2src = o2_side(c), "audit"
+    if o2 is None:
+        t2 = o2_from_trace(c)
+        o2, o2src = (t2["counts"], {"trace": {k: v for k, v in t2.items() if k != "counts"}}) if t2 else (None, None)
     out = {"bench": c["bench"], "project": c["project"], "id": c["row"]["id"], "sc": c["sc"], "total_s": total,
-           "o2_available": o2 is not None, "tools": {}}
+           "o2_available": o2 is not None, "o2_source": o2src, "tools": {}}
     for t, (sel, mark) in lists.items():
         fv, fo = caught(c, t)
         ent = {"mark": mark, "selected": len(sel), "caught_visible": len(fv), "caught_original": len(fo), "orders": {}}
@@ -315,7 +404,16 @@ def main():
         sys.exit(__doc__)
     cs = cases()
     if a[0] == "smoke":
-        cs = [c for c in cs if c["bench"] == "B1" and o2_side(c) is not None][:5]
+        # the first 5 B1 breaking cases (stats_ab's order) whose trace row is reproduced and not a full-suite fallback,
+        # so that O2 has scores to order by
+        pick = []
+        for c in cs:
+            tr = trace_row(c) if c["bench"] == "B1" else None
+            if tr and not tr.get("full") and not tr.get("error") and tr.get("reproduced") is not False:
+                pick.append(c)
+            if len(pick) == 5:
+                break
+        cs = pick
         rows = [measure(c) for c in cs]
         for r in rows:
             print(json.dumps({k: v for k, v in r.items() if k != "tools"}))
@@ -327,11 +425,18 @@ def main():
             base, _ = base_outcomes(c)
             dur = {n: v[1] for n, v in base.items()}
             lists = tool_lists(c, list(base))
-            o2 = {k: tuple(v) for k, v in (o2_side(c) or {}).items()}
+            o2 = o2_side(c) or (o2_from_trace(c) or {}).get("counts") or {}
+            o2 = {k: tuple(v) for k, v in o2.items()}
             fv, _ = caught(c, "v2.6.0")
+            ff = {f.split("::", 1)[0] for f in fv if "::" not in f}
             print("\nper-test order, case", c["row"]["id"], "tool v2.6.0, O2, tests; failing:", fv)
+            print("   # F [changed funcs, changed keys, own] base_s score test")
+            dmin = min([v[1] for v in base.values() if v[1] and v[1] > 0] or [1e-6])
             for i, n in enumerate(order(lists["v2.6.0"][0], "O2", dur, "test", o2)):
-                print(f"{i + 1:4d} {'F' if n in fv else ' '} {o2.get(n)} {dur.get(n)} {n}")
+                nf, nk, own = o2.get(n, (0, 0, False))
+                d = dur.get(n) if dur.get(n) and dur.get(n) > 0 else dmin
+                fl = "F" if n in fv or n.split("::", 1)[0] in ff else " "
+                print(f"{i + 1:4d} {fl} {[nf, nk, own]} {d:.4f} {(nf + nk) / d:.1f} {n}")
         return
     rows = [dict(measure(c), bench=c["bench"]) for c in cs]
     text, prim = report(rows)
