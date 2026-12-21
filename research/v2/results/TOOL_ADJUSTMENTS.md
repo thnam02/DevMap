@@ -90,3 +90,16 @@ afc56944): the cloud's SQLite differed from the PC's in one test (compound selec
 MALLOC_ARENA_MAX=96: dask.system.cpu_count reads the CPU quota (12, as on the PC; 16 without), and the cloud's larger
 arena and thread counts reached the 10 GB address-space cap ("can't start new thread"). No package or environment
 changed. Its equivalence check runs with a 7,200 s run limit (the cloud's suite took 2,696 s for one pair under load).
+
+## dask on the cloud: 12-CPU affinity (night watch, user 2026-12-21)
+
+The dask check differed on the cloud only in 3 thread tests ("can't start new thread": test_threaded interrupt and
+thread_safety, test_tokenize nested_sequence_thread_safe). Task and process limits do not explain it: the cloud's
+are higher than the PC's (unit pids.max 144,028 vs 29,802; ulimit -u 480,094 vs 99,341; stack 8 MiB on both). The cause
+is the harness's 10 GB address-space cap (pipeline.py RLIMIT_AS, the same on both machines) together with the CPU
+count: numpy (OpenBLAS), pyarrow and dask size their thread pools from the CPUs the process may use (16 on the cloud, 12
+on the PC), so more address space is reserved before a test starts. Measured in dask's environment under the cap
+(cloud/thr probe, MALLOC_ARENA_MAX=96 on both): threads startable before "can't start new thread" PC 201 (231 in all),
+cloud 158-161 (196-199 in all); with the cloud unit pinned to 12 CPUs, 231 in all, numpy 12 threads, address space as
+the PC's. Applied: ~/cloud-queue/unit_props/dask adds -p CPUAffinity=0-11 (with the earlier CPUQuota=1200%,
+MemoryMax and MALLOC_ARENA_MAX=96); dask's check rerun 2026-12-21. No other project and no limit changed.
