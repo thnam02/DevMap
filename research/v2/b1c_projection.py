@@ -24,12 +24,22 @@ for m, ps, base, slots in (("PC", PC, f"{HERE}/results/b1c", 6), ("cloud", CL, s
     if "xarray" in ps and "xarray" not in W:
         W["xarray"] = 2600; print("xarray      pair taken as 2600 s (base about 780 s from the runs' files)")
     if "sqlalchemy" in ps and "sqlalchemy" not in W:
-        W["sqlalchemy"] = 6100; print("sqlalchemy  pair taken as 6100 s (5095 s on the PC, x1.2)")
-    for n in (50, 100, 200):
-        left = {p: max(0, n - N[p]) * W[p] for p in ps}
-        floor = max((left[p] if p == "pylint" else 0) for p in ps)
-        h = max(sum(left.values()) / slots, floor) / 3600
-        print(f"  {n} candidates each: {h:6.1f} h -> {time.strftime('%d %b %H:%MZ', time.gmtime(time.time() + h * 3600))}" + (f"  (pylint alone {floor / 3600:.1f} h; the others together {sum(left.values()) / slots / 3600:.1f} h)" if floor else ""))
+        W["sqlalchemy"] = 5300; print("sqlalchemy  pair taken as 5300 s (three suites of about 1,720 s, from the runs' files, before the pinning)")
+    # (user, 2026-12-21 ~18:52Z) cloud: long suites (sqlalchemy, xarray) have 8 places with a core each, the short ones 8
+    # while four cores are reserved for the replay (REPLAY_H more hours) and 16 after; pylint one at a time
+    B = {p: sum(1 for r in rows(base, p, m.lower()) if r.get("breaking_S")) for p in ps}
+    E = {p: 200 if not B[p] else min(200, max(50, round(15 * N[p] / B[p]))) for p in ps}
+    rh = float(os.environ.get("REPLAY_H", "5"))
+    for n in (50, "expected", 200):
+        left = {p: max(0, (E[p] if n == "expected" else n) - N[p]) * W[p] / 3600 for p in ps}
+        if m == "PC":
+            parts = {"all": sum(left.values()) / slots}
+        else:
+            sh = sum(h for p, h in left.items() if p not in ("sqlalchemy", "xarray"))
+            parts = {"long": (left["sqlalchemy"] + left["xarray"]) / 8, "short": sh / 8 if sh <= 8 * rh else rh + (sh - 8 * rh) / 16, "pylint": left["pylint"]}
+        h = max(parts.values())
+        what = "to 15 breaking at the rate so far (" + ", ".join(f"{p} {E[p]}" for p in ps) + ")" if n == "expected" else f"{n} candidates each"
+        print(f"  {what}: {h:.1f} h -> {time.strftime('%d %b %H:%MZ', time.gmtime(time.time() + h * 3600))}  " + ", ".join(f"{k} {v:.1f} h" for k, v in parts.items()))
     if m == "PC":
         left = {"sympy": 60 - N["sympy"], "dask": 50 - N["dask"]}
         h = sum(left[p] * W[p] for p in ps) / slots / 3600
