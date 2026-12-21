@@ -2,13 +2,13 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (21:44Z, 21 December)
+## 0. Now (22:16Z, 21 December)
 
 - Final tool so far: proviso-v2.6.1. No tool has run on B1c; no pair list is frozen yet.
 - Timing block: held by the user (18:27Z) until warm base round 2 is reviewed. The PC runs B1c (dask, sympy).
 - Warm base round 2: unit tests pass; pair check finished, 18 of 18 (13 fully byte-identical, 5 up to entries v2.6.1 itself varies in) (sqlglot and sphinx run again: tool folders of unequal path length, not the
-  warming); the replay started 19:46Z (B1 pylint done on the PC, 100 of 100 rows identical; B1 and B1b sympy done too; 298 rows so far, all identical; 35 units left on four reserved cloud cores, about 00:45Z). No tag.
-- B1c cloud: up to 24 runs; every sqlalchemy and xarray run on its own core. Projected end 22 Dec 06:30Z (50 candidates each), 23 Dec 22:50Z (200 each).
+  warming); the replay started 19:46Z (B1 pylint done on the PC, 100 of 100 rows identical; B1 and B1b sympy done too; 362 rows so far, all identical; 34 units left on four reserved cloud cores, about 00:45Z). No tag.
+- B1c cloud: 16 runs (cap back at 16 since 22:04Z, sqlglot rank 25: user to decide on 24); every sqlalchemy and xarray run on its own core. Projected end 22 Dec 06:30Z (50 candidates each), 23 Dec 22:15Z (200 each).
 - NameRTS (7 jobs) waits until no B1c run and no replay unit waits.
 
 ## 1. Stop items waiting for you
