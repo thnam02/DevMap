@@ -65,8 +65,15 @@ while true; do
     case $key in b1c-*)
       top=$(cat /home/thnam/cloud-queue/b1c.cap 2>/dev/null); top=${top:-16}
       nb=$(ls /tmp/cloudjobs | grep -c '^b1c-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
-      room=0; [ $(( nb + cpus )) -le $top ] && [ $(( load + cpus )) -le $top ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
+      room=0; [ $(( nb + cpus )) -le $top ] && [ $(( load + cpus )) -le $(( top + 8 )) ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
     esac
+    # (user, 2026-12-21 ~18:52Z) the warm-base round-2 work runs on four cores of its own (cloud/b1c_sched.py): memory only
+    case $key in wr2-*|wp2-*) room=1 ;; esac
+    # NameRTS only when neither a B1c candidate nor a replay unit waits
+    if [ "$kind" = nriso ]; then
+      [ "$(cut -d' ' -f1 /home/thnam/cloud-queue/b1c.state 2>/dev/null)" = 0 ] || room=0
+      grep -q waiting /home/thnam/cloud-queue/wr2.state 2>/dev/null && room=0
+    fi
     order=0; [ "$kind" = trace ] && order=1; [ "$kind" = equiv ] && [ $tw = 0 ] && order=1; [ $tw = 0 ] && [ $te = 0 ] && order=1
     if [ $room = 1 ] && [ $(( m - young )) -ge $(( 15 + res )) ] && [ $order = 1 ]; then
       echo "$cpus $res $now" > /tmp/cloudjobs/$key; rm -f /tmp/cloudwait/$key /tmp/cloudwait-eq/$key; exit 0
