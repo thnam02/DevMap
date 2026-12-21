@@ -429,3 +429,9 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   OOM-killed again at 07:38Z (peak 24.2 GiB): kept aside, marked failed, not retried again; remerge-dask still waits for
   the c1 retry and will merge without c3. B3 seaborn NameRTS exit 0 (31 records), comparison regenerated (99529ec0,
   71a0bd47). 13.9 of 16 CPUs busy, 24 GiB available, disk 263 GB free. PC: C: 29 GB; loops up.
+- 07:55Z Decision (user): B1 dask NameRTS chunk 3 (12 of 50 pairs, oom-killed twice, peak 24.24 GiB) is recorded as
+  "did not run in isolation (memory)" (results/cloud/nriso_memory/b1-dask-c3.json, 6fadca88); its pairs use the stored
+  single-process rows, labelled, as for B1 sympy; not retried. nriso_compare.py now shows per project how many pairs
+  are isolated and how many single-process (memory / isolated run failed / not yet run); regenerated (ffe9c4a0,
+  9614d5f6). The ordering D table and primary comparison go to the user as soon as `ordering.py all` ends; progress
+  report at 09:45Z if it has not.
