@@ -311,8 +311,11 @@ def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1, nostor
     a("**Scoring: missed_visible is the main rule** (failing tests missed under the visible rule); the original rule is "
       "given beside it in brackets.")
     a("")
-    a("**Status: partial.** Pending projects (their audit units still run; none of their rows is used): "
-      + (", ".join(sorted("%s %s" % p for p in pend)) or "none") + ". Every number below may move when they finish.")
+    if pend:
+        a("**Status: partial.** Pending projects (their audit units still run; none of their rows is used): "
+          + ", ".join(sorted("%s %s" % p for p in pend)) + ". Every number below may move when they finish.")
+    else:
+        a("**Status: complete** for Part B, 9f-1 and 9f-3: every counted row of B1, B1b and B3 was audited.")
     a("")
     a("## Rows")
     a("")
@@ -407,10 +410,10 @@ def write_md(js, cov, N, partb, hub, cands, passing, notrep, pend, over1, nostor
       "audited row where it is changed.")
     a("")
     if passing:
-        a(f"**{len(passing)} candidate(s) pass the bar** (provisional while projects are pending): "
+        a(f"**{len(passing)} candidate(s) pass the bar**" + (" (provisional while projects are pending)" if pend else "") + ": "
           + ", ".join(f"`{c['candidate']}`" for c in passing) + ".")
     else:
-        a("**No candidate passes the bar.** (Provisional while projects are pending.)")
+        a("**No candidate passes the bar.**" + (" (Provisional while projects are pending.)" if pend else ""))
     a("")
     a("| Candidate | Rows applied | B1 S saved pts / lost (orig) | B1 F | B1b R | B3 A | Complete cases lost | Passes | Why not |")
     a("|---|---|---|---|---|---|---|---|---|")
