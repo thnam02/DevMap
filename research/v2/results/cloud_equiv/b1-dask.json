@@ -20,7 +20,7 @@
    "only_pc_n": 0,
    "pass_fail_differs": [],
    "pass_fail_differs_n": 0,
-   "cloud_suite_s": 2046.3,
+   "cloud_suite_s": 2174.3,
    "note": "time not for any timing table (machine cloud)"
   },
   {
@@ -29,33 +29,17 @@
    "tests_pc": 17429,
    "tests_cloud": 17429,
    "failing_pc": 66,
-   "failing_cloud": 69,
+   "failing_cloud": 66,
    "only_cloud": [],
    "only_cloud_n": 0,
    "only_pc": [],
    "only_pc_n": 0,
-   "pass_fail_differs": [
-    [
-     "dask/tests/test_threaded.py::test_interrupt",
-     true,
-     false
-    ],
-    [
-     "dask/tests/test_threaded.py::test_thread_safety",
-     true,
-     false
-    ],
-    [
-     "dask/tests/test_tokenize.py::test_tokenize_nested_sequence_thread_safe",
-     true,
-     false
-    ]
-   ],
-   "pass_fail_differs_n": 3,
-   "cloud_suite_s": 1727.8,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2075.9,
    "note": "time not for any timing table (machine cloud)"
   }
  ],
- "at": "2026-12-20T21:02:57Z",
- "equal": false
+ "at": "2026-12-21T01:51:31Z",
+ "equal": true
 }
