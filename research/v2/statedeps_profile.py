@@ -42,7 +42,8 @@ def hook(tree, cov, ctx, caches, rel):
         SR.SD_PATH = sd_path
         os.environ.pop("SDPROF_OUT", None)
     GOT["touched"] = {k: v for k, v in rr.items() if k not in ("failing", "record")}
-    GOT["profile"] = json.load(open(prof)) if os.path.exists(prof) else None
+    prof2 = (rr.get("record") or "") + ".sdprof.json"   # the harness builds the test env: SDPROF_OUT does not reach it
+    GOT["profile"] = next((json.load(open(x)) for x in (prof, prof2) if x and os.path.exists(x)), None)
     try:
         rec = json.load(open(rr["record"]))
         GOT["record_scan_seconds"] = rec.get("scan_seconds")
