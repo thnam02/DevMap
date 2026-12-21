@@ -58,7 +58,9 @@ while true; do
       if [ -n "$young" ]; then
         systemctl --user freeze $young.service && { date -u +%FT%TZ > $LP/$young; log "PAUSE $young (youngest ${pat%-}): $why"; last=$now; }
       fi
-    elif [ $l1 -le 12 ] && [ $l5 -le 12 ] && ls $LP | grep -q '^cj-da-'; then
+    # (04:45Z) a paused audit unit resumes on the last minute's demand alone (the 5-minute mean lags: 9.5 of 16 CPUs
+    # were busy with 7 audit units paused)
+    elif [ $l1 -le 12 ] && ls $LP | grep -q '^cj-da-'; then
       first=$(ls -tr $LP | grep '^cj-da-' | head -1)
       systemctl --user thaw $first.service 2>/dev/null; rm -f $LP/$first; log "RESUME $first (audit first): load $l1/$l5"; last=$now
     # (2026-12-21 04:05Z, user: "never leave a slot empty while work is queued") also when audit jobs wait but memory,
