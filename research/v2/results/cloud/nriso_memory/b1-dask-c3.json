@@ -1,0 +1,16 @@
+{
+ "bench": "B1",
+ "project": "dask",
+ "chunk": 3,
+ "status": "did not run in isolation (memory)",
+ "decided": "user, 2026-12-21 ~07:55Z: record as did not run in isolation (memory), use the stored single-process rows, labelled; do not retry",
+ "runs": [
+  {"job": "nriso-b1-dask-c3", "start": "2026-12-21T05:50:48Z", "end": "2026-12-21T06:11:20Z", "result": "oom-kill", "peak_gib": 24.24,
+   "record": "results/cloud/jobs/nriso-b1-dask.aside-oom-0611-c3.json (cloud)"},
+  {"job": "nriso-b1-dask-c3 (retry)", "end": "2026-12-21T07:38:32Z", "result": "oom-kill", "peak_gib": 24.16}
+ ],
+ "peak_gib_seen": 24.24,
+ "pair_ids": ["233d8d6e57ef", "c68e71d204b3", "f1595e9338bd", "52c361ec8625", "c2a73036ca68", "fe4abb9bac7e", "7073bd348ab1",
+              "9606e8806110", "13d7c513b102", "46dcabb0eeae", "f7a40bab22e6", "5008e1f3b109"],
+ "note": "chunk 3 = pairs 3, 7, 11, ... of namerts_isolation.b1_pairs('dask') (50 pairs, 4 chunks, cloud/nriso_cloud.sh)"
+}
