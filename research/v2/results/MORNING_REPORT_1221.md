@@ -79,3 +79,14 @@ See results/NIGHT_WATCH_1221.md (each with its time and commit).
 - PC: C: went from 67.8 GB (your 17:13Z reading) to 30 GB by 17:48Z and stayed there. The WSL disk had only 5 GiB
   written since 15:34Z, and no other large file on C: changed. The WSL virtual disk is 319.9 GiB for 262 GiB of files
   (about 58 GiB free inside it). Removing files inside WSL would not return space to C: without a compaction.
+
+## 9. Shared-state prototype (02:52Z)
+
+Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUMMARY.md).
+- The closure and V1 are complete on smoke cases 1-2 but select 95% of the test time, more than order in file.
+- V2-V4 lose case 2, and V4 loses case 1 as well. V3 is complete on case 1 at 85.5%, still above order in file (84.2%).
+- Every missed failing test is reached in one hop, through hub cells written by sphinx's set-up code
+  (SharedResult.cache, the domains' roles tables). The changed functions do not write those cells.
+- Overhead: +31-33% against the 25% limit. About 20% looks reachable on sphinx with three changes that keep the
+  record the same.
+- Case 3 (sympy) hit the OOM limit at 2G during the normal recorder's run. Running it needs a higher limit.
