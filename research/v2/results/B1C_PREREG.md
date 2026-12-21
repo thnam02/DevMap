@@ -130,7 +130,8 @@ sqlalchemy ffc3b6dd2e6ec55c66cb36e9bf494106a5a6ba5a, sphinx 463fae68e573bed20276
 
 **Environment rule (unchanged from B1).** Each project runs in the environment its B1 rows record (`env`: Python
 version, package count, package-set hash), with the same B1 settings (targets, pytest
-arguments, sympy's `-p noslow` and cache clearing, the 3,600 s suite limit). On the cloud each environment is the same
+arguments, sympy's `-p noslow` and cache clearing; B1's suite limit was 1,800 s, sqlalchemy 3,600 s: see the change of
+2026-12-21 below). On the cloud each environment is the same
 package set (hash checked against B1's before the first plain run). Any change, including an environment rebuilt on
 the cloud, is listed below before the first plain run of that project.
 
@@ -144,9 +145,25 @@ Changes and cloud settings (listed 2026-12-21, before the first plain run):
 - The other 9: their `nrbench-venvs/<project>` on the cloud; hashes equal to B1's (checked 2026-12-21).
 - dask and sqlglot carry the cloud's unit settings that make them see the PC's 12 CPUs and memory (CPUQuota 12 CPUs,
   MemoryMax = the PC's, MALLOC_ARENA_MAX=96; dask also CPUAffinity 0-11), as their cloud B1 checks.
-- Suite limit 1,800 s, sqlalchemy 3,600 s (B1's). Plain runs are single-process pytest, as B1.
+- Suite limit 1,800 s, sqlalchemy 3,600 s (B1's). Plain runs are single-process pytest, as B1. (Replaced on 2026-12-21: see below.)
 - sympy: every candidate the rule yields is a merge commit (sympy merges pull requests on its first-parent line), so each
   sympy pair is a whole pull request; the rule is applied unchanged.
+
+**Change of 21 December 2026, made before any tool ran on any B1c pair (user's decision).**
+- Suite limit: 3,600 s for every project in B1c's plain runs (was 1,800 s, sqlalchemy 3,600 s). Reason: the cloud runs
+  several suites at once and is slower per run than the PC (sympy's suite, at most 1,709 s on the PC in B1, timed out
+  at 1,800 s at the parent of B1c's first two sympy pairs), and eligibility must not depend on machine load.
+- A suite that still times out at 3,600 s (at the parent, in S or in F) is run once more, with at most 4 plain runs
+  active on the machine. Only if it times out again is the outcome final: at the parent, the pair is ineligible,
+  recorded as "timeout twice"; in S or F, the pair stays eligible (its base suite ran) and the scenario is recorded as
+  timed out twice, so no confirmed failure is known there (it does not count as breaking).
+- Rows written before the change that timed out under the 1,800 s limit (sympy ranks 0 and 1) are kept and marked
+  superseded (`results/b1c/<project>/superseded.jsonl`); their pairs are run again under 3,600 s. Rows that ended under
+  1,800 s without a timeout stand: the limit did not bind.
+- At most 8 plain runs at once (was 10): the machine has 8 physical cores; beyond that the runs mostly slow each
+  other down.
+- Reporting: RESULTS.md states that test-time shares come from plain runs measured on a loaded machine, each tool's
+  share being computed against the same plain run of the same pair.
 
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
