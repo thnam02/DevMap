@@ -668,3 +668,18 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   stopped 13:14-13:15Z and requeued, records read "stopped ... requeued" (cjob.sh's wording says "deadlock rule").
 - PC: B1c 6 runs (sqlalchemy r0-r1, dask r0-r1, sympy r0-r1), load ~6, MemAvailable 15 GiB, C: 22 GB free; no timing
   block; loops present; monitors re-armed.
+
+## 13:50Z — check
+
+- Cloud (ssh ok): CPU 65% busy (~10 of 16), MemAvailable 73 GiB, disk 260 GB free; failed: only the known b1 sympy
+  NameRTS c1. NameRTS: none running (memguard stopped b1 xarray c1 at 13:16Z under the hold). Replays running: b1
+  sqlalchemy, b1 sympy, b1b sympy, b3 sympy.
+- B1c cloud: no run of the nine started since the split: the 8-core budget is taken by the replays (~4-6 CPUs) and by
+  4 runs of the moved projects started before the split (sqlalchemy r3, r4 since 12:49Z; sympy r0 since 12:53Z, r1
+  since 12:38Z, 3,600 s limit). Their rows will be superseded (the projects run on the PC). Stopping them mid-pair is
+  against the standing rule: asked the user.
+- Rows of the nine so far: seaborn r0 ok (base 637 s on the cloud; B1's PC mean 282 s); xarray r1 crashed at the parent
+  twice (signal 11) in the same test as r0 (test_duck_array_ops.py::test_push_dask) at another commit: started before
+  the amendment, unpinned: superseded (load), runs again pinned. The same test failing at two commits suggests the
+  cloud's environment, not the commits; the pinned runs will show it.
+- PC: 6 B1c runs (no row yet: started 12:59Z), load ~7, MemAvailable 16 GiB, C: 22 GB; no timing block; loops present.
