@@ -177,7 +177,7 @@ def main():
     have = {bp for bp, a in acc.items() if a["both"]}
     miss = sorted(bp for bp in COUNTED if bp not in have)
     L += ["", "Counted projects with no isolated result in the files read: " + "; ".join(
-        f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else " (not yet)") for b, p in miss) + "."]
+        f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else "") for b, p in miss) + "."]
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "NAMERTS_ISOLATED_VS_ONEPROCESS.md"), "w").write("\n".join(L) + "\n")
     json.dump({"sources": sources(), "b1_sympy": SYMPY, "per_project": {f"{b} {p}": {k: v for k, v in a.items()}
