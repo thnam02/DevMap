@@ -720,3 +720,25 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
 - PC: 8 rows, all ok (sympy r0 breaking): sympy 1,204/1,210 s, dask 1,008-1,028 s, sqlalchemy 1,571/1,592 s base
   (B1 PC medians 1,141 / 971 / 1,271 s: +5% / +5% / +24% with 6 at once). Load ~11 (6 pytest + their workers?
   plain runs are single-process: other lanes), MemAvailable 17 GiB, C: 21 GB, no timing block, loops present.
+
+## 15:20Z — check; xarray reruns pass (load); pylint harness fault fixed
+
+- xarray: the two pinned reruns of the crashed candidates finished: rank 0 ok (base 1,674 s), rank 1 ok (1,544 s); no
+  crash. The signal-11 crashes in test_push_dask were the earlier arrangement (load, unpinned); xarray stays on the
+  cloud, pinned. No commit marked ineligible.
+- pylint fault (harness, found 15:14Z): ranks 3-9 each ended in seconds with "environment hash 7ac034ddb9203f07 is not
+  B1's bb3742ef662846f2" (13 error rows; ranks 3-8 "left out" by the two-error rule). Cause: B1's harness
+  (nrbench.sync_pinned_test_deps) installs each pylint commit's pinned astroid into the project's environment; rank 2
+  installed astroid 3.3.8 at 14:39Z, and from then on B1c's check saw a changed hash. Checked on the cloud: the
+  environment with astroid set back to B1's 4.0.0a0 hashes to bb3742ef662846f2 exactly; nothing else differs. The
+  three pylint runs so far ran one after another (14:05-14:55Z), so no run's environment changed under it.
+  Fix (research/ only): b1c.py compares with the synced package at B1's version and records the astroid found;
+  cloud/b1c_sched.py runs pylint one at a time (two at once would change astroid under each other) and does not count
+  superseded error rows. pylint held 15:14-15:16Z (candidates.json aside), the 13 error rows superseded (harness
+  fault), the ranks run again. Scheduler restarted 15:16Z (adopted 7 runs).
+- Cost: pylint one at a time: ~950 s per candidate on the cloud, so 50 candidates ~13 h, 200 ~53 h; in the
+  projection.
+- Cloud: CPU ~95% busy (7 B1c runs + b3 sympy replay), MemAvailable 118 GiB, disk 260 GB; failed: only the known b1
+  sympy NameRTS c1; NameRTS held. Replays b1 sqlalchemy, b1 sympy, b1b sympy ended exit 0; b3 sympy running.
+  Finished of the nine: 7 (seaborn 0-2, pylint 0-2, xarray 0-1 pinned; xarray 0, 1 earlier rows superseded).
+- PC: 10 rows, all ok (sympy r0 breaking); 6 runs; MemAvailable 15 GiB, C: 21 GB; no timing block; loops present.
