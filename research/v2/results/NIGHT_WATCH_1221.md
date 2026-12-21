@@ -340,3 +340,4 @@ results/MORNING_REPORT_1221.md.
   
   waiting or held: 21
 - 04:08Z loadguard: a paused NameRTS unit is resumed at CPU demand 12 also when the waiting audit jobs are held by memory (04:02Z: 11 of 16 CPUs busy, audits waiting for memory, paused units keep theirs).
+- 04:08Z Design audit B3 flask rows: NOT REPRODUCED (stored missing), as in the trace (all 8 B3 flask trace rows were stored_missing: Track E keeps no stored selection for them). Kept aside by the audit's rule (9a); no action.
