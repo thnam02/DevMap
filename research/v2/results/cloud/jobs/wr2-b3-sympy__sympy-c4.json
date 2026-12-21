@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b3-sympy__sympy-c4",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T21:43:31Z",
+ "end": "2026-12-21T22:47:49Z",
+ "hours": 1.07,
+ "peak_gib": 2.97,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b3-sympy__sympy-c4 WB_TREE=wr2-b3-sympy__sympy-c4 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b3-sympy__sympy-c4 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=sympy__sympy-24066::lite/20240811_gru,sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022,sympy__sympy-24066::verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor,sympy__sympy-24066::verified/20250527_amazon.nova-premier-v1.0,sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,sympy__sympy-24152::lite/20250214_agentless_lite_o3_mini,sympy__sympy-24152::lite/20250515_codartai,sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-24213::lite/20240728_sweagent_gpt4o,sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o,sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o,sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0,sympy__sympy-24370::test/20240728_sweagent_gpt4o,sympy__sympy-24443::verified/20250726_mini-v1.0.0_gemini-2.5-pro,sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct,sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24,sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1,sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet,sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental,sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1,sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash,sympy__sympy-24723::test/20240728_sweagent_gpt4o,sympy__sympy-24909::test/20240728_sweagent_gpt4o /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
