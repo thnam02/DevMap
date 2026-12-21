@@ -105,3 +105,11 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - Estimates: audit Part B and 9f-1: all but B3 sympy ~07:00Z, complete ~10:00-11:00Z. Ordering D table: B1 now, all
   but B3 sympy ~07:30Z, complete with the audit. NameRTS without sympy: ~20:00Z 12-21 to ~02:00Z 12-22.
 - Ordering smoke (5 B1 cases, pvlib) sent; O2 from the trace and the stored maps for B1 (95 of 100 cases).
+
+### Update 05:50Z (cloud)
+- Design audit: 16 of 20 cloud units done, all exit 0; running B1 sqlalchemy c0, B1 sympy c0, B1b sympy, B3 sympy.
+  PC: all 12 units done (exit 0; B3 flask 8 rows stored missing, kept aside as in the trace); held-out O2 runs started.
+- B1b sympy NameRTS running since 05:46Z (it waited 05:20-05:46Z behind a hold marker; fixed). B3 sympy NameRTS
+  follows it (cloud/sympy_next.sh). B1 sympy NameRTS: not started (memory, ~195 GB per pair vs 125 GiB); waits for
+  your answer.
+- NameRTS hold lifted 05:48Z (no audit job waits): the dask chunks and paused units resume by the load/memory rules.
