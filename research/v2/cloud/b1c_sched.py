@@ -370,7 +370,7 @@ def main():
             nshort = len(fl) - len(pins)
             cand = [(p, ks, c) for p, (ks, c) in want.items()
                     if (c or not any(c2 for q, (_, c2) in want.items() if is_long(q) == is_long(p))) and
-                    (len(pins) < LONG_MAX if is_long(p) else nshort < len(short) and (len(pins) <= LONG_MAX))]
+                    (len(pins) < LONG_MAX if is_long(p) else nshort < len(short))]
             if not cand:
                 break
 
