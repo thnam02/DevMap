@@ -126,8 +126,8 @@ def warm_base_on() -> bool:
 
 def _warm_base(root: str, m: dict, python: str, commit: str) -> None:
     """(perf/warm-base) After a successful recording whose working tree is the recorded commit (no edits to tracked
-    files, HEAD not moved), take the base snapshot the first selection will need (impact.warm_base). A failure here
-    never fails the recording: the selection then takes the snapshot as before."""
+    files, HEAD not moved), do the first selection's one-time work on the base commit (impact.warm_base: base snapshot,
+    import-only pass, per-base analyses). A failure here never fails the recording: the selection does it as before."""
     try:
         head = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
         if not commit or head != commit:
