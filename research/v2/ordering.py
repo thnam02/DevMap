@@ -35,6 +35,8 @@ W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 RES = SA.RES
 OUT = os.path.join(RES, "stats")
 DA = [os.path.join(W, "design_audit")]
+# held-out O2 side files: their own folder (user, 2026-12-21 ~05:55Z; design_audit.py HOUTW)
+HO = os.path.join(W, "ordering_heldout")
 BUDGETS = (0.01, 0.05, 0.10, 0.25)
 BENCHES = ("B1", "B1b", "B3", "held-out")
 TOOLS = ("v2.6.0", "v2.6.0+order", "testmon", "namerts", "ekstap", "traditional", "full")
@@ -99,7 +101,7 @@ def base_outcomes(c):
 def o2_side(c):
     rid = re.sub(r"[^A-Za-z0-9_.-]+", "_", c["row"]["id"]) + f"_{c['sc']}.json"
     proj = c["project"] if c["bench"] in ("B1", "held-out") else c["row"].get("repo") or c["project"]
-    for root in DA:
+    for root in ([HO] if c["bench"] == "held-out" else DA):
         p = os.path.join(root, BKEY[c["bench"]], proj, rid)
         if os.path.exists(p):
             return (jl(p) or {}).get("o2")
