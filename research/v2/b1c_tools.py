@@ -1,0 +1,120 @@
+"""b1c_tools.py (user, 2026-12-21; results/B1C_PREREG.md, step 4): the tools on one frozen B1c pair, by B1's own code
+(b1.run_pair) with the tagged ValueRTS (proviso-v2.6.1, its worktree's src imported before anything else).
+
+  - The pair's plain runs are not repeated: every outcomes file the step-2 run stored for it (base, S, F, the 3 + 3
+    re-runs) is read back, and the tree has the same name and path as in step 2. An outcomes file that is not stored
+    is run and listed in the row (plain_runs_made).
+  - warm_check.py on every selection: recording and selection must share the interpreter, HOME, PATH and value budget,
+    else the cached base is deleted, a fresh one is taken and the row is marked (row["warm_base"]).
+  - Refuses unless the project's pair list is frozen (results/b1c/PROJECT/pairs.json) and holds the pair, the machine is
+    the project's, the environment is B1's, and the go file overnight/b1c-tools.go exists (made after step 3).
+Wired here: ValueRTS, the traditional rule, testmon. NOT yet wired (step 3 decides or fixes them first): NameRTS, EkstaP,
+pytest-impacted, ValueRTS with order-in-file; the go file must not be made before they are.
+Rows: results/b1c/PROJECT/tools.jsonl. Nothing here scores or summarises.
+
+  python b1c_tools.py pair PROJECT RANK"""
+import gzip
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TAG, WT = "proviso-v2.6.1", os.environ.get("B1C_TAG_TREE") or os.path.expanduser("~/devmap-v261")
+COMMIT = "534ba2341b7aa9121c016873616fe9357a64e929"
+sys.path[:0] = [os.path.join(WT, "src"), HERE]
+from dc_engine import impact as I, importstate as IS, record as REC  # noqa: E402,E401
+import b1c as C  # noqa: E402
+import warm_check  # noqa: E402
+B, PL = C.B, C.PL
+assert B.I is I and PL.I is I and PL.REC is REC and os.path.realpath(I.__file__).startswith(os.path.realpath(WT) + os.sep)
+GO = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1c-tools.go")
+TOOLS = {"testmon"}
+
+
+def stored(path):
+    for f, op in ((path, open), (path + ".gz", gzip.open)):
+        if os.path.exists(f):
+            with op(f, "rt") as fh:
+                return json.load(fh)
+    return None
+
+
+def run(p, c, plain_dir, tree_name, out_dir):
+    """b1.run_pair on (p, c); plain outcomes from plain_dir, everything new in out_dir. Returns the row."""
+    head = subprocess.run(["git", "-C", WT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head and head != COMMIT:
+        sys.exit(f"{WT} is at {head[:12]}, not at {TAG} ({COMMIT[:12]})")
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)       # no map of an earlier attempt is reused: its warmed base would not be there
+    os.makedirs(out_dir)
+    read, made = [], []
+    o_run, o_tree, o_av, o_work = PL.run_tests, PL.make_tree, B.tools_available, PL.WORK
+
+    def run_tests(tree, out, targets=None, **k):
+        got = stored(os.path.join(plain_dir, os.path.basename(out))) if plain_dir else None
+        if got:
+            PL.LAST_NO_OUTCOMES[0] = PL.LAST_RETRY[0] = None
+            read.append(os.path.basename(out))
+            return got
+        made.append(os.path.basename(out))
+        return o_run(tree, os.path.join(out_dir, os.path.basename(out)), targets, **k)
+    PL.run_tests = run_tests
+    PL.make_tree = lambda name, *a, **k: o_tree(tree_name if name == "b1-w0" else name, *a, **k)
+    B.tools_available = lambda: {k: v and k in TOOLS for k, v in o_av().items()}
+    w = warm_check.WarmCheck(B, I, IS)
+    try:
+        row = B.run_pair(p, c, {}, 0)
+    finally:
+        w.remove()
+        PL.run_tests, PL.make_tree, B.tools_available, PL.WORK = o_run, o_tree, o_av, o_work
+    row.update({"warm_base": w.result(), "plain_runs_read": sorted(read), "plain_runs_made": sorted(made),
+                "tag": TAG, "tool_commit": COMMIT})
+    return row
+
+
+def pair(name, rank):
+    C.use(name)
+    f = os.path.join(C.OUT, name, "pairs.json")
+    if not os.path.exists(f):
+        sys.exit(f"{name}: pair list not frozen: no tool runs")
+    if not os.path.exists(GO):
+        sys.exit(f"no go file {GO}: step 4 has not started")
+    doc, x = json.load(open(f)), C.cands(name)[rank]
+    if x["id"] not in json.dumps(doc):
+        sys.exit(f"{name} rank {rank} is not in the frozen list")
+    if os.environ.get("B1C_MACHINE", "pc") != C.machine_of(name):
+        sys.exit(f"{name} runs on the {C.machine_of(name)}")
+    pr = C.rows(name)[rank]
+    tmp, settings = C.b1_settings(name, rank)
+    if settings["cpu_model"] != pr["settings"]["cpu_model"]:
+        sys.exit(f"{name} rank {rank}: plain run on {pr['settings']['cpu_model']}, this is {settings['cpu_model']}")
+    fp, ok = C.fingerprint_ok(name)
+    head = {"id": x["id"], "parent": x["parent"], "rank": rank, "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
+            "settings": settings, "plain_start": pr["start"], "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    t = time.time()
+    if not ok:
+        row = {"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's"}
+    else:
+        try:
+            row = run(x["parent"], x["id"], os.path.join(PL.WORK, "b1c", x["id"][:12]), f"b1c-r{rank}",
+                      os.path.join(PL.WORK, "b1", x["id"][:12]))
+            row["plain"] = {"base_s": pr.get("base_s"), "S_run_s": (pr.get("S") or {}).get("run_s"), "F_run_s": (pr.get("F") or {}).get("run_s")}
+            for k in ("base_s",):      # read back, not run: the plain run's own time
+                row[k] = pr.get(k)
+        except Exception as e:  # noqa: BLE001
+            row = {"status": "error", "error": repr(e)[:500]}
+    row = {**head, **row, "secs": round(time.time() - t, 1)}
+    with open(os.path.join(C.OUT, name, "tools.jsonl"), "a") as fh:
+        fh.write(json.dumps(row) + "\n")
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(os.path.join(PL.WORK, "trees", f"b1c-r{rank}"), ignore_errors=True)
+    print(json.dumps({k: row.get(k) for k in ("id", "rank", "status", "error", "secs")}))   # no selection, no score
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4 or sys.argv[1] != "pair":
+        sys.exit(__doc__)
+    pair(sys.argv[2], int(sys.argv[3]))
