@@ -34,7 +34,9 @@ import stats_ab as SA  # noqa: E402
 W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 RES = SA.RES
 OUT = os.path.join(RES, "stats")
-DA = [os.path.join(W, "design_audit")]
+# the PC's audit side files, then the cloud units' (pulled to W/design_audit_cloud/<unit>, user 2026-12-21)
+import glob as _glob  # noqa: E402
+DA = [os.path.join(W, "design_audit")] + sorted(_glob.glob(os.path.join(W, "design_audit_cloud", "*")))
 # held-out O2 side files: their own folder (user, 2026-12-21 ~05:55Z; design_audit.py HOUTW)
 HO = os.path.join(W, "ordering_heldout")
 BUDGETS = (0.01, 0.05, 0.10, 0.25)
