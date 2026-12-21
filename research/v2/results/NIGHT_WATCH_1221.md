@@ -360,3 +360,18 @@ results/MORNING_REPORT_1221.md.
   hand cj-nriso-b1-xarray-c1 cj-nriso-b1-xarray-c0
 cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-pydata__xarray-c0 cj-nriso-b3-sphinx-doc__sphinx-c0  (still paused after: the rest, resumed by loadguard one per 4 min). B1b sympy NameRTS still first (needs 80
   GiB). Disk 268 GB free. PC: C: 30 GB; held-out O2 at fsspec (boto3 done).
+- 05:50Z Check. Cloud: no new failed unit (the two sympy NameRTS units of 12-20 remain); 16 audit units done, all exit 0
+  (since 05:15Z: B1 xarray c0, B1b sphinx); running: B1 sqlalchemy c0 (24 rows), B1 sympy c0 (12), B1b sympy (10),
+  B3 sympy (43); no audit job waits. Disk 268 GB free, 76-84 GiB available. PC: C: 30 GB; held-out O2 at packaging
+  26/50 (boto3, fsspec done).
+  B1b sympy NameRTS: sympy_next.sh "started" it at 05:18Z, but its slot.sh waited behind disk.hold (loadguard's mirror
+  of prio.hold, set 03:42Z for the waiters started before the prio rule), which had no exception for the job listed
+  first. Given its slot by hand under the slot lock (registered 3 CPUs / 16 GiB like slot.sh, memory 79 GiB, demand
+  10) and its waiting slot.sh ended; cjob.sh started cj-nriso-b1b-sympy__sympy-c0 at 05:46Z. slot.sh fixed: the job
+  listed first is not held by the mirror.
+  loadguard fixed: the hold applies only while an audit job waits or the job listed first has not started (it would
+  otherwise have held every other NameRTS job for the whole sympy run), and rule (b) times audit waits only (05:32-
+  05:44Z it paused B1 xarray c0, B3 sphinx and B3 seaborn NameRTS citing "audit jobs waiting 30 min" with none
+  waiting); waiting jobs counted from slot.sh processes only. Hold lifted 05:48Z: the dask NameRTS waiters and the
+  paused units now go by the load (16) and memory (15 GiB) rules; memguard freezes other NameRTS units before sympy.
+  waittable.sh: same process filter; audit jobs waiting counted at the time of the table.
