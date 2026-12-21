@@ -410,3 +410,9 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   16 CPUs busy, 73-79 GiB free, disk 267 GB free; loadguard keeps 4 NameRTS units paused (5-min demand 13.6 > 12);
   left so after the OOM: memory, not CPU, is the limit now. dask c0, c2 starting.
   PC: C: 29 GB; held-out O2 rerun: boto3, fsspec done (O2 rows written), packaging running; loops up.
+- 06:50Z Check. Cloud: nriso-b1-dask-c1 oom-kill at 06:31Z (machine-wide, peak 24.3 GiB; dask chunks peak ~24 GiB
+  each in isolation): transient, retried once (tmux retry-dask-c1, reserve 24 GiB; old record set aside). The dask
+  merge would miss the retried chunks: cloud/remerge.sh (tmux remerge-dask) merges again when nriso-b1-dask and both
+  retries end. loadguard paused B1b sympy NameRTS at 06:40Z as the youngest unit: resumed by hand, and loadguard now
+  never pauses the job listed first. No new audit unit finished; B3 sympy audit 84 of 123 rows. 10.7 of 16 CPUs busy,
+  53 GiB free, disk 266 GB free. PC: C: 29 GB; held-out O2 rows complete and committed (c22acc39, 600 rows); loops up.
