@@ -387,3 +387,16 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
      report confirms this in one line.
   3. Part B, 9f-1 and candidates report now, from the rows that are in, pending projects marked; sent with the
      ordering smoke test.
+- 06:15Z Design audit report, first part (user ~05:55Z): results/audit/DESIGN_AUDIT.md, design_audit.json,
+  DESIGN_AUDIT_9f1_rows.md (design_audit_report.py, committed before its numbers). Cloud audit rows of the 17 finished
+  units pulled, checked (exit 0, machine cloud, no error) and committed; side files to ~/proviso-work/v2/design_audit_cloud.
+  Pending (units running, rows not used): B1 sqlalchemy, B1 sympy, B1b sympy, B3 sympy. 9a: 1523 rows equal; 1 differs
+  (B1b sphinx-10673, equal in the trace: told to the user); 8 B3 flask rows have no stored selection. No candidate passes
+  the bar (nearest: dropping k:pylint.lint.pylinter:MANAGER, 2.8 pts B1b, 2.6 pts B3 A, 0 visible lost).
+  NameRTS isolated vs single-process: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md (nriso_compare.py), partial.
+  Held-out O2: design_audit.py writes to results/ordering_heldout (53d3c731); ho_migrate moved networkx's 100 rows there.
+  Fault found: for the 5 offline held-out projects v26_rerun re-executed itself in the network namespace and dropped the
+  audit's hooks: their 05:07-06:03Z runs were Track E's plain rerun into the trace's test-output folder
+  (~/proviso-work/v2/trace10/te-test-out/heldout, rows marked test; kept, not used); no stored row was touched
+  (results/heldout clean, tag worktree unchanged). Fixed (design_audit.py enters the namespace itself); the 5 projects
+  rerun from 06:06Z (tmux dapcho2), O2 rows confirmed.
