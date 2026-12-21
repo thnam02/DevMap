@@ -996,3 +996,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   nothing else differs: process ids (fsspec), import time (sphinx), locks (xarray), three module values (dask), registries and
   instrumentation attributes keyed by objects (sqlalchemy). For the user's review.
 - Replay: started 19:46Z on the four reserved cores (4 units at once, B1 sympy first); B1 pylint on the PC. First rows identical.
+
+## 20:14Z — night watch
+
+- Cloud: 16 B1c runs (every place taken), 4 replay units, 0 failed units, 0 error rows since 17:00Z; 16 of 16 cores busy, 106 GiB available, 260 GB of disk.
+- Round-2 replay: B1 pylint done on the PC (exit 0, 100 of 100 rows identical). Cloud 0 of 42 units finished, 4 running (B1 sympy, 66 of 100 rows, all
+  identical, no step left to the first selection). At round 1's unit hours (12.5) on four cores it ends about 23:00Z.
+- PC: 6 B1c runs, 0 failed units, C: 23 GB free, no timing block.
+- xarray, pinned from the start: ranks 13 and 14, base 712 and 717 s (unpinned median 813 s).
+- Projection: cloud 22 Dec 06:45Z (50 each), 23 Dec 15:40Z (breaking rates so far), 23 Dec 23:10Z (200 each); PC 22 Dec 07:30Z, 07:50Z, 24 Dec 07:45Z.
