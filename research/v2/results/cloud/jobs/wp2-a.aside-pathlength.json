@@ -1,0 +1,12 @@
+{
+ "key": "wp2-a",
+ "machine": "cloud",
+ "exit": -2,
+ "result": "stopped by memguard (deadlock rule) at 2026-12-21T19:09:30Z; requeued",
+ "start": "2026-12-21T18:56:32Z",
+ "end": "2026-12-21T19:09:32Z",
+ "hours": 0.22,
+ "peak_gib": 0.87,
+ "cmd": "/usr/bin/taskset -c 14,15,30,31 /usr/bin/env WP_ITEMS=/home/cloud_valuerts/proviso-dev/research/v2/results/warm_base2/items.json WP_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_pairs2/a V261_SRC=/home/cloud_valuerts/devmap-v261/src WARM_SRC=/home/cloud_valuerts/proviso-warm2/src /home/cloud_valuerts/proviso-work/venv-v26/bin/python -u warm_pairs2.py run sympy sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
