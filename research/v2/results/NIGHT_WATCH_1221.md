@@ -543,3 +543,13 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   without httpx/httpcore: B1's hash 7c1d39129f10abf7); the shared environments are unchanged.
 - Started 11:20Z in cloud tmux b1c: 10 units (kind audit), waiting for memory: the 5 frozen NameRTS units hold ~95 GiB;
   memguard's deadlock rule requeues them one by one (never nriso-first), loadguard's hold keeps new NameRTS back.
+
+## 11:25Z — check
+
+- Cloud (ssh ok): CPU ~12.4 of 16 busy (warm-base replays; 5 NameRTS units frozen); MemAvailable 12 GiB, under 15: the
+  5 frozen NameRTS units hold ~95 GiB, the 10 B1c units wait; memguard's deadlock rule (10 min, from ~11:20Z) requeues
+  the youngest frozen unit with enough memory, never nriso-first. Disk 261 GB free. Failed units: only the known
+  cj-nriso-b1-sympy-c1 (12-20, did not run: memory, user's decision) and nriso-b1-dask c3 (OOM, kept aside, user's decision).
+- PC: idle (load 0.6); trace complete (12-20 20:46Z, merged); loops present (statedeps, aftertrmain, cloudhandover2,
+  cloudpull); monitors armed; C: 22 GB free. Held-out warm-base replays finished 11:21Z: 600 rows, all identical.
+  Committed: warm_base/rec.jsonl, replay-b1.jsonl (568 PC rows, all identical), replay-heldout.jsonl.
