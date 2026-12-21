@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T22:59:45Z",
+ "at": "2026-12-21T23:20:19Z",
  "projects": {
   "datasette": {
    "examined": 45,
@@ -74,9 +74,9 @@
    "stop": null
   },
   "xarray": {
-   "examined": 24,
-   "eligible": 24,
-   "core": 24,
+   "examined": 25,
+   "eligible": 25,
+   "core": 25,
    "breaking": 4,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
