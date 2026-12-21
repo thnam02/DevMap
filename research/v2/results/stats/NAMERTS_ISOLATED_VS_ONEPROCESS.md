@@ -22,6 +22,37 @@ Partial: projects whose isolation runs are still in progress count only through 
 | B3 | mwaskom__seaborn | 31 | 31 | 0 | 31 | 15 | 14 (14) → 14 (14) | 1 (1) → 1 (1) | 0 | 27.8 → 27.8 | 4.4 → 4.4 | +0.00 |
 | B3 | pallets__flask | 8 | 8 | 0 | 8 | 0 | 0 (0) → 0 (0) | 0 (0) → 0 (0) | 0 | 6.4 → 6.4 | 0.0 → 0.0 | +0.00 |
 
+Pairs per counted project: isolated, or NameRTS's stored single-process rows (labelled by why). Every table that uses NameRTS's result takes the isolated row where there is one and the single-process row otherwise.
+
+Isolated counts every pair with an isolated result; in brackets, those whose stored single-process run did not run (so they are not in the comparison above).
+
+| Bench | Project | Counted pairs | Isolated | Single-process: memory | Single-process: isolated run failed | Single-process: not yet run | Note |
+|---|---|---|---|---|---|---|---|
+| B1 | dask | 50 | 0 | 12 | 0 | 38 | chunk 3: did not run in isolation (memory), peak 24.24 GiB in 2 runs |
+| B1 | datasette | 52 | 52 | 0 | 0 | 0 | — |
+| B1 | loguru | 50 | 50 | 0 | 0 | 0 | — |
+| B1 | pvlib | 50 | 50 | 0 | 0 | 0 | — |
+| B1 | pygments | 52 | 52 | 0 | 0 | 0 | — |
+| B1 | pylint | 50 | 0 | 0 | 0 | 50 | — |
+| B1 | seaborn | 50 | 50 | 0 | 0 | 0 | — |
+| B1 | sphinx | 50 | 50 | 0 | 0 | 0 | — |
+| B1 | sqlalchemy | 52 | 0 | 0 | 0 | 52 | — |
+| B1 | sqlglot | 52 | 52 | 0 | 0 | 0 | — |
+| B1 | sympy | 50 | 0 | 50 | 0 | 0 | did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine |
+| B1 | xarray | 50 | 0 | 0 | 0 | 50 | — |
+| B1b | mwaskom__seaborn | 9 | 9 | 0 | 0 | 0 | — |
+| B1b | pydata__xarray | 37 | 37 (3) | 0 | 0 | 0 | — |
+| B1b | pylint-dev__pylint | 21 | 0 | 0 | 0 | 21 | — |
+| B1b | pytest-dev__pytest | 7 | 0 | 0 | 0 | 7 | — |
+| B1b | sphinx-doc__sphinx | 85 | 0 | 0 | 0 | 85 | — |
+| B1b | sympy__sympy | 25 | 0 | 0 | 0 | 25 | — |
+| B3 | mwaskom__seaborn | 15 | 15 | 0 | 0 | 0 | — |
+| B3 | pydata__xarray | 74 | 0 | 0 | 0 | 74 | — |
+| B3 | pylint-dev__pylint | 18 | 0 | 0 | 0 | 18 | — |
+| B3 | pytest-dev__pytest | 8 | 0 | 0 | 0 | 8 | — |
+| B3 | sphinx-doc__sphinx | 84 | 0 | 0 | 0 | 84 | — |
+| B3 | sympy__sympy | 123 | 0 | 0 | 0 | 123 | — |
+
 Pooled per benchmark:
 
 | Bench | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | Mean share % 1-proc → iso | Mean diff pts (min, max) |
@@ -33,3 +64,5 @@ Pooled per benchmark:
 Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 mwaskom__seaborn 16; B3 pallets__flask 8 (not a counted B3 project).
 
 Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sphinx-doc__sphinx; B1b sympy__sympy; B3 pydata__xarray; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sphinx-doc__sphinx; B3 sympy__sympy.
+
+B1 dask chunk 3 (12 pairs): **did not run in isolation (memory)**; oom-killed in each of 2 runs, peak 24.24 GiB; NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask-c3.json).
