@@ -743,3 +743,32 @@ cj-nriso-b1b-sphinx-doc__sphinx-c0 cj-nriso-b3-mwaskom__seaborn-c0 cj-nriso-b3-p
   Finished of the nine: 7 (seaborn 0-2, pylint 0-2, xarray 0-1 pinned; xarray 0, 1 earlier rows superseded).
 - PC: 10 rows, all ok (sympy r0 breaking); 6 runs; MemAvailable 15 GiB, C: 21 GB; no timing block; loops present.
 - Correction (15:25Z): finished candidates of the nine at 15:20Z were 8 (seaborn 0-2, pylint 0-2, xarray 0-1), not 7.
+
+## 15:55Z — check; first slowdown and projection (user item 4, 13:55Z)
+
+Rows counted (eligible, not superseded): PC 13 (sympy 4, dask 6, sqlalchemy 3); cloud 13 (seaborn 5, pylint 4, xarray 3,
+datasette 1). Base suite (median) against B1's PC median for the same project; pair = wall time of one candidate.
+
+| machine | project | n | base s | B1 PC s | x | pair s | breaking |
+|---|---|---|---|---|---|---|---|
+| PC | sympy | 4 | 1,206 | 1,141 | 1.06 | 3,657 | 1 |
+| PC | dask | 6 | 1,026 | 970 | 1.06 | 3,072 | 1 |
+| PC | sqlalchemy | 3 | 1,592 | 1,256 | 1.27 | 4,946 | 0 |
+| cloud | seaborn | 5 | 511 | 284 | 1.80 | 2,013 | 3 |
+| cloud | pylint | 4 | 323 | 147 | 2.20 | 951 | 0 |
+| cloud | xarray | 3 | 1,544 | 543 | 2.84 | 4,766 | 1 |
+| cloud | datasette | 1 | 1,726 | 119 | 14.5 | 5,390 | 0 |
+
+- Cloud, at its 8-core budget: 1.8-2.8x the PC (median 2.2x) except datasette, 14.5x: its test time is spread over
+  many tests at ~15 s each (test_permissions, test_html, test_table_*), not one hang; name lookups on the cloud are
+  fast (0.05 s); cause not found yet. loguru, pvlib, pygments, sqlglot, sphinx: no row yet (estimated at 2.2x).
+- Projection (candidates per project are not known until the walks stop: 50 at least, 200 at most; 15 breaking stops
+  the extension):
+  PC (6 at once, from 13:00Z): 50 each 27 h (12-22 ~16:00Z); 100 each 54 h (12-23 ~19:00Z); 200 each 108 h (12-26
+  ~01:00Z). At the breaking rates so far (sympy 1/4 -> ~60, dask 1/6 -> ~90, sqlalchemy 0/3 -> 200): ~69 h, 12-24 ~10:00Z.
+  Cloud (8 cores, from 13:50Z): 50 each 27 h (12-22 ~17:00Z); 100 each 54 h; 200 each 108 h (12-26 ~02:00Z); with
+  datasette at 2.2x instead: 19 / 38 / 77 h. pylint one at a time: 200 x 951 s = 53 h, inside these.
+- Step-3 estimate for the tool runs: not made yet (needs each project's candidate count; follows the first frozen list).
+- Asked the user about datasette (stay on the cloud at 14.5x, or move to the PC).
+- Checks: cloud ssh ok, CPU ~70%, MemAvailable 117 GiB, disk 260 GB, failed only the known b1 sympy NameRTS c1,
+  NameRTS held, b3 sympy replay running; PC 6 runs, MemAvailable 15 GiB, C: 21 GB, no timing block, loops present.
