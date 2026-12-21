@@ -8,7 +8,7 @@ C=/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/app.slice
 log() { echo "$(date -u +%FT%TZ) memguard: $*" >> $L; }
 exec 9>/tmp/memguard.lock; flock -n 9 || exit 0
 log start
-declare -A since
+declare -A since; dl=
 while true; do
   m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   if [ $m -lt 15 ]; then
@@ -38,6 +38,25 @@ while true; do
   if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -ge 16 ]; then
     systemctl --user thaw $small.service; unset since[$small]; log "all NameRTS jobs frozen, MemAvailable ${m} GiB: $small (${sm} GiB) thawed alone"
   fi
+  # (user, 2026-12-21) deadlock: every NameRTS job frozen and none can be thawed (under 16 GiB free) for 10 minutes:
+  # the youngest frozen job is stopped and requeued (~/cloud-queue/requeue/KEY: cloud/nriso_cloud.sh runs it again; its
+  # unfinished pair reruns), instead of leaving all of them frozen
+  if [ $nrun = 0 ] && [ -n "$small" ] && [ $m -lt 16 ]; then
+    [ -n "$dl" ] || dl=$(date +%s)
+    if [ $(( $(date +%s) - dl )) -ge 600 ]; then
+      young=; yt=0
+      for d in $C/cj-nriso-*.service; do [ -d $d ] || continue; u=$(basename $d .service)
+        [ "$(systemctl --user show -p FreezerState --value $u.service)" = frozen ] || continue
+        t=$(systemctl --user show -p ActiveEnterTimestampMonotonic --value $u.service); [ "$t" -gt $yt ] && { yt=$t; young=$u; }
+      done
+      if [ -n "$young" ]; then
+        mkdir -p /home/thnam/cloud-queue/requeue; touch /home/thnam/cloud-queue/requeue/${young#cj-}
+        systemctl --user thaw $young.service; systemctl --user stop $young.service; unset since[$young]
+        log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB for 10 min: $young (youngest) stopped and requeued"
+      fi
+      dl=
+    fi
+  else dl=; fi
   for u in "${!since[@]}"; do [ $(( $(date +%s) - since[$u] )) -gt 7200 ] && { log "STUCK: $u frozen over 2 h"; since[$u]=$(date +%s); }; done
   sleep 20
 done
