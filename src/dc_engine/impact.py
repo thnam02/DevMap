@@ -1009,6 +1009,21 @@ def _measured_from(base: str):
         _BASE = prev
 
 
+def warm_base(root: str, covmap: dict, python: str | None = None) -> dict | None:
+    """(perf/warm-base) Take, at recording time, the base snapshot the first selection after this recording reads: the
+    same call as _import_state_effect makes (same root, files, interpreter, cache path and base revision, hence the same
+    cache key, _snapshot_fixes included). The snapshot code itself is not changed; None when it could not be taken (the
+    selection then takes it as before)."""
+    from . import importstate
+    python = python or sys.executable
+    base, _ = map_base(root, covmap)
+    if base is None:
+        return None
+    with _measured_from(base):
+        return importstate.base_snapshot(root, _snapshot_files(covmap), python,
+                                         os.path.join(root, STATE_DIR, "importstate_base.json"), rev=_BASE)
+
+
 def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
     """Test node ids to run for the change since the map's commit, or None for the full suite (see _selection)."""
     base, why = map_base(root, covmap)
