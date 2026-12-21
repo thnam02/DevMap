@@ -276,3 +276,10 @@ results/MORNING_REPORT_1221.md.
 - 03:20Z Design audit (PLAN.md 9f d06d4cff, design_audit.py 066ac600): cloud smoke B1b pytest 7/7 reproduced (kept as
   results/cloud/design_audit/smoke1-*); 14 cloud units started (cloud/da_cloud.sh, kind audit, beside NameRTS); PC units
   in tmux dapc (lanes/da_pc.sh, side slice between timing blocks), datasette first.
+- 03:30Z Check. Cloud: ssh ok; 6 NameRTS units running (b1 xarray c0/c1, b1b sphinx, b3 seaborn/xarray/sphinx; dask
+  NameRTS waits for a slot); 14 design-audit units queued in slot.sh (load 22.8 on 16 CPUs, so none started; no
+  change); 2 failed units are the sympy NameRTS units stopped 12-20 (known, .stopped markers); memory 37 GiB available,
+  disk 275 GB free. PC: C: 30 GB free; design audit b1 datasette 21/52 (side slice); no timing block running; loops
+  and monitors up. Found: Track E's v2.6.0+order rows (rerun-v2.6.0-orderinfile) were never committed, for any
+  project. Each was checked against its v2.6.0 file (same row ids, 20 of 20) and committed, one file per commit, as
+  written; pushed (GitHub warns that the B3 file is 72.5 MB; the limit is 100 MB).
