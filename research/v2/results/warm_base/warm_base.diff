@@ -1,0 +1,292 @@
+diff --git a/src/dc_engine/impact.py b/src/dc_engine/impact.py
+index c2d83646..9f881218 100644
+--- a/src/dc_engine/impact.py
++++ b/src/dc_engine/impact.py
+@@ -1009,6 +1009,21 @@ def _measured_from(base: str):
+         _BASE = prev
+ 
+ 
++def warm_base(root: str, covmap: dict, python: str | None = None) -> dict | None:
++    """(perf/warm-base) Take, at recording time, the base snapshot the first selection after this recording reads: the
++    same call as _import_state_effect makes (same root, files, interpreter, cache path and base revision, hence the same
++    cache key, _snapshot_fixes included). The snapshot code itself is not changed; None when it could not be taken (the
++    selection then takes it as before)."""
++    from . import importstate
++    python = python or sys.executable
++    base, _ = map_base(root, covmap)
++    if base is None:
++        return None
++    with _measured_from(base):
++        return importstate.base_snapshot(root, _snapshot_files(covmap), python,
++                                         os.path.join(root, STATE_DIR, "importstate_base.json"), rev=_BASE)
++
++
+ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
+     """Test node ids to run for the change since the map's commit, or None for the full suite (see _selection)."""
+     base, why = map_base(root, covmap)
+diff --git a/src/dc_engine/incremental.py b/src/dc_engine/incremental.py
+index ffa56734..2d4c9de3 100644
+--- a/src/dc_engine/incremental.py
++++ b/src/dc_engine/incremental.py
+@@ -223,7 +223,7 @@ def update(covmap: dict, root: str, pkg: str, out: str, selected: list[str] | No
+         t1 = time.time()
+         with tempfile.TemporaryDirectory(prefix="dc-incr-") as tmp:
+             part = REC.record(root, pkg, os.path.join(tmp, "part.json"), python, sorted(set(redo) | set(per_file)),
+-                              workers, before_test, extra_args, env, nodes=per_file)
++                              workers, before_test, extra_args, env, nodes=per_file, warm_base=False)
+             # a requested test that left no record (pytest could not address it by id, or it is now skipped): its
+             # file is recorded whole instead, so nothing is lost
+             fallback = sorted(f for f, ns in per_file.items() if any(n not in part for n in ns))
+@@ -232,7 +232,7 @@ def update(covmap: dict, root: str, pkg: str, out: str, selected: list[str] | No
+                 parts[0] = {k: v for k, v in parts[0].items() if k.startswith("__") or _test_file(k) not in fallback}
+                 part = {k: v for k, v in part.items() if k.startswith("__") or _test_file(k) not in fallback}
+                 parts.append(REC.record(root, pkg, os.path.join(tmp, "fallback.json"), python, fallback, workers,
+-                                        before_test, extra_args, env))
++                                        before_test, extra_args, env, warm_base=False))
+             parts.insert(1, part)
+         rec_seconds = time.time() - t1
+     m = REC.merge(parts)
+diff --git a/src/dc_engine/record.py b/src/dc_engine/record.py
+index 34af5ef3..fab8c629 100644
+--- a/src/dc_engine/record.py
++++ b/src/dc_engine/record.py
+@@ -119,11 +119,31 @@ def _unrecorded(root: str, python: str, f: str, env: dict, spent: int) -> dict:
+             for nid in ids}
+ 
+ 
++def warm_base_on() -> bool:
++    """(perf/warm-base) The switch: on unless PROVISO_WARM_BASE is "0"."""
++    return os.environ.get("PROVISO_WARM_BASE", "1").strip() != "0"
++
++
++def _warm_base(root: str, m: dict, python: str, commit: str) -> None:
++    """(perf/warm-base) After a successful recording whose working tree is the recorded commit (no edits to tracked
++    files, HEAD not moved), take the base snapshot the first selection will need (impact.warm_base). A failure here
++    never fails the recording: the selection then takes the snapshot as before."""
++    try:
++        head = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
++        if not commit or head != commit:
++            return
++        from . import impact
++        impact.warm_base(root, m, python)
++    except Exception:  # noqa: BLE001
++        pass
++
++
+ def record(root: str, pkg: str, out: str, python: str | None = None, targets: list[str] | None = None,
+            workers: int | None = None, before_test: str = "", extra_args: list[str] | None = None,
+-           env: dict | None = None, nodes: dict[str, list[str]] | None = None) -> dict:
++           env: dict | None = None, nodes: dict[str, list[str]] | None = None, warm_base: bool = True) -> dict:
+     """(v2.4) nodes: {test file: [test ids]} records only those tests of that file (still one interpreter per file);
+-    files not in nodes are recorded whole."""
++    files not in nodes are recorded whole. (perf/warm-base) warm_base: take the first selection's base snapshot at the
++    end (see _warm_base; also off with PROVISO_WARM_BASE=0); incremental recording turns it off for its partial maps."""
+     python = python or sys.executable
+     base_commit = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+     base_dirty = bool(subprocess.run(["git", "-C", root, "status", "--porcelain", "--untracked-files=no"],
+@@ -234,6 +254,8 @@ def record(root: str, pkg: str, out: str, python: str | None = None, targets: li
+     # take them for new test files at every update
+     m["__collected__"] = files
+     json.dump(m, open(out, "w"))
++    if warm_base and warm_base_on() and not base_dirty:
++        _warm_base(root, m, python, base_commit)
+     return m
+ 
+ 
+diff --git a/tests/test_warm_base.py b/tests/test_warm_base.py
+new file mode 100755
+index 00000000..d3e61835
+--- /dev/null
++++ b/tests/test_warm_base.py
+@@ -0,0 +1,191 @@
++"""(perf/warm-base) The first selection's base snapshot is taken at the end of recording.
++
++a) after a recording the cache file exists and its key ("head") is the key the first selection computes, and that
++   selection reads it: it takes no base snapshot of its own;
++b) with the switch off (PROVISO_WARM_BASE=0) recording and selection behave as v2.6.0's (the tag's code, run beside):
++   no snapshot cache is written, the same files are left, the map is the same (times aside) and so is the selection;
++c) a snapshot that fails at recording time does not fail the recording, and the selection takes it as before."""
++from __future__ import annotations
++
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.dirname(HERE)
++sys.path.insert(0, os.path.join(ROOT, "src"))
++
++from dc_engine import impact as I  # noqa: E402
++from dc_engine import importstate as S  # noqa: E402
++from dc_engine import record as REC  # noqa: E402
++
++FILES = {
++    "pkg/__init__.py": "",
++    "pkg/a.py": "def f(x):\n    return x + 1\n",
++    "pkg/limits.py": "LIMIT = 3\n\n\ndef limit():\n    return LIMIT\n",
++    "tests/test_a.py": "from pkg.a import f\n\n\ndef test_f():\n    assert f(1) == 2\n",
++    "tests/test_limits.py": "from pkg.limits import limit\n\n\ndef test_limit():\n    assert limit() == 3\n",
++}
++CACHE = os.path.join(I.STATE_DIR, "importstate_base.json")
++TAG = "proviso-v2.6.0"
++
++
++def git(root, *args):
++    return subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "-C", root, *args], capture_output=True,
++                          text=True, check=True).stdout
++
++
++def make_repo():
++    root = tempfile.mkdtemp(prefix="dc-warm-")
++    for p, s in FILES.items():
++        os.makedirs(os.path.join(root, os.path.dirname(p)), exist_ok=True)
++        open(os.path.join(root, p), "w").write(s)
++    open(os.path.join(root, ".gitignore"), "w").write(".map*.json\n.dc-engine/\n")
++    git(root, "init", "-q")
++    git(root, "add", "-A")
++    git(root, "commit", "-qm", "base")
++    return root
++
++
++def change(root):
++    # a module-level edit: the selection compares import-time state, so it needs the base snapshot
++    open(os.path.join(root, "pkg/limits.py"), "w").write("LIMIT = 4\n\n\ndef limit():\n    return LIMIT\n")
++
++
++class Spy:
++    """Records the selection's base_snapshot call (its cache key) and every snapshot taken outside the working tree
++    (the base samples run in exported copies; the working tree's own snapshot runs in root)."""
++
++    def __init__(self, root):
++        self.root, self.keys, self.base_samples = os.path.realpath(root), [], 0
++        self._base, self._snap = S.base_snapshot, S.snapshot
++
++    def base_snapshot(self, root, files, python, cache_path, rev="HEAD"):
++        tops = sorted({f.split("/", 1)[0] for f in files})
++        self.keys.append(S.cache_key(root, tops, python, files, rev) + S._snapshot_fixes())
++        return self._base(root, files, python, cache_path, rev)
++
++    def snapshot(self, root, *a, **k):
++        if os.path.realpath(root) != self.root:
++            self.base_samples += 1
++        return self._snap(root, *a, **k)
++
++    def __enter__(self):
++        self._p = [mock.patch.object(S, "base_snapshot", self.base_snapshot), mock.patch.object(S, "snapshot", self.snapshot)]
++        for p in self._p:
++            p.start()
++        return self
++
++    def __exit__(self, *a):
++        for p in self._p:
++            p.stop()
++
++
++def strip_times(x):
++    """Times differ between any two recordings, and so does the commit id of two fixture repositories."""
++    if isinstance(x, dict):
++        return {k: strip_times(v) for k, v in x.items() if k not in ("time", "seconds", "commit")}
++    if isinstance(x, list):
++        return [strip_times(v) for v in x]
++    return x
++
++
++class WarmBase(unittest.TestCase):
++    def setUp(self):
++        self.root = make_repo()
++        self.addCleanup(shutil.rmtree, self.root, True)
++        self.env = mock.patch.dict(os.environ, {"PROVISO_WARM_BASE": "1"})
++        self.env.start()
++        self.addCleanup(self.env.stop)
++
++    def record(self):
++        return REC.record(self.root, "pkg", os.path.join(self.root, ".map.json"), sys.executable, workers=1)
++
++    def test_cache_written_with_the_first_selections_key_and_read_by_it(self):
++        m = self.record()
++        cache = os.path.join(self.root, CACHE)
++        self.assertTrue(os.path.exists(cache))
++        head = json.load(open(cache))["head"]
++        change(self.root)
++        with Spy(self.root) as spy:
++            sel, why = I.selection(self.root, m, sys.executable)
++        self.assertEqual(spy.keys, [head])          # the first selection's key is the cached one
++        self.assertEqual(spy.base_samples, 0)       # and it took no base snapshot of its own
++        self.assertIn("tests/test_limits.py::test_limit", sel or [])
++
++    def test_failed_snapshot_at_record_time_leaves_recording_and_selection_as_before(self):
++        for fail in (mock.patch.object(S, "base_snapshot", side_effect=RuntimeError("boom")),
++                     mock.patch.object(S, "snapshot", return_value=None)):
++            shutil.rmtree(os.path.join(self.root, I.STATE_DIR), ignore_errors=True)
++            git(self.root, "checkout", "-q", "--", ".")
++            with fail:
++                m = self.record()
++            self.assertIn("tests/test_limits.py::test_limit", m)          # the recording succeeded
++            self.assertFalse(os.path.exists(os.path.join(self.root, CACHE)))
++            change(self.root)
++            with Spy(self.root) as spy:
++                sel, _ = I.selection(self.root, m, sys.executable)
++            self.assertGreater(spy.base_samples, 0)                        # selection took the snapshot itself
++            self.assertIn("tests/test_limits.py::test_limit", sel or [])
++            self.assertTrue(os.path.exists(os.path.join(self.root, CACHE)))
++
++    def test_dirty_tree_is_not_warmed(self):
++        open(os.path.join(self.root, "pkg/a.py"), "a").write("\n# edit\n")
++        self.record()
++        self.assertFalse(os.path.exists(os.path.join(self.root, CACHE)))
++
++
++SCRIPT = r'''
++import json, os, sys
++sys.path.insert(0, sys.argv[1])
++from dc_engine import impact as I, record as REC
++root = sys.argv[2]
++m = REC.record(root, "pkg", os.path.join(root, ".map.json"), sys.executable, workers=1)
++left = sorted(os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) if "/.git" not in d + "/"
++              for f in fs if not os.path.join(d, f).startswith(os.path.join(root, ".git") + os.sep))
++open(os.path.join(root, "pkg/limits.py"), "w").write("LIMIT = 4\n\n\ndef limit():\n    return LIMIT\n")
++sel, why = I.selection(root, m, sys.executable)
++print(json.dumps({"map": m, "left": left, "sel": sel, "why": why}))
++'''
++
++
++class SwitchOffIsV260(unittest.TestCase):
++    """With PROVISO_WARM_BASE=0 the branch's code records and selects as the tag's code does."""
++
++    def run_with(self, src, env):
++        root = make_repo()
++        self.addCleanup(shutil.rmtree, root, True)
++        out = subprocess.run([sys.executable, "-c", SCRIPT, src, root], capture_output=True, text=True,
++                             env={**os.environ, **env}, check=True).stdout
++        return json.loads(out.strip().splitlines()[-1])
++
++    def test_switch_off_matches_the_tag(self):
++        if subprocess.run(["git", "-C", ROOT, "rev-parse", "-q", "--verify", TAG], capture_output=True).returncode:
++            self.skipTest(f"{TAG} not in this repository")
++        tag_src = tempfile.mkdtemp(prefix="dc-tag-")
++        self.addCleanup(shutil.rmtree, tag_src, True)
++        arch = subprocess.run(["git", "-C", ROOT, "archive", TAG, "src"], capture_output=True, check=True).stdout
++        subprocess.run(["tar", "-x", "-C", tag_src], input=arch, check=True)
++        old = self.run_with(os.path.join(tag_src, "src"), {})
++        new = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "0"})
++        self.assertEqual(new["left"], old["left"])
++        self.assertNotIn(CACHE, new["left"])        # nothing cached at recording time, as with v2.6.0
++        self.assertEqual(strip_times(new["map"]), strip_times(old["map"]))
++        self.assertEqual(new["sel"], old["sel"])
++        self.assertEqual(strip_times(new["why"]), strip_times(old["why"]))
++
++    def test_switch_on_differs_only_by_the_cache_file(self):
++        on = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "1"})
++        off = self.run_with(os.path.join(ROOT, "src"), {"PROVISO_WARM_BASE": "0"})
++        self.assertEqual(sorted(set(on["left"]) - set(off["left"])), [CACHE])
++        self.assertEqual(strip_times(on["map"]), strip_times(off["map"]))
++        self.assertEqual(on["sel"], off["sel"])
++
++
++if __name__ == "__main__":
++    unittest.main()
