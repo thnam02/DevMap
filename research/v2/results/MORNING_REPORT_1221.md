@@ -128,3 +128,6 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 07:45Z: cost audit complete for Part B, 9f-1, 9f-3: no candidate passes. B1 dask NameRTS chunk 3 OOM-killed twice: failed, kept aside. ORDERING (all) running.
 - 08:15Z: cloud NameRTS memory-bound (all 8 units frozen, 111 GiB held); dask chunk 1 stopped by the deadlock rule and requeued; ordering (all) still running.
 - 08:45Z: ORDERING.md done and sent (primary: B1b and B3 significant after Holm, B1 and held-out not). Cloud memory recovered; NameRTS running.
+- 11:25Z: B1c (confirmation set) declared (B1C_PREREG.md, pushed before any run); its plain runs started on the cloud
+  11:20Z (10 units, waiting for NameRTS's memory to be released). Warm-base: PC replays done (1,168 rows, all
+  identical); cloud replays running. C: 22 GB free; the PC's heavy writer (the replay lane) moved to the cloud.
