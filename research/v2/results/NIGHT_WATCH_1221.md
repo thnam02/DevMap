@@ -1275,3 +1275,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   shell kept, restarted at 33); none since.
 - PC: dask 1, sympy 3 runs; 0 failed; C: 18 GB free.
 - Projection (breaking rates so far): cloud 22 Dec 10:40Z, PC 22 Dec 16:25Z.
+
+## 08:46Z — cloud walks complete; 7 runs past the stop point stopped; xarray and sqlalchemy frozen
+
+- xarray: 15 breaking pairs reached at rank 80; sqlalchemy at rank 63. Every cloud walk is complete.
+- Stopped 08:5xZ under the standing permission, marker first (~/cloud-queue/stopped-pastend.txt), each still active
+  when stopped: sqlalchemy r64-r68, xarray r84, r85: runs past their walk's stop point, whose rows are listed as
+  run past the stop point and not in the set whatever they show. Rows kept with status "stopped", partial, their
+  outputs listed. The scheduler starts nothing more (walks done).
+- Frozen and pushed: xarray, sqlalchemy (cloud rows checked against the PC's copy first). 10 of 12 lists frozen; dask
+  and sympy walking on the PC.
+- The cloud now runs only NameRTS (B1 dask, B1 xarray, B1b sympy, B1b sphinx), on the CPUs B1c no longer holds.
+- PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
