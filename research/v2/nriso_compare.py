@@ -12,7 +12,10 @@ Measures per bench and project: breaking scenarios; complete (no failing test mi
 failing test missed); test-time share (mean, median; paired difference isolated minus single-process).
 B1 sympy: did not run in isolation (memory); its NameRTS result is the stored single-process rows, labelled so.
 B1 dask chunk 3 (12 of 50 pairs): the same, after two oom-kills (results/cloud/nriso_memory/b1-dask-c3.json; user
-2026-12-21 ~07:55Z). Every table shows per project how many pairs are isolated and how many single-process.
+2026-12-21 ~07:55Z). (user, 2026-12-22) a job the memory guard stopped three times (B1b sympy, 4 stops) is left out:
+"isolation not run (cost)", a record with "pair_ids": "all" in results/cloud/nriso_memory/ (written by
+cloud/memguard.sh); its pairs without an isolated result take the stored single-process rows, labelled so. Every table
+shows per project how many pairs are isolated and how many single-process.
 Output: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md and .json.
 """
 import glob
@@ -206,7 +209,8 @@ def main():
           "otherwise.", "",
           "Isolated counts every pair with an isolated result; in brackets, those whose stored single-process run did not "
           "run (so they are not in the comparison above).", "",
-          "| Bench | Project | Counted pairs | Isolated | Single-process: memory | Single-process: isolated run failed | "
+          "| Bench | Project | Counted pairs | Isolated | Single-process: not run in isolation (memory, cost) | "
+          "Single-process: isolated run failed | "
           "Single-process: not yet run | Note |",
           "|---|---|---|---|---|---|---|---|"]
     for (b, p), ids in sorted(CASES.items()):
@@ -217,8 +221,11 @@ def main():
             m_ids, note = set(ids), "did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine"
         else:
             recs = [d for (rb, rp), v in mem.items() if rb == b and same_project(rp, p) for d in v]
-            m_ids = pick({i for d in recs for i in d["pair_ids"]})
-            note = "; ".join(f"chunk {d['chunk']}: did not run in isolation (memory), peak {d['peak_gib_seen']} GiB "
+            # a job left out whole ("pair_ids": "all"): its pairs with no isolated result; others by their ids
+            m_ids = (set(ids) - got if any(d["pair_ids"] == "all" for d in recs) else set()) | \
+                pick({i for d in recs if d["pair_ids"] != "all" for i in d["pair_ids"]})
+            note = "; ".join(f"{d['status']}: {d['why']}" if d["pair_ids"] == "all" else
+                             f"chunk {d['chunk']}: did not run in isolation (memory), peak {d['peak_gib_seen']} GiB "
                              f"in {len(d['runs'])} runs" for d in recs)
         got -= m_ids
         e_ids = pick(set().union(*[v for (rb, rp), v in err_ids.items() if rb == b and same_project(rp, p)] or [set()]))
@@ -253,6 +260,13 @@ def main():
         f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else "") for b, p in miss) + "."]
     for (b, p), v in sorted(mem.items()):
         for d in v:
+            if d["pair_ids"] == "all":
+                c = next((x for k, x in cov.items() if k.split()[0] == b and same_project(k.split()[1], p)), {})
+                L += ["", f"{b} {p} ({c.get('single_memory', '?')} pairs without an isolated result): **{d['status']}**: "
+                      f"{d['why']}; peak {d['peak_gib_seen']} GiB" + ("" if "stopped by the memory guard" in d["why"] else
+                      f", stopped by the memory guard {d['stops']} times") + ". "
+                      f"NameRTS's result for these pairs is the stored single-process rows, labelled as such ({d['file']})."]
+                continue
             L += ["", f"{b} {p} chunk {d['chunk']} ({len(d['pair_ids'])} pairs): **did not run in isolation (memory)**; "
                   f"oom-killed in each of {len(d['runs'])} runs, peak {d['peak_gib_seen']} GiB; NameRTS's result for "
                   f"these pairs is the stored single-process rows, labelled as such ({d['file']})."]
