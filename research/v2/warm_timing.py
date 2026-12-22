@@ -1,5 +1,6 @@
-"""warm_timing.py (user, 2026-12-21): ValueRTS's recording and first-selection times with the tagged tool
-(proviso-v2.6.1: base snapshot warmed at the end of recording), one quiet block on the PC, all 18 projects, Track F's
+"""warm_timing.py (user, 2026-12-21; 2026-12-22: with proviso-v2.6.2, which warms the base snapshot, the import-only pass
+and the two per-base analyses at the end of recording): ValueRTS's recording and first-selection times with the tagged
+tool, one quiet block on the PC, all 18 projects, Track F's
 block rules (trackf.settle: 5 quiet minutes first; trackf.Watch: discarded if another unit ran) and settings
 (trackf.setup: interpreter, datasette's tmpfs; 4 recording processes; held-out in their network namespace).
 
@@ -9,6 +10,9 @@ not read it, warming could not show. Per pair, each step in a fresh process:
   record     one recording at the pair's parent, warming on; the warming (impact.warm_base) is timed inside it, so
              record_s = with warming, warm_s = the added seconds, record_s - warm_s = without warming (warming runs
              after the map is written and changes nothing before it). Both clocks.
+  record_off (user, 2026-12-22: "recording seconds with and without warming") one more recording at the parent before
+             it, in its own fresh process, with PROVISO_WARM_BASE=0: recording without warming measured, not derived.
+             Its .dc-engine is removed before the warmed recording.
   selection  the pair's change (scenario S) applied, then 3 x 2 selections, alternating:
              warm  .dc-engine as the recording left it (the first selection a user makes);
              cold  .dc-engine removed first (Track F's definition: the selection takes the base snapshot itself).
@@ -42,9 +46,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import trackf as T  # noqa: E402
 
-TAG = "proviso-v2.6.1"
-WT = os.path.expanduser("~/devmap-v261")   # the worktree at the tag (checked)
-OUT = os.path.join(HERE, "results", "warm_base")
+TAG = "proviso-v2.6.2"     # (user, 2026-12-22) the final tool
+WT = os.path.expanduser("~/devmap-v262")   # the worktree at the tag (checked)
+OUT = os.path.join(HERE, "results", "warm_base2")
 WORKD = os.path.join(T.W, "warm_timing")
 B1 = "pvlib loguru datasette pygments sqlglot seaborn sphinx pylint xarray dask sqlalchemy sympy".split()
 HO = "networkx boto3 fsspec packaging s3transfer urllib3".split()
@@ -76,7 +80,7 @@ def step(kind, job):
     out = {"python": py, "tmpdir": os.environ.get("TMPDIR"), "warm_base_env": os.environ.get("PROVISO_WARM_BASE")}
     import resource
     out["nofile"] = list(resource.getrlimit(resource.RLIMIT_NOFILE))
-    if kind == "record":
+    if kind in ("record", "record_off"):
         b1m.use_targets(tree)
         import recwatch as RW
         RW.begin = lambda o, attempt: f"warmtiming-{os.getpid()}"
@@ -113,7 +117,7 @@ def step(kind, job):
     json.dump(out, open(j["result"], "w"))
 
 
-def child(kind, doc, d):
+def child(kind, doc, d, extra=None):
     doc = {**doc, "result": os.path.join(d, "result.json")}
     job = os.path.join(d, "job.json")
     json.dump(doc, open(job, "w"))
@@ -121,6 +125,7 @@ def child(kind, doc, d):
         os.remove(doc["result"])
     _, _, py = T.setup(doc["bench"], doc["project"])
     e = {k: v for k, v in os.environ.items() if k not in ("PROVISO_FIX", "PROVISO_WARM_BASE", "PROVISO_OFF", "PROVISO_MODE")}
+    e.update(extra or {})
     r = subprocess.run(T.netns_prefix(doc["bench"], doc["project"]) + [py, os.path.abspath(__file__), "step", kind, job],
                        cwd=HERE, env=e, capture_output=True, text=True)
     got = T.jl(doc["result"]) or {}
@@ -141,7 +146,14 @@ def project(bench, name, rid, row, bid, outdir):
     os.makedirs(d)
     doc = {"bench": bench, "project": name, "tree": tree, "parent": row["parent"], "map": os.path.join(d, "covmap.json")}
     rec = {"block": bid, "at": T.now(), "bench": bench, "project": name, "id": rid, "tag": TAG,
-           "commit": T.git(WT, "rev-parse", "HEAD"), "record": child("record", doc, d), "selections": []}
+           "commit": T.git(WT, "rev-parse", "HEAD"), "selections": []}
+    off_map = os.path.join(d, "covmap_off.json")    # a map of its own: the warmed recording must not reuse it
+    rec["record_off"] = child("record_off", {**doc, "map": off_map}, d, {"PROVISO_WARM_BASE": "0"})
+    rec["record_off"]["cache_written"] = os.path.exists(os.path.join(state, "importstate_base.json"))   # must be False
+    shutil.rmtree(state, ignore_errors=True)
+    if os.path.exists(off_map):
+        os.remove(off_map)
+    rec["record"] = child("record", doc, d)
     base = os.path.join(state, "importstate_base.json")
     rec["cache_written"] = os.path.exists(base)
     kept = os.path.join(d, "dc-engine-after-recording")
@@ -235,7 +247,8 @@ def report():
     kept = {b["block"] for b in rd("timing_blocks.jsonl") if b.get("end")} - bad
     rows = {}
     for r in rd("timing.jsonl"):
-        if r["block"] in kept and r["record"]["rc"] == 0 and all(s["rc"] == 0 for s in r["selections"]):
+        if r["block"] in kept and r["record"]["rc"] == 0 and r.get("record_off", {}).get("rc") == 0 and \
+                all(s["rc"] == 0 for s in r["selections"]):
             rows[r["project"]] = r
     old, st, pk = {}, stored(), pick()
     for r in T.lines("recordings.jsonl"):
@@ -248,7 +261,7 @@ def report():
     for p in B1 + HO:
         k = ("heldout" if p in HO else "b1", p)
         if p not in rows:
-            for t, w in ((A, 9), (B_, 6), (C, 5)):
+            for t, w in ((A, 9), (B_, 6), (C, 8)):
                 t.append(f"| {p} | missing |" + " |" * (w - 2))
             continue
         r, v = rows[p], st[k][rows[p]["id"]]
@@ -265,7 +278,8 @@ def report():
                   f"{c:.2f}: {'matches' if m[2] else 'does not match'} | {s2:.2f}: {'matches' if m[3] else 'does not match'} |")
         a, ws = r["record"]["record_s"], r["record"]["warm_s"]
         tot = [tot[0] + a - ws, tot[1] + ws]
-        C.append(f"| {p} | {a - ws:.1f} | {ws:.1f} | {a:.1f} | {100 * ws / (a - ws):.1f} | " +
+        off = r["record_off"]["record_s"]
+        C.append(f"| {p} | {off:.1f} | {a - ws:.1f} | {ws:.1f} | {a:.1f} | {a - off:+.1f} | {100 * ws / (a - ws):.1f} | " +
                  (f"{old.get(p, 0):.1f} |" if pk[k][1] else "other pair |"))
     L = [f"# Recording and first selection with `{TAG}` (warm_timing.py)", "",
          f"Quiet block on the PC ({', '.join(sorted({r['block'] for r in rows.values()}))}), Track F's rules, 4 recording processes; {len(rows)} of 18 "
@@ -274,16 +288,19 @@ def report():
          f"## 1. Does the first selection with the warmed base match Track F's stored figure? {n[0]} of {len(rows)} projects", "",
          "| project | pair | Track F, base already analysed | first selection, warmed base | first selection, no warming | warmed against stored | "
          "difference, s | selections equal | read the cached base |", "|---|---|---|---|---|---|---|---|---|", *A, "",
-         f"## 2. Controls: warmed against stored + the two steps warming does not do {n[1]}, no warming against Track F's whole call {n[2]}, "
+         f"## 2. Controls: warmed against stored + the two steps v2.6.1 did not warm {n[1]}, no warming against Track F's whole call {n[2]}, "
          f"second selection against stored {n[3]} (of {len(rows)})", "",
-         "Warming takes the base snapshot. A first selection still runs the import-only pass over the base and the per-base analyses; Track F's "
-         "per-change figure leaves them out, its stored parts hold them.", "",
+         "Designed for v2.6.1, which warmed the base snapshot only. v2.6.2 also warms the import-only pass and the per-base analyses, so its "
+         "expectation is section 1 (stored per-change figure); the first column is kept as designed, for reference.", "",
          "| project | stored + import-only pass + base analyses | warmed | Track F, whole call | no warming | second selection, against stored per-change |",
          "|---|---|---|---|---|---|", *B_, "",
-         "## 3. Recording", "", "The added time is measured inside the same recording (warming runs after the map is written).", "",
-         "| project | without warming | added by warming | with warming | added, % | Track F recording (v2.5.1) |", "|---|---|---|---|---|---|", *C]
+         "## 3. Recording", "", "Without warming: a recording of its own with PROVISO_WARM_BASE=0, measured. Derived: the warmed recording less the "
+         "warming timed inside it (warming runs after the map is written).", "",
+         "| project | without warming, measured | without warming, derived | added by warming | with warming | with less measured without | added, % | Track F recording (v2.5.1) |",
+         "|---|---|---|---|---|---|---|---|", *C]
     if rows:
-        L.append(f"| sum | {tot[0]:.1f} | {tot[1]:.1f} | {sum(tot):.1f} | {100 * tot[1] / tot[0]:.1f} | |")
+        offs = sum(r["record_off"]["record_s"] for r in rows.values())
+        L.append(f"| sum | {offs:.1f} | {tot[0]:.1f} | {tot[1]:.1f} | {sum(tot):.1f} | {sum(tot) - offs:+.1f} | {100 * tot[1] / tot[0]:.1f} | |")
     p = os.path.join(OUT, "TIMING.md")
     open(p + ".new", "w").write("\n".join(L) + "\n")
     os.replace(p + ".new", p)
