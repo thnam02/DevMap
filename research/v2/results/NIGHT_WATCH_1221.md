@@ -1363,3 +1363,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   stalls. B1 dask, B1 xarray, B3 xarray start from zero (tested on a copy of the log). A job left out keeps its pairs
   finished in isolation; only unfinished pairs take single-process rows (nriso_compare.py already did so).
 - memguard.sh deployed and restarted. The isolated / single-process table goes with the B1c pair-list report.
+
+## 11:48Z — night watch; B1 dask NameRTS oom-kills were a harness cap
+
+- B3 sphinx NameRTS finished 11:32Z, exit 0: 84 of 84 counted pairs isolated (pulled, sha256 equal). Table regenerated.
+- B1 dask c0 oom-killed 11:14:40Z at 24.26 GiB (kernel: CONSTRAINT_MEMCG, limit 25,441,032 kB on the unit). Every B1
+  dask chunk died at that line: c1 07:13Z 23.74, c2 07:25Z 24.26 (machine ~100 GiB free then), c3 twice on 12-21 at
+  24.2. Cause (harness): ~/cloud-queue/unit_props/dask (the PC's CPU quota, CPUs 0-11, the PC's memory as MemoryMax,
+  MALLOC_ARENA_MAX; set 12-20/21 for dask's check) is applied by cloud/cjob.sh to every job whose key names the project,
+  the NameRTS isolation chunks too. Not memguard stops (three-stop count unaffected).
+- Fixed: cloud/cjob.sh (own commit, deployed, md5 4006915e): nriso-* jobs drop the file's MemoryMax, keep the rest.
+  B1 dask chunks 0, 1, 2 started again 11:46:53Z (NRISO_PAR=2; they wait in slot.sh for memory room). Chunk 3 left as
+  the user decided on 12-21 ("did not run in isolation (memory)") -- that decision rested on these oom-kills; for the
+  user.
+- Cloud now: B1 xarray c1, c3, B3 sympy (63 GiB, growing); 27-34 GiB available; 244 GB of disk; 0 failed units.
+- PC: dask 4, sympy 1 runs; 0 failed; C: 17 GB free.
