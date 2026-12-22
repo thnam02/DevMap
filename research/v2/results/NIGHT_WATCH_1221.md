@@ -1692,3 +1692,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   predate df06f529 and hold no settings); no row written; runner stopped 20:59:34Z. Fix cc73a117: for such rows the
   row's machine stands in for the CPU check and the row records "plain_cpu_model: not recorded". Restarted 21:00:06Z:
   sympy r0, r1 and dask r0 running.
+
+## 21:16Z — night-watch check
+
+- Cloud: no failed unit, no step-4 FAULT, no error row. Step 4 complete for 8 projects (pylint now too);
+  sqlalchemy 28/56, xarray 26/56; 118.2 h. Memory 86 GiB available, disk 192 GB. Later rounds still off.
+- Idle CPUs: only the 8 long places were in use (LONG_MAX) with 16 of 32 logical CPUs idle, yet b1c.state said
+  "50 waiting", so slot.sh kept every NameRTS job out. Cause: b1ct_sched.py counted every queued pair as waiting
+  whenever the cap had room. Fix (cloud/b1ct_sched.py f3f6f206…): only pairs the place rule lets start now count.
+  Deployed with the b1c_more.py fix (3a3537f1…; inactive while the rounds file is empty); scheduler restarted 21:15Z
+  (adopted 8 runs): "0 waiting", three NameRTS jobs on the old benchmarks started at once.
+- PC: step 4 running (sympy r0, r1, dask r0, since 21:00Z); no row yet; no failed unit; C: 18 GB; MemAvailable 19 GiB.
+  Nothing unpushed. Monitor re-armed (now also the PC step-4 log).
