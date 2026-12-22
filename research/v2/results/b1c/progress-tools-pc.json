@@ -1,17 +1,16 @@
 {
- "at": "2026-12-22T22:14:05Z",
+ "at": "2026-12-22T22:21:24Z",
  "projects": {
   "sympy": {
    "step4": true,
    "pairs": 52,
-   "done_valuerts_testmon": 0,
+   "done_valuerts_testmon": 2,
    "error_rows": 0,
    "left_out": [],
    "running": [
-    0,
-    1
+    2
    ],
-   "hours": 0.0
+   "hours": 2.57
   },
   "dask": {
    "step4": true,
@@ -20,7 +19,8 @@
    "error_rows": 0,
    "left_out": [],
    "running": [
-    2
+    2,
+    3
    ],
    "hours": 1.17
   }
