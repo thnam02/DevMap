@@ -36,12 +36,21 @@ swap at its start, the units running at start and end, both clocks, the kernel a
 every 30 s while it runs, and a block in which any other job ran is marked discarded (its rows stay in the file,
 marked with the block, and are not counted; the block is run again whole).
 
+(user, 2026-12-22) final: one more quiet block after the B1c walks, so that the overhead table comes from the final
+tool: setting "v2.6.2" (ValueRTS from the worktree at proviso-v2.6.2, ~/devmap-v262, with v2.6.0's default set from
+release.json, as the round-2 replay), timed on every item of the projects, by the same rules as the other settings (one
+cold call in a new process, .dc-engine removed first, map load apart, parts timed inside, both clocks) and compared with
+the stored v2.6.0 selection (Track E's side file). Selections only: no recording, no testmon. The block rules are
+block's (5 quiet minutes first, discarded if another unit ran); the block's CPU set is recorded. Rows:
+results/trackf/rows_v262.jsonl, one per item; rows.jsonl is not touched.
+
 Outputs: results/trackf/rows.jsonl (one line per item), recordings.jsonl, blocks.jsonl; raw selections under
 <PROVISO_WORK>/trackf/sel/. Nothing else is written; no limit is changed.
 
   trackf.py plan [--write]       the items and recording pairs (counts only; --write: results/trackf/plan.json)
   trackf.py block P [P ...]      run whole projects (main slice, lanes/trackf_block.sh); refuses before the tag
   trackf.py status               items measured (in kept blocks) against the plan
+  trackf.py final P [P ...]      (user, 2026-12-22) the final tool's selection on every item of the projects: below
   trackf.py select SETTING JOB   internal: one selection in a fresh process (JOB: a json file the driver writes)
   trackf.py record VERSION JOB   internal: one recording in a fresh process
 """
@@ -100,6 +109,8 @@ TAG25, TAG26 = "proviso-v2.5.1", "proviso-v2.6.0"
 DEV = os.path.expanduser("~/proviso-dev")
 WT25 = os.environ.get("TRACKF_WT_V251") or os.path.expanduser("~/devmap-v251-6de5486")
 WT26 = os.environ.get("TRACKF_WT_V260") or os.path.expanduser("~/devmap-v26d")   # the worktree at the tag (checked)
+TAG262, C262 = "proviso-v2.6.2", "47a4243395ab19f62e881fe64fb1a26951486ca3"   # (user, 2026-12-22) the final tool
+WT262 = os.environ.get("TRACKF_WT_V262") or os.path.expanduser("~/devmap-v262")
 SQ = os.path.expanduser("~/proviso-work/venv/bin/python")
 SETTLE_S, SAMPLE_S, LOAD_MAX = 300, 30, 1.0
 RECORD_PROCS = 4
@@ -355,6 +366,7 @@ def stored_files(bench, project, r, st, sc, PL):
                         f"{sc}_selections.json")
     rel = os.path.relpath(side, PL.BASE_WORK)
     out["v2.6.0"], out["v2.6.0+order"] = (rel, "v2.6.0"), (rel, "v2.6.0+order")
+    out["v2.6.2"] = (rel, "v2.6.0")     # (2026-12-22) the final tool against v2.6.0's stored selection
     return out
 
 
@@ -514,7 +526,7 @@ def step_record(version, job):
 # ------------------------------------------------------------------------------------------------ the driver
 
 def child(cmd_kind, setting, job, bench, project, env):
-    wt = {"v2.5.1": WT25, "v2.6.0": WT26, "v2.6.0+order": WT26}.get(setting, DEV)
+    wt = {"v2.5.1": WT25, "v2.6.0": WT26, "v2.6.0+order": WT26, "v2.6.2": WT262}.get(setting, DEV)
     script = os.path.join(wt, "research", "v2", "trackf.py")
     if wt != DEV:   # the step runs from the version's worktree (its src first), as the gap run did
         mine = os.path.join(HERE, "trackf.py")
@@ -532,8 +544,8 @@ def child(cmd_kind, setting, job, bench, project, env):
 def env_for(setting, rel):
     e = dict(os.environ)
     e.pop("PROVISO_FIX", None)
-    if setting in ("v2.6.0", "v2.6.0+order"):
-        v = ((rel or {}).get("env") or {}).get(setting)
+    if setting in ("v2.6.0", "v2.6.0+order", "v2.6.2"):
+        v = ((rel or {}).get("env") or {}).get("v2.6.0" if setting == "v2.6.2" else setting)
         v = v.get("PROVISO_FIX") if isinstance(v, dict) else v
         if v is not None and v != "unset":
             e["PROVISO_FIX"] = v
@@ -660,6 +672,115 @@ def makeup(projects, py):
                                 "others_seen": seen, **meminfo(), "discarded": bool(seen),
                                 "why": ("other units ran: " + ", ".join(sorted(seen))) if seen else None})
         log("makeup", bid, "end", "DISCARDED" if seen else "kept")
+
+
+def final(projects):
+    """(user, 2026-12-22) setting v2.6.2 alone on every item of the projects, Track F's rules; rows_v262.jsonl."""
+    pre = preflight()
+    errs = []
+    if git(WT262, "rev-parse", "HEAD") != C262:
+        errs.append(f"{WT262} is not at {TAG262}")
+    if git(WT262, "status", "--porcelain", "--", "src"):
+        errs.append(f"{WT262}: src not clean")
+    lack = [f for f in HARNESS if not os.path.exists(os.path.join(WT262, "research", "v2", f))]
+    if lack:
+        errs.append(f"{WT262}: harness files missing ({', '.join(lack)})")
+    its = items()
+    bad = [p for p in projects if p not in {p for _, p, *_ in its}]
+    if bad:
+        errs.append(f"unknown projects {bad}")
+    if errs:
+        sys.exit("trackf final: not started: " + "; ".join(errs))
+    bid = time.strftime("V%Y%m%dT%H%M%SZ", time.gmtime())
+    log("final", bid, projects, "settling")
+    settle()
+    aff = sorted(os.sched_getaffinity(0))
+    append("blocks.jsonl", {"block": bid, "final": True, "setting": "v2.6.2", "tool_commit": C262, "projects": projects,
+                            "start": clocks(), "units_start": others(), **meminfo(), "cpus": aff,
+                            "kernel": os.uname().release, "boot_id": open("/proc/sys/kernel/random/boot_id").read().strip()})
+    w = Watch()
+    disc = {b["block"] for b in lines("blocks.jsonl") if b.get("end") and b.get("discarded")}
+    done = {r["key"] for r in lines("rows_v262.jsonl") if r.get("block") not in disc and
+            (r["settings"].get("v2.6.2") or {}).get("rc") == 0}
+    try:
+        for k, (bench, p, i, sc, r, st) in enumerate(its):
+            if p not in projects or f"{bench}/{p}/{i}/{sc}" in done:
+                continue
+            b1m, PL, py = setup(bench, p)
+            tree = PL.make_tree("trackf", r["parent"])
+            b1m.use_targets(tree)
+            if PL.CFG.get("sync"):
+                PL.CFG["sync"](tree, py)
+            t, tm = time.time(), time.monotonic()
+            b1m.to_parent(tree, r["parent"])
+            (b1m.apply_source if sc == "S" else b1m.apply_full)(tree, r["parent"], i)
+            prep, prep_m = round(time.time() - t, 3), round(time.monotonic() - tm, 3)
+            d = os.path.join(WORKD, "v262", bench, p, re.sub(r"[^A-Za-z0-9_.-]+", "_", i), sc)
+            os.makedirs(d, exist_ok=True)
+            job = os.path.join(d, "job.json")
+            json.dump({"bench": bench, "project": p, "id": i, "sc": sc, "tree": tree, "map": map_of(bench, p, r, PL),
+                       "stored": stored_files(bench, p, r, st, sc, PL),
+                       "out": {"v2.6.2": os.path.join(d, "v2.6.2.json")}}, open(job, "w"))
+            cr = child("select", "v2.6.2", job, bench, p, env_for("v2.6.2", pre["release"]))
+            got = {**cr, **(jl(os.path.join(d, "v2.6.2.json")) or {"error": "no result"})}
+            rec = {"k": k, "key": f"{bench}/{p}/{i}/{sc}", "bench": bench, "project": p, "id": i, "sc": sc,
+                   "block": bid, "at": now(), "tree_prep_s": prep, "tree_prep_mono_s": prep_m, "cpus": aff,
+                   "settings": {"v2.6.2": got},
+                   "differs": (got.get("compare") or {}).get("equal") is False}
+            append("rows_v262.jsonl", rec)
+            b1m.to_parent(tree, r["parent"])
+            log(f"[final {k}] {rec['key']} v2.6.2 {got.get('incl_base_s')} per change {got.get('per_change_s')}",
+                "DIFFERS" if rec["differs"] else "")
+    finally:
+        seen = w.end()
+        append("blocks.jsonl", {"block": bid, "final": True, "end": clocks(), "units_end": others(), "others_seen": seen,
+                                **meminfo(), "boot_id_end": open("/proc/sys/kernel/random/boot_id").read().strip(),
+                                "cpus_end": sorted(os.sched_getaffinity(0)), "discarded": bool(seen),
+                                "why": ("other units ran: " + ", ".join(sorted(seen))) if seen else None})
+        log("final", bid, "end", "DISCARDED" if seen else "kept")
+
+
+def final_report():
+    """results/trackf/V262.md from rows_v262.jsonl (kept blocks): per project, the final tool's figures beside Track F's
+    v2.6.0 figures for the same items, and every row whose selection differs from the stored one."""
+    import statistics as st_
+    disc = {b["block"] for b in lines("blocks.jsonl") if b.get("end") and b.get("discarded")}
+    rows = {}
+    for r in lines("rows_v262.jsonl"):
+        if r.get("block") not in disc and (r["settings"].get("v2.6.2") or {}).get("rc") == 0:
+            rows[r["key"]] = r
+    f26 = {r["key"]: r["settings"].get("v2.6.0") or {} for r in lines("rows.jsonl") if r.get("block") not in disc}
+    plan_ = collections.Counter(f"{b}/{p}" for b, p, *_ in items())
+    med = lambda xs: round(st_.median(xs), 3) if xs else None  # noqa: E731
+    L = ["# Track F with the final tool (`proviso-v2.6.2`, setting v2.6.2)", "",
+         "Selections only (no recording, no testmon), Track F's items and rules: one cold call per item in a new process, "
+         ".dc-engine removed first; per change = the call less its per-base parts (base snapshot, import-only pass, "
+         "per-base analyses). Compared with the stored v2.6.0 selection (Track E's side file). Seconds, medians over the "
+         "project's items; Track F's v2.6.0 figures for the same items beside.", "",
+         "| bench/project | items | timed | v2.6.2 whole call | v2.6.0 whole call (Track F) | v2.6.2 per change | v2.6.0 per change (Track F) | selection differs |",
+         "|---|---|---|---|---|---|---|---|"]
+    diffs = []
+    for bp in sorted(plan_):
+        rs = [r for k, r in rows.items() if k.startswith(bp + "/")]
+        a = [r["settings"]["v2.6.2"] for r in rs]
+        b = [f26.get(r["key"]) or {} for r in rs]
+        nd = [r for r in rs if r["differs"]]
+        diffs += nd
+        L.append(f"| {bp} | {plan_[bp]} | {len(rs)} | {med([x['incl_base_s'] for x in a if x.get('incl_base_s') is not None])} | "
+                 f"{med([x['incl_base_s'] for x in b if x.get('incl_base_s') is not None])} | "
+                 f"{med([x['per_change_s'] for x in a if x.get('per_change_s') is not None])} | "
+                 f"{med([x['per_change_s'] for x in b if x.get('per_change_s') is not None])} | {len(nd)} |")
+    L += ["", f"Items timed: {len(rows)} of {sum(plan_.values())}.", "", "## Rows whose selection differs from the stored one", ""]
+    if not diffs:
+        L.append("None.")
+    else:
+        L += ["| row | scenario | more | fewer | whole suite (new, stored) | examples |", "|---|---|---|---|---|---|"]
+        for r in diffs:
+            c = r["settings"]["v2.6.2"].get("compare") or {}
+            L.append(f"| {r['bench']}/{r['project']} {r['id'][:12]} | {r['sc']} | {c.get('more')} | {c.get('fewer')} | "
+                     f"{c.get('full_suite')} | {', '.join((c.get('examples_more') or [])[:2] + (c.get('examples_fewer') or [])[:2])} |")
+    open(os.path.join(OUTD, "V262.md"), "w").write("\n".join(L) + "\n")
+    print("\n".join(L[:6]), f"... rows {len(rows)}, differ {len(diffs)}")
 
 
 def rerecord(specs, reason=None):
@@ -794,6 +915,10 @@ if __name__ == "__main__":
         rerecord(a[3:], a[2])
     elif a[0] == "rerecord" and len(a) > 1:
         rerecord(a[1:])
+    elif a[0] == "final-report":
+        final_report()
+    elif a[0] == "final" and len(a) > 1:
+        final(a[1:])
     elif a[0] == "makeup" and len(a) > 2:
         makeup(a[2:], a[1])
     elif a[0] == "select" and len(a) == 3:
