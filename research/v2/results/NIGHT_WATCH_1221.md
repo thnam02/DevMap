@@ -1756,3 +1756,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   step-4 runs (21:15Z). Hold-or-keep question is with the user; nothing changed meanwhile.
 - PC step 4: sympy r0 ok 4,667 s, r1 ok 4,600 s (env 3e9a6f03); TDAD's "ran out of memory (over 23 GB)" is the B1
   stored reason, carried over. dask and sympy first-two-pairs checks done.
+
+## 22:45Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. sqlalchemy 34/56, xarray 31/56 (8 long places), 39 queued; 130.0 h.
+  NameRTS: B1 dask c2 and B1 xarray c3 (chunks of left-out jobs, run while they fit); every other old-benchmark job
+  started or left out, so no cleared work waits; load 17. MemAvailable 47 GiB, disk 184 GB.
+- PC step 4: dask 2/58, sympy 2/52 done ok; dask r2, r3, sympy r2 running. C: 17 GB, MemAvailable 13 GiB. Nothing
+  unpushed. MORNING_REPORT_1221.md updated.
