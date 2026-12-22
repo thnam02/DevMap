@@ -1746,3 +1746,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC step 4: dask r0 ok 2,429 s, r1 ok 1,770 s (first two pairs done; env c5efda39); dask r2, sympy r0, r1 running.
   C: 17 GB, MemAvailable 11 GiB, no failed unit. Nothing unpushed.
 - Open with the user: hold NameRTS until step 4's long runs end, or keep; the 21 datasette pairs (rerun or label).
+
+## 22:21Z — B3 sympy NameRTS isolation left out (three-stop rule)
+
+- Job b3-sympy__sympy: third counted memory stop 22:21:15Z (c0, MemAvailable 24 GiB, peak 62 GiB before the stop);
+  left out (cost), not requeued; record results/cloud/nriso_memory/b3-sympy__sympy.json completed with counted_stops_detail.
+  NAMERTS_ISOLATED_VS_ONEPROCESS.md/.json regenerated.
+- Left out tonight: B1 dask 21:49Z, B1 xarray 21:54Z, B3 sympy 22:21Z, all after NameRTS got the CPUs beside the long
+  step-4 runs (21:15Z). Hold-or-keep question is with the user; nothing changed meanwhile.
+- PC step 4: sympy r0 ok 4,667 s, r1 ok 4,600 s (env 3e9a6f03); TDAD's "ran out of memory (over 23 GB)" is the B1
+  stored reason, carried over. dask and sympy first-two-pairs checks done.
