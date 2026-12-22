@@ -1267,3 +1267,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   > 32), the third such stop; slot.sh now starts a NameRTS chunk only at 30 or below (memguard's line stays 32).
 - PC: dask 2, sympy 4 runs; 0 failed; C: 18 GB free.
 - Projection (breaking rates so far): cloud 22 Dec 11:20Z, PC 22 Dec 15:45Z.
+
+## 08:14Z — night watch
+
+- Cloud: 12 long B1c runs (xarray 78 / 12 breaking, sqlalchemy 63 / 14); 14 of 16 cores, 83 GiB available, 251 GB of
+  disk; 0 failed. NameRTS: one more stop at 07:48Z (dask c0: a chunk waiting under the old slot.sh, which its running
+  shell kept, restarted at 33); none since.
+- PC: dask 1, sympy 3 runs; 0 failed; C: 18 GB free.
+- Projection (breaking rates so far): cloud 22 Dec 10:40Z, PC 22 Dec 16:25Z.
