@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-sphinx-r5-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T13:34:47Z",
+ "end": "2026-12-22T13:44:32Z",
+ "hours": 0.16,
+ "peak_gib": 2.13,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon B1C_CPUS=8,9,10,11,12,13,14,15,24,25,26,27,28,29,30,31 /home/thnam/proviso-work/v2/nrbench-venvs/sphinx/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sphinx 5",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
