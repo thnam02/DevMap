@@ -38,6 +38,16 @@ from dc_engine import impact as I, importstate as IS, record as REC  # noqa: E40
 import b1c as C  # noqa: E402
 import warm_check  # noqa: E402
 B, PL = C.B, C.PL
+# (2026-12-22) MALLOC_ARENA_MAX from the job's environment reaches the test runs, as cloud/envpass.py does for the plain
+# runs (sqlglot: ~/cloud-queue/unit_props); here, so that envpass.py (which imports pipeline first) is not needed
+if os.environ.get("MALLOC_ARENA_MAX"):
+    _ENV = PL.env
+
+    def _env(*a, **k):
+        e = _ENV(*a, **k)
+        e.setdefault("MALLOC_ARENA_MAX", os.environ["MALLOC_ARENA_MAX"])
+        return e
+    PL.env = _env
 assert B.I is I and PL.I is I and PL.REC is REC and os.path.realpath(I.__file__).startswith(os.path.realpath(WT) + os.sep)
 GO_DIR = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1c-tools.go.d")
 TOOLS = set(filter(None, os.environ.get("B1C_TOOLS", "testmon").split(",")))
