@@ -68,13 +68,15 @@ while true; do
   if pgrep -f 'cloud/(b1c|b1ct|wr2)_sched.py' > /dev/null; then
     m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
     # a waiter counts after 5 s: slot.sh's first check takes 2 s, so it found no room (user: "the moment a B1c run waits")
-    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
+    # (2026-12-22) smk-: B1c's smoke tests of the other tools (b1c_smoke.py, b1c_more.py): B1c work, before NameRTS
+    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2|smk)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
          while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 5 ] 2>/dev/null && echo $k; done | head -1)
     why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
     # (user, 2026-12-21 ~18:40Z) NameRTS runs on what B1c leaves of the 16 cores: stopped too when the declared CPUs pass 16
     used=$(cat /tmp/cloudjobs/* 2>/dev/null | awk '{s += $1} END {print s + 0}')
     # (user, 2026-12-22) B1c back to 24 runs: NameRTS on the logical CPUs B1c leaves of 32 (b1c.state "cpus C")
     bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
+    bc=$(( bc + $(cat /tmp/cloudjobs/smk-* 2>/dev/null | awk '{s += $1} END {print s + 0}') ))
     nc=$(cat /tmp/cloudjobs/nriso-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
     [ -z "$why" ] && [ $(( bc + nc )) -gt 32 ] && why="B1c holds $bc logical CPUs, NameRTS declares $nc: over 32"
     bs=$(cut -d' ' -f1 /home/thnam/cloud-queue/b1c.state 2>/dev/null)
