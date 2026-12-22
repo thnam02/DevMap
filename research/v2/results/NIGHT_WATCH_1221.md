@@ -1116,3 +1116,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   selection (known). All others identical. Held-out under way; about 01:30Z.
 - PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:40Z (50 each), 23 Dec 02:25Z (breaking rates so far), 23 Dec 21:45Z (200 each); PC 22 Dec 06:50Z, 09:35Z, 24 Dec 05:35Z.
+
+## 01:02Z — round-2 replay finished
+
+- 01:01Z: all 42 cloud units exit 0 (each on its first try); B1 pylint on the PC exit 0 (19:57Z). The four reserved cores went back to B1c.
+- Rows pulled and compared against round 1's expected counts: B1 1,216 of 1,216, B1b 295 of 295, B3 374 of 374, held-out 600 of 600;
+  no duplicates, no errors; the first selection did none of the three steps in every row.
+- Identical except two rows: B3 sphinx-doc__sphinx-11503 (OpenHands, A; the known non-reproducing row) and B1 dask 279448836b98 F
+  (17,156 against 1,737; identical in four reruns, warming off and on, alone and in its unit; cause not found). B3 flask: 8 rows with
+  no stored selection (known).
+- REPLAY.md written (warm_replay.py report, WB_ROUND=2); PAIRS.md regenerated: 18 of 18.
+- Evidence complete; goes to the user for review. No tag, no prereg change, timing block held.
