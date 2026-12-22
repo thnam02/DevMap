@@ -1505,3 +1505,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - NameRTS on the old benchmarks: memguard's B1C rule stopped B1 xarray c3, c1 and B1 dask c1, c0 for step-4 slots
   (13:48-14:11Z, MemAvailable 25-51 GiB): requeued, not counted for the three-stop rule (counting rule pending the user).
 - PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
+
+## 14:44Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row; step 4 at the cap. Pairs done (ValueRTS + testmon): datasette 29,
+  loguru 24, seaborn 22, pylint 12, sqlglot 11, sphinx 11, pvlib 10, sqlalchemy 6, xarray 2, pygments 2 (ranked last by
+  suite length; it runs later); 24.6 h, 363 queued. Memory 45 GiB available, disk 228 GB.
+- memguard B1C rule: B1 xarray c3 (14:27Z) and c1 (14:43Z) stopped for step-4 slots (MemAvailable 58, 30 GiB):
+  requeued, not counted. Only B1 dask c1 of the old-benchmark NameRTS jobs is running.
+- PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
