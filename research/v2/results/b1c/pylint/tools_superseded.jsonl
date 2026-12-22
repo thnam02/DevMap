@@ -1,0 +1,1 @@
+{"rank": 0, "start": "2026-12-22T12:35:05Z", "superseded_at": "2026-12-22T12:45:56Z", "why": "per-pair check read the CPU quota as raw text (no cpu.max file vs max 100000, both no quota); fixed in warm_check.py 61b3d7b6; the pair runs again"}
