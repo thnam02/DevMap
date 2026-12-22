@@ -38,9 +38,15 @@ def main():
         replay = "waiting" in (open(f"{H}/cloud-queue/wr2.state").read()
                                                                              if os.path.exists(f"{H}/cloud-queue/wr2.state") else "")
         b1c_waits = not (os.path.exists(f"{H}/cloud-queue/b1c.state") and open(f"{H}/cloud-queue/b1c.state").read().startswith("0 "))
-        if waits == "0" and not b1c_waits and used + 3 <= 16 and mem >= 41 and not replay:
+        # (user, 2026-12-22) idle cores go to NameRTS: B1c's logical CPUs (b1c.state) and NameRTS's declared ones within 32
+        try:
+            bcpu = int(open(f"{H}/cloud-queue/b1c.state").read().split(" cpus ")[1].split()[0])
+        except (OSError, IndexError, ValueError):
+            bcpu = 32
+        ncpu = int(sh("cat /tmp/cloudjobs/nriso-* 2>/dev/null | awk '{s += $1} END {print s + 0}'") or 0)
+        if waits == "0" and not b1c_waits and bcpu + ncpu + 3 <= 32 and mem >= 41 and not replay:
             b, n, only = todo[0]
-            log(f"start {b} {n} chunks {only or 'all'}: {used} CPUs declared, {mem} GiB available")
+            log(f"start {b} {n} chunks {only or 'all'}: B1c {bcpu} logical CPUs, NameRTS {ncpu} declared, {mem} GiB available")
             subprocess.run(["tmux", "new-session", "-d", "-s", f"nriso-{b}-{n}", "NRISO_PAR=2 " +
                             (f"NRISO_ONLY='{only}' " if only else "") + f"bash {V}/cloud/nriso_cloud.sh {b} {n}"])
             with open(STATE, "a") as fh:
