@@ -1,9 +1,9 @@
 {
- "at": "2026-12-22T01:42:13Z",
+ "at": "2026-12-22T02:43:01Z",
  "projects": {
   "datasette": {
-   "examined": 50,
-   "eligible": 50,
+   "examined": 51,
+   "eligible": 51,
    "core": 50,
    "breaking": 10,
    "extension_breaking": 0,
@@ -12,8 +12,8 @@
    "stop": null
   },
   "loguru": {
-   "examined": 50,
-   "eligible": 50,
+   "examined": 51,
+   "eligible": 51,
    "core": 50,
    "breaking": 8,
    "extension_breaking": 0,
@@ -22,9 +22,9 @@
    "stop": null
   },
   "pvlib": {
-   "examined": 48,
-   "eligible": 48,
-   "core": 48,
+   "examined": 50,
+   "eligible": 50,
+   "core": 50,
    "breaking": 7,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -32,20 +32,20 @@
    "stop": null
   },
   "pygments": {
-   "examined": 29,
-   "eligible": 29,
-   "core": 29,
-   "breaking": 5,
+   "examined": 52,
+   "eligible": 52,
+   "core": 50,
+   "breaking": 8,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pylint": {
-   "examined": 43,
-   "eligible": 43,
-   "core": 43,
-   "breaking": 11,
+   "examined": 48,
+   "eligible": 48,
+   "core": 48,
+   "breaking": 13,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
@@ -62,14 +62,12 @@
    "stop": null
   },
   "sqlglot": {
-   "examined": 32,
-   "eligible": 32,
-   "core": 32,
-   "breaking": 5,
+   "examined": 52,
+   "eligible": 52,
+   "core": 50,
+   "breaking": 8,
    "extension_breaking": 0,
-   "pending_timeout_rerun": [
-    32
-   ],
+   "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
@@ -84,20 +82,20 @@
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 33,
-   "eligible": 33,
-   "core": 33,
-   "breaking": 3,
+   "examined": 37,
+   "eligible": 37,
+   "core": 37,
+   "breaking": 4,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sphinx": {
-   "examined": 46,
-   "eligible": 46,
-   "core": 46,
-   "breaking": 13,
+   "examined": 50,
+   "eligible": 50,
+   "core": 50,
+   "breaking": 14,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
