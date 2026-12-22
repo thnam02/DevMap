@@ -1099,3 +1099,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Round-2 replay: 21 of 43 units done; 1,253 rows, 1,252 identical (the B1 dask row as recorded). B1 done but seaborn, sphinx, sqlglot; about 01:30Z.
 - PC: 6 B1c runs, 0 failed units, C: 22 GB free, no timing block.
 - Projection: cloud 22 Dec 06:10Z (50 each), 23 Dec 00:15Z (breaking rates so far), 23 Dec 21:45Z (200 each); PC 22 Dec 06:50Z, 08:30Z, 24 Dec 05:40Z.
+
+## 00:14Z — night watch
+
+- Cloud: 16 B1c runs (8 long), 4 replay units, 0 failed units; 16 of 16 cores busy, 112 GiB available, 259 GB of disk.
+- Round-2 replay: 28 of 43 units done; 1,625 rows, 1,624 identical (the B1 dask row as recorded). B1 1,212 of 1,216 rows in; B1b, B3 and
+  held-out under way. About 01:30Z.
+- PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 01:30Z (breaking rates so far), 23 Dec 22:05Z (200 each); PC 22 Dec 06:50Z, 09:05Z, 24 Dec 05:40Z.
