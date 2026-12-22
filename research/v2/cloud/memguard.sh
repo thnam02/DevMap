@@ -60,10 +60,10 @@ while true; do
   # warm-base replay waits for a slot, or when MemAvailable is under 25 GiB. One stop per 30 s, so a stop's memory is
   # seen before the next. The rules below apply again once B1c's plain runs end.
   # (user, 2026-12-21 ~18:40Z) also while the round-2 replay runs (cloud/wr2_sched.py); looked at every 5 s
-  if pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null; then
+  if pgrep -f 'cloud/(b1c|b1ct|wr2)_sched.py' > /dev/null; then
     m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
     # a waiter counts after 5 s: slot.sh's first check takes 2 s, so it found no room (user: "the moment a B1c run waits")
-    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
+    bw=$(pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/ {print $1, $7}' | \
          while read p k; do [ "$(ps -o etimes= -p $p 2>/dev/null | tr -d ' ')" -ge 5 ] 2>/dev/null && echo $k; done | head -1)
     why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
     # (user, 2026-12-21 ~18:40Z) NameRTS runs on what B1c leaves of the 16 cores: stopped too when the declared CPUs pass 16
