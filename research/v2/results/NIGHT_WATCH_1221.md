@@ -1728,3 +1728,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - c0, c2, c3 of b1-dask are still queued; they run if they fit (user: jobs that fit keep running) and any further
   memory stop leaves that chunk out at once. Job b1-xarray: 2 counted stops (c1 19:03Z, c3 21:33Z); B3 sympy: 1.
 - NAMERTS_ISOLATED_VS_ONEPROCESS.md/.json regenerated: B1 dask 50 pairs, none isolated, single-process rows labelled.
+
+## 21:55Z — B1 xarray NameRTS isolation left out (three-stop rule)
+
+- Job b1-xarray: counted stops c1 19:03:04Z, c3 21:33:47Z, c1 21:54:50Z (MemAvailable 24 GiB each); 15 slot stops not
+  counted. Left out (cost), c1 not requeued; record results/cloud/nriso_memory/b1-xarray.json (peak 28.5 GiB before
+  its last stop), completed with counted_stops_detail as for b1-dask. NAMERTS_ISOLATED_VS_ONEPROCESS.md/.json
+  regenerated: B1 xarray 50 pairs, none isolated, single-process rows labelled.
+- Both left-outs follow from NameRTS running beside the eight long step-4 runs since 21:15Z (MemAvailable dips under
+  25 GiB). Still running: B1 dask c0 (queued chunk of a left-out job), B3 sympy c0 (1 counted stop). Told the user.
