@@ -77,7 +77,7 @@ def x_status(p, vt_start):
             e[r["rank"]] = e.get(r["rank"], 0) + 1
         else:
             got.setdefault(r["rank"], set()).add((r["tool"], r.get("config")))
-    out["more"] = ({k for k, v in got.items() if {("order", None), ("impacted", "default")} <= v}, e)
+    out["more"] = ({k for k, v in got.items() if {("order", None), ("impacted", "default"), ("impacted", "no-dep-files")} <= v}, e)
     return out
 ROUND = {"name": "vt", "tools": ["testmon"]}
 FIRST = 2
@@ -184,7 +184,8 @@ def launch(p, r, n, fl, x="vt"):
                "B1C_ROUND=nrek", f"PROVISO_WORK={wr}", f"NAMERTS_HOME={wr}/NameRTS", "NAMERTS_WORKERS=1"]
         env = (["-u", "NAMERTS_DEPS"] + env) if p in NR_NODEPS else env + [f"NAMERTS_DEPS={wr}/nr-deps-3.13"]
     elif x == "more":
-        env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default"], "b1c_more.py"
+        # no-dep-files on from 22 Dec ~16:10Z (user; smoke test on 10 B1 pairs passed: results/b1c/smoke/nodep-*.json)
+        env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default,no-dep-files"], "b1c_more.py"
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
     if p == "xarray":
         env.append(f"B1C_CPU={S.long_cpus(p, pins[key])[0]}")
