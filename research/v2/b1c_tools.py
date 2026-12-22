@@ -7,6 +7,10 @@
   - warm_check.py on every selection: recording and selection must share the interpreter, the tool process's Python,
     HOME, PATH and value budget,
     else the cached base is deleted, a fresh one is taken and the row is marked (row["warm_base"]).
+  - (user, 2026-12-22) The CPU set is fixed for the whole pair, for every tool: the run's affinity is set once at its
+    start (b1c.b1_settings: B1C_CPU / B1C_CPUS, as the plain runs) and recorded in the row (cpu_set, at start and at
+    end); warm_check compares it (affinity, count, cgroup cpu.max) between recording and every selection. The cloud
+    scheduler never re-pins a tool run (key b1ct-...) while it runs; a change seen at the end marks the row.
   - Refuses unless the project's pair list is frozen (results/b1c/PROJECT/pairs.json) and holds the pair, the machine is
     the project's, the environment is B1's, and the go file overnight/b1c-tools.go exists (made after step 3).
 Wired here: ValueRTS, the traditional rule, testmon. NOT yet wired (step 3 decides or fixes them first): NameRTS, EkstaP,
@@ -94,7 +98,8 @@ def pair(name, rank):
         sys.exit(f"{name} rank {rank}: plain run on {pr['settings']['cpu_model']}, this is {settings['cpu_model']}")
     fp, ok = C.fingerprint_ok(name)
     head = {"id": x["id"], "parent": x["parent"], "rank": rank, "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
-            "settings": settings, "plain_start": pr["start"], "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            "settings": settings, "plain_start": pr["start"], "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "cpu_set": warm_check.cpu_set()}    # fixed for the whole pair (b1_settings set the affinity)
     t = time.time()
     if not ok:
         row = {"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's"}
@@ -107,7 +112,9 @@ def pair(name, rank):
                 row[k] = pr.get(k)
         except Exception as e:  # noqa: BLE001
             row = {"status": "error", "error": repr(e)[:500]}
-    row = {**head, **row, "secs": round(time.time() - t, 1)}
+    end = warm_check.cpu_set()
+    row = {**head, **row, "secs": round(time.time() - t, 1), "cpu_set_end": end,
+           "cpu_set_changed": end != head["cpu_set"]}
     with open(os.path.join(C.OUT, name, "tools.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
     shutil.rmtree(tmp, ignore_errors=True)
