@@ -157,6 +157,11 @@ Changes and cloud settings (listed 2026-12-21, before the first plain run):
   active on the machine. Only if it times out again is the outcome final: at the parent, the pair is ineligible,
   recorded as "timeout twice"; in S or F, the pair stays eligible (its base suite ran) and the scenario is recorded as
   timed out twice, so no confirmed failure is known there (it does not count as breaking).
+- Amendment (user, 22 December 2026, before any tool ran on B1c): from 22 December 04:45Z, the second run of a
+  timed-out candidate runs on a reserved physical core instead of waiting for the machine to be nearly idle; reason:
+  the machine now has 16 cores and a reserved core gives the same isolation. Earlier retries under the old wording
+  stand. (cloud/b1c_sched.py: the second run gets a physical core of its own, both threads reserved; no new run
+  starts while one waits for a core; the first such run, pygments rank 104, started 04:54:33Z on core 2.)
 - Rows written before the change that timed out under the 1,800 s limit (sympy ranks 0 and 1) are kept and marked
   superseded (`results/b1c/<project>/superseded.jsonl`); their pairs are run again under 3,600 s. Rows that ended under
   1,800 s without a timeout stand: the limit did not bind.
