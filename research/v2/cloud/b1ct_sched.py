@@ -91,10 +91,40 @@ def tool_rows(p):
     return [json.loads(x) for x in open(f) if x.strip()]
 
 
-def status(p, ranks):
-    """(done ranks, {rank: error rows}) for this round."""
-    done, err = set(), {}
+# (2026-12-22, harness fix warm_check.py 61b3d7b6, deployed 12:46Z) before it, the per-pair check read the CPU quota as raw
+# text: "no cpu.max file" and "max 100000" (both: no quota) looked different, so selections deleted their warmed base
+# and took a fresh one. A row that started before the fix and whose only differences were cpu_max is superseded (kept,
+# listed in results/b1c/PROJECT/tools_superseded.jsonl, which scoring skips) and its pair runs again (B1C_PREREG.md:
+# a harness fix applies to all tools, is listed, and the affected rows are rerun for all).
+FIX_T = "2026-12-22T12:46:00Z"
+
+
+def supersede(p):
+    f = os.path.join(C.OUT, p, "tools_superseded.jsonl")
+    have = {(x["rank"], x["start"]) for x in map(json.loads, open(f))} if os.path.exists(f) else set()
     for r in tool_rows(p):
+        w = r.get("warm_base") if isinstance(r.get("warm_base"), dict) else {}
+        mm = w.get("mismatches") or []
+        end_only_q = r.get("cpu_set_changed") and {k for k in r.get("cpu_set", {})
+                                                    if r["cpu_set"].get(k) != (r.get("cpu_set_end") or {}).get(k)} == {"cpu_max"}
+        only_q = (mm and all(m.get("differs") == ["cpu_max"] for m in mm)) or (not mm and end_only_q)
+        if r.get("start", "") < FIX_T and only_q and (r["rank"], r["start"]) not in have:
+            with open(f, "a") as fh:
+                fh.write(json.dumps({"rank": r["rank"], "start": r["start"], "superseded_at": time.strftime(
+                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "why": "per-pair check read the CPU quota as raw text (no cpu.max "
+                    "file vs max 100000, both no quota); fixed in warm_check.py 61b3d7b6; the pair runs again"}) + "\n")
+            have.add((r["rank"], r["start"]))
+            log(f"{p} rank {r['rank']}: row of {r['start']} superseded (CPU quota read as raw text); runs again")
+    return have
+
+
+def status(p, ranks):
+    """(done ranks, {rank: error rows}) for this round; superseded rows do not count."""
+    done, err = set(), {}
+    sup = supersede(p)
+    for r in tool_rows(p):
+        if (r.get("rank"), r.get("start")) in sup:
+            continue
         if r.get("rank") not in ranks or r.get("tools_on") != ROUND["tools"] and "tools_on" in r:
             continue
         if r.get("status") == "error" or r.get("error"):
@@ -124,12 +154,16 @@ def launch(p, r, n, fl):
 def progress(fz):
     out, hours = {}, 0.0
     for p, ranks in fz.items():
+        f = os.path.join(C.OUT, p, "tools_superseded.jsonl")
+        sup = {(x["rank"], x["start"]) for x in map(json.loads, open(f))} if os.path.exists(f) else set()
         rows = [r for r in tool_rows(p) if r.get("rank") in ranks]
+        sups = sum(1 for r in rows if (r["rank"], r.get("start")) in sup)
+        rows = [r for r in rows if (r["rank"], r.get("start")) not in sup]
         ok = [r for r in rows if r.get("status") != "error" and not r.get("error")]
         h = sum(r.get("secs") or 0 for r in rows) / 3600
         hours += h
         out[p] = {"pairs": len(ranks), "done_valuerts_testmon": len({r["rank"] for r in ok}),
-                  "error_rows": len(rows) - len(ok), "hours": round(h, 2)}
+                  "error_rows": len(rows) - len(ok), "superseded_rows": sups, "hours": round(h, 2)}
     json.dump({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "round": ROUND, "projects": out,
                "hours": round(hours, 2), "note": "pairs done per tool, faults and hours only; no comparison"},
               open(os.path.join(C.OUT, "progress-tools.json"), "w"), indent=1)
