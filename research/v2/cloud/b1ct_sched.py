@@ -38,7 +38,47 @@ H = "/home/thnam"
 GO_DIR = os.path.join(os.environ.get("PROVISO_WORK") or f"{H}/proviso-work/v2", "overnight", "b1c-tools.go.d")
 ALL = f"{H}/cloud-queue/b1ct.all"
 LOG = f"{H}/cloud-logs/b1ct_sched.log"
-KEY = re.compile(r"^b1ct-(\w+)-r(\d+)-a(\d+)$")
+KEY = re.compile(r"^b1ct-(\w+)-r(\d+)(?:-(nrek|more))?-a(\d+)$")
+# (2026-12-22, user 12:25Z item B) later rounds on pairs whose ValueRTS + testmon row is good, each switched on by a line
+# in ~/cloud-queue/b1ct.rounds once its smoke test on a B1 pair has passed: "more" (b1c_more.py: order-in-file and
+# pytest-impacted), "nrek" (b1c_tools.py, B1C_ROUND=nrek: NameRTS single-process and EkstaP). A project's later rounds
+# start once all its ValueRTS + testmon pairs have been launched; same cap, places and fault rules.
+RFILE = f"{H}/cloud-queue/b1ct.rounds"
+XR = ("more", "nrek")
+NR_NODEPS = {"sqlalchemy", "datasette", "sqlglot", "pygments"}   # as cloud/nriso_cloud.sh: NAMERTS_DEPS unset
+
+
+def rounds():
+    try:
+        return [x for x in open(RFILE).read().split() if x in XR]
+    except OSError:
+        return []
+
+
+def x_status(p, vt_start):
+    """{round: (done ranks, {rank: error count})} from tools-nrek.jsonl and more.jsonl, rows after the pair's vt row."""
+    out = {}
+    f = os.path.join(C.OUT, p, "tools-nrek.jsonl")
+    d, e = set(), {}
+    for r in (map(json.loads, open(f)) if os.path.exists(f) else []):
+        if r.get("start", "") < vt_start.get(r.get("rank"), "9"):
+            continue
+        if r.get("status") == "error" or r.get("error"):
+            e[r["rank"]] = e.get(r["rank"], 0) + 1
+        else:
+            d.add(r["rank"])
+    out["nrek"] = (d, e)
+    f = os.path.join(C.OUT, p, "more.jsonl")
+    got, e = {}, {}
+    for r in (map(json.loads, open(f)) if os.path.exists(f) else []):
+        if r.get("start", "") < vt_start.get(r.get("rank"), "9"):
+            continue
+        if r.get("error"):
+            e[r["rank"]] = e.get(r["rank"], 0) + 1
+        else:
+            got.setdefault(r["rank"], set()).add((r["tool"], r.get("config")))
+    out["more"] = ({k for k, v in got.items() if {("order", None), ("impacted", "default")} <= v}, e)
+    return out
 ROUND = {"name": "vt", "tools": ["testmon"]}
 FIRST = 2
 
@@ -65,7 +105,7 @@ def inflight():
             continue
         m = KEY.match(f[3])
         if m:
-            out[f[3]] = (m.group(1), int(m.group(2)), "a")
+            out[f[3]] = (m.group(1), int(m.group(2)), "a", m.group(3) or "vt")
     return out
 
 
@@ -134,9 +174,17 @@ def status(p, ranks):
     return done, err
 
 
-def launch(p, r, n, fl):
-    key = f"b1ct-{p}-r{r}-a{n}"
+def launch(p, r, n, fl, x="vt"):
+    key = f"b1ct-{p}-r{r}-a{n}" if x == "vt" else f"b1ct-{p}-r{r}-{x}-a{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=" + ",".join(ROUND["tools"])]
+    script = "b1c_tools.py"
+    if x == "nrek":
+        wr = os.path.realpath(f"{H}/proviso-work/v2")     # NameRTS refuses paths through the /home/thnam link
+        env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=namerts,ekstap", "B1_EKSTAP=1",
+               "B1C_ROUND=nrek", f"PROVISO_WORK={wr}", f"NAMERTS_HOME={wr}/NameRTS", "NAMERTS_WORKERS=1"]
+        env = (["-u", "NAMERTS_DEPS"] + env) if p in NR_NODEPS else env + [f"NAMERTS_DEPS={wr}/nr-deps-3.13"]
+    elif x == "more":
+        env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default"], "b1c_more.py"
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
     if p == "xarray":
         env.append(f"B1C_CPU={S.long_cpus(p, pins[key])[0]}")
@@ -144,7 +192,7 @@ def launch(p, r, n, fl):
         env.append("B1C_CPUS=" + ",".join(map(str, S.long_cpus(p, pins[key]) if p in S.LONG else short)))
     # no cloud/envpass.py: b1c_tools.py passes MALLOC_ARENA_MAX on itself (envpass imports pipeline before the tag's src)
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
-           f"{V}/b1c_tools.py", "pair", p, str(r)]
+           f"{V}/{script}", "pair", p, str(r)]
     subprocess.Popen(cmd, stdout=open(f"{H}/cloud-logs/b1ct-cjob.log", "a"), stderr=subprocess.STDOUT,
                      start_new_session=True)
     log(f"start {key}")
@@ -162,8 +210,12 @@ def progress(fz):
         ok = [r for r in rows if r.get("status") != "error" and not r.get("error")]
         h = sum(r.get("secs") or 0 for r in rows) / 3600
         hours += h
+        vs = {r["rank"]: r["start"] for r in ok}
+        xs = x_status(p, vs)
         out[p] = {"pairs": len(ranks), "done_valuerts_testmon": len({r["rank"] for r in ok}),
-                  "error_rows": len(rows) - len(ok), "superseded_rows": sups, "hours": round(h, 2)}
+                  "error_rows": len(rows) - len(ok), "superseded_rows": sups, "hours": round(h, 2),
+                  "done_namerts_ekstap": len(xs["nrek"][0] & set(ranks)), "done_order_impacted": len(xs["more"][0] & set(ranks)),
+                  "later_round_error_rows": sum(xs["nrek"][1].values()) + sum(xs["more"][1].values())}
     json.dump({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "round": ROUND, "projects": out,
                "hours": round(hours, 2), "note": "pairs done per tool, faults and hours only; no comparison"},
               open(os.path.join(C.OUT, "progress-tools.json"), "w"), indent=1)
@@ -185,8 +237,13 @@ def main():
         everything = os.path.exists(ALL)
         want = {}
         running = {}
-        for p, r, _ in fl.values():
+        xrun = set()
+        for p, r, _, x in fl.values():
             running.setdefault(p, []).append(r)
+            if x != "vt":
+                xrun.add((p, r, x))
+        on = rounds()
+        xwant = {}
         all_done = True
         for p, ranks in fz.items():
             done, err = status(p, ranks)
@@ -206,6 +263,24 @@ def main():
                 ks = []
             if ks:
                 want[p] = ks
+            # later rounds: on pairs with a good vt row, once none of this project's vt pairs is left to launch
+            if on and everything:
+                vs = {x_["rank"]: x_["start"] for x_ in tool_rows(p) if x_.get("rank") in done and x_.get("status") == "ok"
+                      and not x_.get("error")}
+                xs = x_status(p, vs)
+                for x in on:
+                    xd, xe = xs[x]
+                    for r in sorted(done, key=ranks.index):
+                        if r in xd or (p, r, x) in given_up:
+                            continue
+                        all_done = False
+                        if xe.get(r, 0) >= 2 or tries.get((p, r, x), 0) >= 2 and (p, r, x) not in xrun:
+                            given_up.add((p, r, x))
+                            log(f"FAULT {p} rank {r} round {x}: two runs without a good row; left out (listed)")
+                            continue
+                        if not [q for q in todo if q not in running.get(p, [])]:     # no vt pair left to launch
+                            if (p, r, x) not in xrun and not (p in S.ONE_AT_A_TIME and running.get(p)):
+                                xwant.setdefault(p, []).append((r, x))
         progress(fz)
         if everything and all_done and not fl and fz:
             log("REPORT round", ROUND["name"], "complete on", sorted(fz))
@@ -226,7 +301,23 @@ def main():
             n = sum(1 for x in tool_rows(p) if x.get("rank") == r) + 1
             k = launch(p, r, n, fl)
             tries[(p, r)] = tries.get((p, r), 0) + 1
-            fl[k] = (p, r, "a")
+            fl[k] = (p, r, "a", "vt")
+            running.setdefault(p, []).append(r)
+            room -= 1
+        while room > 0 and xwant:      # later rounds: the places no vt pair could take
+            pins, short, res = S.zones(fl)
+            nshort = len(fl) - len(pins)
+            cand = [p for p in xwant if (len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))]
+            if not cand:
+                break
+            p = cand[0]
+            r, x = xwant[p].pop(0)
+            if not xwant[p] or p in S.ONE_AT_A_TIME:
+                del xwant[p]
+            n = tries.get((p, r, x), 0) + 1
+            k = launch(p, r, n, fl, x)
+            tries[(p, r, x)] = n
+            fl[k] = (p, r, "a", x)
             running.setdefault(p, []).append(r)
             room -= 1
         pins, short, res = S.zones(fl)
