@@ -1,0 +1,83 @@
+{
+ "at": "2026-12-22T12:50:57Z",
+ "round": {
+  "name": "vt",
+  "tools": [
+   "testmon"
+  ]
+ },
+ "projects": {
+  "datasette": {
+   "pairs": 55,
+   "done_valuerts_testmon": 2,
+   "error_rows": 0,
+   "superseded_rows": 2,
+   "hours": 0.12
+  },
+  "loguru": {
+   "pairs": 57,
+   "done_valuerts_testmon": 2,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 0.1
+  },
+  "pvlib": {
+   "pairs": 55,
+   "done_valuerts_testmon": 2,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 0.13
+  },
+  "pygments": {
+   "pairs": 57,
+   "done_valuerts_testmon": 0,
+   "error_rows": 0,
+   "superseded_rows": 2,
+   "hours": 0.0
+  },
+  "pylint": {
+   "pairs": 52,
+   "done_valuerts_testmon": 0,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 0.0
+  },
+  "seaborn": {
+   "pairs": 51,
+   "done_valuerts_testmon": 1,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 0.25
+  },
+  "sqlglot": {
+   "pairs": 57,
+   "done_valuerts_testmon": 0,
+   "error_rows": 0,
+   "superseded_rows": 0,
+   "hours": 0.0
+  },
+  "xarray": {
+   "pairs": 56,
+   "done_valuerts_testmon": 0,
+   "error_rows": 0,
+   "superseded_rows": 0,
+   "hours": 0.0
+  },
+  "sqlalchemy": {
+   "pairs": 56,
+   "done_valuerts_testmon": 0,
+   "error_rows": 0,
+   "superseded_rows": 0,
+   "hours": 0.0
+  },
+  "sphinx": {
+   "pairs": 51,
+   "done_valuerts_testmon": 2,
+   "error_rows": 0,
+   "superseded_rows": 0,
+   "hours": 0.38
+  }
+ },
+ "hours": 0.98,
+ "note": "pairs done per tool, faults and hours only; no comparison"
+}
