@@ -1327,3 +1327,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Now running: B1 dask c0, B1 xarray c3, B1b sphinx, B3 sphinx; B1 xarray c1 waits for a slot; 113 GiB available;
   248 GB of disk; 0 failed units.
 - PC: dask 4, sympy 2 runs; 0 failed; C: 17 GB free.
+
+## 11:15Z — night watch
+
+- Cloud: B1b sphinx NameRTS finished 10:53Z, exit 0, 449 pairs in its merged output (pulled 10:54Z, sha256 equal); its
+  chunk output and job records pulled now. Running: B1 dask c0 (24 GiB), B1 xarray c1, c3, B3 sphinx, B3 sympy (27 GiB,
+  started 10:48Z; watched: same project as the held B1b sympy). Nothing waits; 4 of 16 cores (jobs in init), 52 GiB
+  available, 245 GB of disk, 0 failed units. B1b sympy held, waits for the user.
+- memguard "STUCK: cj-nriso-b1-dask-c0 frozen over 2 h" (11:15Z) is stale: that run was stopped by hand at 09:45Z and the
+  chunk runs again (not frozen); memguard's own clock for it was not cleared by the hand stop.
+- PC: dask 4, sympy 2 runs; 0 failed; C: 17 GB free.
