@@ -16,14 +16,18 @@ Rows: results/b1c/PROJECT/more.jsonl, one per (pair, tool, configuration), machi
   python b1c_more.py pair PROJECT RANK              both tools on a B1c pair (needs its good step-4 row)
   python b1c_more.py smoke-order PROJECT B1_ID      order on a B1 pair: compared with the stored rerun-v2.6.0 rows
   python b1c_more.py smoke-impacted PROJECT B1_ID   impacted on a B1 pair: compared with results/impacted/rows.jsonl
-Smoke results: results/b1c/smoke/{order,impacted}-PROJECT-ID12.json (selection counts only)."""
+  python b1c_more.py smoke-nodep PROJECT N         impacted no-dep-files against default on N B1 pairs (user, 22 Dec
+                                                    ~16:00Z): with no dependency file changed (pytest-impacted's own
+                                                    list, pytest_impacted.globs) the two selections must be equal; with
+                                                    one changed, no-dep-files must be a subset of default
+Smoke results: results/b1c/smoke/{order,impacted}-PROJECT-ID12.json, nodep-PROJECT.json (selection only)."""
 import json
 import os
 import socket
 import sys
 import time
 
-if len(sys.argv) != 4 or sys.argv[1] not in ("pair", "smoke-order", "smoke-impacted"):
+if len(sys.argv) != 4 or sys.argv[1] not in ("pair", "smoke-order", "smoke-impacted", "smoke-nodep"):
     sys.exit(__doc__)
 MODE, NAME, ARG = sys.argv[1:]
 sys.argv = ["b1c_tools.py"]
@@ -245,7 +249,86 @@ def smoke_impacted(b1_id):
             "tag": T.TAG, "machine": os.environ.get("B1C_MACHINE", "pc"), "at": now()}
 
 
+DEPF = """
+import json, sys
+from pathlib import PurePosixPath
+from pytest_impacted.globs import DEFAULT_DEPENDENCY_FILE_PATTERNS as N, DEFAULT_DEPENDENCY_GLOB_PATTERNS as G, matches_any_glob
+print(json.dumps([f for f in json.loads(sys.argv[1]) if PurePosixPath(f).name in N or matches_any_glob(f, G)]))
+"""
+
+
+def dep_files(files):
+    import subprocess
+    r = subprocess.run([os.path.join(IM.VENV, "bin", "python"), "-c", DEPF, json.dumps(files)], capture_output=True,
+                       text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def smoke_nodep(n):
+    """Both configurations on the same scenario state of N B1 pairs: loguru, the pairs of its stored impacted rows;
+    another project, its B1 pairs in Track F's order with those that change a dependency file first."""
+    C.use(NAME)
+    s = json.load(open(IM.SETTINGS))
+    st = s.get(f"b1/{NAME}") or s.get(f"b1c/{NAME}")     # same layout (b1c/: decided from the layout only)
+    rows = IM.rows_of("b1", NAME)
+    if NAME == "loguru":
+        ids = [x["id"] for x in map(json.loads, open(IM.ROWS)) if x.get("bench") == "b1" and x["project"] == NAME]
+        rows = [r for r in rows if r["id"] in ids]
+    else:
+        import subprocess
+        def chg(r):
+            out = subprocess.run(["git", "-C", PL.src_repo(), "diff", "--name-only", r["parent"], r["id"]],
+                                 capture_output=True, text=True).stdout.split()
+            return out
+        rows = sorted(rows, key=lambda r: 0 if dep_files(chg(r)) else 1)
+    rows = rows[:n]
+    out, ok = [], True
+    for r in rows:
+        p, c = r["parent"], r["id"]
+        tree = PL.make_tree(TREE, p)
+        try:
+            for sc in ("S", "F"):
+                if sc not in r or r[sc].get("timeout") or "failing" not in r[sc]:
+                    continue
+                stored, _ = apply(tree, p, c, sc)
+                IM.commit_state(tree)
+                got = {}
+                for cfg in ("default", "no-dep-files"):
+                    files, changed, secs, err = IM.select(tree, p, st, cfg)
+                    got[cfg] = {"files": files, "changed": changed, "error": err}
+                ch = got["default"]["changed"] or stored
+                dep = dep_files(ch)
+                a, b = got["default"]["files"], got["no-dep-files"]["files"]
+                if a is None or b is None:
+                    verdict, good = "a configuration gave no result", False
+                elif not dep:
+                    good = set(a) == set(b)
+                    verdict = "no dependency file changed: equal" if good else "no dependency file changed: NOT EQUAL"
+                else:
+                    good = set(b) <= set(a)
+                    verdict = "dependency file changed: subset" if good else "dependency file changed: NOT A SUBSET"
+                ok &= good
+                out.append({"id": c, "sc": sc, "dependency_files_changed": dep, "default_files": None if a is None else len(a),
+                            "nodep_files": None if b is None else len(b), "ok": good, "verdict": verdict,
+                            "errors": {k: v["error"] for k, v in got.items() if v["error"]}})
+        finally:
+            B.to_parent(tree, p)
+            PL.reset(tree)
+    return {"project": NAME, "tool": "impacted no-dep-files", "settings": st, "pairs": len(rows), "checks": out,
+            "all_ok": ok and bool(out), "rule": "no dependency file changed: equal to default; changed: subset of default",
+            "tag": T.TAG, "machine": os.environ.get("B1C_MACHINE", "pc"), "at": now()}
+
+
 if __name__ == "__main__":
+    if MODE == "smoke-nodep":
+        rec = smoke_nodep(int(ARG))
+        f = os.path.join(HERE, "results", "b1c", "smoke", f"nodep-{NAME}.json")
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        json.dump(rec, open(f, "w"), indent=1)
+        print(json.dumps({"all_ok": rec["all_ok"], "checks": [(x["id"][:10], x["sc"], x["dependency_files_changed"],
+                                                               x["default_files"], x["nodep_files"], x["verdict"])
+                                                              for x in rec["checks"]]}))
+        sys.exit(0)
     if MODE == "pair":
         pair(int(ARG))
     else:
