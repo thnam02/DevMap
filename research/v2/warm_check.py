@@ -32,22 +32,20 @@ _VER = {}
 
 def cpu_set():
     """The CPUs this process (and the snapshot processes it starts) may use: affinity, count, cgroup CPU quota."""
-    # (2026-12-22) read up to 3 times: one unreadable read (B1c loguru rank 0, at the pair's end) made the set look
-    # changed; a read that still fails is recorded as such (cpu_max_error) instead of as a different quota
-    quota, err = None, None
-    for _ in range(3):
-        try:
-            g = open("/proc/self/cgroup").read().strip().split(":")[-1]
-            quota, err = open(f"/sys/fs/cgroup{g.rstrip('/')}/cpu.max").read().strip(), None
-            break
-        except OSError as e:
-            err = repr(e)[:200]
-            time.sleep(0.1)
+    # (2026-12-22) the quota as it acts: no cpu.max file (systemd turns the cpu controller on for the jobs' slice only
+    # while some unit there has a CPU quota) and "max <period>" are the same, no quota: "max"; a quota "Q/P". Read as
+    # raw text, the two forms made every B1c selection look different from its recording (first step-4 pairs, 22 Dec).
+    # Any other failure to read is recorded as such and still counts as a difference.
+    try:
+        g = open("/proc/self/cgroup").read().strip().split(":")[-1]
+        raw = open(f"/sys/fs/cgroup{g.rstrip('/')}/cpu.max").read().split()
+        quota = "max" if raw[0] == "max" else f"{raw[0]}/{raw[1]}"
+    except FileNotFoundError:
+        quota = "max"
+    except (OSError, IndexError) as e:
+        quota = "unreadable: " + repr(e)[:150]
     aff = sorted(os.sched_getaffinity(0))
-    out = {"cpus": aff, "cpu_count": len(aff), "cpu_max": quota, "machine_cpus": os.cpu_count()}
-    if err:
-        out["cpu_max_error"] = err
-    return out
+    return {"cpus": aff, "cpu_count": len(aff), "cpu_max": quota, "machine_cpus": os.cpu_count()}
 
 
 def context(python):
