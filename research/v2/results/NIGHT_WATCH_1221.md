@@ -1469,3 +1469,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Incident 13:07-13:08Z: my first priority rule for the smoke tests (at most 2 at once) let a waiter held by that count
   trigger memguard's B1c rule three times: B3 sympy c0, B1 xarray c3 and c1 stopped and requeued (memory 52-92 GiB
   free: not counted for the three-stop rule). Count limit removed 13:09Z (slot.sh d80ebeb4).
+
+## 13:16Z — NameRTS smoke passed; NameRTS + EkstaP round switched on
+
+- b1c_smoke.py on B1 pvlib rank 0 with PROVISO_WORK as the real path: NameRTS 159 tests in 1 file in S and F, EkstaP
+  1,375 in 51, both equal to the stored B1 row. ~/cloud-queue/b1ct.rounds = more, nrek. The first failed run's record is
+  kept as results/b1c/smoke/ekstap-namerts-pvlib-r0.link-path-fault.json.
