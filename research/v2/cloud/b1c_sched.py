@@ -127,7 +127,8 @@ def zones(fl):
     except (OSError, ValueError):
         old = {}
     pins = {k: c for k, c in old.items() if k in fl}
-    for k in sorted(k for k, v in fl.items() if v[0] in LONG and k not in pins):
+    # (user, 22 Dec 04:45Z) a timeout's second run also gets a physical core of its own, both threads reserved
+    for k in sorted(k for k, v in fl.items() if (v[0] in LONG or v[2] == "t") and k not in pins):
         r = subprocess.run(["pgrep", "-af", f"cloud/cjob.sh {k} "], capture_output=True, text=True).stdout
         m = re.search(r"B1C_CPU=(\d+)", r)
         want = next((i for i, c in enumerate(PHYS) if m and int(m.group(1)) in c), None)
@@ -294,7 +295,7 @@ def launch(p, r, kind, n, fl):
     if p == "xarray":
         env.append(f"B1C_CPU={long_cpus(p, pins[key])[0]}")
     else:
-        env.append("B1C_CPUS=" + ",".join(map(str, long_cpus(p, pins[key]) if p in LONG else short)))
+        env.append("B1C_CPUS=" + ",".join(map(str, long_cpus(p, pins[key]) if p in LONG or kind == "t" else short)))
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, PY[p], "-u",
            # sqlglot: MALLOC_ARENA_MAX (~/cloud-queue/unit_props/sqlglot) reaches pytest only through envpass.py
            *([f"{V}/cloud/envpass.py"] if p == "sqlglot" else []), f"{V}/b1c.py", "pair", p, str(r)]
@@ -347,21 +348,28 @@ def main():
         room = top - rc - len(fl)   # every B1c run in flight, also those of the projects now on the PC
         if replay_waiting():
             room = 0
-        retry_on = any(k == "t" for _, _, k in mine.values())
-        if retry_on:
-            room = min(room, RETRY_MAX - len(fl))
         pend = [(p, r) for p in projects if C.cands(p) is not None for r in C.pending_retry(p)
                 if r not in running.get(p, [])]
         if pend:
-            # (fix, 2026-12-21) a timeout's second run first: no new run starts until 3 or fewer are in flight, then
-            # the second run starts and at most 4 run while it does
-            if len(fl) <= RETRY_MAX - 1 and room > 0:
+            # (user, 22 Dec 04:45Z; B1C_PREREG.md) a timeout's second run starts at once on a physical core of its own,
+            # both threads reserved, instead of waiting for the machine to be nearly idle (the rule of 21 Dec, under
+            # which the earlier second runs ran). No new run starts while one waits for a core; one core stays with
+            # the short runs in flight.
+            pins, short, res = zones(fl)
+            nshort = len(fl) - len(pins)
+            free = len(PHYS) - len(pins)
+            if free >= (2 if nshort else 1):
                 p, r = pend[0]
                 k = launch(p, r, "t", sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("timeout_retry")) + 1, fl)
                 fl[k] = mine[k] = (p, r, "t")
-            seen = set(fl)
-            state(f"{len(pend)} waiting (a timeout's second run is due)", 2 * CORES)   # NameRTS stays out: machine kept quiet
-            continue
+                running.setdefault(p, []).append(r)
+                room = top - rc - len(fl)
+                if replay_waiting():
+                    room = 0
+            else:
+                seen = set(fl)
+                state(f"{len(pend)} waiting (a timeout's second run waits for a core of its own)", 2 * CORES)
+                continue
         want = {}
         for p in projects:
             if C.cands(p) is None:
