@@ -1354,3 +1354,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - NAMERTS_ISOLATED_VS_ONEPROCESS.md regenerated (a0b2e33c; nriso_compare.py 63926d54): per bench and project pairs
   isolated / single-process (not run in isolation: memory, cost / isolated run failed / not yet run). B1b sphinx now 85
   of 85 isolated; B1b sympy 25 single-process (cost). Regenerated as each job finishes.
+
+## 11:27Z — user's corrections to the three-stop rule
+
+- B1b sympy record: "peak 109.9 GiB measured before its last stop, of 125 GiB on the machine" in place of "needs 40 to
+  80 GiB"; the rest kept.
+- Only guard stops from 2026-12-22T11:19:09Z count; earlier ones (the 21 December deadlocks among them) were harness
+  stalls. B1 dask, B1 xarray, B3 xarray start from zero (tested on a copy of the log). A job left out keeps its pairs
+  finished in isolation; only unfinished pairs take single-process rows (nriso_compare.py already did so).
+- memguard.sh deployed and restarted. The isolated / single-process table goes with the B1c pair-list report.
