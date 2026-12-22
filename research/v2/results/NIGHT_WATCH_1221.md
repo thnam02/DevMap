@@ -1737,3 +1737,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   regenerated: B1 xarray 50 pairs, none isolated, single-process rows labelled.
 - Both left-outs follow from NameRTS running beside the eight long step-4 runs since 21:15Z (MemAvailable dips under
   25 GiB). Still running: B1 dask c0 (queued chunk of a left-out job), B3 sympy c0 (1 counted stop). Told the user.
+
+## 22:14Z — night-watch check
+
+- Cloud: no failed unit, no step-4 FAULT, no error row. sqlalchemy 33/56, xarray 30/56 (8 long places), 41 queued;
+  128.0 h. NameRTS: only B3 sympy c0 running (1 counted stop); B1 dask c0 stopped 22:04Z, not requeued (job left out);
+  B1 dask c2 slot stop 22:10Z (not counted). MemAvailable 35 GiB, disk 187 GB.
+- PC step 4: dask r0 ok 2,429 s, r1 ok 1,770 s (first two pairs done; env c5efda39); dask r2, sympy r0, r1 running.
+  C: 17 GB, MemAvailable 11 GiB, no failed unit. Nothing unpushed.
+- Open with the user: hold NameRTS until step 4's long runs end, or keep; the 21 datasette pairs (rerun or label).
