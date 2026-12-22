@@ -1287,3 +1287,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   and sympy walking on the PC.
 - The cloud now runs only NameRTS (B1 dask, B1 xarray, B1b sympy, B1b sphinx), on the CPUs B1c no longer holds.
 - PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
+
+## 09:14Z — night watch
+
+- Cloud: B1c done; NameRTS only (B1 dask c0, B1b sphinx, B1b sympy, B3 xarray, B3 sphinx; B1 xarray c1 requeued).
+  With B1c's scheduler ended, memguard's earlier memory rules apply again (the user's no-freeze rule held until B1c's
+  plain runs ended): 08:59-09:01Z all five frozen at 9-14 GiB free; 09:11Z deadlock rule stopped and requeued B1 xarray
+  c1 (27 GiB); 09:11-09:12Z the others thawed. Now 7 of 16 cores, 17-21 GiB available, 250 GB of disk; 0 failed units.
+- PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free. Projection (breaking rates so far): 22 Dec 18:20Z.
