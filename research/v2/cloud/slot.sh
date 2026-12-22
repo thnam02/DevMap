@@ -81,12 +81,14 @@ while true; do
       room=0; [ $(( nb + cpus )) -le $top ] && room=1 ;;
     esac
     # (2026-12-22) B1c's smoke tests of the other tools (keys smk-*; user 12:25Z, item B): B1c work, ahead of NameRTS on
-    # the old benchmarks; at most 2 at once, within the 32 logical CPUs with B1c's (b1c.state) and NameRTS's declared
+    # the old benchmarks; within the 32 logical CPUs with B1c's (b1c.state) and NameRTS's declared
     # CPUs (cloud/memguard.sh stops the youngest NameRTS job while one waits, as for a B1c run)
     case $key in smk-*)
       bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
       nc=$(cat /tmp/cloudjobs/nriso-* /tmp/cloudjobs/smk-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
-      room=0; [ $(( bc + nc + cpus )) -le 32 ] && [ $(ls /tmp/cloudjobs | grep -c '^smk-') -lt 2 ] && room=1 ;;
+      # (13:09Z) no count limit: a waiter held by a count could not be helped by stopping NameRTS, and memguard stopped
+      # three NameRTS jobs for one such waiter (13:07-13:08Z); a smoke test waits only for CPUs
+      room=0; [ $(( bc + nc + cpus )) -le 32 ] && room=1 ;;
     esac
     # (user, 2026-12-21 ~18:52Z) the warm-base round-2 work runs on four cores of its own (cloud/b1c_sched.py): memory only
     case $key in wr2-*|wp2-*) room=1 ;; esac
