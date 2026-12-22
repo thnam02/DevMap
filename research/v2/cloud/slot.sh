@@ -50,7 +50,14 @@ while true; do
     if [ "$kind" = nriso ] && pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null; then
       # (user, 2026-12-21 ~18:40Z) NameRTS takes the cores B1c's plain runs (and the round-2 replay) leave free of the 16:
       # by declared CPUs only (B1c run 1, replay unit 2, NameRTS job 3), not by the load
-      [ $(( used + cpus )) -le 16 ] || room=0
+      # (user, 2026-12-22) B1c back to 24: by logical CPUs of 32, B1c's from b1c.state, NameRTS's declared; not the load
+      bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
+      nc=$(cat /tmp/cloudjobs/nriso-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
+      room=0; [ $(( bc + nc + cpus )) -le 32 ] && room=1
+      # the holds above still apply (prio.hold, disk.hold), as written there
+      [ -e /home/thnam/cloud-queue/prio.hold ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
+      [ -e /home/thnam/cloud-queue/disk.hold ] && \
+        ! { [ "$(cat /home/thnam/cloud-queue/disk.hold.by 2>/dev/null)" = prio ] && grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null; } && room=0
       pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
       [ $(( m - young )) -ge $(( 25 + res )) ] || room=0
     fi
@@ -67,7 +74,8 @@ while true; do
       nb=$(ls /tmp/cloudjobs | grep -c '^b1c-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
       # (22:15Z) no CPU-demand test: places are bounded by cores and placement (cloud/b1c_sched.py); demand peaks of
       # 22-35 with the replay running held starts for one to two minutes each
-      room=0; [ $(( nb + cpus )) -le $top ] && { [ $nn = 0 ] || [ $(( used + cpus )) -le 16 ]; } && room=1 ;;
+      # (user, 2026-12-22) B1c never waits for NameRTS: cloud/memguard.sh stops NameRTS when the two pass 32
+      room=0; [ $(( nb + cpus )) -le $top ] && room=1 ;;
     esac
     # (user, 2026-12-21 ~18:52Z) the warm-base round-2 work runs on four cores of its own (cloud/b1c_sched.py): memory only
     case $key in wr2-*|wp2-*) room=1 ;; esac
