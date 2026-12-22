@@ -2,7 +2,7 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (02:14Z, 22 December)
+## 0. Now (02:44Z, 22 December)
 
 - Final tool so far: proviso-v2.6.1. No tool has run on B1c; no pair list is frozen yet.
 - Timing block: held by the user (18:27Z) until warm base round 2 is reviewed. The PC runs B1c (dask, sympy).
