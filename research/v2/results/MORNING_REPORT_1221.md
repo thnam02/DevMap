@@ -2,11 +2,11 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (03:45Z, 22 December)
+## 0. Now (05:51Z, 22 December)
 
-- Final tool: proviso-v2.6.2 (47a42433, tagged 22 Dec by the user's decision; B1C_PREREG.md amended). No tool has run on B1c. Pair lists frozen: datasette, loguru, pylint, seaborn, sphinx (sqlglot when its overshoot runs end).
-- Timing block: with v2.6.2, waiting since 03:07Z for the PC's B1c runs in flight to end (hold set); then all 18 projects, plus recording with warming off.
-- Warm base round 2: adopted (user, 22 Dec). Replay 2,485 rows identical except B3 sphinx-11503 and B1 dask 279448836b98 F (results/warm_base2/NOTES.md).
+- Final tool: proviso-v2.6.2 (47a42433). No tool has run on B1c. Pair lists frozen (8 of 12): datasette, loguru, pylint, seaborn, sphinx, pvlib, pygments, sqlglot.
+- Timing block (v2.6.2): done 05:49Z, exit 0; warmed first selection matches Track F in 15 of 18 (results/warm_base2/TIMING.md).
+- Warm base round 2: adopted. Dask F row: reproduced by a CPU-set change between base snapshot and selection, warming on and off (NOTES.md); stress test and verdict wait for the user.
 - B1c cloud: back to 24 runs (user, 22 Dec), sqlalchemy and xarray each on its own core; NameRTS on idle CPUs, stopped when B1c waits.
 - NameRTS (7 jobs) starts on the logical CPUs B1c leaves of 32, only while no B1c candidate waits for a place; none started yet.
 
