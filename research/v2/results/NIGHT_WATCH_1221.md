@@ -1337,3 +1337,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - memguard "STUCK: cj-nriso-b1-dask-c0 frozen over 2 h" (11:15Z) is stale: that run was stopped by hand at 09:45Z and the
   chunk runs again (not frozen); memguard's own clock for it was not cleared by the hand stop.
 - PC: dask 4, sympy 2 runs; 0 failed; C: 17 GB free.
+
+## 11:19Z — user's decision: B1b sympy NameRTS isolation left out; three-stop rule
+
+- User (~11:20Z): B1b sympy NameRTS isolation left out, recorded "isolation not run (cost): needs 40 to 80 GiB for the
+  whole job and was stopped by the memory guard N times; running it alone would have held up B1c"; N = 4 (2026-12-21
+  11:51Z and 13:15Z B1c rule, 12-22 07:02Z memory under 25 GiB, 10:45Z deadlock); measured peak 112,541 MiB (109.9 GiB)
+  in its last run. Its 25 pairs take the stored single-process rows, labelled (results/cloud/nriso_memory/
+  b1b-sympy__sympy.json, 4b7c1f5f). Not requeued (held 10:46Z, its requeue loop ended).
+- Standing rule (user): a NameRTS isolation job the memory guard has stopped three times is left out and recorded the
+  same way, with its peak memory and number of stops; jobs that fit keep running. cloud/memguard.sh 7536399d
+  (deployed, md5 842b5572, restarted 11:19Z): at a stop that is the job's third or later, no requeue; record
+  results/cloud/nriso_memory/JOB.json; log "LEFT OUT (cost)". Stops counted from memguard.log, hand stops not counted.
+  Already past three, so left out at their next stop: B1 dask (8), B1 xarray (9), B3 xarray (2 + this would be 3);
+  B3 sympy 0, B3 sphinx 1. They keep running while they fit.
+- NAMERTS_ISOLATED_VS_ONEPROCESS.md regenerated (a0b2e33c; nriso_compare.py 63926d54): per bench and project pairs
+  isolated / single-process (not run in isolation: memory, cost / isolated run failed / not yet run). B1b sphinx now 85
+  of 85 isolated; B1b sympy 25 single-process (cost). Regenerated as each job finishes.
