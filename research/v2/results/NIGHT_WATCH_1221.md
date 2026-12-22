@@ -1177,3 +1177,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   nr_fill.py; scheduler, memguard and nr_fill restarted 02:59Z, runs in flight adopted). 03:00Z: 24 B1c runs, 32 CPUs held.
 - Timing block: warm_timing.py on v2.6.2 (results/warm_base2/), plus a measured recording with PROVISO_WARM_BASE=0 per project;
   comparison and matching rule unchanged. Dry run on loguru before it starts (rows in /tmp only).
+
+## 03:07Z — step-4 check tested, timing block waiting for its gap
+
+- test_warm_check.py on v2.6.2 (scratch, loguru's first B1 pair): ALL PASS (same context reads the cache; HOME, PATH,
+  DC_VALUE_BUDGET, interpreter each detected, cache deleted, fresh base, selections as case 1).
+- warm_timing.py dry run on loguru (rows in /tmp only, never reported): first try failed (the warmed recording reused the map
+  the unwarmed one had written); fixed (own map file), second try: unwarmed 37.8 s, warmed 41.2 s (warming 1.1 s), 9 of 9
+  selections equal, warm 0.33-0.39 s, cold 1.12-1.24 s.
+- 03:07Z lanes/warm_timing.sh started (tmux warmtiming): hold set, no new PC B1c run; the 6 in flight end by themselves
+  (sympy pairs up to about an hour), then the block (trackf-warm-*, 5 quiet minutes first), then the hold is lifted.
