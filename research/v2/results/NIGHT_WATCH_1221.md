@@ -1496,3 +1496,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cpu_max differences: superseded by the rule (kept) and running again (a2), as designed; sqlalchemy r0/r1 started
   before the fix too and will be handled the same if affected.
 - PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
+
+## 14:14Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row; step 4 at the cap. Pairs done (ValueRTS + testmon): datasette 21,
+  loguru 20, seaborn 16, pylint 9, sqlglot 8, sphinx 8, pvlib 4, pygments 2, sqlalchemy 2, xarray 1; 13.9 h, 398 queued.
+  sqlalchemy r0/r1 (started before the quota fix) came out clean, not superseded. Memory 60 GiB available, disk 232 GB.
+- NameRTS on the old benchmarks: memguard's B1C rule stopped B1 xarray c3, c1 and B1 dask c1, c0 for step-4 slots
+  (13:48-14:11Z, MemAvailable 25-51 GiB): requeued, not counted for the three-stop rule (counting rule pending the user).
+- PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
