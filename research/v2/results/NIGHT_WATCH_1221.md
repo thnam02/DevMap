@@ -1592,3 +1592,88 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - memguard B1C rule (slot stops, not counted): B1 xarray c3 18:04Z (66 GiB free), B3 sympy c0 18:11Z (48 GiB).
   NameRTS B1 dask c0 running.
 - PC: walks running, no failed units, C: 16 GB free; pulls current; nothing unpushed.
+
+## 18:44Z — night-watch check (held: Track F v2.6.2 timing block running; committed after it)
+
+- PC: trackf_final found the B1c walks (dask, sympy) complete at 18:18:26Z and started the timing block
+  trackf-v262-20261222T181826 (try 1). No commits, no PC work during it; this check read logs only. No failed units;
+  C: 15 GB free (17 GB at 16:44Z; over the 12 GB rule, watched).
+- Cloud: no failed unit, no FAULT, no error row; no memguard stop since 18:11Z. Pairs done (ValueRTS + testmon):
+  datasette 54/55, loguru 54/57, seaborn 50/51, pvlib 51/55, sphinx 46/51, sqlglot 46/57, pylint 38/52, sqlalchemy 21/56,
+  pygments 17/57, xarray 16/56; 86.9 h; no later round started yet. Memory 75 GiB available, disk 205 GB.
+
+## 19:13Z — night-watch check (held: timing block trackf-v262-20261222T181826 running)
+
+- PC: block running (try 1, since 18:18:26Z); read-only check; no failed units; C: 20 GB free.
+- Cloud: no failed unit, no FAULT, no error row. Pairs done (ValueRTS + testmon): seaborn 51/51 (all), loguru 56/57,
+  datasette 54/55, pvlib 53/55, sqlglot 50/57, sphinx 48/51, pylint 40/52, pygments 24/57, sqlalchemy 22/56,
+  xarray 18/56; 92.9 h. Memory 55 GiB available, disk 203 GB.
+- Later rounds: none started yet, seaborn included. By design (b1ct_sched.py) they take only the places no step-4 pair
+  can take, and with ~120 step-4 pairs still queued every place goes to step 4.
+- memguard: B1 xarray c1 stopped 19:03Z for MEMORY (MemAvailable 24 GiB, under 25), requeued. Memory stops since
+  11:19Z under the three-stop rule: B1 xarray c1 1, B3 sympy c0 1 (12:03Z deadlock); nothing left out. The 12:59Z
+  xarray c1 stop was the CPU rule and does not count.
+
+## 19:44Z — night-watch check (held: timing block running)
+
+- PC: block trackf-v262-20261222T181826 running; read-only; no failed units; C: 19 GB free.
+- Cloud: no failed unit, no FAULT, no error row. Pairs done (ValueRTS + testmon): datasette 55/55, loguru 57/57,
+  seaborn 51/51 (all three complete), sqlglot 55/57, pvlib 54/55, sphinx 50/51, pylint 43/52, pygments 36/57,
+  sqlalchemy 23/56, xarray 20/56; 100.0 h, 79 queued; later rounds not started (step 4 takes every place).
+  Memory 61 GiB available, disk 199 GB.
+- memguard slot stops (not counted): B1 xarray c1 19:16Z, B1 dask c0 19:28Z.
+
+## 20:14Z — night-watch check (held: timing block running)
+
+- PC: block trackf-v262-20261222T181826 running; read-only; no failed units; C: 19 GB free.
+- Cloud: no failed unit, no FAULT, no error row, no memguard stop since 19:28Z. Pairs done (ValueRTS + testmon):
+  complete: datasette 55, loguru 57, pvlib 55, seaborn 51, sphinx 51, sqlglot 57; pygments 47/57, pylint 46/52,
+  sqlalchemy 26/56, xarray 22/56; 109.5 h, 59 queued; later rounds not started. Memory 63 GiB available, disk 196 GB.
+
+## 20:3xZ — later rounds: two harness faults; both rounds off; step-4 detail files overwritten (datasette)
+
+- 20:22Z the first later rounds started on datasette (step 4 complete there).
+- "more" (b1c_more.py): every pair run of a project shared one tree (trees/b1cmore): concurrent runs hit git's
+  index.lock and could check out under each other, so its "ok" rows are not trusted either. The scheduler also counted
+  error ROWS (a run writes three), so rank 0 was faulted after one run. Paused at 20:24:53Z (b1ct.rounds). Fix
+  written (one tree per pair, MORE_FIX_T 20:35Z: earlier rows superseded; errors counted per run), uncommitted and not
+  deployed: the Track F block forbids commits on the PC; it goes in after the block.
+- "nrek" (b1c_tools.py, B1C_ROUND=nrek): rows status ok but NameRTS and EkstaP init failed in every one
+  (NameRTS/src/checksum.py load_code_from_pyc; namerts_driver shutil.copy). Worse: B1C_ROUND only moved the map; the
+  runs wrote S_/F_selections.json, config_excluded.json, nr-cache, ek-cache into proviso-work/v2/datasette/b1/ID12,
+  the step-4 pair directory. 34 step-4 selection files (datasette ranks 0-11, 13, 14, 16) no longer match the sha256
+  their step-4 rows record; no copy on the PC. Every other project's files match (checked against every row).
+  Step-4 rows themselves are intact. Rounds file emptied 20:30:10Z (standing permission: these runs' rows are
+  superseded anyway; marker ~/cloud-queue/nrek-stopped-20261222.txt; no nrek unit was running). Nothing deleted.
+- Asked the user how to recover the 15 datasette pairs' step-4 selection detail.
+
+## 20:44Z — night-watch check (held: timing block running); correction to 20:3xZ
+
+- Correction: at 20:30Z I listed units with the wrong systemctl scope (system, not --user) and wrote "no nrek unit was
+  running". Six nrek runs (datasette ranks 12, 15, 17-20) were in flight and ran to their end by 20:33:07Z. Damage
+  re-checked against every step-4 row: datasette 46 selection files over ranks 0-20 no longer match their rows'
+  sha256; every other project matches. No later-round unit has run since 20:33Z (rounds file empty).
+- PC: block trackf-v262-20261222T181826 running; read-only; no failed units; C: 19 GB free.
+- Cloud: no failed unit, no step-4 FAULT, no error row. Step 4 done: datasette, loguru, pvlib, pygments, seaborn,
+  sphinx, sqlglot all complete; pylint 50/52, sqlalchemy 27/56, xarray 24/56; 115.1 h; 9 runs (pinned places of the
+  long projects). Memory 86 GiB available, disk 194 GB. Monitor re-armed without the per-unit "Running as unit" lines.
+
+## 20:5xZ — Track F final block try 1 exit 1 (kept), try 2 started
+
+- trackf-v262-20261222T181826 ended 20:49:08Z with exit 1: RecursionError in heldout_b1.py make_tree (line 420). Cause:
+  trackf.py final calls setup(bench, p) for every item and heldout_b1 wraps PL.make_tree again on each call
+  (orig_make_tree = the already wrapped one), so the chain grew by one per held-out item until Python's recursion
+  limit at item 1102. Block not discarded ("end kept", others seen none): 1102 rows kept. Memory peak 16.0G (the
+  unit's cap) in the same unit; not the cause of the error, noted.
+- trackf_final try 2 (trackf-v262-20261222T204908) started at once; kept rows are not redone, so it runs only the
+  rest (s3transfer 6, urllib3) and stays far from the limit. Harness fix (wrap once) to be written after the block,
+  in its own commit; not needed for this block.
+
+## 20:56Z — Track F final block done; held entries above committed now
+
+- trackf_final: try 2 exit 0 at 20:55:52Z, not discarded; REPORT 20:55:56Z, rows_v262.jsonl (cef22da4), blocks.jsonl
+  (b9aa1212), V262.md (c3de36b9) committed and pushed by trackf_final. 1208 of 1208 items timed (1102 in try 1, 106 in
+  try 2), one row per item, every call rc 0. Selection differs from the stored v2.6.0 one in 9 rows, all b1/pylint S,
+  each with 0 tests more and 0 fewer (to look at: pylint is the one project with test ids carrying a path).
+- The entries from 18:44Z to 20:5xZ above were written during the block and appended now, as the block rule asks.
+- Harness fixes committed: b1c_more.py (one tree per pair) and cloud/b1ct_sched.py (MORE_FIX_T, errors per run).
