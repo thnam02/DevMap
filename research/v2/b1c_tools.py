@@ -124,11 +124,17 @@ def pair(name, rank):
         sys.exit(f"{name} runs on the {C.machine_of(name)}")
     pr = C.rows(name)[rank]
     tmp, settings = C.b1_settings(name, rank)
-    if settings["cpu_model"] != pr["settings"]["cpu_model"]:
-        sys.exit(f"{name} rank {rank}: plain run on {pr['settings']['cpu_model']}, this is {settings['cpu_model']}")
+    # plain rows written before df06f529 (21 Dec 16:38Z: the first PC rows of dask and sympy) hold no settings: there the
+    # row's machine stands in (one machine per name: the PC is one i5-14400F), and the row says the model was not recorded
+    plain_cpu = (pr.get("settings") or {}).get("cpu_model")
+    if plain_cpu is None and pr.get("machine") != os.environ.get("B1C_MACHINE", "pc"):
+        sys.exit(f"{name} rank {rank}: plain run on the {pr.get('machine')} with no settings recorded")
+    if plain_cpu is not None and settings["cpu_model"] != plain_cpu:
+        sys.exit(f"{name} rank {rank}: plain run on {plain_cpu}, this is {settings['cpu_model']}")
     fp, ok = C.fingerprint_ok(name)
     head = {"id": x["id"], "parent": x["parent"], "rank": rank, "machine": os.environ.get("B1C_MACHINE", "pc"), "env": fp,
-            "settings": settings, "plain_start": pr["start"], "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "settings": settings, "plain_start": pr["start"],
+            "plain_cpu_model": plain_cpu or f"not recorded (plain row before df06f529; machine {pr.get('machine')})", "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "cpu_set": warm_check.cpu_set()}    # fixed for the whole pair (b1_settings set the affinity)
     t = time.time()
     if not ok:
