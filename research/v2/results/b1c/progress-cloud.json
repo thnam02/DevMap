@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T01:01:30Z",
+ "at": "2026-12-22T01:22:08Z",
  "projects": {
   "datasette": {
    "examined": 50,
@@ -12,19 +12,19 @@
    "stop": null
   },
   "loguru": {
-   "examined": 48,
-   "eligible": 48,
-   "core": 48,
-   "breaking": 7,
+   "examined": 49,
+   "eligible": 49,
+   "core": 49,
+   "breaking": 8,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pvlib": {
-   "examined": 45,
-   "eligible": 45,
-   "core": 45,
+   "examined": 47,
+   "eligible": 47,
+   "core": 47,
    "breaking": 7,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -32,9 +32,9 @@
    "stop": null
   },
   "pygments": {
-   "examined": 20,
-   "eligible": 20,
-   "core": 20,
+   "examined": 27,
+   "eligible": 27,
+   "core": 27,
    "breaking": 5,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -42,9 +42,9 @@
    "stop": null
   },
   "pylint": {
-   "examined": 34,
-   "eligible": 34,
-   "core": 34,
+   "examined": 40,
+   "eligible": 40,
+   "core": 40,
    "breaking": 11,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -52,9 +52,9 @@
    "stop": null
   },
   "seaborn": {
-   "examined": 47,
-   "eligible": 47,
-   "core": 47,
+   "examined": 49,
+   "eligible": 49,
+   "core": 49,
    "breaking": 14,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -82,9 +82,9 @@
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 29,
-   "eligible": 29,
-   "core": 29,
+   "examined": 32,
+   "eligible": 32,
+   "core": 32,
    "breaking": 3,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -92,10 +92,10 @@
    "stop": null
   },
   "sphinx": {
-   "examined": 41,
-   "eligible": 41,
-   "core": 41,
-   "breaking": 10,
+   "examined": 45,
+   "eligible": 45,
+   "core": 45,
+   "breaking": 13,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
