@@ -1158,3 +1158,22 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   done, no pair list frozen yet. pylint 48, sqlalchemy 37, xarray 33; PC: dask 39, sympy 36.
 - PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:20Z (50 each), 23 Dec 00:40Z (breaking rates so far), 23 Dec 20:35Z (200 each); PC 22 Dec 06:30Z, 11:20Z, 24 Dec 02:25Z.
+
+## 03:01Z — user's decisions of 22 December, carried out
+
+- Warm base round 2 adopted. Tag proviso-v2.6.2 (annotated, thnam02, the user's message) on perf/warm-base 47a42433, pushed
+  (tag object e0745de0). proviso-v2.5.1, v2.6.0, v2.6.1 unchanged (local and remote checked). Worktree ~/devmap-v262 at the tag.
+- B1 dask 279448836b98 F: its row records reason null and full false (not a full-suite selection; every full-suite row in this
+  replay has full true, no ids and a reason); load then 16 of 16 cores busy, CPU demand 19.6-23.0, 106-108 GiB available.
+  No analysis step found with a time limit that ends in a full-suite selection. results/warm_base2/NOTES.md records the
+  fields; the "timeout, then full suite" note is held for the user, since the row does not show it.
+- B1C_PREREG.md: final tool proviso-v2.6.2 with the tag message (bf3ea328). warm_check.py: the tool process's Python in the
+  context, every warmed cache deleted on a mismatch (0e02bb8b); b1c_tools.py on v2.6.2 (3432627a). test_warm_check.py rerun
+  on v2.6.2 (scratch, never a B1c pair): running.
+- Cloud back to 24 (user): latch of 22:04Z lifted 02:59Z (kept as b1c.cap16.lifted-0259); CAP_SINCE moved to then, so the two
+  sqlglot hang rows do not re-latch it; sqlalchemy back to 16 only at 2,700 s, others at half the limit. b1c.state now gives
+  candidates waiting for a place and B1c's logical CPUs; NameRTS starts on the logical CPUs B1c leaves of 32 and is stopped
+  (never frozen) when the two pass 32 or a B1c candidate waits for a place (cloud/b1c_sched.py, slot.sh, memguard.sh,
+  nr_fill.py; scheduler, memguard and nr_fill restarted 02:59Z, runs in flight adopted). 03:00Z: 24 B1c runs, 32 CPUs held.
+- Timing block: warm_timing.py on v2.6.2 (results/warm_base2/), plus a measured recording with PROVISO_WARM_BASE=0 per project;
+  comparison and matching rule unchanged. Dry run on loguru before it starts (rows in /tmp only).
