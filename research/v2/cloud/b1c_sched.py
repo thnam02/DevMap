@@ -158,6 +158,14 @@ def enforce(fl, pins, short, res):
     inside = set()
     for d in glob.glob(f"{CG}/cj-*.service"):
         key = os.path.basename(d)[3:-8]
+        if key.startswith("b1ct-"):
+            # (user, 2026-12-22) a step-4 tool run keeps the CPU set it started with: never re-pinned while it runs
+            # (recording and every selection must see the same CPUs; warm_check.py, b1c_tools.py)
+            try:
+                inside.update(open(f"{d}/cgroup.procs").read().split())
+            except OSError:
+                pass
+            continue
         want = set(long_cpus(fl[key][0], pins[key])) if key in pins and key in fl else \
             set(res or short) if key.startswith(("wr2-", "wp2-")) else set(short)
         was = None
