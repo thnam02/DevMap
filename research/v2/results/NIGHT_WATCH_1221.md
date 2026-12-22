@@ -1546,3 +1546,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   "more" with order + both configurations. Scheduler restarted 16:16Z (adopted 15 runs in flight).
 - Estimate update from 251 step-4 rows (results/b1c/ESTIMATE.20261222T16.md): ValueRTS + testmon 1.29 days, everything
   2.28 days (step 3: 1.27 / 2.24); cloud ~$22 / ~$39. The NameRTS decision in B1C_PREREG.md stays as written at step 3.
+
+## 16:19Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. Pairs done (ValueRTS + testmon): datasette 46/55, loguru 40, seaborn 37,
+  pvlib 32, pylint 23, sphinx 23, sqlglot 20, sqlalchemy 11, xarray 7, pygments 2; 46.9 h, 262 queued. datasette's 9
+  remaining pairs (46-49, 53, 55, 59, 64, 66) are queued behind the cap, not faulted; no later round has started yet
+  (a project's later rounds start once none of its step-4 pairs is left to launch). Memory 68 GiB available, disk 218 GB.
+- memguard B1C rule (slot stops, never counted): B1 xarray c3 15:45Z, B1 dask c0 15:55Z, B1 xarray c1 16:06Z.
+  NameRTS B1 dask c0 and B3 sympy c0 running.
+- PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
