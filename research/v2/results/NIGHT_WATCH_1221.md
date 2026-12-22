@@ -1583,3 +1583,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - memguard B1C rule (slot stops, not counted): B3 sympy c0 17:20Z (33 GiB free), B1 dask c1 17:26Z (67 GiB).
   NameRTS B1 dask c0 and B1 xarray c3 running.
 - PC: walks running, no failed units, C: 16 GB free; pulls current; nothing unpushed.
+
+## 18:14Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. Pairs done (ValueRTS + testmon): datasette 52/55, loguru 52/57,
+  seaborn 49/51, pvlib 48/55, sphinx 42/51, sqlglot 40/57, pylint 35/52, sqlalchemy 18/56, xarray 15/56,
+  pygments 11/57; 77.9 h, 153 queued; no later round started yet. Memory 47 GiB available, disk 208 GB.
+- memguard B1C rule (slot stops, not counted): B1 xarray c3 18:04Z (66 GiB free), B3 sympy c0 18:11Z (48 GiB).
+  NameRTS B1 dask c0 running.
+- PC: walks running, no failed units, C: 16 GB free; pulls current; nothing unpushed.
