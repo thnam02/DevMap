@@ -12,9 +12,13 @@
     end); warm_check compares it (affinity, count, cgroup cpu.max) between recording and every selection. The cloud
     scheduler never re-pins a tool run (key b1ct-...) while it runs; a change seen at the end marks the row.
   - Refuses unless the project's pair list is frozen (results/b1c/PROJECT/pairs.json) and holds the pair, the machine is
-    the project's, the environment is B1's, and the go file overnight/b1c-tools.go exists (made after step 3).
-Wired here: ValueRTS, the traditional rule, testmon. NOT yet wired (step 3 decides or fixes them first): NameRTS, EkstaP,
-pytest-impacted, ValueRTS with order-in-file; the go file must not be made before they are.
+    the project's, the environment is B1's, and the project's go file overnight/b1c-tools.go.d/PROJECT exists and holds
+    the sha256 of that pairs.json (user, 2026-12-22: the go file is written per project, only for a frozen list).
+  - (user, 2026-12-22) The tools of a run: B1C_TOOLS (comma-separated; default "testmon"; ValueRTS and the traditional
+    rule always run, through b1.run_pair). Step 4 begins with ValueRTS and testmon on every pair of the frozen projects
+    (the first two pairs of each give the step-3 estimate; those rows are real step-4 rows). The other tools (NameRTS,
+    EkstaP, pytest-impacted, order-in-file) are connected separately, smoke-tested on a B1 pair first, and run on the
+    pairs ValueRTS and testmon have finished.
 Rows: results/b1c/PROJECT/tools.jsonl. Nothing here scores or summarises.
 
   python b1c_tools.py pair PROJECT RANK"""
@@ -35,8 +39,8 @@ import b1c as C  # noqa: E402
 import warm_check  # noqa: E402
 B, PL = C.B, C.PL
 assert B.I is I and PL.I is I and PL.REC is REC and os.path.realpath(I.__file__).startswith(os.path.realpath(WT) + os.sep)
-GO = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1c-tools.go")
-TOOLS = {"testmon"}
+GO_DIR = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1c-tools.go.d")
+TOOLS = set(filter(None, os.environ.get("B1C_TOOLS", "testmon").split(",")))
 
 
 def stored(path):
@@ -50,8 +54,8 @@ def stored(path):
 def run(p, c, plain_dir, tree_name, out_dir):
     """b1.run_pair on (p, c); plain outcomes from plain_dir, everything new in out_dir. Returns the row."""
     head = subprocess.run(["git", "-C", WT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    if head and head != COMMIT:
-        sys.exit(f"{WT} is at {head[:12]}, not at {TAG} ({COMMIT[:12]})")
+    if head != COMMIT:
+        sys.exit(f"{WT} is at {head[:12] or '(no git)'}, not at {TAG} ({COMMIT[:12]})")
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)       # no map of an earlier attempt is reused: its warmed base would not be there
     os.makedirs(out_dir)
@@ -76,7 +80,7 @@ def run(p, c, plain_dir, tree_name, out_dir):
         w.remove()
         PL.run_tests, PL.make_tree, B.tools_available, PL.WORK = o_run, o_tree, o_av, o_work
     row.update({"warm_base": w.result(), "plain_runs_read": sorted(read), "plain_runs_made": sorted(made),
-                "tag": TAG, "tool_commit": COMMIT})
+                "tag": TAG, "tool_commit": COMMIT, "tools_on": sorted(TOOLS)})
     return row
 
 
@@ -85,8 +89,12 @@ def pair(name, rank):
     f = os.path.join(C.OUT, name, "pairs.json")
     if not os.path.exists(f):
         sys.exit(f"{name}: pair list not frozen: no tool runs")
-    if not os.path.exists(GO):
-        sys.exit(f"no go file {GO}: step 4 has not started")
+    import hashlib
+    go = os.path.join(GO_DIR, name)
+    if not os.path.exists(go):
+        sys.exit(f"no go file {go}: step 4 has not started for {name}")
+    if open(go).read().split()[0] != hashlib.sha256(open(f, "rb").read()).hexdigest():
+        sys.exit(f"{name}: pairs.json differs from the list the go file was written for")
     doc, x = json.load(open(f)), C.cands(name)[rank]
     if x["id"] not in json.dumps(doc):
         sys.exit(f"{name} rank {rank} is not in the frozen list")
