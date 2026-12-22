@@ -5,7 +5,10 @@ The tool's cache key holds the code, the Python version and the fixes that are o
 path, HOME, PATH or the value budget, which the snapshot processes also receive. (user, 2026-12-22, proviso-v2.6.2) The two
 per-base analyses (computed-lookup patterns, name index) are cached under a key of base commit and files only, and run
 in the tool's own process: their result depends on that process's Python (its ast), which the key does not hold. So the
-tool process's Python (real path and version) is part of the context too. So here:
+tool process's Python (real path and version) is part of the context too. (user, 2026-12-22, dask F row) Import-time
+values can depend on the CPUs visible to the process (dask's CPU_COUNT: the machine's CPUs, the process's affinity and
+its cgroup's CPU quota), which the key does not hold either: the CPU set (affinity, its count, the cgroup's cpu.max)
+is part of the context. So here:
   - when the recording warms the base (impact.warm_base), what those processes get is written beside the cache
     (.dc-engine/base_context.json): interpreter (real path of its environment's python, and its version), the tool
     process's Python (real path, version), HOME, PATH,
@@ -27,6 +30,18 @@ CACHES = ("importstate_base.json", "import_funcs.json", "importstate_cur.json",
 _VER = {}
 
 
+def cpu_set():
+    """The CPUs this process (and the snapshot processes it starts) may use: affinity, count, cgroup CPU quota."""
+    quota = None
+    try:
+        g = open("/proc/self/cgroup").read().strip().split(":")[-1]
+        quota = open(f"/sys/fs/cgroup{g.rstrip('/')}/cpu.max").read().strip()
+    except OSError:
+        pass
+    aff = sorted(os.sched_getaffinity(0))
+    return {"cpus": aff, "cpu_count": len(aff), "cpu_max": quota, "machine_cpus": os.cpu_count()}
+
+
 def context(python):
     if python not in _VER:
         _VER[python] = subprocess.run([python, "-c", "import sys; print(sys.version)"], capture_output=True,
@@ -35,7 +50,8 @@ def context(python):
             "tool_python": os.path.realpath(sys.executable), "tool_python_version": sys.version,   # (v2.6.2) the analyses
             "HOME": os.environ.get("HOME", "/tmp"), "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
             "DC_VALUE_BUDGET": os.environ.get("DC_VALUE_BUDGET", "200000"),
-            "PROVISO_OFF": os.environ.get("PROVISO_OFF", ""), "PROVISO_FIX": os.environ.get("PROVISO_FIX")}
+            "PROVISO_OFF": os.environ.get("PROVISO_OFF", ""), "PROVISO_FIX": os.environ.get("PROVISO_FIX"),
+            **cpu_set()}   # (user, 2026-12-22) the CPU set
 
 
 class WarmCheck:
