@@ -32,7 +32,10 @@ while true; do
     why=; [ -n "$bw" ] && why="$bw waits for a slot (MemAvailable $m GiB)"; [ -z "$why" ] && [ $m -lt 25 ] && why="MemAvailable $m GiB, under 25"
     # (user, 2026-12-21 ~18:40Z) NameRTS runs on what B1c leaves of the 16 cores: stopped too when the declared CPUs pass 16
     used=$(cat /tmp/cloudjobs/* 2>/dev/null | awk '{s += $1} END {print s + 0}')
-    [ -z "$why" ] && [ $used -gt 16 ] && why="B1c, replay and NameRTS declare $used CPUs, over 16"
+    # (user, 2026-12-22) B1c back to 24 runs: NameRTS on the logical CPUs B1c leaves of 32 (b1c.state "cpus C")
+    bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
+    nc=$(cat /tmp/cloudjobs/nriso-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
+    [ -z "$why" ] && [ $(( bc + nc )) -gt 32 ] && why="B1c holds $bc logical CPUs, NameRTS declares $nc: over 32"
     bs=$(cut -d' ' -f1 /home/thnam/cloud-queue/b1c.state 2>/dev/null)
     [ -z "$why" ] && [ "${bs:-0}" != 0 ] && why="$bs B1c candidates wait for a place"
     [ -z "$why" ] && grep -q waiting /home/thnam/cloud-queue/wr2.state 2>/dev/null && why="a replay unit waits"
