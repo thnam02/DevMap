@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-22T13:44:17Z",
+ "projects": {
+  "sympy": {
+   "examined": 55,
+   "eligible": 55,
+   "core": 50,
+   "breaking": 14,
+   "extension_breaking": 1,
+   "done": false,
+   "stop": null
+  },
+  "dask": {
+   "examined": 80,
+   "eligible": 80,
+   "core": 50,
+   "breaking": 12,
+   "extension_breaking": 5,
+   "done": false,
+   "stop": null
+  }
+ },
+ "note": "plain runs only; no tool has run"
+}
