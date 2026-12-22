@@ -1223,3 +1223,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Frozen: pvlib 55 pairs (200-candidate cap, 12 breaking, 112 ineligible), pygments 57, sqlglot 57. Cloud rows checked
   equal to the PC's copy first. 8 of 12 lists frozen; xarray, sqlalchemy (cloud), dask, sympy (PC) walking.
 - NameRTS on the cloud: B1b sympy (05:07Z) and B1 xarray (05:12Z) started on CPUs B1c left.
+
+## 06:15Z — night watch
+
+- Cloud: 12 long B1c runs (xarray 58 examined / 9 breaking, sqlalchemy 52 / 10), no other candidate due by the walk
+  rule; NameRTS B1b sympy and B1 xarray running; 0 failed units; 74 GiB available, 254 GB of disk.
+- PC: B1c resumed after the timing block (dask 3, sympy 3 runs); 0 failed; C: 18 GB free.
+- Projection (breaking rates so far): cloud 22 Dec 13:45Z, PC 22 Dec 14:45Z.
