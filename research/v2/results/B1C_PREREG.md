@@ -277,3 +277,15 @@ project's half its limit, at most 16 runs go on. The eligibility and breaking ru
 per project, and per project the eligible pairs and the replaced ones with reasons; 3 the estimate from the first two
 pairs of each project, including the plain-run cost of the extension, and the NameRTS inclusion decision; 4 after the
 tag, all tools, ValueRTS and testmon first; 5 scoring once, H1 and H2 once, `results/b1c/RESULTS.md`.
+
+**Step 3: NameRTS inclusion decision (22 December 2026, written before any NameRTS run on a B1c pair).** Applied by
+the rule above to the step-3 estimate (`b1c_estimate.py`, `results/b1c/ESTIMATE.md` and `estimate.json`).
+Memory: single-process NameRTS ran on every B1 pair and scenario of each of the 12 projects on the PC (24 GiB), so
+it fits on both machines (the cloud has 125 GiB).
+Time: NameRTS is projected from B1's stored single-process times as a multiple of B1's ValueRTS + testmon tool time.
+The multiples per project are: datasette 1.02, loguru 0.58, pvlib 0.43, pygments 0.07, pylint 0.47, seaborn 0.49,
+sphinx 0.41, sqlalchemy 0.37, sqlglot 0.35, xarray 0.35, dask 0.50 and sympy 0.33. All are at most 2.
+Decision: **NameRTS (single-process) runs on all 12 projects; no project is "NameRTS not run (cost)".** Some inputs are
+still provisional: sqlalchemy and xarray had no step-4 row yet, and dask and sympy's lists are not frozen yet. Their
+multiples come from B1 and do not depend on the B1c times, so the decision does not wait for them. Per the rule, it is
+not revisited after results.
