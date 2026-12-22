@@ -2,13 +2,13 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (03:07Z, 22 December)
+## 0. Now (03:14Z, 22 December)
 
 - Final tool: proviso-v2.6.2 (47a42433, tagged 22 Dec by the user's decision; B1C_PREREG.md amended). No tool has run on B1c; no pair list is frozen yet.
 - Timing block: with v2.6.2, waiting since 03:07Z for the PC's B1c runs in flight to end (hold set); then all 18 projects, plus recording with warming off.
 - Warm base round 2: adopted (user, 22 Dec). Replay 2,485 rows identical except B3 sphinx-11503 and B1 dask 279448836b98 F (results/warm_base2/NOTES.md).
 - B1c cloud: back to 24 runs (user, 22 Dec), sqlalchemy and xarray each on its own core; NameRTS on idle CPUs, stopped when B1c waits.
-- NameRTS (7 jobs) waits until no B1c run and no replay unit waits.
+- NameRTS (7 jobs) starts on the logical CPUs B1c leaves of 32, only while no B1c candidate waits for a place; none started yet.
 
 ## 1. Stop items waiting for you
 
