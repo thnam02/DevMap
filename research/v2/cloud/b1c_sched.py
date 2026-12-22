@@ -201,7 +201,9 @@ ONE_AT_A_TIME = {"pylint"}
 CAP_HIGH = 24
 LONG = {"xarray", "sqlalchemy"}
 CAPF, CAP16 = f"{H}/cloud-queue/b1c.cap", f"{H}/cloud-queue/b1c.cap16"
-CAP_SINCE = "2026-12-21T18:52"   # suites that ended after this count for the way back
+CAP_SINCE = "2026-12-22T02:58"   # suites that ended after this count for the way back
+# (user, 2026-12-22) "back to 24, with the long suites protected": the latch of 22:04Z (sqlglot rank 25, a hang: its second
+# run took 4 minutes; rank 32 the same at 01:25Z) lifted; only suites from now on count for the way back
 
 
 def is_long(p):
@@ -303,6 +305,12 @@ def launch(p, r, kind, n, fl):
     return key
 
 
+def state(waiting, cpus):
+    """~/cloud-queue/b1c.state: "N waiting ... cpus C" (first field: B1c candidates waiting for a place)."""
+    open(f"{H}/cloud-queue/b1c.state.new", "w").write(f"{waiting} cpus {cpus}\n")
+    os.replace(f"{H}/cloud-queue/b1c.state.new", f"{H}/cloud-queue/b1c.state")
+
+
 def main():
     projects = [p for p in C.START if C.machine_of(p) == "cloud"]
     given_up = set()
@@ -352,6 +360,7 @@ def main():
                 k = launch(p, r, "t", sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("timeout_retry")) + 1, fl)
                 fl[k] = mine[k] = (p, r, "t")
             seen = set(fl)
+            state(f"{len(pend)} waiting (a timeout's second run is due)", 2 * CORES)   # NameRTS stays out: machine kept quiet
             continue
         want = {}
         for p in projects:
@@ -388,9 +397,15 @@ def main():
             fl[k] = mine[k] = (p, r, "a")
             running.setdefault(p, []).append(r)
             room -= 1
-        enforce(fl, *zones(fl))
-        # for cloud/slot.sh, memguard.sh, nr_fill.py: candidates that wait for a place (NameRTS runs only when none does)
-        open(f"{H}/cloud-queue/b1c.state", "w").write(f"{sum(len(ks) for ks, _ in want.values())} waiting\n")
+        pins, short, res = zones(fl)
+        enforce(fl, pins, short, res)
+        # for cloud/slot.sh, memguard.sh, nr_fill.py (user, 2026-12-22: "idle cores go to NameRTS, stopped when B1c
+        # waits"): the candidates that wait for a place (no room, or every place of their kind taken), and the logical
+        # CPUs B1c's runs hold (a long run both threads of its core, a short run one); NameRTS uses the rest of the 32
+        nshort = len(fl) - len(pins)
+        full = {True: len(pins) >= LONG_MAX, False: nshort >= len(short)}
+        state(f"{sum(len(ks) for p, (ks, _) in want.items() if room <= 0 or full[is_long(p)])} waiting "
+              f"({sum(len(ks) for ks, _ in want.values())} candidates left)", 2 * len(pins) + nshort)
         seen = set(fl)
 
 
