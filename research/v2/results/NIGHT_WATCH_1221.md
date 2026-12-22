@@ -1149,3 +1149,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - sqlglot rank 32's second run started 02:14Z (3 plain runs in flight). Cloud: 0 failed units, 260 GB of disk; B1c fills again when it ends.
 - PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:25Z (50 each), 23 Dec 06:15Z (breaking rates so far), 23 Dec 20:35Z (200 each); PC 22 Dec 06:25Z, 11:25Z, 24 Dec 02:40Z.
+
+## 02:44Z — night watch
+
+- sqlglot rank 32's second run 02:14-02:17Z: no timeout (a hang again, as rank 25). Cloud refilled: 16 B1c runs (8 long), 14 of 16 cores
+  busy, 115 GiB available, 259 GB of disk, 0 failed units.
+- Walks: core complete (50 eligible) for datasette, loguru, pvlib, pygments, seaborn, sqlglot, sphinx; extension runs in flight, no walk
+  done, no pair list frozen yet. pylint 48, sqlalchemy 37, xarray 33; PC: dask 39, sympy 36.
+- PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:20Z (50 each), 23 Dec 00:40Z (breaking rates so far), 23 Dec 20:35Z (200 each); PC 22 Dec 06:30Z, 11:20Z, 24 Dec 02:25Z.
