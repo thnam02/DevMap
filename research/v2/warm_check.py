@@ -32,14 +32,22 @@ _VER = {}
 
 def cpu_set():
     """The CPUs this process (and the snapshot processes it starts) may use: affinity, count, cgroup CPU quota."""
-    quota = None
-    try:
-        g = open("/proc/self/cgroup").read().strip().split(":")[-1]
-        quota = open(f"/sys/fs/cgroup{g.rstrip('/')}/cpu.max").read().strip()
-    except OSError:
-        pass
+    # (2026-12-22) read up to 3 times: one unreadable read (B1c loguru rank 0, at the pair's end) made the set look
+    # changed; a read that still fails is recorded as such (cpu_max_error) instead of as a different quota
+    quota, err = None, None
+    for _ in range(3):
+        try:
+            g = open("/proc/self/cgroup").read().strip().split(":")[-1]
+            quota, err = open(f"/sys/fs/cgroup{g.rstrip('/')}/cpu.max").read().strip(), None
+            break
+        except OSError as e:
+            err = repr(e)[:200]
+            time.sleep(0.1)
     aff = sorted(os.sched_getaffinity(0))
-    return {"cpus": aff, "cpu_count": len(aff), "cpu_max": quota, "machine_cpus": os.cpu_count()}
+    out = {"cpus": aff, "cpu_count": len(aff), "cpu_max": quota, "machine_cpus": os.cpu_count()}
+    if err:
+        out["cpu_max_error"] = err
+    return out
 
 
 def context(python):
