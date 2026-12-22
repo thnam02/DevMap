@@ -51,6 +51,13 @@ if os.environ.get("MALLOC_ARENA_MAX"):
 assert B.I is I and PL.I is I and PL.REC is REC and os.path.realpath(I.__file__).startswith(os.path.realpath(WT) + os.sep)
 GO_DIR = os.path.join(os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2"), "overnight", "b1c-tools.go.d")
 TOOLS = set(filter(None, os.environ.get("B1C_TOOLS", "testmon").split(",")))
+# (2026-12-22) B1C_ROUND: a later round of step 4 on a pair whose ValueRTS + testmon row is done (e.g. "nrek": NameRTS
+# and EkstaP). Its rows go to tools-ROUND.jsonl, its files to PL.WORK/b1c-ROUND/ID12, its tree is b1c-ROUND-rRANK, and
+# it starts from a copy of the step-4 map (PL.WORK/b1/ID12/covmap.json), which b1.covmap_at reuses: ValueRTS is not
+# recorded again (its entries in these rows are a by-product and are not scored). On the cloud NameRTS needs
+# PROVISO_WORK as a real path (/home/thnam is a link; NameRTS resolves the project root and refuses paths through it).
+ROUND = os.environ.get("B1C_ROUND", "")
+SUF = f"-{ROUND}" if ROUND else ""
 
 
 def stored(path):
@@ -69,6 +76,11 @@ def run(p, c, plain_dir, tree_name, out_dir):
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)       # no map of an earlier attempt is reused: its warmed base would not be there
     os.makedirs(out_dir)
+    if ROUND:
+        src = os.path.join(PL.WORK, "b1", c[:12], "covmap.json")
+        if not os.path.exists(src):
+            raise RuntimeError(f"round {ROUND}: no step-4 map {src}")
+        shutil.copyfile(src, os.path.join(out_dir, "covmap.json"))
     read, made = [], []
     o_run, o_tree, o_av, o_work = PL.run_tests, PL.make_tree, B.tools_available, PL.WORK
 
@@ -123,8 +135,8 @@ def pair(name, rank):
         row = {"status": "error", "error": f"environment hash {fp.get('hash')} is not B1's"}
     else:
         try:
-            row = run(x["parent"], x["id"], os.path.join(PL.WORK, "b1c", x["id"][:12]), f"b1c-r{rank}",
-                      os.path.join(PL.WORK, "b1", x["id"][:12]))
+            row = run(x["parent"], x["id"], os.path.join(PL.WORK, "b1c", x["id"][:12]), f"b1c{SUF}-r{rank}",
+                      os.path.join(PL.WORK, f"b1c-{ROUND}" if ROUND else "b1", x["id"][:12]))
             row["plain"] = {"base_s": pr.get("base_s"), "S_run_s": (pr.get("S") or {}).get("run_s"), "F_run_s": (pr.get("F") or {}).get("run_s")}
             for k in ("base_s",):      # read back, not run: the plain run's own time
                 row[k] = pr.get(k)
@@ -133,10 +145,11 @@ def pair(name, rank):
     end = warm_check.cpu_set()
     row = {**head, **row, "secs": round(time.time() - t, 1), "cpu_set_end": end,
            "cpu_set_changed": end != head["cpu_set"]}
-    with open(os.path.join(C.OUT, name, "tools.jsonl"), "a") as fh:
+    row["round"] = ROUND or "vt"
+    with open(os.path.join(C.OUT, name, f"tools{SUF}.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
     shutil.rmtree(tmp, ignore_errors=True)
-    shutil.rmtree(os.path.join(PL.WORK, "trees", f"b1c-r{rank}"), ignore_errors=True)
+    shutil.rmtree(os.path.join(PL.WORK, "trees", f"b1c{SUF}-r{rank}"), ignore_errors=True)
     print(json.dumps({k: row.get(k) for k in ("id", "rank", "status", "error", "secs")}))   # no selection, no score
 
 
