@@ -1143,3 +1143,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   tonight for a sqlglot hang (rank 25's second run took 4 minutes). Left as the rule says; reported to the user.
 - Cloud: 0 failed units, 120 GiB available, 260 GB of disk. PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:05Z (50 each), 23 Dec 05:00Z (breaking rates so far), 23 Dec 20:20Z (200 each); PC 22 Dec 06:35Z, 10:40Z, 24 Dec 03:30Z.
+
+## 02:14Z — night watch
+
+- sqlglot rank 32's second run started 02:14Z (3 plain runs in flight). Cloud: 0 failed units, 260 GB of disk; B1c fills again when it ends.
+- PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:25Z (50 each), 23 Dec 06:15Z (breaking rates so far), 23 Dec 20:35Z (200 each); PC 22 Dec 06:25Z, 11:25Z, 24 Dec 02:40Z.
