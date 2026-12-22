@@ -1107,3 +1107,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   held-out under way. About 01:30Z.
 - PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:30Z (50 each), 23 Dec 01:30Z (breaking rates so far), 23 Dec 22:05Z (200 each); PC 22 Dec 06:50Z, 09:05Z, 24 Dec 05:40Z.
+
+## 00:44Z — night watch
+
+- Cloud: 16 B1c runs (8 long), 4 replay units, 0 failed units; 16 of 16 cores busy, 112 GiB available, 259 GB of disk.
+- Round-2 replay: 34 of 43 units done. B1 complete. Differing rows: the B1 dask row (recorded, not reproduced) and B3
+  sphinx-doc__sphinx-11503 (OpenHands, A: 36 tests against 135), the known non-reproducing row. B3 flask: 8 rows without a stored
+  selection (known). All others identical. Held-out under way; about 01:30Z.
+- PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:40Z (50 each), 23 Dec 02:25Z (breaking rates so far), 23 Dec 21:45Z (200 each); PC 22 Dec 06:50Z, 09:35Z, 24 Dec 05:35Z.
