@@ -1251,3 +1251,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Final-tool Track F block: trackf.py final + lanes/trackf_final.sh (tmux trackffinal, 07:04Z), waits for the PC's
   walks; 1,208 items, about 2.3 h; smoke test on two items equal to the stored selections. The v2.6.2 worktree got
   Track F's five harness files (copies from the v2.6.0 worktree, research/ only; src clean).
+
+## 07:14Z — night watch
+
+- Cloud: 12 long B1c runs (xarray 69 / 11 breaking, sqlalchemy 57 / 12); NameRTS: 07:02Z memguard stopped and requeued
+  B1b sympy c0 (MemAvailable 24 GiB, under 25: the rule); B1 xarray and dask jobs running. 13 of 16 cores busy, 93 GiB
+  available, 253 GB of disk; 0 failed.
+- PC: dask 3, sympy 3 runs; 0 failed; C: 18 GB free; trackf_final waiting for the walks.
+- Projection (breaking rates so far): cloud 22 Dec 11:35Z, PC 22 Dec 15:25Z.
