@@ -1194,3 +1194,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   0 failed units; 259 GB of disk. Long runs each on their own core (affinity listed below in the reply).
 - PC: hold set 03:07Z for the timing block; 5 B1c runs still in flight (one ended 03:13Z); 0 failed units; C: 21 GB free.
 - Projection: cloud 22 Dec 06:35Z (50 each), 23 Dec 01:30Z (breaking rates so far), 23 Dec 20:45Z (200 each).
+
+## 03:45Z — night watch; five pair lists frozen
+
+- Walks complete (15 breaking pairs): datasette (stop rank 66), loguru (93), pylint (52), seaborn (55), sphinx (56), sqlglot (72).
+  Frozen and pushed (b1c.py freeze; pairs.json and PAIRS.md each its own commit): datasette 55 pairs, loguru 57, pylint 52,
+  seaborn 51, sphinx 51 (50 core each; 0 ineligible; 0-4 candidates run past the stop point, listed, not in the set).
+  sqlglot: 4 runs past its stop point still in flight; frozen when they end. No tool has run.
+- Cloud: cap 24, 23-24 B1c runs, 32 logical CPUs held, 24 candidates waiting for a place, NameRTS out; 0 failed units;
+  113 GiB available, 259 GB of disk.
+- Push: 102 commits were waiting at 03:44Z (the hourly rounds had not pushed); pushed by hand, 0 left. GitHub reports the
+  repository moved to thnam02/DevMap (same owner; pushes still accepted at the old address).
+- PC: timing-block hold since 03:07Z; 1 B1c run left in flight (sympy rank 40); C: 21 GB free.
+- Projection: cloud 22 Dec 06:10Z (50 each), 22 Dec 18:00Z (breaking rates so far), 23 Dec 20:10Z (200 each).
