@@ -10,13 +10,46 @@ log() { echo "$(date -u +%FT%TZ) memguard: $*" >> $L; }
 exec 9>/tmp/memguard.lock; flock -n 9 || exit 0
 log start
 declare -A since; dl=
+# (user, 2026-12-22) "any NameRTS isolation job that the memory guard has stopped three times is left out": recorded as
+# "isolation not run (cost)" with its peak memory and the number of stops (results/cloud/nriso_memory/JOB.json, read by
+# nriso_compare.py; its pairs take the stored single-process rows, labelled), and not requeued. Its chunks that run go
+# on. A job's stops: this log's memguard stop lines for any of its chunks (hand stops by the night watch not counted).
+leftout() {   # $1 unit about to be stopped, $2 why; returns 0 when the job is left out (then no requeue)
+  local u=$1 why=$2 k job n pk
+  k=${u#cj-nriso-}; job=${k%-c*}
+  n=$(grep -v 'NIGHT WATCH' /home/thnam/cloud-logs/memguard.log | grep -cE "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)")
+  n=$(( n + 1 )); [ $n -ge 3 ] || return 1
+  pk=$(cat $C/$u.service/memory.peak 2>/dev/null || cat $C/$u.service/memory.current 2>/dev/null || echo 0)
+  python3 - "$job" "$n" "$pk" "$u" "$why" <<'PY'
+import json, os, sys, time
+job, n, pk, unit, why = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
+f = f"/home/thnam/proviso-dev/research/v2/results/cloud/nriso_memory/{job}.json"
+b, p = job.split("-", 1)
+d = json.load(open(f)) if os.path.exists(f) else {"bench": b.upper().replace("B1B", "B1b"), "project": p, "chunk": "all",
+     "pair_ids": "all", "status": "isolation not run (cost)", "decided": "user, 2026-12-22: a NameRTS isolation job the "
+     "memory guard has stopped three times is left out, recorded with its peak memory and the number of stops; the "
+     "stored single-process rows for its pairs, labelled", "machine": "cloud", "stops_detail": []}
+now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+d["stops_detail"].append(f"{now} {unit}: {why}")
+d["stops"] = n
+d["peak_mib_seen"] = max(d.get("peak_mib_seen", 0), pk // 1048576)
+d["peak_gib_seen"] = round(d["peak_mib_seen"] / 1024, 1)
+d["why"] = (f"stopped by the memory guard {n} times (peak {d['peak_gib_seen']} GiB); running it alone would have "
+            "held up the other jobs")
+os.makedirs(os.path.dirname(f), exist_ok=True)
+open(f + ".new", "w").write(json.dumps(d, indent=1) + "\n"); os.replace(f + ".new", f)
+PY
+  log "LEFT OUT (cost): $u stopped, not requeued: memory guard stop $n of job $job (rule: 3), peak $(( pk / 1073741824 )) GiB; $why"
+  return 0
+}
 nrstop() {   # stop and requeue one NameRTS unit: the stop marker first, so cjob.sh records it as stopped, not a success
   local u=$1 why=$2
   mkdir -p /home/thnam/cloud-queue/requeue /home/thnam/cloud-queue/stopped
-  touch /home/thnam/cloud-queue/requeue/${u#cj-}; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${u#cj-}
+  local lo=0; leftout $u "B1C RULE: $why" && lo=1
+  [ $lo = 1 ] || touch /home/thnam/cloud-queue/requeue/${u#cj-}; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${u#cj-}
   rm -f /home/thnam/cloud-queue/loadpause/$u
   systemctl --user thaw $u.service 2>/dev/null; systemctl --user stop $u.service; unset since[$u]
-  log "B1C RULE: $u stopped and requeued: $why"
+  [ $lo = 1 ] || log "B1C RULE: $u stopped and requeued: $why"
 }
 while true; do
   # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end (cloud/b1c_sched.py running): no NameRTS unit is frozen to
@@ -111,10 +144,11 @@ while true; do
       done
       [ -n "$young" ] || young=$any
       if [ -n "$young" ]; then
-        mkdir -p /home/thnam/cloud-queue/requeue; touch /home/thnam/cloud-queue/requeue/${young#cj-}
+        lo=0; leftout $young "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB (line ${line}) for 10 min" && lo=1
+        mkdir -p /home/thnam/cloud-queue/requeue; [ $lo = 1 ] || touch /home/thnam/cloud-queue/requeue/${young#cj-}
         mkdir -p /home/thnam/cloud-queue/stopped; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${young#cj-}   # cjob.sh records it
         systemctl --user thaw $young.service; systemctl --user stop $young.service; unset since[$young]
-        log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB (line ${line}) for 10 min: $young stopped and requeued"
+        [ $lo = 1 ] || log "DEADLOCK: every NameRTS job frozen, MemAvailable ${m} GiB (line ${line}) for 10 min: $young stopped and requeued"
       fi
       dl=
     fi
