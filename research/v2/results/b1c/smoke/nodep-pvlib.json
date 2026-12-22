@@ -1,0 +1,125 @@
+{
+ "project": "pvlib",
+ "tool": "impacted no-dep-files",
+ "settings": {
+  "module": "pvlib",
+  "layout": "pvlib/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "pairs": 5,
+ "checks": [
+  {
+   "id": "41d6022c27792ea68a4e725c063f161506d79458",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 62,
+   "nodep_files": 57,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "41d6022c27792ea68a4e725c063f161506d79458",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 62,
+   "nodep_files": 57,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "496b5681997792f736a75a62713021e7db62f444",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 59,
+   "nodep_files": 54,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "496b5681997792f736a75a62713021e7db62f444",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 59,
+   "nodep_files": 54,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "sc": "S",
+   "dependency_files_changed": [],
+   "default_files": 51,
+   "nodep_files": 51,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "sc": "F",
+   "dependency_files_changed": [],
+   "default_files": 51,
+   "nodep_files": 51,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "sc": "S",
+   "dependency_files_changed": [],
+   "default_files": 54,
+   "nodep_files": 54,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "sc": "F",
+   "dependency_files_changed": [],
+   "default_files": 60,
+   "nodep_files": 60,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "15d09111e2191c94216341674d44aaa0a4413f64",
+   "sc": "S",
+   "dependency_files_changed": [],
+   "default_files": 55,
+   "nodep_files": 55,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "15d09111e2191c94216341674d44aaa0a4413f64",
+   "sc": "F",
+   "dependency_files_changed": [],
+   "default_files": 55,
+   "nodep_files": 55,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  }
+ ],
+ "all_ok": true,
+ "rule": "no dependency file changed: equal to default; changed: subset of default",
+ "tag": "proviso-v2.6.2",
+ "machine": "cloud",
+ "at": "2026-12-22T16:14:44Z"
+}
