@@ -2,9 +2,13 @@
 selection, checked on every pair of B1c's step 4 (b1c_tools.py) and written in its row.
 
 The tool's cache key holds the code, the Python version and the fixes that are on; it does not hold the interpreter's
-path, HOME, PATH or the value budget, which the snapshot processes also receive. So here:
+path, HOME, PATH or the value budget, which the snapshot processes also receive. (user, 2026-12-22, proviso-v2.6.2) The two
+per-base analyses (computed-lookup patterns, name index) are cached under a key of base commit and files only, and run
+in the tool's own process: their result depends on that process's Python (its ast), which the key does not hold. So the
+tool process's Python (real path and version) is part of the context too. So here:
   - when the recording warms the base (impact.warm_base), what those processes get is written beside the cache
-    (.dc-engine/base_context.json): interpreter (real path of its environment's python, and its version), HOME, PATH,
+    (.dc-engine/base_context.json): interpreter (real path of its environment's python, and its version), the tool
+    process's Python (real path, version), HOME, PATH,
     DC_VALUE_BUDGET (with the tool's defaults), and PROVISO_OFF / PROVISO_FIX;
   - before every selection the same is read again and compared. Different, or a cached base without a recorded context
     (a map reused from an earlier run): the cached base and what derives from it are deleted, so that the selection
@@ -14,10 +18,12 @@ Only outside wrappers around the tool's functions: nothing under src changes. On
 import json
 import os
 import subprocess
+import sys
 import time
 
 CTX = "base_context.json"
-CACHES = ("importstate_base.json", "import_funcs.json", "importstate_cur.json")
+CACHES = ("importstate_base.json", "import_funcs.json", "importstate_cur.json",
+          "lookup_patterns.json", "names_index3.json", "names_index3-hints.json")   # (v2.6.2) all that warming writes
 _VER = {}
 
 
@@ -26,6 +32,7 @@ def context(python):
         _VER[python] = subprocess.run([python, "-c", "import sys; print(sys.version)"], capture_output=True,
                                       text=True).stdout.strip()
     return {"interpreter": os.path.abspath(python), "interpreter_version": _VER[python],   # as importstate.snapshot
+            "tool_python": os.path.realpath(sys.executable), "tool_python_version": sys.version,   # (v2.6.2) the analyses
             "HOME": os.environ.get("HOME", "/tmp"), "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
             "DC_VALUE_BUDGET": os.environ.get("DC_VALUE_BUDGET", "200000"),
             "PROVISO_OFF": os.environ.get("PROVISO_OFF", ""), "PROVISO_FIX": os.environ.get("PROVISO_FIX")}
