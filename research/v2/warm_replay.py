@@ -333,13 +333,24 @@ def warm_redo(tree, cov, ctx, caches, rel):
             except (OSError, ValueError, KeyError):
                 FRESH["head"] = None
             FRESH["item"] = False
+        # (22 Dec, dask F row) WB_AFFINITY=warm:CPUS or first:CPUS: this process's CPUs (which the snapshot
+        # subprocesses inherit) become CPUS after warming, or after the pair's first selection
+        aff = os.environ.get("WB_AFFINITY", "")
+        if aff.startswith("warm:") and not FRESH.get("aff_done"):
+            os.sched_setaffinity(0, {int(c) for c in aff[5:].split(",")})
+            FRESH["aff_done"] = True
         t = time.time()
         with Watch(tree) as w:
             sel, why = I.selection(tree, cov, PL.PY)
+        if aff.startswith("first:") and not FRESH.get("aff_done"):
+            os.sched_setaffinity(0, {int(c) for c in aff[6:].split(",")})
+            FRESH["aff_done"] = True
         rec["selection_s"] = round(time.time() - t, 2)
     rec.update({"raw": None if sel is None else sorted(sel), "reason": why.get("reason"), "keys": w.keys,
                 **w.fields(), "warm_steps": FRESH.get("steps"), "warm_s": FRESH["warm_s"], "warm_ok": FRESH.get("warm_ok"),
                 "head": FRESH["head"], "renamed": renamed})
+    if os.environ.get("WB_WHY"):   # (22 Dec, dask F row) the selection's whole explanation: changed files and keys
+        rec["why"] = {k: (v[:400] if isinstance(v, list) else v) for k, v in (why or {}).items()}
     return {"v2.6.0": rec}, {"equal": True}
 
 
@@ -382,6 +393,8 @@ def warm_new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_unive
                                       "other_outside_snapshots", "analyses", "warm_steps")}}
         if os.environ.get("WB_RAW"):
             out.update({"switch": SWITCH, "raw": rec["raw"], "stored": st, "keys": rec["keys"], "head": rec["head"]})
+        if os.environ.get("WB_WHY"):
+            out["why"] = rec.get("why")
         if not rec["keys"]:
             out["key_equal"] = None   # the selection did not need the base snapshot (no module-level edit)
         if out["identical"] is False:
