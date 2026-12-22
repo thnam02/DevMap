@@ -1677,3 +1677,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   each with 0 tests more and 0 fewer (to look at: pylint is the one project with test ids carrying a path).
 - The entries from 18:44Z to 20:5xZ above were written during the block and appended now, as the block rule asks.
 - Harness fixes committed: b1c_more.py (one tree per pair) and cloud/b1ct_sched.py (MORE_FIX_T, errors per run).
+
+## 21:01Z — dask and sympy lists frozen; step 4 started on the PC
+
+- Walks complete (trackf_final saw them at 18:18Z). b1c.py freeze: dask 58 pairs (50 core + 8 extension breaking;
+  stop: 15 breaking pairs at rank 97; none ineligible), sympy 52 (50 + 2; 15 breaking at rank 55; none ineligible).
+  pairs.json/PAIRS.md committed (25522dac, d783e6e4, 767b416e, 167999b8) and pushed; go files written 20:58:40Z with
+  sha256 equal to the pushed copies. No B1c pair of any project is a B1 pair (checked on both machines), so step 4's
+  out-dir (P/b1/ID12, deleted before each run by b1c_tools.py) holds no B1 data anywhere.
+- PC step-4 runner written: lanes/b1ct_pc.py (c7075d7f): b1c_tools.py pair, testmon on, 3 runs at most, MemAvailable
+  >= 6 GiB, C: > 14 GB, hold file, timing blocks freeze runs; first two pairs per project first; two launches without
+  a good row = FAULT.
+- First start 20:58:43Z: all three runs failed at once (KeyError 'settings': the first 10 dask and 8 sympy PC plain rows
+  predate df06f529 and hold no settings); no row written; runner stopped 20:59:34Z. Fix cc73a117: for such rows the
+  row's machine stands in for the CPU check and the row records "plain_cpu_model: not recorded". Restarted 21:00:06Z:
+  sympy r0, r1 and dask r0 running.
