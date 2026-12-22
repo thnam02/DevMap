@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T06:50:00Z",
+ "at": "2026-12-22T07:50:16Z",
  "projects": {
   "datasette": {
    "examined": 67,
@@ -72,21 +72,21 @@
    "stop": "15 breaking pairs reached at rank 72"
   },
   "xarray": {
-   "examined": 64,
-   "eligible": 64,
+   "examined": 75,
+   "eligible": 75,
    "core": 50,
-   "breaking": 9,
-   "extension_breaking": 0,
+   "breaking": 11,
+   "extension_breaking": 2,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 56,
-   "eligible": 56,
+   "examined": 61,
+   "eligible": 61,
    "core": 50,
-   "breaking": 12,
-   "extension_breaking": 3,
+   "breaking": 13,
+   "extension_breaking": 4,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
