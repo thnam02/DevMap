@@ -24,6 +24,7 @@ Partial: projects whose isolation runs are still in progress count only through 
 | B3 | mwaskom__seaborn | 31 | 31 | 0 | 31 | 15 | 14 (14) → 14 (14) | 1 (1) → 1 (1) | 0 | 27.8 → 27.8 | 4.4 → 4.4 | +0.00 |
 | B3 | pallets__flask | 8 | 8 | 0 | 8 | 0 | 0 (0) → 0 (0) | 0 (0) → 0 (0) | 0 | 6.4 → 6.4 | 0.0 → 0.0 | +0.00 |
 | B3 | pydata__xarray | 93 | 93 | 0 | 93 | 74 | 69 (65) → 69 (65) | 5 (5) → 5 (5) | 0 | 64.3 → 64.3 | 86.4 → 86.4 | +0.03 |
+| B3 | sphinx-doc__sphinx | 125 | 125 | 0 | 125 | 84 | 62 (61) → 64 (63) | 4 (4) → 4 (4) | 5 | 59.7 → 60.3 | 68.3 → 67.8 | +0.58 |
 
 Pairs per counted project: isolated, or NameRTS's stored single-process rows (labelled by why). Every table that uses NameRTS's result takes the isolated row where there is one and the single-process row otherwise.
 
@@ -53,7 +54,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 | B3 | pydata__xarray | 74 | 74 | 0 | 0 | 0 | — |
 | B3 | pylint-dev__pylint | 18 | 0 | 0 | 0 | 18 | — |
 | B3 | pytest-dev__pytest | 8 | 0 | 0 | 0 | 8 | — |
-| B3 | sphinx-doc__sphinx | 84 | 0 | 0 | 0 | 84 | — |
+| B3 | sphinx-doc__sphinx | 84 | 84 | 0 | 0 | 0 | — |
 | B3 | sympy__sympy | 123 | 0 | 0 | 0 | 123 | — |
 
 Pooled per benchmark:
@@ -62,11 +63,11 @@ Pooled per benchmark:
 |---|---|---|---|---|---|---|---|
 | B1 | 712 | 81 | 59 (59) → 60 (60) | 16 (16) → 16 (16) | 1 | 41.8 → 42.3 | +0.48 (-62.6, +95.3) |
 | B1b | 107 | 100 | 93 (93) → 93 (93) | 7 (7) → 7 (7) | 0 | 50.5 → 51.0 | +0.50 (-0.9, +16.2) |
-| B3 | 132 | 89 | 83 (79) → 83 (79) | 6 (6) → 6 (6) | 0 | 52.2 → 52.2 | +0.02 (+0.0, +2.7) |
+| B3 | 257 | 173 | 145 (140) → 147 (142) | 10 (10) → 10 (10) | 5 | 55.9 → 56.1 | +0.29 (-0.9, +14.0) |
 
-Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 mwaskom__seaborn 16; B3 pallets__flask 8 (not a counted B3 project); B3 pydata__xarray 19.
+Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 mwaskom__seaborn 16; B3 pallets__flask 8 (not a counted B3 project); B3 pydata__xarray 19; B3 sphinx-doc__sphinx 41.
 
-Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sphinx-doc__sphinx; B3 sympy__sympy.
+Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sympy__sympy.
 
 B1 dask chunk 3 (12 pairs): **did not run in isolation (memory)**; oom-killed in each of 2 runs, peak 24.24 GiB; NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask-c3.json).
 
