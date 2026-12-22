@@ -1704,3 +1704,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (adopted 8 runs): "0 waiting", three NameRTS jobs on the old benchmarks started at once.
 - PC: step 4 running (sympy r0, r1, dask r0, since 21:00Z); no row yet; no failed unit; C: 18 GB; MemAvailable 19 GiB.
   Nothing unpushed. Monitor re-armed (now also the PC step-4 log).
+
+## 21:44Z — night-watch check
+
+- Cloud: no failed unit, no step-4 FAULT, no error row. sqlalchemy 31/56, xarray 28/56 (8 long places), 45 pairs
+  queued; 123.6 h. NameRTS on the old benchmarks now on the free CPUs: B1 dask c0, c1, B1 xarray c1, B3 sympy c0.
+  Memory stops (counted, three-stop rule): B1 dask c0 21:32Z, B1 xarray c3 21:33Z (MemAvailable 24 GiB); counted since
+  11:19Z: B1 dask c0 1, B1 xarray c1 1, B1 xarray c3 1, B3 sympy c0 1; nothing left out. MemAvailable 33 GiB, disk 189 GB.
+- PC step 4: first row dask r0 21:40:57Z, ok, 2,429 s (estimate 3,133 s/pair), machine pc, env c5efda39 (as the plain
+  run), 12 CPUs no quota, plain_cpu_model "not recorded" as designed; testmon and ValueRTS ran. dask r1, sympy r0, r1
+  running. C: 17 GB, MemAvailable 14 GiB, no failed unit; nothing unpushed.
