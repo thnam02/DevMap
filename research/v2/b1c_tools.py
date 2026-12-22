@@ -1,10 +1,11 @@
 """b1c_tools.py (user, 2026-12-21; results/B1C_PREREG.md, step 4): the tools on one frozen B1c pair, by B1's own code
-(b1.run_pair) with the tagged ValueRTS (proviso-v2.6.1, its worktree's src imported before anything else).
+(b1.run_pair) with the tagged ValueRTS (proviso-v2.6.2, its worktree's src imported before anything else).
 
   - The pair's plain runs are not repeated: every outcomes file the step-2 run stored for it (base, S, F, the 3 + 3
     re-runs) is read back, and the tree has the same name and path as in step 2. An outcomes file that is not stored
     is run and listed in the row (plain_runs_made).
-  - warm_check.py on every selection: recording and selection must share the interpreter, HOME, PATH and value budget,
+  - warm_check.py on every selection: recording and selection must share the interpreter, the tool process's Python,
+    HOME, PATH and value budget,
     else the cached base is deleted, a fresh one is taken and the row is marked (row["warm_base"]).
   - Refuses unless the project's pair list is frozen (results/b1c/PROJECT/pairs.json) and holds the pair, the machine is
     the project's, the environment is B1's, and the go file overnight/b1c-tools.go exists (made after step 3).
@@ -22,8 +23,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TAG, WT = "proviso-v2.6.1", os.environ.get("B1C_TAG_TREE") or os.path.expanduser("~/devmap-v261")
-COMMIT = "534ba2341b7aa9121c016873616fe9357a64e929"
+TAG, WT = "proviso-v2.6.2", os.environ.get("B1C_TAG_TREE") or os.path.expanduser("~/devmap-v262")
+COMMIT = "47a4243395ab19f62e881fe64fb1a26951486ca3"     # (user, 2026-12-22) the final tool
 sys.path[:0] = [os.path.join(WT, "src"), HERE]
 from dc_engine import impact as I, importstate as IS, record as REC  # noqa: E402,E401
 import b1c as C  # noqa: E402
