@@ -20,7 +20,10 @@ declare -A since; dl=
 leftout() {   # $1 unit about to be stopped, $2 why; returns 0 when the job is left out (then no requeue)
   local u=$1 why=$2 k job n pk
   k=${u#cj-nriso-}; job=${k%-c*}
-  n=$(awk '$1 >= "2026-12-22T11:19:09Z"' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -cE "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)")
+  # (2026-12-22 12:55Z, pending the user's word) only MEMORY stops count: B1C RULE stops made only to free a slot for
+  # step 4 while memory was ample (MemAvailable >= 25 GiB in the line) are not counted; they are logged as before
+  n=$(awk '$1 >= "2026-12-22T11:19:09Z"' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -E "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)" \
+      | awk '!/B1C RULE/ {c++; next} { if (match($0, /MemAvailable [0-9]+ GiB/)) { v = substr($0, RSTART+13, RLENGTH-17) + 0; if (v < 25) c++ } } END {print c+0}')
   n=$(( n + 1 )); [ $n -ge 3 ] || return 1
   pk=$(cat $C/$u.service/memory.peak 2>/dev/null || cat $C/$u.service/memory.current 2>/dev/null || echo 0)
   python3 - "$job" "$n" "$pk" "$u" "$why" <<'PY'
@@ -48,7 +51,9 @@ PY
 nrstop() {   # stop and requeue one NameRTS unit: the stop marker first, so cjob.sh records it as stopped, not a success
   local u=$1 why=$2
   mkdir -p /home/thnam/cloud-queue/requeue /home/thnam/cloud-queue/stopped
-  local lo=0; leftout $u "B1C RULE: $why" && lo=1
+  local lo=0 ma
+  ma=$(sed -n 's/.*MemAvailable \([0-9]*\) GiB.*/\1/p' <<< "$why")
+  if [ -n "$ma" ] && [ "$ma" -lt 25 ]; then leftout $u "B1C RULE: $why" && lo=1; fi
   [ $lo = 1 ] || touch /home/thnam/cloud-queue/requeue/${u#cj-}; date -u +%FT%TZ > /home/thnam/cloud-queue/stopped/${u#cj-}
   rm -f /home/thnam/cloud-queue/loadpause/$u
   systemctl --user thaw $u.service 2>/dev/null; systemctl --user stop $u.service; unset since[$u]
