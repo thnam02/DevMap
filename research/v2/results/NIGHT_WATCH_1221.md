@@ -1475,3 +1475,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - b1c_smoke.py on B1 pvlib rank 0 with PROVISO_WORK as the real path: NameRTS 159 tests in 1 file in S and F, EkstaP
   1,375 in 51, both equal to the stored B1 row. ~/cloud-queue/b1ct.rounds = more, nrek. The first failed run's record is
   kept as results/b1c/smoke/ekstap-namerts-pvlib-r0.link-path-fault.json.
+
+## 13:17Z — night-watch check
+
+- Cloud: 15 tmux sessions; units: 16 step-4 runs (sqlalchemy 6 and xarray 2 on their own cores, 8 short), NameRTS B1
+  dask c0, c1 running; B3 sympy c0, B1 xarray c1/c3 and B1 dask c3 wait for a slot (step 4 holds 24 of 32 logical CPUs).
+  No failed unit, no FAULT, no error row. Memory 65 GiB available, disk 235 GB free, ssh fine.
+- Step 4: ValueRTS + testmon pairs done datasette 6, loguru 6, seaborn 5, pylint 3, sqlglot 3, sphinx 3, pvlib 2,
+  pygments 2, sqlalchemy 0, xarray 0 (first long pairs still running); 3.7 h. Later rounds on (more, nrek), none started
+  yet (they wait until each project's vt pairs are all launched).
+- PC: B1c walks dask and sympy running (to 15 breaking ~4.2 h); all loops present, no failed units; trackf_final waits
+  for the walks; C: 17 GB free (over 14). Pulls current, nothing unpushed. Monitor re-armed (b3yi226k6).
