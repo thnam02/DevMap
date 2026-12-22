@@ -1303,3 +1303,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   B1 dask c0 stopped and requeued (marker first; its unfinished pair reruns); memguard then thawed B1b sympy and B3
   sphinx (42 GiB available). 249 GB of disk; 0 failed units.
 - PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
+
+## 10:16Z — night watch; second cloud stall behind frozen B1b sympy
+
+- Cloud: again 0 of 16 cores at 10:14Z: memguard froze all at 9 GiB free (09:52Z), its deadlock rule requeued B1
+  xarray c3 (10:02Z) and thawed B1b sphinx (3 GiB) alone; B1b sympy (90 GiB) and B3 sphinx stayed frozen, and with
+  one job running neither rule fires again. 10:15Z by hand (sympy first, 12-21): B3 sphinx and B1b sphinx stopped and
+  requeued, marker first (their in-flight pairs rerun); memguard thawed B1b sympy (93 GiB, running), 28 GiB available.
+  nr_fill starts a new job only at 41 GiB available. 248 GB of disk; 0 failed units.
+- Open: memguard's two rules (deadlock: none running; thaw alone: none running) both miss the case "one small job
+  runs, the big one stays frozen"; twice by hand this morning. Not changed yet.
+- PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
