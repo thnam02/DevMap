@@ -1207,3 +1207,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   repository moved to thnam02/DevMap (same owner; pushes still accepted at the old address).
 - PC: timing-block hold since 03:07Z; 1 B1c run left in flight (sympy rank 40); C: 21 GB free.
 - Projection: cloud 22 Dec 06:10Z (50 each), 22 Dec 18:00Z (breaking rates so far), 23 Dec 20:10Z (200 each).
+
+## 05:51Z — user's decisions of 04:45Z; dask F row (a); timing block done; three more lists frozen
+
+- Dask F row: notes facts only, no timeout note (user). (a) read on the cloud (scratch trees, round-2 source): one
+  changed file, private tree, no contamination; with the CPUs held fixed 1,737 (only dask:__git_revision__ changed);
+  with the CPUs changed between the base snapshot and a selection 17,156, the stored count, via dask's CPU_COUNT keys,
+  warming on (e2) and off (e3, the stored row's S/F pattern). The 22:38Z CPUs are not logged. results/warm_base2/NOTES.md.
+  Stress test (b) and the verdict wait for the user (the test as specified, CPUs fixed, would show 0 of 40).
+- Pygments rank 104: timed out (hang) 04:50Z; under the amendment its second run started 04:54:33Z on core 2 (both
+  threads, checked) and ended 04:56Z, ok. cloud/b1c_sched.py and B1C_PREREG.md committed after the block.
+- Timing block (v2.6.2, 18 projects): exit 0, nothing discarded, report and rows pushed by lanes/warm_timing.sh
+  (results/warm_base2/TIMING.md); warmed first selection matches Track F in 15 of 18 (not: pygments, sphinx, dask).
+  Hold lifted 05:49Z; PC B1c resumed.
+- Frozen: pvlib 55 pairs (200-candidate cap, 12 breaking, 112 ineligible), pygments 57, sqlglot 57. Cloud rows checked
+  equal to the PC's copy first. 8 of 12 lists frozen; xarray, sqlalchemy (cloud), dask, sympy (PC) walking.
+- NameRTS on the cloud: B1b sympy (05:07Z) and B1 xarray (05:12Z) started on CPUs B1c left.
