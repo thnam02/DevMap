@@ -1,0 +1,25 @@
+{
+ "bench": "B1",
+ "project": "dask",
+ "chunk": "all",
+ "pair_ids": "all",
+ "status": "isolation not run (cost)",
+ "decided": "user, 2026-12-22: a NameRTS isolation job the memory guard has stopped three times is left out, recorded with its peak memory and the number of stops; the stored single-process rows for its pairs, labelled",
+ "machine": "cloud",
+ "stops_detail": [
+  "2026-12-22T21:49:28Z cj-nriso-b1-dask-c1: B1C RULE: MemAvailable 23 GiB, under 25"
+ ],
+ "stops": 3,
+ "peak_mib_seen": 14238,
+ "peak_gib_seen": 13.9,
+ "why": "peak 13.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs",
+ "counted_stops_detail": [
+  "2026-12-22T21:32:30Z memguard: B1C RULE: cj-nriso-b1-dask-c0 stopped and requeued: MemAvailable 24 GiB, under 25",
+  "2026-12-22T21:46:19Z memguard: B1C RULE: cj-nriso-b1-dask-c0 stopped and requeued: MemAvailable 24 GiB, under 25",
+  "2026-12-22T21:49:28Z memguard: LEFT OUT (cost): cj-nriso-b1-dask-c1 stopped, not requeued: memory guard stop 3 of job b1-dask (rule: 3), peak 13 GiB; B1C RULE: MemAvailable 23 GiB, under 25"
+ ],
+ "note_stops_detail": "stops_detail as memguard.sh wrote it holds only the last stop; counted_stops_detail (added 2026-12-22 ~22:00Z by Claude from memguard.log) lists every counted stop of the job since 11:19:09Z",
+ "remaining_chunks": "c0, c2, c3 still queued at 21:49Z; they run if they fit (user 11:20Z: jobs that fit keep running) and any further memory stop leaves that chunk out at once",
+ "uncounted_stops": 10,
+ "peaks_note": "peak_gib_seen is the stopped unit's (c1) peak; c0's run stopped by the B1C slot rule at 19:28Z had peaked at 51.7 GiB (52916 MiB, cjob line in tmux nriso-b1-dask)"
+}
