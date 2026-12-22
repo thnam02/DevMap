@@ -1449,3 +1449,23 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Three-stop rule: memguard now counts only memory stops (MemAvailable < 25 GiB, deadlock). The B1C-rule stops made
   only for a step-4 slot with 27-64 GiB free are not counted (B1 xarray c1 x2, B1 dask c0/c1), pending the user's word.
 - Smoke test NameRTS + EkstaP: b1c_smoke.py on B1 pvlib rank 0 (cloud, unit cj-smk-nrek-pvlib-r0, NameRTS slot class).
+
+## 13:13Z — item B: the other tools connected to the B1c runner
+
+- Smoke tests on B1 pairs (never B1c), results/b1c/smoke/ on the cloud:
+  - EkstaP (B1 pvlib rank 0, through b1.run_pair): same selection as the stored B1 row in S and F (1,375 tests, 51 files).
+  - order-in-file (b1c_more.py on B1 loguru 940b7cfea0be): v2.6.2 with F2 gives exactly the stored v2.6.0+order entry in S
+    and F; v2.6.2's default reproduces v2.6.0's stored default ("check" equal, raw selection equal).
+  - pytest-impacted default (B1 loguru 06e0d3adfed7): identical to the stored row in S and F, changed files equal.
+    no-dep-files: no stored B1 row exists for any pair, so it cannot be smoke-tested as asked; held off B1c, user to decide.
+  - NameRTS: the first smoke run failed at init on the cloud: /home/thnam is a link and NameRTS resolves the project root,
+    then refuses paths given through the link (the cloud's isolation jobs already use the real path). Rerun with
+    PROVISO_WORK as the real path: running (init 88 s). NameRTS and EkstaP select test files by relative path, so the
+    path in test ids (pylint: 11 of 2,004) does not enter their scoring.
+- Runner: b1c_tools.py B1C_ROUND (a later round from a copy of the step-4 map: ValueRTS not recorded again; rows in
+  tools-ROUND.jsonl); b1c_more.py (order-in-file, impacted); impacted/settings.json "b1c/P" from layouts only;
+  b1ct_sched.py later rounds switched on by ~/cloud-queue/b1ct.rounds ("more" now; "nrek" once its smoke passes), on
+  pairs with a good vt row, a project's later rounds after all its vt pairs are launched.
+- Incident 13:07-13:08Z: my first priority rule for the smoke tests (at most 2 at once) let a waiter held by that count
+  trigger memguard's B1c rule three times: B3 sympy c0, B1 xarray c3 and c1 stopped and requeued (memory 52-92 GiB
+  free: not counted for the three-stop rule). Count limit removed 13:09Z (slot.sh d80ebeb4).
