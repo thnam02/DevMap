@@ -52,3 +52,31 @@ had at 22:38Z were not logged (the B1c scheduler logs its re-pinnings of B1c run
 
 The stress test (b) is not run (user). Verdict: "in v2.6.0 itself: import-time values that depend on the CPUs visible
 to the process (dask's CPU_COUNT); shown directly by probes e1 to e4". The final tool stays `proviso-v2.6.2`.
+
+### Stored rows: was a unit's CPU set ever changed between its base work and a selection? (22 December, read-only audit)
+
+The CPU set can change the import-time state only through values computed at import from it. Of the 18 projects only
+dask has one (`dask/system.py`: `CPU_COUNT`, re-exported by `dask.base`, `dask.threaded`, `dask.multiprocessing`);
+pylint and sphinx compute a CPU count inside functions only, sqlglot's and sqlalchemy's are in setup and nox files.
+(A grep of the projects' non-test sources; values reached through dependencies are not covered.) v2.5.1 takes the
+snapshot as well; the cache key holds no CPU information in any version.
+
+- B1, B1b, B3 and held-out v2.6.0 reruns (Track E, lanes/v26e.sh): every unit got `CPUQuota=100%` at its start (side units
+  also `AllowedCPUs=5`); nothing changes a running v26e unit's quota or affinity. Dask's single run (12-18 23:35Z to
+  12-19 01:17Z, main) had CPU_COUNT 1 throughout. Fixed per unit.
+- B1 v2.5.1: dask's runs (12-01 10:13Z; 12-10 21:33Z to 12-11 00:41Z) under capped.sh (`CPUQuota=1200%`), no affinity
+  change: CPU_COUNT 12 throughout. The one live re-pin of a running unit (beside.sh, 12-03 06:06Z, `taskset -a -p -c 0-5`
+  on b1.service) hit sqlalchemy only, after dask's run had ended; sqlalchemy has no CPU-dependent value.
+- B3 v2.5.1: workers moved CPUs on 12-07 (b3_move.sh / b3_rebind.sh), by stopping between cases and restarting, never on
+  a running case; no B3 project has a CPU-dependent value.
+- Held-out v2.5.1: taskset and `CPUQuota=500%` set at each unit's start; switches at pair boundaries; no held-out project
+  has a CPU-dependent value.
+- Track F: no affinity or quota on its units; each ValueRTS selection removes `.dc-engine` first, so base and current
+  snapshot are taken in the same call. Stored Track F rows do not record the CPUs (the final tool's block will).
+- Tree reuse: `.dc-engine` survives the harness's clean, and v26_eval.Caches keeps base snapshots per key outside the
+  trees, reused across runs. For the stored sets this did not matter (dask ran under one CPU configuration each time);
+  for later runs that reuse a tree under another CPU set it would: step 4 compares the CPU set before every selection.
+
+So no stored B1, B1b, B3, held-out or Track F row can carry extra tests for this reason: pinning was fixed per unit
+for dask, the only project with a CPU-dependent import-time value. The one row known to differ for it is the round-2
+replay's dask F row (the replay unit, re-pinned by the B1c scheduler on the cloud), which is not a stored result.
