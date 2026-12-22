@@ -1438,3 +1438,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   pygments 0, 1, pylint 0 so far; rows of runs started before the fix are handled the same when they end.
 - Running: 1 scheduler (tmux b1ct). Progress so far, pairs with a good row: loguru 2 (1 superseded), pvlib 1, datasette
   0 of 2 kept; faults: none open.
+
+## 12:59Z — step-3 estimate sent; step 4 on all pairs of the 10 frozen cloud projects
+
+- Estimate (b1c_estimate.py, results/b1c/ESTIMATE.md): ValueRTS + testmon 163 cloud run-h, 13.8 cloud wall-h (USD ~20 at
+  1.4528/h, c2d-standard-32 on demand) and PC 30 wall-h (dask, sympy provisional) = 1.27 days; everything 2.24 days.
+  Under the user's stop rule (5 / 10 days): continued without waiting, ~/cloud-queue/b1ct.all written.
+- NameRTS inclusion decision in B1C_PREREG.md: all 12 projects (multiples 0.07-1.02 of V+T, rule <= 2; memory: ran on
+  every B1 pair on the PC).
+- Three-stop rule: memguard now counts only memory stops (MemAvailable < 25 GiB, deadlock). The B1C-rule stops made
+  only for a step-4 slot with 27-64 GiB free are not counted (B1 xarray c1 x2, B1 dask c0/c1), pending the user's word.
+- Smoke test NameRTS + EkstaP: b1c_smoke.py on B1 pvlib rank 0 (cloud, unit cj-smk-nrek-pvlib-r0, NameRTS slot class).
