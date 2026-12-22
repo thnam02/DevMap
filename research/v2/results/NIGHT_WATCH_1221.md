@@ -1385,3 +1385,21 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (its stop 1 of 3 under the rule); the others thawed, B3 sympy started again. Running: B1 dask c0, c1 (rerun without the
   PC memory cap), B1 xarray c1, c3, B3 sympy; 75 GiB available, 244 GB of disk; 0 failed units.
 - PC: dask 4, sympy 1 runs; 0 failed; C: 17 GB free.
+
+## 12:20Z — user's decisions: B1 dask chunk 3 rerun; harness-cap audit; B1c step 4 conditions
+
+- B1 dask chunk 3: started again without the harness cap 12:19:26Z (tmux nriso-b1-dask-c3, NRISO_ONLY=3), under the
+  three-stop rule. Record corrected (results/cloud/nriso_memory/b1-dask-c3.json): the two oom-kills of 21 December were
+  the harness's 24 GiB cap, not the machine; its earlier status kept beside. nriso_compare.py: a pair with an isolated
+  result is isolated whatever a record says, so the label comes off as its pairs finish.
+- Audit of "did not run in isolation (memory)": the only such record is B1 dask chunk 3 (harness cap, above). The cap
+  also killed B1 dask c0 (12-22 11:14Z), c1 (07:13Z), c2 (07:25Z): not recorded as memory, rerun since 11:46Z. B1b sympy
+  (cost): memory-guard stops on the whole machine, no project file for sympy, no cap. Cloud sqlglot NameRTS (its project
+  file also sets the PC's memory): all four chunks exit 0. PC NameRTS isolation (MemoryMax 16G): no oom-kill in
+  nriso_main / nriso_full / nriso_hold logs (oom counters 0). B1 sympy stays out (~195 GB per pair measured).
+- B1c: xarray 56 pairs / 15 breaking, sqlalchemy 56 / 15, frozen 08:5xZ. Step-3 estimate not yet made. Step-4 runner
+  (b1c_tools.py) wired for ValueRTS (v2.6.2), traditional rule, testmon only; NameRTS and EkstaP are in b1.run_pair but
+  not switched on for B1c; pytest-impacted and order-in-file are not wired. B1C_PREREG.md has the CPU-set amendment.
+  So step 4 does not start yet (no go file).
+- User: from step 4's start, NameRTS on the old benchmarks gets only the cores and memory step 4 leaves free (to be
+  built into the step-4 scheduler and memguard before the go file).
