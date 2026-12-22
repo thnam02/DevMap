@@ -331,7 +331,11 @@ def main():
         # waiting = pairs held by places (cores) or memory, not by step 4's own cap: at the cap, NameRTS may use the
         # logical CPUs and memory step 4 leaves free (user, 2026-12-22: "NameRTS on the old benchmarks gets only what
         # step 4 leaves free"); memguard stops it the moment step 4 waits or the two pass 32 logical CPUs
-        held = sum(len(v) for v in want.values()) if room > 0 else 0
+        # (22 Dec 21:2xZ) only pairs the place rule would let start now: with every long place taken (LONG_MAX) and
+        # only sqlalchemy/xarray left, the queued pairs are held by step 4's own rule, like the cap, and the logical CPUs
+        # they cannot use are left free for NameRTS (at 21:14Z 16 of 32 sat idle with "50 waiting")
+        held = sum(len(v) for q, v in want.items()
+                   if (len(pins) < S.LONG_MAX if S.is_long(q) else nshort < len(short))) if room > 0 else 0
         S.state(f"{held} waiting (step 4; {sum(len(v) for v in want.values())} pairs queued)", 2 * len(pins) + nshort)
         seen = set(fl)
         time.sleep(30)
