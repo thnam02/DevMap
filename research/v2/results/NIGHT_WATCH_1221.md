@@ -1127,3 +1127,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   no stored selection (known).
 - REPLAY.md written (warm_replay.py report, WB_ROUND=2); PAIRS.md regenerated: 18 of 18.
 - Evidence complete; goes to the user for review. No tag, no prereg change, timing block held.
+
+## 01:14Z — night watch
+
+- Cloud: 15 B1c runs (8 long; cap 16, user to decide on 24), no replay; 0 failed units; 16 of 16 cores busy, 112 GiB available, 259 GB of disk.
+- Warm base round 2 with the user for review (diff and evidence sent 01:10Z). No tag; timing block held.
+- PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:00Z (50 each), 23 Dec 06:20Z (breaking rates so far), 23 Dec 20:10Z (200 each); PC 22 Dec 06:35Z, 10:05Z, 24 Dec 04:20Z.
