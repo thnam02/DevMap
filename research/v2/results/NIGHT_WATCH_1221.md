@@ -1525,3 +1525,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - memguard B1C rule: B1 dask c1 stopped again at 14:50Z (MemAvailable 34 GiB), requeued, not counted. NameRTS B1 dask c0
   and B3 sympy c0 running.
 - PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
+
+## 15:44Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. Pairs done (ValueRTS + testmon): datasette 44, loguru 36, seaborn 32,
+  pvlib 24, pylint 19, sphinx 16, sqlglot 16, sqlalchemy 10, xarray 5, pygments 2; 39.5 h, 295 queued. Memory 57 GiB
+  available, disk 222 GB.
+- memguard B1C rule: B3 sympy c0 (15:30Z, 39 GiB free) and B1 xarray c3 (15:38Z, 47 GiB) stopped for step-4 slots,
+  requeued, not counted. NameRTS B1 dask c0 and B1 xarray c3 running.
+- PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed. Monitor re-armed.
