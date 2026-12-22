@@ -1714,3 +1714,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC step 4: first row dask r0 21:40:57Z, ok, 2,429 s (estimate 3,133 s/pair), machine pc, env c5efda39 (as the plain
   run), 12 CPUs no quota, plain_cpu_model "not recorded" as designed; testmon and ValueRTS ran. dask r1, sympy r0, r1
   running. C: 17 GB, MemAvailable 14 GiB, no failed unit; nothing unpushed.
+
+## 21:52Z — B1 dask NameRTS isolation left out (three-stop rule)
+
+- memguard counts stops per job (b1-dask = all its chunks), not per chunk: my 21:4xZ entry counted per chunk; wrong.
+  Counted stops of job b1-dask since 11:19:09Z: c0 21:32:30Z, c0 21:46:19Z, c1 21:49:28Z (MemAvailable 24, 24, 23 GiB);
+  10 B1C slot stops not counted. At the third, memguard left the job out: LEFT OUT (cost), c1 not requeued; record
+  results/cloud/nriso_memory/b1-dask.json. memguard wrote only the last stop and c1's peak (13.9 GiB); I added
+  counted_stops_detail (all three), uncounted_stops 10, and a note that c0's run stopped at 19:28Z had peaked at
+  51.7 GiB. The "why" wording is memguard's, as the user set it for B1b sympy.
+- The stops came after 21:15Z, when NameRTS got the CPUs step 4 cannot use: MemAvailable now dips under 25 GiB with
+  the eight long sqlalchemy/xarray runs.
+- c0, c2, c3 of b1-dask are still queued; they run if they fit (user: jobs that fit keep running) and any further
+  memory stop leaves that chunk out at once. Job b1-xarray: 2 counted stops (c1 19:03Z, c3 21:33Z); B3 sympy: 1.
+- NAMERTS_ISOLATED_VS_ONEPROCESS.md/.json regenerated: B1 dask 50 pairs, none isolated, single-process rows labelled.
