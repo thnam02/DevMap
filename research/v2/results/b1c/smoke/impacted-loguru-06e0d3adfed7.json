@@ -1,0 +1,90 @@
+{
+ "project": "loguru",
+ "id": "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+ "tool": "impacted",
+ "compare": {
+  "default S": {
+   "smoke": {
+    "selected": 1500,
+    "files": 144,
+    "time_share": 0.9253,
+    "test_s": 74.07,
+    "skipped_exec": 30,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "stored": {
+    "selected": 1500,
+    "files": 144,
+    "time_share": 0.9253,
+    "test_s": 74.07,
+    "skipped_exec": 30,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "same": true,
+   "changed_files_equal": true
+  },
+  "default F": {
+   "smoke": {
+    "selected": 1500,
+    "files": 144,
+    "time_share": 0.9253,
+    "test_s": 74.07,
+    "skipped_exec": 30,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "stored": {
+    "selected": 1500,
+    "files": 144,
+    "time_share": 0.9253,
+    "test_s": 74.07,
+    "skipped_exec": 30,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "same": true,
+   "changed_files_equal": true
+  },
+  "no-dep-files S": {
+   "smoke": {
+    "selected": 1485,
+    "files": 139,
+    "time_share": 0.9071,
+    "test_s": 72.61,
+    "skipped_exec": 45,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "stored": null,
+   "same": false,
+   "changed_files_equal": true
+  },
+  "no-dep-files F": {
+   "smoke": {
+    "selected": 1500,
+    "files": 144,
+    "time_share": 0.9253,
+    "test_s": 74.07,
+    "skipped_exec": 30,
+    "skipped_func": 0,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "stored": null,
+   "same": false,
+   "changed_files_equal": true
+  }
+ },
+ "all_same": false,
+ "secs": 6.8,
+ "tag": "proviso-v2.6.2",
+ "machine": "cloud",
+ "at": "2026-12-22T13:08:19Z"
+}
