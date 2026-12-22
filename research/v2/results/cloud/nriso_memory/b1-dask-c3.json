@@ -2,15 +2,41 @@
  "bench": "B1",
  "project": "dask",
  "chunk": 3,
- "status": "did not run in isolation (memory)",
+ "status": "not yet isolated: rerun without the harness cap",
  "decided": "user, 2026-12-21 ~07:55Z: record as did not run in isolation (memory), use the stored single-process rows, labelled; do not retry",
  "runs": [
-  {"job": "nriso-b1-dask-c3", "start": "2026-12-21T05:50:48Z", "end": "2026-12-21T06:11:20Z", "result": "oom-kill", "peak_gib": 24.24,
-   "record": "results/cloud/jobs/nriso-b1-dask.aside-oom-0611-c3.json (cloud)"},
-  {"job": "nriso-b1-dask-c3 (retry)", "end": "2026-12-21T07:38:32Z", "result": "oom-kill", "peak_gib": 24.16}
+  {
+   "job": "nriso-b1-dask-c3",
+   "start": "2026-12-21T05:50:48Z",
+   "end": "2026-12-21T06:11:20Z",
+   "result": "oom-kill",
+   "peak_gib": 24.24,
+   "record": "results/cloud/jobs/nriso-b1-dask.aside-oom-0611-c3.json (cloud)"
+  },
+  {
+   "job": "nriso-b1-dask-c3 (retry)",
+   "end": "2026-12-21T07:38:32Z",
+   "result": "oom-kill",
+   "peak_gib": 24.16
+  }
  ],
  "peak_gib_seen": 24.24,
- "pair_ids": ["233d8d6e57ef", "c68e71d204b3", "f1595e9338bd", "52c361ec8625", "c2a73036ca68", "fe4abb9bac7e", "7073bd348ab1",
-              "9606e8806110", "13d7c513b102", "46dcabb0eeae", "f7a40bab22e6", "5008e1f3b109"],
- "note": "chunk 3 = pairs 3, 7, 11, ... of namerts_isolation.b1_pairs('dask') (50 pairs, 4 chunks, cloud/nriso_cloud.sh)"
+ "pair_ids": [
+  "233d8d6e57ef",
+  "c68e71d204b3",
+  "f1595e9338bd",
+  "52c361ec8625",
+  "c2a73036ca68",
+  "fe4abb9bac7e",
+  "7073bd348ab1",
+  "9606e8806110",
+  "13d7c513b102",
+  "46dcabb0eeae",
+  "f7a40bab22e6",
+  "5008e1f3b109"
+ ],
+ "note": "chunk 3 = pairs 3, 7, 11, ... of namerts_isolation.b1_pairs('dask') (50 pairs, 4 chunks, cloud/nriso_cloud.sh)",
+ "status_21_december": "did not run in isolation (memory)",
+ "cause_corrected": "the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)",
+ "decided_22_december": "user, 2026-12-22: run chunk 3 again without the harness cap, under the three-stop rule; if it finishes, its pairs are isolated and the single-process label comes off"
 }
