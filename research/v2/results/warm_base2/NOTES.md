@@ -43,7 +43,12 @@ had at 22:38Z were not logged (the B1c scheduler logs its re-pinnings of B1c run
     row's pattern.
   - a first rerun at 04:58Z outside a protected scope, which the B1c scheduler re-pinned while it ran: S and F
     17,156, the same keys.
-- The replay units ran under `taskset` on the CPUs the B1c scheduler reserved for them, and that scheduler re-pins
-  them when its zones change. So a change of the unit's CPUs between S and F at 22:38Z fits, but is not shown by a log.
+- The 22:38Z change of the unit's CPUs fits the B1c scheduler's re-pinning (the replay units ran under `taskset` on the
+  CPUs it reserved for them, and it re-pins them when its zones change), but is not shown by a log.
 - The cache key does not hold the CPUs (as it did not hold the Python, 22 December): a base snapshot taken under
   one CPU set and compared under another counts dask's CPU_COUNT as changed. More tests, none removed.
+
+### Verdict (user, 22 December 2026)
+
+The stress test (b) is not run (user). Verdict: "in v2.6.0 itself: import-time values that depend on the CPUs visible
+to the process (dask's CPU_COUNT); shown directly by probes e1 to e4". The final tool stays `proviso-v2.6.2`.
