@@ -70,16 +70,20 @@ def x_status(p, vt_start):
     out["nrek"] = (d, e)
     f = os.path.join(C.OUT, p, "more.jsonl")
     got, e = {}, {}
+    # rows before MORE_FIX_T (one shared tree per project, 22 Dec 20:22-20:26Z) are superseded and never count;
+    # errors count per run (a run writes up to three rows), so "two error rows" means two runs with an error
     for r in (map(json.loads, open(f)) if os.path.exists(f) else []):
-        if r.get("start", "") < vt_start.get(r.get("rank"), "9"):
+        if r.get("start", "") < max(vt_start.get(r.get("rank"), "9"), MORE_FIX_T):
             continue
         if r.get("error"):
-            e[r["rank"]] = e.get(r["rank"], 0) + 1
+            e.setdefault(r["rank"], set()).add(r.get("run") or r.get("start"))
         else:
             got.setdefault(r["rank"], set()).add((r["tool"], r.get("config")))
-    out["more"] = ({k for k, v in got.items() if {("order", None), ("impacted", "default"), ("impacted", "no-dep-files")} <= v}, e)
+    out["more"] = ({k for k, v in got.items() if {("order", None), ("impacted", "default"), ("impacted", "no-dep-files")} <= v},
+                   {k: len(v) for k, v in e.items()})
     return out
 ROUND = {"name": "vt", "tools": ["testmon"]}
+MORE_FIX_T = "2026-12-22T20:35:00Z"   # b1c_more.py: one tree per pair from here; earlier "more" rows superseded
 FIRST = 2
 
 
