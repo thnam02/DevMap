@@ -73,7 +73,13 @@ sympy, xarray; held-out all 6. Running again: sqlalchemy (PC Python build), dask
 
 ## 6. Cloud hours and credit
 
-To be filled.
+B1c step-3 estimate (22 Dec ~13:00Z, results/b1c/ESTIMATE.md, b1c_estimate.py). Machine: c2d-standard-32 at USD 1.4528
+per hour on demand (machine only; disk extra).
+- ValueRTS + testmon: 163 cloud run-hours, about 13.8 cloud wall-hours (~USD 20). The PC adds about 30 wall-hours for
+  dask and sympy (provisional: their lists are not frozen). That is about 1.3 days on the slower machine.
+- Everything (with NameRTS, EkstaP, pytest-impacted and order-in-file): about 24 cloud wall-hours (~USD 35) and 54 PC
+  wall-hours, about 2.2 days.
+- Both are inside the stop rule (5 / 10 days). Step 4 runs on all pairs of the 10 frozen cloud projects from 12:59Z.
 
 ## 7. Decisions taken for you
 
