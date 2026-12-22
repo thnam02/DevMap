@@ -1238,3 +1238,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   each job runs two chunks, each start checked by slot.sh). 15 of 16 cores busy, 53 GiB available, 253 GB of disk; 0 failed.
 - PC: dask 2, sympy 4 runs; 0 failed; C: 18 GB free.
 - Projection (breaking rates so far): cloud 22 Dec 12:20Z, PC 22 Dec 15:40Z.
+
+## 07:11Z — user's decisions of 06:50Z carried out
+
+- Dask F row: stress test skipped (user); verdict in results/warm_base2/NOTES.md: in v2.6.0 itself, CPU-dependent
+  import-time values, probes e1-e4; v2.6.2 kept.
+- Step-4 check: warm_check.py compares the CPU set; b1c_tools.py fixes and records it; cloud/b1c_sched.py never re-pins
+  a b1ct- run (deployed 07:00Z); B1C_PREREG.md amended. test_warm_check.py (scratch, loguru B1 pair) ALL PASS with
+  case 6 (CPUs narrowed: base deleted, taken fresh, selections as case 1).
+- Audit (read-only): no stored B1/B1b/B3/held-out/Track F row had a CPU-set change between base and selection for a
+  project with a CPU-dependent value (only dask has one; its units were fixed). NOTES.md.
+- Final-tool Track F block: trackf.py final + lanes/trackf_final.sh (tmux trackffinal, 07:04Z), waits for the PC's
+  walks; 1,208 items, about 2.3 h; smoke test on two items equal to the stored selections. The v2.6.2 worktree got
+  Track F's five harness files (copies from the v2.6.0 worktree, research/ only; src clean).
