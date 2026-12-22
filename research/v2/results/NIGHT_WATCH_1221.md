@@ -1764,3 +1764,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   started or left out, so no cleared work waits; load 17. MemAvailable 47 GiB, disk 184 GB.
 - PC step 4: dask 2/58, sympy 2/52 done ok; dask r2, r3, sympy r2 running. C: 17 GB, MemAvailable 13 GiB. Nothing
   unpushed. MORNING_REPORT_1221.md updated.
+
+## 23:14Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. sqlalchemy 36/56, xarray 34/56 (8 long places), 34 queued; 135.7 h.
+  B1 xarray c3 stopped 23:13Z, not requeued (job left out 21:54Z; record's stop list completed). NameRTS: only B1 dask
+  c2 running (left-out job's chunk). Load 76 on 32 logical CPUs (busy). MemAvailable 43 GiB, disk 183 GB.
+- PC step 4: dask 4/58, sympy 2/52 done ok; dask r4, sympy r2, r3 running. C: 16 GB, MemAvailable 13 GiB. Nothing
+  unpushed. Open with the user: the 21 datasette pairs (rerun or label).
