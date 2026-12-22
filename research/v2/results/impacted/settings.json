@@ -1,4 +1,65 @@
 {
  "_how": "Per project, decided from the project's layout only (top-level package directory, tests directory), before any selection (PLAN.md 11; user, 2026-12-20). Every other pytest-impacted option at its default; --backend python.",
- "b1/loguru": {"module": "loguru", "tests_dir": "tests", "layout": "loguru/ package at the root, tests/ at the root (pyproject.toml [tool.pytest.ini_options] sets no testpaths)"}
+ "b1/loguru": {
+  "module": "loguru",
+  "tests_dir": "tests",
+  "layout": "loguru/ package at the root, tests/ at the root (pyproject.toml [tool.pytest.ini_options] sets no testpaths)"
+ },
+ "b1c/datasette": {
+  "module": "datasette",
+  "layout": "datasette/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/loguru": {
+  "module": "loguru",
+  "layout": "as b1/loguru (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/pvlib": {
+  "module": "pvlib",
+  "layout": "pvlib/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/pygments": {
+  "module": "pygments",
+  "layout": "pygments/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/pylint": {
+  "module": "pylint",
+  "layout": "pylint/ package at the root, tests/ at the root (pyproject testpaths = tests) (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/seaborn": {
+  "module": "seaborn",
+  "layout": "seaborn/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/sphinx": {
+  "module": "sphinx",
+  "layout": "sphinx/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/sqlalchemy": {
+  "module": "lib/sqlalchemy",
+  "layout": "src layout: lib/sqlalchemy/ package, test/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "test"
+ },
+ "b1c/sqlglot": {
+  "module": "sqlglot",
+  "layout": "sqlglot/ package at the root, tests/ at the root (B1c, 2026-12-22, from the layout of the B1c trees only)",
+  "tests_dir": "tests"
+ },
+ "b1c/xarray": {
+  "module": "xarray",
+  "layout": "xarray/ package at the root, tests inside it (xarray/tests): no tests directory given (B1c, 2026-12-22, from the layout of the B1c trees only)"
+ },
+ "b1c/dask": {
+  "module": "dask",
+  "layout": "dask/ package at the root, tests inside its subpackages (dask/*/tests): no tests directory given (B1c, 2026-12-22, from the layout of the B1c trees only)"
+ },
+ "b1c/sympy": {
+  "module": "sympy",
+  "layout": "sympy/ package at the root, tests inside its subpackages (sympy/*/tests): no tests directory given (B1c, 2026-12-22, from the layout of the B1c trees only)"
+ }
 }
