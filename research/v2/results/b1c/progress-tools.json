@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T14:30:01Z",
+ "at": "2026-12-22T14:50:09Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -9,30 +9,30 @@
  "projects": {
   "datasette": {
    "pairs": 55,
-   "done_valuerts_testmon": 25,
+   "done_valuerts_testmon": 31,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 1.37,
+   "hours": 1.69,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "loguru": {
    "pairs": 57,
-   "done_valuerts_testmon": 22,
+   "done_valuerts_testmon": 26,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 1.07,
+   "hours": 1.28,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "pvlib": {
    "pairs": 55,
-   "done_valuerts_testmon": 7,
+   "done_valuerts_testmon": 12,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 0.45,
+   "hours": 0.78,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -49,30 +49,30 @@
   },
   "pylint": {
    "pairs": 52,
-   "done_valuerts_testmon": 11,
+   "done_valuerts_testmon": 13,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 1.56,
+   "hours": 1.86,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "seaborn": {
    "pairs": 51,
-   "done_valuerts_testmon": 20,
+   "done_valuerts_testmon": 22,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 4.67,
+   "hours": 5.12,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlglot": {
    "pairs": 57,
-   "done_valuerts_testmon": 9,
+   "done_valuerts_testmon": 11,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 1.62,
+   "hours": 1.97,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -89,25 +89,25 @@
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 5,
+   "done_valuerts_testmon": 6,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 6.92,
+   "hours": 8.62,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sphinx": {
    "pairs": 51,
-   "done_valuerts_testmon": 10,
+   "done_valuerts_testmon": 11,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 1.75,
+   "hours": 1.96,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   }
  },
- "hours": 21.19,
+ "hours": 25.07,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
