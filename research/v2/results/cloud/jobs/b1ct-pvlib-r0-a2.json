@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-pvlib-r0-a2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T12:46:06Z",
+ "end": "2026-12-22T12:50:22Z",
+ "hours": 0.07,
+ "peak_gib": 3.52,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon B1C_CPUS=4,5,6,7,8,9,10,11,12,13,14,15,20,21,22,23,24,25,26,27,28,29,30,31 /home/thnam/proviso-work/v2/nrbench-venvs/pvlib/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair pvlib 0",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
