@@ -1,0 +1,74 @@
+{
+ "project": "loguru",
+ "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+ "tool": "order",
+ "compare": {
+  "S": {
+   "order_v262": {
+    "selected": 97,
+    "files": 12,
+    "time_share": 0.0576,
+    "test_s": 3.55,
+    "skipped_exec": 1349,
+    "skipped_func": 88,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "order_v260_stored": {
+    "selected": 97,
+    "files": 12,
+    "time_share": 0.0576,
+    "test_s": 3.55,
+    "skipped_exec": 1349,
+    "skipped_func": 88,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "order_same": true,
+   "default_v262_vs_v260_check": {
+    "equal": true,
+    "raw_equal": true,
+    "differs": {},
+    "universe": 1446,
+    "map_missing": 0,
+    "renamed_tree_paths": []
+   }
+  },
+  "F": {
+   "order_v262": {
+    "selected": 512,
+    "files": 16,
+    "time_share": 0.515,
+    "test_s": 31.79,
+    "skipped_exec": 934,
+    "skipped_func": 4,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "order_v260_stored": {
+    "selected": 512,
+    "files": 16,
+    "time_share": 0.515,
+    "test_s": 31.79,
+    "skipped_exec": 934,
+    "skipped_func": 4,
+    "missed": 0,
+    "missed_visible": 0
+   },
+   "order_same": true,
+   "default_v262_vs_v260_check": {
+    "equal": true,
+    "raw_equal": true,
+    "differs": {},
+    "universe": 1446,
+    "map_missing": 0,
+    "renamed_tree_paths": []
+   }
+  }
+ },
+ "all_same": true,
+ "secs": 27.5,
+ "tag": "proviso-v2.6.2",
+ "machine": "cloud",
+ "at": "2026-12-22T13:07:52Z"
+}
