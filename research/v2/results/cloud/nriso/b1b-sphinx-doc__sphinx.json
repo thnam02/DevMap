@@ -38317,6 +38317,6774 @@
    "at": "2026-12-20T12:08:10Z",
    "machine": "pc",
    "timing_note": "full isolation rerun after the fix-round queues (user, 2026-12-17); what ran beside it: the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-10021": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10021",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 113.5,
+    "universe": 1726,
+    "R": {
+     "selected": 1394,
+     "files": 54,
+     "time_share": 0.7867,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 143.3,
+    "did_not_run": null,
+    "universe": 1726,
+    "R": {
+     "selected": 1394,
+     "files": 54,
+     "time_share": 0.7867,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 257.1,
+    "did_not_run": null,
+    "universe": 1726,
+    "R": {
+     "selected": 1394,
+     "files": 54,
+     "time_share": 0.7867,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 419.5,
+   "at": "2026-12-21T01:56:07Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10048": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10048",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 90.3,
+    "universe": 1719,
+    "R": {
+     "selected": 1053,
+     "files": 36,
+     "time_share": 0.8001,
+     "test_s": 51.88,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 330.7,
+    "did_not_run": null,
+    "universe": 1719,
+    "R": {
+     "selected": 1053,
+     "files": 36,
+     "time_share": 0.8001,
+     "test_s": 51.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 343.1,
+   "at": "2026-12-21T02:01:50Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10067": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10067",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.6,
+    "universe": 1720,
+    "R": {
+     "selected": 1517,
+     "files": 82,
+     "time_share": 0.8742,
+     "test_s": 50.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 273.8,
+    "did_not_run": null,
+    "universe": 1720,
+    "R": {
+     "selected": 1517,
+     "files": 82,
+     "time_share": 0.8742,
+     "test_s": 50.89,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 284.6,
+   "at": "2026-12-21T02:06:34Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10097": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10097",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1730,
+    "R": {
+     "selected": 704,
+     "files": 9,
+     "time_share": 0.3811,
+     "test_s": 25.77,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 240.5,
+    "did_not_run": null,
+    "universe": 1730,
+    "R": {
+     "selected": 727,
+     "files": 13,
+     "time_share": 0.4388,
+     "test_s": 29.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 252.0,
+   "at": "2026-12-21T02:10:46Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10137": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10137",
+   "version": "5.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1809,
+    "R": {
+     "selected": 651,
+     "files": 8,
+     "time_share": 0.3718,
+     "test_s": 25.87,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 298.9,
+    "did_not_run": null,
+    "universe": 1809,
+    "R": {
+     "selected": 651,
+     "files": 8,
+     "time_share": 0.3718,
+     "test_s": 25.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_environment.py",
+      "tests/test_ext_extlinks.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 312.6,
+   "at": "2026-12-21T02:15:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10191": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10191",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.1,
+    "universe": 1745,
+    "R": {
+     "selected": 728,
+     "files": 8,
+     "time_share": 0.4135,
+     "test_s": 28.39,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 348.1,
+    "did_not_run": null,
+    "universe": 1745,
+    "R": {
+     "selected": 728,
+     "files": 8,
+     "time_share": 0.4135,
+     "test_s": 28.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_directive_code.py",
+      "tests/test_intl.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 363.1,
+   "at": "2026-12-21T02:22:02Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10207": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10207",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.3,
+    "universe": 1734,
+    "R": {
+     "selected": 1136,
+     "files": 37,
+     "time_share": 0.6262,
+     "test_s": 34.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 265.1,
+    "did_not_run": null,
+    "universe": 1734,
+    "R": {
+     "selected": 1140,
+     "files": 38,
+     "time_share": 0.6336,
+     "test_s": 34.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_directive_code.py",
+      "tests/test_environment.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_typing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 278.2,
+   "at": "2026-12-21T02:26:40Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10320": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10320",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.5,
+    "universe": 1740,
+    "R": {
+     "selected": 841,
+     "files": 20,
+     "time_share": 0.4908,
+     "test_s": 30.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 266.3,
+    "did_not_run": null,
+    "universe": 1740,
+    "R": {
+     "selected": 827,
+     "files": 21,
+     "time_share": 0.4922,
+     "test_s": 30.75,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 275.8,
+   "at": "2026-12-21T02:31:16Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10321": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10321",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 106.1,
+    "universe": 1740,
+    "R": {
+     "selected": 1349,
+     "files": 51,
+     "time_share": 0.7179,
+     "test_s": 36.69,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 253.4,
+    "did_not_run": null,
+    "universe": 1740,
+    "R": {
+     "selected": 1349,
+     "files": 51,
+     "time_share": 0.7179,
+     "test_s": 36.69,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 263.2,
+   "at": "2026-12-21T02:35:39Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10323": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10323",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 99.5,
+    "universe": 1741,
+    "R": {
+     "selected": 742,
+     "files": 11,
+     "time_share": 0.4287,
+     "test_s": 23.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 251.2,
+    "did_not_run": null,
+    "universe": 1741,
+    "R": {
+     "selected": 750,
+     "files": 13,
+     "time_share": 0.4408,
+     "test_s": 24.6,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_directive_code.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 262.1,
+   "at": "2026-12-21T02:40:01Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10325": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10325",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 111.4,
+    "universe": 1742,
+    "R": {
+     "selected": 835,
+     "files": 20,
+     "time_share": 0.4812,
+     "test_s": 31.41,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 320.3,
+    "did_not_run": null,
+    "universe": 1742,
+    "R": {
+     "selected": 821,
+     "files": 21,
+     "time_share": 0.4872,
+     "test_s": 31.8,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 333.5,
+   "at": "2026-12-21T02:45:35Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10353": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 95.1,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 323.2,
+    "did_not_run": null,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 333.4,
+   "at": "2026-12-21T02:51:08Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10360": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10360",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.3,
+    "universe": 1745,
+    "R": {
+     "selected": 840,
+     "files": 18,
+     "time_share": 0.5951,
+     "test_s": 38.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 256.5,
+    "did_not_run": null,
+    "universe": 1745,
+    "R": {
+     "selected": 844,
+     "files": 19,
+     "time_share": 0.5983,
+     "test_s": 38.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 266.4,
+   "at": "2026-12-21T02:55:35Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10427": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10427",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 88.2,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7458,
+     "test_s": 39.51,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 245.7,
+    "did_not_run": null,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7458,
+     "test_s": 39.51,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 255.1,
+   "at": "2026-12-21T02:59:50Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10435": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10435",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.9,
+    "universe": 1749,
+    "R": {
+     "selected": 1065,
+     "files": 24,
+     "time_share": 0.6549,
+     "test_s": 37.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 273.7,
+    "did_not_run": null,
+    "universe": 1749,
+    "R": {
+     "selected": 1040,
+     "files": 23,
+     "time_share": 0.6479,
+     "test_s": 36.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 288.0,
+   "at": "2026-12-21T03:04:38Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10449": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10449",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.4,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7422,
+     "test_s": 44.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 347.0,
+    "did_not_run": null,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7422,
+     "test_s": 44.13,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 356.2,
+   "at": "2026-12-21T03:10:34Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10451": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10451",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.0,
+    "universe": 1750,
+    "R": {
+     "selected": 1359,
+     "files": 51,
+     "time_share": 0.7335,
+     "test_s": 47.04,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 255.0,
+    "did_not_run": null,
+    "universe": 1750,
+    "R": {
+     "selected": 1359,
+     "files": 51,
+     "time_share": 0.7335,
+     "test_s": 47.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 266.1,
+   "at": "2026-12-21T03:15:00Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10457": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10457",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 93.2,
+    "universe": 1748,
+    "R": {
+     "selected": 1032,
+     "files": 26,
+     "time_share": 0.7361,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 231.1,
+    "did_not_run": null,
+    "universe": 1748,
+    "R": {
+     "selected": 1017,
+     "files": 27,
+     "time_share": 0.7404,
+     "test_s": 53.41,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 246.0,
+   "at": "2026-12-21T03:19:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10466": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10466",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.1,
+    "universe": 1751,
+    "R": {
+     "selected": 58,
+     "files": 2,
+     "time_share": 0.0715,
+     "test_s": 3.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 320.0,
+    "did_not_run": null,
+    "universe": 1751,
+    "R": {
+     "selected": 58,
+     "files": 2,
+     "time_share": 0.0715,
+     "test_s": 3.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_gettext.py",
+      "tests/test_intl.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 341.8,
+   "at": "2026-12-21T03:24:48Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10481": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10481",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.1,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8909,
+     "test_s": 54.4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 351.7,
+    "did_not_run": null,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8909,
+     "test_s": 54.4,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 363.0,
+   "at": "2026-12-21T03:30:51Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10492": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10492",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 168.8,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8217,
+     "test_s": 63.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 252.1,
+    "did_not_run": null,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8217,
+     "test_s": 63.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 262.9,
+   "at": "2026-12-21T03:35:14Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10504": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10504",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 124.7,
+    "universe": 1757,
+    "R": {
+     "selected": 980,
+     "files": 30,
+     "time_share": 0.6298,
+     "test_s": 35.06,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 283.5,
+    "did_not_run": null,
+    "universe": 1757,
+    "R": {
+     "selected": 980,
+     "files": 30,
+     "time_share": 0.6298,
+     "test_s": 35.06,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 298.3,
+   "at": "2026-12-21T03:40:12Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10551": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 108.7,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 404.9,
+    "did_not_run": null,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 423.1,
+   "at": "2026-12-21T03:47:15Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10614": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10614",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 163.0,
+    "universe": 1948,
+    "R": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 321.6,
+    "did_not_run": null,
+    "universe": 1948,
+    "R": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_inheritance_diagram.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 333.4,
+   "at": "2026-12-21T03:52:49Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10673": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 121.9,
+    "universe": 1805,
+    "R": {
+     "selected": 1591,
+     "files": 82,
+     "time_share": 0.858,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 321.4,
+    "did_not_run": null,
+    "universe": 1805,
+    "R": {
+     "selected": 1591,
+     "files": 82,
+     "time_share": 0.858,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 335.7,
+   "at": "2026-12-21T03:58:24Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10757": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10757",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.8,
+    "universe": 1802,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0291,
+     "test_s": 2.7,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 6339.4,
+    "did_not_run": null,
+    "universe": 1802,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0291,
+     "test_s": 2.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 6348.6,
+   "at": "2026-12-21T05:44:13Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10807": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10807",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 121.2,
+    "universe": 1806,
+    "R": {
+     "selected": 1592,
+     "files": 82,
+     "time_share": 0.8159,
+     "test_s": 69.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 249.4,
+    "did_not_run": null,
+    "universe": 1806,
+    "R": {
+     "selected": 1592,
+     "files": 82,
+     "time_share": 0.8159,
+     "test_s": 69.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 259.0,
+   "at": "2026-12-21T05:48:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10819": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10819",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 124.6,
+    "universe": 1806,
+    "R": {
+     "selected": 969,
+     "files": 28,
+     "time_share": 0.616,
+     "test_s": 45.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 257.5,
+    "did_not_run": null,
+    "universe": 1806,
+    "R": {
+     "selected": 969,
+     "files": 28,
+     "time_share": 0.616,
+     "test_s": 45.63,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_html.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 275.6,
+   "at": "2026-12-21T05:53:08Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11109": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11109",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 138.3,
+    "universe": 1821,
+    "R": {
+     "selected": 1609,
+     "files": 85,
+     "time_share": 0.9933,
+     "test_s": 71.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 403.6,
+    "did_not_run": null,
+    "universe": 1821,
+    "R": {
+     "selected": 1609,
+     "files": 85,
+     "time_share": 0.9933,
+     "test_s": 71.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_object_description.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_record_dependencies.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_imgmockconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util_display.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 411.8,
+   "at": "2026-12-21T05:59:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11192": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11192",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 156.0,
+    "universe": 1820,
+    "R": {
+     "selected": 989,
+     "files": 29,
+     "time_share": 0.5982,
+     "test_s": 45.95,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 274.8,
+    "did_not_run": null,
+    "universe": 1820,
+    "R": {
+     "selected": 989,
+     "files": 29,
+     "time_share": 0.5982,
+     "test_s": 45.95,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 282.5,
+   "at": "2026-12-21T06:04:42Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11266": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11266",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 136.0,
+    "universe": 1819,
+    "R": {
+     "selected": 83,
+     "files": 2,
+     "time_share": 0.1173,
+     "test_s": 7.53,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 284.4,
+    "did_not_run": null,
+    "universe": 1819,
+    "R": {
+     "selected": 83,
+     "files": 2,
+     "time_share": 0.1173,
+     "test_s": 7.53,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 294.0,
+   "at": "2026-12-21T06:09:36Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11311": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11311",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 137.2,
+    "universe": 2025,
+    "R": {
+     "selected": 1782,
+     "files": 88,
+     "time_share": 0.9716,
+     "test_s": 62.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 256.4,
+    "did_not_run": null,
+    "universe": 2025,
+    "R": {
+     "selected": 1782,
+     "files": 88,
+     "time_share": 0.9716,
+     "test_s": 62.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_addnodes.py",
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_object_description.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_directives_no_typesetting.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_record_dependencies.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_imgmockconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_transforms_reorder_nodes.py",
+      "tests/test_util_display.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inventory.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 263.6,
+   "at": "2026-12-21T06:13:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11312": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11312",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 116.6,
+    "universe": 1887,
+    "R": {
+     "selected": 829,
+     "files": 18,
+     "time_share": 0.3382,
+     "test_s": 18.34,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 255.9,
+    "did_not_run": null,
+    "universe": 1887,
+    "R": {
+     "selected": 899,
+     "files": 20,
+     "time_share": 0.4903,
+     "test_s": 26.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util_inspect.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 266.8,
+   "at": "2026-12-21T06:18:26Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11316": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11316",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 127.5,
+    "universe": 1957,
+    "R": {
+     "selected": 68,
+     "files": 2,
+     "time_share": 0.001,
+     "test_s": 0.05,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 392.6,
+    "did_not_run": null,
+    "universe": 1957,
+    "R": {
+     "selected": 68,
+     "files": 2,
+     "time_share": 0.001,
+     "test_s": 0.05,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_napoleon_docstring.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 413.5,
+   "at": "2026-12-21T06:25:20Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11445": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11445",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 152.3,
+    "universe": 1853,
+    "R": {
+     "selected": 1319,
+     "files": 41,
+     "time_share": 0.8709,
+     "test_s": 88.18,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 333.2,
+    "did_not_run": null,
+    "universe": 1853,
+    "R": {
+     "selected": 1360,
+     "files": 42,
+     "time_share": 0.9183,
+     "test_s": 92.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_object_description.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_record_dependencies.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_parser.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 343.8,
+   "at": "2026-12-21T06:31:04Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11489": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11489",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 194.7,
+    "universe": 1879,
+    "R": {
+     "selected": 1686,
+     "files": 86,
+     "time_share": 0.9903,
+     "test_s": 67.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 272.2,
+    "did_not_run": null,
+    "universe": 1879,
+    "R": {
+     "selected": 1686,
+     "files": 86,
+     "time_share": 0.9903,
+     "test_s": 67.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_object_description.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_record_dependencies.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_imgmockconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util_display.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_inventory.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 279.3,
+   "at": "2026-12-21T06:35:43Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11502": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 172.1,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 260.3,
+    "did_not_run": null,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "selected_files": [
+      "tests/test_build_manpage.py",
+      "tests/test_markup.py",
+      "tests/test_smartquotes.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 270.0,
+   "at": "2026-12-21T06:40:13Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11503": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 174.6,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 334.0,
+    "did_not_run": null,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util_inventory.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 342.1,
+   "at": "2026-12-21T06:45:55Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11510": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11510",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 140.4,
+    "universe": 2010,
+    "R": {
+     "selected": 570,
+     "files": 5,
+     "time_share": 0.3244,
+     "test_s": 19.28,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 325.5,
+    "did_not_run": null,
+    "universe": 2010,
+    "R": {
+     "selected": 673,
+     "files": 10,
+     "time_share": 0.486,
+     "test_s": 28.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_directive_other.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 335.9,
+   "at": "2026-12-21T06:51:31Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11544": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 155.1,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 311.6,
+    "did_not_run": null,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "selected_files": [
+      "tests/test_build.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 327.9,
+   "at": "2026-12-21T06:56:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11550": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11550",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 125.1,
+    "universe": 2026,
+    "R": {
+     "selected": 1578,
+     "files": 56,
+     "time_share": 0.8005,
+     "test_s": 50.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 362.9,
+    "did_not_run": null,
+    "universe": 2026,
+    "R": {
+     "selected": 1578,
+     "files": 56,
+     "time_share": 0.8005,
+     "test_s": 50.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_object_description.py",
+      "tests/test_directive_patch.py",
+      "tests/test_directives_no_typesetting.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_record_dependencies.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_reorder_nodes.py",
+      "tests/test_util_display.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 370.9,
+   "at": "2026-12-21T07:03:10Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-7961": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-7961",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1404,
+    "R": {
+     "selected": 1216,
+     "files": 71,
+     "time_share": 0.8928,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 209.2,
+    "did_not_run": null,
+    "universe": 1404,
+    "R": {
+     "selected": 1216,
+     "files": 71,
+     "time_share": 0.8928,
+     "test_s": 49.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 217.0,
+   "at": "2026-12-21T07:06:47Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8284": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8284",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1434,
+    "R": {
+     "selected": 1273,
+     "files": 72,
+     "time_share": 0.8122,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 210.2,
+    "did_not_run": null,
+    "universe": 1434,
+    "R": {
+     "selected": 1273,
+     "files": 72,
+     "time_share": 0.8122,
+     "test_s": 61.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 217.8,
+   "at": "2026-12-21T07:10:24Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8509": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8509",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1464,
+    "R": {
+     "selected": 1292,
+     "files": 75,
+     "time_share": 0.872,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 310.5,
+    "did_not_run": null,
+    "universe": 1464,
+    "R": {
+     "selected": 1292,
+     "files": 75,
+     "time_share": 0.872,
+     "test_s": 51.98,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 321.0,
+   "at": "2026-12-21T07:15:45Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8593": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8593",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 16.1,
+    "universe": 1436,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_autodoc_private_members.py::test_private_field",
+      "tests/test_ext_autodoc_private_members.py::test_private_members"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc_private_members.py::test_private_field",
+      "tests/test_ext_autodoc_private_members.py::test_private_members"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 264.6,
+    "did_not_run": null,
+    "universe": 1436,
+    "R": {
+     "selected": 658,
+     "files": 17,
+     "time_share": 0.4359,
+     "test_s": 17.87,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 275.6,
+   "at": "2026-12-21T07:20:21Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8595": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8595",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 22.0,
+    "universe": 1439,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_autodoc_automodule.py::test_empty_all"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc_automodule.py::test_empty_all"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 247.1,
+    "did_not_run": null,
+    "universe": 1439,
+    "R": {
+     "selected": 660,
+     "files": 18,
+     "time_share": 0.4008,
+     "test_s": 22.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 256.7,
+   "at": "2026-12-21T07:24:38Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8599": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8599",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 19.9,
+    "universe": 1461,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_build_html.py::test_html_permalink_disable",
+      "tests/test_build_html.py::test_html_permalink_icon",
+      "tests/test_build_linkcheck.py::test_too_many_requests_retry_after_without_header"
+     ],
+     "missed_visible": [
+      "tests/test_build_html.py::test_html_permalink_disable",
+      "tests/test_build_html.py::test_html_permalink_icon",
+      "tests/test_build_linkcheck.py::test_too_many_requests_retry_after_without_header"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 251.3,
+    "did_not_run": null,
+    "universe": 1461,
+    "R": {
+     "selected": 1278,
+     "files": 77,
+     "time_share": 0.8161,
+     "test_s": 48.02,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_too_many_requests_retry_after_without_header"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_too_many_requests_retry_after_without_header"
+     ],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_pycompat.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 260.8,
+   "at": "2026-12-21T07:28:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8620": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8620",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 16.3,
+    "universe": 1442,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`Control+X`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Control</kbd>+<kbd class=\"kbd docutils literal notranslate\">X</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Control+X}}]",
+      "tests/test_markup.py::test_inline[verify-:kbd:`M-x  M-s`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">x</kbd>  <kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">s</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{M\\\\sphinxhyphen{}x  M\\\\sphinxhyphen{}s}}]"
+     ],
+     "missed_visible": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`Control+X`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Control</kbd>+<kbd class=\"kbd docutils literal notranslate\">X</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Control+X}}]",
+      "tests/test_markup.py::test_inline[verify-:kbd:`M-x  M-s`-<p><kbd class=\"kbd compound docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">x</kbd>  <kbd class=\"kbd docutils literal notranslate\">M</kbd>-<kbd class=\"kbd docutils literal notranslate\">s</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{M\\\\sphinxhyphen{}x  M\\\\sphinxhyphen{}s}}]"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 218.0,
+    "did_not_run": null,
+    "universe": 1442,
+    "R": {
+     "selected": 758,
+     "files": 24,
+     "time_share": 0.4903,
+     "test_s": 31.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_html.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 225.4,
+   "at": "2026-12-21T07:32:44Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8621": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8621",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 16.3,
+    "universe": 1436,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`-`-<p><kbd class=\"kbd docutils literal notranslate\">-</kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{\\\\sphinxhyphen{}}}]",
+      "tests/test_markup.py::test_inline[verify-:kbd:`Alt+^`-<p><kbd class=\"kbd docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Alt</kbd>+<kbd class=\"kbd docutils literal notranslate\">^</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Alt+\\\\textasciicircum{}}}]"
+     ],
+     "missed_visible": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`-`-<p><kbd class=\"kbd docutils literal notranslate\">-</kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{\\\\sphinxhyphen{}}}]",
+      "tests/test_markup.py::test_inline[verify-:kbd:`Alt+^`-<p><kbd class=\"kbd docutils literal notranslate\"><kbd class=\"kbd docutils literal notranslate\">Alt</kbd>+<kbd class=\"kbd docutils literal notranslate\">^</kbd></kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Alt+\\\\textasciicircum{}}}]"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 246.2,
+    "did_not_run": null,
+    "universe": 1436,
+    "R": {
+     "selected": 760,
+     "files": 24,
+     "time_share": 0.4591,
+     "test_s": 23.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_html.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 255.7,
+   "at": "2026-12-21T07:37:00Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8627": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8627",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 25.8,
+    "universe": 1441,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_typing.py::test_stringify"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_stringify"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 246.4,
+    "did_not_run": null,
+    "universe": 1441,
+    "R": {
+     "selected": 737,
+     "files": 20,
+     "time_share": 0.4592,
+     "test_s": 20.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_templating.py",
+      "tests/test_util_typing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 257.2,
+   "at": "2026-12-21T07:41:17Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8633": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8633",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 13.5,
+    "universe": 1443,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_autodoc_events.py::test_process_docstring_for_nondatadescriptor"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc_events.py::test_process_docstring_for_nondatadescriptor"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 249.6,
+    "did_not_run": null,
+    "universe": 1443,
+    "R": {
+     "selected": 689,
+     "files": 21,
+     "time_share": 0.4866,
+     "test_s": 21.32,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 260.8,
+   "at": "2026-12-21T07:45:38Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8638": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8638",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1501,
+    "R": {
+     "selected": 909,
+     "files": 25,
+     "time_share": 0.6503,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 222.3,
+    "did_not_run": null,
+    "universe": 1501,
+    "R": {
+     "selected": 894,
+     "files": 26,
+     "time_share": 0.6521,
+     "test_s": 37.55,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 230.5,
+   "at": "2026-12-21T07:49:28Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8658": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8658",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 15.2,
+    "universe": 1451,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_napoleon_docstring.py::GoogleDocstringTest::test_custom_generic_sections"
+     ],
+     "missed_visible": [
+      "tests/test_ext_napoleon_docstring.py::GoogleDocstringTest::test_custom_generic_sections"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 2347.4,
+    "did_not_run": null,
+    "universe": 1451,
+    "R": {
+     "selected": 63,
+     "files": 2,
+     "time_share": 0.0006,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_napoleon_docstring.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 2352.6,
+   "at": "2026-12-21T08:28:41Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8674": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8674",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 26.2,
+    "universe": 1446,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_build_html.py::test_highlight_options"
+     ],
+     "missed_visible": [
+      "tests/test_build_html.py::test_highlight_options"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 284.1,
+    "did_not_run": null,
+    "universe": 1446,
+    "R": {
+     "selected": 1267,
+     "files": 77,
+     "time_share": 0.8844,
+     "test_s": 51.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_pycompat.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 293.9,
+   "at": "2026-12-21T08:33:35Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8679": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8679",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 17.7,
+    "universe": 1451,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_std.py::test_labeled_rubric"
+     ],
+     "missed_visible": [
+      "tests/test_domain_std.py::test_labeled_rubric"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 319.8,
+    "did_not_run": null,
+    "universe": 1451,
+    "R": {
+     "selected": 62,
+     "files": 4,
+     "time_share": 0.0195,
+     "test_s": 0.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_manpage.py",
+      "tests/test_domain_std.py",
+      "tests/test_markup.py",
+      "tests/test_smartquotes.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 334.5,
+   "at": "2026-12-21T08:39:09Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8684": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8684",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 22.4,
+    "universe": 1451,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_directive_code.py::test_LiteralIncludeReader_dedent"
+     ],
+     "missed_visible": [
+      "tests/test_directive_code.py::test_LiteralIncludeReader_dedent"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 273.4,
+    "did_not_run": null,
+    "universe": 1451,
+    "R": {
+     "selected": 762,
+     "files": 25,
+     "time_share": 0.5192,
+     "test_s": 19.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_directive_code.py",
+      "tests/test_environment.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 283.6,
+   "at": "2026-12-21T08:43:53Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8697": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8697",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 17.8,
+    "universe": 1451,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_environment.py::test_env_relfn2path"
+     ],
+     "missed_visible": [
+      "tests/test_environment.py::test_env_relfn2path"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 260.4,
+    "did_not_run": null,
+    "universe": 1451,
+    "R": {
+     "selected": 638,
+     "files": 15,
+     "time_share": 0.4121,
+     "test_s": 18.76,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_directive_code.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 269.9,
+   "at": "2026-12-21T08:48:23Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8707": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8707",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 30.3,
+    "universe": 1453,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+     ],
+     "missed_visible": [
+      "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 330.7,
+    "did_not_run": null,
+    "universe": 1453,
+    "R": {
+     "selected": 37,
+     "files": 3,
+     "time_share": 0.0212,
+     "test_s": 1.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 341.2,
+   "at": "2026-12-21T08:54:04Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8713": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8713",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1512,
+    "R": {
+     "selected": 64,
+     "files": 2,
+     "time_share": 0.0006,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 235.2,
+    "did_not_run": null,
+    "universe": 1512,
+    "R": {
+     "selected": 64,
+     "files": 2,
+     "time_share": 0.0006,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_napoleon_docstring.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 240.0,
+   "at": "2026-12-21T08:58:04Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8719": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8719",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 14.5,
+    "universe": 1452,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`Caps Lock`-<p><kbd class=\"kbd docutils literal notranslate\">Caps Lock</kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Caps Lock}}]"
+     ],
+     "missed_visible": [
+      "tests/test_markup.py::test_inline[verify-:kbd:`Caps Lock`-<p><kbd class=\"kbd docutils literal notranslate\">Caps Lock</kbd></p>-\\\\sphinxkeyboard{\\\\sphinxupquote{Caps Lock}}]"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 350.5,
+    "did_not_run": null,
+    "universe": 1452,
+    "R": {
+     "selected": 771,
+     "files": 24,
+     "time_share": 0.532,
+     "test_s": 27.11,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_html.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_std.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 363.1,
+   "at": "2026-12-21T13:14:56Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8721": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8721",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 19.7,
+    "universe": 1451,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+     ],
+     "missed_visible": [
+      "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 163.7,
+    "did_not_run": null,
+    "universe": 1451,
+    "R": {
+     "selected": 37,
+     "files": 3,
+     "time_share": 0.0368,
+     "test_s": 2.28,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 170.3,
+   "at": "2026-12-22T08:47:19Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8729": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8729",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 18.1,
+    "universe": 1454,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_apidoc.py::test_excludes",
+      "tests/test_ext_apidoc.py::test_excludes_module_should_be_skipped",
+      "tests/test_ext_apidoc.py::test_excludes_module_should_not_be_skipped",
+      "tests/test_ext_apidoc.py::test_excludes_subpackage_should_be_skipped"
+     ],
+     "missed_visible": [
+      "tests/test_ext_apidoc.py::test_excludes",
+      "tests/test_ext_apidoc.py::test_excludes_module_should_be_skipped",
+      "tests/test_ext_apidoc.py::test_excludes_module_should_not_be_skipped",
+      "tests/test_ext_apidoc.py::test_excludes_subpackage_should_be_skipped"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 157.8,
+    "did_not_run": null,
+    "universe": 1454,
+    "R": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0133,
+     "test_s": 0.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_apidoc.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 163.7,
+   "at": "2026-12-22T08:50:02Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8731": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8731",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 17.0,
+    "universe": 1455,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_napoleon_docstring.py::GoogleDocstringTest::test_preprocess_types"
+     ],
+     "missed_visible": [
+      "tests/test_ext_napoleon_docstring.py::GoogleDocstringTest::test_preprocess_types"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 168.2,
+    "did_not_run": null,
+    "universe": 1455,
+    "R": {
+     "selected": 64,
+     "files": 2,
+     "time_share": 0.0006,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_ext_napoleon.py",
+      "tests/test_ext_napoleon_docstring.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 172.6,
+   "at": "2026-12-22T08:52:55Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8801": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8801",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 15.3,
+    "universe": 1464,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 396.3,
+    "did_not_run": null,
+    "universe": 1464,
+    "R": {
+     "selected": 670,
+     "files": 17,
+     "time_share": 0.4971,
+     "test_s": 20.85,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 402.0,
+   "at": "2026-12-22T08:59:37Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9459": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9459",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1661,
+    "R": {
+     "selected": 609,
+     "files": 6,
+     "time_share": 0.3278,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 803.1,
+    "did_not_run": null,
+    "universe": 1661,
+    "R": {
+     "selected": 609,
+     "files": 6,
+     "time_share": 0.3278,
+     "test_s": 22.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_html.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_util_inventory.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 809.2,
+   "at": "2026-12-22T09:13:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9547": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9547",
+   "version": "4.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 15.7,
+    "universe": 1650,
+    "R": {
+     "selected": 59,
+     "files": 2,
+     "time_share": 0.1614,
+     "test_s": 9.42,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 148.8,
+    "did_not_run": null,
+    "universe": 1650,
+    "R": {
+     "selected": 854,
+     "files": 21,
+     "time_share": 0.6591,
+     "test_s": 38.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 155.3,
+   "at": "2026-12-22T09:15:42Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9591": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9591",
+   "version": "4.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 14.6,
+    "universe": 1653,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyproperty"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyproperty"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 799.5,
+    "did_not_run": null,
+    "universe": 1653,
+    "R": {
+     "selected": 683,
+     "files": 10,
+     "time_share": 0.3526,
+     "test_s": 19.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_coverage.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 804.7,
+   "at": "2026-12-22T09:29:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9602": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9602",
+   "version": "4.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 14.8,
+    "universe": 1652,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_parse_annotation_Literal"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_parse_annotation_Literal"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "isolated": {
+    "init_s": 128.7,
+    "did_not_run": null,
+    "universe": 1652,
+    "R": {
+     "selected": 817,
+     "files": 16,
+     "time_share": 0.523,
+     "test_s": 29.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_transforms_post_transforms.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 133.8,
+   "at": "2026-12-22T09:31:20Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9654": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9654",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1660,
+    "R": {
+     "selected": 808,
+     "files": 17,
+     "time_share": 0.4729,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 126.2,
+    "did_not_run": null,
+    "universe": 1660,
+    "R": {
+     "selected": 794,
+     "files": 18,
+     "time_share": 0.4776,
+     "test_s": 27.41,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 131.5,
+   "at": "2026-12-22T09:33:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9658": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1660,
+    "R": {
+     "selected": 867,
+     "files": 25,
+     "time_share": 0.474,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 126.5,
+    "did_not_run": null,
+    "universe": 1660,
+    "R": {
+     "selected": 853,
+     "files": 26,
+     "time_share": 0.4771,
+     "test_s": 28.61,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_mock.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 131.5,
+   "at": "2026-12-22T09:35:43Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9665": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9665",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1656,
+    "R": {
+     "selected": 794,
+     "files": 12,
+     "time_share": 0.4779,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 125.9,
+    "did_not_run": null,
+    "universe": 1656,
+    "R": {
+     "selected": 790,
+     "files": 15,
+     "time_share": 0.4978,
+     "test_s": 31.29,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_util_typing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 131.0,
+   "at": "2026-12-22T09:37:54Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9673": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9673",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1658,
+    "R": {
+     "selected": 1289,
+     "files": 49,
+     "time_share": 0.6791,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 126.1,
+    "did_not_run": null,
+    "universe": 1658,
+    "R": {
+     "selected": 1289,
+     "files": 49,
+     "time_share": 0.6791,
+     "test_s": 37.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 130.6,
+   "at": "2026-12-22T09:40:05Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9698": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9698",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1663,
+    "R": {
+     "selected": 752,
+     "files": 12,
+     "time_share": 0.4371,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 124.4,
+    "did_not_run": null,
+    "universe": 1663,
+    "R": {
+     "selected": 748,
+     "files": 15,
+     "time_share": 0.458,
+     "test_s": 25.19,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 129.6,
+   "at": "2026-12-22T09:42:14Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9711": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9711",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1664,
+    "R": {
+     "selected": 1468,
+     "files": 80,
+     "time_share": 0.8887,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 125.5,
+    "did_not_run": null,
+    "universe": 1664,
+    "R": {
+     "selected": 1468,
+     "files": 80,
+     "time_share": 0.8887,
+     "test_s": 58.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 130.0,
+   "at": "2026-12-22T09:44:24Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9797": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9797",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1659,
+    "R": {
+     "selected": 838,
+     "files": 22,
+     "time_share": 0.4302,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 132.4,
+    "did_not_run": null,
+    "universe": 1659,
+    "R": {
+     "selected": 824,
+     "files": 23,
+     "time_share": 0.4354,
+     "test_s": 25.86,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_templating.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 138.0,
+   "at": "2026-12-22T09:46:42Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9798": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9798",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1662,
+    "R": {
+     "selected": 779,
+     "files": 13,
+     "time_share": 0.4834,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 134.6,
+    "did_not_run": null,
+    "universe": 1662,
+    "R": {
+     "selected": 799,
+     "files": 17,
+     "time_share": 0.5075,
+     "test_s": 32.8,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py",
+      "tests/test_transforms_post_transforms.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 141.2,
+   "at": "2026-12-22T09:49:03Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9799": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9799",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1661,
+    "R": {
+     "selected": 1290,
+     "files": 50,
+     "time_share": 0.7092,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 143.5,
+    "did_not_run": null,
+    "universe": 1661,
+    "R": {
+     "selected": 1290,
+     "files": 50,
+     "time_share": 0.7092,
+     "test_s": 33.23,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 148.7,
+   "at": "2026-12-22T09:51:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9828": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9828",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1668,
+    "R": {
+     "selected": 1472,
+     "files": 80,
+     "time_share": 0.848,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 774.8,
+    "did_not_run": null,
+    "universe": 1668,
+    "R": {
+     "selected": 1472,
+     "files": 80,
+     "time_share": 0.848,
+     "test_s": 50.83,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 779.8,
+   "at": "2026-12-22T10:04:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9829": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9829",
+   "version": "4.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1666,
+    "R": {
+     "selected": 1470,
+     "files": 80,
+     "time_share": 0.8769,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 123.9,
+    "did_not_run": null,
+    "universe": 1666,
+    "R": {
+     "selected": 1470,
+     "files": 80,
+     "time_share": 0.8769,
+     "test_s": 49.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 128.2,
+   "at": "2026-12-22T10:06:40Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9902": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9902",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 118.1,
+    "universe": 1709,
+    "R": {
+     "selected": 823,
+     "files": 13,
+     "time_share": 0.4597,
+     "test_s": 30.33,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 127.4,
+    "did_not_run": null,
+    "universe": 1709,
+    "R": {
+     "selected": 819,
+     "files": 16,
+     "time_share": 0.4779,
+     "test_s": 31.53,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_search.py",
+      "tests/test_transforms_post_transforms.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 132.7,
+   "at": "2026-12-22T10:08:53Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9931": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9931",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 100.5,
+    "universe": 1712,
+    "R": {
+     "selected": 1362,
+     "files": 53,
+     "time_share": 0.6719,
+     "test_s": 41.54,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 127.7,
+    "did_not_run": null,
+    "universe": 1712,
+    "R": {
+     "selected": 1362,
+     "files": 53,
+     "time_share": 0.6719,
+     "test_s": 41.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_patch.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_util_typing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 132.9,
+   "at": "2026-12-22T10:11:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9982": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9982",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 126.0,
+    "universe": 1724,
+    "R": {
+     "selected": 1522,
+     "files": 82,
+     "time_share": 0.8716,
+     "test_s": 56.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 129.2,
+    "did_not_run": null,
+    "universe": 1724,
+    "R": {
+     "selected": 1522,
+     "files": 82,
+     "time_share": 0.8716,
+     "test_s": 56.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_api_translator.py",
+      "tests/test_application.py",
+      "tests/test_build.py",
+      "tests/test_build_changes.py",
+      "tests/test_build_dirhtml.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_build_text.py",
+      "tests/test_builder.py",
+      "tests/test_catalogs.py",
+      "tests/test_config.py",
+      "tests/test_correct_year.py",
+      "tests/test_directive_code.py",
+      "tests/test_directive_only.py",
+      "tests/test_directive_other.py",
+      "tests/test_directive_patch.py",
+      "tests/test_docutilsconf.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_js.py",
+      "tests/test_domain_py.py",
+      "tests/test_domain_rst.py",
+      "tests/test_domain_std.py",
+      "tests/test_environment.py",
+      "tests/test_environment_indexentries.py",
+      "tests/test_environment_toctree.py",
+      "tests/test_ext_apidoc.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_doctest.py",
+      "tests/test_ext_duration.py",
+      "tests/test_ext_extlinks.py",
+      "tests/test_ext_githubpages.py",
+      "tests/test_ext_graphviz.py",
+      "tests/test_ext_ifconfig.py",
+      "tests/test_ext_imgconverter.py",
+      "tests/test_ext_inheritance_diagram.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_math.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_extension.py",
+      "tests/test_highlighting.py",
+      "tests/test_intl.py",
+      "tests/test_locale.py",
+      "tests/test_markup.py",
+      "tests/test_metadata.py",
+      "tests/test_parser.py",
+      "tests/test_project.py",
+      "tests/test_quickstart.py",
+      "tests/test_search.py",
+      "tests/test_smartquotes.py",
+      "tests/test_templating.py",
+      "tests/test_theming.py",
+      "tests/test_toctree.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_transforms_post_transforms_code.py",
+      "tests/test_util.py",
+      "tests/test_util_docutils.py",
+      "tests/test_util_i18n.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_logging.py",
+      "tests/test_util_nodes.py",
+      "tests/test_util_rst.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 134.3,
+   "at": "2026-12-22T10:13:20Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9987": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 134.0,
+    "did_not_run": null,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 139.7,
+   "at": "2026-12-22T10:48:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9997": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9997",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 116.0,
+    "universe": 1726,
+    "R": {
+     "selected": 1205,
+     "files": 37,
+     "time_share": 0.7376,
+     "test_s": 42.54,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 144.2,
+    "did_not_run": null,
+    "universe": 1726,
+    "R": {
+     "selected": 1181,
+     "files": 36,
+     "time_share": 0.7287,
+     "test_s": 42.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_gettext.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_builder.py",
+      "tests/test_config.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_environment.py",
+      "tests/test_ext_autodoc.py",
+      "tests/test_ext_autodoc_autoattribute.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tests/test_ext_autodoc_autodata.py",
+      "tests/test_ext_autodoc_autofunction.py",
+      "tests/test_ext_autodoc_automodule.py",
+      "tests/test_ext_autodoc_autoproperty.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc_events.py",
+      "tests/test_ext_autodoc_preserve_defaults.py",
+      "tests/test_ext_autodoc_private_members.py",
+      "tests/test_ext_autosectionlabel.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_coverage.py",
+      "tests/test_ext_intersphinx.py",
+      "tests/test_ext_napoleon_docstring.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_search.py",
+      "tests/test_templating.py",
+      "tests/test_transforms_post_transforms.py",
+      "tests/test_util_inspect.py",
+      "tests/test_util_typing.py",
+      "tests/test_versioning.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 149.9,
+   "at": "2026-12-22T10:50:36Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-9999": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9999",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 128.3,
+    "universe": 1711,
+    "R": {
+     "selected": 881,
+     "files": 17,
+     "time_share": 0.6411,
+     "test_s": 38.81,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 148.1,
+    "did_not_run": null,
+    "universe": 1711,
+    "R": {
+     "selected": 881,
+     "files": 17,
+     "time_share": 0.6411,
+     "test_s": 38.81,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_build.py",
+      "tests/test_build_epub.py",
+      "tests/test_build_html.py",
+      "tests/test_build_latex.py",
+      "tests/test_build_manpage.py",
+      "tests/test_build_texinfo.py",
+      "tests/test_domain_c.py",
+      "tests/test_domain_cpp.py",
+      "tests/test_domain_py.py",
+      "tests/test_ext_autodoc_configs.py",
+      "tests/test_ext_autosummary.py",
+      "tests/test_ext_todo.py",
+      "tests/test_ext_viewcode.py",
+      "tests/test_intl.py",
+      "tests/test_markup.py",
+      "tests/test_search.py",
+      "tests/test_transforms_post_transforms.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 154.0,
+   "at": "2026-12-22T10:53:10Z",
+   "machine": "cloud"
   }
  }
 }
