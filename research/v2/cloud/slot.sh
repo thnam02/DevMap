@@ -60,7 +60,7 @@ while true; do
       [ -e /home/thnam/cloud-queue/prio.hold ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
       [ -e /home/thnam/cloud-queue/disk.hold ] && \
         ! { [ "$(cat /home/thnam/cloud-queue/disk.hold.by 2>/dev/null)" = prio ] && grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null; } && room=0
-      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
+      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2|smk)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
       [ $(( m - young )) -ge $(( 25 + res )) ] || room=0
     fi
     # (user, 2026-12-21 ~13:00Z) "NameRTS stays held on the cloud until the replays and B1c's plain runs no longer need
@@ -79,6 +79,14 @@ while true; do
       # 22-35 with the replay running held starts for one to two minutes each
       # (user, 2026-12-22) B1c never waits for NameRTS: cloud/memguard.sh stops NameRTS when the two pass 32
       room=0; [ $(( nb + cpus )) -le $top ] && room=1 ;;
+    esac
+    # (2026-12-22) B1c's smoke tests of the other tools (keys smk-*; user 12:25Z, item B): B1c work, ahead of NameRTS on
+    # the old benchmarks; at most 2 at once, within the 32 logical CPUs with B1c's (b1c.state) and NameRTS's declared
+    # CPUs (cloud/memguard.sh stops the youngest NameRTS job while one waits, as for a B1c run)
+    case $key in smk-*)
+      bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
+      nc=$(cat /tmp/cloudjobs/nriso-* /tmp/cloudjobs/smk-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
+      room=0; [ $(( bc + nc + cpus )) -le 32 ] && [ $(ls /tmp/cloudjobs | grep -c '^smk-') -lt 2 ] && room=1 ;;
     esac
     # (user, 2026-12-21 ~18:52Z) the warm-base round-2 work runs on four cores of its own (cloud/b1c_sched.py): memory only
     case $key in wr2-*|wp2-*) room=1 ;; esac
