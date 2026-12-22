@@ -239,6 +239,15 @@ NOTES.md). The step-4 runner's per-pair check above stays, and also requires tha
 in the same Python (real path and version of the tool process), since the two per-base analyses' cache keys (base
 commit and files) do not hold it; every cache file the warming writes is deleted when the check fails.
 
+CPU set (user, 22 December 2026, before step 4). The final tool's import-time comparison can count values that depend
+on the CPUs visible to the process as changed (dask's `CPU_COUNT`: the machine's CPUs, the process's affinity and its
+cgroup's CPU quota; results/warm_base2/NOTES.md, probes e1 to e4), and its cache key does not hold the CPU set. So the
+step-4 runner (b1c_tools.py) fixes the CPU set for the whole pair, for every tool (the affinity is set once at the
+run's start, as the plain runs), and records it in the row (`cpu_set` at start, `cpu_set_end`, `cpu_set_changed`). The
+per-pair check (warm_check.py) includes the CPU set: recording and every selection must see the same affinity, CPU count
+and cgroup `cpu.max`; on a mismatch the warmed caches are deleted, the selection takes a fresh base, and the row is
+marked. The cloud scheduler never re-pins a tool run while it runs (cloud/b1c_sched.py: keys `b1ct-`).
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
