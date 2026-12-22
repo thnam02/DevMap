@@ -1187,3 +1187,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   selections equal, warm 0.33-0.39 s, cold 1.12-1.24 s.
 - 03:07Z lanes/warm_timing.sh started (tmux warmtiming): hold set, no new PC B1c run; the 6 in flight end by themselves
   (sympy pairs up to about an hour), then the block (trackf-warm-*, 5 quiet minutes first), then the hold is lifted.
+
+## 03:14Z — night watch
+
+- Cloud: cap 24, 24 B1c runs holding 32 logical CPUs, 56 candidates waiting for a place, so NameRTS stays out (none started);
+  0 failed units; 259 GB of disk. Long runs each on their own core (affinity listed below in the reply).
+- PC: hold set 03:07Z for the timing block; 5 B1c runs still in flight (one ended 03:13Z); 0 failed units; C: 21 GB free.
+- Projection: cloud 22 Dec 06:35Z (50 each), 23 Dec 01:30Z (breaking rates so far), 23 Dec 20:45Z (200 each).
