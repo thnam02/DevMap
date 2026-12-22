@@ -20,7 +20,7 @@ declare -A since; dl=
 leftout() {   # $1 unit about to be stopped, $2 why; returns 0 when the job is left out (then no requeue)
   local u=$1 why=$2 k job n pk
   k=${u#cj-nriso-}; job=${k%-c*}
-  # (2026-12-22 12:55Z, pending the user's word) only MEMORY stops count: B1C RULE stops made only to free a slot for
+  # (2026-12-22 12:55Z; user decided ~16:00Z: stops for a step-4 core or slot never count) only MEMORY stops count: B1C RULE stops made only to free a slot for
   # step 4 while memory was ample (MemAvailable >= 25 GiB in the line) are not counted; they are logged as before
   n=$(awk '$1 >= "2026-12-22T11:19:09Z"' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -E "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)" \
       | awk '!/B1C RULE/ {c++; next} { if (match($0, /MemAvailable [0-9]+ GiB/)) { v = substr($0, RSTART+13, RLENGTH-17) + 0; if (v < 25) c++ } } END {print c+0}')
