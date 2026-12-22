@@ -177,7 +177,9 @@ def pair(rank):
     out = os.path.join(C.OUT, NAME, "more.jsonl")
     info = IM.tool_info()
     st = settings()
-    jobs = [("order", None)] + [("impacted", cfg) for cfg in IM.CONFIGS]
+    # B1C_IMPACTED_CONFIGS (default "default"): no-dep-files waits for the user (no stored B1 row to smoke-test it against)
+    cfgs = [c_ for c_ in os.environ.get("B1C_IMPACTED_CONFIGS", "default").split(",") if c_ in IM.CONFIGS]
+    jobs = [("order", None)] + [("impacted", cfg) for cfg in cfgs]
     done = {(x["rank"], x["tool"], x.get("config")) for x in map(json.loads, open(out)) if x.get("start", "") >= r["start"]
             and not x.get("error")} if os.path.exists(out) else set()
     for tool, cfg in jobs:
