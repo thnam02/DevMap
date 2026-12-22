@@ -1403,3 +1403,21 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   So step 4 does not start yet (no go file).
 - User: from step 4's start, NameRTS on the old benchmarks gets only the cores and memory step 4 leaves free (to be
   built into the step-4 scheduler and memguard before the go file).
+
+## 12:36Z — B1c step 4 started on the cloud (user, ~12:25Z): ValueRTS and testmon, first two pairs
+
+- User: start the step-3 estimate from real runs (ValueRTS v2.6.2 + testmon on the first two pairs of each of the 10
+  frozen projects; rows are real step-4 rows) and, in parallel, connect NameRTS, EkstaP, pytest-impacted (both
+  configurations) and order-in-file, each smoke-tested on a B1 pair first. Limits: ValueRTS + testmon over 5 days or
+  everything over 10: stop and ask; else continue on all pairs without waiting.
+- Cloud set-up: ~/devmap-v262 cloned from a bundle of the tag (HEAD 47a42433, src clean, no remote); warm_check.py
+  copied (it was not on the cloud); b1c.py, b1.py, pipeline.py, b1c_tools.py md5-equal on both machines. All 10
+  projects: tool from devmap-v262, testmon present, environment hash B1's, machine cloud.
+- b1c_tools.py (2492bd5d): go file per project (overnight/b1c-tools.go.d/PROJECT = sha256 of its pairs.json), tools from
+  B1C_TOOLS (recorded as tools_on), tag checked strictly. The frozen lists were not on the cloud (made on the PC): copied,
+  sha256 equal to the pushed copies; 10 go files written 12:33Z.
+- cloud/b1ct_sched.py (new): placement as the plain runs (long suites on their own core, xarray one CPU), cap
+  ~/cloud-queue/b1c.cap (16 now), pylint one at a time, CPU set fixed per run (never re-pinned), error twice = FAULT.
+  slot.sh, memguard.sh, loadguard.sh count step 4 as B1c (NameRTS gets what step 4 leaves; "waiting" = pairs held by
+  places or memory, not by step 4's own cap). lanes/b1c_pull.sh also pulls tools.jsonl, b1ct job records, progress.
+- 12:34:15Z: 14 runs started, 3 first pairs queued. Progress reports give pairs done per tool, faults, hours only.
