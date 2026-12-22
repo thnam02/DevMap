@@ -1,6 +1,7 @@
 """test_warm_check.py (2026-12-21): b1c_tools.run on one B1 pair (loguru's first; never a B1c pair), in a folder of its own.
   1 as is: context equal, the first selection reads the cached base;
-  2-5 HOME, PATH, DC_VALUE_BUDGET, interpreter changed after the recording: the base is deleted, taken fresh, row marked.
+  2-5 HOME, PATH, DC_VALUE_BUDGET, interpreter changed after the recording: the base is deleted, taken fresh, row marked;
+  6 (2026-12-22) the CPU set: the process's affinity narrowed after the recording: the same.
 In every case the selections must equal case 1's. Run: PROVISO_WORK=<scratch> python test_warm_check.py OUT.json"""
 import json, os, shutil, sys  # noqa: E401
 import b1c_tools as T
@@ -18,7 +19,8 @@ plain = os.path.join(work, "plain")
 out, sels = {}, {}
 keep = PL.PY
 T.TOOLS = set()        # the check only
-for case in ("same", "HOME", "PATH", "DC_VALUE_BUDGET", "interpreter"):
+aff0 = os.sched_getaffinity(0)
+for case in ("same", "HOME", "PATH", "DC_VALUE_BUDGET", "interpreter", "cpus"):
     env = dict(os.environ)
     orig = B.covmap_at
 
@@ -32,6 +34,8 @@ for case in ("same", "HOME", "PATH", "DC_VALUE_BUDGET", "interpreter"):
             os.environ[case] = "/tmp"
         elif case == "PATH":
             os.environ[case] += ":/tmp"
+        elif case == "cpus":
+            os.sched_setaffinity(0, {min(aff0)})
         return cov
     B.covmap_at = covmap_at
     d = os.path.join(PL.WORK, "b1", first[:12])
@@ -42,6 +46,7 @@ for case in ("same", "HOME", "PATH", "DC_VALUE_BUDGET", "interpreter"):
         os.environ.clear()
         os.environ.update(env)
         PL.PY = keep
+        os.sched_setaffinity(0, aff0)
     if case == "same":
         os.makedirs(plain)
         for f in os.listdir(d):
@@ -58,4 +63,6 @@ s = out["same"]
 assert s["read_cache"] and not s["differs"] and not s["base_deleted"]
 for k in ("HOME", "PATH", "DC_VALUE_BUDGET", "interpreter"):
     assert out[k]["differs"] == [k] and out[k]["base_deleted"] and out[k]["S"] == "taken fresh" and out[k]["selections_as_case_1"] and not out[k]["plain_runs_made"], k
+c = out["cpus"]
+assert c["differs"] == ["cpu_count", "cpus"] and c["base_deleted"] and c["S"] == "taken fresh" and c["selections_as_case_1"] and not c["plain_runs_made"], "cpus"
 print("ALL PASS")
