@@ -1421,3 +1421,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   slot.sh, memguard.sh, loadguard.sh count step 4 as B1c (NameRTS gets what step 4 leaves; "waiting" = pairs held by
   places or memory, not by step 4's own cap). lanes/b1c_pull.sh also pulls tools.jsonl, b1ct job records, progress.
 - 12:34:15Z: 14 runs started, 3 first pairs queued. Progress reports give pairs done per tool, faults, hours only.
+
+## 12:48Z — step 4: three harness faults in the first minutes, fixed; affected rows superseded and rerun
+
+- sqlglot: launched through cloud/envpass.py, which imports pipeline before the tag's src, so b1c_tools.py's check (tool
+  from devmap-v262) refused at import (exit 1, no row). The scheduler counted failures by rows only and relaunched it
+  ~8 times (12:34-12:39Z). Fixed: b1c_tools.py passes MALLOC_ARENA_MAX itself (5a9170c2), no envpass for tool runs, and
+  two launches without a good row = FAULT (b1ct_sched.py). The scheduler's stop at 12:39Z also ended its tmux session
+  (my pkill pattern matched the shell); restarted 12:42Z, adopting the runs in flight.
+- Per-pair check: warm_check.cpu_set read cpu.max as raw text. systemd turns the cpu controller on for the jobs' slice
+  only while some unit there has a CPU quota, so the file comes and goes: "absent" vs "max 100000" (both: no quota)
+  looked different, and selections deleted their warmed base and took a fresh one (valid selections, rows marked).
+  Fixed: the quota as it acts ("max" or Q/P; 61b3d7b6). Rows that started before 12:46Z whose only differences were
+  cpu_max are superseded (kept; results/b1c/PROJECT/tools_superseded.jsonl; scoring skips them) and their pairs run
+  again (B1C_PREREG.md: harness fix applies to all tools, listed, affected rows rerun): datasette 0, 1, loguru 0, pvlib 0,
+  pygments 0, 1, pylint 0 so far; rows of runs started before the fix are handled the same when they end.
+- Running: 1 scheduler (tmux b1ct). Progress so far, pairs with a good row: loguru 2 (1 superseded), pvlib 1, datasette
+  0 of 2 kept; faults: none open.
