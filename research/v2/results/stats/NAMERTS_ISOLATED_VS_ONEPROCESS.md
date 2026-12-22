@@ -32,7 +32,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 
 | Bench | Project | Counted pairs | Isolated | Single-process: not run in isolation (memory, cost) | Single-process: isolated run failed | Single-process: not yet run | Note |
 |---|---|---|---|---|---|---|---|
-| B1 | dask | 50 | 0 | 50 | 0 | 0 | chunk 3: not yet isolated: rerun without the harness cap (the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)); isolation not run (cost): peak 13.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
+| B1 | dask | 50 | 0 | 50 | 0 | 0 | chunk 3: not yet isolated: rerun without the harness cap (the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)); isolation not run (cost): peak 18.8 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
 | B1 | datasette | 52 | 52 | 0 | 0 | 0 | — |
 | B1 | loguru | 50 | 50 | 0 | 0 | 0 | — |
 | B1 | pvlib | 50 | 50 | 0 | 0 | 0 | — |
@@ -55,7 +55,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 | B3 | pylint-dev__pylint | 18 | 0 | 0 | 0 | 18 | — |
 | B3 | pytest-dev__pytest | 8 | 0 | 0 | 0 | 8 | — |
 | B3 | sphinx-doc__sphinx | 84 | 84 | 0 | 0 | 0 | — |
-| B3 | sympy__sympy | 123 | 0 | 0 | 0 | 123 | — |
+| B3 | sympy__sympy | 123 | 0 | 123 | 0 | 0 | isolation not run (cost): peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
 
 Pooled per benchmark:
 
@@ -71,8 +71,10 @@ Counted projects with no isolated result in the files read: B1 dask; B1 pylint; 
 
 B1 dask chunk 3 (12 pairs): **not yet isolated: rerun without the harness cap**: the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22). Until its pairs have isolated results, NameRTS's result for them is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask-c3.json).
 
-B1 dask (50 pairs without an isolated result): **isolation not run (cost)**: peak 13.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
+B1 dask (50 pairs without an isolated result): **isolation not run (cost)**: peak 18.8 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
 
 B1 xarray (50 pairs without an isolated result): **isolation not run (cost)**: peak 28.5 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-xarray.json).
 
 B1b sympy__sympy (25 pairs without an isolated result): **isolation not run (cost)**: peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1b-sympy__sympy.json).
+
+B3 sympy__sympy (123 pairs without an isolated result): **isolation not run (cost)**: peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b3-sympy__sympy.json).
