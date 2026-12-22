@@ -263,8 +263,9 @@ def main():
             if d["pair_ids"] == "all":
                 c = next((x for k, x in cov.items() if k.split()[0] == b and same_project(k.split()[1], p)), {})
                 L += ["", f"{b} {p} ({c.get('single_memory', '?')} pairs without an isolated result): **{d['status']}**: "
-                      f"{d['why']}; peak {d['peak_gib_seen']} GiB" + ("" if "stopped by the memory guard" in d["why"] else
-                      f", stopped by the memory guard {d['stops']} times") + ". "
+                      f"{d['why']}" + ("" if "peak" in d["why"] else f"; peak {d['peak_gib_seen']} GiB") +
+                      ("" if "stopped by the memory guard" in d["why"] else f", stopped by the memory guard {d['stops']} times")
+                      + ". "
                       f"NameRTS's result for these pairs is the stored single-process rows, labelled as such ({d['file']})."]
                 continue
             L += ["", f"{b} {p} chunk {d['chunk']} ({len(d['pair_ids'])} pairs): **did not run in isolation (memory)**; "
