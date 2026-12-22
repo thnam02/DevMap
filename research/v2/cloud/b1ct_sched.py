@@ -112,8 +112,9 @@ def launch(p, r, n, fl):
         env.append(f"B1C_CPU={S.long_cpus(p, pins[key])[0]}")
     else:
         env.append("B1C_CPUS=" + ",".join(map(str, S.long_cpus(p, pins[key]) if p in S.LONG else short)))
+    # no cloud/envpass.py: b1c_tools.py passes MALLOC_ARENA_MAX on itself (envpass imports pipeline before the tag's src)
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
-           *([f"{V}/cloud/envpass.py"] if p == "sqlglot" else []), f"{V}/b1c_tools.py", "pair", p, str(r)]
+           f"{V}/b1c_tools.py", "pair", p, str(r)]
     subprocess.Popen(cmd, stdout=open(f"{H}/cloud-logs/b1ct-cjob.log", "a"), stderr=subprocess.STDOUT,
                      start_new_session=True)
     log(f"start {key}")
@@ -138,6 +139,8 @@ def progress(fz):
 def main():
     seen = set(inflight())
     given_up = set()
+    tries = {}     # (project, rank): launches by this process; two launches without a good row = FAULT (a run that
+    # fails before writing any row, e.g. at import, would otherwise be launched again and again)
     log("start (adopting", len(seen), "runs in flight); round", ROUND["name"], ROUND["tools"])
     while True:
         fz = frozen()
@@ -157,6 +160,10 @@ def main():
                 if e >= 2 and r not in done and (p, r) not in given_up:
                     given_up.add((p, r))
                     log(f"FAULT {p} rank {r}: two error rows; left out (listed)")
+            for r in ranks:
+                if r not in done and tries.get((p, r), 0) >= 2 and (p, r) not in given_up and r not in running.get(p, []):
+                    given_up.add((p, r))
+                    log(f"FAULT {p} rank {r}: two runs without a good row; left out (listed)")
             todo = [r for r in (ranks if everything else ranks[:FIRST]) if r not in done and (p, r) not in given_up]
             if [r for r in ranks if r not in done and (p, r) not in given_up]:
                 all_done = False
@@ -184,6 +191,7 @@ def main():
                 del want[p]
             n = sum(1 for x in tool_rows(p) if x.get("rank") == r) + 1
             k = launch(p, r, n, fl)
+            tries[(p, r)] = tries.get((p, r), 0) + 1
             fl[k] = (p, r, "a")
             running.setdefault(p, []).append(r)
             room -= 1
