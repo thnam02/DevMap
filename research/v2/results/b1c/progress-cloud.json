@@ -1,80 +1,80 @@
 {
- "at": "2026-12-22T02:43:01Z",
+ "at": "2026-12-22T03:23:19Z",
  "projects": {
   "datasette": {
-   "examined": 51,
-   "eligible": 51,
+   "examined": 63,
+   "eligible": 63,
    "core": 50,
-   "breaking": 10,
-   "extension_breaking": 0,
+   "breaking": 13,
+   "extension_breaking": 3,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "loguru": {
-   "examined": 51,
-   "eligible": 51,
+   "examined": 75,
+   "eligible": 75,
    "core": 50,
-   "breaking": 8,
-   "extension_breaking": 0,
+   "breaking": 11,
+   "extension_breaking": 3,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pvlib": {
-   "examined": 50,
-   "eligible": 50,
+   "examined": 62,
+   "eligible": 62,
    "core": 50,
-   "breaking": 7,
-   "extension_breaking": 0,
+   "breaking": 8,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pygments": {
-   "examined": 52,
-   "eligible": 52,
+   "examined": 60,
+   "eligible": 60,
    "core": 50,
-   "breaking": 8,
-   "extension_breaking": 0,
+   "breaking": 9,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pylint": {
-   "examined": 48,
-   "eligible": 48,
-   "core": 48,
-   "breaking": 13,
-   "extension_breaking": 0,
+   "examined": 53,
+   "eligible": 53,
+   "core": 50,
+   "breaking": 15,
+   "extension_breaking": 2,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 52"
   },
   "seaborn": {
-   "examined": 50,
-   "eligible": 50,
+   "examined": 56,
+   "eligible": 56,
    "core": 50,
-   "breaking": 14,
-   "extension_breaking": 0,
+   "breaking": 15,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 55"
   },
   "sqlglot": {
-   "examined": 52,
-   "eligible": 52,
+   "examined": 61,
+   "eligible": 61,
    "core": 50,
-   "breaking": 8,
-   "extension_breaking": 0,
+   "breaking": 9,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "xarray": {
-   "examined": 33,
-   "eligible": 33,
-   "core": 33,
+   "examined": 36,
+   "eligible": 36,
+   "core": 36,
    "breaking": 6,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
@@ -92,14 +92,14 @@
    "stop": null
   },
   "sphinx": {
-   "examined": 50,
-   "eligible": 50,
+   "examined": 57,
+   "eligible": 57,
    "core": 50,
-   "breaking": 14,
-   "extension_breaking": 0,
+   "breaking": 15,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 56"
   }
  },
  "note": "plain runs only; no tool has run"
