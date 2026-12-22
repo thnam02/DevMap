@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T15:14:14Z",
+ "at": "2026-12-22T15:43:54Z",
  "projects": {
   "sympy": {
    "examined": 56,
@@ -11,8 +11,8 @@
    "stop": "15 breaking pairs reached at rank 55"
   },
   "dask": {
-   "examined": 87,
-   "eligible": 87,
+   "examined": 90,
+   "eligible": 90,
    "core": 50,
    "breaking": 12,
    "extension_breaking": 5,
