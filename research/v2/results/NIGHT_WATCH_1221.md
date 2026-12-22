@@ -1295,3 +1295,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   plain runs ended): 08:59-09:01Z all five frozen at 9-14 GiB free; 09:11Z deadlock rule stopped and requeued B1 xarray
   c1 (27 GiB); 09:11-09:12Z the others thawed. Now 7 of 16 cores, 17-21 GiB available, 250 GB of disk; 0 failed units.
 - PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free. Projection (breaking rates so far): 22 Dec 18:20Z.
+
+## 09:46Z — night watch; cloud stall behind frozen NameRTS
+
+- Cloud: 0 of 16 cores busy at 09:44Z: B1 dask c0 (22 GiB), B1b sympy (74 GiB), B3 sphinx frozen, only B1b sphinx (2 GiB)
+  running, 15 GiB free; memguard's deadlock rule did not fire (one job running). 09:45Z by hand, as that rule does:
+  B1 dask c0 stopped and requeued (marker first; its unfinished pair reruns); memguard then thawed B1b sympy and B3
+  sphinx (42 GiB available). 249 GB of disk; 0 failed units.
+- PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
