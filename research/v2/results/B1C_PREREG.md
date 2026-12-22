@@ -225,6 +225,15 @@ a pair's selection only if both ran with the same interpreter, HOME, PATH and va
 row; if they differ it deletes the cached base, the selection takes a fresh one, and the row is marked. The row also says
 whether the first selection read the cached base. The pair's plain runs are read back from step 2, not repeated.
 
+**Final tool (user, 22 December 2026), before step 4, superseding the tag above:** `proviso-v2.6.2` (commit
+47a4243395ab), branch perf/warm-base. Tag message: "selection-identical to v2.6.0 on 2,475 of 2,477 comparable replayed
+rows; the two differing rows are B3 sphinx-11503, which does not reproduce in v2.6.0 either, and B1 dask 27944883 F,
+which differed once and matched in four reruns; recording now also does the import-only pass and the two per-base
+analyses; PROVISO_WARM_BASE=0 turns all warming off". Evidence: `results/warm_base2/` (round2.diff, PAIRS.md, REPLAY.md,
+NOTES.md). The step-4 runner's per-pair check above stays, and also requires that recording and selection run the tool
+in the same Python (real path and version of the tool process), since the two per-base analyses' cache keys (base
+commit and files) do not hold it; every cache file the warming writes is deleted when the check fails.
+
 **Tools, fixed.** testmon 2.2.0 (pytest-testmon==2.2.0, as B1). ValueRTS: the tag made before step 4; the selection
 differences from v2.6.0 go here before step 4. Kind-of-change classifier: `results/b1/IMPORT_TIME_RULE.md` (f2fa346),
 as B1.
