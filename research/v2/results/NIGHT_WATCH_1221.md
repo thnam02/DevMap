@@ -1230,3 +1230,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   rule; NameRTS B1b sympy and B1 xarray running; 0 failed units; 74 GiB available, 254 GB of disk.
 - PC: B1c resumed after the timing block (dask 3, sympy 3 runs); 0 failed; C: 18 GB free.
 - Projection (breaking rates so far): cloud 22 Dec 13:45Z, PC 22 Dec 14:45Z.
+
+## 06:44Z — night watch
+
+- Cloud: 12 long B1c runs (xarray 63 / 9 breaking, sqlalchemy 56 / 12); NameRTS: B1b sympy, B1 xarray, B1 dask
+  (0 1 2) in flight; 06:25:48Z memguard stopped and requeued xarray c1 (B1c 24 + NameRTS 9 > 32: the user's rule;
+  each job runs two chunks, each start checked by slot.sh). 15 of 16 cores busy, 53 GiB available, 253 GB of disk; 0 failed.
+- PC: dask 2, sympy 4 runs; 0 failed; C: 18 GB free.
+- Projection (breaking rates so far): cloud 22 Dec 12:20Z, PC 22 Dec 15:40Z.
