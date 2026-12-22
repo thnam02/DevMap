@@ -1,0 +1,69 @@
+# B1c pair list: xarray (frozen)
+
+Walk from f1a2c08f21a8237c082913fcad2d77469448cf4c; history rule; stop: 15 breaking pairs reached at rank 80; candidates examined 81; core 50 pairs; extension 6 breaking pairs; breaking pairs in all 15; ineligible (replaced) 0.
+
+| part | rank | parent | commit | breaking in S |
+|---|---|---|---|---|
+| core | 0 | 568f3c1638d2d34373408ce2869028faa3949446 | 95a37d95fbc67de140f268ff793741acc2fe353e | no |
+| core | 1 | 68e6d35e1f2a860a7544575321a38232c11ba06b | fa01fad6f56f77f8e76857f23bc28da95d145090 | no |
+| core | 2 | d21d79e91646c883a2daff8faeb7f948080e73ed | 15ed8e5256317e9ef8e81c8e074c8816d0e7fa1e | yes |
+| core | 3 | 8a96426bae2dc56262b54c3482a79530920da07d | d1fee0902eb88ca768d3f57eb33f0e3b534b2908 | no |
+| core | 4 | 7f6add6e2a425642b78905ea0e2102035999fdb3 | 34efef2192a65e0f26a340ae305b0d3ed9e91b19 | no |
+| core | 5 | 59e98f1efddcd866a4ba43634fe61c4893504cb4 | 42836f391d82506ae4ec4f7c824a166e9358de8c | no |
+| core | 6 | 63002881dc96809cc6b4bc810b42b83dacdef621 | ba27c6acd6e29e6322c30715a4bcde3c34edcd37 | no |
+| core | 7 | 50d00090c59fcdf447021a3173747680081de865 | 63002881dc96809cc6b4bc810b42b83dacdef621 | no |
+| core | 8 | f3b83ed57aea0b593c46c93f15d80bf851a4e757 | 634a857c0b113a242c4732eaff1d9f4a5dd7fc34 | no |
+| core | 9 | 83ccfff46464773d6774d01d14451933ca4c5126 | 8b961e46c0b1aa675784d8c3a0d4e6e281cacea6 | no |
+| core | 10 | 85deeac8da5f0358effaf930502183928441335e | 83ccfff46464773d6774d01d14451933ca4c5126 | no |
+| core | 11 | 3cbf960aa1005524b81bd8113e1ae4fbec040b2e | 85deeac8da5f0358effaf930502183928441335e | no |
+| core | 12 | d589df1868b9d6ec197a91da7e3acb8670bb7641 | 3cbf960aa1005524b81bd8113e1ae4fbec040b2e | yes |
+| core | 13 | 2c1058345e26d095cdf7fe71835074ff4c49ff73 | 58d83876fe9217b6d91d7d000e50065268761052 | no |
+| core | 14 | 245be4b8e154c53c287a9fb95d63a72f611980ea | 2c1058345e26d095cdf7fe71835074ff4c49ff73 | no |
+| core | 15 | f7b0bd81e326077b1a098e3ade6b073bab5d67ea | 245be4b8e154c53c287a9fb95d63a72f611980ea | no |
+| core | 16 | 303748cf47a9ab7ccc184c5bc73ac6e57ea33eba | c303ffc6c683d65e4be532f4765e4e07474cfacd | no |
+| core | 17 | fad11855cf8a40231dc17c4aa25b8391ea4e0a37 | 6abb76963c73e7be5b5021f173cabdfe7c562d9b | no |
+| core | 18 | 54ef8d2b68fabe0eeba7033d0a7036b98b8ba927 | fad11855cf8a40231dc17c4aa25b8391ea4e0a37 | no |
+| core | 19 | e18336fab38600fa4dd81991b573bf62a09ed3b5 | 07430e1e7feebba1d28c22e1a362329dc8d7f725 | yes |
+| core | 20 | f20eb7a63876d4a96316042e168213d1eff3a7a7 | 52f19cad67a90b3aa396c59f15a72196614e7624 | no |
+| core | 21 | c4b3f1cb27d818baeb2a327e1edaf3ce8b7285ce | f20eb7a63876d4a96316042e168213d1eff3a7a7 | yes |
+| core | 22 | 4259dfaabaeaefb62e28dd7c4da90d1ca58c670f | c4b3f1cb27d818baeb2a327e1edaf3ce8b7285ce | no |
+| core | 23 | dd6222f01a476caa96630e26d5b02fad6777a886 | 4259dfaabaeaefb62e28dd7c4da90d1ca58c670f | no |
+| core | 24 | 7551a7a4fcad82a27b3701cfa0af85f74404a45c | dd6222f01a476caa96630e26d5b02fad6777a886 | no |
+| core | 25 | bb076e3499b6e22fee09f82060f92544789a2dfa | 7551a7a4fcad82a27b3701cfa0af85f74404a45c | no |
+| core | 26 | bb495f860f60b43750855ac4f0b8d2fa3c4da4f7 | bb076e3499b6e22fee09f82060f92544789a2dfa | no |
+| core | 27 | c8affb3c17769121a3a9895f8cfad6ed137a6e0f | bb495f860f60b43750855ac4f0b8d2fa3c4da4f7 | no |
+| core | 28 | dd9a46b7a035b9d0a9dad921fb2a4d8c6943d9d9 | c8affb3c17769121a3a9895f8cfad6ed137a6e0f | no |
+| core | 29 | 7d00e0a72d38fbf855544032aad275553abc48a8 | dd9a46b7a035b9d0a9dad921fb2a4d8c6943d9d9 | no |
+| core | 30 | 0535989c946c6caff0fe67fee4a3a63f47a9354e | 7d00e0a72d38fbf855544032aad275553abc48a8 | yes |
+| core | 31 | c0dc71b170f92ed8a02be8a6a2a99ff140bcbf3d | 8805658b41f04cb0f0d14cb3ac9baa8a3ee03b34 | yes |
+| core | 32 | b8e3be88464d79997627b69cba43b5caae67696b | c0dc71b170f92ed8a02be8a6a2a99ff140bcbf3d | no |
+| core | 33 | 47fbbb68874df5311852684e3b53ef55a7455aa3 | b8e3be88464d79997627b69cba43b5caae67696b | no |
+| core | 34 | e42aa6febbe6fca30c8bef020451da21a9ff8414 | 4be6ca4122ef713d69e4713078e45bf39c2c6da5 | no |
+| core | 35 | 649e83020616d50269f7a250c25244cc176e07b8 | e42aa6febbe6fca30c8bef020451da21a9ff8414 | no |
+| core | 36 | fc0e9b8c73f955f2fd5f89ae5138f620f390c26b | d998eac1e7acf04dbf6f81ebe51247c02d3adb5c | no |
+| core | 37 | 0759405fe5be65967200c194225eb03085938142 | 070af11fc07ea8c2bed4c90e17b69b982d09f7c4 | no |
+| core | 38 | b741d8cad4555fc3d7db637cfd8d7c03f6c5ab32 | 93a4c03db25e6c4a07b3672ea349f49c5cb707e8 | yes |
+| core | 39 | 5101a52d1a88481ed16eb911e3c14369e7649d62 | b741d8cad4555fc3d7db637cfd8d7c03f6c5ab32 | yes |
+| core | 40 | d7a6f2bfd88be8518755a24b8a6711645d536337 | 5101a52d1a88481ed16eb911e3c14369e7649d62 | no |
+| core | 41 | 2c6a776c4393b71ee9eb879d8a306c82fecda7c2 | d7a6f2bfd88be8518755a24b8a6711645d536337 | no |
+| core | 42 | a5d296eaa53f0047ea7d6cd956b39e39aa40672d | 2c6a776c4393b71ee9eb879d8a306c82fecda7c2 | no |
+| core | 43 | 729c4fa056e71ffa28a8659e4227fd344a23b8f4 | a5d296eaa53f0047ea7d6cd956b39e39aa40672d | no |
+| core | 44 | 9807780dd87c1b750a8544bf0809f32fdb577bb1 | 729c4fa056e71ffa28a8659e4227fd344a23b8f4 | no |
+| core | 45 | e37bfbf1bff63476de9e9d95eedbbd66d864f588 | 0436b3bd560f7af9e920a930d853b77c237a1cf3 | no |
+| core | 46 | e4f8768f0ab15fbb5b3ad1cb8caa851f9c3681d5 | e37bfbf1bff63476de9e9d95eedbbd66d864f588 | no |
+| core | 47 | bd10f9f42601d17ab8dc1106857c75a66638faa0 | e4f8768f0ab15fbb5b3ad1cb8caa851f9c3681d5 | no |
+| core | 48 | 97f02b431f85774ab0b00d79aadd81ce4bf11de8 | bd10f9f42601d17ab8dc1106857c75a66638faa0 | no |
+| core | 49 | 7426ce70cffa361c96b2794382b288033c133265 | 2f1751df7fb1d7c2baab9f559b220eb37ecc14e0 | yes |
+| extension | 66 | ec88c2885ffb5ecdc61c7c739541954785096472 | 7ffdcc7e0bc5d5aee146e3b6e0d733c35e88398b | yes |
+| extension | 68 | ab7164c80e8bb0d1d8eb0abce27d219ecf6067a2 | fe40be3950ee6863f469c625875e4d9c7cd0f857 | yes |
+| extension | 77 | bb539d8e89fa7601e69fb9dbf849b051c61a3a31 | e6eabcaa1f1c6a53bde79196aa902f1720acdb6d | yes |
+| extension | 78 | e4c1a0491d3403b9d2953e4537cde064b73a4847 | 8ba27070119498faaaf81eea0bbe36e68952c68a | yes |
+| extension | 79 | 3c3e1114937eb07ecfe5385322c521b85f0f6956 | e4c1a0491d3403b9d2953e4537cde064b73a4847 | yes |
+| extension | 80 | b085d8b4cc34499bd3b627ca8ee86cd69f974b9e | 3c3e1114937eb07ecfe5385322c521b85f0f6956 | yes |
+
+## Ineligible candidates (replaced by the next one)
+
+| rank | commit | why |
+|---|---|---|
+
+Run past the stop point and not in the set: 3 candidates (ranks 81, 82, 83).
