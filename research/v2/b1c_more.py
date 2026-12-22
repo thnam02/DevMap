@@ -43,8 +43,14 @@ assert IM.I is I and R26.V is V, "a second copy of the tool's src"
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = {"env": {"check": {"PROVISO_FIX": None}, "v2.6.0": {"PROVISO_FIX": None},
                "v2.6.0+order": {"PROVISO_FIX": "default,F2"}}}
-TREE = "b1cmore"
+# one tree per pair (22 Dec 20:3xZ): one shared tree per project let concurrent pair runs collide on git's index.lock
+# and check out under each other; every row before MORE_FIX_T is superseded (results/b1c/P/more_superseded.jsonl)
+TREE = f"b1cmore-r{ARG}" if MODE == "pair" else "b1cmore"
+MORE_FIX_T = "2026-12-22T20:35:00Z"
 REPRO = ("selected", "files", "time_share", "test_s", "skipped_exec", "skipped_func", "missed", "missed_visible")
+
+
+RUN = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())   # this run's id, in every row it writes
 
 
 def now():
@@ -153,7 +159,7 @@ def write(path, rec):
 def head(r, tool, config=None):
     return {"project": NAME, "id": r["id"], "parent": r["parent"], "rank": r.get("rank"), "tool": tool,
             "config": config, "machine": os.environ.get("B1C_MACHINE", "pc"), "host": socket.gethostname(),
-            "tag": T.TAG, "tool_commit": T.COMMIT, "start": now(),
+            "tag": T.TAG, "tool_commit": T.COMMIT, "start": now(), "run": RUN, "tree": TREE,
             "note": "selection only on the pair's stored data; selection seconds indicative only, not for timing"}
 
 
@@ -184,7 +190,7 @@ def pair(rank):
     # B1C_IMPACTED_CONFIGS (default "default"): no-dep-files waits for the user (no stored B1 row to smoke-test it against)
     cfgs = [c_ for c_ in os.environ.get("B1C_IMPACTED_CONFIGS", "default").split(",") if c_ in IM.CONFIGS]
     jobs = [("order", None)] + [("impacted", cfg) for cfg in cfgs]
-    done = {(x["rank"], x["tool"], x.get("config")) for x in map(json.loads, open(out)) if x.get("start", "") >= r["start"]
+    done = {(x["rank"], x["tool"], x.get("config")) for x in map(json.loads, open(out)) if x.get("start", "") >= max(r["start"], MORE_FIX_T)
             and not x.get("error")} if os.path.exists(out) else set()
     for tool, cfg in jobs:
         if (rank, tool, cfg) in done:
