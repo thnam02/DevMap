@@ -1,18 +1,18 @@
 {
- "at": "2026-12-22T13:44:17Z",
+ "at": "2026-12-22T14:13:56Z",
  "projects": {
   "sympy": {
-   "examined": 55,
-   "eligible": 55,
+   "examined": 56,
+   "eligible": 56,
    "core": 50,
-   "breaking": 14,
-   "extension_breaking": 1,
-   "done": false,
-   "stop": null
+   "breaking": 15,
+   "extension_breaking": 2,
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 55"
   },
   "dask": {
-   "examined": 80,
-   "eligible": 80,
+   "examined": 82,
+   "eligible": 82,
    "core": 50,
    "breaking": 12,
    "extension_breaking": 5,
