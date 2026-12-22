@@ -1314,3 +1314,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Open: memguard's two rules (deadlock: none running; thaw alone: none running) both miss the case "one small job
   runs, the big one stays frozen"; twice by hand this morning. Not changed yet.
 - PC: dask 5, sympy 1 runs; 0 failed; C: 17 GB free.
+
+## 10:46Z — night watch; B1b sympy NameRTS held (does not fit the memory line)
+
+- Cloud: B1b sympy, thawed at 10:15Z as the only large job, grew alone to 109 GiB and was frozen at 10:35Z (14 GiB free);
+  memguard's deadlock rule stopped and requeued it at 10:45Z (peak 112,541 MiB). Since 12-21 it has started 4 times
+  (init 2,582-4,685 s each) and never finished a pair; each time it reaches the 15 GiB line.
+- 10:46Z held, between runs (no chunk running): its requeue loop (tmux nriso-b1b-sympy__sympy) ended, so it does not
+  restart and stall the machine again. Finished pairs: none; its record set aside by nriso_cloud.sh as usual. Restart
+  command in ~/cloud-logs/memguard.log. Decision for the user: memory line for this job, or leave B1b sympy NameRTS
+  out (as B1 sympy, 12-21).
+- Now running: B1 dask c0, B1 xarray c3, B1b sphinx, B3 sphinx; B1 xarray c1 waits for a slot; 113 GiB available;
+  248 GB of disk; 0 failed units.
+- PC: dask 4, sympy 2 runs; 0 failed; C: 17 GB free.
