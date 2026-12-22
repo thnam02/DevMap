@@ -1486,3 +1486,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   yet (they wait until each project's vt pairs are all launched).
 - PC: B1c walks dask and sympy running (to 15 breaking ~4.2 h); all loops present, no failed units; trackf_final waits
   for the walks; C: 17 GB free (over 14). Pulls current, nothing unpushed. Monitor re-armed (b3yi226k6).
+
+## 13:44Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row; 16 step-4 runs at the cap (24 logical CPUs); NameRTS B1 dask c0 and B1
+  xarray c3 running, the rest waiting for a slot. Memory 36 GiB available, disk 234 GB free.
+- Step 4 pairs done (ValueRTS + testmon): loguru 14, datasette 13, seaborn 8, pylint 6, sqlglot 5, sphinx 5, pvlib 2,
+  pygments 2, xarray 0, sqlalchemy 0; 6.4 h. xarray r0/r1 (started 12:35Z, before the quota fix) ended with only
+  cpu_max differences: superseded by the rule (kept) and running again (a2), as designed; sqlalchemy r0/r1 started
+  before the fix too and will be handled the same if affected.
+- PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed.
