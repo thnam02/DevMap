@@ -21,6 +21,11 @@ PYX=(); for v in $(compgen -e | grep "^PROVISO_PY_"); do PYX+=(-E "$v=${!v}"); d
 # count and memory, which DuckDB sizes itself from); applied to jobs whose key names the project
 for f in /home/thnam/cloud-queue/unit_props/*; do [ -e "$f" ] || continue; pr=$(basename $f)
   case $key in *-$pr|*-$pr-*) PYX=($(cat $f) "${PYX[@]}") ;; esac; done
+# (2026-12-22 night watch) a NameRTS isolation job (nriso-*) does not take a project file's MemoryMax: that is the PC's
+# memory, set for the project's check; it capped B1 dask's isolation chunks at 24.26 GiB (oom-kills of c0-c3, 12-21/22).
+# Its other properties (CPU quota, affinity, malloc arenas) stay. Peak memory is recorded as before; memguard guards.
+case $key in nriso-*) q=(); for x in "${PYX[@]}"; do case $x in MemoryMax=*) [ "${q[-1]}" = -p ] && unset 'q[-1]' ;; *) q+=("$x") ;; esac; done
+                      PYX=("${q[@]}") ;; esac
 systemd-run --user --unit=$u -p MemorySwapMax=0 -p LimitNOFILE=65536 -p WorkingDirectory=$V -p StandardOutput=append:$L/$key.log \
   -p StandardError=append:$L/$key.log -E HOME=$H -E PATH=$PATH -E PROVISO_WORK=$H/proviso-work/v2 \
   -E PROVISO_MACHINE=cloud "${PYX[@]}" "$@"
