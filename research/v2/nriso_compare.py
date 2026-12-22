@@ -222,11 +222,12 @@ def main():
         else:
             recs = [d for (rb, rp), v in mem.items() if rb == b and same_project(rp, p) for d in v]
             # a job left out whole ("pair_ids": "all"): its pairs with no isolated result; others by their ids
-            m_ids = (set(ids) - got if any(d["pair_ids"] == "all" for d in recs) else set()) | \
-                pick({i for d in recs if d["pair_ids"] != "all" for i in d["pair_ids"]})
+            # (user, 2026-12-22) a pair with an isolated result is isolated, whatever a record says: the label comes off
+            m_ids = ((set(ids) if any(d["pair_ids"] == "all" for d in recs) else set()) |
+                     pick({i for d in recs if d["pair_ids"] != "all" for i in d["pair_ids"]})) - got
             note = "; ".join(f"{d['status']}: {d['why']}" if d["pair_ids"] == "all" else
-                             f"chunk {d['chunk']}: did not run in isolation (memory), peak {d['peak_gib_seen']} GiB "
-                             f"in {len(d['runs'])} runs" for d in recs)
+                             f"chunk {d['chunk']}: {d['status']}" + (f" ({d['cause_corrected']})" if d.get("cause_corrected") else
+                             f", peak {d['peak_gib_seen']} GiB in {len(d['runs'])} runs") for d in recs)
         got -= m_ids
         e_ids = pick(set().union(*[v for (rb, rp), v in err_ids.items() if rb == b and same_project(rp, p)] or [set()]))
         e_ids -= got | m_ids
@@ -267,6 +268,11 @@ def main():
                       ("" if "stopped by the memory guard" in d["why"] else f", stopped by the memory guard {d['stops']} times")
                       + ". "
                       f"NameRTS's result for these pairs is the stored single-process rows, labelled as such ({d['file']})."]
+                continue
+            if d.get("cause_corrected"):
+                L += ["", f"{b} {p} chunk {d['chunk']} ({len(d['pair_ids'])} pairs): **{d['status']}**: {d['cause_corrected']}. "
+                      "Until its pairs have isolated results, NameRTS's result for them is the stored single-process rows, "
+                      f"labelled as such ({d['file']})."]
                 continue
             L += ["", f"{b} {p} chunk {d['chunk']} ({len(d['pair_ids'])} pairs): **did not run in isolation (memory)**; "
                   f"oom-killed in each of {len(d['runs'])} runs, peak {d['peak_gib_seen']} GiB; NameRTS's result for "
