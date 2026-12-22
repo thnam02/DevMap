@@ -160,3 +160,8 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 16:20Z: rows PC 16 (2 breaking), cloud 16 of the nine (5 breaking); datasette question open.
 - 16:50Z: cloud stopped cleanly for c2d-standard-32 (RESUME_C2D.md); datasette TMPDIR fault fixed; 21 old-machine plain runs superseded. Warm-base: the two differing rows are explained (sphinx-11503 does not reproduce in v2.6.0 itself; pylint-4492 was a harness path fault of the cloud replay); 20 pylint rows being replayed; B3 sympy 10 rows left.
 - 17:45Z: cloud runs again (c2d-standard-32, NameRTS held); warm-base evidence complete, waits for the user's decision; projection in NIGHT_WATCH_1221.md 17:45Z.
+- 12-22 22:45Z: B1c step 4 (ValueRTS + testmon): cloud 8 of 10 projects complete, sqlalchemy 34/56, xarray 31/56, 130 h;
+  PC (dask, sympy, lists frozen 12-22) first two pairs each ok, dask 2/58 and sympy 2/52. Later rounds (order-in-file,
+  pytest-impacted, NameRTS, EkstaP) off since 20:30Z (nrek round overwrote 46 datasette selection files; rerun of the
+  21 pairs asked). NameRTS isolation left out (three-stop rule): B1b sympy, B1 dask, B1 xarray, B3 sympy; their
+  NameRTS result is the stored single-process rows (NAMERTS_ISOLATED_VS_ONEPROCESS.md). Track F V262 complete.
