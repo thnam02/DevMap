@@ -53,7 +53,9 @@ while true; do
       # (user, 2026-12-22) B1c back to 24: by logical CPUs of 32, B1c's from b1c.state, NameRTS's declared; not the load
       bc=$(sed -n 's/.* cpus \([0-9]*\).*/\1/p' /home/thnam/cloud-queue/b1c.state 2>/dev/null); bc=${bc:-32}
       nc=$(cat /tmp/cloudjobs/nriso-* 2>/dev/null | awk '{s += $1} END {print s + 0}')
-      room=0; [ $(( bc + nc + cpus )) -le 32 ] && room=1
+      # (22 Dec 07:45Z) a NameRTS chunk starts only with 2 logical CPUs to spare (a long B1c run's handover briefly
+      # holds one more core); memguard still stops one only past 32
+      room=0; [ $(( bc + nc + cpus )) -le 30 ] && room=1
       # the holds above still apply (prio.hold, disk.hold), as written there
       [ -e /home/thnam/cloud-queue/prio.hold ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
       [ -e /home/thnam/cloud-queue/disk.hold ] && \
