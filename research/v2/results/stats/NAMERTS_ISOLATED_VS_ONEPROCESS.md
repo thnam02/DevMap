@@ -48,7 +48,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 | B1b | pylint-dev__pylint | 21 | 0 | 0 | 0 | 21 | — |
 | B1b | pytest-dev__pytest | 7 | 0 | 0 | 0 | 7 | — |
 | B1b | sphinx-doc__sphinx | 85 | 85 (21) | 0 | 0 | 0 | — |
-| B1b | sympy__sympy | 25 | 0 | 25 | 0 | 0 | isolation not run (cost): needs 40 to 80 GiB for the whole job and was stopped by the memory guard 4 times; running it alone would have held up B1c |
+| B1b | sympy__sympy | 25 | 0 | 25 | 0 | 0 | isolation not run (cost): peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c |
 | B3 | mwaskom__seaborn | 15 | 15 | 0 | 0 | 0 | — |
 | B3 | pydata__xarray | 74 | 74 | 0 | 0 | 0 | — |
 | B3 | pylint-dev__pylint | 18 | 0 | 0 | 0 | 18 | — |
@@ -70,4 +70,4 @@ Counted projects with no isolated result in the files read: B1 dask; B1 pylint; 
 
 B1 dask chunk 3 (12 pairs): **did not run in isolation (memory)**; oom-killed in each of 2 runs, peak 24.24 GiB; NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask-c3.json).
 
-B1b sympy__sympy (25 pairs without an isolated result): **isolation not run (cost)**: needs 40 to 80 GiB for the whole job and was stopped by the memory guard 4 times; running it alone would have held up B1c; peak 109.9 GiB. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1b-sympy__sympy.json).
+B1b sympy__sympy (25 pairs without an isolated result): **isolation not run (cost)**: peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1b-sympy__sympy.json).
