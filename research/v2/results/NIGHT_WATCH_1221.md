@@ -1378,3 +1378,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   user.
 - Cloud now: B1 xarray c1, c3, B3 sympy (63 GiB, growing); 27-34 GiB available; 244 GB of disk; 0 failed units.
 - PC: dask 4, sympy 1 runs; 0 failed; C: 17 GB free.
+
+## 12:14Z — night watch
+
+- Cloud: 11:52Z memguard froze all at 12 GiB free (B3 sympy grown); 12:03Z deadlock rule stopped and requeued B3 sympy
+  (its stop 1 of 3 under the rule); the others thawed, B3 sympy started again. Running: B1 dask c0, c1 (rerun without the
+  PC memory cap), B1 xarray c1, c3, B3 sympy; 75 GiB available, 244 GB of disk; 0 failed units.
+- PC: dask 4, sympy 1 runs; 0 failed; C: 17 GB free.
