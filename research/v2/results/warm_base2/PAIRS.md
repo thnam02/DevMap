@@ -1,6 +1,6 @@
 # Warm base round 2: one pair per project (warm_pairs2.py)
 
-16 of 18 projects. All four cache files byte-identical to v2.6.1's: 12. First selection after recording does none of the three steps: 16. Selection equal to v2.6.1's: 16.
+18 of 18 projects. All four cache files byte-identical to v2.6.1's: 13. First selection after recording does none of the three steps: 18. Selection equal to v2.6.1's: 18.
 
 | project | pair | importstate_base.json | import_funcs.json | lookup_patterns.json | names_index3.json | base samples | import-only passes | analyses | selection equal |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,6 +14,8 @@
 | pylint | 0e406c1fa7 | identical | identical | identical | identical | 0 | 0 | 0 | yes |
 | xarray | 02e3ca2d0f | differs (7 entries; v2.6.1 differs from itself in 7; only with the warmed one 0) | identical | identical | identical | 0 | 0 | 0 | yes |
 | dask | 0194ef495f | differs (3 entries; v2.6.1 differs from itself in 3; only with the warmed one 0) | identical | identical | identical | 0 | 0 | 0 | yes |
+| sqlalchemy | 049ed1db16 | differs (6 entries; v2.6.1 differs from itself in 6; only with the warmed one 0) | identical | identical | identical | 0 | 0 | 0 | yes |
+| sympy | 09f4667911 | identical | identical | identical | identical | 0 | 0 | 0 | yes |
 | networkx | 083e47255d | identical | identical | identical | identical | 0 | 0 | 0 | yes |
 | boto3 | 024beed3da | identical | identical | identical | identical | 0 | 0 | 0 | yes |
 | fsspec | 06f0a251c1 | differs (26 entries; v2.6.1 differs from itself in 26; only with the warmed one 0) | identical | identical | identical | 0 | 0 | 0 | yes |
@@ -35,6 +37,8 @@
 | pylint | 170.7 | 11.20 | 0.84 | 4.55 | 16.73 | 1.89 |
 | xarray (cloud) | 586.7 | 13.30 | 1.23 | 7.72 | 22.72 | 5.81 |
 | dask (cloud) | 707.3 | 32.30 | 3.93 | 9.42 | 46.17 | 10.77 |
+| sqlalchemy (cloud) | 258.0 | 11.71 | 1.11 | 5.06 | 18.66 | 8.27 |
+| sympy (cloud) | 1718.1 | 61.72 | 2.69 | 28.95 | 93.72 | 9.61 |
 | networkx | 262.4 | 5.71 | 0.94 | 10.54 | 17.26 | 4.98 |
 | boto3 | 641.2 | 2.12 | 0.32 | 0.28 | 2.73 | 0.40 |
 | fsspec | 48.9 | 6.36 | 0.51 | 1.47 | 8.37 | 2.71 |
@@ -42,4 +46,4 @@
 | s3transfer | 24.3 | 2.00 | 0.26 | 0.17 | 2.44 | 0.94 |
 | urllib3 | 56.3 | 1.12 | 0.18 | 0.53 | 1.83 | 0.86 |
 
-Median of all three: 14.5 s.
+Median of all three: 16.2 s.
