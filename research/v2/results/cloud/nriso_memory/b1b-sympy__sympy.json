@@ -1,0 +1,20 @@
+{
+ "bench": "B1b",
+ "project": "sympy__sympy",
+ "chunk": "all",
+ "pair_ids": "all",
+ "status": "isolation not run (cost)",
+ "why": "needs 40 to 80 GiB for the whole job and was stopped by the memory guard 4 times; running it alone would have held up B1c",
+ "decided": "user, 2026-12-22 ~11:20Z: leave B1b sympy NameRTS isolation out; record as isolation not run (cost); use the stored single-process rows, labelled, as for B1 sympy and B1 dask chunk 3; do not requeue",
+ "stops": 4,
+ "stops_detail": [
+  "2026-12-21T11:51:52Z B1c rule (a warm-base replay waited for a slot)",
+  "2026-12-21T13:15:55Z B1c rule (NameRTS held while B1c's plain runs and the replay ran)",
+  "2026-12-22T07:02:01Z B1c rule (MemAvailable 24 GiB, under 25)",
+  "2026-12-22T10:45:36Z deadlock rule (frozen at 14 GiB free, 10 min)"
+ ],
+ "peak_gib_seen": 109.9,
+ "peak_mib_seen": 112541,
+ "note": "peak from cloud/cjob.sh's record of the last run (cj-nriso-b1b-sympy__sympy-c0, 2026-12-22T10:45:34Z); no run got past NameRTS's init (2,582-4,685 s each), so no pair has an isolated result",
+ "machine": "cloud"
+}
