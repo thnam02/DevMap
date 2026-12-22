@@ -47,7 +47,7 @@ while true; do
     # (user, 2026-12-21 ~11:55Z) until B1c's plain runs end (cloud/b1c_sched.py running): NameRTS gets only what is left
     # after the B1c runs and the warm-base replays: it starts only when none of them waits for a slot, and only with
     # 25 GiB kept free (MemAvailable less young reserves >= 25 + its reserve)
-    if [ "$kind" = nriso ] && pgrep -f 'cloud/(b1c|wr2)_sched.py' > /dev/null; then
+    if [ "$kind" = nriso ] && pgrep -f 'cloud/(b1c|b1ct|wr2)_sched.py' > /dev/null; then
       # (user, 2026-12-21 ~18:40Z) NameRTS takes the cores B1c's plain runs (and the round-2 replay) leave free of the 16:
       # by declared CPUs only (B1c run 1, replay unit 2, NameRTS job 3), not by the load
       # (user, 2026-12-22) B1c back to 24: by logical CPUs of 32, B1c's from b1c.state, NameRTS's declared; not the load
@@ -60,7 +60,7 @@ while true; do
       [ -e /home/thnam/cloud-queue/prio.hold ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
       [ -e /home/thnam/cloud-queue/disk.hold ] && \
         ! { [ "$(cat /home/thnam/cloud-queue/disk.hold.by 2>/dev/null)" = prio ] && grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null; } && room=0
-      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
+      pgrep -af 'cloud/slot.sh [0-9]+ [0-9]+ [a-z]+ (b1c|b1ct|wb|wr2)-' | awk '$3 ~ /cloud\/slot\.sh$/' | grep -q . && room=0
       [ $(( m - young )) -ge $(( 25 + res )) ] || room=0
     fi
     # (user, 2026-12-21 ~13:00Z) "NameRTS stays held on the cloud until the replays and B1c's plain runs no longer need
@@ -71,9 +71,10 @@ while true; do
     # (user, 2026-12-21 ~18:40Z) a B1c run: up to ~/cloud-queue/b1c.cap runs (24 or 16, set by cloud/b1c_sched.py), CPU
     # demand within the same number; beside NameRTS only while all declared CPUs stay within 16, else it waits and
     # cloud/memguard.sh stops NameRTS
-    case $key in b1c-*)
+    # (2026-12-22) step 4's tool runs (b1ct-) count as B1c runs
+    case $key in b1c-*|b1ct-*)
       top=$(cat /home/thnam/cloud-queue/b1c.cap 2>/dev/null); top=${top:-16}
-      nb=$(ls /tmp/cloudjobs | grep -c '^b1c-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
+      nb=$(ls /tmp/cloudjobs | grep -cE '^b1ct?-'); nn=$(ls /tmp/cloudjobs | grep -c '^nriso-')
       # (22:15Z) no CPU-demand test: places are bounded by cores and placement (cloud/b1c_sched.py); demand peaks of
       # 22-35 with the replay running held starts for one to two minutes each
       # (user, 2026-12-22) B1c never waits for NameRTS: cloud/memguard.sh stops NameRTS when the two pass 32
