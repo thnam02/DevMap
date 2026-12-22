@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T16:48:50Z",
+ "at": "2026-12-22T17:08:29Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -9,105 +9,105 @@
  "projects": {
   "datasette": {
    "pairs": 55,
-   "done_valuerts_testmon": 48,
+   "done_valuerts_testmon": 49,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 2.6,
+   "hours": 2.66,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "loguru": {
    "pairs": 57,
-   "done_valuerts_testmon": 43,
+   "done_valuerts_testmon": 46,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 2.09,
+   "hours": 2.17,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "pvlib": {
    "pairs": 55,
-   "done_valuerts_testmon": 36,
+   "done_valuerts_testmon": 39,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 2.32,
+   "hours": 2.54,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "pygments": {
    "pairs": 57,
-   "done_valuerts_testmon": 2,
+   "done_valuerts_testmon": 3,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 0.23,
+   "hours": 0.36,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "pylint": {
    "pairs": 52,
-   "done_valuerts_testmon": 26,
+   "done_valuerts_testmon": 28,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 3.82,
+   "hours": 4.12,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "seaborn": {
    "pairs": 51,
-   "done_valuerts_testmon": 42,
+   "done_valuerts_testmon": 44,
    "error_rows": 0,
    "superseded_rows": 1,
-   "hours": 9.4,
+   "hours": 9.83,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlglot": {
    "pairs": 57,
-   "done_valuerts_testmon": 25,
+   "done_valuerts_testmon": 29,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 4.49,
+   "hours": 5.22,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "xarray": {
    "pairs": 56,
-   "done_valuerts_testmon": 9,
+   "done_valuerts_testmon": 10,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 7.12,
+   "hours": 7.93,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 13,
+   "done_valuerts_testmon": 14,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 18.0,
+   "hours": 19.51,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sphinx": {
    "pairs": 51,
-   "done_valuerts_testmon": 28,
+   "done_valuerts_testmon": 31,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 5.03,
+   "hours": 5.53,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   }
  },
- "hours": 55.12,
+ "hours": 59.86,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
