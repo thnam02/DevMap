@@ -1134,3 +1134,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Warm base round 2 with the user for review (diff and evidence sent 01:10Z). No tag; timing block held.
 - PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
 - Projection: cloud 22 Dec 06:00Z (50 each), 23 Dec 06:20Z (breaking rates so far), 23 Dec 20:10Z (200 each); PC 22 Dec 06:35Z, 10:05Z, 24 Dec 04:20Z.
+
+## 01:45Z — night watch
+
+- sqlglot rank 32 timed out at the parent at 3,600 s (00:25-01:25Z; sqlglot's base suite otherwise about 100 s): its second run is
+  due, so by the timeout rule B1c drains to 3 plain runs first. Now 4 sqlalchemy runs (started 01:00-01:06Z, pairs about 5,130 s): the
+  second run starts about 02:26Z. Cloud 4 of 16 cores busy until then; NameRTS kept out (the rule keeps the machine quiet). Second drain
+  tonight for a sqlglot hang (rank 25's second run took 4 minutes). Left as the rule says; reported to the user.
+- Cloud: 0 failed units, 120 GiB available, 260 GB of disk. PC: 6 B1c runs, 0 failed units, C: 21 GB free, no timing block.
+- Projection: cloud 22 Dec 06:05Z (50 each), 23 Dec 05:00Z (breaking rates so far), 23 Dec 20:20Z (200 each); PC 22 Dec 06:35Z, 10:40Z, 24 Dec 03:30Z.
