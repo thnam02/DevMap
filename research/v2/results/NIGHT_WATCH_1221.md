@@ -1534,3 +1534,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - memguard B1C rule: B3 sympy c0 (15:30Z, 39 GiB free) and B1 xarray c3 (15:38Z, 47 GiB) stopped for step-4 slots,
   requeued, not counted. NameRTS B1 dask c0 and B1 xarray c3 running.
 - PC: walks running, no failed units, C: 17 GB free; pulls current; nothing unpushed. Monitor re-armed.
+
+## 16:18Z — user decisions (~16:00Z) carried out
+
+- Three-stop rule: only memory stops count; stops for a step-4 core or slot never count. memguard.sh already counts
+  this way (since 12:55Z); only its comment changed (3196e79a… on the cloud).
+- pytest-impacted no-dep-files: smoke test `b1c_more.py smoke-nodep` on B1 pairs only (cloud, smk units, never a B1c
+  pair): loguru's 5 smoke pairs and pvlib's 5 (dependency-file pairs first). 20 scenario checks, all pass:
+  loguru 9 with pyproject.toml changed (subset), 1 without (equal); pvlib 4 subset, 6 equal. results/b1c/smoke/nodep-*.json.
+  Switched on in b1ct_sched.py (f860a74c…): the "more" round runs default and no-dep-files; a pair counts done for
+  "more" with order + both configurations. Scheduler restarted 16:16Z (adopted 15 runs in flight).
+- Estimate update from 251 step-4 rows (results/b1c/ESTIMATE.20261222T16.md): ValueRTS + testmon 1.29 days, everything
+  2.28 days (step 3: 1.27 / 2.24); cloud ~$22 / ~$39. The NameRTS decision in B1C_PREREG.md stays as written at step 3.
