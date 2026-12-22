@@ -13,11 +13,14 @@ declare -A since; dl=
 # (user, 2026-12-22) "any NameRTS isolation job that the memory guard has stopped three times is left out": recorded as
 # "isolation not run (cost)" with its peak memory and the number of stops (results/cloud/nriso_memory/JOB.json, read by
 # nriso_compare.py; its pairs take the stored single-process rows, labelled), and not requeued. Its chunks that run go
-# on. A job's stops: this log's memguard stop lines for any of its chunks (hand stops by the night watch not counted).
+# on. A job's stops: this log's memguard stop lines for any of its chunks, made from 2026-12-22T11:19:09Z (when the rule
+# took effect; earlier stops, the 21 December deadlocks among them, were harness stalls and do not count: user,
+# 2026-12-22), hand stops by the night watch not counted. A job left out keeps its pairs finished in isolation; only its
+# unfinished pairs take the single-process rows (nriso_compare.py).
 leftout() {   # $1 unit about to be stopped, $2 why; returns 0 when the job is left out (then no requeue)
   local u=$1 why=$2 k job n pk
   k=${u#cj-nriso-}; job=${k%-c*}
-  n=$(grep -v 'NIGHT WATCH' /home/thnam/cloud-logs/memguard.log | grep -cE "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)")
+  n=$(awk '$1 >= "2026-12-22T11:19:09Z"' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -cE "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)")
   n=$(( n + 1 )); [ $n -ge 3 ] || return 1
   pk=$(cat $C/$u.service/memory.peak 2>/dev/null || cat $C/$u.service/memory.current 2>/dev/null || echo 0)
   python3 - "$job" "$n" "$pk" "$u" "$why" <<'PY'
@@ -34,8 +37,8 @@ d["stops_detail"].append(f"{now} {unit}: {why}")
 d["stops"] = n
 d["peak_mib_seen"] = max(d.get("peak_mib_seen", 0), pk // 1048576)
 d["peak_gib_seen"] = round(d["peak_mib_seen"] / 1024, 1)
-d["why"] = (f"stopped by the memory guard {n} times (peak {d['peak_gib_seen']} GiB); running it alone would have "
-            "held up the other jobs")
+d["why"] = (f"peak {d['peak_gib_seen']} GiB measured before its last stop, of 125 GiB on the machine; it was stopped by "
+            f"the memory guard {n} times; running it alone would have held up the other jobs")
 os.makedirs(os.path.dirname(f), exist_ok=True)
 open(f + ".new", "w").write(json.dumps(d, indent=1) + "\n"); os.replace(f + ".new", f)
 PY
