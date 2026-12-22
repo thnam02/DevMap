@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T03:43:42Z",
+ "at": "2026-12-22T06:10:08Z",
  "projects": {
   "datasette": {
    "examined": 67,
@@ -22,24 +22,24 @@
    "stop": "15 breaking pairs reached at rank 93"
   },
   "pvlib": {
-   "examined": 79,
-   "eligible": 79,
+   "examined": 200,
+   "eligible": 88,
    "core": 50,
-   "breaking": 9,
-   "extension_breaking": 2,
+   "breaking": 12,
+   "extension_breaking": 5,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "200 candidates examined (rank 199)"
   },
   "pygments": {
-   "examined": 85,
-   "eligible": 85,
+   "examined": 118,
+   "eligible": 118,
    "core": 50,
-   "breaking": 11,
-   "extension_breaking": 3,
+   "breaking": 15,
+   "extension_breaking": 7,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 117"
   },
   "pylint": {
    "examined": 53,
@@ -72,21 +72,21 @@
    "stop": "15 breaking pairs reached at rank 72"
   },
   "xarray": {
-   "examined": 39,
-   "eligible": 39,
-   "core": 39,
-   "breaking": 7,
+   "examined": 58,
+   "eligible": 58,
+   "core": 50,
+   "breaking": 9,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 40,
-   "eligible": 40,
-   "core": 40,
-   "breaking": 6,
-   "extension_breaking": 0,
+   "examined": 52,
+   "eligible": 52,
+   "core": 50,
+   "breaking": 10,
+   "extension_breaking": 1,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
