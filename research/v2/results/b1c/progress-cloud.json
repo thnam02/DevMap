@@ -1,42 +1,42 @@
 {
- "at": "2026-12-22T03:23:19Z",
+ "at": "2026-12-22T03:43:42Z",
  "projects": {
   "datasette": {
-   "examined": 63,
-   "eligible": 63,
+   "examined": 67,
+   "eligible": 67,
    "core": 50,
-   "breaking": 13,
-   "extension_breaking": 3,
+   "breaking": 15,
+   "extension_breaking": 5,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 66"
   },
   "loguru": {
-   "examined": 75,
-   "eligible": 75,
+   "examined": 94,
+   "eligible": 94,
    "core": 50,
-   "breaking": 11,
-   "extension_breaking": 3,
+   "breaking": 15,
+   "extension_breaking": 7,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 93"
   },
   "pvlib": {
-   "examined": 62,
-   "eligible": 62,
+   "examined": 79,
+   "eligible": 79,
    "core": 50,
-   "breaking": 8,
-   "extension_breaking": 1,
+   "breaking": 9,
+   "extension_breaking": 2,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "pygments": {
-   "examined": 60,
-   "eligible": 60,
+   "examined": 85,
+   "eligible": 85,
    "core": 50,
-   "breaking": 9,
-   "extension_breaking": 1,
+   "breaking": 11,
+   "extension_breaking": 3,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
@@ -62,30 +62,30 @@
    "stop": "15 breaking pairs reached at rank 55"
   },
   "sqlglot": {
-   "examined": 61,
-   "eligible": 61,
+   "examined": 73,
+   "eligible": 73,
    "core": 50,
-   "breaking": 9,
-   "extension_breaking": 1,
+   "breaking": 15,
+   "extension_breaking": 7,
    "pending_timeout_rerun": [],
-   "done": false,
-   "stop": null
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 72"
   },
   "xarray": {
-   "examined": 36,
-   "eligible": 36,
-   "core": 36,
-   "breaking": 6,
+   "examined": 39,
+   "eligible": 39,
+   "core": 39,
+   "breaking": 7,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
    "stop": null
   },
   "sqlalchemy": {
-   "examined": 37,
-   "eligible": 37,
-   "core": 37,
-   "breaking": 4,
+   "examined": 40,
+   "eligible": 40,
+   "core": 40,
+   "breaking": 6,
    "extension_breaking": 0,
    "pending_timeout_rerun": [],
    "done": false,
