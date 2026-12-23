@@ -1966,3 +1966,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: no B1c unit (hold since 02:20:46Z), no timing block, load 0.1, C: 13 GB free (over 12; under 14: told before,
   unchanged), unpushed 0. b1c_pull loop running (last round 05:47Z). Stopped one stale waiter of this session's own
   (warm_pairs2 finished 21 Dec 19:37Z). Monitor re-armed 05:4xZ.
+
+## 2026-12-23T06:14Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 16, dask 13, all ok, no timeout; 65
+  still to run. Load 24.7, MemAvailable 105 GiB, disk 165 GB free; rounds=[]. Smoke units (B1 datasette 0, 1, 2) still
+  running (NameRTS start-up slow: three jobs share CPUs 28-31).
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 06:08Z: 14 files pulled and committed, unpushed 0.
