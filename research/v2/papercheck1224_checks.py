@@ -2,7 +2,8 @@
 nothing is run. No B1c row is read.
 
   1b  import-time group, B1: ValueRTS's and testmon's share of test time (results/b1/import_time_split.json, the
-      common set where every tool ran, as IMPORT_TIME_SPLIT.md section 3), median and mean, S and F
+      common set where every tool ran, as IMPORT_TIME_SPLIT.md section 3, and every change of the group), median
+      and mean, S and F
   4   datasette, testmon's Track F recordings: results/trackf/recordings.jsonl, the kept pytest output of the 31.2 s
       recording, the plain suite run, and the 20 Dec diagnosis databases (results/trackf/ds_suite_diag, read only)
   6   the 12 B1 projects: are the counted pairs in NameRTS's published lists (NameRTS/dataset/commit_pairs_*.json, its
@@ -52,6 +53,10 @@ def item1b():
                 for k in tools:
                     share[k].append((t.get(k) or {}).get("share"))
             out[f"{sc} {grp}"] = {"changes": n, **{k: ms(v) for k, v in share.items()}}
+            # every B1 change of the group, each tool where it has a share (not the common set)
+            allv = {k: [((c.get("sc") or {}).get(sc) or {}).get("tools", {}).get(k, {}).get("share")
+                        for c in d["changes"] if c.get("bench") == "B1" and c.get("class") in classes] for k in tools}
+            out[f"{sc} {grp}, every change"] = {k: ms(v) for k, v in allv.items()}
     return out
 
 
