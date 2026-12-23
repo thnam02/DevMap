@@ -2145,3 +2145,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (memory ample, not counted) and requeued. Both start on cores B1c leaves.
 - PC: idle, hold kept; C: 13 GB; b1c_pull 12:05Z pulled 63 files and committed; unpushed 0. Monitor armed.
 - Integrity: no dask/sympy tool row used; the overload checker is still being written.
+
+## 2026-12-23T12:30Z: overload check written and run once on the ten finished projects (item 4): held for the user
+- b1c_loadcheck.py 944143d1 (run on the cloud from that exact file, nice/ionice, outputs under /tmp then pulled,
+  sha256 equal): results/b1c/loadcheck/ (REPORT10.md b723956d and per-project jsonl, one commit each).
+- Item 4 count: pairs where a recording lost tests that pass in the plain run: 279 of 547 under the literal rule; 128
+  when losses recurring in at least half of a project's pairs (harness, not load; the checker's split, not the user's)
+  are left out. Almost all ValueRTS (267 flagged, 122 sporadic); testmon 99 flagged, 6 sporadic. By project
+  (checked/flagged/sporadic): datasette 55/47/37, loguru 57/4/4, pvlib 55/0/0, pygments 57/57/0 (harness: testmon's
+  testmon_ignore_noext and 3 example .py files never recorded), pylint 52/52/12, seaborn 51/0/0, sphinx 51/51/14,
+  sqlalchemy 56/56/49 (10 pairs with whole files absent from the map; ranks 0-17 ran beside 90-131 jobs), sqlglot
+  57/0/0, xarray 56/12/12. NameRTS and EkstaP cannot be checked (no per-test record); pytest-impacted runs no tests.
+- Nothing rerun (user: "do not rerun until I answer"). The literal rule would flag nearly every dask/sympy pair on
+  recurrent harness losses; which rule item 3 uses for dask/sympy goes to the user. dask/sympy: no row since 11:29Z yet.
