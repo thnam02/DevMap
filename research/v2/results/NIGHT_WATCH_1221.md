@@ -1780,3 +1780,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   MemAvailable 31 GiB, disk 181 GB.
 - PC step 4: dask 5/58, sympy 3/52 done ok; dask r5, sympy r3, r4 running. C: 16 GB, MemAvailable 15 GiB. Nothing
   unpushed. Open with the user: the 21 datasette pairs.
+
+## 00:14Z — night-watch check
+
+- B1 dask c3 (the uncapped rerun) stopped 00:02:55Z, not requeued (job left out 21:49Z); peak 33.3 GiB; records
+  b1-dask.json and b1-dask-c3.json updated. NAMERTS_ISOLATED_VS_ONEPROCESS regenerated 00:0xZ: B1 xarray 15 of 50
+  pairs isolated. Source: results/cloud/nriso/b1-xarray.json (f81a4878, pulled 23:14Z), the job's merge written by
+  nriso_cloud.sh when its last chunk ended (23:13Z), from the chunk files c0-c3 of 12-20/12-21; pairs finished in
+  isolation stay isolated (user). Moves under 0.5 points (B1 pooled 41.8->42.1 / 42.3->42.5, difference +0.48 as before).
+- Cloud: no failed unit, no FAULT, no error row. sqlalchemy 39/56, xarray 37/56, 28 queued; 142.4 h. NameRTS: only B1
+  dask c2. Load 33. MemAvailable 40 GiB, disk 179 GB.
+- PC step 4: dask 6/58, sympy 4/52 done ok; dask r6, sympy r4, r5 running. C: 16 GB, MemAvailable 16 GiB. Nothing
+  unpushed. Open with the user: the 21 datasette pairs.
