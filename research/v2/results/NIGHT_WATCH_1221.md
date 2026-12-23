@@ -2708,3 +2708,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rerun record: sqlalchemy 24 checked: 2 clean, 22 kept with a second flag; whole-file test_suite.py failure 15 of the
   22 reruns of tonight (PC 10 of 52); kind B 11,093, kind C 14.
 - PC: C: 13 GiB, pulls OK (22:31Z, 19 files), unpushed 0.
+
+## 2026-12-23T23:18Z: check
+- Cloud 23:14Z: tier 1 (dask r43-r45, sympy r25, r27-r30, sqlalchemy r25) plus tier 2 (imp_b1_dask_no-dep-files,
+  imp_b3_sympy default); no failure, all ENDs exit 0. Load 24/33/36; fillband: tier 4 stopped/requeued 1 chunk at
+  23:06Z (packaging c0), allowed again 23:14Z. Memory 100 GiB available, disk 122 GiB free.
+- Tier 2: 31 jobs exit 0; kept aside only urllib3 default.
+- Tier 1 left: dask ~13, sympy ~20, sqlalchemy rerun 30 (r23, r24 done).
+- Rerun record: sqlalchemy 26 checked: 2 clean, 24 kept with a second flag; whole-file test_suite.py failure 16 of the
+  24 reruns of tonight (PC 10 of 52); kind B 11,832, kind C 16.
+- PC: C: 13 GiB, pulls OK (23:10Z, 16 files), unpushed 0. Monitor re-armed (the "allowed" lines dropped from it).
