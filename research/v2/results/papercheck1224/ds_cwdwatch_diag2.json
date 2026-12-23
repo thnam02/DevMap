@@ -1,0 +1,135 @@
+{
+ "first_gone_after": {
+  "nodeid": "tests/test_api.py::test_config_force_https_urls",
+  "phase": "call",
+  "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpuryw6f21",
+  "phase_no": 275,
+  "test_no": 92
+ },
+ "gone": [
+  {
+   "nodeid": "tests/test_api.py::test_config_force_https_urls",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpuryw6f21",
+   "phase_no": 275,
+   "test_no": 92
+  },
+  {
+   "nodeid": "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp1_v8529y",
+   "phase_no": 1269,
+   "test_no": 424
+  }
+ ],
+ "chdirs": [
+  {
+   "nodeid": "tests/test_package.py::test_package_with_port",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner0",
+   "test_no": 3
+  },
+  {
+   "nodeid": "tests/test_package.py::test_package",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner0",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner1",
+   "test_no": 4
+  },
+  {
+   "nodeid": "tests/test_cli.py::test_inspect_cli_writes_to_file",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner1",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp58s1867_",
+   "test_no": 5
+  },
+  {
+   "nodeid": "tests/test_api.py::test_database_page_for_database_with_dot_in_name",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmp58s1867_",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpp9jqy00_",
+   "test_no": 63
+  },
+  {
+   "nodeid": "tests/test_api.py::test_sql_time_limit",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpp9jqy00_",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp2ll_zou6",
+   "test_no": 65
+  },
+  {
+   "nodeid": "tests/test_api.py::test_databases_json",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmp2ll_zou6",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpxh1n_6oo",
+   "test_no": 80
+  },
+  {
+   "nodeid": "tests/test_api.py::test_config_cache_size",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpxh1n_6oo",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpuryw6f21",
+   "test_no": 91
+  },
+  {
+   "nodeid": "tests/test_api.py::test_cors[/fixtures.db-200]",
+   "phase": "setup",
+   "from": null,
+   "to": "/dev/shm/pc1224/ds/tmp/tmphrm_lry0",
+   "test_no": 93
+  },
+  {
+   "nodeid": "tests/test_api.py::test_database_with_space_in_name[/]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmphrm_lry0",
+   "to": "/dev/shm/pc1224/ds/tmp/tmppr4k79uk",
+   "test_no": 101
+  },
+  {
+   "nodeid": "tests/test_api.py::test_common_prefix_database_names",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmppr4k79uk",
+   "to": "/dev/shm/pc1224/ds/tmp/tmplwc1518b",
+   "test_no": 107
+  },
+  {
+   "nodeid": "tests/test_api.py::test_inspect_file_used_for_count",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmplwc1518b",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp1_v8529y",
+   "test_no": 108
+  }
+ ],
+ "phases": 1498,
+ "tests": 500,
+ "last_report": [
+  "tests/test_column_types.py::test_set_column_type_api_errors[body11-None-400-expected_errors11]",
+  "call"
+ ],
+ "label": "diag2",
+ "rc": 3,
+ "secs": 35.8,
+ "summary_line": "1 failed, 494 passed, 2 skipped, 3 xpassed, 1 warning in 34.31s",
+ "internalerror": true,
+ "nofile": [
+  65536,
+  65536
+ ],
+ "tmpdir": "/dev/shm/pc1224/ds/tmp",
+ "cmd": [
+  "/dev/shm/pc1224/venv/bin/python",
+  "-m",
+  "pytest",
+  "--testmon",
+  "-p",
+  "no:randomly",
+  "--tb=no",
+  "-q",
+  "--continue-on-collection-errors",
+  "-p",
+  "pc1224_cwdwatch",
+  "tests"
+ ],
+ "stdout_tail": "_inner_hookexec(hook_name, methods, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/pluggy/_execution.py\", line 195, in _multicall\nINTERNALERROR>     raise exception\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/pluggy/_execution.py\", line 167, in _multicall\nINTERNALERROR>     teardown.throw(exception)\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/_pytest/tmpdir.py\", line 347, in pytest_runtest_makereport\nINTERNALERROR>     rep = yield\nINTERNALERROR>           ^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/pluggy/_execution.py\", line 180, in _multicall\nINTERNALERROR>     teardown.send(result)\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/pluggy/_execution.py\", line 54, in run_old_style_hookwrapper\nINTERNALERROR>     teardown.send(result)\nINTERNALERROR>   File \"/home/thnam/proviso-work/venv/lib/python3.12/site-packages/testmon/pytest_testmon.py\", line 403, in pytest_runtest_makereport\nINTERNALERROR>     report.nodes_files_lines = self.testmon.get_batch_coverage_data()\nINTERNALERROR>                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/venv/lib/python3.12/site-packages/testmon/testmon_core.py\", line 579, in get_batch_coverage_data\nINTERNALERROR>     self.cov.start()\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/coverage/control.py\", line 690, in start\nINTERNALERROR>     self._init_for_start()\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/coverage/control.py\", line 613, in _init_for_start\nINTERNALERROR>     self._init_data(suffix)\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/coverage/control.py\", line 664, in _init_data\nINTERNALERROR>     self._data = CoverageData(\nINTERNALERROR>                  ^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224/venv/lib/python3.12/site-packages/coverage/sqldata.py\", line 251, in __init__\nINTERNALERROR>     self._basename = os.path.abspath(basename or \".coverage\")\nINTERNALERROR>                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"<frozen posixpath>\", line 412, in abspath\nINTERNALERROR> FileNotFoundError: [Errno 2] No such file or directory\n\n1 failed, 494 passed, 2 skipped, 3 xpassed, 1 warning in 34.31s\n"
+}
