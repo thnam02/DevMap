@@ -2267,3 +2267,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - pytest-impacted: loguru default still running. Held-out NameRTS waits for slots.
 - Held for the user: 77 pylint/sphinx pairs.
 - PC: idle, hold kept; C: 13 GB; b1c_pull 14:33Z 41 files committed; unpushed 0. Monitors armed.
+
+## 2026-12-23T14:51Z: dask rank 6 rerun checked
+- r6 (one rerun, 11 workers, start 14:11:25Z): kind A 276 only, no B or C: final. The earlier kind-C failure
+  (test_order.py::test_string_ordering_dependents) did not recur. dask final so far: r0 r2 r3 r4 r5 r6 r7; r1 kept
+  with 1 kind C recorded.
