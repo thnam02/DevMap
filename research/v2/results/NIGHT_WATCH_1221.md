@@ -2015,3 +2015,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 32, dask 37 (69 of 110), all ok, no
   timeout; 25 still to queue. Load 21.6, MemAvailable 108 GiB, disk 166 GB free; rounds=[].
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 08:35Z: 12 files pulled and committed, unpushed 0.
+
+## 2026-12-23T09:14Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 35, dask 42 (77 of 110), all ok, no
+  timeout; 18 still to queue. Load 24.0, MemAvailable 110 GiB, disk 166 GB free; rounds=[].
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 08:56Z: 8 files pulled and committed, unpushed 0.
