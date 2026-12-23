@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T04:21:48Z",
+ "at": "2026-12-23T05:03:53Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -9,14 +9,14 @@
  "projects": {
   "dask": {
    "pairs": 58,
-   "plain_redone": 0,
+   "plain_redone": 4,
    "plain_error_rows": 0,
    "done_valuerts_testmon": 0,
    "note": "plain runs redone first (amendment of 23 December 2026); tools after the go file"
   },
   "sympy": {
    "pairs": 52,
-   "plain_redone": 8,
+   "plain_redone": 12,
    "plain_error_rows": 0,
    "done_valuerts_testmon": 0,
    "note": "plain runs redone first (amendment of 23 December 2026); tools after the go file"
@@ -93,20 +93,20 @@
   },
   "xarray": {
    "pairs": 56,
-   "done_valuerts_testmon": 54,
+   "done_valuerts_testmon": 56,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 41.28,
+   "hours": 42.82,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 54,
+   "done_valuerts_testmon": 56,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 75.32,
+   "hours": 77.71,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -122,6 +122,6 @@
    "later_round_error_rows": 0
   }
  },
- "hours": 174.59,
+ "hours": 178.52,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
