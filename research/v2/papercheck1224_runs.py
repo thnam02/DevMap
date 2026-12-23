@@ -10,10 +10,12 @@
       results/papercheck1224/ds_testmon_LABEL.json (time on both clocks, exit code, counts from pytest's summary and
       from the database: test_execution rows, distinct tests, failed). --deselect: the same run with those tests
       deselected (labelled as such in the json).
-  ds-cwdwatch LABEL
+  ds-cwdwatch LABEL [--restore] [--timed] [--deselect NODEID ...]
       The same command with one extra plugin (pc1224_cwdwatch, written to /dev/shm) that checks after every test phase
       whether the process's working directory still exists, and writes the first test phase after which it does not
-      (and every test that changes the working directory) to results/papercheck1224/ds_cwdwatch_LABEL.json. Not timed.
+      (and every test that changes the working directory) to results/papercheck1224/ds_cwdwatch_LABEL.json. Not timed
+      unless --timed (then after quiet(), output kept as for ds-testmon). --restore: the plugin changes back to the
+      tree whenever the directory is gone, so the run goes on (every removal recorded); labelled as such.
   tm-check
       Item 2, stored data only: every stored testmon database used for counted rows on B1, B1b, B3 and held-out
       (read only, opened read-only): distinct tests recorded against the tests in the pair's plain run (its
@@ -233,6 +235,10 @@ def _check(item, when):
             state["first_gone_after"] = ev
         state["gone"].append(ev)
         _cwd[0] = None
+        if os.environ.get("PC1224_RESTORE"):   # back to the run's starting directory, so the run goes on
+            os.chdir(os.environ["PC1224_RESTORE"])
+            _cwd[0] = os.environ["PC1224_RESTORE"]
+            ev["restored_to"] = _cwd[0]
         json.dump(state, open(OUT, "w"), indent=1)
     if c is not None and c != _cwd[0]:
         state["chdirs"].append({"nodeid": item.nodeid, "phase": when, "from": _cwd[0], "to": c, "test_no": state["tests"]})
@@ -258,20 +264,30 @@ def pytest_sessionfinish(session):
 '''
 
 
-def ds_cwdwatch(label):
+def ds_cwdwatch(label, restore=False, timed=False, deselect=()):
     os.makedirs(OUT, exist_ok=True)
     b1, PL, tree = ds_setup()
     pd = os.path.join(SHM, "plug")
     os.makedirs(pd, exist_ok=True)
     open(os.path.join(pd, "pc1224_cwdwatch.py"), "w").write(CWDWATCH)
     outj = os.path.join(OUT, f"ds_cwdwatch_{label}.json")
-    cmd = ds_cmd(PL, tree, ["-p", "pc1224_cwdwatch"])
-    env = PL.env(tree, [PL.PLUG, pd], PC1224_CWDWATCH=outj)
-    t = time.time()
+    cmd = ds_cmd(PL, tree, ["-p", "pc1224_cwdwatch"] + sum((["--deselect", n] for n in deselect), []))
+    env = PL.env(tree, [PL.PLUG, pd], PC1224_CWDWATCH=outj, **({"PC1224_RESTORE": tree} if restore else {}))
+    q0 = quiet() if timed else state()
+    t, tm = time.time(), time.monotonic()
     r = subprocess.run(cmd, cwd=tree, env=env, capture_output=True, text=True, timeout=7200)
+    secs_m = round(time.monotonic() - tm, 3)
+    if timed:
+        with gzip.open(os.path.join(OUT, f"ds_cwdwatch_{label}.txt.gz"), "wt") as fh:
+            fh.write(f"exit {r.returncode}\n== cmd\n{json.dumps(cmd)}\n== stdout\n{r.stdout}\n== stderr\n{r.stderr}\n")
     x = json.load(open(outj)) if os.path.exists(outj) else {}
     last = [ln for ln in r.stdout.splitlines() if ln.strip()][-1:] or [""]
-    x.update({"label": label, "rc": r.returncode, "secs": round(time.time() - t, 1), "summary_line": last[0],
+    x.update({"label": label, "restore": restore, "timed": timed, "deselect": list(deselect),
+              "what": ("testmon recording, harness command plus the cwd-watch plugin" +
+                       (", which changes back to the tree when a test has removed the working directory" if restore
+                        else "") + (f", {len(deselect)} test(s) deselected" if deselect else "")),
+              "db": db_counts(os.path.join(tree, ".testmondata")), "quiet_start": q0, "end": state(),
+              "secs_mono": secs_m, "rc": r.returncode, "secs": round(time.time() - t, 3), "summary_line": last[0],
               "internalerror": "INTERNALERROR" in r.stdout, "nofile": list(resource.getrlimit(resource.RLIMIT_NOFILE)),
               "tmpdir": os.environ["TMPDIR"], "cmd": cmd, "stdout_tail": r.stdout[-2500:]})
     json.dump(x, open(outj, "w"), indent=1)
@@ -286,7 +302,8 @@ def main():
         des = [a[i + 1] for i, x in enumerate(a) if x == "--deselect"]
         ds_testmon(a[1], des)
     elif a[0] == "ds-cwdwatch":
-        ds_cwdwatch(a[1])
+        des = [a[i + 1] for i, x in enumerate(a) if x == "--deselect"]
+        ds_cwdwatch(a[1], restore="--restore" in a, timed="--timed" in a, deselect=des)
     elif a[0] == "state":
         print(json.dumps(state(), indent=1))
     else:
