@@ -170,3 +170,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   if it passes). datasette's 21 overwritten pairs queued for rerun. Reports sent: PAIR_LISTS.md, NameRTS table, V262.md.
 - 12-23 03:14Z: dask's check on the c2d machine EQUAL (03:10Z); dask and sympy both moved, 102 plain runs to redo on the
   cloud. PC runs no B1c pairs. Cloud step 4: 7 of 10 projects complete, datasette reruns under way.
+- 12-23 03:45Z: cloud at the 16-run cap; sympy plain runs due ~04:00Z; datasette reruns 20 of 21 done; no faults.
