@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:33:26Z",
+ "at": "2026-12-23T20:13:06Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -79,40 +79,40 @@
   },
   "sympy": {
    "pairs": 52,
-   "done_valuerts_testmon": 15,
+   "done_valuerts_testmon": 17,
    "error_rows": 0,
    "superseded_rows": 9,
-   "hours": 29.98,
+   "hours": 33.8,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "xarray": {
    "pairs": 56,
-   "done_valuerts_testmon": 48,
+   "done_valuerts_testmon": 50,
    "error_rows": 0,
    "superseded_rows": 14,
-   "hours": 35.3,
+   "hours": 36.32,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "dask": {
    "pairs": 58,
-   "done_valuerts_testmon": 27,
+   "done_valuerts_testmon": 30,
    "error_rows": 0,
    "superseded_rows": 19,
-   "hours": 19.54,
+   "hours": 21.62,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 7,
+   "done_valuerts_testmon": 10,
    "error_rows": 0,
    "superseded_rows": 56,
-   "hours": 1.3,
+   "hours": 1.97,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -128,6 +128,6 @@
    "later_round_error_rows": 0
   }
  },
- "hours": 143.5,
+ "hours": 151.1,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
