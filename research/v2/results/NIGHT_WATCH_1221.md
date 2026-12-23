@@ -2445,3 +2445,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   NameRTS chunks. No failed unit; load 43 (46.9 at 18:00Z); 57 GiB available (pytest-impacted sqlalchemy and NameRTS boto3
   are large), 129 GB free; scheduler alive. dask 21 of 58, sympy 12 of 52; dask r20 clean: final.
 - PC: C: 12,533 MiB (12.24 GiB), level since the cleanup and the rows-only pulls; pulls pushed; monitors running.
+
+## 2026-12-23T18:26Z: sqlalchemy step 4 result: the 12 are recorded when run alone -> step 2 NOT started (user's condition)
+- The 12 alone (fresh clone at rank 31's parent, harness env, CPUs 20-27): plain 12/12 passed; recorder 1 worker: 12/12
+  entries ok=True; recorder 11 workers (the two files): 12/12 entries, 10 ok=True, AttachedDBTest test_crud and
+  test_no_tables ok=False. In the trial map the 12 are {"always": true, "ok": false, "unrecorded": true} (setup failed).
+- Cause (established by reproduction): provision.py attaches "pysqlite_test_schema.db" relative to the cwd (the tree)
+  with no per-process name and removes it on engine dispose; the recorder runs one pytest per test file in parallel with
+  cwd = tree, so concurrent files share and delete it: "sqlite3.OperationalError: attempt to write a readonly database".
+  One process passes. Not established: the setup-error text inside the full trial recording; why the PC's maps record them.
+- Step 5: the 28 kind-C tests of the two trial pairs (16 shared) fail in some of the PC's 52 B1 maps (shared 16: 6-43 of 52),
+  none in all 52; 2 never fail there (TableDDLTest drop_table_if_exists, _via_drop; unrecorded in 10). All use test_schema.
+- Held for the user: step 2 (the 54-pair ValueRTS rerun) not started.
