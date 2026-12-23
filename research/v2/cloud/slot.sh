@@ -37,6 +37,8 @@ while true; do
     # start while ~/cloud-queue/prio.hold exists (cloud/loadguard.sh: an audit or ordering job waits)
     [ $(( load + fresh + cpus )) -le 16 ] || room=0
     # (2026-12-21 ~03:50Z) except a NameRTS job cloud/sympy_next.sh lists first (~/cloud-queue/nriso-first)
+    # (user, 2026-12-23 ~18:40Z) cloud/fillband.sh: load above 40 for 5 minutes stops tier 4 first and holds new tier-4 jobs
+    [ -e /home/thnam/cloud-queue/fill.hold4 ] && [ "$kind" = nriso ] && room=0
     [ -e /home/thnam/cloud-queue/prio.hold ] && [ "$kind" = nriso ] && ! grep -qx "${key%-c*}" /home/thnam/cloud-queue/nriso-first 2>/dev/null && room=0
     # (user, 2026-12-21) disk: while the root filesystem has under 25 GB free (cloud/diskgrow.sh writes
     # ~/cloud-queue/disk.hold), log-heavy jobs (NameRTS, which writes nr-logs) do not start; the trace and checks may
