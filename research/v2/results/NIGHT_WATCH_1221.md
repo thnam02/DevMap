@@ -2031,3 +2031,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sympy 42, dask 51 (93 of 110), all ok, no timeout; 2 still to queue. Load 19.1, MemAvailable 107 GiB, disk 166 GB
   free; rounds=[]. The monitor reports when no plain-run unit is left; the compare follows.
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 09:59Z: 9 files pulled and committed, unpushed 0.
+
+## 2026-12-23T10:44Z: check
+- Cloud: 10 cj-b1ct plain-run units left (dask r92, r94, r97; sympy r45-r55), 0 failed; plain runs redone today:
+  sympy 46, dask 55 (101 of 110), all ok, no timeout; none left to queue. 10 of 16 places busy: no cleared work is
+  queued (later rounds and pytest-impacted wait for the compare, user 23 Dec ~05:3xZ), so nothing started. Load 10.9,
+  MemAvailable 112 GiB, disk 166 GB free; rounds=[].
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 10:41Z: 7 files pulled and committed, unpushed 0.
