@@ -2372,3 +2372,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed cj unit (sqlglot exit-1 lines are old); load 19-22 (44.95 at 16:00Z, no above-limit run); 100 GiB
   available, 138 GB free. Tier 4 held-out NameRTS starts nothing (disk.hold by prio): idle cores only, as ruled.
 - PC: C: 13 GB; v262jobs waits for C: > 12.5 GiB (12.38); pulls pushed; monitors re-armed.
+
+## 2026-12-23T16:36Z: dask r13 kind C; sqlalchemy trial pairs held
+- dask r13 (start 15:43:06Z, 11 workers): ValueRTS kind C, one test, dask/tests/test_order.py::test_string_ordering_dependents
+  (the same test as rank 9; not in the PC maps' failure list, so not "recurring everywhere"). Per-tool rule: ValueRTS entry
+  superseded (tools_superseded.jsonl + tools_pertool.jsonl, testmon stands), ValueRTS-only rerun queued (b1ct.pertool.json
+  dask 13 ""), once; if it fails again the rerun row is kept with the failure recorded. Artefacts kept in
+  proviso-work/v2/kept/dask-r13-kindC-20261223 (map, selections, testmon DB).
+- sqlalchemy 3 and 31 added to b1ct.rerun_hold.json: the scheduler reruns neither (they were still in pertool from the trial
+  set-up); the one repeat runs through cloud/sqlrepeat.sh.
+- pytest-impacted moving again: imp_b1_sphinx_default done, imp_b1_sqlalchemy_default started 16:27:25Z.
