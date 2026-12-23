@@ -31,7 +31,16 @@ IMP, DATA, WITHIN, ACROSS = ("import-time value", "file read as data", "state sh
                              "state shared across test files")
 REM, COLL, TOOL, ND = ("removed or renamed name", "file that fails to import or collect", "tool-specific",
                        "not diagnosed")
-ORDER = [IMP, DATA, WITHIN, ACROSS, REM, COLL, TOOL, ND]
+# (user, 2026-12-24; PLAN.md 15) NameRTS and EkstaP only, checked before every other rule, the whole case: every missed
+# failing test is a non-Python item (its file part does not end in .py), which their test-file heuristic never holds
+# (NameRTS f1acdae src/utils.py 124-160, src/framework.py 40 and 383)
+NONPY = "failing test is not a Python test file, which the tool does not treat as a test"
+NONPY_TOOLS = ("namerts", "ekstap")
+ORDER = [NONPY, IMP, DATA, WITHIN, ACROSS, REM, COLL, TOOL, ND]
+
+
+def nonpy(t):
+    return not t.split("::", 1)[0].endswith(".py")
 TOOLS = [("proviso", "ValueRTS v2.6.0"), ("testmon", "testmon"), ("namerts", "NameRTS"), ("ekstap", "EkstaP")]
 BENCH = {"B1": "b1", "held-out": "heldout", "B1b": "b1b", "B3": "b3"}
 
@@ -200,6 +209,8 @@ def case_counts(c, sc, tool, mv, ev):
     """Stored case-level counts (rule 1) as [(cause, name, n, source)], then per-test evidence; the rest not diagnosed."""
     n = len(mv)
     got, left = [], n
+    if tool in NONPY_TOOLS and n and all(nonpy(t) for t in mv):
+        return [(NONPY, None, n, "PLAN.md 15: every missed failing test is a non-Python item")]
     if c["bench"] == "B3":
         cid = c["id"]
         src = []
