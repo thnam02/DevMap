@@ -8,21 +8,23 @@
  "machine": "cloud",
  "stops_detail": [
   "2026-12-22T21:49:28Z cj-nriso-b1-dask-c1: B1C RULE: MemAvailable 23 GiB, under 25",
-  "2026-12-22T22:04:38Z cj-nriso-b1-dask-c0: B1C RULE: MemAvailable 24 GiB, under 25"
+  "2026-12-22T22:04:38Z cj-nriso-b1-dask-c0: B1C RULE: MemAvailable 24 GiB, under 25",
+  "2026-12-23T00:02:55Z cj-nriso-b1-dask-c3: B1C RULE: MemAvailable 24 GiB, under 25"
  ],
  "stops": 3,
- "peak_mib_seen": 19242,
- "peak_gib_seen": 18.8,
- "why": "peak 18.8 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs",
+ "peak_mib_seen": 34103,
+ "peak_gib_seen": 33.3,
+ "why": "peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs",
  "counted_stops_detail": [
   "2026-12-22T21:32:30Z memguard: B1C RULE: cj-nriso-b1-dask-c0 stopped and requeued: MemAvailable 24 GiB, under 25",
   "2026-12-22T21:46:19Z memguard: B1C RULE: cj-nriso-b1-dask-c0 stopped and requeued: MemAvailable 24 GiB, under 25",
   "2026-12-22T21:49:28Z memguard: LEFT OUT (cost): cj-nriso-b1-dask-c1 stopped, not requeued: memory guard stop 3 of job b1-dask (rule: 3), peak 13 GiB; B1C RULE: MemAvailable 23 GiB, under 25",
-  "2026-12-22T22:04:38Z memguard: LEFT OUT (cost): cj-nriso-b1-dask-c0 stopped, not requeued: memory guard stop 3 of job b1-dask (rule: 3), peak 18 GiB; B1C RULE: MemAvailable 24 GiB, under 25"
+  "2026-12-22T22:04:38Z memguard: LEFT OUT (cost): cj-nriso-b1-dask-c0 stopped, not requeued: memory guard stop 3 of job b1-dask (rule: 3), peak 18 GiB; B1C RULE: MemAvailable 24 GiB, under 25",
+  "2026-12-23T00:02:55Z memguard: LEFT OUT (cost): cj-nriso-b1-dask-c3 stopped, not requeued: memory guard stop 3 of job b1-dask (rule: 3), peak 33 GiB; B1C RULE: MemAvailable 24 GiB, under 25"
  ],
  "note_stops_detail": "stops_detail as memguard.sh wrote it holds only the last stop; counted_stops_detail (added 2026-12-22 ~22:00Z by Claude from memguard.log) lists every counted stop of the job since 11:19:09Z",
- "remaining_chunks": "after 22:04Z: c2, c3 still queued; they run if they fit and any memory stop leaves that chunk out at once",
- "uncounted_stops": 10,
+ "remaining_chunks": "after 00:02:55Z (12-23): c2 still running or queued; it runs if it fits and any memory stop leaves it out at once",
+ "uncounted_stops": 12,
  "peaks_note": "peak_gib_seen is the stopped unit's (c1) peak; c0's run stopped by the B1C slot rule at 19:28Z had peaked at 51.7 GiB (52916 MiB, cjob line in tmux nriso-b1-dask)",
  "stops_note": "'stops' is memguard's count at the stop that left the job out (3); counted_stops_detail lists every counted stop, including chunks of the left-out job stopped later (not requeued)"
 }
