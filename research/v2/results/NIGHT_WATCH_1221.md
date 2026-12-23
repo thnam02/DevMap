@@ -2010,3 +2010,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   in S and F; pulled, sha256 equal, committed. With ranks 0 and 1 (committed earlier), the later-round folder fix and
   the side-tree fix are smoke-tested on B1 datasette: 3 of 3 equal, two of them run at the same time.
 - The rounds file stays empty until dask's and sympy's plain runs are compared and listed (user, 23 Dec ~05:3xZ).
+
+## 2026-12-23T08:44Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 32, dask 37 (69 of 110), all ok, no
+  timeout; 25 still to queue. Load 21.6, MemAvailable 108 GiB, disk 166 GB free; rounds=[].
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 08:35Z: 12 files pulled and committed, unpushed 0.
