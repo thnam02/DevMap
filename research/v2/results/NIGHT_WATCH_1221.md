@@ -2512,3 +2512,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   done (sqla_schema_tests.py 448881cdf, list 79c2ad343, SQLA_ATTACHED_SCHEMA.md 790e63ad2): 168 patterns, the 12 in,
   45 of 49 observed in; TableDDLTest drop_table_if_exists(_via_drop) not in (no schema reference in their source).
   Checker change to the list: next.
+
+## 2026-12-23T19:02Z: overload check on the attached-schema list (user ~19:20Z)
+- b1c_loadcheck.py 729e6d0bf (deployed to the cloud, md5 78da6e39...): for sqlalchemy ValueRTS, tests in the
+  attached-schema list (sqla_schema_tests.py, results/b1c/sqlalchemy_attached_schema.json, 168 patterns) are taken out
+  of kinds B and C and counted per pair (kind "attached_schema"); B-fixed removed. Tested on ranks 3 and 31 beside the
+  old version: rank 3 B 0, C 21 -> 2, attached_schema 31; rank 31 B 0, C 23 -> 2, attached_schema 33. The 2 left on each
+  are the DDL drop_table_if_exists tests (TableDDLTest on 3, FutureTableDDLTest on 31): usual rule, kind C. These two
+  rows are already the 11-worker rerun of their pairs, so this is a second kind-C flag: kept and recorded, no third run.
+- PC helpers started: call-failed-always replay variant (side branch, PLAN.md first), the 75 recorder-only failures
+  (RECORDER_ONLY_FAILURES.md); earlier: follow-ups 3-5 and the timed runs 1-2.
