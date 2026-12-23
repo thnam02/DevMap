@@ -15,6 +15,10 @@ test selected (breaking, every failing test missed), mean and median test-time s
 NameRTS did not run (no selection: left out of the share, never complete), pairs isolated and single-process. Pooled per
 bench beside the same figures from the stored single-process entries for every case.
 
+(user, 2026-12-23) Held-out: go given for its isolation (cloud/nriso_cloud.sh heldout, records keyed HO/PROJECT/ID12,
+bench "held-out"); its pairs with an isolated record are isolated as B1's, the others keep the stored rows ("one
+process, provisional"), labelled as not yet run.
+
 Output: results/stats/NAMERTS_FINAL.md and namerts_final.json.
 """
 import json
@@ -40,8 +44,9 @@ WHY = {
     ("B3", "pytest-dev__pytest"): "no isolation run planned: as B1b pytest (NameRTS's own run records nothing)",
     ("B1", "sqlalchemy"): "isolation not run: queued but never started on the cloud; NameRTS's stored runs stop at "
                           "collection on two *_py314.py files (results/b1/NAMERTS_DID_NOT_RUN.md)",
-    ("held-out", "*"): "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "
-                       "\"one process, provisional\"",
+    # (user, 2026-12-23) go given: held-out isolation on the cloud (cloud/nriso_cloud.sh heldout)
+    ("held-out", "*"): "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet "
+                       "run): the stored rows, marked \"one process, provisional\"",
 }
 
 
@@ -123,7 +128,8 @@ def main():
         b, p, rid, sc = c["bench"], c["project"], str(c["id"]), c["sc"]
         x = c["row"].get(sc) or {}
         stored = (x.get("tools") or {}).get("namerts")
-        iso = find_iso(idx, b, p, rid) if b != "held-out" else None
+        # (user, 2026-12-23) held-out too: its isolated records (bench "held-out", full commit id) match as B1's
+        iso = find_iso(idx, b, p, rid)
         e = (iso or {}).get(sc) if iso else None
         failed = bool(iso) and not usable(e)
         if failed:     # the isolated run gave no selection: the pair takes the stored single-process entry
