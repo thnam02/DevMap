@@ -2067,3 +2067,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: idle, hold kept; C: 13 GB free; b1c_pull at 11:02Z pulled and committed 2 files; unpushed 0. Monitor for the
   plain runs' end is armed. No timing block running.
 - Integrity: no tool rows for dask or sympy yet (their check comes after the plain-run compare).
+
+## 2026-12-23T11:21Z: held-out NameRTS isolation started; B1 xarray rerun queued (user, 23 Dec)
+- Harness (each its own commit, deployed, md5 equal on both sides): namerts_isolation.py heldout mode 38f960d2,
+  cloud/nriso_cloud.sh heldout case 3cd46c28, cloud/memguard.sh per-job stop count start ced5b8cf, cloud/nr_fill.py
+  held-out jobs then B1 xarray rerun 6757f345, nriso_compare.py 188dad86, namerts_final.py 86daf8c4. Report scripts
+  give the same output on current data (held-out note text only changes).
+- Settings: NameRTS's isolation mode, pool 2 (its config has no held-out entry), otherwise as the stored held-out rows
+  (b1-venv Python 3.12, nr-deps-3.12). Offline: boto3 NETNS, fsspec/packaging/s3transfer/urllib3 NETNS2, networkx
+  online (its rows ran online). netns_probe.py passed (ok true) before boto3's chunks.
+- memguard restarted with the new leftout (pid 2821007); nr_fill restarted in tmux nrfill: boto3 handed over 11:18:40Z,
+  c0 and c1 running offline. Order: boto3, fsspec, networkx, packaging, s3transfer, urllib3, then B1 xarray rerun
+  (stop count from its hand-over: ~/cloud-queue/stopcount.since/b1-xarray).
+- Correction to the morning note: B1 xarray's rerun is 8 pairs (c1: 4, c3: 4), the pairs with no isolated record.
+  The other 27 of the 35 single-process pairs ran in isolation and NameRTS gave no selection (pytest-xdist node down
+  or signal 11, no memory kill); they are not rerun unless the user says so. c0/c2 are complete and skipped.
