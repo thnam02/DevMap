@@ -87,6 +87,9 @@ REF_PAIRS = 3
 REF_DIR = os.path.join(RES, "loadcheck", "kindA_ref")
 # kind-A labels fixed after a diagnosis (user, 2026-12-23); a project/tool without one gets the generic label
 KIND_A_LABEL = {("dask", "valuerts"): "no record: flaky-marked test, always run by the tool"}
+# (user, 2026-12-23 ~15:10Z) tests declared flaky: kind A for both tools (not flagged, disclosed with the count)
+KIND_A_DECLARED = {"datasette": {"tests/test_api.py::test_homepage_sort_by_relationships":
+                                 "flaky: fails in testmon's recording on 4 of the PC's 52 stored DBs too (user, 23 Dec)"}}
 KIND_A_GENERIC = {"valuerts": "no record on any machine (PC B1 maps and this recording); always run by the tool "
                               "(impact.py: a collected test not in the map is run)",
                   "testmon": "no record in testmon's DB on any machine (PC B1 DBs and this recording)"}
@@ -337,7 +340,10 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
         B, C = nore - A, set(lb.get("failed") or ())
         frs = set((ref or {}).get(tool + "_fail") or ()) if ref and (tool + "_fail") in ref else set()
         Af, C = C & frs, C - frs
-        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af),
+        dec = set(KIND_A_DECLARED.get(p, {}))
+        Ad = (B | C) & dec
+        B, C = B - dec, C - dec
+        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af), "A_declared": sorted(Ad),
                       "A_label": KIND_A_LABEL.get((p, tool), KIND_A_GENERIC[tool]) if A else None,
                       "no_reference": refset is None}
         for k, xs in (("B", B), ("C", C)):
