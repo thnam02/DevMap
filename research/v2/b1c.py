@@ -51,7 +51,13 @@ AHEAD = 6
 # (user, 2026-12-21 ~13:00Z) one machine per project; the PC keeps B1's limits (sqlalchemy 3,600 s, dask and sympy
 # 1,800 s) and B1's timeout handling (final); the cloud 3,600 s with the rerun-once rule
 # (user, 2026-12-21 ~17:45Z) sqlalchemy moved to the cloud (amendment in B1C_PREREG.md)
-MACHINE_OF = {p: "pc" for p in ("dask", "sympy")}
+# (user, 2026-12-23 ~02:15Z; B1C_PREREG.md, amendment of 23 December 2026) dask and sympy move to the cloud: their frozen
+# pair lists stay; the plain runs of exactly the listed pairs are redone there (redo_todo), with B1's settings for the
+# project (the 1,800 s limit, a timeout final as in B1, 12 visible CPUs); the PC's rows are kept, superseded (machine
+# changed); whether a pair is breaking comes from the cloud's runs, and every listed pair whose status differs from the
+# PC walk is listed (compare_redo) before any tool runs on the project
+MACHINE_OF = {}
+MOVED = {"dask": "2026-12-23T02:20:46Z", "sympy": "2026-12-23T02:20:46Z"}
 PC_LIMIT = {"dask": 1800, "sympy": 1800}
 
 
@@ -60,7 +66,12 @@ def machine_of(name):
 
 
 def limit_of(name):
-    return PC_LIMIT[name] if machine_of(name) == "pc" else LIMIT
+    return PC_LIMIT[name] if machine_of(name) == "pc" or name in MOVED else LIMIT
+
+
+def retry_rule(name):
+    """The cloud's rerun-once rule for a timeout: the cloud projects, not the moved ones (B1's handling: final)."""
+    return machine_of(name) == "cloud" and name not in MOVED
 LIST = 400   # candidates listed: the core continues past CAP if it needs to (the cap is the extension's)
 START = {
     "datasette": "158c88f259f5f811bd767c9ca101c636548260b9", "loguru": "27821402e1e228b096dd8b4d05ce5d116d19e93b",
@@ -313,10 +324,14 @@ def mark_superseded(name):
     for r in all_rows(name):
         if (r["rank"], r["start"]) in sup:
             continue
-        if r.get("machine") != machine_of(name):
+        if r.get("machine") != machine_of(name) and name in MOVED:
+            supersede(name, r, f"written on the {r.get('machine')}; {name} moved to the {machine_of(name)} (B1C_PREREG.md, "
+                               f"amendment of 23 December 2026: the PC short of disk, the cloud as fast); the frozen list "
+                               f"stays and its pairs' plain runs are redone there")
+        elif r.get("machine") != machine_of(name):
             supersede(name, r, f"written on the {r.get('machine')}; the project runs on the {machine_of(name)} "
                                f"(B1C_PREREG.md, amendment of 2026-12-21: load); the pair runs again there")
-        elif machine_of(name) == "cloud" and timed_out(r) and (r.get("suite_limit_s") or 0) < LIMIT:
+        elif retry_rule(name) and timed_out(r) and (r.get("suite_limit_s") or 0) < LIMIT:
             supersede(name, r, f"timed out under the {r.get('suite_limit_s')} s limit; the limit is {LIMIT} s from "
                                f"2026-12-21 (user): the pair runs again")
         else:
@@ -335,8 +350,8 @@ def rows(name):
             continue
         if r.get("machine") != machine_of(name):
             continue
-        if machine_of(name) == "cloud" and timed_out(r) and ((r.get("suite_limit_s") or 0) < LIMIT
-                                                             or not r.get("timeout_retry")):
+        if retry_rule(name) and timed_out(r) and ((r.get("suite_limit_s") or 0) < LIMIT
+                                                  or not r.get("timeout_retry")):
             continue
         out[r["rank"]] = r
     return out
@@ -344,7 +359,7 @@ def rows(name):
 
 def pending_retry(name):
     """Ranks whose run timed out at 3,600 s once and that have no counted row: their second run is due."""
-    if machine_of(name) != "cloud":
+    if not retry_rule(name):
         return []
     counted, sup = rows(name), superseded(name)
     return sorted({r["rank"] for r in all_rows(name) if timed_out(r) and (r.get("suite_limit_s") or 0) >= LIMIT
@@ -415,6 +430,74 @@ def to_run(name, running):
     return out
 
 
+def listed(name):
+    """The frozen list's ranks, in its order."""
+    return [x["rank"] for x in json.load(open(os.path.join(OUT, name, "pairs.json")))["pairs"]]
+
+
+def redo_todo(name, running):
+    """(amendment of 23 December 2026) a moved project: the listed ranks with no counted row on its machine yet."""
+    if name not in MOVED:
+        return []
+    rs = rows(name)
+    return [k for k in listed(name) if k not in rs and k not in running]
+
+
+def _status(r):
+    if r is None:
+        return None
+    return {"status": r["status"], "why": r.get("why"), "breaking_S": bool(r.get("breaking_S")) if r["status"] == "ok" else None,
+            "base_tests": r.get("base_tests"), "base_failing": r.get("base_failing"),
+            "S_failing": len((r.get("S") or {}).get("failing") or []) if r["status"] == "ok" else None,
+            "machine": r.get("machine"), "start": r.get("start"), "suite_limit_s": r.get("suite_limit_s")}
+
+
+def compare_redo(name):
+    """(amendment of 23 December 2026) per listed pair, the PC walk's row (counted when the list was frozen) and the
+    redone cloud row; a pair differs when eligibility or breaking-in-S differs. -> results/b1c/NAME/plain_redo.json and
+    PLAIN_REDO.md. No tool result is read."""
+    move = MOVED[name]
+    sup_before = {(x["rank"], x["start"]) for x in (json.loads(l) for l in open(os.path.join(OUT, name, "superseded.jsonl")))
+                  if x.get("superseded_at", "") < move}
+    pc = {}
+    for r in all_rows(name):
+        if r.get("machine") == "pc" and r.get("status") in ("ok", "skip") and (r["rank"], r["start"]) not in sup_before \
+                and r["start"] < move:
+            pc[r["rank"]] = r
+    cl = rows(name)
+    doc = json.load(open(os.path.join(OUT, name, "pairs.json")))
+    out, diff = [], []
+    for x in doc["pairs"]:
+        k = x["rank"]
+        a, b = _status(pc.get(k)), _status(cl.get(k))
+        d = b is not None and (a is None or a["status"] != b["status"] or a["breaking_S"] != b["breaking_S"])
+        e = {"rank": k, "id": x.get("id"), "part": x.get("part"), "pc": a, "cloud": b, "differs": d}
+        out.append(e)
+        if d:
+            diff.append(e)
+    res = {"project": name, "moved_at": move, "listed": len(out), "cloud_done": sum(1 for e in out if e["cloud"]),
+           "complete": all(e["cloud"] for e in out), "differs": len(diff),
+           "pc_breaking": sum(1 for e in out if e["pc"] and e["pc"]["breaking_S"]),
+           "cloud_breaking": sum(1 for e in out if e["cloud"] and e["cloud"]["breaking_S"]),
+           "pairs": out, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "note": "plain runs only (amendment of 23 December 2026); no tool result read"}
+    json.dump(res, open(os.path.join(OUT, name, "plain_redo.json"), "w"), indent=1)
+    L = [f"# {name}: plain runs redone on the cloud for the frozen list (amendment of 23 December 2026)", "",
+         f"Listed pairs {res['listed']}; redone on the cloud {res['cloud_done']}"
+         f"{' (complete)' if res['complete'] else ' (not complete)'}. Breaking in S: PC walk {res['pc_breaking']}, cloud "
+         f"{res['cloud_breaking']} (over the redone pairs). Pairs whose status differs: {res['differs']}.", ""]
+    if diff:
+        L += ["| rank | commit | part | PC walk | cloud |", "|---|---|---|---|---|"]
+        f_ = lambda s: "—" if s is None else (f"{s['status']}" + (f", breaking {s['breaking_S']} ({s['S_failing']} failing in S), "
+                                                                  f"base {s['base_tests']} tests / {s['base_failing']} failing"
+                                                                  if s["status"] == "ok" else f": {s.get('why')}"))  # noqa: E731
+        L += [f"| {e['rank']} | {(e['id'] or '')[:10]} | {e['part']} | {f_(e['pc'])} | {f_(e['cloud'])} |" for e in diff]
+    else:
+        L += ["No listed pair differs." if res["complete"] else "No difference among the pairs redone so far."]
+    open(os.path.join(OUT, name, "PLAIN_REDO.md"), "w").write("\n".join(L) + "\n")
+    return res
+
+
 def freeze(name):
     s = state(name)
     if not s["done"]:
@@ -465,6 +548,9 @@ def main():
         print(" ".join(str(k) for k in to_run(a[1], [int(x) for x in a[2:]])))
     elif a[0] == "freeze":
         freeze(a[1])
+    elif a[0] == "compare":
+        r = compare_redo(a[1])
+        print(json.dumps({k: r[k] for k in ("project", "listed", "cloud_done", "complete", "differs", "pc_breaking", "cloud_breaking")}))
     else:
         sys.exit(__doc__)
 
