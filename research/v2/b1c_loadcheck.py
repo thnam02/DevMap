@@ -90,22 +90,24 @@ KIND_A_LABEL = {("dask", "valuerts"): "no record: flaky-marked test, always run 
 # (user, 2026-12-23 ~15:10Z) tests declared flaky: kind A for both tools (not flagged, disclosed with the count)
 KIND_A_DECLARED = {"datasette": {"tests/test_api.py::test_homepage_sort_by_relationships":
                                  "flaky: fails in testmon's recording on 4 of the PC's 52 stored DBs too (user, 23 Dec)"}}
-# (user, 2026-12-23 ~18:05Z, B1C_PREREG.md) kind "B-fixed": no record on the cloud in every rerun of the project and
-# recorded on the PC (ValueRTS): listed per project, not flagged, not rerun, disclosed
-KIND_B_FIXED = {("sqlalchemy", "valuerts"): set([
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_col_targeting",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_col_targeting_union",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_column_names",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_crud",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_no_tables",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_reflect_system_table",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_reflect_user_table",
-        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_schema_names",
-        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_name_added",
-        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_name_removed",
-        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_none_added",
-        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_none_removed"
-    ])}
+# (user, 2026-12-23 ~18:50Z and ~19:20Z, B1C_PREREG.md; replaces kind "B-fixed") sqlalchemy's tests that use its
+# attached SQLite schema collide when test files are recorded in parallel in one directory (dialects/sqlite/provision.py
+# attaches pysqlite_test_schema.db relative to the cwd). Defined from the source, not by observed failure:
+# sqla_schema_tests.py, list results/b1c/sqlalchemy_attached_schema.json (union over the pairs' parents). For these tests
+# (ValueRTS's per-file recording only) a missing record or a failure in recording is not flagged and not rerun; the count
+# per pair is recorded as kind "attached_schema". Tests outside the list (e.g. TableDDLTest drop_table_if_exists) keep
+# the kind B / C rules.
+def _attached_schema():
+    import json as _j, sys as _s
+    here = next(d for d in (os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/proviso-dev/research/v2"))
+                if os.path.exists(os.path.join(d, "sqla_schema_tests.py")))
+    _s.path.insert(0, here)
+    import sqla_schema_tests as _t
+    d = _j.load(open(os.path.join(here, "results", "b1c", "sqlalchemy_attached_schema.json")))
+    return _t.compile_patterns(d["union_patterns"]), _t.in_set
+
+
+ATTACHED_SCHEMA = {("sqlalchemy", "valuerts"): _attached_schema}
 KIND_A_GENERIC = {"valuerts": "no record on any machine (PC B1 maps and this recording); always run by the tool "
                               "(impact.py: a collected test not in the map is run)",
                   "testmon": "no record in testmon's DB on any machine (PC B1 DBs and this recording)"}
@@ -359,9 +361,13 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
         dec = set(KIND_A_DECLARED.get(p, {}))
         Ad = (B | C) & dec
         B, C = B - dec, C - dec
-        bf = KIND_B_FIXED.get((p, tool), set())
-        Bf, B = B & bf, B - bf
-        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af), "A_declared": sorted(Ad), "B_fixed": sorted(Bf),
+        Bs = set()
+        if (p, tool) in ATTACHED_SCHEMA:
+            pats, in_set = ATTACHED_SCHEMA[(p, tool)]()
+            Bs = {x for x in B | C if in_set(x, pats)}
+            B, C = B - Bs, C - Bs
+        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af), "A_declared": sorted(Ad),
+                      "attached_schema": sorted(Bs), "attached_schema_n": len(Bs),
                       "A_label": KIND_A_LABEL.get((p, tool), KIND_A_GENERIC[tool]) if A else None,
                       "no_reference": refset is None}
         for k, xs in (("B", B), ("C", C)):
