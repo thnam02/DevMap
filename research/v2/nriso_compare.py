@@ -211,7 +211,7 @@ def main():
           "run (so they are not in the comparison above).", "",
           "| Bench | Project | Counted pairs | Isolated | Single-process: not run in isolation (memory, cost) | "
           "Single-process: isolated run failed | "
-          "Single-process: not yet run | Note |",
+          "Single-process: no isolation run (why: note) | Note |",
           "|---|---|---|---|---|---|---|---|"]
     for (b, p), ids in sorted(CASES.items()):
         def pick(rids):   # isolation files key B1 pairs by the first 12 characters of the commit id
@@ -221,6 +221,9 @@ def main():
             m_ids, note = set(ids), "did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine"
         else:
             recs = [d for (rb, rp), v in mem.items() if rb == b and same_project(rp, p) for d in v]
+            # (2026-12-23) a job left out whole supersedes the chunk records written before it (B1 dask chunk 3)
+            if any(d["pair_ids"] == "all" for d in recs):
+                recs = [d for d in recs if d["pair_ids"] == "all"]
             # a job left out whole ("pair_ids": "all"): its pairs with no isolated result; others by their ids
             # (user, 2026-12-22) a pair with an isolated result is isolated, whatever a record says: the label comes off
             m_ids = ((set(ids) if any(d["pair_ids"] == "all" for d in recs) else set()) |
@@ -237,6 +240,10 @@ def main():
                            "isolated_single_did_not_run": len(o_ids), "single_failed": len(e_ids), "single_pending": len(ids) - len(got) - len(m_ids) - len(e_ids),
                            "note": note}
         c = cov[f"{b} {p}"]
+        if not note and c["single_pending"]:   # (2026-12-23) why no isolation run: namerts_final.WHY
+            import namerts_final as NF
+            note = NF.WHY.get((b, p)) or ""
+            c["note"] = note
         L.append(f"| {b} | {p} | {c['counted']} | {c['isolated']}" + (f" ({len(o_ids)})" if o_ids else "")
                  + f" | {c['single_memory']} | {c['single_failed']} | "
                  f"{c['single_pending']} | "
@@ -257,9 +264,13 @@ def main():
               if k.split()[0] == "B3" and (k.split()[0], k.split()[1]) not in COUNTED else "") for k, v in nf.items()) + "."]
     have = {bp for bp, a in acc.items() if a["both"]}
     miss = sorted(bp for bp in COUNTED if bp not in have)
-    L += ["", "Counted projects with no isolated result in the files read: " + "; ".join(
+    L += ["", "The final NameRTS tables (isolated where there is one, else single-process, per bench and project, with "
+          "held-out): NAMERTS_FINAL.md (namerts_final.py).",
+          "", "Counted projects with no isolated result in the files read: " + "; ".join(
         f"{b} {p}" + (" (did not run: memory)" if (b, p) == ("B1", "sympy") else "") for b, p in miss) + "."]
     for (b, p), v in sorted(mem.items()):
+        if any(d["pair_ids"] == "all" for d in v):    # (2026-12-23) the left-out record supersedes chunk records
+            v = [d for d in v if d["pair_ids"] == "all"]
         for d in v:
             if d["pair_ids"] == "all":
                 c = next((x for k, x in cov.items() if k.split()[0] == b and same_project(k.split()[1], p)), {})
