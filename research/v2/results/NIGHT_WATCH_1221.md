@@ -2682,3 +2682,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   A harness fix under research/ (impacted.py) would be needed; not made tonight (night rule: least change). For the
   user. Its no-dep-files twin will hit the same error.
 - 21:52-21:58Z: imp_heldout_boto3, fsspec, networkx exit 0.
+
+## 2026-12-23T22:11Z: tier 2 progress; B1b flask has no counted instance
+- imp_heldout s3transfer, packaging exit 0; imp_b1b_pylint-dev__pylint exit 0; imp_b1b_pallets__flask exit 0 with an
+  empty log and no row: correct, B1b flask has no counted instance (all its instances excluded by the inclusion rule:
+  70-80% of tests fail at base, universe under 5 s; 8 of 8 rows checked in rows.w1/w2). Not a failure.
