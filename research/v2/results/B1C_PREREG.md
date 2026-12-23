@@ -423,3 +423,32 @@ already rerun with both tools before this amendment (the clean tool's original e
 again under kind C is kept with the flag recorded. sqlalchemy stays held until a trial: ValueRTS only, 11 workers, on
 2 pairs (the most and the fewest tests with no record), each on its own cores; losses gone -> ValueRTS rerun on all 56
 pairs (testmon's rows stand if they pass); losses remain -> stop and report (a lasting cloud/PC difference, not load).
+
+**Cloud priorities and cuts (user's decision, 23 December 2026, ~15:10Z; fixed before any B1c comparison exists).**
+ Tier 1 (never cut): ValueRTS and testmon on all 12 projects, reruns of flagged rows, the overload check, the 40-pair
+   comparison of 11 against 31 workers.
+ Tier 2 (never cut): pytest-impacted on B1, B1b, B3 and held-out; order-in-file and pytest-impacted on B1c.
+ Tier 3: EkstaP on B1c for all projects; NameRTS on B1c only where the declared inclusion rule admits it. Projects that
+   fail the rule are recorded as "NameRTS not run (cost)" and never started.
+ Tier 4: held-out NameRTS isolation and the 8 leftover xarray pairs, in idle cores only; first to stop.
+A lower tier never takes a core or memory a higher tier is waiting for. Each 30-minute check reports the tier-1 pairs
+left and the projected hours of each tier. Hard stop: when the user reports the credit at 15% or below, everything
+unfinished in tiers 3 and 4 is recorded as "not run (cost)" and the machine is switched off or down; tier 1 and 2
+rows are pulled, verified and pushed first.
+
+**sqlalchemy trial: override (user, 23 December 2026, ~15:10Z).** For the 2 trial runs only (ValueRTS only, 11
+workers; rank 31, 77 tests with no record in its 31-worker row, and rank 3, 2,302), the rule "no long run while a
+dask or sympy run is active" is lifted. One pair at a time, on a CPU set no other job shares (logical CPUs 30 and 31,
+the second threads of physical cores 14 and 15: no physical core is free of dask's and sympy's sets; listed in
+~/cloud-queue/b1ct.reserved_cpus, which the scheduler keeps every other run off). Room is made by pausing tier 3
+(the scheduler's "nrek" round), tier 4 (held-out NameRTS launchers frozen) and pytest-impacted (frozen), not dask
+or sympy; all resumed when the trial ends. The load average is recorded at the start and end of each run. Losses
+gone on both -> ValueRTS rerun on the other 54 pairs under the normal rule, testmon's rows stand where they pass.
+Losses remaining -> no conclusion: one of the two pairs is repeated when dask and sympy have no run active, then
+both results go to the user.
+
+**datasette test_homepage_sort_by_relationships (user, 23 December 2026, ~15:10Z).** Fails in testmon's recording on
+36 of 55 cloud pairs, 18 of 34 reruns at 11 workers, and 4 of the PC's 52 stored testmon DBs: a flaky test, not a
+cloud difference. Treated as kind A (recurs everywhere): not flagged, disclosed with its count. No further datasette
+reruns beyond the 4 started (ranks 53, 55, 64, 66); a second flag is kept and recorded. Where a clean tool became
+flagged in a rerun (3 pairs), the clean tool's original entry stands (tools_pertool.jsonl).
