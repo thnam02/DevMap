@@ -115,7 +115,12 @@ def run(p, c, plain_dir, tree_name, out_dir):
         made.append(os.path.basename(out))
         return o_run(tree, os.path.join(out_dir, os.path.basename(out)), targets, **k)
     PL.run_tests = run_tests
-    PL.make_tree = lambda name, *a, **k: o_tree(tree_name if name == "b1-w0" else name, *a, **k)
+    # (fix, 2026-12-23) b1.prepare_assets also makes side trees (b1-nr-w0 for NameRTS, b1-ek-w0 for EkstaP, b1-tdad-w0):
+    # under one name per project, concurrent later-round runs of a project checked out over each other's NameRTS/EkstaP
+    # tree (datasette nrek, 22 Dec 20:25Z: "NameRTS init failed" in shutil.copy, EkstaP's pyc checksum). Each pair's
+    # side trees are now its own: TREE_NAME-b1-nr-w0 and so on
+    PL.make_tree = lambda name, *a, **k: o_tree(tree_name if name == "b1-w0" else
+                                                (f"{tree_name}-{name}" if name.startswith("b1-") else name), *a, **k)
     B.tools_available = lambda: {k: v and k in TOOLS for k, v in o_av().items()}
     w = warm_check.WarmCheck(B, I, IS)
     try:
@@ -185,9 +190,10 @@ def pair(name, rank):
     with open(os.path.join(C.OUT, name, f"tools{SUF}.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
     shutil.rmtree(tmp, ignore_errors=True)
-    shutil.rmtree(os.path.join(PL.WORK, "trees", f"b1c{SUF}-r{rank}"), ignore_errors=True)
-    if ROUND:   # a later round's tree was made under its own root
-        shutil.rmtree(os.path.join(PL.WORK, f"b1c-{ROUND}", "trees", f"b1c{SUF}-r{rank}"), ignore_errors=True)
+    for root in [os.path.join(PL.WORK, "trees")] + ([os.path.join(PL.WORK, f"b1c-{ROUND}", "trees")] if ROUND else []):
+        # the pair's tree and its side trees (b1c-ROUND-rRANK-b1-nr-w0, ...); a later round's under its own root
+        for t in [f"b1c{SUF}-r{rank}"] + [f"b1c{SUF}-r{rank}-b1-{x}-w0" for x in ("nr", "ek", "tdad")]:
+            shutil.rmtree(os.path.join(root, t), ignore_errors=True)
     print(json.dumps({k: row.get(k) for k in ("id", "rank", "status", "error", "secs")}))   # no selection, no score
 
 
