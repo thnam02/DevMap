@@ -93,6 +93,9 @@ ROUND = {"name": "vt", "tools": ["testmon"]}
 MORE_FIX_T = "2026-12-22T20:35:00Z"   # b1c_more.py: one tree per pair from here; earlier "more" rows superseded
 FIRST = 2
 MOK = f"{H}/cloud-queue/moved.ok"
+# the moved projects' runs share one set of 12 CPUs (cpus_for: 8 physical cores, 4 of them with both threads): at most
+# one run per physical core, so that the 1,800 s limit is not met for load
+MOVED_MAX = 8
 
 
 def cap():
@@ -371,7 +374,7 @@ def main():
         while room > 0 and pwant:
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
-            if nshort >= len(short):
+            if nshort >= len(short) or sum(1 for v in fl.values() if v[0] in C.MOVED) >= MOVED_MAX:
                 break
             p = max(pwant, key=lambda q: S.SUITE[q] * len(pwant[q]) / (1 + len(running.get(q, []))))
             r = pwant[p].pop(0)
@@ -386,9 +389,14 @@ def main():
         while room > 0 and want:
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
-            cand = [p for p in want if (len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))]
+            nmov = sum(1 for v in fl.values() if v[0] in C.MOVED)
+            cand = [p for p in want if (len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))
+                    and (p not in C.MOVED or nmov < MOVED_MAX)]
             if not cand:
                 break
+            # (2026-12-23) the moved projects first: the last rows the declared test needs
+            if any(q in C.MOVED for q in cand):
+                cand = [q for q in cand if q in C.MOVED]
             p = max(cand, key=lambda q: S.SUITE[q] * len(want[q]) / (1 + len(running.get(q, []))))
             r = want[p].pop(0)
             if not want[p] or p in S.ONE_AT_A_TIME:
