@@ -263,14 +263,29 @@ def held(p):
         return set()
 
 
+PERTOOL_F = f"{H}/cloud-queue/b1ct.pertool.json"
+
+
+def pertool(p):
+    """(user, 2026-12-23 ~15:00Z; B1C_PREREG.md) a flagged pair is rerun only for its flagged tool: {project: {rank:
+    B1C_TOOLS}}; "" = ValueRTS only (it always runs), "testmon" = the full row (its ValueRTS entries a by-product).
+    The rerun's row counts as the pair's row when its tools_on matches."""
+    try:
+        return {int(k): v for k, v in (json.load(open(PERTOOL_F)).get(p) or {}).items()}
+    except (OSError, ValueError):
+        return {}
+
+
 def status(p, ranks):
     """(done ranks, {rank: error rows}) for this round; superseded rows do not count."""
     done, err = set(), {}
     sup = supersede(p)
+    pt = pertool(p)
     for r in tool_rows(p):
         if (r.get("rank"), r.get("start")) in sup or r.get("machine", "cloud") != C.machine_of(p):
             continue
-        if r.get("rank") not in ranks or r.get("tools_on") != ROUND["tools"] and "tools_on" in r:
+        want_t = sorted(filter(None, pt[r.get("rank")].split(","))) if r.get("rank") in pt else ROUND["tools"]
+        if r.get("rank") not in ranks or r.get("tools_on") != want_t and "tools_on" in r:
             continue
         if r.get("status") == "error" or r.get("error"):
             err[r["rank"]] = err.get(r["rank"], 0) + 1
@@ -328,7 +343,8 @@ def launch(p, r, n, fl, x="vt"):
     while used(key):
         n += 1
         key = f"b1ct-{p}-r{r}-a{n}" if x == "vt" else f"b1ct-{p}-r{r}-{x}-a{n}"
-    env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=" + ",".join(ROUND["tools"])]
+    tl = pertool(p).get(r, ",".join(ROUND["tools"])) if x == "vt" else ",".join(ROUND["tools"])
+    env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=" + tl]
     script = "b1c_tools.py"
     # (user, 2026-12-23 ~11:50Z) ValueRTS's recording starts PROVISO_WORKERS processes (pipeline.WORKERS: os.cpu_count()
     # - 1 when unset, which ignores the run's CPU set: 31 here, 11 on B1's PC with 12 CPUs). B1's value: 11, all rounds.
