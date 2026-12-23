@@ -18,24 +18,38 @@ declare -A since; dl=
 # 2026-12-22), hand stops by the night watch not counted. A job left out keeps its pairs finished in isolation; only its
 # unfinished pairs take the single-process rows (nriso_compare.py).
 leftout() {   # $1 unit about to be stopped, $2 why; returns 0 when the job is left out (then no requeue)
-  local u=$1 why=$2 k job n pk
+  local u=$1 why=$2 k job n pk since=2026-12-22T11:19:09Z sf t
   k=${u#cj-nriso-}; job=${k%-c*}
+  # (user, 2026-12-23: a left-out job rerun "under the three-stop rule counting from now") ~/cloud-queue/stopcount.since/JOB
+  # (one ISO time, e.g. 2026-12-23T11:30:00Z): the job's stops count from max(2026-12-22T11:19:09Z, that time)
+  sf=/home/thnam/cloud-queue/stopcount.since/$job
+  if [ -s $sf ]; then t=$(head -1 $sf | tr -d ' \r\n'); [[ "$t" > "$since" ]] && since=$t; fi
   # (2026-12-22 12:55Z; user decided ~16:00Z: stops for a step-4 core or slot never count) only MEMORY stops count: B1C RULE stops made only to free a slot for
   # step 4 while memory was ample (MemAvailable >= 25 GiB in the line) are not counted; they are logged as before
-  n=$(awk '$1 >= "2026-12-22T11:19:09Z"' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -E "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)" \
+  n=$(awk -v s="$since" '$1 >= s' /home/thnam/cloud-logs/memguard.log | grep -v 'NIGHT WATCH' | grep -E "cj-nriso-${job}-c[0-9]+ (\(youngest\) )?(stopped and requeued|stopped, LEFT OUT)" \
       | awk '!/B1C RULE/ {c++; next} { if (match($0, /MemAvailable [0-9]+ GiB/)) { v = substr($0, RSTART+13, RLENGTH-17) + 0; if (v < 25) c++ } } END {print c+0}')
   n=$(( n + 1 )); [ $n -ge 3 ] || return 1
   pk=$(cat $C/$u.service/memory.peak 2>/dev/null || cat $C/$u.service/memory.current 2>/dev/null || echo 0)
-  python3 - "$job" "$n" "$pk" "$u" "$why" <<'PY'
+  python3 - "$job" "$n" "$pk" "$u" "$why" "$since" <<'PY'
 import json, os, sys, time
 job, n, pk, unit, why = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
+since = sys.argv[6]
 f = f"/home/thnam/proviso-dev/research/v2/results/cloud/nriso_memory/{job}.json"
 b, p = job.split("-", 1)
-d = json.load(open(f)) if os.path.exists(f) else {"bench": b.upper().replace("B1B", "B1b"), "project": p, "chunk": "all",
+# (user, 2026-12-23) held-out jobs (heldout-PROJECT): bench "held-out", as the stats' cases
+d = json.load(open(f)) if os.path.exists(f) else {"bench": "held-out" if b == "heldout" else b.upper().replace("B1B", "B1b"), "project": p, "chunk": "all",
      "pair_ids": "all", "status": "isolation not run (cost)", "decided": "user, 2026-12-22: a NameRTS isolation job the "
      "memory guard has stopped three times is left out, recorded with its peak memory and the number of stops; the "
      "stored single-process rows for its pairs, labelled", "machine": "cloud", "stops_detail": []}
 now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+# (user, 2026-12-23) a job left out before and rerun with stops counted from a later time: the earlier record is kept
+# (stops_detail goes on; its count, peak and why under "earlier_counts"), "count_from" names the time of the new count
+if since != "2026-12-22T11:19:09Z" and d.get("count_from") != since:
+    d.setdefault("earlier_counts", []).append({"count_from": d.get("count_from", "2026-12-22T11:19:09Z"),
+                                               **{k: d[k] for k in ("stops", "peak_mib_seen", "peak_gib_seen", "why",
+                                                                    "counted_stops_detail") if k in d}})
+    d["count_from"] = since
+    d["peak_mib_seen"] = 0
 d["stops_detail"].append(f"{now} {unit}: {why}")
 d["stops"] = n
 d["peak_mib_seen"] = max(d.get("peak_mib_seen", 0), pk // 1048576)
