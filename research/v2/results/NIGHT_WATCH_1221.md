@@ -1988,3 +1988,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   request (NAMERTS_FINAL.md 9af8dcca, NAMERTS_ISOLATED_VS_ONEPROCESS.md 3a96ad92, NRISO_ROWCHECK.md 3ac61040; copies in
   a new folder Desktop\Research\namerts_final on the Windows side, reported to the user).
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 07:11Z: 6 files pulled and committed, unpushed 0.
+
+## 2026-12-23T07:44Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 26, dask 27, all ok, no timeout; 41
+  still to queue. Load 20.1, MemAvailable 104 GiB, disk 166 GB free; rounds=[].
+- Smoke B1 datasette rank 0 (old code: later-round folder fix, alone): exit 0, NameRTS and EkstaP selections equal to
+  the stored B1 row in S and F (NameRTS 33, EkstaP 2,844); results/b1c/smoke/ekstap-namerts-datasette-r0.json pulled
+  and committed. Ranks 1 and 2 (side-tree fix, together) still running.
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 07:32Z: 8 files pulled and committed, unpushed 0.
