@@ -2098,3 +2098,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   B1C RULE for step-4 slots (MemAvailable 99-115 GiB, not memory stops, requeued; they wait for cores B1c leaves).
 - Cloud: 18 cj units active, none failed; load ~525 on 32 CPUs (16 dask/sympy suites); MemAvailable 61 GiB; disk 162 GB.
 - PC: idle, hold kept; C: 13 GB; b1c_pull 11:23Z pulled 8 files; unpushed pushed by this entry.
+
+## 2026-12-23T11:45Z: correction to the entry above (pytest-impacted)
+- imp_b1_datasette_default never started: it was waiting for an audit slot (loadguard hold, B1c has the cores) when
+  the old impacted_all.sh was ended with its tmux session; no unit, log or record exists for it. One impacted_all.sh
+  runs now (pid 3043492), its first job imp_b1_dask_default waiting for a slot with the deployed settings.
