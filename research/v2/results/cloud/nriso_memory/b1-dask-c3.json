@@ -38,5 +38,6 @@
  "note": "chunk 3 = pairs 3, 7, 11, ... of namerts_isolation.b1_pairs('dask') (50 pairs, 4 chunks, cloud/nriso_cloud.sh)",
  "status_21_december": "did not run in isolation (memory)",
  "cause_corrected": "the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)",
- "decided_22_december": "user, 2026-12-22: run chunk 3 again without the harness cap, under the three-stop rule; if it finishes, its pairs are isolated and the single-process label comes off"
+ "decided_22_december": "user, 2026-12-22: run chunk 3 again without the harness cap, under the three-stop rule; if it finishes, its pairs are isolated and the single-process label comes off",
+ "rerun_without_cap": "rerun without the harness cap (user 2026-12-22 ~12:10Z) ran on the cloud; stopped by memguard 2026-12-23T00:02:55Z (MemAvailable 24 GiB, peak 33 GiB, unit memory.peak) as a chunk of job b1-dask, which was left out (cost) at 2026-12-22T21:49:28Z by the three-stop rule; not requeued. Its 12 pairs: stored single-process rows, labelled (see b1-dask.json)"
 }
