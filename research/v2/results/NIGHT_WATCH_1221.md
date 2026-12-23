@@ -2382,3 +2382,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - sqlalchemy 3 and 31 added to b1ct.rerun_hold.json: the scheduler reruns neither (they were still in pertool from the trial
   set-up); the one repeat runs through cloud/sqlrepeat.sh.
 - pytest-impacted moving again: imp_b1_sphinx_default done, imp_b1_sqlalchemy_default started 16:27:25Z.
+
+## 2026-12-23T16:44Z: check
+- Cloud: 14 b1ct units (dask 4 incl. the r13 ValueRTS-only rerun, sympy 4, sqlglot more 5, pylint more 1); no nrek run while
+  imp_b1_sqlalchemy_default waits (tier rule holds). That job waits since 16:27Z on slot.sh's load gate (tasks ready + fresh
+  CPUs + 1 <= 16), not on a place: same tier as the "more" runs; starts when the ready count dips (sphinx did). Not changed.
+- dask r14, r15: kind A only (276): final. No failed cj unit; load 47 (28 at 16:30Z, no above-limit run); 98 GiB available,
+  136 GB free. Scheduler alive, no Traceback.
+- PC: C: 13 GB; v262jobs waits (C: 12.38 GiB, its own 12.5 GiB gate); pulls pushed; monitors re-armed.
