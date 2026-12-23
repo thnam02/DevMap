@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T17:39:49Z",
+ "at": "2026-12-23T17:54:14Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -53,8 +53,8 @@
    "error_rows": 0,
    "superseded_rows": 13,
    "hours": 7.06,
-   "done_namerts_ekstap": 0,
-   "done_order_impacted": 51,
+   "done_namerts_ekstap": 1,
+   "done_order_impacted": 52,
    "later_round_error_rows": 0
   },
   "seaborn": {
@@ -63,7 +63,7 @@
    "error_rows": 0,
    "superseded_rows": 1,
    "hours": 11.28,
-   "done_namerts_ekstap": 7,
+   "done_namerts_ekstap": 14,
    "done_order_impacted": 51,
    "later_round_error_rows": 1
   },
