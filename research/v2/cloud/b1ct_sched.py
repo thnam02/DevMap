@@ -175,7 +175,9 @@ def moved_room(fl, pins, want=()):
             n[group_of(k)] += 1
     if n["A"] < moved_max():
         return "A"
-    b_free = not any(set(S.PHYS[c]) & set(GROUPS["B"]) for c in pins.values()) and not any(S.is_long(q) for q in want)
+    # (2026-12-23 ~15:20Z) a queued long run no longer keeps set B empty: it cannot start while a moved project is
+    # active anyway (main), so with xarray reruns queued dask and sympy had set A only (6 runs on the machine, 105 queued)
+    b_free = not any(set(S.PHYS[c]) & set(GROUPS["B"]) for c in pins.values())
     return "B" if b_free and n["B"] < moved_max() else None
 
 
