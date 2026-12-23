@@ -175,3 +175,4 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   projects once the last 4 long runs end. datasette reruns done; cloud step 4: 8 of 10 projects complete.
 - 12-23 04:44Z: cloud step 4 for the ten cloud projects at 649/650 (sqlalchemy r63 running); xarray complete. dask/sympy
   plain runs: 8 running, 94 queued; set B opens when r63 ends (~05:00-05:20Z).
+- correction to the line above: 546 of 547 pairs (657 less dask 58 and sympy 52), not 649/650.
