@@ -452,3 +452,20 @@ both results go to the user.
 cloud difference. Treated as kind A (recurs everywhere): not flagged, disclosed with its count. No further datasette
 reruns beyond the 4 started (ranks 53, 55, 64, 66); a second flag is kept and recorded. Where a clean tool became
 flagged in a rerun (3 pairs), the clean tool's original entry stands (tools_pertool.jsonl).
+
+**sqlalchemy after the trial (user's decision, 23 December 2026, ~18:05Z; no B1c comparison seen).**
+1. The quiet-machine repeat is cancelled: the 12 kind-B tests are identical on both trial pairs (ranks 3 and 31, 11
+   workers) and in all 56 of the 31-worker rows, so they are a fixed cloud difference, not load; the trial already
+   separates the two.
+2. ValueRTS only is rerun on the other 54 pairs at 11 workers, with the trial's CPU arrangement (one pair at a time on
+   logical CPUs 30 and 31, which no other job shares), as tier 1 under the normal scheduling rule (nothing else is
+   paused for it). The two trial rows stand as the reruns of ranks 3 and 31. testmon's rows stand where they pass the
+   check.
+3. New kind "B-fixed": a test with no record on the cloud in every rerun of a project and recorded on the PC. Listed per
+   project, not flagged, not rerun again, disclosed in the paper. For sqlalchemy these 12:
+   test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1:: test_col_targeting, test_col_targeting_union,
+   test_column_names, test_crud, test_no_tables, test_reflect_system_table, test_reflect_user_table, test_schema_names;
+   test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1:: test_schema_translate_map_keys_change_name_added,
+   _name_removed, _none_added, _none_removed. A rerun pair whose only kind-B tests are B-fixed is clean on kind B.
+4. Kind C (21 to 23 per trial pair, 16 shared): checked against the PC's stored B1 recordings of sqlalchemy; tests that
+   fail there too are kind A. Either way the standing rule applies: a second kind-C flag is kept and recorded, no third run.
