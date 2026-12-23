@@ -55,22 +55,22 @@ Pooled, this table against the stored single-process entries for every case (the
 
 Why the single-process pairs are single-process:
 
-- B1/dask: 3 of its single-process pairs: the isolated run gave no selection (NameRTS did not run in it); the stored single-process entry is used
-- B1/dask: 43 pairs: isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-dask.json)
-- B1/pylint: 50 pairs: NameRTS's own mode for pylint is one process (ISOLATION_MULTIPROC_N = 1): the stored rows are its mode
-- B1/sqlalchemy: 52 pairs: isolation not run: queued but never started on the cloud; NameRTS's stored runs stop at collection on two *_py314.py files (results/b1/NAMERTS_DID_NOT_RUN.md)
-- B1/sympy: 50 pairs: did not run in isolation (memory): one live process per test file, ~195 GB per pair, 125 GiB machine
-- B1/xarray: 27 of its single-process pairs: the isolated run gave no selection (NameRTS did not run in it); the stored single-process entry is used
-- B1/xarray: 35 pairs: isolation not run (cost): peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-xarray.json)
-- B1b/pylint-dev__pylint: 21 pairs: NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode
-- B1b/pytest-dev__pytest: 7 pairs: no isolation run planned: NameRTS's own run recorded nothing on these pairs (NAMERTS_FULL_RERUN_PLAN.md)
-- B1b/sympy__sympy: 25 pairs: isolation not run (cost): peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c (results/cloud/nriso_memory/b1b-sympy__sympy.json)
-- B3/pylint-dev__pylint: 18 pairs: NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode
-- B3/pytest-dev__pytest: 8 pairs: no isolation run planned: as B1b pytest (NameRTS's own run records nothing)
-- B3/sympy__sympy: 123 pairs: isolation not run (cost): peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b3-sympy__sympy.json)
-- held-out/boto3: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
-- held-out/fsspec: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
-- held-out/networkx: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
-- held-out/packaging: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
-- held-out/s3transfer: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
-- held-out/urllib3: 50 pairs: isolation rerun not run: it waits for the user's go (2026-12-06); rows marked "one process, provisional"
+- B1/dask: 3 of its single-process pairs: **isolated run crashed (native crash in the test run)**: a pytest-xdist worker "node down" or terminated by signal 11, no kill for memory; not rerun (user, 2026-12-23); the stored single-process entry is used, labelled
+- B1/dask: 40 pairs with no isolated result: isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-dask.json)
+- B1/pylint: 50 pairs with no isolated result: NameRTS's own mode for pylint is one process (ISOLATION_MULTIPROC_N = 1): the stored rows are its mode
+- B1/sqlalchemy: 52 pairs with no isolated result: isolation not run: queued but never started on the cloud; NameRTS's stored runs stop at collection on two *_py314.py files (results/b1/NAMERTS_DID_NOT_RUN.md)
+- B1/sympy: 50 pairs with no isolated result: did not run in isolation (memory): one live process per test file, ~195 GB per pair, 125 GiB machine
+- B1/xarray: 27 of its single-process pairs: **isolated run crashed (native crash in the test run)**: a pytest-xdist worker "node down" or terminated by signal 11, no kill for memory; not rerun (user, 2026-12-23); the stored single-process entry is used, labelled
+- B1/xarray: 8 pairs with no isolated result: isolation not run (cost): peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-xarray.json)
+- B1b/pylint-dev__pylint: 21 pairs with no isolated result: NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode
+- B1b/pytest-dev__pytest: 7 pairs with no isolated result: no isolation run planned: NameRTS's own run recorded nothing on these pairs (NAMERTS_FULL_RERUN_PLAN.md)
+- B1b/sympy__sympy: 25 pairs with no isolated result: isolation not run (cost): peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c (results/cloud/nriso_memory/b1b-sympy__sympy.json)
+- B3/pylint-dev__pylint: 18 pairs with no isolated result: NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode
+- B3/pytest-dev__pytest: 8 pairs with no isolated result: no isolation run planned: as B1b pytest (NameRTS's own run records nothing)
+- B3/sympy__sympy: 123 pairs with no isolated result: isolation not run (cost): peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b3-sympy__sympy.json)
+- held-out/boto3: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
+- held-out/fsspec: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
+- held-out/networkx: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
+- held-out/packaging: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
+- held-out/s3transfer: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
+- held-out/urllib3: 50 pairs with no isolated result: isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked "one process, provisional"
