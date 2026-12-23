@@ -2390,3 +2390,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - dask r14, r15: kind A only (276): final. No failed cj unit; load 47 (28 at 16:30Z, no above-limit run); 98 GiB available,
   136 GB free. Scheduler alive, no Traceback.
 - PC: C: 13 GB; v262jobs waits (C: 12.38 GiB, its own 12.5 GiB gate); pulls pushed; monitors re-armed.
+
+## 2026-12-23T17:14Z: dask r17 kind C (same test, third time)
+- dask r17 (start 16:31:55Z, 11 workers): ValueRTS kind C, dask/tests/test_order.py::test_string_ordering_dependents, the
+  same single test as ranks 9 and 13 (both reruns clean). ValueRTS entry superseded (testmon stands), ValueRTS-only rerun
+  queued once; artefacts in proviso-work/v2/kept/dask-r17-kindC-20261224. 3 of 17 dask pairs at 11 workers so far: sporadic
+  (not in the PC maps' failure list), reruns clean; reported to the user.
+- dask r13 ValueRTS-only rerun (16:40:38Z): kind A only: final. dask r16: kind A only: final.
