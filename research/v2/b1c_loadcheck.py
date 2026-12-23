@@ -44,6 +44,9 @@ Definitions (user, 2026-12-23; conservative):
                      The report also says whether each A test is lost in every checked row.
                   B  no record in this recording but recorded on the PC's B1 maps (lost in this recording); flagged.
                   C  recorded as failed in the recording, passed in the plain run; flagged.
+                  (user, 2026-12-23 ~14:50Z) "recurring everywhere" for every flag: a B test with no record on all 3 PC
+                  B1 maps (whatever its PC plain outcome) is A; a C test that also failed in the recording on all 3 PC
+                  B1 maps is "A_fail": reported with its count and names, does not flag.
                   testmon_no_db (testmon recorded nothing) counts as B. No reference for a project/tool -> no A (all B).
                   flagged = any B or C; the literal reasons (above) are kept in "reasons", the kind ones in
                   "flag_reasons".
@@ -332,7 +335,9 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
         nore = set(lb.get("absent") or ()) | set(lb.get("unrecorded") or ())
         A = nore & refset if refset is not None else set()
         B, C = nore - A, set(lb.get("failed") or ())
-        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C),
+        frs = set((ref or {}).get(tool + "_fail") or ()) if ref and (tool + "_fail") in ref else set()
+        Af, C = C & frs, C - frs
+        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af),
                       "A_label": KIND_A_LABEL.get((p, tool), KIND_A_GENERIC[tool]) if A else None,
                       "no_reference": refset is None}
         for k, xs in (("B", B), ("C", C)):
@@ -411,11 +416,14 @@ def make_ref(p, n=REF_PAIRS):
         if not commit or commit != r.get("parent"):   # the map records the parent (as in check_row)
             continue
         sk = set(json.load(open(d + "/base_outcomes.json.skips"))) if os.path.exists(d + "/base_outcomes.json.skips") else set()
-        passing = {k for k, x in base.items() if "::" in k and x[0] and k not in sk}
-        vr = (passing - set(tests)) | {k for k in passing if k in tests and tests[k][1]}
-        tm = passing - set(testmon_tests(db))
-        for tool, x in (("valuerts", vr), ("testmon", tm)):
-            sets[tool] = x if sets[tool] is None else sets[tool] & x
+        coll = {k for k in base if "::" in k}
+        vr = (coll - set(tests)) | {k for k in coll if k in tests and tests[k][1]}
+        tmd = testmon_tests(db)
+        tm = coll - set(tmd)
+        vf = {k for k in coll if k in tests and not tests[k][0] and not tests[k][1]}
+        tf = {k for k in coll if tmd.get(k)}
+        for tool, x in (("valuerts", vr), ("testmon", tm), ("valuerts_fail", vf), ("testmon_fail", tf)):
+            sets[tool] = x if sets.get(tool) is None else sets[tool] & x
         used.append({"id": r["id"], "rank": r.get("rank"), "map_mtime": time.strftime(
             "%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.stat(mp).st_mtime)), "passing": len(passing)})
         del tests
@@ -425,6 +433,7 @@ def make_ref(p, n=REF_PAIRS):
         return {"project": p, "pairs": used, "error": f"only {len(used)} B1 pairs with all artefacts kept"}
     return {"project": p, "machine": "pc", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "pairs": used, "valuerts": sorted(sets["valuerts"]), "testmon": sorted(sets["testmon"]),
+            "valuerts_fail": sorted(sets["valuerts_fail"]), "testmon_fail": sorted(sets["testmon_fail"]),
             "how": __doc__.split("kinds", 1)[1].split("concurrent_jobs", 1)[0].strip()[:600]}
 
 
