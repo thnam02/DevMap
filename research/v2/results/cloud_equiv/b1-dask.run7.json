@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "dask",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "001f4d0aa614f8f91f250f6df3def4779b083b1c",
+   "parent": "3801bedc7c71c83f37e836af71f740974c0434b3",
+   "tests_pc": 17458,
+   "tests_cloud": 17458,
+   "failing_pc": 68,
+   "failing_cloud": 68,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2174.3,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0194ef495f500af130426f5cc547ce79008e3f89",
+   "parent": "8639b6e7edbb75f92218e35a8b4292a0b2485b0c",
+   "tests_pc": 17429,
+   "tests_cloud": 17429,
+   "failing_pc": 66,
+   "failing_cloud": 66,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2075.9,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-21T01:51:31Z",
+ "equal": true
+}
