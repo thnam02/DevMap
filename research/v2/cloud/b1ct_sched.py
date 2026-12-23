@@ -251,6 +251,18 @@ def supersede(p):
     return have
 
 
+HOLD_F = f"{H}/cloud-queue/b1ct.rerun_hold.json"
+
+
+def held(p):
+    """(user, 2026-12-23 ~14:50Z) superseded pairs whose rerun waits for the user: {project: [ranks]}; not launched,
+    not counted as done; runs in flight finish"""
+    try:
+        return set(json.load(open(HOLD_F)).get(p) or ())
+    except (OSError, ValueError):
+        return set()
+
+
 def status(p, ranks):
     """(done ranks, {rank: error rows}) for this round; superseded rows do not count."""
     done, err = set(), {}
@@ -430,7 +442,7 @@ def main():
             todo = [r for r in (ranks if everything else ranks[:FIRST]) if r not in done and (p, r) not in given_up]
             if [r for r in ranks if r not in done and (p, r) not in given_up]:
                 all_done = False
-            ks = [r for r in todo if r not in running.get(p, [])]
+            ks = [r for r in todo if r not in running.get(p, []) and r not in held(p)]
             if p in S.ONE_AT_A_TIME and running.get(p):
                 ks = []
             if ks:
