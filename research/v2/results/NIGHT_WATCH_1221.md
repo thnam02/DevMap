@@ -2345,3 +2345,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   "import-error" for 'empty'. Cloud B1c: 11 pre-fix maps both False, 40 post-fix maps both True; PC B1 maps all post-fix.
 - Tier 3 projection: the declared rule admits all 12 projects (multiples 0.07-1.02 at step 3; measured B1c 0.39-0.93).
 - PC: ablation/order-in-file runner (05aa5c076 etc.) waits for C: >= 12.5 GiB (12.39 GiB). C: 13 GB df. Monitors running.
+
+## 2026-12-23T15:46Z: check; sqlalchemy trial done; per-tool reruns checked
+- sqlalchemy trial rank 3: 15:23:48-15:36:19Z, exit 0, peak 7.1 GiB; load at start 21.37 23.25 33.47, at end 71.10 73.52 57.96
+  (tiers 3-4 and pytest-impacted resumed at 15:36:19Z, cap 16, rounds more nrek). Kinds against the 31-worker row: B 2302 -> 12,
+  C 36 -> 21 (17 the same), GreenletImportTests 3 -> 0, A 22 = 22, A_fail 14 (none before). The 12 B are the same 12 tests as
+  rank 31's trial (sqlite AttachedDBTest x8, engine test_execute x4); 16 of the 21 C are shared with rank 31. Losses remain on
+  both pairs: no conclusion (user's rule). Repeat of rank 31 when dask and sympy have no run active: cloud/sqlrepeat.sh
+  53b1771df, tmux sqlrepeat (waiting). sqltrial.sh b1d826ef6 leaves job wrappers out of the pause (tested: 16 processes, no
+  wrapper or lock holder).
+- Per-tool reruns since 15:04Z (checker 359c84a00): loguru 39, 42 clean; sphinx 32, 35, 40, 46, 49 clean, 47 VR kind C
+  (3 intersphinx load_mappings_cache tests) kept with the flag; pylint 45-50, 52 VR kind C the two wildcard-import tests
+  (cause established: pre-c0fe1c5cf commits), kept with the flag; datasette 53, 55 testmon clean; datasette 64, 66 VR still
+  kind B (test_serve_unix_domain_socket no record), 64 also C test_sql_time_limit: kept with the flag, no further datasette reruns.
+  xarray 12 not run yet (long; waits for its place).
+- dask r9 VR-only rerun: kind A only (276): final.
+- Load 85.45 at 15:30Z (loadwatch above-limit run 2, 66 now): under the 15-minute rule. 16 B1c CPUs, 0 pairs waiting.
+- Scheduler alive, no Traceback; no failed cj unit; 105 GiB available, 140 GB disk free. PC: C: 13 GB, pulls pushed, monitors re-armed.
