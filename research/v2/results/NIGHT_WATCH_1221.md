@@ -1909,3 +1909,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   4,996 s, max 6,518 s, so ~05:00-05:20Z). Not changed: the wait is under an hour. Load 15; MemAvailable 110 GiB;
   disk 166 GB.
 - PC: no B1c unit; C: 13 GB; nothing unpushed.
+
+## 05:15Z — night-watch check
+
+- Cloud: no failed unit. Step 4 (ValueRTS + testmon) of the ten cloud projects complete: sqlalchemy r63 ended
+  04:52:41Z, 547 of 547 pairs. Set B opened then: 16 plain runs (dask r4-r12, sympy r12-r18), 8 per set; 78 to start.
+  Redone so far: sympy 12 of 52, dask 4 of 58, all equal to the PC walk (status and breaking), no timeout.
+- NameRTS isolation queue empty: every job finished or recorded (B1 sympy memory; B1 dask, B1 xarray, B1b sympy, B3
+  sympy cost); the requeued B1 dask c2 was consumed as stale (its job left out). nrfill idle.
+- Idle logical CPUs (16 of 32) are the second threads of the cores the plain runs use. The later rounds (order,
+  pytest-impacted) stay off: they would share those cores while the plain runs are ~20% slower than on the PC against
+  the 1,800 s limit, and the user put the moved projects first. Load 26; MemAvailable 109 GiB; disk 166 GB.
+- PC: no B1c unit; C: 13 GB; nothing unpushed. Monitor re-armed.
