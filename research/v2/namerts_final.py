@@ -111,7 +111,17 @@ def tally(a, e, x):
 
 def new_acc():
     return {"cases": 0, "breaking": 0, "complete": 0, "complete_o": 0, "none": 0, "none_o": 0, "did_not_run": 0,
-            "share": [], "pairs_iso": set(), "pairs_single": set(), "pairs_iso_failed": set()}
+            "share": [], "pairs_iso": set(), "pairs_single": set(), "pairs_iso_failed": set(), "pairs_iso_crashed": set()}
+
+
+CRASH = ("node down", "signal 11")
+
+
+def crashed(iso):
+    """(user, 2026-12-23) the isolated run ended by a native crash in the test run: a pytest-xdist worker "node down" or
+    terminated by signal 11, with no kill for memory (namerts_isolation.py's did_not_run text)"""
+    t = " ".join(str((e or {}).get("did_not_run") or "") for e in (iso or {}).values() if isinstance(e, dict)).lower()
+    return any(w in t for w in CRASH) and "kill for memory in the kernel log)" in t and "no kill for memory" in t
 
 
 def main():
@@ -138,6 +148,8 @@ def main():
         a = acc.setdefault((b, p), new_acc())
         if failed:
             a["pairs_iso_failed"].add(rid)
+            if crashed(iso):
+                a["pairs_iso_crashed"].add(rid)
         a["pairs_iso" if mode == "isolated" else "pairs_single"].add(rid)
         tally(a, e or stored, x)
         tally(before.setdefault(b, new_acc()), stored, x)
@@ -166,7 +178,7 @@ def main():
         for k in ("cases", "breaking", "complete", "complete_o", "none", "none_o", "did_not_run"):
             t[k] += a[k]
         t["share"] += sh
-        for k in ("pairs_iso", "pairs_single", "pairs_iso_failed"):
+        for k in ("pairs_iso", "pairs_single", "pairs_iso_failed", "pairs_iso_crashed"):
             t[k] |= {(p, i) for i in a[k]}
         js[f"{b}/{p}"] = {k: (len(v) if isinstance(v, set) else v) for k, v in a.items() if k != "share"} | {
             "mean_share": mean(sh), "median_share": med(sh),
@@ -191,11 +203,17 @@ def main():
                  f"{pct(med(o['share']))} {ARROW} {pct(med(t['share']))} |")
     L += ["", "Why the single-process pairs are single-process:", ""]
     for k, v in js.items():
-        if v["pairs_iso_failed"]:
-            L.append(f"- {k}: {v['pairs_iso_failed']} of its single-process pairs: the isolated run gave no selection "
-                     "(NameRTS did not run in it); the stored single-process entry is used")
-        if v["pairs_single"]:
-            L.append(f"- {k}: {v['pairs_single']} pairs: {v['single_process_why'] or 'no isolated entry in the files read'}")
+        if v["pairs_iso_crashed"]:
+            L.append(f"- {k}: {v['pairs_iso_crashed']} of its single-process pairs: **isolated run crashed (native crash "
+                     "in the test run)**: a pytest-xdist worker \"node down\" or terminated by signal 11, no kill for "
+                     "memory; not rerun (user, 2026-12-23); the stored single-process entry is used, labelled")
+        if v["pairs_iso_failed"] - v["pairs_iso_crashed"]:
+            L.append(f"- {k}: {v['pairs_iso_failed'] - v['pairs_iso_crashed']} of its single-process pairs: the isolated "
+                     "run gave no selection (NameRTS did not run in it); the stored single-process entry is used")
+        # (2026-12-23) the pairs whose isolated run gave no selection are listed above; the rest have no isolated result
+        if v["pairs_single"] - v["pairs_iso_failed"]:
+            L.append(f"- {k}: {v['pairs_single'] - v['pairs_iso_failed']} pairs with no isolated result: "
+                     f"{v['single_process_why'] or 'no isolated entry in the files read'}")
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "NAMERTS_FINAL.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     json.dump(js, open(os.path.join(OUT, "namerts_final.json"), "w"), indent=1, default=list)
