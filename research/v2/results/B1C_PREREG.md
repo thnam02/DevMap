@@ -484,3 +484,21 @@ comparison seen).**
    with the script that lists them) are not flagged and not rerun when they have no record or fail in a recording; the
    count per pair is recorded. Any other kind-B or kind-C test is handled by the existing rules.
 3. Idea only, not for now: one working directory per recording process would remove the collision (no src change now).
+
+**Cloud priorities, fixed (user's decision, 23 December 2026, ~18:40Z; no B1c comparison seen). Replaces the tier list
+of 23 December ~15:10Z where they differ.**
+ Tier 1, in this order when they compete for a place: a) dask and sympy, ValueRTS and testmon; b) the sqlalchemy
+   ValueRTS rerun (53 pairs left); c) xarray's 12 reruns, not waiting for dask and sympy to finish: each starts as soon
+   as its pinned CPU set is free, ahead of every lower tier, tier 3 and 4 runs paused to free the set if needed; d) the
+   40-pair comparison of 11 against 31 workers, started when a) has fewer runs than its places, not after everything else.
+ Tier 2: pytest-impacted on B1, B1b, B3 and held-out, up to 3 jobs at a time (no timing is taken on the cloud); then
+   order-in-file and pytest-impacted on B1c.
+ Tier 3: EkstaP on B1c; NameRTS on B1c where the inclusion rule admits it.
+ Tier 4: held-out NameRTS isolation, idle cores only.
+ Filling the machine: the load is kept between 28 and 34. Under 28 with nothing of tier 1 waiting, the next lower-tier
+   job starts; above 40 for 5 minutes, the lowest tier is stopped first. A lower tier never holds a core or memory a
+   higher tier waits for.
+ Scoring: B1c is scored once, when tier 1 a) to d) are complete and every row has passed the overload check; it does not
+   wait for tiers 3 and 4. The user is told the moment that point is reached, and scoring waits for the user's go.
+ Hard stop: when the user reports the credit at 15% or below, unfinished tier 3 and 4 work is recorded as "not run
+   (cost)"; tier 1 and 2 rows are pulled, verified and pushed first.
