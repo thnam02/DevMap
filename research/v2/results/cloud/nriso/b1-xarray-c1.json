@@ -38718,6 +38718,417 @@
    "wall_s": 7394.2,
    "at": "2026-12-21T08:41:03Z",
    "machine": "cloud"
+  },
+  "B1/xarray/0d81d7a2b450": {
+   "bench": "B1",
+   "project": "xarray",
+   "id": "0d81d7a2b450f26dfe10d8bb503d234f14143ec3",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "xarray/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 694.1,
+    "universe": 20935,
+    "S": {
+     "selected": 20072,
+     "files": 41,
+     "time_share": 0.9913,
+     "test_s": 440.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 20072,
+     "files": 41,
+     "time_share": 0.9913,
+     "test_s": 440.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 1353.1,
+    "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+    "universe": 20935,
+    "S": {
+     "selected": 20072,
+     "files": 41,
+     "time_share": 0.9913,
+     "test_s": 440.98,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_coordinate_transform.py",
+      "xarray/tests/test_dask.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_datatree.py",
+      "xarray/tests/test_datatree_mapping.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_duck_array_wrapping.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_range_index.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_strategies.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_typed_ops.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "F": {
+     "selected": 20072,
+     "files": 41,
+     "time_share": 0.9913,
+     "test_s": 440.98,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_coordinate_transform.py",
+      "xarray/tests/test_dask.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_datatree.py",
+      "xarray/tests/test_datatree_mapping.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_duck_array_wrapping.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_range_index.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_strategies.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_typed_ops.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1390.6,
+   "at": "2026-12-22T11:11:15Z",
+   "machine": "cloud"
+  },
+  "B1/xarray/e71bb1234a74": {
+   "bench": "B1",
+   "project": "xarray",
+   "id": "e71bb1234a74df4bfb056017103ef665eea1bab1",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "xarray/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 557.2,
+    "universe": 20936,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 1022.4,
+    "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+    "universe": 20936,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1045.0,
+   "at": "2026-12-22T11:28:40Z",
+   "machine": "cloud"
+  },
+  "B1/xarray/f77862414d7d": {
+   "bench": "B1",
+   "project": "xarray",
+   "id": "f77862414d7d078f2214d4a546d7fe778d621203",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "xarray/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 663.4,
+    "universe": 20936,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 1000.5,
+    "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+    "universe": 20936,
+    "S": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_range_index.py"
+     ]
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_range_index.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1029.3,
+   "at": "2026-12-22T11:45:50Z",
+   "machine": "cloud"
+  },
+  "B1/xarray/ad258338eaf9": {
+   "bench": "B1",
+   "project": "xarray",
+   "id": "ad258338eaf9f5066cd69c0e189295cb66e8de7c",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "xarray/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 614.3,
+    "universe": 21016,
+    "S": {
+     "selected": 2377,
+     "files": 4,
+     "time_share": 0.333,
+     "test_s": 122.74,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2377,
+     "files": 4,
+     "time_share": 0.333,
+     "test_s": 122.74,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 2276.7,
+    "did_not_run": null,
+    "universe": 21016,
+    "S": {
+     "selected": 2377,
+     "files": 4,
+     "time_share": 0.333,
+     "test_s": 122.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_tutorial.py"
+     ]
+    },
+    "F": {
+     "selected": 2377,
+     "files": 4,
+     "time_share": 0.333,
+     "test_s": 122.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_datatree.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_tutorial.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 2328.6,
+   "at": "2026-12-22T20:08:08Z",
+   "machine": "cloud"
+  },
+  "B1/xarray/29b9f5a6e9c1": {
+   "bench": "B1",
+   "project": "xarray",
+   "id": "29b9f5a6e9c11b9fcdca71fc91ddf74f774855f3",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "xarray/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 630.8,
+    "universe": 21346,
+    "S": {
+     "selected": 523,
+     "files": 1,
+     "time_share": 0.051,
+     "test_s": 19.63,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2264,
+     "files": 2,
+     "time_share": 0.0688,
+     "test_s": 26.5,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 1324.9,
+    "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+    "universe": 21346,
+    "S": {
+     "selected": 523,
+     "files": 1,
+     "time_share": 0.051,
+     "test_s": 19.63,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_plot.py"
+     ]
+    },
+    "F": {
+     "selected": 2264,
+     "files": 2,
+     "time_share": 0.0688,
+     "test_s": 26.5,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+     "selected_files": [
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_units.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1354.6,
+   "at": "2026-12-22T21:37:59Z",
+   "machine": "cloud"
   }
  }
 }

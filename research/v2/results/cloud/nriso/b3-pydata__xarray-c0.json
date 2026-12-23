@@ -236368,6 +236368,648 @@
    "wall_s_instance": 654.6,
    "at": "2026-12-21T08:53:29Z",
    "machine": "cloud"
+  },
+  "B3/pydata__xarray-4940::test/20250131_amazon-q-developer-agent-20241202-dev": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-4940",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "pydata__xarray-4940::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__0.12.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 271.9,
+    "universe": 9250,
+    "A": {
+     "selected": 2294,
+     "files": 6,
+     "time_share": 0.2854,
+     "test_s": 12.79,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 24.8,
+     "pct_time": 28.54,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 33.3
+    }
+   },
+   "isolated": {
+    "init_s": 265.7,
+    "did_not_run": null,
+    "universe": 9250,
+    "A": {
+     "selected": 2294,
+     "files": 6,
+     "time_share": 0.2854,
+     "test_s": 12.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 24.8,
+     "pct_time": 28.54,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 34.33
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 283.2,
+   "at": "2026-12-22T08:58:09Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-4940",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__0.12.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 271.9,
+    "universe": 9250,
+    "A": {
+     "selected": 2294,
+     "files": 6,
+     "time_share": 0.2854,
+     "test_s": 12.79,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 24.8,
+     "pct_time": 28.54,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 33.17
+    }
+   },
+   "isolated": {
+    "init_s": 265.7,
+    "did_not_run": null,
+    "universe": 9250,
+    "A": {
+     "selected": 2294,
+     "files": 6,
+     "time_share": 0.2854,
+     "test_s": 12.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 24.8,
+     "pct_time": 28.54,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 33.88
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 283.2,
+   "at": "2026-12-22T08:58:09Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-4940::test/20240620_sweagent_claude3.5sonnet": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-4940",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "pydata__xarray-4940::test/20240620_sweagent_claude3.5sonnet",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__0.12.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 271.9,
+    "universe": 9250,
+    "A": {
+     "selected": 9250,
+     "files": 45,
+     "time_share": 1.0,
+     "test_s": 44.83,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 104.75
+    }
+   },
+   "isolated": {
+    "init_s": 265.7,
+    "did_not_run": null,
+    "universe": 9250,
+    "A": {
+     "selected": 9250,
+     "files": 45,
+     "time_share": 1.0,
+     "test_s": 44.83,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_backends_common.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_backends_locks.py",
+      "xarray/tests/test_backends_lru_cache.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_cupy.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_dtypes.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_nputils.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_plugins.py",
+      "xarray/tests/test_print_versions.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_utils.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 105.13
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 283.2,
+   "at": "2026-12-22T08:58:09Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-7400",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__2022.09.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 346.2,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.1
+    }
+   },
+   "isolated": {
+    "init_s": 291.7,
+    "did_not_run": null,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.55
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 316.4,
+   "at": "2026-12-22T10:20:33Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-7400::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-7400",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pydata__xarray-7400::test/20240820_honeycomb",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__2022.09.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 346.2,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.01
+    }
+   },
+   "isolated": {
+    "init_s": 291.7,
+    "did_not_run": null,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.25
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 316.4,
+   "at": "2026-12-22T10:20:33Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-7400::test/20250131_amazon-q-developer-agent-20241202-dev": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-7400",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pydata__xarray-7400::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__2022.09.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 346.2,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.07
+    }
+   },
+   "isolated": {
+    "init_s": 291.7,
+    "did_not_run": null,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.15
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 316.4,
+   "at": "2026-12-22T10:20:33Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-7400::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-7400",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pydata__xarray-7400::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__2022.09.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 346.2,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.0
+    }
+   },
+   "isolated": {
+    "init_s": 291.7,
+    "did_not_run": null,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.15
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 316.4,
+   "at": "2026-12-22T10:20:33Z",
+   "machine": "cloud"
+  },
+  "B3/pydata__xarray-7400::test/20240620_sweagent_claude3.5sonnet": {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "instance": "pydata__xarray-7400",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "pydata__xarray-7400::test/20240620_sweagent_claude3.5sonnet",
+   "rows_file": "rows.w1.jsonl",
+   "env_copy": "swe/envcopies/pydata__xarray__2022.09.nriso",
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": 346.2,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.0
+    }
+   },
+   "isolated": {
+    "init_s": 291.7,
+    "did_not_run": null,
+    "universe": 11950,
+    "A": {
+     "selected": 5143,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 48.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 43.04,
+     "pct_time": 48.27,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 51.15
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 316.4,
+   "at": "2026-12-22T10:20:33Z",
+   "machine": "cloud"
   }
  }
 }
