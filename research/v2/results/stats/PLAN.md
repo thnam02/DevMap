@@ -1175,3 +1175,43 @@ v2.6.0's, the tag added only a recording step); every mismatch is reported.
 
 **Output.** results/CALLFAIL_ALWAYS_REPLAY.md and .json, from research/v2/callfail_replay.py (committed before the
 numbers).
+
+## 15. Exploratory: breaking cases whose failing tests are all non-Python items (user, 2026-12-24; recorded before any number)
+
+Exploratory, decided after the main results were seen (PAPER_CHECKS_1224 follow-ups: NameRTS's pygments misses are
+lexer golden files). Outside every Holm family; raw p only. No verdict follows from it unless the user gives one.
+Stored rows only; nothing is run; B1c is not read.
+
+**Non-Python item.** A failing test id whose file part (the id before the first `::`, or the whole id when it has
+none) does not end in `.py`: for example pygments' `tests/snippets/kusto/test_kusto.txt::` and `tests/examplefiles/...`
+items, made by a conftest's `pytest_collect_file`, or doctest items of `.rst`/`.txt` files. NameRTS and EkstaP cannot
+select such an item whatever the change: their test files are the `*.py` files named `test_*` or `unittest_*` under a
+`tests`/`testing` directory (NameRTS f1acdae `src/utils.py` 124-152 `is_test_file_pytest`, 154-160
+`collect_all_heuristic` over `rglob('*.py')`; `src/framework.py` 40 `all_test_paths`, and EkstaziP's selection is cut
+to it at 383), and the harness keeps the universe tests whose file the tool selected (b1.py 448-449 NameRTS, 474
+EkstaP). A `.py` test file outside that heuristic is *not* in this class (reported beside, as a count, if any).
+
+**NP case.** A breaking case (the paper's case set, rowset v2.6.0 as namerts_paired.py: B1 scenario S, held-out S,
+B1b R, B3 A counted) whose every confirmed failing test is a non-Python item. Defined from the failing tests alone,
+the same for every tool.
+
+**Table, per benchmark and tool** (ValueRTS v2.6.0 Track E rows, testmon, NameRTS final rows as NAMERTS_FINAL.md,
+EkstaP): breaking cases, NP cases; and on all breaking cases and on breaking cases without the NP cases: complete
+(no failing test missed) and no failing test selected (every failing test missed), visible rule main, original beside
+where the stored entry carries it. A tool with no counted entry on a case (did not run, error) is left out of that
+tool's counts, as stats_ab.value does.
+
+**Paired tests, recomputed on the reduced set.** The stored test, unchanged: stats_ab.a1 (complete cases, exact
+McNemar on the discordant pairs, `binomtest(min(b, c), b + c, 0.5)`), visible rule, as namerts_paired.py (NameRTS's
+final rows) and paper_checks.with_rowset("v2.6.0") (EkstaP) ran it: ValueRTS against NameRTS and ValueRTS against
+EkstaP on B1 (breaking pairs), B1b and B3, each on the full set (reproducing the stored figures, a check) and on the
+set without NP cases. Held-out has no stored A1; its counts are given only.
+
+**Also (user, same day), cause class in Part 2 (section 8).** stats_causes.py gets the class "failing test is not a
+Python test file, which the tool does not treat as a test", applied to NameRTS and EkstaP only, to a case where every
+missed failing test (visible rule) is a non-Python item as above. It is checked first, before the stored case-level
+counts (rule 1) and the per-test evidence (rule 2), and takes the whole case. testmon (a pytest plugin, which collects
+such items) and ValueRTS are not given it.
+
+**Output.** results/NONPYTHON_FAIRNESS.md and .json from research/v2/nonpy_fairness.py (committed before its numbers),
+with a section on NameRTS's 11 B3 cases with a session-level collection failure (PAPER_CHECKS_1224_FOLLOWUP item 3).
