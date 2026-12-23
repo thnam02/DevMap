@@ -2058,3 +2058,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (378 both selected, 109 differ by count, 1 with different misses; 30 only single-process), B1b 131 (107; 22; 0; 24
   only isolated), B3 173 (173; 35; 5; 0). B1b moves over 0.5 points (case set 143 -> 167): reported to the user.
 - Item 1: held-out isolation being wired (namerts_isolation.py heldout mode, nriso_cloud.sh, nr_fill.py); not started.
+
+## 2026-12-23T11:14Z: night-watch check
+- Cloud: one cj unit active (b1ct-sympy-r55-plain-a1); dask's plain runs all done, sympy's last one running. No
+  failed unit, no new memguard stop since 02:35Z. MemAvailable 122 GiB, disk 166 GB free, load 2. CPUs mostly idle:
+  nothing cleared to start (later rounds wait for the plain runs, by the user's order; held-out NameRTS isolation and
+  the B1 xarray rerun are still being wired and checked, not queued).
+- PC: idle, hold kept; C: 13 GB free; b1c_pull at 11:02Z pulled and committed 2 files; unpushed 0. Monitor for the
+  plain runs' end is armed. No timing block running.
+- Integrity: no tool rows for dask or sympy yet (their check comes after the plain-run compare).
