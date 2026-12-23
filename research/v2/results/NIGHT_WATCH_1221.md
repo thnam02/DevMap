@@ -2195,3 +2195,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   83-88 GiB: not memory stops, not counted) and requeued; done pairs are skipped on each restart.
 - dask/sympy rows: no new cloud row since the 4 superseded ones; the row watcher is running (/tmp/lcwatch.sh).
 - PC: idle, hold kept; C: 13 GB; b1c_pull 13:09Z 110 files committed; unpushed 0. Monitors armed.
+
+## 2026-12-23T13:21Z: dask 11-worker rows r2 r3 r6 r7 checked
+- All four flagged under the rule as written: ValueRTS absent 276 in each (the flaky-marked test_groupby set, missing
+  on every machine and worker count; DASK349.md), test_io.py present; r6 also 1 recording failure
+  (test_order.py::test_string_ordering_dependents, passes in the PC map of the same pair). testmon: nothing lost.
+- Not rerun and not final: under the rule as written every dask row flags on the 276, so a rerun cannot clear it;
+  held for the user's answer on the 349 diagnosis.
