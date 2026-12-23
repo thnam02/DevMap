@@ -2202,3 +2202,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (test_order.py::test_string_ordering_dependents, passes in the PC map of the same pair). testmon: nothing lost.
 - Not rerun and not final: under the rule as written every dask row flags on the 276, so a rerun cannot clear it;
   held for the user's answer on the 349 diagnosis.
+
+## 2026-12-23T13:44Z: night-watch check
+- Cloud: 16 cj units, none failed: dask r0 r1 r4 r5 rerunning (a3, 11 workers), sympy 4 (11 workers), pygments
+  "more" 8. Load 68 (55 / 46 over 5 / 15 min): a little over the user's ~64 aim, from 8 recordings with 11 workers
+  each at once; watched. MemAvailable 108 GiB, disk 148 GB.
+- Rows checked as they land: dask r2 r3 r6 r7 (11 workers; 276 kind A each, r6 one kind-C failure: superseded, its
+  artefacts kept in proviso-work/v2/kept/dask-r6-kindC-20261223, rerun once queued); sympy r0 r1 r4 r5 (31 workers):
+  clean, nothing lost for either tool; no recurring set in sympy so far.
+- pytest-impacted: datasette default exit 0 at 13:24Z; loguru default running. Held-out NameRTS chunks still stopped
+  by the B1C RULE for slots (memory 85-97 GiB free; not counted) and requeued.
+- PC: idle, hold kept; C: 13 GB; b1c_pull 13:30Z 57 files committed; unpushed 0. Fault and row monitors re-armed.
