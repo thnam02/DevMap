@@ -1,0 +1,2072 @@
+{
+ "rows_counted": 1216,
+ "function_body_only": 243,
+ "testmon_invalid": 0,
+ "not_more": 113,
+ "more": 130,
+ "pending": [],
+ "per_cause": {
+  "None": {
+   "rows": 10,
+   "pts": 0.0,
+   "secs": 0.0,
+   "secs_missing": 0
+  },
+  "fixture_or_session": {
+   "rows": 85,
+   "pts": 423.98000000000036,
+   "secs": 1002.3089489999998,
+   "secs_missing": 0
+  },
+  "other": {
+   "rows": 21,
+   "pts": 22.98999999999999,
+   "secs": 211.75154700000002,
+   "secs_missing": 0
+  },
+  "function_vs_line": {
+   "rows": 13,
+   "pts": 98.98,
+   "secs": 964.7897859999999,
+   "secs_missing": 0
+  },
+  "whole_file": {
+   "rows": 1,
+   "pts": 16.81,
+   "secs": 72.46428300000001,
+   "secs_missing": 0
+  }
+ },
+ "rows": [
+  {
+   "project": "sqlglot",
+   "id": "48beaa64b8d3348c31a8eab2e7daf90836d151b2",
+   "sc": "S",
+   "share_v26": 0.6438,
+   "share_testmon": 0.0,
+   "gap_pts": 64.38,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 51.79,
+   "gap_s": 33.3
+  },
+  {
+   "project": "sqlglot",
+   "id": "48beaa64b8d3348c31a8eab2e7daf90836d151b2",
+   "sc": "F",
+   "share_v26": 0.6438,
+   "share_testmon": 0.0,
+   "gap_pts": 64.38,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 51.79,
+   "gap_s": 33.3
+  },
+  {
+   "project": "pygments",
+   "id": "ce720cb816140beeb1414435cf197756aa1de1f1",
+   "sc": "S",
+   "share_v26": 0.6812,
+   "share_testmon": 0.4491,
+   "gap_pts": 23.21,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 14.1,
+   "gap_s": 3.3
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "0649a731b14f30f694640d184d55f1470f194a95",
+   "sc": "S",
+   "share_v26": 0.2313,
+   "share_testmon": 0.002,
+   "gap_pts": 22.93,
+   "extra_tests": 5145,
+   "cause_share": {
+    "function_vs_line": 0.2105,
+    "fixture_or_session": 0.0188
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1307.96,
+   "gap_s": 299.9
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "0649a731b14f30f694640d184d55f1470f194a95",
+   "sc": "F",
+   "share_v26": 0.2313,
+   "share_testmon": 0.0024,
+   "gap_pts": 22.89,
+   "extra_tests": 3895,
+   "cause_share": {
+    "function_vs_line": 0.2105,
+    "fixture_or_session": 0.0184
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1307.96,
+   "gap_s": 299.4
+  },
+  {
+   "project": "xarray",
+   "id": "3a75f6f9266dc3c5173f10b45243e511bed30ae9",
+   "sc": "S",
+   "share_v26": 0.9753,
+   "share_testmon": 0.7943,
+   "gap_pts": 18.1,
+   "extra_tests": 7979,
+   "cause_share": {
+    "whole_file": 0.1663,
+    "other": 0.0147
+   },
+   "row_cause": "whole_file",
+   "run_all_s": 423.45,
+   "gap_s": 76.6
+  },
+  {
+   "project": "loguru",
+   "id": "7b6f6e3741eea7b56273e072a008dc2564592496",
+   "sc": "S",
+   "share_v26": 0.3855,
+   "share_testmon": 0.2184,
+   "gap_pts": 16.71,
+   "extra_tests": 93,
+   "cause_share": {
+    "fixture_or_session": 0.1671
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 83.03,
+   "gap_s": 13.9
+  },
+  {
+   "project": "sqlglot",
+   "id": "51587ffdecfc8b2c08ee1da24b543312ded90d39",
+   "sc": "S",
+   "share_v26": 0.1636,
+   "share_testmon": 0.0065,
+   "gap_pts": 15.71,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 77.13,
+   "gap_s": 12.1
+  },
+  {
+   "project": "loguru",
+   "id": "ab33cc0101129721cd024b8a63c4059cbc8844d1",
+   "sc": "S",
+   "share_v26": 0.974,
+   "share_testmon": 0.8196,
+   "gap_pts": 15.44,
+   "extra_tests": 97,
+   "cause_share": {
+    "function_vs_line": 0.0107,
+    "fixture_or_session": 0.1437
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 79.4,
+   "gap_s": 12.3
+  },
+  {
+   "project": "loguru",
+   "id": "b2a5f7328b7f95dcddd623330d9a665c18ce5e7b",
+   "sc": "S",
+   "share_v26": 0.39,
+   "share_testmon": 0.2451,
+   "gap_pts": 14.49,
+   "extra_tests": 93,
+   "cause_share": {
+    "fixture_or_session": 0.1449
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 71.94,
+   "gap_s": 10.4
+  },
+  {
+   "project": "loguru",
+   "id": "620772ad0209f8b369620f668c1550cd37f845a7",
+   "sc": "S",
+   "share_v26": 0.9406,
+   "share_testmon": 0.8209,
+   "gap_pts": 11.97,
+   "extra_tests": 89,
+   "cause_share": {
+    "fixture_or_session": 0.1197
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 70.4,
+   "gap_s": 8.4
+  },
+  {
+   "project": "loguru",
+   "id": "46fd1b3c591184f1593afe0d822f256ce7d1bc74",
+   "sc": "S",
+   "share_v26": 0.1139,
+   "share_testmon": 0.0,
+   "gap_pts": 11.39,
+   "extra_tests": 89,
+   "cause_share": {
+    "fixture_or_session": 0.1139
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 73.33,
+   "gap_s": 8.4
+  },
+  {
+   "project": "pylint",
+   "id": "77481a6e36fa7fa6b8530e9a300af840867e4df4",
+   "sc": "S",
+   "share_v26": 0.5355,
+   "share_testmon": 0.4249,
+   "gap_pts": 11.06,
+   "extra_tests": 52,
+   "cause_share": {
+    "fixture_or_session": 0.1091,
+    "other": 0.0108,
+    "function_vs_line": 0.01
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.35,
+   "gap_s": 11.0
+  },
+  {
+   "project": "pylint",
+   "id": "0a1044b1d06c4acb89b56c82587a101c19440959",
+   "sc": "S",
+   "share_v26": 0.2552,
+   "share_testmon": 0.1494,
+   "gap_pts": 10.58,
+   "extra_tests": 48,
+   "cause_share": {
+    "fixture_or_session": 0.1171,
+    "function_vs_line": 0.0092
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 147.86,
+   "gap_s": 15.6
+  },
+  {
+   "project": "dask",
+   "id": "3801bedc7c71c83f37e836af71f740974c0434b3",
+   "sc": "S",
+   "share_v26": 0.0994,
+   "share_testmon": 0.0001,
+   "gap_pts": 9.93,
+   "extra_tests": 148,
+   "cause_share": {
+    "fixture_or_session": 0.0039,
+    "function_vs_line": 0.0218
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 850.71,
+   "gap_s": 84.5
+  },
+  {
+   "project": "dask",
+   "id": "267272a716046699c51f4f37dd78c9eb9553385c",
+   "sc": "S",
+   "share_v26": 0.2315,
+   "share_testmon": 0.1349,
+   "gap_pts": 9.66,
+   "extra_tests": 68,
+   "cause_share": {
+    "fixture_or_session": 0.0044,
+    "function_vs_line": 0.0026,
+    "other": 0.0001
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 802.84,
+   "gap_s": 77.6
+  },
+  {
+   "project": "pylint",
+   "id": "bf9056e2274181323814ff8c7fb5d1bf3c889891",
+   "sc": "S",
+   "share_v26": 0.0969,
+   "share_testmon": 0.0012,
+   "gap_pts": 9.57,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.0958
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.66,
+   "gap_s": 9.5
+  },
+  {
+   "project": "pylint",
+   "id": "bf9056e2274181323814ff8c7fb5d1bf3c889891",
+   "sc": "F",
+   "share_v26": 0.0969,
+   "share_testmon": 0.0012,
+   "gap_pts": 9.57,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.0958
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.66,
+   "gap_s": 9.5
+  },
+  {
+   "project": "pylint",
+   "id": "1812899d04b535e2099ea0f9b8814ff3b266d9a9",
+   "sc": "S",
+   "share_v26": 0.5529,
+   "share_testmon": 0.4583,
+   "gap_pts": 9.46,
+   "extra_tests": 49,
+   "cause_share": {
+    "fixture_or_session": 0.1038,
+    "function_vs_line": 0.0074
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 97.27,
+   "gap_s": 9.2
+  },
+  {
+   "project": "dask",
+   "id": "285c96f9f4a3cd1dad8a5a6da37177afaa5159f2",
+   "sc": "S",
+   "share_v26": 0.1676,
+   "share_testmon": 0.0743,
+   "gap_pts": 9.33,
+   "extra_tests": 18,
+   "cause_share": {
+    "fixture_or_session": 0.0036,
+    "function_vs_line": 0.0199,
+    "other": 0.0
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 832.15,
+   "gap_s": 77.6
+  },
+  {
+   "project": "dask",
+   "id": "285c96f9f4a3cd1dad8a5a6da37177afaa5159f2",
+   "sc": "F",
+   "share_v26": 0.1676,
+   "share_testmon": 0.0743,
+   "gap_pts": 9.33,
+   "extra_tests": 18,
+   "cause_share": {
+    "fixture_or_session": 0.0036,
+    "function_vs_line": 0.0199,
+    "other": 0.0
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 832.15,
+   "gap_s": 77.6
+  },
+  {
+   "project": "pylint",
+   "id": "52cad2e9189675112e05a96d7f6dadf80c12530c",
+   "sc": "S",
+   "share_v26": 0.3492,
+   "share_testmon": 0.2569,
+   "gap_pts": 9.23,
+   "extra_tests": 19,
+   "cause_share": {
+    "other": 0.0092,
+    "function_vs_line": 0.0061,
+    "fixture_or_session": 0.0769
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 100.77,
+   "gap_s": 9.3
+  },
+  {
+   "project": "pylint",
+   "id": "52cad2e9189675112e05a96d7f6dadf80c12530c",
+   "sc": "F",
+   "share_v26": 0.3492,
+   "share_testmon": 0.2569,
+   "gap_pts": 9.23,
+   "extra_tests": 19,
+   "cause_share": {
+    "other": 0.0092,
+    "function_vs_line": 0.0061,
+    "fixture_or_session": 0.0769
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 100.77,
+   "gap_s": 9.3
+  },
+  {
+   "project": "dask",
+   "id": "c8ef947bd38e2b739ad3eccdbcce42e08d8c3f4a",
+   "sc": "S",
+   "share_v26": 0.0923,
+   "share_testmon": 0.0014,
+   "gap_pts": 9.09,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0033
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 919.09,
+   "gap_s": 83.5
+  },
+  {
+   "project": "dask",
+   "id": "5008e1f3b109ef6cb388404138f75e5a5c9e3bdc",
+   "sc": "S",
+   "share_v26": 0.0934,
+   "share_testmon": 0.0035,
+   "gap_pts": 8.99,
+   "extra_tests": 23,
+   "cause_share": {
+    "whole_file": 0.0,
+    "fixture_or_session": 0.0032,
+    "function_vs_line": 0.0004
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 986.9,
+   "gap_s": 88.7
+  },
+  {
+   "project": "dask",
+   "id": "5008e1f3b109ef6cb388404138f75e5a5c9e3bdc",
+   "sc": "F",
+   "share_v26": 0.0934,
+   "share_testmon": 0.0035,
+   "gap_pts": 8.99,
+   "extra_tests": 23,
+   "cause_share": {
+    "whole_file": 0.0,
+    "fixture_or_session": 0.0032,
+    "function_vs_line": 0.0004
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 986.9,
+   "gap_s": 88.7
+  },
+  {
+   "project": "pylint",
+   "id": "ad14b5bf9f2eaaf9b69a0daef09d1d944e1b11cf",
+   "sc": "S",
+   "share_v26": 0.1377,
+   "share_testmon": 0.0479,
+   "gap_pts": 8.98,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.1058
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 104.4,
+   "gap_s": 9.4
+  },
+  {
+   "project": "dask",
+   "id": "f30bb4990206b8b61c8aa1c267099ae27be8be90",
+   "sc": "S",
+   "share_v26": 0.0891,
+   "share_testmon": 0.0,
+   "gap_pts": 8.91,
+   "extra_tests": 16,
+   "cause_share": {
+    "fixture_or_session": 0.0031,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 823.43,
+   "gap_s": 73.4
+  },
+  {
+   "project": "dask",
+   "id": "f30bb4990206b8b61c8aa1c267099ae27be8be90",
+   "sc": "F",
+   "share_v26": 0.0891,
+   "share_testmon": 0.0,
+   "gap_pts": 8.91,
+   "extra_tests": 16,
+   "cause_share": {
+    "fixture_or_session": 0.0031,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 823.43,
+   "gap_s": 73.4
+  },
+  {
+   "project": "pylint",
+   "id": "ed5963235706741560b095bd7e5a8865e3be1009",
+   "sc": "S",
+   "share_v26": 0.099,
+   "share_testmon": 0.0102,
+   "gap_pts": 8.88,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.0888
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 94.65,
+   "gap_s": 8.4
+  },
+  {
+   "project": "dask",
+   "id": "5aaeb8cbed2e151ac82976b836a047a964ed5364",
+   "sc": "S",
+   "share_v26": 0.0917,
+   "share_testmon": 0.0043,
+   "gap_pts": 8.74,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0041
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 739.68,
+   "gap_s": 64.6
+  },
+  {
+   "project": "pylint",
+   "id": "553fd50d7c9bb3f29521d590f376535d9cb3fd22",
+   "sc": "S",
+   "share_v26": 0.611,
+   "share_testmon": 0.524,
+   "gap_pts": 8.7,
+   "extra_tests": 49,
+   "cause_share": {
+    "fixture_or_session": 0.0972,
+    "function_vs_line": 0.01
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 133.88,
+   "gap_s": 11.6
+  },
+  {
+   "project": "pylint",
+   "id": "d363fca110725ac58a009a01a2c505b867bed1d3",
+   "sc": "S",
+   "share_v26": 0.63,
+   "share_testmon": 0.5438,
+   "gap_pts": 8.62,
+   "extra_tests": 27,
+   "cause_share": {
+    "function_vs_line": 0.0134,
+    "fixture_or_session": 0.0779
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.2,
+   "gap_s": 8.6
+  },
+  {
+   "project": "pylint",
+   "id": "d363fca110725ac58a009a01a2c505b867bed1d3",
+   "sc": "F",
+   "share_v26": 0.63,
+   "share_testmon": 0.5438,
+   "gap_pts": 8.62,
+   "extra_tests": 27,
+   "cause_share": {
+    "function_vs_line": 0.0134,
+    "fixture_or_session": 0.0779
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.2,
+   "gap_s": 8.6
+  },
+  {
+   "project": "pylint",
+   "id": "eb1658e7efa68cb5898703022ddff1977f0cd187",
+   "sc": "S",
+   "share_v26": 0.1451,
+   "share_testmon": 0.06,
+   "gap_pts": 8.51,
+   "extra_tests": 47,
+   "cause_share": {
+    "fixture_or_session": 0.0947,
+    "function_vs_line": 0.0045
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 107.36,
+   "gap_s": 9.1
+  },
+  {
+   "project": "pylint",
+   "id": "eb1658e7efa68cb5898703022ddff1977f0cd187",
+   "sc": "F",
+   "share_v26": 0.1451,
+   "share_testmon": 0.06,
+   "gap_pts": 8.51,
+   "extra_tests": 47,
+   "cause_share": {
+    "fixture_or_session": 0.0947,
+    "function_vs_line": 0.0045
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 107.36,
+   "gap_s": 9.1
+  },
+  {
+   "project": "dask",
+   "id": "d1bea3f3cafe805f5637dfa18525af7e7d675001",
+   "sc": "S",
+   "share_v26": 0.0848,
+   "share_testmon": 0.0,
+   "gap_pts": 8.48,
+   "extra_tests": 18,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0031
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 959.57,
+   "gap_s": 81.4
+  },
+  {
+   "project": "dask",
+   "id": "d1bea3f3cafe805f5637dfa18525af7e7d675001",
+   "sc": "F",
+   "share_v26": 0.0848,
+   "share_testmon": 0.0,
+   "gap_pts": 8.48,
+   "extra_tests": 18,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0031
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 959.57,
+   "gap_s": 81.4
+  },
+  {
+   "project": "pylint",
+   "id": "d396616db59977540ab32496e324c7aaca352ab2",
+   "sc": "S",
+   "share_v26": 0.2316,
+   "share_testmon": 0.1474,
+   "gap_pts": 8.42,
+   "extra_tests": 48,
+   "cause_share": {
+    "fixture_or_session": 0.0953,
+    "function_vs_line": 0.0061
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 105.6,
+   "gap_s": 8.9
+  },
+  {
+   "project": "pylint",
+   "id": "c23674554a7fac2fbb390cb6712a51bcc44451a6",
+   "sc": "S",
+   "share_v26": 0.1157,
+   "share_testmon": 0.0316,
+   "gap_pts": 8.41,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.1047
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 97.53,
+   "gap_s": 8.2
+  },
+  {
+   "project": "dask",
+   "id": "13d7c513b102d0d1795abe638ffb264eb6a9dd76",
+   "sc": "S",
+   "share_v26": 0.0844,
+   "share_testmon": 0.0007,
+   "gap_pts": 8.37,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0031
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 842.1,
+   "gap_s": 70.5
+  },
+  {
+   "project": "dask",
+   "id": "13d7c513b102d0d1795abe638ffb264eb6a9dd76",
+   "sc": "F",
+   "share_v26": 0.0844,
+   "share_testmon": 0.0007,
+   "gap_pts": 8.37,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0031
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 842.1,
+   "gap_s": 70.5
+  },
+  {
+   "project": "pylint",
+   "id": "e6cbd41e932268e2a15e726b28a7ebd8ce82b0f5",
+   "sc": "S",
+   "share_v26": 0.444,
+   "share_testmon": 0.3621,
+   "gap_pts": 8.19,
+   "extra_tests": 57,
+   "cause_share": {
+    "fixture_or_session": 0.0928,
+    "function_vs_line": 0.0139
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 99.36,
+   "gap_s": 8.1
+  },
+  {
+   "project": "dask",
+   "id": "20d7d4d45e1554441269b722714004f8fe2cc46e",
+   "sc": "S",
+   "share_v26": 0.0856,
+   "share_testmon": 0.0039,
+   "gap_pts": 8.17,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0033
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 878.84,
+   "gap_s": 71.8
+  },
+  {
+   "project": "dask",
+   "id": "46dcabb0eeae3d3b3e7f007d8a7a6f5d2e2209f3",
+   "sc": "S",
+   "share_v26": 0.1183,
+   "share_testmon": 0.0366,
+   "gap_pts": 8.17,
+   "extra_tests": 16,
+   "cause_share": {
+    "fixture_or_session": 0.0039,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 783.3,
+   "gap_s": 64.0
+  },
+  {
+   "project": "dask",
+   "id": "001f4d0aa614f8f91f250f6df3def4779b083b1c",
+   "sc": "S",
+   "share_v26": 0.083,
+   "share_testmon": 0.0022,
+   "gap_pts": 8.08,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0042
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 825.74,
+   "gap_s": 66.7
+  },
+  {
+   "project": "dask",
+   "id": "7df5674fe31f976fa274c0267b9d9136f128c862",
+   "sc": "S",
+   "share_v26": 0.0809,
+   "share_testmon": 0.0004,
+   "gap_pts": 8.05,
+   "extra_tests": 16,
+   "cause_share": {
+    "fixture_or_session": 0.003,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 931.31,
+   "gap_s": 75.0
+  },
+  {
+   "project": "pylint",
+   "id": "a0c180dbb02be891000bf25a475d71432c45ef76",
+   "sc": "S",
+   "share_v26": 0.2897,
+   "share_testmon": 0.2094,
+   "gap_pts": 8.03,
+   "extra_tests": 47,
+   "cause_share": {
+    "fixture_or_session": 0.0974,
+    "function_vs_line": 0.0022
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 93.03,
+   "gap_s": 7.5
+  },
+  {
+   "project": "dask",
+   "id": "c2a73036ca687dc8e19104f3c83e9777e5405cad",
+   "sc": "S",
+   "share_v26": 0.0854,
+   "share_testmon": 0.0063,
+   "gap_pts": 7.91,
+   "extra_tests": 18,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0035
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 952.25,
+   "gap_s": 75.3
+  },
+  {
+   "project": "pylint",
+   "id": "31cf98e81f249e76893d62d7de21473bbc92e5a6",
+   "sc": "S",
+   "share_v26": 0.5329,
+   "share_testmon": 0.4543,
+   "gap_pts": 7.86,
+   "extra_tests": 26,
+   "cause_share": {
+    "function_vs_line": 0.0109,
+    "fixture_or_session": 0.0724
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 101.1,
+   "gap_s": 7.9
+  },
+  {
+   "project": "pylint",
+   "id": "eb0cf8af6fbbda76cdc311a34f10267045fc0f8a",
+   "sc": "S",
+   "share_v26": 0.1306,
+   "share_testmon": 0.0536,
+   "gap_pts": 7.7,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.095
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 96.89,
+   "gap_s": 7.5
+  },
+  {
+   "project": "pylint",
+   "id": "eb0cf8af6fbbda76cdc311a34f10267045fc0f8a",
+   "sc": "F",
+   "share_v26": 0.1306,
+   "share_testmon": 0.0536,
+   "gap_pts": 7.7,
+   "extra_tests": 46,
+   "cause_share": {
+    "fixture_or_session": 0.095
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 96.89,
+   "gap_s": 7.5
+  },
+  {
+   "project": "dask",
+   "id": "035e05a330e76b708f30069f3ad327807332b513",
+   "sc": "S",
+   "share_v26": 0.0765,
+   "share_testmon": 0.0,
+   "gap_pts": 7.65,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.0043
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 845.04,
+   "gap_s": 64.6
+  },
+  {
+   "project": "dask",
+   "id": "fe4abb9bac7ea53cb3a1d6cfe96f14a6f165d9e4",
+   "sc": "S",
+   "share_v26": 0.0964,
+   "share_testmon": 0.0207,
+   "gap_pts": 7.57,
+   "extra_tests": 21,
+   "cause_share": {
+    "fixture_or_session": 0.0042,
+    "function_vs_line": 0.0001
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 770.54,
+   "gap_s": 58.3
+  },
+  {
+   "project": "dask",
+   "id": "fe4abb9bac7ea53cb3a1d6cfe96f14a6f165d9e4",
+   "sc": "F",
+   "share_v26": 0.0964,
+   "share_testmon": 0.0207,
+   "gap_pts": 7.57,
+   "extra_tests": 21,
+   "cause_share": {
+    "fixture_or_session": 0.0042,
+    "function_vs_line": 0.0001
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 770.54,
+   "gap_s": 58.3
+  },
+  {
+   "project": "pylint",
+   "id": "78666e488de130712c1084acaec6da39192a4edf",
+   "sc": "S",
+   "share_v26": 0.5644,
+   "share_testmon": 0.4891,
+   "gap_pts": 7.53,
+   "extra_tests": 49,
+   "cause_share": {
+    "fixture_or_session": 0.0839,
+    "function_vs_line": 0.0075
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 87.12,
+   "gap_s": 6.6
+  },
+  {
+   "project": "dask",
+   "id": "f6bd58581379282a7bc1195bed4ada10924f8415",
+   "sc": "S",
+   "share_v26": 0.1155,
+   "share_testmon": 0.0402,
+   "gap_pts": 7.53,
+   "extra_tests": 22,
+   "cause_share": {
+    "fixture_or_session": 0.0038,
+    "function_vs_line": 0.0003
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 776.38,
+   "gap_s": 58.5
+  },
+  {
+   "project": "dask",
+   "id": "9606e880611017c0c73b4dfabf8421fbf39a7ece",
+   "sc": "S",
+   "share_v26": 0.0965,
+   "share_testmon": 0.0218,
+   "gap_pts": 7.47,
+   "extra_tests": 16,
+   "cause_share": {
+    "fixture_or_session": 0.0031,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 931.01,
+   "gap_s": 69.5
+  },
+  {
+   "project": "dask",
+   "id": "bd14af0a9757d786685fbe57cc3f416b459b5542",
+   "sc": "S",
+   "share_v26": 0.3562,
+   "share_testmon": 0.2824,
+   "gap_pts": 7.38,
+   "extra_tests": 15,
+   "cause_share": {
+    "fixture_or_session": 0.004
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 692.89,
+   "gap_s": 51.1
+  },
+  {
+   "project": "dask",
+   "id": "233d8d6e57ef5c67535df3554300fdbff0374f8a",
+   "sc": "S",
+   "share_v26": 0.0715,
+   "share_testmon": 0.0007,
+   "gap_pts": 7.08,
+   "extra_tests": 18,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0042
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 729.89,
+   "gap_s": 51.7
+  },
+  {
+   "project": "loguru",
+   "id": "2f7007afcba2f1093ffb0f87045e95be76689d66",
+   "sc": "S",
+   "share_v26": 0.3625,
+   "share_testmon": 0.2924,
+   "gap_pts": 7.01,
+   "extra_tests": 95,
+   "cause_share": {
+    "other": 0.0015,
+    "fixture_or_session": 0.1345
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 75.92,
+   "gap_s": 5.3
+  },
+  {
+   "project": "loguru",
+   "id": "2f7007afcba2f1093ffb0f87045e95be76689d66",
+   "sc": "F",
+   "share_v26": 0.3625,
+   "share_testmon": 0.2924,
+   "gap_pts": 7.01,
+   "extra_tests": 95,
+   "cause_share": {
+    "other": 0.0015,
+    "fixture_or_session": 0.1345
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 75.92,
+   "gap_s": 5.3
+  },
+  {
+   "project": "sympy",
+   "id": "d10bf4a174b2dfbd701e6ef880dfa3ddcc25afcb",
+   "sc": "S",
+   "share_v26": 0.369,
+   "share_testmon": 0.3091,
+   "gap_pts": 5.99,
+   "extra_tests": 140,
+   "cause_share": {
+    "function_vs_line": 0.0521,
+    "other": 0.0073,
+    "whole_file": 0.0,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 897.78,
+   "gap_s": 53.8
+  },
+  {
+   "project": "sympy",
+   "id": "5604379da4a3f8ffadcd0542f1232d432dfbce94",
+   "sc": "S",
+   "share_v26": 0.3729,
+   "share_testmon": 0.3139,
+   "gap_pts": 5.9,
+   "extra_tests": 141,
+   "cause_share": {
+    "function_vs_line": 0.0518,
+    "other": 0.0063,
+    "whole_file": 0.0,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1028.52,
+   "gap_s": 60.7
+  },
+  {
+   "project": "sympy",
+   "id": "5604379da4a3f8ffadcd0542f1232d432dfbce94",
+   "sc": "F",
+   "share_v26": 0.3729,
+   "share_testmon": 0.3139,
+   "gap_pts": 5.9,
+   "extra_tests": 141,
+   "cause_share": {
+    "function_vs_line": 0.0518,
+    "other": 0.0063,
+    "whole_file": 0.0,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1028.52,
+   "gap_s": 60.7
+  },
+  {
+   "project": "loguru",
+   "id": "bc2ec9abe9285ba016b904b6dd82ccb8ce0fb2c1",
+   "sc": "S",
+   "share_v26": 0.3858,
+   "share_testmon": 0.3278,
+   "gap_pts": 5.8,
+   "extra_tests": 95,
+   "cause_share": {
+    "fixture_or_session": 0.1283
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 71.25,
+   "gap_s": 4.1
+  },
+  {
+   "project": "loguru",
+   "id": "08e7ccc8c77b2c537b2999268b646b4616b19f6e",
+   "sc": "S",
+   "share_v26": 0.1183,
+   "share_testmon": 0.0725,
+   "gap_pts": 4.58,
+   "extra_tests": 92,
+   "cause_share": {
+    "other": 0.0015,
+    "fixture_or_session": 0.1156
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 77.24,
+   "gap_s": 3.5
+  },
+  {
+   "project": "loguru",
+   "id": "08e7ccc8c77b2c537b2999268b646b4616b19f6e",
+   "sc": "F",
+   "share_v26": 0.1183,
+   "share_testmon": 0.0725,
+   "gap_pts": 4.58,
+   "extra_tests": 92,
+   "cause_share": {
+    "other": 0.0015,
+    "fixture_or_session": 0.1156
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 77.24,
+   "gap_s": 3.5
+  },
+  {
+   "project": "loguru",
+   "id": "3ace6db5a8d7a534469000a9c605010b42fb3c5f",
+   "sc": "S",
+   "share_v26": 0.1351,
+   "share_testmon": 0.0931,
+   "gap_pts": 4.2,
+   "extra_tests": 97,
+   "cause_share": {
+    "fixture_or_session": 0.117,
+    "function_vs_line": 0.0064
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 76.45,
+   "gap_s": 3.2
+  },
+  {
+   "project": "loguru",
+   "id": "3ace6db5a8d7a534469000a9c605010b42fb3c5f",
+   "sc": "F",
+   "share_v26": 0.1351,
+   "share_testmon": 0.0931,
+   "gap_pts": 4.2,
+   "extra_tests": 97,
+   "cause_share": {
+    "fixture_or_session": 0.117,
+    "function_vs_line": 0.0064
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 76.45,
+   "gap_s": 3.2
+  },
+  {
+   "project": "sympy",
+   "id": "d8c57107dfde59840716efc0b50f636a57ad91e9",
+   "sc": "S",
+   "share_v26": 0.5843,
+   "share_testmon": 0.5569,
+   "gap_pts": 2.74,
+   "extra_tests": 581,
+   "cause_share": {
+    "function_vs_line": 0.0779,
+    "other": 0.0065,
+    "whole_file": 0.0009,
+    "fixture_or_session": 0.0014
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1245.89,
+   "gap_s": 34.1
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "6721d16d5ff2b35630b81b75e2d1ac4a35137cff",
+   "sc": "S",
+   "share_v26": 0.3008,
+   "share_testmon": 0.2757,
+   "gap_pts": 2.51,
+   "extra_tests": 1357,
+   "cause_share": {
+    "fixture_or_session": 0.0251
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 976.02,
+   "gap_s": 24.5
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "d1e074bd960d2a048f3a668f3c0ddb640f95cc79",
+   "sc": "S",
+   "share_v26": 0.0289,
+   "share_testmon": 0.0066,
+   "gap_pts": 2.23,
+   "extra_tests": 107,
+   "cause_share": {
+    "fixture_or_session": 0.0223
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 927.59,
+   "gap_s": 20.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "d1e074bd960d2a048f3a668f3c0ddb640f95cc79",
+   "sc": "F",
+   "share_v26": 0.0293,
+   "share_testmon": 0.007,
+   "gap_pts": 2.23,
+   "extra_tests": 107,
+   "cause_share": {
+    "fixture_or_session": 0.0223
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 927.59,
+   "gap_s": 20.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "fe060eb8c4d4a40cd2e4150de18bed15d87cf806",
+   "sc": "F",
+   "share_v26": 0.0226,
+   "share_testmon": 0.0008,
+   "gap_pts": 2.18,
+   "extra_tests": 1653,
+   "cause_share": {
+    "fixture_or_session": 0.0217
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1038.86,
+   "gap_s": 22.6
+  },
+  {
+   "project": "sympy",
+   "id": "fe5acc309a24b24d39e4687b9bb3746f401d69a5",
+   "sc": "S",
+   "share_v26": 0.5755,
+   "share_testmon": 0.5537,
+   "gap_pts": 2.18,
+   "extra_tests": 580,
+   "cause_share": {
+    "function_vs_line": 0.0766,
+    "other": 0.0077,
+    "whole_file": 0.0009,
+    "fixture_or_session": 0.0019
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 1025.83,
+   "gap_s": 22.4
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "fe060eb8c4d4a40cd2e4150de18bed15d87cf806",
+   "sc": "S",
+   "share_v26": 0.0223,
+   "share_testmon": 0.0006,
+   "gap_pts": 2.17,
+   "extra_tests": 1653,
+   "cause_share": {
+    "fixture_or_session": 0.0217
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1038.86,
+   "gap_s": 22.5
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "092caa5d1b80812e791c812da72d4b3f8c2dea94",
+   "sc": "S",
+   "share_v26": 0.0206,
+   "share_testmon": 0.0,
+   "gap_pts": 2.06,
+   "extra_tests": 40,
+   "cause_share": {
+    "fixture_or_session": 0.0205
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 943.45,
+   "gap_s": 19.4
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "092caa5d1b80812e791c812da72d4b3f8c2dea94",
+   "sc": "F",
+   "share_v26": 0.0206,
+   "share_testmon": 0.0,
+   "gap_pts": 2.06,
+   "extra_tests": 40,
+   "cause_share": {
+    "fixture_or_session": 0.0205
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 943.45,
+   "gap_s": 19.4
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "744da52d0432c0877e3dbd3cc96278c1230114d9",
+   "sc": "S",
+   "share_v26": 0.0202,
+   "share_testmon": 0.0,
+   "gap_pts": 2.02,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0202
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 938.33,
+   "gap_s": 19.0
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "744da52d0432c0877e3dbd3cc96278c1230114d9",
+   "sc": "F",
+   "share_v26": 0.0202,
+   "share_testmon": 0.0,
+   "gap_pts": 2.02,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0202
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 938.33,
+   "gap_s": 19.0
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "8301becbe64bb7dd87671c2c5285df9f0e22547f",
+   "sc": "S",
+   "share_v26": 0.0533,
+   "share_testmon": 0.0332,
+   "gap_pts": 2.01,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0201
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 904.4,
+   "gap_s": 18.2
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "8301becbe64bb7dd87671c2c5285df9f0e22547f",
+   "sc": "F",
+   "share_v26": 0.0533,
+   "share_testmon": 0.0332,
+   "gap_pts": 2.01,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0201
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 904.4,
+   "gap_s": 18.2
+  },
+  {
+   "project": "sphinx",
+   "id": "f578eedb106f696796d47ac2f1d14de269b97e08",
+   "sc": "S",
+   "share_v26": 0.2226,
+   "share_testmon": 0.2028,
+   "gap_pts": 1.98,
+   "extra_tests": 7,
+   "cause_share": {
+    "function_vs_line": 0.0227
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 63.56,
+   "gap_s": 1.3
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b",
+   "sc": "F",
+   "share_v26": 0.0229,
+   "share_testmon": 0.0053,
+   "gap_pts": 1.76,
+   "extra_tests": 31,
+   "cause_share": {
+    "fixture_or_session": 0.0198
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 898.86,
+   "gap_s": 15.8
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b",
+   "sc": "S",
+   "share_v26": 0.0198,
+   "share_testmon": 0.0023,
+   "gap_pts": 1.75,
+   "extra_tests": 31,
+   "cause_share": {
+    "fixture_or_session": 0.0198
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 898.86,
+   "gap_s": 15.7
+  },
+  {
+   "project": "xarray",
+   "id": "c43a3749b3ae0136d759c550ccc56428660bbc7a",
+   "sc": "S",
+   "share_v26": 0.3616,
+   "share_testmon": 0.3445,
+   "gap_pts": 1.71,
+   "extra_tests": 2,
+   "cause_share": {
+    "function_vs_line": 0.0171
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 529.93,
+   "gap_s": 9.1
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "b4e04dc28f8e3ee2ef8559cdc6451204fde73720",
+   "sc": "S",
+   "share_v26": 0.0163,
+   "share_testmon": 0.0,
+   "gap_pts": 1.63,
+   "extra_tests": 39,
+   "cause_share": {
+    "fixture_or_session": 0.0162
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1267.63,
+   "gap_s": 20.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "b4e04dc28f8e3ee2ef8559cdc6451204fde73720",
+   "sc": "F",
+   "share_v26": 0.0163,
+   "share_testmon": 0.0,
+   "gap_pts": 1.63,
+   "extra_tests": 39,
+   "cause_share": {
+    "fixture_or_session": 0.0162
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1267.63,
+   "gap_s": 20.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "0950f18cd301b1d36687ee0339757f0fb32eb0c9",
+   "sc": "S",
+   "share_v26": 0.0181,
+   "share_testmon": 0.0022,
+   "gap_pts": 1.59,
+   "extra_tests": 785,
+   "cause_share": {
+    "fixture_or_session": 0.0158
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1509.38,
+   "gap_s": 24.0
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "0950f18cd301b1d36687ee0339757f0fb32eb0c9",
+   "sc": "F",
+   "share_v26": 0.0181,
+   "share_testmon": 0.0022,
+   "gap_pts": 1.59,
+   "extra_tests": 785,
+   "cause_share": {
+    "fixture_or_session": 0.0158
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1509.38,
+   "gap_s": 24.0
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "890d62f4337fe4af1afc36358fb536cf754fc231",
+   "sc": "S",
+   "share_v26": 0.0167,
+   "share_testmon": 0.0011,
+   "gap_pts": 1.56,
+   "extra_tests": 129,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0155
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1396.21,
+   "gap_s": 21.8
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "890d62f4337fe4af1afc36358fb536cf754fc231",
+   "sc": "F",
+   "share_v26": 0.0167,
+   "share_testmon": 0.0011,
+   "gap_pts": 1.56,
+   "extra_tests": 129,
+   "cause_share": {
+    "other": 0.0001,
+    "fixture_or_session": 0.0155
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1396.21,
+   "gap_s": 21.8
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "35d6f4a44537daf8053f6466c24f15c82c4fce72",
+   "sc": "S",
+   "share_v26": 0.0158,
+   "share_testmon": 0.0002,
+   "gap_pts": 1.56,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0156,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1262.01,
+   "gap_s": 19.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "35d6f4a44537daf8053f6466c24f15c82c4fce72",
+   "sc": "F",
+   "share_v26": 0.0158,
+   "share_testmon": 0.0002,
+   "gap_pts": 1.56,
+   "extra_tests": 38,
+   "cause_share": {
+    "fixture_or_session": 0.0156,
+    "other": 0.0
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1262.01,
+   "gap_s": 19.7
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "bc8982869d887a47a535ba45d80eb9a6f4595530",
+   "sc": "S",
+   "share_v26": 0.0149,
+   "share_testmon": 0.0013,
+   "gap_pts": 1.36,
+   "extra_tests": 30,
+   "cause_share": {
+    "fixture_or_session": 0.0149
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1204.21,
+   "gap_s": 16.4
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "bc8982869d887a47a535ba45d80eb9a6f4595530",
+   "sc": "F",
+   "share_v26": 0.0149,
+   "share_testmon": 0.0013,
+   "gap_pts": 1.36,
+   "extra_tests": 30,
+   "cause_share": {
+    "fixture_or_session": 0.0149
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1204.21,
+   "gap_s": 16.4
+  },
+  {
+   "project": "sympy",
+   "id": "d9f3ccf17f38d396434546811f829010ddbf0dcc",
+   "sc": "S",
+   "share_v26": 0.0195,
+   "share_testmon": 0.0089,
+   "gap_pts": 1.06,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0091,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "other",
+   "run_all_s": 1607.84,
+   "gap_s": 17.0
+  },
+  {
+   "project": "sympy",
+   "id": "a1dd0d7dcdd896d7068683f35f01e9584817ffc4",
+   "sc": "S",
+   "share_v26": 0.0176,
+   "share_testmon": 0.0071,
+   "gap_pts": 1.05,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0083,
+    "fixture_or_session": 0.0022
+   },
+   "row_cause": "other",
+   "run_all_s": 1058.97,
+   "gap_s": 11.1
+  },
+  {
+   "project": "sympy",
+   "id": "6ad5ad51ba075bea167d46854ad8a0ed7679e441",
+   "sc": "S",
+   "share_v26": 0.0119,
+   "share_testmon": 0.0019,
+   "gap_pts": 1.0,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.008,
+    "fixture_or_session": 0.002
+   },
+   "row_cause": "other",
+   "run_all_s": 1127.6,
+   "gap_s": 11.3
+  },
+  {
+   "project": "sympy",
+   "id": "1bc499bbceab1b3f58ad4ab64454d3bf01441258",
+   "sc": "S",
+   "share_v26": 0.65,
+   "share_testmon": 0.6403,
+   "gap_pts": 0.97,
+   "extra_tests": 57,
+   "cause_share": {
+    "function_vs_line": 0.0029,
+    "other": 0.0068,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "other",
+   "run_all_s": 1063.77,
+   "gap_s": 10.3
+  },
+  {
+   "project": "sympy",
+   "id": "0fce2fcd7b95bde1a84f2390f7620e59c12cfd9b",
+   "sc": "S",
+   "share_v26": 0.1331,
+   "share_testmon": 0.1236,
+   "gap_pts": 0.95,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0078,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "other",
+   "run_all_s": 1254.55,
+   "gap_s": 11.9
+  },
+  {
+   "project": "sympy",
+   "id": "0fce2fcd7b95bde1a84f2390f7620e59c12cfd9b",
+   "sc": "F",
+   "share_v26": 0.1331,
+   "share_testmon": 0.1236,
+   "gap_pts": 0.95,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0078,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "other",
+   "run_all_s": 1254.55,
+   "gap_s": 11.9
+  },
+  {
+   "project": "xarray",
+   "id": "0d81d7a2b450f26dfe10d8bb503d234f14143ec3",
+   "sc": "S",
+   "share_v26": 0.3854,
+   "share_testmon": 0.3762,
+   "gap_pts": 0.92,
+   "extra_tests": 131,
+   "cause_share": {
+    "fixture_or_session": 0.0086,
+    "function_vs_line": 0.0002,
+    "other": 0.0013
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 444.87,
+   "gap_s": 4.1
+  },
+  {
+   "project": "sympy",
+   "id": "6b00a6475243e522681eafe7076a5e66b95d4404",
+   "sc": "S",
+   "share_v26": 0.1445,
+   "share_testmon": 0.1354,
+   "gap_pts": 0.91,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0075,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1041.21,
+   "gap_s": 9.5
+  },
+  {
+   "project": "sympy",
+   "id": "6b00a6475243e522681eafe7076a5e66b95d4404",
+   "sc": "F",
+   "share_v26": 0.1445,
+   "share_testmon": 0.1354,
+   "gap_pts": 0.91,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0075,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1041.21,
+   "gap_s": 9.5
+  },
+  {
+   "project": "sympy",
+   "id": "776d5121f4f6f748cde58a61ee33ddfaf054c9c0",
+   "sc": "S",
+   "share_v26": 0.009,
+   "share_testmon": 0.0003,
+   "gap_pts": 0.87,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0068,
+    "fixture_or_session": 0.0019
+   },
+   "row_cause": "other",
+   "run_all_s": 1106.76,
+   "gap_s": 9.6
+  },
+  {
+   "project": "sympy",
+   "id": "97581bd18d827db80b31e793034f98282d597f71",
+   "sc": "S",
+   "share_v26": 0.0109,
+   "share_testmon": 0.0025,
+   "gap_pts": 0.84,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0066,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "other",
+   "run_all_s": 1040.11,
+   "gap_s": 8.7
+  },
+  {
+   "project": "sympy",
+   "id": "97581bd18d827db80b31e793034f98282d597f71",
+   "sc": "F",
+   "share_v26": 0.0109,
+   "share_testmon": 0.0025,
+   "gap_pts": 0.84,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0066,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "other",
+   "run_all_s": 1040.11,
+   "gap_s": 8.7
+  },
+  {
+   "project": "sympy",
+   "id": "4bbd566c7646fcc5fa599194bfccd47337778109",
+   "sc": "S",
+   "share_v26": 0.0246,
+   "share_testmon": 0.0164,
+   "gap_pts": 0.82,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0066,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1079.8,
+   "gap_s": 8.9
+  },
+  {
+   "project": "sympy",
+   "id": "4bbd566c7646fcc5fa599194bfccd47337778109",
+   "sc": "F",
+   "share_v26": 0.0246,
+   "share_testmon": 0.0164,
+   "gap_pts": 0.82,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0066,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1079.8,
+   "gap_s": 8.9
+  },
+  {
+   "project": "sympy",
+   "id": "e44d917e362102668983707aef3183ebe8c6c780",
+   "sc": "S",
+   "share_v26": 0.0109,
+   "share_testmon": 0.0029,
+   "gap_pts": 0.8,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0064,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1064.79,
+   "gap_s": 8.5
+  },
+  {
+   "project": "sympy",
+   "id": "e44d917e362102668983707aef3183ebe8c6c780",
+   "sc": "F",
+   "share_v26": 0.0109,
+   "share_testmon": 0.0029,
+   "gap_pts": 0.8,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0064,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1064.79,
+   "gap_s": 8.5
+  },
+  {
+   "project": "sympy",
+   "id": "742fd88e8c0b26faecdc50799454c95f5e7b3ba7",
+   "sc": "S",
+   "share_v26": 0.015,
+   "share_testmon": 0.0073,
+   "gap_pts": 0.77,
+   "extra_tests": 51,
+   "cause_share": {
+    "function_vs_line": 0.0001,
+    "other": 0.0061,
+    "fixture_or_session": 0.0014
+   },
+   "row_cause": "other",
+   "run_all_s": 1225.6,
+   "gap_s": 9.4
+  },
+  {
+   "project": "sympy",
+   "id": "742fd88e8c0b26faecdc50799454c95f5e7b3ba7",
+   "sc": "F",
+   "share_v26": 0.015,
+   "share_testmon": 0.0073,
+   "gap_pts": 0.77,
+   "extra_tests": 51,
+   "cause_share": {
+    "function_vs_line": 0.0001,
+    "other": 0.0061,
+    "fixture_or_session": 0.0014
+   },
+   "row_cause": "other",
+   "run_all_s": 1225.6,
+   "gap_s": 9.4
+  },
+  {
+   "project": "sympy",
+   "id": "8fcd3ac17435863ffe007ee62e7e8aca997e082b",
+   "sc": "S",
+   "share_v26": 0.0076,
+   "share_testmon": 0.0002,
+   "gap_pts": 0.74,
+   "extra_tests": 4,
+   "cause_share": {
+    "function_vs_line": 0.0002,
+    "other": 0.0057,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "other",
+   "run_all_s": 1270.36,
+   "gap_s": 9.4
+  },
+  {
+   "project": "sympy",
+   "id": "8fcd3ac17435863ffe007ee62e7e8aca997e082b",
+   "sc": "F",
+   "share_v26": 0.0076,
+   "share_testmon": 0.0002,
+   "gap_pts": 0.74,
+   "extra_tests": 4,
+   "cause_share": {
+    "function_vs_line": 0.0002,
+    "other": 0.0057,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "other",
+   "run_all_s": 1270.36,
+   "gap_s": 9.4
+  },
+  {
+   "project": "sqlglot",
+   "id": "cb5d8da1bac8eafb2b64618ff205dddbe53664f7",
+   "sc": "S",
+   "share_v26": 0.0079,
+   "share_testmon": 0.0006,
+   "gap_pts": 0.73,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 33.09,
+   "gap_s": 0.2
+  },
+  {
+   "project": "sympy",
+   "id": "cf7fec37fe8058fc9b2ab3d618ecee3bd834adf3",
+   "sc": "S",
+   "share_v26": 0.01,
+   "share_testmon": 0.0028,
+   "gap_pts": 0.72,
+   "extra_tests": 4,
+   "cause_share": {
+    "other": 0.0057,
+    "fixture_or_session": 0.0015
+   },
+   "row_cause": "other",
+   "run_all_s": 949.14,
+   "gap_s": 6.8
+  },
+  {
+   "project": "sympy",
+   "id": "f340d66ac76531c8d9e89c67cee6938d1d83f46c",
+   "sc": "S",
+   "share_v26": 0.1729,
+   "share_testmon": 0.1659,
+   "gap_pts": 0.7,
+   "extra_tests": 5,
+   "cause_share": {
+    "other": 0.0058,
+    "function_vs_line": 0.0003,
+    "fixture_or_session": 0.0016
+   },
+   "row_cause": "other",
+   "run_all_s": 1118.09,
+   "gap_s": 7.8
+  },
+  {
+   "project": "sqlglot",
+   "id": "b7e515399a589e720b2bd081e5bb395f408feff8",
+   "sc": "S",
+   "share_v26": 0.0061,
+   "share_testmon": 0.0,
+   "gap_pts": 0.61,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 39.25,
+   "gap_s": 0.2
+  },
+  {
+   "project": "sqlglot",
+   "id": "50d7ce4a9808aed6beb4127c4f60d309219c664d",
+   "sc": "S",
+   "share_v26": 0.0183,
+   "share_testmon": 0.0124,
+   "gap_pts": 0.59,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 53.53,
+   "gap_s": 0.3
+  },
+  {
+   "project": "sqlglot",
+   "id": "3096a591d65b1b00ba9abdf482fc7b7973a6e6af",
+   "sc": "S",
+   "share_v26": 0.0204,
+   "share_testmon": 0.0149,
+   "gap_pts": 0.55,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 54.39,
+   "gap_s": 0.3
+  },
+  {
+   "project": "sqlglot",
+   "id": "c7957e8c867e42654d91b1d9c20d5e9b77ddf5b9",
+   "sc": "S",
+   "share_v26": 0.0117,
+   "share_testmon": 0.0063,
+   "gap_pts": 0.54,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 52.18,
+   "gap_s": 0.3
+  },
+  {
+   "project": "sqlglot",
+   "id": "fc8178edd3e4717db5acf1c735a03aeb67951c92",
+   "sc": "S",
+   "share_v26": 0.0414,
+   "share_testmon": 0.0361,
+   "gap_pts": 0.53,
+   "extra_tests": 0,
+   "cause_share": {},
+   "row_cause": null,
+   "run_all_s": 51.37,
+   "gap_s": 0.3
+  },
+  {
+   "project": "sqlalchemy",
+   "id": "6721d16d5ff2b35630b81b75e2d1ac4a35137cff",
+   "sc": "F",
+   "share_v26": 0.3017,
+   "share_testmon": 0.2971,
+   "gap_pts": 0.46,
+   "extra_tests": 1224,
+   "cause_share": {
+    "fixture_or_session": 0.0247
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 976.02,
+   "gap_s": 4.5
+  },
+  {
+   "project": "sympy",
+   "id": "4e6ac53cf8e283ebd4ae773956f882a5b6d2020b",
+   "sc": "S",
+   "share_v26": 0.0021,
+   "share_testmon": 0.0002,
+   "gap_pts": 0.19,
+   "extra_tests": 3,
+   "cause_share": {
+    "function_vs_line": 0.0002,
+    "fixture_or_session": 0.0017
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 1051.22,
+   "gap_s": 2.0
+  },
+  {
+   "project": "xarray",
+   "id": "02e3ca2d0f6b6447d21c4fe20169d6c4dbd1fd36",
+   "sc": "S",
+   "share_v26": 0.1184,
+   "share_testmon": 0.118,
+   "gap_pts": 0.04,
+   "extra_tests": 2,
+   "cause_share": {
+    "function_vs_line": 0.0004
+   },
+   "row_cause": "function_vs_line",
+   "run_all_s": 474.28,
+   "gap_s": 0.2
+  },
+  {
+   "project": "xarray",
+   "id": "28a6b63a0c8b154440c6f91fde8898e26b602892",
+   "sc": "S",
+   "share_v26": 0.587,
+   "share_testmon": 0.5868,
+   "gap_pts": 0.02,
+   "extra_tests": 6,
+   "cause_share": {
+    "fixture_or_session": 0.0002
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 344.49,
+   "gap_s": 0.1
+  },
+  {
+   "project": "xarray",
+   "id": "4d0300e00c5f50a6590f818524b77177b4fedffe",
+   "sc": "S",
+   "share_v26": 0.8918,
+   "share_testmon": 0.8916,
+   "gap_pts": 0.02,
+   "extra_tests": 6,
+   "cause_share": {
+    "fixture_or_session": 0.0002
+   },
+   "row_cause": "fixture_or_session",
+   "run_all_s": 363.87,
+   "gap_s": 0.1
+  }
+ ]
+}
