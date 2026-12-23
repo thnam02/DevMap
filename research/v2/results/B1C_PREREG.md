@@ -329,3 +329,16 @@ tool result read), on the cloud's rows: dask 58 of 58 listed pairs redone, break
 the cloud, **no pair differs**; sympy 52 of 52 redone, breaking 15 and 15, **no pair differs** (results/b1c/dask/ and
 results/b1c/sympy/ PLAIN_REDO.md, plain_redo.json). The frozen lists stand as they are; no tool had run on either
 project. ValueRTS and testmon start on them after this entry.
+
+**Harness condition: recordings under overload (23 December 2026, 2026-12-23T11:55Z; user's decision, made without any
+comparison between tools having been looked at).** From 11:29Z sixteen dask and sympy tool runs ran at once on the
+cloud (load about 525 on 32 logical CPUs). From ~11:51Z: at most 4 dask/sympy runs per 12-CPU set (8 in total), the
+other projects' runs kept off both sets while dask or sympy has work, and ValueRTS's recording given B1's worker count
+(PROVISO_WORKERS=11: unset, the harness took os.cpu_count() - 1 = 31 on this 32-CPU machine, 11 on B1's 12-CPU PC);
+cloud/b1ct_sched.py 7e08ccf4. Every dask and sympy tool row from 11:29Z on is checked for signs of load in the
+recording: (1) tests recorded against tests collected, per tool; (2) tests that failed, errored or timed out during a
+recording but pass in the pair's plain run; (3) ValueRTS rows whose map lists unrecorded tests. A pair showing any of
+these is rerun for both tools under the lower load; the old rows are kept and superseded with the reason "recorded
+under overload". The same check is applied once to the ten finished projects' step-4 rows and the pairs where a
+recording lost tests that pass in the plain run are listed for the user; nothing of theirs is rerun without the user's
+decision. The condition applies to all tools alike.
