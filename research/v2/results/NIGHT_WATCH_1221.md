@@ -1892,3 +1892,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   run holds a core of 0-7 and none is queued (long suites keep their own cores); 8 runs per set. Scheduler restarted
   04:16Z (by pid), adopted the 12 runs in flight. Memory is no limit: plain runs peak 1.5 GB (sympy), 2.8 GB (dask);
   MemAvailable 101 GiB.
+
+## 04:17Z — night-watch check
+
+- Cloud: no failed unit. 12 runs: sqlalchemy r62, r63 and xarray r79, r80 (long cores 1, 3, 5, 6), dask plain r0-r3,
+  sympy plain r8-r11 (set A). 94 plain runs wait for set B, which opens when the four long runs end (long suites keep
+  their own cores); not idle cleared work. datasette's 21 reruns all done (55/55, 03:56Z). Step 4: 8 of 10 cloud
+  projects complete; xarray 54/56, sqlalchemy 54/56. Load 15; MemAvailable 98 GiB; disk 166 GB.
+- PC: no B1c unit; C: 13 GB; nothing unpushed.
