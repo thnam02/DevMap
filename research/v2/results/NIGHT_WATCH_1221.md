@@ -2627,3 +2627,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   tonight (a checker change would flag rows and start reruns: the user's decision). Morning report item.
 - Part 1 (end-to-end timing with the final tool): not run, C: 12.08-12.10 GiB < 12.5; waiter tmux pc1224e2ewait starts
   it when C: allows (tests one item against the stored v2.6.2 selection first).
+
+## 2026-12-23T20:15Z: check
+- Cloud 20:14Z: tier 1 only (dask 3, sympy 5, sqlalchemy r9, xarray r36/r41); no failure, all ENDs exit 0. Load
+  43/44/48; fillband held tier 3 again at 19:39Z (56.6 for 5 min). Memory 94 GiB available, disk 127 GiB free.
+- Tier 2: 4 pytest-impacted waiters still in slot.sh's load gate (since 18:42Z): left (night rule), recorded.
+- Tier 1 left: dask ~27 (r30-r32 running), sympy ~31 (r17-r21 running), sqlalchemy rerun 46 (r0-r2, r4-r8 done), xarray
+  reruns 6 (6 done, clean).
+- Rerun record: sqlalchemy 10 checked (incl. trial r3, r31): 1 clean, 9 kept with a second flag; whole-file
+  test_suite.py set-up failure 5 of the 8 reruns of tonight (r2, r5, r6, r7, r8: 1,459-1,500 unrecorded, 739-741 kind
+  B each), against the PC's 10 of 52. Checked read only for a stale schema file: none (each tree has only its own
+  current pysqlite_test_schema.db; trees are per rank). Kept as recorded, by decision. dask 3/3, xarray 6/6 clean.
+- PC: C: 13 GiB, pulls OK (20:13Z, 10 files), unpushed 0.
