@@ -1879,3 +1879,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   done 03:36Z; 2 pairs queued behind the cap (not idle CPUs). Step 4: datasette 54/55, xarray 51/56, sqlalchemy
   52/56, 7 projects complete. Load 50; MemAvailable 84 GiB; disk 166 GB.
 - PC: no B1c unit; C: 13 GB; nothing unpushed.
+
+## 04:17Z — sympy's first plain runs; second CPU set for the moved projects
+
+- sympy plain r0-r7 redone on the cloud, all ok, ended 03:49-03:52Z: breaking status equal to the PC walk on all 8
+  (r0, r6 breaking on both); base failing 2 on both; no timeout. Slower than the PC: base suite 1,429-1,532 s (PC
+  1,202-1,228 s), whole run 4,368-4,572 s (PC 3,628-4,127 s), against the 1,800 s limit per suite. dask plain r0-r3
+  and sympy r8-r11 running since 03:49-03:52Z.
+- With the step-4 queue empty, only 4 long runs left (cores 1, 3, 5, 6) and the moved projects held to 8 runs on one
+  12-CPU set, 94 plain runs would take ~15 h at 8 at a time. cloud/b1ct_sched.py 44a896e5: a second set B (cores
+  0-7, first threads and the siblings of 0-3), the same shape as set A where dask's check ran, used only while no long
+  run holds a core of 0-7 and none is queued (long suites keep their own cores); 8 runs per set. Scheduler restarted
+  04:16Z (by pid), adopted the 12 runs in flight. Memory is no limit: plain runs peak 1.5 GB (sympy), 2.8 GB (dask);
+  MemAvailable 101 GiB.
