@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T02:59:18Z",
+ "at": "2026-12-23T03:18:58Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -23,10 +23,10 @@
   },
   "datasette": {
    "pairs": 55,
-   "done_valuerts_testmon": 36,
+   "done_valuerts_testmon": 47,
    "error_rows": 0,
    "superseded_rows": 23,
-   "hours": 1.88,
+   "hours": 2.34,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -93,20 +93,20 @@
   },
   "xarray": {
    "pairs": 56,
-   "done_valuerts_testmon": 48,
+   "done_valuerts_testmon": 51,
    "error_rows": 0,
    "superseded_rows": 2,
-   "hours": 36.83,
+   "hours": 38.97,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 50,
+   "done_valuerts_testmon": 51,
    "error_rows": 0,
    "superseded_rows": 0,
-   "hours": 69.77,
+   "hours": 71.1,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -122,6 +122,6 @@
    "later_round_error_rows": 0
   }
  },
- "hours": 163.83,
+ "hours": 167.76,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
