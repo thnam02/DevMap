@@ -2457,3 +2457,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Step 5: the 28 kind-C tests of the two trial pairs (16 shared) fail in some of the PC's 52 B1 maps (shared 16: 6-43 of 52),
   none in all 52; 2 never fail there (TableDDLTest drop_table_if_exists, _via_drop; unrecorded in 10). All use test_schema.
 - Held for the user: step 2 (the 54-pair ValueRTS rerun) not started.
+
+## 2026-12-23T18:33Z: sqlalchemy decided (user ~18:50Z): rerun started; attached-schema rule
+- B1C_PREREG.md b0a1450d4: rerun goes ahead; "B-fixed" replaced by the attached-schema collision rule (tests using the
+  attached SQLite schema, defined from the source; not flagged, not rerun; count per pair recorded); idea recorded only:
+  one working directory per recording process (no src change).
+- cloud/sqlrerun.sh 2dd7bcebe, tmux sqlrerun: 54 pairs, ValueRTS only, 11 workers, CPUs 30,31 (reserved), one at a time,
+  cap 16 -> 15 while it runs (tier 1 place), nothing paused; all 56 sqlalchemy ranks in b1ct.rerun_hold.json, none in
+  pertool (the scheduler never launches sqlalchemy). Bookkeeping already in place: 56 tools_pertool lines (ValueRTS
+  superseded, testmon standing; testmon passed the check on all 56). Rank 0 waited ~2 min for slot.sh's load gate
+  (memguard stopped and requeued 4 held-out NameRTS chunks meanwhile: tier 4 first), running from ~18:32Z (load at start
+  32.52 40.83 47.72). Log ~/cloud-logs/sqlrerun.log (START/END with load).
+- Helpers (read only, PC): the attached-schema test list from the source (script + list to be committed); the selection
+  source answer for "setup failed" and "failed in call" entries with counts over B1/B1b/B3 maps and the 27 incomplete
+  cases; per-project no-usable-record counts and their share of ValueRTS's test time on B1. Paper checks (24 Dec) running.
