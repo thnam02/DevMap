@@ -17,9 +17,10 @@ pids=""
 for s in nrfill impall $(tmux ls -F '#{session_name}' | grep '^nriso-heldout-'); do
   pp=$(tmux list-panes -t $s -F '#{pane_pid}' 2>/dev/null | head -1); [ -n "$pp" ] && pids="$pids $(desc $pp | tr '\n' ' ')"
 done
+live=""; for p in $pids; do [ -d /proc/$p ] && live="$live $p"; done; pids=$live   # a pid that has exited makes busctl fail
 n=$(echo $pids | wc -w)
 busctl --user call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager StartTransientUnit \
-  "ssa(sv)a(sa(sv))" sqltrial-pause.scope fail 1 PIDs au $n $pids 0 >/dev/null && systemctl --user freeze sqltrial-pause.scope
+  "ssa(sv)a(sa(sv))" sqltrial-pause.scope fail 1 PIDs au $n $pids 0 && sleep 2 && systemctl --user freeze sqltrial-pause.scope
 log "PAUSE tier 3 (rounds: $(tr '\n' ' ' < $Q/b1ct.rounds)), tier 4 + pytest-impacted frozen ($n processes, $(systemctl --user show -p FreezerState --value sqltrial-pause.scope)); cap $(cat $Q/b1c.cap); reserved 30,31"
 for rk in $RANKS; do
   key=b1ct-sqlalchemy-r$rk-trial-a1
