@@ -1,12 +1,12 @@
 {
  "key": "b1ct-sympy-r2-a2",
  "machine": "cloud",
- "exit": -2,
- "result": "stopped by memguard (deadlock rule) at 2026-12-23T11:50:44Z by Claude on the user's order (23 Dec ~11:50Z: at most 4 runs per CPU set; load 525); rows of this run, if any, kept; requeued",
- "start": "2026-12-23T11:29:47Z",
- "end": "2026-12-23T11:50:48Z",
- "hours": 0.35,
- "peak_gib": 2.65,
- "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon B1C_CPUS=8,9,10,11,12,13,14,15,24,25,26,27 /home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sympy 2",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-23T13:34:54Z",
+ "end": "2026-12-23T15:26:59Z",
+ "hours": 1.87,
+ "peak_gib": 4.91,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon PROVISO_WORKERS=11 B1C_CPUS=8,9,10,11,12,13,14,15,24,25,26,27 /home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sympy 2",
  "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
 }
