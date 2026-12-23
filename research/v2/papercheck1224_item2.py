@@ -196,12 +196,16 @@ def r1_final():
 
 
 def stamp(path, what):
-    s = open(path).read().split("\n")
+    t = open(path).read()
+    for a in ("explore_part8_causes", "explore_part8_affected"):   # the JSON written here (the 19 Dec JSON is kept)
+        t = t.replace(f"`results/stats/{a}.json`", f"`results/stats/{a}.namerts_final.json`")
+    t = t.replace("(NameRTS one process)", "(NameRTS final rows)").replace("(NameRTS one process unless said)",
+                                                                       "(NameRTS final rows)")
+    s = t.split("\n")
     note = (f"**Regenerated {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} by `research/v2/papercheck1224_item2.py "
             f"write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair "
             f"has one, else the stored single-process entry); {what} The 19 Dec version: "
-            f"`{os.path.basename(path)[:-3]}_20261219.md`. Below, \"NameRTS one process\" in the generated text reads "
-            "\"NameRTS final rows\".")
+            f"`{os.path.basename(path)[:-3]}_20261219.md`.")
     s.insert(2, note)
     s.insert(3, "")
     open(path, "w").write("\n".join(s))
