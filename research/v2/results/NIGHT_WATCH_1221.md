@@ -2650,3 +2650,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   11 reruns of tonight (PC 10 of 52); kind B 4,442 tests, kind C 10 in all. xarray 8/8 clean.
 - PC: C: 13 GiB, pulls OK (20:33Z, 8 files), unpushed 0; end-to-end timing waiter waiting for C: 12.5 GiB; callfail
   replay still running.
+
+## 2026-12-23T21:15Z: check
+- Cloud 21:14Z: tier 1 (dask r34-r36, sympy r19-r23, sqlalchemy r14, xarray r48: the last rerun); no failure, all
+  ENDs exit 0. xarray lane B DONE 21:10:39Z (6 of 6), its CPU back to the scheduler. Load 28/31/36; fillband allowed
+  tier 3 at 21:13Z. Memory 89 GiB available, disk 126 GiB free.
+- Tier 1 left: dask ~22, sympy ~29, sqlalchemy rerun 41 (r12, r13 done), xarray reruns 1 (11 done, 11 clean).
+- Rerun record: sqlalchemy 15 checked: 2 clean, 13 kept with a second flag; whole-file test_suite.py failure 7 of the
+  13 reruns of tonight (PC 10 of 52); kind B 5,181, kind C 12. xarray 11/11 clean.
+- Tier 2: w1 networkx running/waiting; w2 boto3, w3 fsspec in the load gate. PC: C: 13 GiB, pulls OK (21:12Z, 11
+  files), unpushed 0.
