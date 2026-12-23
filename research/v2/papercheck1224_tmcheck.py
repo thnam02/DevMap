@@ -161,7 +161,8 @@ def check_recording(d, db):
     names, envs, failed, how, listed = read_db(db)
     rec = set(names)
     out["listed_rows"], out["listed"] = len(listed), len(set(listed))
-    out["listed_matched_norm"] = sum(1 for n in tests if norm(n) in {norm(x) for x in listed})
+    listed_n = {norm(x) for x in listed}
+    out["listed_matched_norm"] = sum(1 for n in tests if norm(n) in listed_n)
     recn = {norm(n) for n in rec}
     out.update({"recorded_rows_with_duration": len(names), "recorded": len(rec), "environments": envs, "recorded_failed": failed,
                 "opened": how, "db_mtime": iso(os.path.getmtime(db)), "base_outcomes_mtime": iso(os.path.getmtime(bo))})
