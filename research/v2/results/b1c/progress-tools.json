@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T10:19:42Z",
+ "at": "2026-12-23T10:40:50Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -9,14 +9,14 @@
  "projects": {
   "dask": {
    "pairs": 58,
-   "plain_redone": 52,
+   "plain_redone": 54,
    "plain_error_rows": 0,
    "done_valuerts_testmon": 0,
    "note": "plain runs redone first (amendment of 23 December 2026); tools after the go file"
   },
   "sympy": {
    "pairs": 52,
-   "plain_redone": 43,
+   "plain_redone": 45,
    "plain_error_rows": 0,
    "done_valuerts_testmon": 0,
    "note": "plain runs redone first (amendment of 23 December 2026); tools after the go file"
