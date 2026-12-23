@@ -18,6 +18,13 @@
     tool runs as B1c: NameRTS on the old benchmarks gets only the cores and memory step 4 leaves free (user, 2026-12-22).
   - Progress (results/b1c/progress-tools.json, the log): pairs done per tool, faults, hours. No selection, no comparison
     between tools, no score (B1C_PREREG.md: none until every pair has rows for every tool that runs on it).
+  - (user, 2026-12-23; B1C_PREREG.md, amendment of 23 December 2026) dask and sympy (b1c.MOVED) moved here from the PC.
+    Before their tools, the plain runs of exactly their listed pairs are redone (b1c.py pair, keys
+    b1ct-PROJECT-rRANK-plain-aN; B1's settings: the 1,800 s limit, 12 visible CPUs); these, then their ValueRTS +
+    testmon, go before everything else (later rounds included); sqlalchemy and xarray keep their cores. Their tools
+    start only with the go file, written once all their plain runs are done and the pairs whose status differs from
+    the PC walk are listed in B1C_PREREG.md (b1c.py compare). The PC's tool rows of these projects are superseded
+    (tools_superseded.jsonl: machine changed) and never counted.
 Log ~/cloud-logs/b1ct_sched.log."""
 from __future__ import annotations
 
@@ -38,7 +45,7 @@ H = "/home/thnam"
 GO_DIR = os.path.join(os.environ.get("PROVISO_WORK") or f"{H}/proviso-work/v2", "overnight", "b1c-tools.go.d")
 ALL = f"{H}/cloud-queue/b1ct.all"
 LOG = f"{H}/cloud-logs/b1ct_sched.log"
-KEY = re.compile(r"^b1ct-(\w+)-r(\d+)(?:-(nrek|more))?-a(\d+)$")
+KEY = re.compile(r"^b1ct-(\w+)-r(\d+)(?:-(nrek|more|plain))?-a(\d+)$")
 # (2026-12-22, user 12:25Z item B) later rounds on pairs whose ValueRTS + testmon row is good, each switched on by a line
 # in ~/cloud-queue/b1ct.rounds once its smoke test on a B1 pair has passed: "more" (b1c_more.py: order-in-file and
 # pytest-impacted), "nrek" (b1c_tools.py, B1C_ROUND=nrek: NameRTS single-process and EkstaP). A project's later rounds
@@ -85,6 +92,7 @@ def x_status(p, vt_start):
 ROUND = {"name": "vt", "tools": ["testmon"]}
 MORE_FIX_T = "2026-12-22T20:35:00Z"   # b1c_more.py: one tree per pair from here; earlier "more" rows superseded
 FIRST = 2
+MOK = f"{H}/cloud-queue/moved.ok"
 
 
 def cap():
@@ -152,6 +160,16 @@ def supersede(p):
         end_only_q = r.get("cpu_set_changed") and {k for k in r.get("cpu_set", {})
                                                     if r["cpu_set"].get(k) != (r.get("cpu_set_end") or {}).get(k)} == {"cpu_max"}
         only_q = (mm and all(m.get("differs") == ["cpu_max"] for m in mm)) or (not mm and end_only_q)
+        # (2026-12-23) a moved project's rows from the PC: kept, superseded (machine changed), never counted
+        if p in C.MOVED and r.get("machine") != C.machine_of(p) and (r["rank"], r["start"]) not in have:
+            with open(f, "a") as fh:
+                fh.write(json.dumps({"rank": r["rank"], "start": r["start"], "machine": r.get("machine"),
+                                     "superseded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                     "why": f"machine changed: written on the {r.get('machine')}; {p} moved to the cloud "
+                                            f"(B1C_PREREG.md, amendment of 23 December 2026); never scored"}) + "\n")
+            have.add((r["rank"], r["start"]))
+            log(f"{p} rank {r['rank']}: PC row of {r['start']} superseded (machine changed)")
+            continue
         if r.get("start", "") < FIX_T and only_q and (r["rank"], r["start"]) not in have:
             with open(f, "a") as fh:
                 fh.write(json.dumps({"rank": r["rank"], "start": r["start"], "superseded_at": time.strftime(
@@ -167,7 +185,7 @@ def status(p, ranks):
     done, err = set(), {}
     sup = supersede(p)
     for r in tool_rows(p):
-        if (r.get("rank"), r.get("start")) in sup:
+        if (r.get("rank"), r.get("start")) in sup or r.get("machine", "cloud") != C.machine_of(p):
             continue
         if r.get("rank") not in ranks or r.get("tools_on") != ROUND["tools"] and "tools_on" in r:
             continue
@@ -176,6 +194,39 @@ def status(p, ranks):
         else:
             done.add(r["rank"])
     return done, err
+
+
+def cpus_for(p, key, pins, short):
+    """B1C_CPUS / B1C_CPU for a run: xarray one CPU, sqlalchemy its core, the moved projects 12 CPUs of the shared zone
+    (B1's PC: 12 visible; dask sizes its thread pools from them, TOOL_ADJUSTMENTS.md), the others the shared zone."""
+    if p == "xarray":
+        return f"B1C_CPU={S.long_cpus(p, pins[key])[0]}"
+    cs = S.long_cpus(p, pins[key]) if p in S.LONG else (short[:12] if p in C.MOVED else short)
+    return "B1C_CPUS=" + ",".join(map(str, cs))
+
+
+def plain_errors(p):
+    """{rank: error rows} of a moved project's redone plain runs (cloud rows after the move, not superseded)."""
+    n, sup = {}, C.superseded(p)
+    for r in C.all_rows(p):
+        if r.get("status") == "error" and r.get("machine") == "cloud" and r.get("start", "") >= C.MOVED[p] \
+                and (r["rank"], r["start"]) not in sup:
+            n[r["rank"]] = n.get(r["rank"], 0) + 1
+    return n
+
+
+def launch_plain(p, r, n, fl):
+    key = f"b1ct-{p}-r{r}-plain-a{n}"
+    env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.limit_of(p)}"]
+    pins, short, res = S.zones({**fl, key: (p, r, "a")})
+    env.append(cpus_for(p, key, pins, short))
+    # dask: MALLOC_ARENA_MAX (~/cloud-queue/unit_props/dask, the PC's arena count) reaches pytest only through envpass.py
+    cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
+           *([f"{V}/cloud/envpass.py"] if p in ("dask", "sqlglot") else []), f"{V}/b1c.py", "pair", p, str(r)]
+    subprocess.Popen(cmd, stdout=open(f"{H}/cloud-logs/b1ct-cjob.log", "a"), stderr=subprocess.STDOUT,
+                     start_new_session=True)
+    log(f"start {key} (plain run redone, B1C_PREREG.md amendment of 23 December 2026)")
+    return key
 
 
 def launch(p, r, n, fl, x="vt"):
@@ -191,10 +242,7 @@ def launch(p, r, n, fl, x="vt"):
         # no-dep-files on from 22 Dec ~16:10Z (user; smoke test on 10 B1 pairs passed: results/b1c/smoke/nodep-*.json)
         env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default,no-dep-files"], "b1c_more.py"
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
-    if p == "xarray":
-        env.append(f"B1C_CPU={S.long_cpus(p, pins[key])[0]}")
-    else:
-        env.append("B1C_CPUS=" + ",".join(map(str, S.long_cpus(p, pins[key]) if p in S.LONG else short)))
+    env.append(cpus_for(p, key, pins, short))
     # no cloud/envpass.py: b1c_tools.py passes MALLOC_ARENA_MAX on itself (envpass imports pipeline before the tag's src)
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
            f"{V}/{script}", "pair", p, str(r)]
@@ -206,6 +254,12 @@ def launch(p, r, n, fl, x="vt"):
 
 def progress(fz):
     out, hours = {}, 0.0
+    for p in C.MOVED:
+        if os.path.exists(os.path.join(C.OUT, p, "pairs.json")) and p not in fz:
+            ranks = C.listed(p)
+            out[p] = {"pairs": len(ranks), "plain_redone": len(ranks) - len(C.redo_todo(p, [])),
+                      "plain_error_rows": sum(plain_errors(p).values()), "done_valuerts_testmon": 0,
+                      "note": "plain runs redone first (amendment of 23 December 2026); tools after the go file"}
     for p, ranks in fz.items():
         f = os.path.join(C.OUT, p, "tools_superseded.jsonl")
         sup = {(x["rank"], x["start"]) for x in map(json.loads, open(f))} if os.path.exists(f) else set()
@@ -250,6 +304,27 @@ def main():
         on = rounds()
         xwant = {}
         all_done = True
+        # (2026-12-23) the moved projects' redone plain runs: first of all
+        pwant = {}
+        for p in C.MOVED:
+            # the move takes effect per project with ~/cloud-queue/moved.ok/PROJECT (user: sympy at once; dask once its
+            # equivalence check on this machine type passes, else it stays on the PC)
+            if not os.path.exists(os.path.join(C.OUT, p, "pairs.json")) or not os.path.exists(f"{MOK}/{p}"):
+                continue
+            if C.mark_superseded(p):      # the PC's plain rows: kept, listed in superseded.jsonl (machine changed)
+                log(f"{p}: PC plain rows superseded (machine changed; amendment of 23 December 2026)")
+            pe = plain_errors(p)
+            for r in C.redo_todo(p, running.get(p, [])):
+                if (p, r, "plain") in given_up:
+                    continue
+                all_done = False
+                if pe.get(r, 0) >= 2 or tries.get((p, r, "plain"), 0) >= 2:
+                    given_up.add((p, r, "plain"))
+                    log(f"FAULT {p} rank {r} plain run redone: two runs without a counted row; left out (listed)")
+                    continue
+                pwant.setdefault(p, []).append(r)
+            if any(x == "plain" for q, _, _, x in fl.values() if q == p):
+                all_done = False
         for p, ranks in fz.items():
             done, err = status(p, ranks)
             for r, e in err.items():
@@ -287,12 +362,27 @@ def main():
                             if (p, r, x) not in xrun and not (p in S.ONE_AT_A_TIME and running.get(p)):
                                 xwant.setdefault(p, []).append((r, x))
         progress(fz)
-        if everything and all_done and not fl and fz:
+        if everything and all_done and not fl and fz and not pwant:
             log("REPORT round", ROUND["name"], "complete on", sorted(fz))
             S.state("0 waiting (step 4 round done)", 0)
             if set(fz) >= {p for p in C.START if C.machine_of(p) == "cloud"}:
                 break
         room = cap() - len(fl)
+        while room > 0 and pwant:
+            pins, short, res = S.zones(fl)
+            nshort = len(fl) - len(pins)
+            if nshort >= len(short):
+                break
+            p = max(pwant, key=lambda q: S.SUITE[q] * len(pwant[q]) / (1 + len(running.get(q, []))))
+            r = pwant[p].pop(0)
+            if not pwant[p]:
+                del pwant[p]
+            n = sum(1 for x in C.all_rows(p) if x["rank"] == r and x.get("start", "") >= C.MOVED[p]) + 1
+            k = launch_plain(p, r, n, fl)
+            tries[(p, r, "plain")] = tries.get((p, r, "plain"), 0) + 1
+            fl[k] = (p, r, "a", "plain")
+            running.setdefault(p, []).append(r)
+            room -= 1
         while room > 0 and want:
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
@@ -334,9 +424,10 @@ def main():
         # (22 Dec 21:2xZ) only pairs the place rule would let start now: with every long place taken (LONG_MAX) and
         # only sqlalchemy/xarray left, the queued pairs are held by step 4's own rule, like the cap, and the logical CPUs
         # they cannot use are left free for NameRTS (at 21:14Z 16 of 32 sat idle with "50 waiting")
-        held = sum(len(v) for q, v in want.items()
+        held = sum(len(v) for q, v in list(want.items()) + list(pwant.items())
                    if (len(pins) < S.LONG_MAX if S.is_long(q) else nshort < len(short))) if room > 0 else 0
-        S.state(f"{held} waiting (step 4; {sum(len(v) for v in want.values())} pairs queued)", 2 * len(pins) + nshort)
+        S.state(f"{held} waiting (step 4; {sum(len(v) for v in want.values())} pairs queued; "
+                f"{sum(len(v) for v in pwant.values())} plain runs to redo)", 2 * len(pins) + nshort)
         seen = set(fl)
         time.sleep(30)
 
