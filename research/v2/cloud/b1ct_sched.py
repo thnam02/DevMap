@@ -112,6 +112,16 @@ MOVED_MAX = 8
 # (user, 2026-12-23 ~11:50Z: load 525 on 32 CPUs is too high for tool runs) at most 4 runs per set, 8 in total; the
 # other projects' runs are kept off both sets while a moved project has a run in flight or queued (aim: load under ~64)
 MOVED_MAX = 4
+# (user, 2026-12-23 ~13:50Z) load above ~80 for 15 minutes -> 6 dask/sympy recordings at once instead of 8:
+# cloud/loadwatch.sh writes 3 to this file; the file, when present, sets the per-set limit (running ones are not stopped)
+MOVED_MAX_F = f"{H}/cloud-queue/b1c.moved_max"
+
+
+def moved_max():
+    try:
+        return max(1, min(MOVED_MAX, int(open(MOVED_MAX_F).read().split()[0])))
+    except (OSError, ValueError, IndexError):
+        return MOVED_MAX
 # (2026-12-23 ~04:2xZ) two such sets: A = physical cores 8-15 (first threads, and the siblings of 8-11), as dask's check;
 # B = cores 0-7 the same way, used only while no long run (sqlalchemy, xarray) holds a core of 0-7 and none is queued,
 # so that the long suites keep their own cores. Each set takes at most MOVED_MAX runs (one per physical core).
@@ -150,10 +160,10 @@ def moved_room(fl, pins, want=()):
     for k, v in fl.items():
         if v[0] in C.MOVED:
             n[group_of(k)] += 1
-    if n["A"] < MOVED_MAX:
+    if n["A"] < moved_max():
         return "A"
     b_free = not any(set(S.PHYS[c]) & set(GROUPS["B"]) for c in pins.values()) and not any(S.is_long(q) for q in want)
-    return "B" if b_free and n["B"] < MOVED_MAX else None
+    return "B" if b_free and n["B"] < moved_max() else None
 
 
 def cap():
