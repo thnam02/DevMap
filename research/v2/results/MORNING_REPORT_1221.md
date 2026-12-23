@@ -2,7 +2,7 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (16:00Z, 23 December)
+## 0. Now (18:10Z, 23 December)
 
 - Cloud tiers in force (B1C_PREREG.md 40d59ebd2). Tier 1 left: dask 49 of 58 pairs, sympy 47 of 52 (both at 11 workers),
   xarray 12 and pylint 4 flagged-tool reruns, the sqlalchemy trial, the 40-pair 11-against-31 comparison. Projected run-hours:
@@ -14,6 +14,9 @@ Last updated: see the commit time. Details and the time of every decision: resul
 - pylint wildcard-import tests: fail whenever unittest_imports.py runs without tests/test_regr.py in the process (it puts
   tests/regrtest_data on sys.path), at pylint commits before upstream c0fe1c5cf (20 Sep 2024); the PC's maps are all post-fix.
 - datasette test_homepage_sort_by_relationships: kind A (declared flaky); checker e7d32269c.
+- C: disk (user, 23 Dec ~17:50Z): pulls rows-only (run outputs stay on the cloud), paused under 8 GiB free; ~6.9 GB of
+  temporary trees, caches and cloud-verified copies deleted inside WSL (reused, C: does not rise); vhdx 334.18 GiB,
+  +14.3 GiB since the 20 Dec compaction; the user turns hibernation off (powercfg /h off).
 - PC: ablation and order-in-file replay with v2.6.2 written (v262_rerun.py, abl262.py, orderinfile_cmp.py, lanes/v262_jobs.sh),
   waiting in tmux v262jobs for C: above 12.5 GiB (now 12.39 GiB); nothing run yet.
 
