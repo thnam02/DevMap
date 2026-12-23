@@ -411,3 +411,15 @@ Recurring-everywhere tests on the ten projects' step-4 rows (kinds-20261223/recu
    MemUsageWBackendTest::test_with_inheritance, 56 of 56); no record: 68 tests. sqlalchemy's pairs stay flagged by
    other tests.
  - datasette, loguru, pvlib, pygments, seaborn, sqlglot, xarray: none.
+
+**Rerun per tool (user's amendment, 23 December 2026, ~15:00Z; no comparison between tools looked at).** A flagged pair
+is rerun only for the tool whose own row is flagged; a tool's row that passes the check stands. Reason: a clean row
+needs no rerun, and testmon's recordings are single-process (pytest --testmon in one process) and unaffected by the
+worker setting. Mechanics: ValueRTS always runs in a b1c_tools.py row (b1.run_pair), so a ValueRTS rerun is a row with
+B1C_TOOLS empty (tools_on []), and a testmon rerun is a full row whose ValueRTS entries are a by-product, not scored.
+Which tool's entries of which row are superseded is recorded per pair in results/b1c/PROJECT/tools_pertool.jsonl
+({"rank", "start" of the old row, "superseded_tools", "standing_tools", "why"}); this applies also to the pairs
+already rerun with both tools before this amendment (the clean tool's original entries stand). A rerun that flags
+again under kind C is kept with the flag recorded. sqlalchemy stays held until a trial: ValueRTS only, 11 workers, on
+2 pairs (the most and the fewest tests with no record), each on its own cores; losses gone -> ValueRTS rerun on all 56
+pairs (testmon's rows stand if they pass); losses remain -> stop and report (a lasting cloud/PC difference, not load).
