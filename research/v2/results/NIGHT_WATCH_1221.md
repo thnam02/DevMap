@@ -2606,3 +2606,24 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   1,482 in all; whole-file test_suite.py failure 2 of 7 reruns (r2, r5; PC 10 of 52). xarray 4 checked, 4 clean.
 - PC: C: 13 GiB; pulls OK (19:33Z, 12 files); 3 commits of the timed-runs helper (its quiet-check scripts) unpushed:
   it pushes its own.
+
+## 2026-12-23T20:04Z: timed-runs helper done (part 2), part 1 waits for C:; testmon cut-short recordings (STOP ITEM: draft)
+- PAPER_CHECKS_1224_RUNS.md b27a38fa1 (scripts and outputs committed before it). datasette testmon: no complete run
+  with the harness command: datasette's make_app_client chdirs into a temp dir that is deleted and never changes
+  back (108 tests); testmon's batch write (every 250 tests) then crashes (INTERNALERROR). Complete recording only with a
+  plugin that changes back: 121.6 s, all 2,853 recorded, outcomes as the 74 s plain run.
+- Stored recordings (counted rows, B1/B1b/B3/held-out, 1,222): 174 short by more than 1%, all stopped at a 250 batch:
+  B1 datasette all 52 (79-91% short), B1 dask 2, B1b sphinx all 85, B3 sphinx 34 instances (84 cases), B1b pylint-4339.
+  testmon's rows there were selected from partial recordings (it runs tests it has no record of): selections and time
+  too large, incl. datasette's 98.8% end-to-end share. Size not computed. Contradicts the draft's testmon figures for
+  those projects: STOP ITEM, for the user; nothing changed or rerun (night rule: least change).
+- Also corrects PAPER_CHECKS_1224 item 4: the 20 Dec "full" diagnosis DBs have 250 tests recorded.
+- Same check on the cloud's B1c testmon DBs (cloud/tm_recorded_count.py 39da80137, output 4b4f557bb; read only, on
+  copies): datasette 53 of 53 short (500 or 750 of ~2,400), loguru 10 of 56 (1,250 of ~1,380: a 250 multiple),
+  sqlalchemy 46 of 46 (27.4k of 44.4k, not a 250 multiple: likely skipped tests have no duration, not established),
+  sympy 17 of 17 (199 short, ~1.4%: likely skips); dask, pvlib, pygments, pylint, seaborn, sphinx, sqlglot, xarray 0.
+  b1c_loadcheck.py counts distinct test_name in test_execution, so it does not see a cut-short testmon recording:
+  the "passed the overload check" status of testmon rows is not reliable for datasette (and loguru). Not changed
+  tonight (a checker change would flag rows and start reruns: the user's decision). Morning report item.
+- Part 1 (end-to-end timing with the final tool): not run, C: 12.08-12.10 GiB < 12.5; waiter tmux pc1224e2ewait starts
+  it when C: allows (tests one item against the stored v2.6.2 selection first).
