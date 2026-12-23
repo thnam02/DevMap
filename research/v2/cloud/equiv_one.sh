@@ -19,7 +19,10 @@ bash $V/cloud/slot.sh 8 ${EQUIV_CPUS:-1} equiv equiv-$b-$p;   # EQUIV_CPUS (2026
 # crashed in libhdf5 (SIGSEGV, 0 outcomes) on the cloud. EQUIV_CPU=N runs the check on CPU N, as the PC's B1 run does.
 if [ -n "${EQUIV_CPU:-}" ]; then taskset -c $EQUIV_CPU $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
 elif [ -s $H/cloud-queue/unit_props/$p ]; then   # (2026-12-20) the project's unit properties (sqlglot: PC CPUs, memory)
-  systemd-run --user --wait --pipe --quiet --collect $(cat $H/cloud-queue/unit_props/$p) -p LimitNOFILE=65536 -p WorkingDirectory=$V \
+  # (2026-12-23, user: dask's check on the c2d machine) EQUIV_AFFINITY=LIST replaces the props file's CPUAffinity: its 0-11
+  # are now cores of the long step-4 runs; 12 CPUs of the shared zone give the PC's CPU count (TOOL_ADJUSTMENTS.md)
+  PROPS=$(cat $H/cloud-queue/unit_props/$p); [ -n "${EQUIV_AFFINITY:-}" ] && PROPS=$(sed "s/CPUAffinity=[^ ]*/CPUAffinity=$EQUIV_AFFINITY/" <<< "$PROPS")
+  systemd-run --user --wait --pipe --quiet --collect $PROPS -p LimitNOFILE=65536 -p WorkingDirectory=$V \
     -E HOME=$H -E PATH=$PATH -E PROVISO_WORK=$PROVISO_WORK -E PROVISO_MACHINE=cloud -E PROVISO_TEST_TIMEOUT=$PROVISO_TEST_TIMEOUT \
     $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
 else $PY cloud/equiv.py run $b $p > $L/equiv-$b-$p.log 2>&1 &
