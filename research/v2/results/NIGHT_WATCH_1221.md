@@ -2168,3 +2168,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   the map in every one (the same count each: looks recurring, not load) and 1-2 failed in the recording; testmon none.
   Not rerun yet: which rule decides a flagged pair is with the user. sympy: no cloud row yet.
 - PC: idle, hold kept; C: 13 GB; b1c_pull 12:26Z 39 files committed; unpushed 0. Monitor re-armed.
+
+## 2026-12-23T12:56Z: user's answer on the dask flags; 349 diagnosis started
+- dask r0 r1 r4 r5: rule as written. Their artefacts (b1 and b1c folders, ~176 MB each) copied first to
+  proviso-work/v2/kept/dask-31w-20261223 on the cloud (a rerun wipes the pair's folder). Rows kept and superseded
+  12:54:20Z in results/b1c/dask/tools_superseded.jsonl, reason "recorded with 31 workers under overload"; the scheduler
+  reruns them for both tools with 11 workers (next unused keys).
+- b1c_loadcheck.py 54c02b1e: the report now also gives, per tool and kind, "recurring, same set in every row" with its
+  count and what lies outside it; flags unchanged, nothing hidden. On the 4 superseded rows: ValueRTS absent: the same
+  349 tests in all 4, none outside; ValueRTS failed: 1 test common to all 4, r0 one more.
+- 349 diagnosis (a-e) started, read only; no dask row is final until the user answers. Each new dask/sympy cloud row
+  is checked as it lands (watcher /tmp/lcwatch.sh on the cloud, read only, nice 19).
