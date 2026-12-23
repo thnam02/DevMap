@@ -19,8 +19,8 @@
       (read only, opened read-only): distinct tests recorded against the tests in the pair's plain run (its
       base_outcomes.json), per pair and per project; results/papercheck1224/tm_recordings.json.
 
-Every timing step first waits for a quiet PC (quiet()): 1-minute load under 1.0 for 300 s and no other job active
-(any user unit other than the v262 job's scope, which is allowed only while its log says it is waiting); the load,
+Every timing step first waits for a quiet PC (quiet()): 1-minute load under 1.0 for 300 s and no other user unit
+using CPU (more than 0.5 s in a 10 s interval; a job waiting at its own gate, e.g. for this timing block, is idle); the load,
 units and top processes at the start and end are written into the result.
 """
 from __future__ import annotations
@@ -82,9 +82,34 @@ def state():
             "c_free_gib": round(os.statvfs("/mnt/c").f_bavail * os.statvfs("/mnt/c").f_frsize / 2 ** 30, 2)}
 
 
+_CPU = {}
+
+
+def _unit_cpu(u):
+    """CPU seconds used so far by the user unit u (its cgroup's cpu.stat), or None."""
+    import glob as _g
+    uid = os.getuid()
+    for d in _g.glob(f"/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service/**/{u}", recursive=True):
+        try:
+            for ln in open(os.path.join(d, "cpu.stat")):
+                if ln.startswith("usage_usec"):
+                    return int(ln.split()[1]) / 1e6
+        except OSError:
+            pass
+    return None
+
+
 def others_busy():
-    u = [x for x in units() if not (x.startswith("v262job-") and v262_waiting())]
-    return u
+    """Other units that used more than 0.5 s of CPU since the previous call (about 10 s apart): a job waiting at its
+    own gate (e.g. one that waits while this timing block runs) is idle, not busy. Every unit is recorded in state()."""
+    out = []
+    for u in units():
+        c = _unit_cpu(u)
+        prev = _CPU.get(u)
+        _CPU[u] = c
+        if c is None or prev is None or c - prev > 0.5:
+            out.append(u)
+    return out
 
 
 def quiet(settle_s=300):
