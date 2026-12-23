@@ -342,3 +342,20 @@ these is rerun for both tools under the lower load; the old rows are kept and su
 under overload". The same check is applied once to the ten finished projects' step-4 rows and the pairs where a
 recording lost tests that pass in the plain run are listed for the user; nothing of theirs is rerun without the user's
 decision. The condition applies to all tools alike.
+
+**Worker count on the ten finished projects (user's decision, 23 December 2026, 2026-12-23T12:05Z; fixed before any check or
+comparison was looked at).** Their step-4 ValueRTS recordings ran with 31 workers (PROVISO_WORKERS unset:
+os.cpu_count() - 1 on the 32-CPU cloud), B1's PC with 11; from 23 December 11:50Z every new run records with 11. Not
+treated as a wrong setting by default (the worker count decides how many test files record at once, not what is
+recorded), but shown before any scoring:
+ (a) the overload check (b1c_loadcheck.py) on every step-4 row of the ten projects;
+ (b) a direct comparison: per project, 4 pairs (the first 2 breaking and the first 2 not breaking, in walk order),
+     ValueRTS re-recorded with 11 workers on an otherwise lightly loaded machine and compared with the stored 31-worker
+     run: the recorded map (tests, functions, values per test) and the selection in S and F; identical or the
+     differences, per pair.
+Verdict: (a) flags no pair and (b) is identical on all 40 -> the rows stand, and the worker counts are recorded here as
+a disclosed harness difference (31 on the ten projects' step 4, 11 from 23 December 11:50Z). (a) flags pairs -> those
+pairs are rerun for all tools. (b) differs on any pair of a project -> stop and report which and how; that project's
+ValueRTS rows are then rerun with 11 workers, and testmon's with them. These checks run after dask's and sympy's tool
+runs in priority and before the scoring; no comparison between tools is computed meanwhile. Later rounds and
+pytest-impacted continue on the cores left over.
