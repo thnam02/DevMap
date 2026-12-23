@@ -10,6 +10,7 @@
   "pairs_iso": 7,
   "pairs_single": 43,
   "pairs_iso_failed": 3,
+  "pairs_iso_crashed": 3,
   "mean_share": 0.6202259999999999,
   "median_share": 0.83575,
   "single_process_why": "isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-dask.json)"
@@ -25,6 +26,7 @@
   "pairs_iso": 52,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6424384615384615,
   "median_share": 0.7767999999999999,
   "single_process_why": null
@@ -40,6 +42,7 @@
   "pairs_iso": 50,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.427008,
   "median_share": 0.14345000000000002,
   "single_process_why": null
@@ -55,6 +58,7 @@
   "pairs_iso": 50,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.086992,
   "median_share": 0.00445,
   "single_process_why": null
@@ -70,6 +74,7 @@
   "pairs_iso": 52,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.007246153846153846,
   "median_share": 0.0,
   "single_process_why": null
@@ -85,6 +90,7 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.643348,
   "median_share": 0.90215,
   "single_process_why": "NameRTS's own mode for pylint is one process (ISOLATION_MULTIPROC_N = 1): the stored rows are its mode"
@@ -100,6 +106,7 @@
   "pairs_iso": 50,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.393326,
   "median_share": 0.30145,
   "single_process_why": null
@@ -115,6 +122,7 @@
   "pairs_iso": 50,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6884440000000001,
   "median_share": 0.6421,
   "single_process_why": null
@@ -130,6 +138,7 @@
   "pairs_iso": 0,
   "pairs_single": 52,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.35133725490196077,
   "median_share": 0.0066,
   "single_process_why": "isolation not run: queued but never started on the cloud; NameRTS's stored runs stop at collection on two *_py314.py files (results/b1/NAMERTS_DID_NOT_RUN.md)"
@@ -145,6 +154,7 @@
   "pairs_iso": 52,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6604307692307693,
   "median_share": 0.99405,
   "single_process_why": null
@@ -160,6 +170,7 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.461688,
   "median_share": 0.48519999999999996,
   "single_process_why": "did not run in isolation (memory): one live process per test file, ~195 GB per pair, 125 GiB machine"
@@ -175,6 +186,7 @@
   "pairs_iso": 15,
   "pairs_single": 35,
   "pairs_iso_failed": 27,
+  "pairs_iso_crashed": 27,
   "mean_share": 0.452096,
   "median_share": 0.3805,
   "single_process_why": "isolation not run (cost): peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-xarray.json)"
@@ -190,6 +202,7 @@
   "pairs_iso": 9,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.2517333333333333,
   "median_share": 0.0806,
   "single_process_why": null
@@ -205,6 +218,7 @@
   "pairs_iso": 37,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.4957972972972973,
   "median_share": 0.4156,
   "single_process_why": null
@@ -220,6 +234,7 @@
   "pairs_iso": 0,
   "pairs_single": 21,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6513818181818182,
   "median_share": 0.9274,
   "single_process_why": "NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode"
@@ -235,6 +250,7 @@
   "pairs_iso": 0,
   "pairs_single": 7,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": null,
   "median_share": null,
   "single_process_why": "no isolation run planned: NameRTS's own run recorded nothing on these pairs (NAMERTS_FULL_RERUN_PLAN.md)"
@@ -250,6 +266,7 @@
   "pairs_iso": 85,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.5240188235294118,
   "median_share": 0.5192,
   "single_process_why": null
@@ -265,6 +282,7 @@
   "pairs_iso": 0,
   "pairs_single": 25,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.354884,
   "median_share": 0.0233,
   "single_process_why": "isolation not run (cost): peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c (results/cloud/nriso_memory/b1b-sympy__sympy.json)"
@@ -280,6 +298,7 @@
   "pairs_iso": 15,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.2987666666666667,
   "median_share": 0.0437,
   "single_process_why": null
@@ -295,6 +314,7 @@
   "pairs_iso": 74,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6249986486486486,
   "median_share": 0.62445,
   "single_process_why": null
@@ -310,6 +330,7 @@
   "pairs_iso": 0,
   "pairs_single": 18,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.5230333333333334,
   "median_share": 0.9031,
   "single_process_why": "NameRTS's own mode for pylint is one process (n = 1): the stored rows are its mode"
@@ -325,6 +346,7 @@
   "pairs_iso": 0,
   "pairs_single": 8,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": null,
   "median_share": null,
   "single_process_why": "no isolation run planned: as B1b pytest (NameRTS's own run records nothing)"
@@ -340,6 +362,7 @@
   "pairs_iso": 84,
   "pairs_single": 0,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.6207142857142857,
   "median_share": 0.68265,
   "single_process_why": null
@@ -355,6 +378,7 @@
   "pairs_iso": 0,
   "pairs_single": 123,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.5176186991869919,
   "median_share": 0.5345,
   "single_process_why": "isolation not run (cost): peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b3-sympy__sympy.json)"
@@ -370,9 +394,10 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.018984,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  },
  "held-out/fsspec": {
   "cases": 50,
@@ -385,9 +410,10 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.156074,
   "median_share": 0.14545,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  },
  "held-out/networkx": {
   "cases": 50,
@@ -400,9 +426,10 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.019431999999999998,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  },
  "held-out/packaging": {
   "cases": 50,
@@ -415,9 +442,10 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.249804,
   "median_share": 0.1505,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  },
  "held-out/s3transfer": {
   "cases": 50,
@@ -430,9 +458,10 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.12841,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  },
  "held-out/urllib3": {
   "cases": 50,
@@ -445,8 +474,9 @@
   "pairs_iso": 0,
   "pairs_single": 50,
   "pairs_iso_failed": 0,
+  "pairs_iso_crashed": 0,
   "mean_share": 0.28425,
   "median_share": 0.25975000000000004,
-  "single_process_why": "isolation rerun not run: it waits for the user's go (2026-12-06); rows marked \"one process, provisional\""
+  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
  }
 }
