@@ -10,7 +10,7 @@ Partial: projects whose isolation runs are still in progress count only through 
 
 | Bench | Project | Pairs | Both modes | Errors | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | Mean share % 1-proc → iso | Median share % 1-proc → iso | Mean diff pts |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B1 | dask | 1 | 0 | 0 | 0 | 0 | 0 (0) → 0 (0) | 0 (0) → 0 (0) | 0 | — → — | — → — | — |
+| B1 | dask | 14 | 7 | 4 | 14 | 1 | 1 (1) → 1 (1) | 0 (0) → 0 (0) | 0 | 58.7 → 58.7 | 83.8 → 83.8 | +0.00 |
 | B1 | datasette | 52 | 52 | 0 | 104 | 6 | 6 (6) → 6 (6) | 0 (0) → 0 (0) | 0 | 64.3 → 64.4 | 77.7 → 77.7 | +0.07 |
 | B1 | loguru | 50 | 50 | 0 | 100 | 9 | 6 (6) → 6 (6) | 3 (3) → 3 (3) | 0 | 45.0 → 45.2 | 39.0 → 40.1 | +0.28 |
 | B1 | pvlib | 50 | 50 | 0 | 100 | 14 | 11 (11) → 11 (11) | 3 (3) → 3 (3) | 0 | 9.2 → 9.3 | 0.9 → 1.0 | +0.13 |
@@ -33,7 +33,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 
 | Bench | Project | Counted pairs | Isolated | Single-process: not run in isolation (memory, cost) | Single-process: isolated run failed | Single-process: no isolation run (why: note) | Note |
 |---|---|---|---|---|---|---|---|
-| B1 | dask | 50 | 0 | 50 | 0 | 0 | isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
+| B1 | dask | 50 | 7 | 43 | 0 | 0 | isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
 | B1 | datasette | 52 | 52 | 0 | 0 | 0 | — |
 | B1 | loguru | 50 | 50 | 0 | 0 | 0 | — |
 | B1 | pvlib | 50 | 50 | 0 | 0 | 0 | — |
@@ -62,7 +62,7 @@ Pooled per benchmark:
 
 | Bench | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | Mean share % 1-proc → iso | Mean diff pts (min, max) |
 |---|---|---|---|---|---|---|---|
-| B1 | 742 | 82 | 60 (60) → 61 (61) | 16 (16) → 16 (16) | 1 | 42.1 → 42.5 | +0.48 (-62.6, +95.3) |
+| B1 | 756 | 83 | 61 (61) → 62 (62) | 16 (16) → 16 (16) | 1 | 42.4 → 42.8 | +0.47 (-62.6, +95.3) |
 | B1b | 107 | 100 | 93 (93) → 93 (93) | 7 (7) → 7 (7) | 0 | 50.5 → 51.0 | +0.50 (-0.9, +16.2) |
 | B3 | 257 | 173 | 145 (140) → 147 (142) | 10 (10) → 10 (10) | 5 | 55.9 → 56.1 | +0.29 (-0.9, +14.0) |
 
@@ -70,9 +70,9 @@ Scenarios with no counted case (no stored failing-test list; time share only, le
 
 The final NameRTS tables (isolated where there is one, else single-process, per bench and project, with held-out): NAMERTS_FINAL.md (namerts_final.py).
 
-Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sympy__sympy.
+Counted projects with no isolated result in the files read: B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sympy__sympy.
 
-B1 dask (50 pairs without an isolated result): **isolation not run (cost)**: peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
+B1 dask (43 pairs without an isolated result): **isolation not run (cost)**: peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
 
 B1 xarray (35 pairs without an isolated result): **isolation not run (cost)**: peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-xarray.json).
 
