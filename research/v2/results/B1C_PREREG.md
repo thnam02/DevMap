@@ -289,3 +289,30 @@ Decision: **NameRTS (single-process) runs on all 12 projects; no project is "Nam
 still provisional: sqlalchemy and xarray had no step-4 row yet, and dask and sympy's lists are not frozen yet. Their
 multiples come from B1 and do not depend on the B1c times, so the decision does not wait for them. Per the rule, it is
 not revisited after results.
+
+**Amendment of 23 December 2026 (~02:15Z), dask and sympy move to the cloud (user's decision), before any tool runs on
+the cloud for these projects:**
+- The frozen pair lists are unchanged: dask 58 pairs (`results/b1c/dask/pairs.json`, sha256 2eab0f0d23a3...), sympy 52
+  (`results/b1c/sympy/pairs.json`, sha256 ddd9cd30bbfd...).
+- Plain runs (base and head, the three re-runs of failing tests) are redone on the cloud (c2d-standard-32) for exactly
+  the listed pairs, with B1's settings for the project, and each pair's tools use that plain run. B1's settings for
+  dask and sympy, as on the PC: the 1,800 s suite limit with a timeout handled as in B1 (final; not the cloud's
+  rerun-once rule), 12 visible CPUs (on the shared cores, never the long runs'), 65,536 open files; dask also with its
+  unit settings of its cloud check (CPU quota 1200%, the PC's memory as its memory limit, `MALLOC_ARENA_MAX=96` passed
+  to the test runs). Code: `research/v2/b1c.py` (`MOVED`, `redo_todo`, `compare`), `research/v2/cloud/b1ct_sched.py`
+  (keys `b1ct-PROJECT-rRANK-plain-aN`).
+- Whether a pair is breaking is taken from the cloud plain runs. Any pair whose status (eligible or not; breaking in S
+  or not) differs from the PC walk is listed in this file with both results, before any tool runs on that project
+  (`python b1c.py compare PROJECT` -> `results/b1c/PROJECT/PLAIN_REDO.md`); the project's go file is written only after
+  that.
+- The PC's tool rows for these projects (dask 9, sympy 7, plus those finishing at the move: dask ranks 9 and 10, sympy
+  ranks 7 and 8) are kept, marked superseded (`tools_superseded.jsonl`: machine changed), and never scored. The PC's
+  plain rows are kept and marked superseded the same way (`superseded.jsonl`); they define the frozen lists.
+- Order on the cloud: the redone plain runs and then ValueRTS and testmon for these two projects go to the front of
+  the queue, ahead of the later rounds of other projects, because they are now the last rows the declared test needs.
+  Long suites (sqlalchemy, xarray) keep their own cores.
+- sympy moves at once. dask moves only if its equivalence check on the c2d machine passes (two B1 pairs, full suite,
+  the same test ids and pass/fail as the PC), after its task and thread limits were checked against the PC's; if it
+  does not pass, dask stays on the PC.
+- Reason: the PC is short of disk, and the cloud machine is now as fast as the PC.
+- New B1c starts on the PC stopped at 2026-12-23 02:20:46Z (`overnight/b1c_pc.hold`); the pairs running then finished.
