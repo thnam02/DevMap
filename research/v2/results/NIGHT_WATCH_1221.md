@@ -1996,3 +1996,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   the stored B1 row in S and F (NameRTS 33, EkstaP 2,844); results/b1c/smoke/ekstap-namerts-datasette-r0.json pulled
   and committed. Ranks 1 and 2 (side-tree fix, together) still running.
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 07:32Z: 8 files pulled and committed, unpushed 0.
+
+## 2026-12-23T08:14Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 27, dask 30, all ok, no timeout; 37
+  still to queue. Load 19.7, MemAvailable 108 GiB, disk 166 GB free; rounds=[].
+- Smoke B1 datasette rank 1 (new code, run beside rank 2, own side trees smoke-...-r1-b1-nr-w0 / -b1-ek-w0): exit 0,
+  NameRTS (1,636) and EkstaP (2,844) equal to the stored B1 row in S and F; pulled, sha256 equal, committed. Rank 2
+  still running.
+- PC: no B1c unit, no timing block, C: 13 GB free; 5 commits were unpushed at the check (push retried below).
