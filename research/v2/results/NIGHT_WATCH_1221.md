@@ -2555,3 +2555,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   not counted as reruns here.)
 - PC: C: 13 GiB, pulls OK (19:14Z, 11 files), unpushed 0. Helpers running: timed runs 1-2, causes fix/fairness,
   testmon _mapping trace, call-failed replay, recorder-only failures.
+
+## 2026-12-23T19:16Z: item 5 (testmon _mapping.py trace) done
+- results/TESTMON_MAPPING_TRACE.md 0977ec4c7: pygments/styles/_mapping.py (data only) runs in full at pytest's own
+  start-up (pytest's terminalwriter imports pygments, and with the tree first on PYTHONPATH that is the tree's
+  pygments), before testmon starts coverage (testmon_core.py:531-532, at the first test); no filter excludes it (a
+  reload after coverage starts records it). Same for lexers/_mapping.py, formatters/_mapping.py, unistring.py (0 of
+  5,270 records). Experiment on a git-archive copy in /dev/shm, tests/contrast only. Deviation recorded: the helper
+  used B1's venv read-only (no install, no bytecode written) instead of a copy; nothing changed in it.
