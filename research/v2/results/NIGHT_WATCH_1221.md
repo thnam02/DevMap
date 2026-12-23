@@ -2226,3 +2226,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   above 80; b1ct_sched.py 65bd5f425 reads it (restarted 13:59Z, adopted 16 runs).
 - Kinds check running on the cloud (tmux lc3, read only, nice 19): dask and sympy since 11:29Z, then the ten
   projects' step-4 rows. B/C pairs to be superseded and rerun at 11 workers when it ends; per-row kind-A notes then.
+
+## 2026-12-23T14:15Z: kinds check on the ten projects done; 145 pairs rerun, 77 held for the user
+- Check (cloud, read only, 14:00-14:09Z; outputs results/b1c/loadcheck/kinds-20261223/). Flagged pairs (B or C),
+  with the pairs per kind:
+  datasette 47/55 (VR B 26, VR C 27, TM C 36); loguru 4/57 (VR C 2, TM C 2); pylint 52/52 (VR C 52); sphinx 51/51
+  (VR C 51, TM C 4); sqlalchemy 56/56 (VR B 56, VR C 56); xarray 12/56 (VR C 12); pvlib, pygments, seaborn, sqlglot 0.
+  Kind A disclosed: pygments 57 (VR + TM), pylint 52, sqlalchemy 56; dask r2 r3 r7 (276 each); sympy none.
+- Found: pylint's 4 and sphinx's 1 VR kind-C tests fail in every cloud row AND in all 3 PC B1 maps (11 workers):
+  failures recurring everywhere, which the user's kinds do not cover (A is for no record). 77 pairs flagged by such
+  tests only (pylint 40, sphinx 37): HELD, not superseded, question to the user. The other 145 flagged pairs
+  (datasette 47, loguru 4, pylint 12, sphinx 14, sqlalchemy 56, xarray 12) superseded and rerun once with 11 workers
+  for all tools per the user's rule (no ask).
+- Before the reruns overwrite them, the 40 declared comparison pairs' 31-worker artefacts (map, testmon DB,
+  selections, outcomes) were kept in proviso-work/v2/kept/cmp40-31w-20261223 (4.7 GB). Disk 140 GB.
+- Per-row kind-A notes: results/b1c/PROJECT/tools_notes.jsonl (dask: "no record: flaky-marked test, always run by the
+  tool", n 276); regenerated as new rows are checked.
