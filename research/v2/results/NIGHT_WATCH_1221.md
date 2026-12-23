@@ -2580,3 +2580,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Exploratory (PLAN 15): without the 6 B1 pygments non-Python cases, ValueRTS vs NameRTS 11/0 p 9.8e-4; ValueRTS vs
   EkstaP 1/3 p 0.625 (EkstaP ahead by 2, not significant; full set 7/3 p 0.344): for the user, possible draft wording.
 - Timed runs helper: its quiet check is waiting (other helpers' CPU jobs); least change: let it wait, no overlap.
+
+## 2026-12-23T19:29Z: the 75 recorder-only failures (item 3 of ~19:20Z) done
+- RECORDER_ONLY_FAILURES.md 40b96f329 (script recorder_only_failures.py c425efb03). Same 75 (B3 67, B1b sympy 8); none
+  is a missed failing test in any counted case. Groups: sympy test_pinjoint_arbitrary_axis 28 (own process per file:
+  Vector.simp set at import by other test modules; established); pylint wildcard import 26 (own process per file:
+  test_regr.py sys.path insert; established); seaborn test_theme_params 1 (own process + order; established); sphinx
+  4.x linkcheck 19 (port 7777 socket leak within the file, freed only by cyclic GC; mechanism established, recorder
+  timing likely); sphinx-11510 1 (not established; likely the other sphinx worker on port 7777 at the same time).
+- test_import_native_module_stubs: the same import-hook dependency (pyximport.install() at import of
+  test_ext_autodoc.py, MISS_DIAGNOSIS_SPHINX.md c49fd1af2), but ORDER_DEPENDENT.md lists the test (line 28, rows 32-36)
+  without describing the hook. Case b in all 40 B1 sphinx maps that contain it.
+- Copies in /dev/shm only (deleted); sphinx runs in a private network namespace.
