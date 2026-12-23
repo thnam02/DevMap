@@ -2248,3 +2248,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   the same test as rank 6's kind C; it passes on the PC's map). r1 has had its one rerun (31 -> 11 workers, for kind B):
   kept with the kind-C failure recorded, not rerun again (rule in B1C_PREREG.md f8282fdaf). Told the user.
 - Load 84 (1 min) after the 145 reruns started; loadwatch counts from now (limit 80 for 15 min -> 6 recordings).
+
+## 2026-12-23T14:17Z: night-watch check
+- Cloud: 15 cj units, none failed: dask r6 (its one rerun) r8 r9, sympy 4, datasette reruns 5, pylint r40, sphinx r1
+  (11 workers), pygments nrek 1. 219 step-4 pairs queued (dask/sympy remaining + the 145 kind B/C reruns).
+  Load 89 (1 min; 56 / 44 over 5 / 15 min) since the reruns began ~14:15Z; loadwatch counts 15 minutes above 80
+  before setting 6 recordings. MemAvailable 102 GiB, disk 141 GB.
+- pytest-impacted: loguru default running. Held-out NameRTS waits for slots (no memory stops).
+- Held for the user: 77 pylint/sphinx pairs (kind C failing also on the PC B1 maps).
+- PC: idle, hold kept; C: 13 GB; b1c_pull 14:12Z 37 files committed. Monitors armed (fault, row watcher).
