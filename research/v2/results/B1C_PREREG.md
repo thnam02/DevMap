@@ -316,3 +316,9 @@ the cloud for these projects:**
   does not pass, dask stays on the PC.
 - Reason: the PC is short of disk, and the cloud machine is now as fast as the PC.
 - New B1c starts on the PC stopped at 2026-12-23 02:20:46Z (`overnight/b1c_pc.hold`); the pairs running then finished.
+
+**Check result (23 December 2026, 03:10Z).** dask's equivalence check on the c2d machine (two B1 pairs,
+full suite, 12 visible CPUs 8-15,24-27, the PC's unit limits and B1's settings): EQUAL. Pair 001f4d0a: 17,458 test
+ids on both, 68 failing on both, 0 ids only on one side, 0 pass/fail differences; pair 0194ef49: 17,429 ids on both,
+0 differences (results/cloud_equiv/b1-dask.c2d.json; the 21 December n2d result kept as b1-dask.run7.json). dask
+moves: its plain runs are redone on the cloud from 03:10Z.
