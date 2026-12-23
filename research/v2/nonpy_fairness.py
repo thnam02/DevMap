@@ -240,9 +240,13 @@ def write(res):
         T = tab[b]
         L.append(f"| {b} | {T['breaking']} | {T['np_cases']} | "
                  + (", ".join(f"{p} {n}" for p, n in sorted(T["np_by_project"].items())) or "—") + " |")
-    L += ["", "Beside (not in the class): breaking cases whose failing tests are all either non-Python items or `.py` "
-          "files outside NameRTS's test-file heuristic (for example doctest items of package modules): "
-          + ", ".join(f"{b} {tab[b]['outside_heuristic_py_cases']}" for b in BENCH) + " more cases.", ""]
+    ob = collections.Counter(f"{x['bench']} {x['project']}" for x in res["outside_heuristic_py_cases"])
+    L += ["", "Beside (not in the class, not a claim about the harness): breaking cases whose failing tests are all "
+          "either non-Python items or `.py` files outside NameRTS's test-file heuristic *as written* (utils.py "
+          "124-152): " + ", ".join(f"{b} {tab[b]['outside_heuristic_py_cases']}" for b in BENCH) + " more cases ("
+          + ", ".join(f"{k} {v}" for k, v in sorted(ob.items())) + "). The harness widens the heuristic per project "
+          "(namerts_driver.py 121-137, NAMERTS_TEST_DIRS, e.g. sqlalchemy's `test/`), which this count does not "
+          "apply, so it is an upper bound only.", ""]
     L += ["## Complete and no-failing-test-selected, all breaking cases and without the NP cases", "",
           "| Benchmark | Tool | n (all) | Complete (all) | None selected (all) | n (without NP) | Complete (without NP) "
           "| None selected (without NP) | On the NP cases: complete / none selected |",
