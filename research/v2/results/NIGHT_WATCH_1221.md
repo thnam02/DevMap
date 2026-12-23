@@ -2125,3 +2125,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Item 3: B1C_PREREG.md 815d85e5 (dated note: harness condition, decided without any comparison looked at). Checker
   b1c_loadcheck.py being written; no dask/sympy tool row is used before it passes the check.
 - Item 4: same checker, once over the ten finished projects; counts to the user, no rerun.
+
+## 2026-12-23T12:05Z: design audit 9f-2 sent; worker-count verdict recorded
+- 9f-2 (user's request): design_audit_9f2.py 39e33ce8 -> results/audit/DESIGN_AUDIT_9f2.md c3c247af (json 397ab49d),
+  stored audit rows only, run on the idle PC at nice 19 (no cloud core used). B1: 243 function-body-only rows, v2.6.0
+  selects more than testmon on 130. Row's cause: fixture/session 85, function vs line 13, whole file 1, other 21, empty
+  extra set 10 (why testmon's stored share differs there is not established; listed apart). Sent from the scratch folder.
+- User's decision on the ten projects' 31-worker recordings, recorded in B1C_PREREG.md 7f6c6270 before any check:
+  (a) overload check on every step-4 row, (b) 4 pairs per project re-recorded with 11 workers and compared (map, S and
+  F selection); verdict rules as the user fixed them. Runs after dask/sympy tool runs, before scoring.
