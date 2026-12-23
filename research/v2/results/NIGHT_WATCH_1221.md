@@ -2673,3 +2673,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rerun record: sqlalchemy 17 checked: 2 clean, 15 kept with a second flag; whole-file test_suite.py failure 9 of the
   15 reruns of tonight (PC 10 of 52); kind B 6,659, kind C 12.
 - Tier 2: w1 networkx; w2 boto3, w3 fsspec in the load gate. PC: C: 13 GiB, pulls OK (21:32Z, 13 files), unpushed 0.
+
+## 2026-12-23T22:01Z: tier 2 failure kept aside: imp_heldout_urllib3_default
+- Exit 1 at 22:01:15Z after 15 s (log ~/cloud-logs/imp_heldout_urllib3_default.log): impacted.py commit_state
+  (line 134) runs `git add -A -- . :(exclude).dc-engine :(exclude).tdad`; urllib3's own .gitignore ignores .dc-engine,
+  and git refuses a pathspec naming an ignored path ("The following paths are ignored ... Use -f"). Deterministic, not
+  transient: not retried; kept aside and marked failed (job record exit 1; its claim stays, so no copy reruns it).
+  A harness fix under research/ (impacted.py) would be needed; not made tonight (night rule: least change). For the
+  user. Its no-dep-files twin will hit the same error.
+- 21:52-21:58Z: imp_heldout_boto3, fsspec, networkx exit 0.
