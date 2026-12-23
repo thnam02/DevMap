@@ -2004,3 +2004,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   NameRTS (1,636) and EkstaP (2,844) equal to the stored B1 row in S and F; pulled, sha256 equal, committed. Rank 2
   still running.
 - PC: no B1c unit, no timing block, C: 13 GB free; 5 commits were unpushed at the check (push retried below).
+
+## 2026-12-23T08:16Z: NameRTS/EkstaP smoke passed (later rounds still off until the dask/sympy compare)
+- B1 datasette rank 2 (new code, beside rank 1): exit 0, NameRTS (1,785) and EkstaP (2,844) equal to the stored B1 row
+  in S and F; pulled, sha256 equal, committed. With ranks 0 and 1 (committed earlier), the later-round folder fix and
+  the side-tree fix are smoke-tested on B1 datasette: 3 of 3 equal, two of them run at the same time.
+- The rounds file stays empty until dask's and sympy's plain runs are compared and listed (user, 23 Dec ~05:3xZ).
