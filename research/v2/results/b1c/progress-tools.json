@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T16:37:31Z",
+ "at": "2026-12-23T16:58:02Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -54,7 +54,7 @@
    "superseded_rows": 13,
    "hours": 7.06,
    "done_namerts_ekstap": 0,
-   "done_order_impacted": 16,
+   "done_order_impacted": 30,
    "later_round_error_rows": 0
   },
   "seaborn": {
@@ -74,7 +74,7 @@
    "superseded_rows": 0,
    "hours": 10.9,
    "done_namerts_ekstap": 0,
-   "done_order_impacted": 9,
+   "done_order_impacted": 57,
    "later_round_error_rows": 0
   },
   "sympy": {
@@ -99,10 +99,10 @@
   },
   "dask": {
    "pairs": 58,
-   "done_valuerts_testmon": 13,
+   "done_valuerts_testmon": 17,
    "error_rows": 0,
    "superseded_rows": 18,
-   "hours": 10.07,
+   "hours": 12.35,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -124,10 +124,10 @@
    "superseded_rows": 14,
    "hours": 8.53,
    "done_namerts_ekstap": 0,
-   "done_order_impacted": 0,
+   "done_order_impacted": 12,
    "later_round_error_rows": 0
   }
  },
- "hours": 116.93,
+ "hours": 119.21,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
