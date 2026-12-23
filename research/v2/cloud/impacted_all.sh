@@ -12,7 +12,7 @@ H=/home/thnam; V=$H/proviso-dev/research/v2; L=$H/cloud-logs/impacted_all.log; P
 say() { echo "$(date -u +%FT%TZ) $*" >> $L; }
 B1="dask datasette loguru pvlib pygments pylint seaborn sphinx sqlalchemy sqlglot sympy xarray"
 HO="boto3 fsspec networkx packaging s3transfer urllib3"
-SWE="mwaskom__seaborn pydata__xarray pylint-dev__pylint pytest-dev__pytest sphinx-doc__sphinx sympy__sympy"
+SWE="mwaskom__seaborn pallets__flask pydata__xarray pylint-dev__pylint pytest-dev__pytest sphinx-doc__sphinx sympy__sympy"
 jobs=()
 for cfg in default no-dep-files; do
   for p in $B1; do jobs+=("b1 $p $cfg"); done
