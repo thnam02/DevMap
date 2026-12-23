@@ -16,6 +16,9 @@ B1 dask chunk 3 (12 of 50 pairs): the same, after two oom-kills (results/cloud/n
 "isolation not run (cost)", a record with "pair_ids": "all" in results/cloud/nriso_memory/ (written by
 cloud/memguard.sh); its pairs without an isolated result take the stored single-process rows, labelled so. Every table
 shows per project how many pairs are isolated and how many single-process.
+(user, 2026-12-23) Held-out: its isolation (cloud/nriso_cloud.sh heldout; results/cloud/nriso/heldout-PROJECT.json,
+records keyed HO/PROJECT/ID12, bench "held-out", full commit id) is read as B1's, failing tests from the held-out rows;
+a held-out project enters the per-project pairs table once a file read holds a record of it.
 Output: results/stats/NAMERTS_ISOLATED_VS_ONEPROCESS.md and .json.
 """
 import glob
@@ -71,6 +74,7 @@ def pairs():
 
 COUNTED: set = set()
 CASES: dict = {}
+HO_CASES: dict = {}   # (user, 2026-12-23) held-out projects' cases (bench "held-out", full commit ids)
 
 
 def failing_map():
@@ -83,6 +87,8 @@ def failing_map():
     for c in cs:
         if c["bench"] in ("B1", "B1b", "B3"):
             CASES.setdefault((c["bench"], c["project"]), set()).add(str(c["id"]))
+        elif c["bench"] == "held-out":   # (user, 2026-12-23) counted once its isolation has records (main)
+            HO_CASES.setdefault((c["bench"], c["project"]), set()).add(str(c["id"]))
     COUNTED.update((c["bench"], c["project"]) for c in cs if c["bench"] in ("B1", "B1b", "B3"))
     for c in cs:
         r = c["row"]
@@ -106,6 +112,14 @@ def find_failing(fm, bench, proj, rid, sc):
 def main():
     ps, src = pairs()
     fm = failing_map()
+    # (user, 2026-12-23) held-out isolation (cloud/nriso_cloud.sh heldout: records keyed HO/..., bench "held-out") is read
+    # as B1's; a held-out project is counted (pairs table, the list of projects with no isolated result) once a file read
+    # holds a record of it, so the tables are unchanged until then
+    ho = {(r.get("bench"), r.get("project")) for r in ps.values() if r.get("bench") == "held-out"}
+    for bp, ids in HO_CASES.items():
+        if any(same_project(p, bp[1]) for b, p in ho):
+            CASES[bp] = ids
+            COUNTED.add(bp)
     mem = memory_skipped()
     skip_ids = {(b, p): {i for d in v for i in d["pair_ids"]} for (b, p), v in mem.items()}
     acc, rows = {}, []
@@ -242,7 +256,7 @@ def main():
         c = cov[f"{b} {p}"]
         if not note and c["single_pending"]:   # (2026-12-23) why no isolation run: namerts_final.WHY
             import namerts_final as NF
-            note = NF.WHY.get((b, p)) or ""
+            note = NF.WHY.get((b, p)) or (NF.WHY[("held-out", "*")] if b == "held-out" else "")
             c["note"] = note
         L.append(f"| {b} | {p} | {c['counted']} | {c['isolated']}" + (f" ({len(o_ids)})" if o_ids else "")
                  + f" | {c['single_memory']} | {c['single_failed']} | "
