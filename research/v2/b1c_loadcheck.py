@@ -425,7 +425,7 @@ def make_ref(p, n=REF_PAIRS):
         for tool, x in (("valuerts", vr), ("testmon", tm), ("valuerts_fail", vf), ("testmon_fail", tf)):
             sets[tool] = x if sets.get(tool) is None else sets[tool] & x
         used.append({"id": r["id"], "rank": r.get("rank"), "map_mtime": time.strftime(
-            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.stat(mp).st_mtime)), "passing": len(passing)})
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.stat(mp).st_mtime)), "collected": len(coll)})
         del tests
         if len(used) == n:
             break
