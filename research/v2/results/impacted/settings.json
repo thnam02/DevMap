@@ -61,5 +61,151 @@
  "b1c/sympy": {
   "module": "sympy",
   "layout": "sympy/ package at the root, tests inside its subpackages (sympy/*/tests): no tests directory given (B1c, 2026-12-22, from the layout of the B1c trees only)"
+ },
+ "b1/dask": {
+  "module": "dask",
+  "layout": "dask/ package at the root; tests inside the package (dask/*/tests), no root tests/ (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "b1/datasette": {
+  "module": "datasette",
+  "layout": "datasette/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/pvlib": {
+  "module": "pvlib",
+  "layout": "pvlib/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/pygments": {
+  "module": "pygments",
+  "layout": "pygments/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/pylint": {
+  "module": "pylint",
+  "layout": "pylint/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/seaborn": {
+  "module": "seaborn",
+  "layout": "seaborn/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/sphinx": {
+  "module": "sphinx",
+  "layout": "sphinx/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/sqlalchemy": {
+  "module": "lib/sqlalchemy",
+  "layout": "lib/sqlalchemy/ package, test/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "test"
+ },
+ "b1/sqlglot": {
+  "module": "sqlglot",
+  "layout": "sqlglot/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1/sympy": {
+  "module": "sympy",
+  "layout": "sympy/ package at the root; tests inside the package (sympy/*/tests), no root tests/ (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "b1/xarray": {
+  "module": "xarray",
+  "layout": "xarray/ package at the root; tests inside the package (xarray/tests), no root tests/ (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "heldout/boto3": {
+  "module": "boto3",
+  "layout": "boto3/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "heldout/fsspec": {
+  "module": "fsspec",
+  "layout": "fsspec/ package at the root; tests inside the package (fsspec/tests), no root tests/ (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "heldout/networkx": {
+  "module": "networkx",
+  "layout": "networkx/ package at the root; tests inside the package, no root tests/ (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "heldout/packaging": {
+  "module": "src/packaging",
+  "layout": "src/packaging/ package (src layout), tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "heldout/s3transfer": {
+  "module": "s3transfer",
+  "layout": "s3transfer/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "heldout/urllib3": {
+  "module": "src/urllib3",
+  "layout": "src/urllib3/ package (src layout), test/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "test"
+ },
+ "b1b/mwaskom__seaborn": {
+  "module": "seaborn",
+  "layout": "seaborn/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b3/mwaskom__seaborn": {
+  "module": "seaborn",
+  "layout": "seaborn/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1b/pallets__flask": {
+  "module": "src/flask",
+  "layout": "src/flask/ package (src layout), tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b3/pallets__flask": {
+  "module": "src/flask",
+  "layout": "src/flask/ package (src layout), tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1b/pydata__xarray": {
+  "module": "xarray",
+  "layout": "xarray/ package at the root; tests inside the package (xarray/tests) (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "b3/pydata__xarray": {
+  "module": "xarray",
+  "layout": "xarray/ package at the root; tests inside the package (xarray/tests) (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "b1b/pylint-dev__pylint": {
+  "module": "pylint",
+  "layout": "pylint/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b3/pylint-dev__pylint": {
+  "module": "pylint",
+  "layout": "pylint/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1b/pytest-dev__pytest": {
+  "module": "src/_pytest",
+  "layout": "src/_pytest/ (the implementation; src/pytest/ only re-exports it), testing/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "testing"
+ },
+ "b3/pytest-dev__pytest": {
+  "module": "src/_pytest",
+  "layout": "src/_pytest/ (the implementation; src/pytest/ only re-exports it), testing/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "testing"
+ },
+ "b1b/sphinx-doc__sphinx": {
+  "module": "sphinx",
+  "layout": "sphinx/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b3/sphinx-doc__sphinx": {
+  "module": "sphinx",
+  "layout": "sphinx/ package at the root, tests/ at the root (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)",
+  "tests_dir": "tests"
+ },
+ "b1b/sympy__sympy": {
+  "module": "sympy",
+  "layout": "sympy/ package at the root; tests inside the package (sympy/*/tests) (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
+ },
+ "b3/sympy__sympy": {
+  "module": "sympy",
+  "layout": "sympy/ package at the root; tests inside the package (sympy/*/tests) (2026-12-23, from the layout only: top-level entries at the project's first counted pair, before any selection)"
  }
 }
