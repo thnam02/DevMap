@@ -2435,3 +2435,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ~/proviso-logs/deleted_copies_20261223.txt); copies that differ from the cloud's (older versions) kept. ~6.9 GB freed
   inside WSL: reused by later writes, so C: does not rise until the virtual disk would have grown by that much.
   Kept: ~/.cache/huggingface (0.5 GB, could not be downloaded again if blocked), warm_base/rec, journal (needs root).
+
+## 2026-12-23T18:14Z: check
+- sqlalchemy (user ~18:05Z): repeat cancelled 18:06:05Z; B1C_PREREG.md 6514215a5 (amendment, B-fixed); checker 4853b3542
+  (B-fixed, tested on ranks 3 and 31: B 0, B_fixed 12, C 23/21). The 54-pair ValueRTS rerun is HELD by the user until
+  step 4 (the 12 tests alone, plain and under the recorder at 1 and 11 workers) reports; helper running; step 5 (kind C
+  against the PC's B1 maps) with it.
+- Cloud: 16 b1ct units (dask 3, sympy 5, seaborn nrek 7, pylint nrek 1), imp_b1_sqlalchemy_default running, 3 held-out
+  NameRTS chunks. No failed unit; load 43 (46.9 at 18:00Z); 57 GiB available (pytest-impacted sqlalchemy and NameRTS boto3
+  are large), 129 GB free; scheduler alive. dask 21 of 58, sympy 12 of 52; dask r20 clean: final.
+- PC: C: 12,533 MiB (12.24 GiB), level since the cleanup and the rows-only pulls; pulls pushed; monitors running.
