@@ -189,7 +189,7 @@ def tool_rows(p, machine, since=None):
         if r.get("status") != "ok" or r.get("error"):
             n["error"] += 1
             continue
-        if "tools_on" in r and r.get("tools_on") != ["testmon"]:
+        if "tools_on" in r and r.get("tools_on") not in (["testmon"], []):   # [] = ValueRTS-only rerun (per-tool rule, 23 Dec)
             n["other_tools_on"] += 1
             continue
         if since and r.get("start", "") < since:
