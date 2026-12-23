@@ -96,6 +96,31 @@ MOK = f"{H}/cloud-queue/moved.ok"
 # the moved projects' runs share one set of 12 CPUs (cpus_for: 8 physical cores, 4 of them with both threads): at most
 # one run per physical core, so that the 1,800 s limit is not met for load
 MOVED_MAX = 8
+# (2026-12-23 ~04:2xZ) two such sets: A = physical cores 8-15 (first threads, and the siblings of 8-11), as dask's check;
+# B = cores 0-7 the same way, used only while no long run (sqlalchemy, xarray) holds a core of 0-7 and none is queued,
+# so that the long suites keep their own cores. Each set takes at most MOVED_MAX runs (one per physical core).
+GROUPS = {"A": sorted([S.PHYS[i][0] for i in range(8, 16)] + [S.PHYS[i][1] for i in range(8, 12)]),
+          "B": sorted([S.PHYS[i][0] for i in range(0, 8)] + [S.PHYS[i][1] for i in range(0, 4)])}
+
+
+def group_of(key):
+    """the set a moved project's run in flight was given (from its cjob.sh command line)"""
+    r = subprocess.run(["pgrep", "-af", f"cloud/cjob.sh {key} "], capture_output=True, text=True).stdout
+    m = re.search(r"B1C_CPUS=([0-9,]+)", r)
+    cs = set(map(int, m.group(1).split(","))) if m else set()
+    return "B" if cs & set(GROUPS["B"]) else "A"
+
+
+def moved_room(fl, pins, want=()):
+    """the set the next moved project's run goes to, or None"""
+    n = {"A": 0, "B": 0}
+    for k, v in fl.items():
+        if v[0] in C.MOVED:
+            n[group_of(k)] += 1
+    if n["A"] < MOVED_MAX:
+        return "A"
+    b_free = not any(set(S.PHYS[c]) & set(GROUPS["B"]) for c in pins.values()) and not any(S.is_long(q) for q in want)
+    return "B" if b_free and n["B"] < MOVED_MAX else None
 
 
 def cap():
@@ -199,12 +224,12 @@ def status(p, ranks):
     return done, err
 
 
-def cpus_for(p, key, pins, short):
+def cpus_for(p, key, pins, short, grp=None):
     """B1C_CPUS / B1C_CPU for a run: xarray one CPU, sqlalchemy its core, the moved projects 12 CPUs of the shared zone
     (B1's PC: 12 visible; dask sizes its thread pools from them, TOOL_ADJUSTMENTS.md), the others the shared zone."""
     if p == "xarray":
         return f"B1C_CPU={S.long_cpus(p, pins[key])[0]}"
-    cs = S.long_cpus(p, pins[key]) if p in S.LONG else (short[:12] if p in C.MOVED else short)
+    cs = S.long_cpus(p, pins[key]) if p in S.LONG else (GROUPS[grp or "A"] if p in C.MOVED else short)
     return "B1C_CPUS=" + ",".join(map(str, cs))
 
 
@@ -221,8 +246,9 @@ def plain_errors(p):
 def launch_plain(p, r, n, fl):
     key = f"b1ct-{p}-r{r}-plain-a{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.limit_of(p)}"]
+    grp = moved_room(fl, S.zones(fl)[0])
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
-    env.append(cpus_for(p, key, pins, short))
+    env.append(cpus_for(p, key, pins, short, grp))
     # dask: MALLOC_ARENA_MAX (~/cloud-queue/unit_props/dask, the PC's arena count) reaches pytest only through envpass.py
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
            *([f"{V}/cloud/envpass.py"] if p in ("dask", "sqlglot") else []), f"{V}/b1c.py", "pair", p, str(r)]
@@ -244,8 +270,9 @@ def launch(p, r, n, fl, x="vt"):
     elif x == "more":
         # no-dep-files on from 22 Dec ~16:10Z (user; smoke test on 10 B1 pairs passed: results/b1c/smoke/nodep-*.json)
         env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default,no-dep-files"], "b1c_more.py"
+    grp = moved_room(fl, S.zones(fl)[0]) if p in C.MOVED else None
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
-    env.append(cpus_for(p, key, pins, short))
+    env.append(cpus_for(p, key, pins, short, grp))
     # no cloud/envpass.py: b1c_tools.py passes MALLOC_ARENA_MAX on itself (envpass imports pipeline before the tag's src)
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
            f"{V}/{script}", "pair", p, str(r)]
@@ -374,7 +401,7 @@ def main():
         while room > 0 and pwant:
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
-            if nshort >= len(short) or sum(1 for v in fl.values() if v[0] in C.MOVED) >= MOVED_MAX:
+            if moved_room(fl, pins, want) is None:
                 break
             p = max(pwant, key=lambda q: S.SUITE[q] * len(pwant[q]) / (1 + len(running.get(q, []))))
             r = pwant[p].pop(0)
@@ -389,9 +416,9 @@ def main():
         while room > 0 and want:
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
-            nmov = sum(1 for v in fl.values() if v[0] in C.MOVED)
-            cand = [p for p in want if (len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))
-                    and (p not in C.MOVED or nmov < MOVED_MAX)]
+            mroom = moved_room(fl, pins, want)
+            cand = [p for p in want if (mroom is not None if p in C.MOVED else
+                                        len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))]
             if not cand:
                 break
             # (2026-12-23) the moved projects first: the last rows the declared test needs
