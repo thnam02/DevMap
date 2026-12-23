@@ -2522,3 +2522,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   rows are already the 11-worker rerun of their pairs, so this is a second kind-C flag: kept and recorded, no third run.
 - PC helpers started: call-failed-always replay variant (side branch, PLAN.md first), the 75 recorder-only failures
   (RECORDER_ONLY_FAILURES.md); earlier: follow-ups 3-5 and the timed runs 1-2.
+
+## 2026-12-23T19:08Z: rerun at most once (user ~19:30Z)
+- B1C_PREREG.md 639fe8b22: a row is rerun at most once; a rerun row flagged again (B or C) is kept as recorded with
+  flag and counts; no third run on any project. sqlalchemy rank 2 stands flagged (B 741 outside the list, 1,461
+  test_suite.py set-up failures). The rerun goes on (ranks 3 and 31 were rerun in the trial: their trial rows are
+  their reruns, both kept with a second kind-C flag, 2 DDL tests each). Checked so far: r0 C 2 (FutureTableDDLTest
+  drop tests), r1 clean, r2 B 741.
+- Check (stored PC B1 data only): the 10 PC maps with the whole-file test_suite.py set-up failure (1,669-1,742 tests
+  always run): over their 20 row-scenarios the always-run tests add mean 0.107% of suite time (0.152% on the 14 with
+  a selection; 6 are full-suite rows, 0 added), max 0.189% (fe060eb8c4d4 S): the item-4 maximum is one of these maps.
+  Computed with the partial_records analysis (analyse.py restricted to sqlalchemy), scratchpad only.
+- The per-project rerun record for the paper (rerun rows, clean after rerun, kept with a second flag, tests without
+  a record; sqlalchemy whole-file failures beside the PC's 10 of 52): to be produced from the checker rows.
