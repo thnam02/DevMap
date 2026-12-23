@@ -1,5 +1,5 @@
 {
- "written": "2026-12-23T18:40:12Z",
+ "written": "2026-12-23T19:19:09Z",
  "cases": [
   {
    "bench": "B1",
@@ -133,14 +133,14 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/vim/phpcomplete.vim::"
@@ -159,14 +159,14 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/vim/phpcomplete.vim::"
@@ -205,14 +205,14 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/snippets/kusto/test_kusto.txt::"
@@ -231,14 +231,14 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/snippets/kusto/test_kusto.txt::"
@@ -277,14 +277,14 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/go/generics.go::"
@@ -303,14 +303,14 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/go/generics.go::"
@@ -349,14 +349,14 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/fstar/example.fst::"
@@ -375,14 +375,14 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/fstar/example.fst::"
@@ -419,13 +419,15 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/examplefiles/fstar/example.fst::"
    ],
@@ -443,13 +445,15 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/examplefiles/fstar/example.fst::"
    ],
@@ -509,14 +513,14 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/swift/test.swift::"
@@ -535,14 +539,14 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "import-time value",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "import-time value": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
    "sources": [
-    "MISS_CAUSES: ValueRTS's view lists import-time values and no changed function"
+    "PLAN.md 15: every missed failing test is a non-Python item"
    ],
    "tests": [
     "tests/examplefiles/swift/test.swift::"
@@ -558,13 +562,15 @@
    "tool": "namerts",
    "missed_visible": 2,
    "missed_original": 2,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 2
+    "failing test is not a Python test file, which the tool does not treat as a test": 2
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/examplefiles/vim/phpcomplete.vim::",
     "tests/examplefiles/vim/vimrc::"
@@ -583,13 +589,15 @@
    "tool": "ekstap",
    "missed_visible": 2,
    "missed_original": 2,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 2
+    "failing test is not a Python test file, which the tool does not treat as a test": 2
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/examplefiles/vim/phpcomplete.vim::",
     "tests/examplefiles/vim/vimrc::"
@@ -649,13 +657,15 @@
    "tool": "namerts",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/typesafety/test_logger.yml::invalid_add_argument"
    ],
@@ -673,13 +683,15 @@
    "tool": "ekstap",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "failing test is not a Python test file, which the tool does not treat as a test": 1
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/typesafety/test_logger.yml::invalid_add_argument"
    ],
@@ -736,13 +748,15 @@
    "tool": "namerts",
    "missed_visible": 30,
    "missed_original": 30,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 30
+    "failing test is not a Python test file, which the tool does not treat as a test": 30
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/typesafety/test_logger.yml::async_sink_options",
     "tests/typesafety/test_logger.yml::await_completion",
@@ -789,13 +803,15 @@
    "tool": "ekstap",
    "missed_visible": 30,
    "missed_original": 30,
-   "cause": "not diagnosed",
+   "cause": "failing test is not a Python test file, which the tool does not treat as a test",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 30
+    "failing test is not a Python test file, which the tool does not treat as a test": 30
    },
-   "sources": [],
+   "sources": [
+    "PLAN.md 15: every missed failing test is a non-Python item"
+   ],
    "tests": [
     "tests/typesafety/test_logger.yml::async_sink_options",
     "tests/typesafety/test_logger.yml::await_completion",
@@ -2026,6 +2042,81 @@
   },
   {
    "bench": "B3",
+   "project": "pylint-dev__pylint",
+   "id": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 1205,
+   "missed_original": 1205,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 1205
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "tests/checkers/unittest_base.py::TestBaseChecker::test_doc",
+    "tests/checkers/unittest_base.py::TestComparison::test_comparison",
+    "tests/checkers/unittest_base.py::TestDocstring::test_class_no_docstring",
+    "tests/checkers/unittest_base.py::TestDocstring::test_empty_docstring_function",
+    "tests/checkers/unittest_base.py::TestDocstring::test_empty_docstring_module",
+    "tests/checkers/unittest_base.py::TestDocstring::test_function_no_docstring_by_name",
+    "tests/checkers/unittest_base.py::TestDocstring::test_inner_function_no_docstring",
+    "tests/checkers/unittest_base.py::TestDocstring::test_long_function_nested_statements_no_docstring",
+    "tests/checkers/unittest_base.py::TestDocstring::test_long_function_no_docstring",
+    "tests/checkers/unittest_base.py::TestDocstring::test_missing_docstring_empty_module",
+    "tests/checkers/unittest_base.py::TestDocstring::test_missing_docstring_module",
+    "tests/checkers/unittest_base.py::TestDocstring::test_short_function_no_docstring",
+    "tests/checkers/unittest_base.py::TestMultiNamingStyle::test_multi_name_detection_exempt",
+    "tests/checkers/unittest_base.py::TestMultiNamingStyle::test_multi_name_detection_first_invalid",
+    "tests/checkers/unittest_base.py::TestMultiNamingStyle::test_multi_name_detection_group",
+    "tests/checkers/unittest_base.py::TestMultiNamingStyle::test_multi_name_detection_majority",
+    "tests/checkers/unittest_base.py::TestNameChecker::test_assign_to_new_keyword_py3",
+    "tests/checkers/unittest_base.py::TestNameChecker::test_module_level_names",
+    "tests/checkers/unittest_base.py::TestNameChecker::test_property_setters",
+    "tests/checkers/unittest_base.py::TestNamePresets::test_camel_case",
+    "tests/checkers/unittest_base.py::TestNamePresets::test_pascal_case",
+    "tests/checkers/unittest_base.py::TestNamePresets::test_snake_case",
+    "tests/checkers/unittest_base.py::TestNamePresets::test_upper_case",
+    "tests/checkers/unittest_base.py::TestNoSix::test_no_six",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_bitbucket_issue_164",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_check_protected_access_in_special_methods",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_check_protected_access_in_special_methods_deact",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_exclude_protected",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_private_attribute_hides_method",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_protected_attribute_hides_method",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_regression_non_parent_init_called_tracemalloc",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_super_init_not_called_regression",
+    "tests/checkers/unittest_classes.py::TestVariablesChecker::test_uninferable_attribute",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_class_deprecated_arguments",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_class_call",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_class_import",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_class_import_from",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_decorator",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_decorator_with_arguments",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_function",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_method",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_method_alias",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_module",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_deprecated_module_from",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_arg",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_arg_kwargs",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_kwarg",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_kwarg_kwarg",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_kwarg_only",
+    "tests/checkers/unittest_deprecated.py::TestDeprecatedChecker::test_function_deprecated_not_used"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 1205,
+   "testmon_record_s": 243.6,
+   "run_s": 1.0
+  },
+  {
+   "bench": "B3",
    "project": "pytest-dev__pytest",
    "id": "pytest-dev__pytest-11178::test/20240728_sweagent_gpt4o",
    "sc": "A",
@@ -3056,6 +3147,156 @@
   },
   {
    "bench": "B3",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 11693,
+   "missed_original": 11693,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 11693
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_calendar",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[strftime-%Y-%m-%d %H:%M:%S]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[time]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[week]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekday]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[time]"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 11693,
+   "testmon_record_s": 532.6,
+   "run_s": 1.6
+  },
+  {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 11950,
+   "missed_original": 11950,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 11950
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_calendar",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[strftime-%Y-%m-%d %H:%M:%S]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[time]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[week]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekday]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[time]"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 11950,
+   "testmon_record_s": 586.5,
+   "run_s": 0.2
+  },
+  {
+   "bench": "B3",
    "project": "sphinx-doc__sphinx",
    "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
    "sc": "A",
@@ -3309,6 +3550,81 @@
    "universe": 1649,
    "testmon_record_s": 102.5,
    "run_s": 61.1
+  },
+  {
+   "bench": "B3",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 11643,
+   "missed_original": 11643,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 11643
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_calendar",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[strftime-%Y-%m-%d %H:%M:%S]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[time]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[week]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekday]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[time]"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 11643,
+   "testmon_record_s": 517.5,
+   "run_s": 1.6
   },
   {
    "bench": "B3",
@@ -3993,6 +4309,81 @@
   {
    "bench": "B3",
    "project": "sympy__sympy",
+   "id": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 10395,
+   "missed_original": 10395,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 10395
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "sympy/algebras/tests/test_quaternion.py::test_issue_16318",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle_simplification",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_evalf",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_functions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_equal",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_global",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_pretty",
+    "sympy/assumptions/tests/test_context.py::test_assuming",
+    "sympy/assumptions/tests/test_context.py::test_assuming_nested",
+    "sympy/assumptions/tests/test_context.py::test_finally",
+    "sympy/assumptions/tests/test_context.py::test_remove_safe",
+    "sympy/assumptions/tests/test_matrices.py::test_MatrixSlice",
+    "sympy/assumptions/tests/test_matrices.py::test_det_trace_positive",
+    "sympy/assumptions/tests/test_matrices.py::test_diagonal",
+    "sympy/assumptions/tests/test_matrices.py::test_field_assumptions",
+    "sympy/assumptions/tests/test_matrices.py::test_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockDiagMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_determinant_trace",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_slices_blocks",
+    "sympy/assumptions/tests/test_matrices.py::test_non_atoms",
+    "sympy/assumptions/tests/test_matrices.py::test_non_trivial_implies",
+    "sympy/assumptions/tests/test_matrices.py::test_orthogonal",
+    "sympy/assumptions/tests/test_matrices.py::test_positive_definite",
+    "sympy/assumptions/tests/test_matrices.py::test_singular",
+    "sympy/assumptions/tests/test_matrices.py::test_square",
+    "sympy/assumptions/tests/test_matrices.py::test_symmetric",
+    "sympy/assumptions/tests/test_matrices.py::test_triangular",
+    "sympy/assumptions/tests/test_matrices.py::test_unitary",
+    "sympy/assumptions/tests/test_query.py::test_Add_queries",
+    "sympy/assumptions/tests/test_query.py::test_E",
+    "sympy/assumptions/tests/test_query.py::test_GoldenRatio",
+    "sympy/assumptions/tests/test_query.py::test_I",
+    "sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique",
+    "sympy/assumptions/tests/test_query.py::test_Rational_number",
+    "sympy/assumptions/tests/test_query.py::test_TribonacciConstant",
+    "sympy/assumptions/tests/test_query.py::test_algebraic",
+    "sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail",
+    "sympy/assumptions/tests/test_query.py::test_bounded",
+    "sympy/assumptions/tests/test_query.py::test_bounded_xfail",
+    "sympy/assumptions/tests/test_query.py::test_check_old_assumption"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 10395,
+   "testmon_record_s": 3800.8,
+   "run_s": 1.7
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
    "id": "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5",
    "sc": "A",
    "tool": "testmon",
@@ -4403,6 +4794,81 @@
    "universe": 9848,
    "testmon_record_s": 5194.9,
    "run_s": 885.3
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 1650,
+   "missed_original": 1650,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 1650
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "tests/test_api_translator.py::test_html_translator",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_html_",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_latex",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_man",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_pseudoxml",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_texinfo",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_text",
+    "tests/test_api_translator.py::test_html_with_set_translator_for_xml",
+    "tests/test_api_translator.py::test_json_set_translator_for_json",
+    "tests/test_api_translator.py::test_pickle_set_translator_for_pickle",
+    "tests/test_api_translator.py::test_singlehtml_set_translator_for_singlehtml",
+    "tests/test_application.py::test_add_is_parallel_allowed",
+    "tests/test_application.py::test_add_source_parser",
+    "tests/test_application.py::test_build_specific",
+    "tests/test_application.py::test_emit_with_nonascii_name_node",
+    "tests/test_application.py::test_events",
+    "tests/test_application.py::test_extension_in_blacklist",
+    "tests/test_application.py::test_extensions",
+    "tests/test_build.py::test_build_all[dirhtml]",
+    "tests/test_build.py::test_build_all[linkcheck]",
+    "tests/test_build.py::test_build_all[pseudoxml]",
+    "tests/test_build.py::test_build_all[singlehtml]",
+    "tests/test_build.py::test_build_all[text]",
+    "tests/test_build.py::test_build_all[xml]",
+    "tests/test_build.py::test_circular_toctree",
+    "tests/test_build.py::test_image_glob",
+    "tests/test_build.py::test_numbered_circular_toctree",
+    "tests/test_build.py::test_root_doc_not_found",
+    "tests/test_build_changes.py::test_build",
+    "tests/test_build_changes.py::test_no_changes",
+    "tests/test_build_dirhtml.py::test_dirhtml",
+    "tests/test_build_epub.py::test_build_epub",
+    "tests/test_build_epub.py::test_duplicated_toctree_entry",
+    "tests/test_build_epub.py::test_epub_anchor_id",
+    "tests/test_build_epub.py::test_epub_assets",
+    "tests/test_build_epub.py::test_epub_cover",
+    "tests/test_build_epub.py::test_epub_css_files",
+    "tests/test_build_epub.py::test_epub_writing_mode",
+    "tests/test_build_epub.py::test_escaped_toc",
+    "tests/test_build_epub.py::test_html_download_role",
+    "tests/test_build_epub.py::test_nested_toc",
+    "tests/test_build_gettext.py::test_build_gettext",
+    "tests/test_build_gettext.py::test_build_single_pot",
+    "tests/test_build_gettext.py::test_gettext_disable_index_entries",
+    "tests/test_build_gettext.py::test_gettext_index_entries",
+    "tests/test_build_gettext.py::test_gettext_template",
+    "tests/test_build_gettext.py::test_gettext_template_msgid_order_in_sphinxpot",
+    "tests/test_build_gettext.py::test_msgfmt",
+    "tests/test_build_html.py::test_alternate_stylesheets[index.html-expect0]",
+    "tests/test_build_html.py::test_alternate_stylesheets[index.html-expect1]"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 1650,
+   "testmon_record_s": 0.0,
+   "run_s": 0.4
   },
   {
    "bench": "B3",
@@ -4890,6 +5356,81 @@
   },
   {
    "bench": "B3",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 11825,
+   "missed_original": 11825,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 11825
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_calendar",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[ceil-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[floor-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[round-D]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[strftime-%Y-%m-%d %H:%M:%S]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[time]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[week]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekday]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[weekofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_field_access[year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[date]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[day]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofweek]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[dayofyear]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[hour]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_leap_year]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_month_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_quarter_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_end]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[is_year_start]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[microsecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[minute]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[month]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[nanosecond]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[quarter]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[second]",
+    "xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_field_access[time]"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 11825,
+   "testmon_record_s": 564.9,
+   "run_s": 1.3
+  },
+  {
+   "bench": "B3",
    "project": "sphinx-doc__sphinx",
    "id": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
    "sc": "A",
@@ -5239,6 +5780,81 @@
   {
    "bench": "B3",
    "project": "sympy__sympy",
+   "id": "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 10654,
+   "missed_original": 10654,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 10654
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "sympy/algebras/tests/test_quaternion.py::test_issue_16318",
+    "sympy/algebras/tests/test_quaternion.py::test_product_matrices",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle_simplification",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction_norm",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_evalf",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_functions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593",
+    "sympy/algebras/tests/test_quaternion.py::test_rotation_matrix_homogeneous",
+    "sympy/algebras/tests/test_quaternion.py::test_to_and_from_Matrix",
+    "sympy/algebras/tests/test_quaternion.py::test_to_euler",
+    "sympy/algebras/tests/test_quaternion.py::test_to_euler_iss24504",
+    "sympy/algebras/tests/test_quaternion.py::test_to_euler_numerical_singilarities",
+    "sympy/algebras/tests/test_quaternion.py::test_to_euler_options",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_equal",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_global",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_pretty",
+    "sympy/assumptions/tests/test_context.py::test_assuming",
+    "sympy/assumptions/tests/test_context.py::test_assuming_nested",
+    "sympy/assumptions/tests/test_context.py::test_finally",
+    "sympy/assumptions/tests/test_context.py::test_remove_safe",
+    "sympy/assumptions/tests/test_matrices.py::test_MatrixSlice",
+    "sympy/assumptions/tests/test_matrices.py::test_det_trace_positive",
+    "sympy/assumptions/tests/test_matrices.py::test_diagonal",
+    "sympy/assumptions/tests/test_matrices.py::test_field_assumptions",
+    "sympy/assumptions/tests/test_matrices.py::test_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockDiagMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_determinant_trace",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_slices_blocks",
+    "sympy/assumptions/tests/test_matrices.py::test_non_atoms",
+    "sympy/assumptions/tests/test_matrices.py::test_non_trivial_implies",
+    "sympy/assumptions/tests/test_matrices.py::test_orthogonal",
+    "sympy/assumptions/tests/test_matrices.py::test_positive_definite",
+    "sympy/assumptions/tests/test_matrices.py::test_singular",
+    "sympy/assumptions/tests/test_matrices.py::test_square",
+    "sympy/assumptions/tests/test_matrices.py::test_symmetric",
+    "sympy/assumptions/tests/test_matrices.py::test_triangular",
+    "sympy/assumptions/tests/test_matrices.py::test_unitary",
+    "sympy/assumptions/tests/test_query.py::test_Add_queries",
+    "sympy/assumptions/tests/test_query.py::test_E",
+    "sympy/assumptions/tests/test_query.py::test_GoldenRatio",
+    "sympy/assumptions/tests/test_query.py::test_I"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 10654,
+   "testmon_record_s": 3568.0,
+   "run_s": 1.3
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
    "id": "sympy__sympy-21432::test/20240728_sweagent_gpt4o",
    "sc": "A",
    "tool": "testmon",
@@ -5337,6 +5953,81 @@
    "universe": 10353,
    "testmon_record_s": 3800.4,
    "run_s": 1121.3
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-22914::verified/20241001_nfactorial",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 10353,
+   "missed_original": 10353,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 10353
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "sympy/algebras/tests/test_quaternion.py::test_issue_16318",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle_simplification",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_evalf",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_functions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_equal",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_global",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_pretty",
+    "sympy/assumptions/tests/test_context.py::test_assuming",
+    "sympy/assumptions/tests/test_context.py::test_assuming_nested",
+    "sympy/assumptions/tests/test_context.py::test_finally",
+    "sympy/assumptions/tests/test_context.py::test_remove_safe",
+    "sympy/assumptions/tests/test_matrices.py::test_MatrixSlice",
+    "sympy/assumptions/tests/test_matrices.py::test_det_trace_positive",
+    "sympy/assumptions/tests/test_matrices.py::test_diagonal",
+    "sympy/assumptions/tests/test_matrices.py::test_field_assumptions",
+    "sympy/assumptions/tests/test_matrices.py::test_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockDiagMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_determinant_trace",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_slices_blocks",
+    "sympy/assumptions/tests/test_matrices.py::test_non_atoms",
+    "sympy/assumptions/tests/test_matrices.py::test_non_trivial_implies",
+    "sympy/assumptions/tests/test_matrices.py::test_orthogonal",
+    "sympy/assumptions/tests/test_matrices.py::test_positive_definite",
+    "sympy/assumptions/tests/test_matrices.py::test_singular",
+    "sympy/assumptions/tests/test_matrices.py::test_square",
+    "sympy/assumptions/tests/test_matrices.py::test_symmetric",
+    "sympy/assumptions/tests/test_matrices.py::test_triangular",
+    "sympy/assumptions/tests/test_matrices.py::test_unitary",
+    "sympy/assumptions/tests/test_query.py::test_Add_queries",
+    "sympy/assumptions/tests/test_query.py::test_E",
+    "sympy/assumptions/tests/test_query.py::test_GoldenRatio",
+    "sympy/assumptions/tests/test_query.py::test_I",
+    "sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique",
+    "sympy/assumptions/tests/test_query.py::test_Rational_number",
+    "sympy/assumptions/tests/test_query.py::test_TribonacciConstant",
+    "sympy/assumptions/tests/test_query.py::test_algebraic",
+    "sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail",
+    "sympy/assumptions/tests/test_query.py::test_bounded",
+    "sympy/assumptions/tests/test_query.py::test_bounded_xfail",
+    "sympy/assumptions/tests/test_query.py::test_check_old_assumption"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 10353,
+   "testmon_record_s": 3800.4,
+   "run_s": 1.5
   },
   {
    "bench": "B3",
@@ -6021,6 +6712,156 @@
    "universe": 9897,
    "testmon_record_s": 5372.8,
    "run_s": 1560.3
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 10088,
+   "missed_original": 10088,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 10088
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "sympy/algebras/tests/test_quaternion.py::test_issue_16318",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_evalf",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_functions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_equal",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_global",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_pretty",
+    "sympy/assumptions/tests/test_context.py::test_assuming",
+    "sympy/assumptions/tests/test_context.py::test_assuming_nested",
+    "sympy/assumptions/tests/test_context.py::test_finally",
+    "sympy/assumptions/tests/test_context.py::test_remove_safe",
+    "sympy/assumptions/tests/test_matrices.py::test_MatrixSlice",
+    "sympy/assumptions/tests/test_matrices.py::test_det_trace_positive",
+    "sympy/assumptions/tests/test_matrices.py::test_diagonal",
+    "sympy/assumptions/tests/test_matrices.py::test_field_assumptions",
+    "sympy/assumptions/tests/test_matrices.py::test_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockDiagMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_determinant_trace",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_slices_blocks",
+    "sympy/assumptions/tests/test_matrices.py::test_non_atoms",
+    "sympy/assumptions/tests/test_matrices.py::test_non_trivial_implies",
+    "sympy/assumptions/tests/test_matrices.py::test_orthogonal",
+    "sympy/assumptions/tests/test_matrices.py::test_positive_definite",
+    "sympy/assumptions/tests/test_matrices.py::test_singular",
+    "sympy/assumptions/tests/test_matrices.py::test_square",
+    "sympy/assumptions/tests/test_matrices.py::test_symmetric",
+    "sympy/assumptions/tests/test_matrices.py::test_triangular",
+    "sympy/assumptions/tests/test_matrices.py::test_unitary",
+    "sympy/assumptions/tests/test_query.py::test_Add_queries",
+    "sympy/assumptions/tests/test_query.py::test_E",
+    "sympy/assumptions/tests/test_query.py::test_GoldenRatio",
+    "sympy/assumptions/tests/test_query.py::test_I",
+    "sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique",
+    "sympy/assumptions/tests/test_query.py::test_Rational_number",
+    "sympy/assumptions/tests/test_query.py::test_TribonacciConstant",
+    "sympy/assumptions/tests/test_query.py::test_algebraic",
+    "sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail",
+    "sympy/assumptions/tests/test_query.py::test_bounded",
+    "sympy/assumptions/tests/test_query.py::test_bounded_xfail",
+    "sympy/assumptions/tests/test_query.py::test_check_old_assumption",
+    "sympy/assumptions/tests/test_query.py::test_commutative",
+    "sympy/assumptions/tests/test_query.py::test_complex"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 10088,
+   "testmon_record_s": 3222.7,
+   "run_s": -0.2
+  },
+  {
+   "bench": "B3",
+   "project": "sympy__sympy",
+   "id": "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o",
+   "sc": "A",
+   "tool": "namerts",
+   "missed_visible": 9915,
+   "missed_original": 9915,
+   "cause": "file that fails to import or collect",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "file that fails to import or collect": 9915
+   },
+   "sources": [
+    "B3 row: session-level collection failure caused by the patch (b3.py causal rule)"
+   ],
+   "tests": [
+    "sympy/algebras/tests/test_quaternion.py::test_issue_16318",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_construction",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_functions",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication",
+    "sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_equal",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_global",
+    "sympy/assumptions/tests/test_assumptions_2.py::test_pretty",
+    "sympy/assumptions/tests/test_context.py::test_assuming",
+    "sympy/assumptions/tests/test_context.py::test_assuming_nested",
+    "sympy/assumptions/tests/test_context.py::test_finally",
+    "sympy/assumptions/tests/test_context.py::test_remove_safe",
+    "sympy/assumptions/tests/test_matrices.py::test_MatrixSlice",
+    "sympy/assumptions/tests/test_matrices.py::test_det_trace_positive",
+    "sympy/assumptions/tests/test_matrices.py::test_diagonal",
+    "sympy/assumptions/tests/test_matrices.py::test_field_assumptions",
+    "sympy/assumptions/tests/test_matrices.py::test_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockDiagMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_BlockMatrix",
+    "sympy/assumptions/tests/test_matrices.py::test_invertible_fullrank",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_determinant_trace",
+    "sympy/assumptions/tests/test_matrices.py::test_matrix_element_sets_slices_blocks",
+    "sympy/assumptions/tests/test_matrices.py::test_non_atoms",
+    "sympy/assumptions/tests/test_matrices.py::test_non_trivial_implies",
+    "sympy/assumptions/tests/test_matrices.py::test_orthogonal",
+    "sympy/assumptions/tests/test_matrices.py::test_positive_definite",
+    "sympy/assumptions/tests/test_matrices.py::test_singular",
+    "sympy/assumptions/tests/test_matrices.py::test_square",
+    "sympy/assumptions/tests/test_matrices.py::test_symmetric",
+    "sympy/assumptions/tests/test_matrices.py::test_triangular",
+    "sympy/assumptions/tests/test_matrices.py::test_unitary",
+    "sympy/assumptions/tests/test_query.py::test_Add_queries",
+    "sympy/assumptions/tests/test_query.py::test_E",
+    "sympy/assumptions/tests/test_query.py::test_GoldenRatio",
+    "sympy/assumptions/tests/test_query.py::test_I",
+    "sympy/assumptions/tests/test_query.py::test_Predicate_handler_is_unique",
+    "sympy/assumptions/tests/test_query.py::test_Rational_number",
+    "sympy/assumptions/tests/test_query.py::test_TribonacciConstant",
+    "sympy/assumptions/tests/test_query.py::test_algebraic",
+    "sympy/assumptions/tests/test_query.py::test_autosimp_used_to_fail",
+    "sympy/assumptions/tests/test_query.py::test_bounded",
+    "sympy/assumptions/tests/test_query.py::test_bounded_xfail",
+    "sympy/assumptions/tests/test_query.py::test_check_old_assumption",
+    "sympy/assumptions/tests/test_query.py::test_commutative",
+    "sympy/assumptions/tests/test_query.py::test_complex",
+    "sympy/assumptions/tests/test_query.py::test_complex_infinity"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 9915,
+   "testmon_record_s": 4609.0,
+   "run_s": 0.7
   },
   {
    "bench": "B3",
