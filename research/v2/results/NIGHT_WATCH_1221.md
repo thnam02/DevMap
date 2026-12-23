@@ -2397,3 +2397,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   queued once; artefacts in proviso-work/v2/kept/dask-r17-kindC-20261224. 3 of 17 dask pairs at 11 workers so far: sporadic
   (not in the PC maps' failure list), reruns clean; reported to the user.
 - dask r13 ValueRTS-only rerun (16:40:38Z): kind A only: final. dask r16: kind A only: final.
+
+## 2026-12-23T17:14Z: check
+- C: 12,587 MiB free (12.29 GiB; 12,687 MiB at ~15:30Z): the WSL disk grows ~50 MiB/h with the pulls. At this rate it
+  reaches 12 GiB (12,288 MiB) in ~6 h. No compaction (user rule); nothing on Windows changed; told the user.
+- Cloud: 13 b1ct units (dask 3, sympy 5, sphinx more 4, pylint more 1), 15 CPUs, 0 waiting, 88 queued. dask 18 of 58 done
+  (r17 ValueRTS-only rerun queued). No failed cj unit; load 27 (25 at 17:00Z); 93 GiB available, 133 GB free.
+- imp_b1_sqlalchemy_default still waits (since 16:27Z): slot.sh's ready-task gate (load + fresh + 1 <= 16) with dask/sympy
+  at 11 workers; the "more" runs (same tier) start in the same gaps. No nrek run starts while it waits. Watching.
+- sqlalchemy repeat waits (dask/sympy active). PC: v262jobs waits (its 12.5 GiB gate); pulls pushed; monitors running.
