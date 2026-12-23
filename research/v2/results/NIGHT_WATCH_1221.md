@@ -1846,3 +1846,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   at its own root, step-4 folder checked), deployed; later rounds stay off.
 - Reports sent: results/b1c/PAIR_LISTS.md (12 projects, 657 pairs), NAMERTS_ISOLATED_VS_ONEPROCESS.md, trackf/V262.md
   (note: the 9 pylint rows are equal after tree-path renaming).
+
+## 02:44Z — night-watch check
+
+- Cloud: no failed unit. Running: 8 long step-4 runs (sqlalchemy 5, xarray 3), sympy plain runs r0-r7 (since 02:35Z),
+  dask's check (since 02:27Z). 28 step-4 pairs queued (datasette's 21 reruns among them), 44 sympy plain runs to redo.
+  NameRTS: B1 dask c2 stopped for slots 02:26Z, 02:35Z (not counted). Load 81; MemAvailable 85 GiB; disk 169 GB.
+- PC: hold in force; sympy r7 ended 02:26:22Z; dask r10 and sympy r8 still running. C: 13 GB (over the 12 GB line),
+  MemAvailable 15 GiB. Nothing unpushed. nw4.sh's progress line made tolerant of the moved projects' entries.
