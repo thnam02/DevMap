@@ -1792,3 +1792,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   dask c2. Load 33. MemAvailable 40 GiB, disk 179 GB.
 - PC step 4: dask 6/58, sympy 4/52 done ok; dask r6, sympy r4, r5 running. C: 16 GB, MemAvailable 16 GiB. Nothing
   unpushed. Open with the user: the 21 datasette pairs.
+
+## 00:44Z — night-watch check
+
+- Cloud: no failed unit, no FAULT, no error row. sqlalchemy 42/56, xarray 39/56, 23 queued; 148.0 h. NameRTS: only B1
+  dask c2. Load 22. MemAvailable 50 GiB, disk 177 GB.
+- PC step 4: dask 7/58, sympy 4/52 done ok; dask r7, sympy r4, r5 running. C: 15 GB (17 GB at 21:44Z; the runner
+  holds at 14 GB and I tell the user), MemAvailable 12 GiB. Nothing unpushed. Open with the user: the 21 datasette pairs.
