@@ -1132,3 +1132,46 @@ cost is the test-time share already reported.
 **Steps.** Smoke: 5 B1 cases, all tools and orderings, with the per-test order printed for one case to check by eye.
 Then all cases. Output: results/stats/ORDERING.md and results/stats/ordering.json. D table and the primary comparison
 sent to the user first.
+
+## 14. Exploratory: tests that failed in the call phase during recording always run (user, 2026-12-24; recorded before any number)
+
+Exploratory, decided after the main results were seen. Not a tool change: the frozen tool (proviso-v2.6.2, 47a42433)
+is not changed, and no tag moves. Not chosen on held-out: held-out and B1c are not read for it. No verdict follows from
+it unless the user gives one.
+
+**Variant (callfail-always).** ValueRTS v2.6.2 as released (PROVISO_FIX unset), with one change in `_selection`
+(impact.py 1405-1408 at proviso-v2.6.2): a test whose map entry has `"ok": false` is selected whenever the change
+touches package code (`any_change = bool(funcs or module_level)`), exactly as an entry with `always` already is (set-up
+failures: `unrecorded`, `always: true`). `ok` is the call-phase `report.passed` the recorder writes (covplugin.py:711,
+685-689), so `ok: false` marks a call-phase failure and also a skip or xfail raised in the test body. An entry without
+an `ok` field is not flagged. Fixture records, the other rules, the fallbacks and full-suite selections are unchanged;
+when the change touches no package code (tests, data or pytest config only) the variant equals the default.
+
+**Where it lives.** A side branch `explore/callfail-always` from proviso-v2.6.2, in its own worktree under
+~/proviso-work, installed in its own venv. The change is behind a switch, `PROVISO_CALLFAIL_ALWAYS` (variant unless
+"0"); with "0" the branch's selection is v2.6.2's. Not merged, not tagged.
+
+**Default.** v2.6.2 as released: the branch with `PROVISO_CALLFAIL_ALWAYS=0`. Checked on every item against Track E's
+stored v2.6.0 raw default selection (`<sc>.selections_rerun`, configuration `v2.6.0`; v2.6.2's selection code equals
+v2.6.0's, the tag added only a recording step); every mismatch is reported.
+
+**Items, from the stored recordings only (no test is run, no recording redone).** Track E's items and set-up
+(v26_rerun.py through v262_rerun.setup, as abl262.py uses them): B1 608 pairs (scenarios S and F), B1b 295 instances
+(R), B3 366 cases (A); the map each item's Track E row names, its base outcomes, confirmed failures, universe,
+`b1.score` and the visible rule (B3: b3.session_visible). One selection per configuration per scenario.
+
+**Measures, default against variant.**
+- Complete cases: the selection holds every failing test. Visible rule first (no `missed_visible`), original beside
+  (no `missed`). Per benchmark (B1 S main, B1 F beside), and per project for B1.
+- Share of test time: `time_share` as b1.score gives it (plain-run durations of the selected tests over the
+  universe's), mean and median over the scenario-items.
+- Added tests: tests in the variant's selection (cut to the universe) and not in the default's, summed over items,
+  and how many of them are plain-run skips or expected failures (they cost no time): from the plain run's skips file
+  (`base_outcomes.json.skips`, test -> phase or kind) where the benchmark stores one (B1b sympy, B3). Where none is
+  stored (B1, B1b except sympy), a skip reads as passed and the split cannot be made: said so, with the added tests'
+  plain outcome (passed-or-skipped, failed, absent) and the time they add.
+- Also: items where the variant's selection differs; cases the variant makes complete; full-suite selections
+  (identical by construction).
+
+**Output.** results/CALLFAIL_ALWAYS_REPLAY.md and .json, from research/v2/callfail_replay.py (committed before the
+numbers).
