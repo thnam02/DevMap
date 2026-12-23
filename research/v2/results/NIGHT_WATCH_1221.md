@@ -2038,3 +2038,23 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   queued (later rounds and pytest-impacted wait for the compare, user 23 Dec ~05:3xZ), so nothing started. Load 10.9,
   MemAvailable 112 GiB, disk 166 GB free; rounds=[].
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 10:41Z: 7 files pulled and committed, unpushed 0.
+
+## 2026-12-23T11:09Z: user's four NameRTS items (23 Dec): findings so far
+- Item 4: Desktop\Research\namerts_final removed (user's go); files are sent from the scratch folder from now on.
+- Item 2: the PC's copies of the cloud NameRTS isolation files were from 21 Dec (results/cloud/nriso: 8 files older;
+  results/cloud/jobs: 77 nriso/smk/b1ct records missing or older). NRISO_ROWCHECK, NAMERTS_ISOLATED_VS_ONEPROCESS and
+  NAMERTS_FINAL sent this morning were made from those copies. All pulled (md5 equal to the cloud), committed, and the
+  three reports regenerated (c183a747, 192001aa, 3eab8bab). With the current records none of the four named jobs is a
+  success short of rows: B1 xarray c0 and c2 and B3 xarray c0 have every row (93/93 for B3); B1 dask c1's live record
+  is a memguard stop (the "success" with 1 row was its 21 Dec record, now set aside on the cloud). So no record is
+  relabelled. Only B1 dask c2 has error rows (4 of 12; they take the single-process entry). Figures: only B1 dask moves
+  (7 pairs now isolated, 43 single-process); no complete-case or share figure changes.
+- Item 2 (rerun): B3 xarray needs none (every counted case isolated). B1 xarray: 35 counted pairs have no isolated
+  result (left out under the three-stop rule on 22 Dec); they are queued at lowest priority with the stop count
+  starting now (being wired; not started).
+- Item 3: namerts_paired.py (cae26215) -> NAMERTS_PAIRED.md (ec7bc84c). Stored figures equal PAPER_CHECKS item 4.
+  Final: A1 B1 113/96 (17/0, p 1.5e-05; was 18/0, 7.6e-06); B1b 167 cases (was 143), 167/155 (12/0, p 0.00049); B3
+  290/255 (52/17, p 2.9e-05). A2 share final: B1 p 3.2e-10, B1b p 1.6e-06, B3 p 1.1e-09. Run in both modes: B1 408
+  (378 both selected, 109 differ by count, 1 with different misses; 30 only single-process), B1b 131 (107; 22; 0; 24
+  only isolated), B3 173 (173; 35; 5; 0). B1b moves over 0.5 points (case set 143 -> 167): reported to the user.
+- Item 1: held-out isolation being wired (namerts_isolation.py heldout mode, nriso_cloud.sh, nr_fill.py); not started.
