@@ -165,3 +165,6 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
   pytest-impacted, NameRTS, EkstaP) off since 20:30Z (nrek round overwrote 46 datasette selection files; rerun of the
   21 pairs asked). NameRTS isolation left out (three-stop rule): B1b sympy, B1 dask, B1 xarray, B3 sympy; their
   NameRTS result is the stored single-process rows (NAMERTS_ISOLATED_VS_ONEPROCESS.md). Track F V262 complete.
+- 12-23 02:44Z: dask and sympy move to the cloud (user, amendment in B1C_PREREG.md): PC holds new starts since 02:20Z;
+  sympy's 52 plain runs being redone on the cloud (8 running); dask's check on the c2d machine running (dask moves only
+  if it passes). datasette's 21 overwritten pairs queued for rerun. Reports sent: PAIR_LISTS.md, NameRTS table, V262.md.
