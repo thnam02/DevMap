@@ -469,3 +469,18 @@ flagged in a rerun (3 pairs), the clean tool's original entry stands (tools_pert
    _name_removed, _none_added, _none_removed. A rerun pair whose only kind-B tests are B-fixed is clean on kind B.
 4. Kind C (21 to 23 per trial pair, 16 shared): checked against the PC's stored B1 recordings of sqlalchemy; tests that
    fail there too are kind A. Either way the standing rule applies: a second kind-C flag is kept and recorded, no third run.
+
+**sqlalchemy: rerun started and "B-fixed" replaced by its cause (user's decision, 23 December 2026, ~18:50Z; no B1c
+comparison seen).**
+1. The 54-pair rerun goes ahead as decided (ValueRTS only, 11 workers, logical CPUs 30 and 31 shared with no other job,
+   one pair at a time, tier 1, normal scheduling; ranks 3 and 31: the trial rows). No change to the recorder or the
+   harness: B1's sqlalchemy recordings were made the same way.
+2. Diagnosis (23 Dec, cloud, rank 31's parent): the 12 tests pass alone in a plain run and are recorded under the
+   recorder with 1 worker. sqlalchemy's SQLite provisioning attaches "pysqlite_test_schema.db" (and the second test
+   schema) by a path relative to the working directory, the same in every process, and removes it on engine disposal;
+   the recorder runs one pytest process per test file in parallel in one directory, so these files collide ("attempt to
+   write a readonly database"). The kind "B-fixed" of 6514215a5 is replaced by this rule: tests that use sqlalchemy's
+   attached SQLite schema (defined from the test source by the schema they use, not by observed failure; listed once,
+   with the script that lists them) are not flagged and not rerun when they have no record or fail in a recording; the
+   count per pair is recorded. Any other kind-B or kind-C test is handled by the existing rules.
+3. Idea only, not for now: one working directory per recording process would remove the collision (no src change now).
