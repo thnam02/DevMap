@@ -90,6 +90,22 @@ KIND_A_LABEL = {("dask", "valuerts"): "no record: flaky-marked test, always run 
 # (user, 2026-12-23 ~15:10Z) tests declared flaky: kind A for both tools (not flagged, disclosed with the count)
 KIND_A_DECLARED = {"datasette": {"tests/test_api.py::test_homepage_sort_by_relationships":
                                  "flaky: fails in testmon's recording on 4 of the PC's 52 stored DBs too (user, 23 Dec)"}}
+# (user, 2026-12-23 ~18:05Z, B1C_PREREG.md) kind "B-fixed": no record on the cloud in every rerun of the project and
+# recorded on the PC (ValueRTS): listed per project, not flagged, not rerun, disclosed
+KIND_B_FIXED = {("sqlalchemy", "valuerts"): set([
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_col_targeting",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_col_targeting_union",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_column_names",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_crud",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_no_tables",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_reflect_system_table",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_reflect_user_table",
+        "test/dialect/sqlite/test_dialect.py::AttachedDBTest_sqlite+pysqlite_3_54_1::test_schema_names",
+        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_name_added",
+        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_name_removed",
+        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_none_added",
+        "test/engine/test_execute.py::SchemaTranslateTest_sqlite+pysqlite_3_54_1::test_schema_translate_map_keys_change_none_removed"
+    ])}
 KIND_A_GENERIC = {"valuerts": "no record on any machine (PC B1 maps and this recording); always run by the tool "
                               "(impact.py: a collected test not in the map is run)",
                   "testmon": "no record in testmon's DB on any machine (PC B1 DBs and this recording)"}
@@ -343,7 +359,9 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
         dec = set(KIND_A_DECLARED.get(p, {}))
         Ad = (B | C) & dec
         B, C = B - dec, C - dec
-        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af), "A_declared": sorted(Ad),
+        bf = KIND_B_FIXED.get((p, tool), set())
+        Bf, B = B & bf, B - bf
+        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C), "A_fail": sorted(Af), "A_declared": sorted(Ad), "B_fixed": sorted(Bf),
                       "A_label": KIND_A_LABEL.get((p, tool), KIND_A_GENERIC[tool]) if A else None,
                       "no_reference": refset is None}
         for k, xs in (("B", B), ("C", C)):
