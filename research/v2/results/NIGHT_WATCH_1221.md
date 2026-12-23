@@ -2417,3 +2417,21 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - dask 20 of 58, sympy 11 of 52. dask r17 ValueRTS-only rerun clean (all three test_string_ordering_dependents reruns clean);
   dask r18, r19 and sympy r9, r10, r11 clean: final.
 - PC: v262jobs waits (its 12.5 GiB gate); pulls pushed; monitors running.
+
+## 2026-12-23T18:03Z: C: disk (user's decisions ~17:50Z)
+- 1. User will run "powercfg /h off" on Windows; C: free is reported at the next check after it rises.
+- 2. The pulls were NOT rows-only: lanes/b1c_pull.sh also rsynced every cloud project's run outputs (maps, testmon DBs,
+  selections) to proviso-work/v2/PROJECT/b1c and dask/sympy b1c-cloud each round (~1.8 GB). Changed (82d2ea4e8): only
+  rows and reports (jsonl/json/md) come over; run outputs stay on the cloud. Loop restarted 17:54Z (tmux b1cpull), first
+  round 13 files, fine. cloud_pull.sh (trace rows and job records only) unchanged.
+- 3. Pull line: b1c_pull.sh skips a round under 8 GiB free on C: (CMIN_MIB 8192, logs PAUSE). v262jobs keeps 12.5 GiB.
+- 4. Cause (read only): ext4.vhdx 334.18 GiB (358,822,707,200 bytes) at 17:56Z; 319.9 GiB after the 20 Dec compaction
+  (night-watch reading, 21 Dec) = +14.3 GiB. Files written inside WSL since 20 Dec 17:00Z: 14.3 GiB, largest:
+  proviso-work/v2/dask 2.39 GiB, proviso-work/v2/sympy 2.28 GiB, proviso-work/v2/warm_base 1.51 GiB (rec), /var/log/journal
+  0.78 GiB, proviso-work/v2/sqlalchemy 0.66 GiB. ext4 holds 294.7 GiB of files now; ~39 GiB inside the file is free.
+- 5. Deleted inside WSL (no result files): /tmp/pytest-of-thnam (1.2 GB), four old /tmp/tmp*/reference temp dirs (21-22
+  Dec, not open, 1.15 GB), proviso-work/v2/dask/trees and sympy/trees (temporary trees, none open, 3.9 GB), ~/.cache/uv
+  (0.2 GB); copies of cloud run outputs whose sha256 equals the cloud's original (7,750 files, ~0.6 GB; list in
+  ~/proviso-logs/deleted_copies_20261223.txt); copies that differ from the cloud's (older versions) kept. ~6.9 GB freed
+  inside WSL: reused by later writes, so C: does not rise until the virtual disk would have grown by that much.
+  Kept: ~/.cache/huggingface (0.5 GB, could not be downloaded again if blocked), warm_base/rec, journal (needs root).
