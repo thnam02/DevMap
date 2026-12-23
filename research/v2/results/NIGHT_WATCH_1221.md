@@ -2082,3 +2082,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Correction to the morning note: B1 xarray's rerun is 8 pairs (c1: 4, c3: 4), the pairs with no isolated record.
   The other 27 of the 35 single-process pairs ran in isolation and NameRTS gave no selection (pytest-xdist node down
   or signal 11, no memory kill); they are not rerun unless the user says so. c0/c2 are complete and skipped.
+
+## 2026-12-23T11:44Z: plain runs done; dask/sympy compare; later rounds and pytest-impacted started; check
+- dask and sympy plain runs all redone on the cloud (dask 58/58, sympy 52/52). b1c.py compare: no pair differs
+  (breaking in S 15/15 for each); B1C_PREREG.md entry and PLAIN_REDO.md/plain_redo.json committed before any tool ran.
+  Go files written 11:29Z (pairs.json sha256 equal on PC, cloud and pushed copy).
+- Started together at 11:29Z: dask and sympy ValueRTS + testmon (8 runs per 12-CPU set A/B, one per physical core,
+  as b1ct_sched's moved-project placement); rounds file "more", "nrek" for the ten finished projects;
+  cloud/impacted_all.sh (IMPACTED_SWE=1: B1, held-out, B1b, B3; both configurations; 64 jobs, one at a time).
+- pytest-impacted: imp_b1_dask_default failed in 15 s, "no settings for b1/dask": the cloud's settings.json was the
+  22 Dec copy (3ed06e3b had not been deployed). Stopped at the job boundary (stop file, after datasette default),
+  settings.json deployed (md5 equal), restarted 11:43:41Z; failed jobs run again (only exit-0 records are skipped).
+  The datasette default job that ran on the old settings: its result is checked against the deployed settings before use.
+- Held-out NameRTS isolation: boto3 c0/c1 running offline. fsspec c0/c1 and networkx c0 were stopped by memguard's
+  B1C RULE for step-4 slots (MemAvailable 99-115 GiB, not memory stops, requeued; they wait for cores B1c leaves).
+- Cloud: 18 cj units active, none failed; load ~525 on 32 CPUs (16 dask/sympy suites); MemAvailable 61 GiB; disk 162 GB.
+- PC: idle, hold kept; C: 13 GB; b1c_pull 11:23Z pulled 8 files; unpushed pushed by this entry.
