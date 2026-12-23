@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T15:46:22Z",
+ "at": "2026-12-23T16:20:27Z",
  "projects": {
   "sympy": {
    "step4": true,
@@ -17,7 +17,7 @@
    "error_rows": 0,
    "left_out": [],
    "running": [],
-   "hours": 19.13
+   "hours": 21.19
   }
  },
  "note": "pairs done per tool, faults and hours only; no tool comparison"
