@@ -62,6 +62,19 @@ def rounds():
         return []
 
 
+def init_failed(r):
+    """(2026-12-23) a "nrek" row with status ok in which NameRTS or EkstaP did not start ("... init failed"): the
+    datasette rows of 22 Dec 20:25Z had it from shared side trees (fixed in b1c_tools.py). Such a row counts as an error
+    run: the pair runs once more, and after two it is left out and reported (FAULT line); the row is kept."""
+    for sc in ("S", "F"):
+        t = (r.get(sc) or {}).get("tools") or {}
+        for k in ("namerts", "ekstap"):
+            v = t.get(k)
+            if isinstance(v, dict) and "init failed" in str(v.get("error") or ""):
+                return True
+    return False
+
+
 def x_status(p, vt_start):
     """{round: (done ranks, {rank: error count})} from tools-nrek.jsonl and more.jsonl, rows after the pair's vt row."""
     out = {}
@@ -70,7 +83,7 @@ def x_status(p, vt_start):
     for r in (map(json.loads, open(f)) if os.path.exists(f) else []):
         if r.get("start", "") < vt_start.get(r.get("rank"), "9"):
             continue
-        if r.get("status") == "error" or r.get("error"):
+        if r.get("status") == "error" or r.get("error") or init_failed(r):
             e[r["rank"]] = e.get(r["rank"], 0) + 1
         else:
             d.add(r["rank"])
