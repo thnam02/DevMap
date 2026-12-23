@@ -1,8 +1,10 @@
 # One cause for every incomplete case, every tool, every benchmark
 
-**Regenerated 2026-12-23T18:40:16Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); testmon, EkstaP and ValueRTS unchanged. Causes of NameRTS's isolated misses come from the stored diagnoses where the same test was diagnosed, else "not diagnosed". The 19 Dec version: `CAUSES_ALL_TOOLS_20261219.md`.
+**Regenerated again 2026-12-23T19:19:14Z by `research/v2/causes_regen_1224.py` (user, 24 Dec) with stats_causes.py 547d15b66**: on B3 a tool that selected nothing now misses every failing test (11 NameRTS cases with a session-level collection failure were read as complete); the cause class "failing test is not a Python test file, which the tool does not treat as a test" (NameRTS and EkstaP, PLAN.md 15) and the B3 session-level rule (PLAN.md 15a) are new. The version before this one: `CAUSES_ALL_TOOLS_20261224a.md`.
 
-Written 2026-12-23T18:40:15Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.namerts_final.json` (run 2026-12-23T18:40:12Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS final rows). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
+**Regenerated 2026-12-23T19:19:14Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); testmon, EkstaP and ValueRTS unchanged. Causes of NameRTS's isolated misses come from the stored diagnoses where the same test was diagnosed, else "not diagnosed". The 19 Dec version: `CAUSES_ALL_TOOLS_20261219.md`.
+
+Written 2026-12-23T19:19:13Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.namerts_final.json` (run 2026-12-23T19:19:09Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS final rows). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
 
 **As far as the stored diagnoses go** (written before Part 1's fair variant; nothing new was diagnosed).
 
@@ -27,14 +29,14 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 | testmon | tool-specific (testmon: no record holds the changed block) | 0 | 0 | 0 | 5 | 5 |
 | testmon | not diagnosed | 10 | 0 | 3 | 8 | 21 |
 | testmon | **all incomplete** | 17 | 0 | 3 | 58 | 78 |
-| NameRTS | import-time value | 5 | 0 | 0 | 0 | 5 |
+| NameRTS | failing test is not a Python test file, which the tool does not treat as a test | 9 | 0 | 0 | 0 | 9 |
 | NameRTS | removed or renamed name | 3 | 0 | 0 | 0 | 3 |
-| NameRTS | file that fails to import or collect | 4 | 0 | 0 | 0 | 4 |
+| NameRTS | file that fails to import or collect | 4 | 0 | 0 | 11 | 15 |
 | NameRTS | tool-specific (NameRTS: does not track pytest's configuration) | 1 | 0 | 0 | 0 | 1 |
-| NameRTS | not diagnosed | 13 | 0 | 12 | 48 | 73 |
-| NameRTS | **all incomplete** | 26 | 0 | 12 | 48 | 86 |
-| EkstaP | import-time value | 5 | 0 | 0 | 0 | 5 |
-| EkstaP | not diagnosed | 5 | 0 | 4 | 5 | 14 |
+| NameRTS | not diagnosed | 9 | 0 | 12 | 48 | 69 |
+| NameRTS | **all incomplete** | 26 | 0 | 12 | 59 | 97 |
+| EkstaP | failing test is not a Python test file, which the tool does not treat as a test | 9 | 0 | 0 | 0 | 9 |
+| EkstaP | not diagnosed | 1 | 0 | 4 | 5 | 10 |
 | EkstaP | **all incomplete** | 10 | 0 | 4 | 5 | 19 |
 
 ## Not diagnosed, per tool
@@ -43,8 +45,8 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 |---|---|---|---|
 | ValueRTS v2.6.0 | 3 | 27 | 5 |
 | testmon | 21 | 78 | 19 |
-| NameRTS | 73 | 86 | 0 |
-| EkstaP | 14 | 19 | 0 |
+| NameRTS | 69 | 97 | 0 |
+| EkstaP | 10 | 19 | 0 |
 
 ### The 8 undiagnosed testmon cases on B3
 
@@ -64,14 +66,15 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 
 | Cause | Pair-scenarios with that cause (any tool) | v2.6.0 default completes | v2.6.0 + order-in-file completes |
 |---|---|---|---|
-| import-time value | 7 | 7 of 7 | 7 of 7 |
+| failing test is not a Python test file, which the tool does not treat as a test | 9 | 9 of 9 | 9 of 9 |
+| import-time value | 5 | 5 of 5 | 5 of 5 |
 | file read as data | 21 | 21 of 21 | 21 of 21 |
 | state shared within a test file | 20 | 8 of 20 | 19 of 20 |
 | state shared across test files | 15 | 0 of 15 | 12 of 15 |
 | removed or renamed name | 3 | 3 of 3 | 3 of 3 |
-| file that fails to import or collect | 5 | 5 of 5 | 5 of 5 |
+| file that fails to import or collect | 16 | 16 of 16 | 16 of 16 |
 | tool-specific | 8 | 6 of 8 | 6 of 8 |
-| not diagnosed | 85 | 75 of 85 | 79 of 85 |
+| not diagnosed | 82 | 72 of 82 | 76 of 82 |
 
 ## Every case
 
@@ -189,19 +192,19 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 ### NameRTS
 
 - B1 loguru `9311c763bb3528f87c3c5a13a25ec7387f2cc545` S: 17 missed visible (17 original) -> **tool-specific (NameRTS: does not track pytest's configuration)**; source: MISS_CAUSES: ValueRTS ran the full suite (pytest's configuration changed (pyproject.toml)); namerts_verify why: test file changed in the commit 17
-- B1 loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F: 30 missed visible (30 original) -> **not diagnosed**; namerts_verify why: None 30
-- B1 loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
+- B1 loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F: 30 missed visible (30 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 30
+- B1 loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
 - B1 pvlib `258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6` S: 1 missed visible (1 original) -> **file that fails to import or collect**; source: MISS_CAUSES: whole file failed to import or collect; namerts_verify why: test file deleted in the commit 1
 - B1 pvlib `ae7de9738e9714c5a87faece94f5f202486499ce` S: 1 missed visible (1 original) -> **removed or renamed name**; source: MISS_CAUSES message names first_solar_spectral_correction, which the pair removes or renames; namerts_verify why: test file changed in the commit 1
 - B1 pvlib `c18c79670528172194608ca60f84e517350fb94e` S: 1 missed visible (1 original) -> **removed or renamed name**; source: MISS_CAUSES message names sapm_spectral_loss, which the pair removes or renames; namerts_verify why: test file changed in the commit 1
-- B1 pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function; namerts_verify why: None 1
-- B1 pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function; namerts_verify why: None 1
-- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function; namerts_verify why: None 1
-- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
-- B1 pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function; namerts_verify why: None 1
-- B1 pygments `ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c` S: 2 missed visible (2 original) -> **not diagnosed**; namerts_verify why: None 2
+- B1 pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
+- B1 pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
+- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
+- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
+- B1 pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
+- B1 pygments `ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c` S: 2 missed visible (2 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 2
 - B1 pygments `c97c0b54f58d496e34f4b37eb9d0c482e79e21b3` S: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
-- B1 pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function; namerts_verify why: None 1
+- B1 pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item; namerts_verify why: None 1
 - B1 seaborn `03d703b80f0fcc20a037d476af0d1fb25b5f3870` S: 1 missed visible (1 original) -> **file that fails to import or collect**; source: MISS_CAUSES: whole file failed to import or collect; namerts_verify why: test file changed in the commit 1
 - B1 seaborn `3d3d715989d1a9cecc2b08fb23c695b6bb686754` S: 1 missed visible (1 original) -> **file that fails to import or collect**; source: MISS_CAUSES: whole file failed to import or collect; namerts_verify why: test file deleted in the commit 1
 - B1 seaborn `785708f4a4b5a4497958fa611df78da96b311879` S: 1 missed visible (1 original) -> **file that fails to import or collect**; source: MISS_CAUSES: whole file failed to import or collect; namerts_verify why: test file changed in the commit 1
@@ -227,8 +230,13 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B1b sympy__sympy `sympy__sympy-24353` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sympy__sympy `sympy__sympy-24661` R: 1 missed visible (1 original) -> **not diagnosed**
 - B3 mwaskom__seaborn `mwaskom__seaborn-3187::verified/20250720` A: 26 missed visible (26 original) -> **not diagnosed**
+- B3 pydata__xarray `pydata__xarray-6721::verified/20250726_m` A: 11643 missed visible (11643 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
+- B3 pydata__xarray `pydata__xarray-6938::verified/20240820_e` A: 11693 missed visible (11693 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
+- B3 pydata__xarray `pydata__xarray-7229::verified/20250726_m` A: 11825 missed visible (11825 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 pydata__xarray `pydata__xarray-7233::verified/20250726_m` A: 1986 missed visible (1986 original) -> **not diagnosed**
+- B3 pydata__xarray `pydata__xarray-7393::verified/20250720_m` A: 11950 missed visible (11950 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 pylint-dev__pylint `pylint-dev__pylint-4492::test/20240728_s` A: 2 missed visible (2 original) -> **not diagnosed**
+- B3 pylint-dev__pylint `pylint-dev__pylint-4970::verified/202507` A: 1205 missed visible (1205 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 pylint-dev__pylint `pylint-dev__pylint-5136::test/20250131_a` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 pylint-dev__pylint `pylint-dev__pylint-5231::test/20240620_s` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 pylint-dev__pylint `pylint-dev__pylint-5231::test/20240728_s` A: 1 missed visible (1 original) -> **not diagnosed**
@@ -248,6 +256,7 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202505` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202507` A: 5 missed visible (5 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9602::verified/202409` A: 5 missed visible (5 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9602::verified/202507` A: 1650 missed visible (1650 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9658::verified/202410` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9658::verified/202506` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9698::verified/202409` A: 2 missed visible (2 original) -> **not diagnosed**
@@ -260,6 +269,8 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sympy__sympy `sympy__sympy-21379::verified/20241202_am` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-21436::test/20241121_autoco` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-21596::verified/20250117_wa` A: 1 missed visible (1 original) -> **not diagnosed**
+- B3 sympy__sympy `sympy__sympy-21614::lite/20241117_reprod` A: 9915 missed visible (9915 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
+- B3 sympy__sympy `sympy__sympy-21930::verified/20250720_mi` A: 10088 missed visible (10088 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 sympy__sympy `sympy__sympy-21952::test/20241103_OpenHa` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-22080::verified/20250405_am` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-22080::verified/20250807_mi` A: 2 missed visible (2 original) -> **not diagnosed**
@@ -269,24 +280,27 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sympy__sympy `sympy__sympy-22840::lite/20241128_SWE-Fi` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-22840::lite/20241220_PatchK` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-22840::test/20241121_autoco` A: 3 missed visible (3 original) -> **not diagnosed**
+- B3 sympy__sympy `sympy__sympy-22914::verified/20241001_nf` A: 10353 missed visible (10353 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
+- B3 sympy__sympy `sympy__sympy-23117::lite/20250207_aegis_` A: 10395 missed visible (10395 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 - B3 sympy__sympy `sympy__sympy-23262::verified/20241002_li` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-23413::test/20240820_honeyc` A: 9 missed visible (9 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-23808::test/20250131_amazon` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-23808::test/20250227_sweage` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-24152::lite/20250515_codart` A: 1 missed visible (1 original) -> **not diagnosed**
+- B3 sympy__sympy `sympy__sympy-24539::verified/20250720_mi` A: 10654 missed visible (10654 original) -> **file that fails to import or collect**; source: B3 row: session-level collection failure caused by the patch (b3.py causal rule)
 
 ### EkstaP
 
-- B1 loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F: 30 missed visible (30 original) -> **not diagnosed**
-- B1 loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F: 1 missed visible (1 original) -> **not diagnosed**
-- B1 pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
-- B1 pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
-- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
-- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F: 1 missed visible (1 original) -> **not diagnosed**
-- B1 pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
-- B1 pygments `ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c` S: 2 missed visible (2 original) -> **not diagnosed**
+- B1 loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F: 30 missed visible (30 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
+- B1 pygments `ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c` S: 2 missed visible (2 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
 - B1 pygments `c97c0b54f58d496e34f4b37eb9d0c482e79e21b3` S: 1 missed visible (1 original) -> **not diagnosed**
-- B1 pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
+- B1 pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S: 1 missed visible (1 original) -> **failing test is not a Python test file, which the tool does not treat as a test**; source: PLAN.md 15: every missed failing test is a non-Python item
 - B1b pylint-dev__pylint `pylint-dev__pylint-5175` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b pytest-dev__pytest `pytest-dev__pytest-11148` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b pytest-dev__pytest `pytest-dev__pytest-11178` R: 1 missed visible (1 original) -> **not diagnosed**
