@@ -2186,3 +2186,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   73: all of dask/dataframe/io/tests/test_io.py, missing only at 31 workers (its recorder child wrote no part; cause
   not logged). Unmapped tests are always run by ValueRTS (impact.py:2211) and added by the harness: cost, never a miss.
   The p2p-shuffle recording failures at 31 workers pass at 11. No rule made; user decides.
+
+## 2026-12-23T13:14Z: night-watch check
+- Cloud: 17 cj units, none failed: dask r2 r3 r6 r7 (11 workers, still in testmon), sympy 4, pvlib nrek 8, held-out
+  NameRTS boto3 1. Load 20 (24 over 15 min). MemAvailable 86 GiB, disk 150 GB.
+- pytest-impacted: imp_b1_dask_default finished 13:10:15Z, exit 0 (peak 9.9 GiB); datasette default running next.
+- Held-out NameRTS: packaging started 12:56Z; chunks keep being stopped by the B1C RULE for step-4 slots (MemAvailable
+  83-88 GiB: not memory stops, not counted) and requeued; done pairs are skipped on each restart.
+- dask/sympy rows: no new cloud row since the 4 superseded ones; the row watcher is running (/tmp/lcwatch.sh).
+- PC: idle, hold kept; C: 13 GB; b1c_pull 13:09Z 110 files committed; unpushed 0. Monitors armed.
