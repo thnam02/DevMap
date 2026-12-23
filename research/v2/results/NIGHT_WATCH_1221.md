@@ -2471,3 +2471,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Helpers (read only, PC): the attached-schema test list from the source (script + list to be committed); the selection
   source answer for "setup failed" and "failed in call" entries with counts over B1/B1b/B3 maps and the 27 incomplete
   cases; per-project no-usable-record counts and their share of ValueRTS's test time on B1. Paper checks (24 Dec) running.
+
+## 2026-12-23T18:44Z: cloud priorities fixed (user ~18:40Z) carried out
+- B1C_PREREG.md 0a06cc888 (tier 1 a-d order, tier 2 three at a time, load band 28-34, scoring point, hard stop).
+- NameRTS projection and decision sent to the user (tier3_projection.md: all 12 admitted under the declared rule).
+- Tier 1 c) xarray: cloud/vrlane.sh 7ddbec40a, two lanes (tmux vrlane-xA CPU 28: ranks 4 13 32 36 42 48; vrlane-xB CPU 29:
+  10 30 35 41 47 66), ValueRTS only, 11 workers, B1C_CPU pinned as xarray's own runs; each waits for tier-3 runs already on
+  its CPU to end (nothing killed). b1ct_sched.py 9dd51db6e: lane files b1ct.reserved_cpus.LANE reserved, one cap place
+  each (tested on the cloud; restarted 18:39:51Z, alive, no Traceback). xarray ranks held from the scheduler.
+- Tier 2: impacted_all.sh 73f86301b: claiming copies (dry-tested); w1, w2 started 18:41:56Z (xarray, boto3), w3 starts when
+  the old loop ends after imp_b1_sympy_default (stop file).
+- Load band: cloud/fillband.sh 32595903d (tmux fillband; dry-tested): above 40 for 5 min stops tier 4 (requeue) then holds
+  tier 3; under 28 for 3 min with no tier-1 waiter allows them again. slot.sh 7da5da757: fill.hold4 holds tier-4 starts.
+  The 80-load rule (6 dask/sympy recordings) stays as the last resort.
+- Tier 1 d) the 40-pair comparison (cmp40.json, kept 31-worker artefacts): runner not written yet; it starts when dask's
+  queue empties (~9 h); sqlalchemy ranks 0, 1, 12, 20 get 11-worker recordings from the rerun anyway.
+- Open: the 8 leftover xarray isolation pairs (old tier 4) are not in the new tier list; nr_fill keeps them lowest.
