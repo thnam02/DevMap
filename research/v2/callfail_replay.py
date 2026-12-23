@@ -14,6 +14,8 @@ checked on every item against Track E's stored v2.6.0 raw default selection (<sc
 "v2.6.0") and its scored entry (rerun-v2.6.0/rows.jsonl).
 
 Records (one per item, appended, resumable): <PROVISO_WORK>/cfareplay/<bench>[_<project>].jsonl
+B1b: where no B1b worker tree still holds the map's fixed commit, it is rebuilt (fetch_or_rebuild) and used only if
+its commit id equals the map's; such records carry fixed_commit_rebuilt.
 Gate before each item: no timing block (v262_rerun._timing_blocks), C: free at least 8.5 GiB (else this job's own tree
 is deleted and it waits), then sidegate. Run under nice 19 / ionice idle with a memory cap.
 
@@ -95,7 +97,29 @@ def env_all(env):
                 os.environ[k] = v
 
 
+CUR = {"bench": None, "id": None}
+REBUILT = {}
+
+
+def fetch_or_rebuild(tree, src, want):
+    """B1b: the map's fixed commit from the B1b worker trees (rescore_v232._fetch_commit, as Track E); where no worker
+    tree still has it, rebuilt by rescore_v232._fixed_commit (base + test patch + fix, same identity and dates, as
+    impacted.py and miss_causes.py do) and used only if the rebuilt commit id equals the map's (same content)."""
+    import rescore_v232 as RS
+    got = _FETCH(tree, src, want)
+    if got or CUR["bench"] != "b1b" or not want:
+        return got
+    import swe_probe as P
+    if "meta" not in CUR:
+        CUR["meta"] = P.load_instances()
+    fc = RS._fixed_commit(tree, src, CUR["meta"][CUR["id"]])
+    REBUILT[CUR["id"]] = {"rebuilt": fc, "equal": fc == want}
+    return fc if fc == want else ""
+
+
 def gate(item):
+    w = item.split()
+    CUR["bench"], CUR["id"] = (w[1], w[2]) if len(w) >= 3 else (None, None)
     said = set()
     while True:
         why = []
@@ -217,6 +241,8 @@ def new_rows(row, scens, res, checks, rel, src, meta, bench, proj, b3_universe=N
     for k in ("included", "inclusion", "collect_failure", "reproduced", "status"):
         if k in row:
             rec[k] = row[k]
+    if row["id"] in REBUILT:
+        rec["fixed_commit_rebuilt"] = REBUILT[row["id"]]
     for sc in scens:
         ent = {n: res[sc][n]["entry"] for n, _ in CONFS}
         ch = dict(checks[sc])
@@ -279,7 +305,14 @@ def _summary(res, checks, scens):
                  "added": len(checks[sc]["added"])} for sc in scens}
 
 
+_FETCH = None
+
+
 def setup():
+    global _FETCH
+    import rescore_v232 as RS
+    _FETCH = RS._fetch_commit
+    RS._fetch_commit = fetch_or_rebuild
     G.setup([("cfa", "cfa")], "cfa", "cfaside")
     R.redo, R.new_rows, R.append_row, R.done_ids, R.preflight, R._summary = (redo, new_rows, append_row, done_ids,
                                                                              preflight, _summary)
