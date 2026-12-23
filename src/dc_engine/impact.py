@@ -1403,8 +1403,12 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
                     test_attrs_cls.setdefault(c, set()).add(attr)
     sel = []
     any_change = bool(funcs or module_level)
+    # (explore/callfail-always, 2026-12-24; exploratory, not in any release) a test whose recorded call phase did not
+    # pass (`ok` false: a failure, or a skip or xfail raised in the body) is run whenever package code changed, as a
+    # set-up failure (`always`) is; PROVISO_CALLFAIL_ALWAYS=0 gives v2.6.2's selection
+    callfail = os.environ.get("PROVISO_CALLFAIL_ALWAYS", "1") != "0"
     for node in dep.tests:
-        if any_change and dep.always(node):
+        if any_change and (dep.always(node) or (callfail and dep.tests[node].get("ok") is False)):
             sel.append(node)
             continue
         used = dep.classes(node)
