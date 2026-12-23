@@ -91,6 +91,10 @@ def missed(c, row, sc, tool):
             mv = VIS.b3_missed_visible(row, tool)
         except Exception:  # noqa: BLE001
             mv = e.get("missed_visible")
+        if mv is None and e.get("selected") == 0:
+            # (user, 2026-12-24) a tool that selected nothing misses every failing test: b3_missed_visible returns
+            # None for a session-level case (the b3 summary is the score), which was read as no miss
+            mv = list((row.get("A") or {}).get("failing") or e.get("missed") or [])
         return list(mv or []), list(e.get("missed") or [])
     e = SA._entry({"row": row}, sc, tool)
     if not e or "missed_visible" not in e:
