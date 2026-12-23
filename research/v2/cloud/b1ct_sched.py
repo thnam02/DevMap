@@ -109,6 +109,9 @@ MOK = f"{H}/cloud-queue/moved.ok"
 # the moved projects' runs share one set of 12 CPUs (cpus_for: 8 physical cores, 4 of them with both threads): at most
 # one run per physical core, so that the 1,800 s limit is not met for load
 MOVED_MAX = 8
+# (user, 2026-12-23 ~11:50Z: load 525 on 32 CPUs is too high for tool runs) at most 4 runs per set, 8 in total; the
+# other projects' runs are kept off both sets while a moved project has a run in flight or queued (aim: load under ~64)
+MOVED_MAX = 4
 # (2026-12-23 ~04:2xZ) two such sets: A = physical cores 8-15 (first threads, and the siblings of 8-11), as dask's check;
 # B = cores 0-7 the same way, used only while no long run (sqlalchemy, xarray) holds a core of 0-7 and none is queued,
 # so that the long suites keep their own cores. Each set takes at most MOVED_MAX runs (one per physical core).
@@ -122,6 +125,23 @@ def group_of(key):
     m = re.search(r"B1C_CPUS=([0-9,]+)", r)
     cs = set(map(int, m.group(1).split(","))) if m else set()
     return "B" if cs & set(GROUPS["B"]) else "A"
+
+
+def off_sets(short, fl, want=()):
+    """(user, 2026-12-23) the other projects' CPUs: the shared zone without sets A and B while a moved project has a run
+    in flight or queued"""
+    if any(v[0] in C.MOVED for v in fl.values()) or any(q in C.MOVED for q in want):
+        ab = set(GROUPS["A"]) | set(GROUPS["B"])
+        return [c for c in short if c not in ab]
+    return short
+
+
+def n_other_short(fl, pins):
+    return sum(1 for k, v in fl.items() if k not in pins and v[0] not in C.MOVED)
+
+
+def moved_active(fl, want=()):
+    return any(v[0] in C.MOVED for v in fl.values()) or any(q in C.MOVED for q in want)
 
 
 def moved_room(fl, pins, want=()):
@@ -275,6 +295,9 @@ def launch(p, r, n, fl, x="vt"):
     key = f"b1ct-{p}-r{r}-a{n}" if x == "vt" else f"b1ct-{p}-r{r}-{x}-a{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=" + ",".join(ROUND["tools"])]
     script = "b1c_tools.py"
+    # (user, 2026-12-23 ~11:50Z) ValueRTS's recording starts PROVISO_WORKERS processes (pipeline.WORKERS: os.cpu_count()
+    # - 1 when unset, which ignores the run's CPU set: 31 here, 11 on B1's PC with 12 CPUs). B1's value: 11, all rounds.
+    wk = ["PROVISO_WORKERS=11"]
     if x == "nrek":
         wr = os.path.realpath(f"{H}/proviso-work/v2")     # NameRTS refuses paths through the /home/thnam link
         env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=namerts,ekstap", "B1_EKSTAP=1",
@@ -283,8 +306,11 @@ def launch(p, r, n, fl, x="vt"):
     elif x == "more":
         # no-dep-files on from 22 Dec ~16:10Z (user; smoke test on 10 B1 pairs passed: results/b1c/smoke/nodep-*.json)
         env, script = ["B1C_MACHINE=cloud", "B1C_IMPACTED_CONFIGS=default,no-dep-files"], "b1c_more.py"
+    env += wk
     grp = moved_room(fl, S.zones(fl)[0]) if p in C.MOVED else None
     pins, short, res = S.zones({**fl, key: (p, r, "a")})
+    if p not in C.MOVED:
+        short = off_sets(short, fl)
     env.append(cpus_for(p, key, pins, short, grp))
     # no cloud/envpass.py: b1c_tools.py passes MALLOC_ARENA_MAX on itself (envpass imports pipeline before the tag's src)
     cmd = ["bash", f"{V}/cloud/cjob.sh", key, str(S.RES.get(p, 2)), "1", "audit", "/usr/bin/env", *env, S.PY[p], "-u",
@@ -430,8 +456,12 @@ def main():
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
             mroom = moved_room(fl, pins, want)
+            # (user, 2026-12-23) the other projects off sets A and B while a moved project has work: their short runs
+            # on what is left, one per logical CPU; long runs (a physical core each) wait, every core touching A or B
+            ma, so = moved_active(fl, want), off_sets(short, fl, want)
             cand = [p for p in want if (mroom is not None if p in C.MOVED else
-                                        len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))]
+                                        (len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else
+                                        n_other_short(fl, pins) < len(so))]
             if not cand:
                 break
             # (2026-12-23) the moved projects first: the last rows the declared test needs
@@ -450,7 +480,9 @@ def main():
         while room > 0 and xwant:      # later rounds: the places no vt pair could take
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
-            cand = [p for p in xwant if (len(pins) < S.LONG_MAX if S.is_long(p) else nshort < len(short))]
+            ma, so = moved_active(fl, want), off_sets(short, fl, want)
+            cand = [p for p in xwant if ((len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else
+                                         n_other_short(fl, pins) < len(so))]
             if not cand:
                 break
             p = cand[0]
