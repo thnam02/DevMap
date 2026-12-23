@@ -1900,3 +1900,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   their own cores); not idle cleared work. datasette's 21 reruns all done (55/55, 03:56Z). Step 4: 8 of 10 cloud
   projects complete; xarray 54/56, sqlalchemy 54/56. Load 15; MemAvailable 98 GiB; disk 166 GB.
 - PC: no B1c unit; C: 13 GB; nothing unpushed.
+
+## 04:44Z — night-watch check
+
+- Cloud: no failed unit. 9 runs: sqlalchemy r63 (core 3, the last step-4 pair of the cloud projects), dask plain
+  r0-r3, sympy plain r8-r11. xarray 56/56 done 04:42Z; sqlalchemy 55/56. Fewer than 12 busy with 94 plain runs
+  queued: held by the long-core rule (set B includes core 3) until r63 ends (started 03:34:07Z; sqlalchemy pairs median
+  4,996 s, max 6,518 s, so ~05:00-05:20Z). Not changed: the wait is under an hour. Load 15; MemAvailable 110 GiB;
+  disk 166 GB.
+- PC: no B1c unit; C: 13 GB; nothing unpushed.
