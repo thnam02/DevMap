@@ -37,6 +37,16 @@ Definitions (user, 2026-12-23; conservative):
                   of them): a harness or isolation difference rather than load (e.g. pygments: testmon is run with
                   --ignore for extension-less example files, so they are never in its DB). "Sporadic": a flagged pair
                   with at least one non-recurrent lost test. The flag itself is not changed by this split.
+  kinds           (user, 2026-12-23 ~14:00Z; flags) per tool, every lost test is one of:
+                  A  no record (absent, or ValueRTS unrecorded) and also no record in the project's kind-A reference:
+                     the PC's B1 artefacts (11 workers) of REF_PAIRS B1 pairs, missing in all of them ("ref" mode,
+                     results/b1c/loadcheck/kindA_ref/PROJECT.json). Recurring everywhere: disclosed, not flagged.
+                     The report also says whether each A test is lost in every checked row.
+                  B  no record in this recording but recorded on the PC's B1 maps (lost in this recording); flagged.
+                  C  recorded as failed in the recording, passed in the plain run; flagged.
+                  testmon_no_db (testmon recorded nothing) counts as B. No reference for a project/tool -> no A (all B).
+                  flagged = any B or C; the literal reasons (above) are kept in "reasons", the kind ones in
+                  "flag_reasons".
   concurrent_jobs other test-running jobs on the machine (tool rows of every round and plain rows, all projects, from
                   their start and secs) overlapping the row's run: a count of jobs, not a load figure.
 
@@ -50,6 +60,8 @@ Later rounds (item 4), per tool:
 
   python b1c_loadcheck.py check PROJECT [--since ISO] [--out FILE] [--machine M] [--ranks 1,2,..]
   python b1c_loadcheck.py report PROJECT... [--since ISO] [--in DIR] [--machine M]
+  python b1c_loadcheck.py ref PROJECT [--out FILE]   (on the PC: the kind-A reference from REF_PAIRS B1 pairs)
+  python b1c_loadcheck.py notes PROJECT --in DIR [--out FILE]   (per-row kind-A notes, tools_notes.jsonl lines)
       (--in DIR: read DIR/PROJECT.jsonl written by check instead of checking again)"""
 import argparse
 import calendar
@@ -68,6 +80,13 @@ if not os.path.isdir(RES):   # run from a copy outside the repo (e.g. /tmp on th
     RES = os.path.join(os.getcwd(), "results", "b1c")
 WORK_BASE = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 SLACK_BEFORE, SLACK_AFTER = 60, 600
+REF_PAIRS = 3
+REF_DIR = os.path.join(RES, "loadcheck", "kindA_ref")
+# kind-A labels fixed after a diagnosis (user, 2026-12-23); a project/tool without one gets the generic label
+KIND_A_LABEL = {("dask", "valuerts"): "no record: flaky-marked test, always run by the tool"}
+KIND_A_GENERIC = {"valuerts": "no record on any machine (PC B1 maps and this recording); always run by the tool "
+                              "(impact.py: a collected test not in the map is run)",
+                  "testmon": "no record in testmon's DB on any machine (PC B1 DBs and this recording)"}
 
 
 def jl(path):
@@ -302,6 +321,26 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
                     if s:
                         out["reasons"].append(f"testmon_{k}")
     out["testmon"] = t
+    ref = load_ref(p)
+    out["kindA_ref"] = (ref or {}).get("pairs")
+    fr = []
+    for tool, d in (("valuerts", v), ("testmon", t)):
+        lb = d.get("lost_by")
+        if lb is None:
+            continue
+        refset = set((ref or {}).get(tool) or ()) if ref and tool in ref else None
+        nore = set(lb.get("absent") or ()) | set(lb.get("unrecorded") or ())
+        A = nore & refset if refset is not None else set()
+        B, C = nore - A, set(lb.get("failed") or ())
+        d["kinds"] = {"A": sorted(A), "B": sorted(B), "C": sorted(C),
+                      "A_label": KIND_A_LABEL.get((p, tool), KIND_A_GENERIC[tool]) if A else None,
+                      "no_reference": refset is None}
+        for k, xs in (("B", B), ("C", C)):
+            if xs:
+                fr.append(f"{tool}_{k}")
+    if "testmon_no_db" in out["reasons"]:
+        fr.append("testmon_B")
+    out["flag_reasons"] = sorted(set(fr))
     # later rounds
     lat = {}
     mrows = [x for x in more if x.get("rank") == r["rank"] and x.get("start", "") >= r["start"]]
@@ -330,8 +369,81 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
                           "run-time-only dependencies)" if cdir else "not checkable: no cache kept")
         lat[tool] = e
     out["later"] = lat
-    out["flagged"] = bool(out["reasons"])
+    out["flagged"] = bool(out["flag_reasons"])
     return out
+
+
+_REF = {}
+
+
+def load_ref(p):
+    if p not in _REF:
+        f = os.path.join(REF_DIR, f"{p}.json")
+        if not os.path.exists(f):
+            f = os.path.join(os.getcwd(), "results", "b1c", "loadcheck", "kindA_ref", f"{p}.json")
+        _REF[p] = json.load(open(f)) if os.path.exists(f) else None
+    return _REF[p]
+
+
+def make_ref(p, n=REF_PAIRS):
+    """The PC's B1 artefacts (WORK/P/b1/ID12: base_outcomes.json + covmap.json + testmondata, 11 workers): per tool,
+    the tests passing in that pair's plain outcomes with no record in its artefact, intersected over the first n B1
+    pairs (B1 rows, status ok, in rank order) whose artefacts are all kept and whose map is recorded at the parent."""
+    W = os.path.join(WORK_BASE, p)
+    b1 = os.path.join(os.path.dirname(RES), "b1", p)
+    rows = []
+    for fn in sorted(os.listdir(b1)) if os.path.isdir(b1) else []:
+        if re.fullmatch(r"rows\.w\d+\.jsonl", fn):
+            rows += [r for r in jl(os.path.join(b1, fn)) if r.get("status") == "ok" and r.get("id")]
+    rows.sort(key=lambda r: (r.get("rank", 10 ** 6), r["id"]))
+    seen, used, sets = set(), [], {"valuerts": None, "testmon": None}
+    for r in rows:
+        i12 = r["id"][:12]
+        if i12 in seen:
+            continue
+        seen.add(i12)
+        d = os.path.join(W, "b1", i12)
+        base = stored(os.path.join(d, "base_outcomes.json"))
+        mp, db = os.path.join(d, "covmap.json"), os.path.join(d, "testmondata")
+        if base is None or not os.path.exists(mp) or not os.path.exists(db):
+            continue
+        tests, commit, _ = map_tests(mp)
+        if not commit or commit != r.get("parent"):   # the map records the parent (as in check_row)
+            continue
+        sk = set(json.load(open(d + "/base_outcomes.json.skips"))) if os.path.exists(d + "/base_outcomes.json.skips") else set()
+        passing = {k for k, x in base.items() if "::" in k and x[0] and k not in sk}
+        vr = (passing - set(tests)) | {k for k in passing if k in tests and tests[k][1]}
+        tm = passing - set(testmon_tests(db))
+        for tool, x in (("valuerts", vr), ("testmon", tm)):
+            sets[tool] = x if sets[tool] is None else sets[tool] & x
+        used.append({"id": r["id"], "rank": r.get("rank"), "map_mtime": time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.stat(mp).st_mtime)), "passing": len(passing)})
+        del tests
+        if len(used) == n:
+            break
+    if len(used) < n:
+        return {"project": p, "pairs": used, "error": f"only {len(used)} B1 pairs with all artefacts kept"}
+    return {"project": p, "machine": "pc", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "pairs": used, "valuerts": sorted(sets["valuerts"]), "testmon": sorted(sets["testmon"]),
+            "how": __doc__.split("kinds", 1)[1].split("concurrent_jobs", 1)[0].strip()[:600]}
+
+
+def notes(p, indir):
+    """Per-row kind-A notes (user, 2026-12-23: recorded in each row as a disclosed recorder limitation)."""
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    for x in jl(os.path.join(indir, f"{p}.jsonl")):
+        if "rank" not in x:
+            continue
+        ka = {}
+        for tool in ("valuerts", "testmon"):
+            k = (x.get(tool) or {}).get("kinds") or {}
+            if k.get("A"):
+                ka[tool] = {"n": len(k["A"]), "label": k["A_label"], "reference": [y["id"][:12] for y in x.get("kindA_ref") or []]}
+        yield {"rank": x["rank"], "start": x["start"], "machine": "cloud", "noted_at": now,
+               "record_processes": x.get("record_processes"), "kind_A": ka,
+               "kind_B": {t: len(((x.get(t) or {}).get("kinds") or {}).get("B") or ()) for t in ("valuerts", "testmon")},
+               "kind_C": {t: len(((x.get(t) or {}).get("kinds") or {}).get("C") or ()) for t in ("valuerts", "testmon")},
+               "flagged": x.get("flagged"), "note": "kind A disclosed, not flagged (user, 2026-12-23); B and C flag"}
 
 
 def check(p, since, machine, ranks=None):
@@ -411,6 +523,23 @@ def report(names, since, machine, indir):
             sp = [x for x in xs if sporadic(x, r_)]
             ex = ", ".join(f"r{x['rank']} ({(x.get(key[0]) or {}).get(key[1] + '_n')})" for x in (sp or xs)[:5])
             print(f"  - {r_}: {len(xs)} pairs, sporadic {len(sp)}; e.g. {ex}")
+        # (user, 2026-12-23 ~14:00Z) kinds A / B / C per tool; only B and C flag
+        for tool in ("valuerts", "testmon"):
+            ks = [((x.get(tool) or {}).get("kinds")) for x in recs]
+            ks = [k for k in ks if k is not None]
+            if not ks:
+                continue
+            parts = []
+            for kd in ("A", "B", "C"):
+                n = [len(k[kd]) for k in ks]
+                parts.append(f"{kd}: {sum(1 for c in n if c)} rows (per row min {min(n)}, median {_med(n)}, max {max(n)})")
+            allA = set.intersection(*[set(k["A"]) for k in ks]) if ks else set()
+            uniA = set().union(*[set(k["A"]) for k in ks])
+            print(f"- {tool} kinds over {len(ks)} rows: " + "; ".join(parts) +
+                  f"; A tests lost in every row {len(allA)} of {len(uniA)}" +
+                  ("; no kind-A reference" if any(k.get("no_reference") for k in ks) else ""))
+        fb = collections.Counter(r_ for x in recs for r_ in x.get("flag_reasons") or [])
+        print(f"- flagged under the kinds rule (B or C): {len(flagged)} pairs; by reason {dict(fb)}")
         # (user, 2026-12-23) "recurring, same set in every row": per tool and kind, the lost tests common to every
         # checked row; reported beside the rest, both kept visible (no rule is made from it; nothing is hidden)
         for tool in ("valuerts", "testmon"):
@@ -454,7 +583,7 @@ def report(names, since, machine, indir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("check", "report"))
+    ap.add_argument("mode", choices=("check", "report", "ref", "notes"))
     ap.add_argument("projects", nargs="+")
     ap.add_argument("--since")
     ap.add_argument("--out")
@@ -462,6 +591,17 @@ def main():
     ap.add_argument("--machine", default="cloud")
     ap.add_argument("--ranks")
     a = ap.parse_args()
+    if a.mode in ("ref", "notes"):
+        fh = open(a.out + ".new", "w") if a.out else sys.stdout
+        if a.mode == "ref":
+            fh.write(json.dumps(make_ref(a.projects[0])) + "\n")
+        else:
+            for rec in notes(a.projects[0], a.indir):
+                fh.write(json.dumps(rec) + "\n")
+        if a.out:
+            fh.close()
+            os.replace(a.out + ".new", a.out)
+        return
     if a.mode == "check":
         if len(a.projects) != 1:
             sys.exit("check takes one project")
