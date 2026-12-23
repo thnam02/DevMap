@@ -322,3 +322,10 @@ full suite, 12 visible CPUs 8-15,24-27, the PC's unit limits and B1's settings):
 ids on both, 68 failing on both, 0 ids only on one side, 0 pass/fail differences; pair 0194ef49: 17,429 ids on both,
 0 differences (results/cloud_equiv/b1-dask.c2d.json; the 21 December n2d result kept as b1-dask.run7.json). dask
 moves: its plain runs are redone on the cloud from 03:10Z.
+
+**Plain runs redone, compared with the PC walk (23 December 2026, 2026-12-23T11:29Z; user: "list any differing pair ... before
+any tool runs on it").** `b1c.py compare` (compare_redo: a pair differs when eligibility or breaking-in-S differs; no
+tool result read), on the cloud's rows: dask 58 of 58 listed pairs redone, breaking in S 15 on the PC walk and 15 on
+the cloud, **no pair differs**; sympy 52 of 52 redone, breaking 15 and 15, **no pair differs** (results/b1c/dask/ and
+results/b1c/sympy/ PLAIN_REDO.md, plain_redo.json). The frozen lists stand as they are; no tool had run on either
+project. ValueRTS and testmon start on them after this entry.
