@@ -2272,3 +2272,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - r6 (one rerun, 11 workers, start 14:11:25Z): kind A 276 only, no B or C: final. The earlier kind-C failure
   (test_order.py::test_string_ordering_dependents) did not recur. dask final so far: r0 r2 r3 r4 r5 r6 r7; r1 kept
   with 1 kind C recorded.
+
+## 2026-12-23T14:58Z: user's answer on the 77 held pairs; recurring-everywhere test; reruns held; flag table sent
+- 77 pylint/sphinx pairs: not rerun (kind A for failures, "recurring everywhere"). B1C_PREREG.md 50048192c: dated
+  rule (a flag that recurs on all 3 PC B1 maps does not flag) and the test list per project.
+- New ten-project reruns held from 14:52Z (cloud/b1ct_sched.py 3e92a22b5 + ~/cloud-queue/b1ct.rerun_hold.json, all
+  145 pairs listed; in flight then: datasette 1, pylint 1, sphinx 3, loguru 1 finish). dask, sympy, later rounds and
+  pytest-impacted continue.
+- Recurring-everywhere test applied to every flagged test: the 145 flagged pairs are unchanged (each has at least one
+  non-recurring test). Rerun so far / running / held: datasette 42/1/4, loguru 2/0/2, pylint 4/1/7, sphinx 5/3/6,
+  sqlalchemy 0/0/56, xarray 0/0/12. Table results/b1c/loadcheck/kinds-20261223/FLAG_TABLE.md 85d133a55, sent.
+- b1c_loadcheck.py f9aa2b9d8 (A_fail; A = no record on all 3 PC maps whatever the PC plain outcome) broke ref mode
+  (NameError), fixed 4d9c95307; references rebuilt (with the PC's failure sets) and deployed. The finished reruns
+  are not yet checked.
