@@ -58,6 +58,24 @@ TOOLS = set(filter(None, os.environ.get("B1C_TOOLS", "testmon").split(",")))
 # PROVISO_WORK as a real path (/home/thnam is a link; NameRTS resolves the project root and refuses paths through it).
 ROUND = os.environ.get("B1C_ROUND", "")
 SUF = f"-{ROUND}" if ROUND else ""
+# (fix, 2026-12-23) b1.run_pair writes every file of a pair to PL.WORK/b1/ID12 whatever out_dir is: in the "nrek" round
+# of 22 Dec 20:25-20:33Z that was the step-4 folder, and 46 of datasette's step-4 selection files (ranks 0-20) were
+# overwritten (results/b1c/datasette/SELECTION_OVERWRITE.md). A later round now runs with PL.WORK set to its own root
+# (PL.WORK/b1c-ROUND), so run_pair's folder is PL.WORK/b1c-ROUND/b1/ID12 (= out_dir), and the step-4 folder is checked
+# unchanged after the run (a change makes the row an error).
+
+
+def listing(d):
+    """{file: (size, mtime_ns)} under d."""
+    out = {}
+    for root, _, fs in os.walk(d):
+        for n in fs:
+            try:
+                st = os.stat(os.path.join(root, n))
+            except OSError:
+                continue
+            out[os.path.relpath(os.path.join(root, n), d)] = (st.st_size, st.st_mtime_ns)
+    return out
 
 
 def stored(path):
@@ -76,11 +94,15 @@ def run(p, c, plain_dir, tree_name, out_dir):
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)       # no map of an earlier attempt is reused: its warmed base would not be there
     os.makedirs(out_dir)
+    step4 = os.path.join(PL.WORK, "b1", c[:12])
     if ROUND:
-        src = os.path.join(PL.WORK, "b1", c[:12], "covmap.json")
+        src = os.path.join(step4, "covmap.json")
         if not os.path.exists(src):
             raise RuntimeError(f"round {ROUND}: no step-4 map {src}")
+        if os.path.realpath(out_dir) != os.path.realpath(os.path.join(PL.WORK, f"b1c-{ROUND}", "b1", c[:12])):
+            raise RuntimeError(f"round {ROUND}: out_dir {out_dir} is not PL.WORK/b1c-{ROUND}/b1/ID12")
         shutil.copyfile(src, os.path.join(out_dir, "covmap.json"))
+        before = listing(step4)
     read, made = [], []
     o_run, o_tree, o_av, o_work = PL.run_tests, PL.make_tree, B.tools_available, PL.WORK
 
@@ -97,10 +119,17 @@ def run(p, c, plain_dir, tree_name, out_dir):
     B.tools_available = lambda: {k: v and k in TOOLS for k, v in o_av().items()}
     w = warm_check.WarmCheck(B, I, IS)
     try:
+        if ROUND:
+            PL.WORK = os.path.join(o_work, f"b1c-{ROUND}")    # run_pair's PL.WORK/b1/ID12 is out_dir
         row = B.run_pair(p, c, {}, 0)
     finally:
         w.remove()
         PL.run_tests, PL.make_tree, B.tools_available, PL.WORK = o_run, o_tree, o_av, o_work
+    if ROUND:
+        after = listing(step4)
+        if after != before:
+            ch = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+            raise RuntimeError(f"round {ROUND}: the step-4 folder {step4} changed during the run: {ch[:10]}")
     row.update({"warm_base": w.result(), "plain_runs_read": sorted(read), "plain_runs_made": sorted(made),
                 "tag": TAG, "tool_commit": COMMIT, "tools_on": sorted(TOOLS)})
     return row
@@ -142,7 +171,8 @@ def pair(name, rank):
     else:
         try:
             row = run(x["parent"], x["id"], os.path.join(PL.WORK, "b1c", x["id"][:12]), f"b1c{SUF}-r{rank}",
-                      os.path.join(PL.WORK, f"b1c-{ROUND}" if ROUND else "b1", x["id"][:12]))
+                      os.path.join(PL.WORK, f"b1c-{ROUND}", "b1", x["id"][:12]) if ROUND else
+                      os.path.join(PL.WORK, "b1", x["id"][:12]))
             row["plain"] = {"base_s": pr.get("base_s"), "S_run_s": (pr.get("S") or {}).get("run_s"), "F_run_s": (pr.get("F") or {}).get("run_s")}
             for k in ("base_s",):      # read back, not run: the plain run's own time
                 row[k] = pr.get(k)
@@ -156,6 +186,8 @@ def pair(name, rank):
         fh.write(json.dumps(row) + "\n")
     shutil.rmtree(tmp, ignore_errors=True)
     shutil.rmtree(os.path.join(PL.WORK, "trees", f"b1c{SUF}-r{rank}"), ignore_errors=True)
+    if ROUND:   # a later round's tree was made under its own root
+        shutil.rmtree(os.path.join(PL.WORK, f"b1c-{ROUND}", "trees", f"b1c{SUF}-r{rank}"), ignore_errors=True)
     print(json.dumps({k: row.get(k) for k in ("id", "rank", "status", "error", "secs")}))   # no selection, no score
 
 
