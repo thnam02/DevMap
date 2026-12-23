@@ -2305,3 +2305,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   run it starts only when no dask/sympy run is active (scheduler rule of 23 Dec ~11:50Z).
 - PC: user's go for the ablation (proviso-v2.6.2) and the order-in-file replay on all four benchmarks, stored
   recordings only, lowest priority, pausing for timing blocks, C: above 12 GB: started by a helper (background).
+
+## 2026-12-23T15:08Z: dask r8 r9 checked
+- r8: kind A only: final. r9 (first run, 11 workers): ValueRTS kind C 1, dask/tests/test_order.py::
+  test_string_ordering_dependents (also r1, and r6's first run; not failing on all 3 PC B1 maps). Per the per-tool
+  rule: r9's ValueRTS entries superseded, testmon's stand; ValueRTS-only rerun queued (pertool); artefacts kept in
+  proviso-work/v2/kept/dask-r9-kindC-20261223.
