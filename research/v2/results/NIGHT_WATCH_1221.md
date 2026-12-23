@@ -2660,3 +2660,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   13 reruns of tonight (PC 10 of 52); kind B 5,181, kind C 12. xarray 11/11 clean.
 - Tier 2: w1 networkx running/waiting; w2 boto3, w3 fsspec in the load gate. PC: C: 13 GiB, pulls OK (21:12Z, 11
   files), unpushed 0.
+
+## 2026-12-23T21:33Z: tier 1 c) complete: xarray's 12 reruns
+- Lane A DONE 21:30:15Z (r48 exit 0). All 12 xarray ValueRTS reruns (11 workers, pinned CPU) exit 0 and clean in the
+  overload check (12 of 12, no kind B or C). Lane reservation files removed; CPUs 28, 29 back to the scheduler. The
+  xarray ranks stay in b1ct.rerun_hold.json (no further run).
