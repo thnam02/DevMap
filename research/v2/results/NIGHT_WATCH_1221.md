@@ -2362,3 +2362,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - dask r9 VR-only rerun: kind A only (276): final.
 - Load 85.45 at 15:30Z (loadwatch above-limit run 2, 66 now): under the 15-minute rule. 16 B1c CPUs, 0 pairs waiting.
 - Scheduler alive, no Traceback; no failed cj unit; 105 GiB available, 140 GB disk free. PC: C: 13 GB, pulls pushed, monitors re-armed.
+
+## 2026-12-23T16:20Z: check; tier rule enforced for pytest-impacted
+- Found: imp_b1_sphinx_default (tier 2) waited in slot.sh from 15:22Z (frozen until 15:36Z, then ~40 min) while tier-3
+  NameRTS/EkstaP runs (pygments nrek) took every place: against the tier rule. b1ct_sched.py 0f0c4f7a8: while a
+  pytest-impacted job waits, no nrek run starts and its place is left free. Tested on the cloud first (imp_waiting() = 1),
+  restarted ~16:15Z, alive, no Traceback; cj-imp_b1_sphinx_default running by 16:19Z, no nrek queued.
+- dask r10, r11: kind A only (276): final. sqlalchemy repeat waits (tmux sqlrepeat).
+- Cloud: no failed cj unit (sqlglot exit-1 lines are old); load 19-22 (44.95 at 16:00Z, no above-limit run); 100 GiB
+  available, 138 GB free. Tier 4 held-out NameRTS starts nothing (disk.hold by prio): idle cores only, as ruled.
+- PC: C: 13 GB; v262jobs waits for C: > 12.5 GiB (12.38); pulls pushed; monitors re-armed.
