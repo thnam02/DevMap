@@ -28,6 +28,9 @@ pyenv() {   # = lanes/nriso_main.sh (b3 as b1b)
                echo "/usr/bin/env -u NAMERTS_DEPS TMPDIR=/dev/shm/proviso-tmp-datasette NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $H/proviso-work/venv/bin/python" ;;
     sqlglot|pygments) echo "/usr/bin/env -u NAMERTS_DEPS NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $H/proviso-work/venv/bin/python" ;;
     b1b|b3) echo "/usr/bin/env NAMERTS_DEPS=$W/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $H/proviso-work/venv/bin/python" ;;
+    # (user, 2026-12-23) held-out: the project's b1-venv (Python 3.12) and NameRTS's settings of the stored held-out runs
+    # (lanes/heldout_lane.sh: NAMERTS_DEPS nr-deps-3.12, NAMERTS_HOME, NAMERTS_WORKERS=1; the isolated run sets the pool)
+    heldout-*) echo "/usr/bin/env NAMERTS_DEPS=$W/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $W/heldout/${1#heldout-}/b1-venv/bin/python" ;;
     *) echo "/usr/bin/env NAMERTS_DEPS=$W/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=$W/NameRTS $W/nrbench-venvs/$1/bin/python" ;;
   esac
 }
@@ -53,6 +56,31 @@ print(' '.join(r['id'][:12] for _, r, _ in M.b1_pairs('$n')))" 2>>$H/cloud-logs/
       while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n; done
       runjob nriso-$b-$n-c$k /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
         NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $n) -u cloud/envpass.py namerts_isolation.py b1 $n &
+      sleep 30
+    done
+    wait
+    parts="$O/$b-$n-c*.json" ;;
+  heldout)
+    # (user, 2026-12-23: "Run all six projects in NameRTS's own mode on the cloud, offline namespace as for every held-out
+    # run") as b1 (chunks, NRISO_PAR, runjob, merge), configured by heldout_b1.py; namerts_isolation.py heldout re-starts
+    # itself inside the project's namespace (NETNS boto3, NETNS2 the others). The namespaces are probed first, as
+    # cloud/equiv_one.sh does: if either reaches the network nothing runs. networkx (heldout_b1.ONLINE: no namespace,
+    # its rows ran online) is not probed: the probe tests the namespaces only.
+    if [ $n != networkx ] && ! (cd $V && $H/proviso-work/venv-v26/bin/python cloud/netns_probe.py > $H/cloud-logs/netns_probe-nriso-$b-$n.log 2>&1); then
+      echo "heldout $n: the offline namespace probe failed (cloud/netns_probe.py; $H/cloud-logs/netns_probe-nriso-$b-$n.log): not run"; exit 1
+    fi
+    ids=($(cd $V && NRISO_FULL=1 PROVISO_WORK=$W $H/proviso-work/venv-v26/bin/python -c "
+import namerts_isolation as M
+print(' '.join(M.heldout_ids('$n')))" 2>>$H/cloud-logs/nriso-$b-$n.ids.err))
+    [ ${#ids[@]} -gt 0 ] || { echo "no pairs for $n"; exit 1; }
+    for k in $(seq 0 $((C - 1))); do
+      sel=$(for i in "${!ids[@]}"; do [ $((i % C)) = $k ] && echo -n "${ids[$i]},"; done); [ -n "$sel" ] || continue
+      [ -e $O/$b-$n-c$k.json ] || cp $O/$b-$n.json $O/$b-$n-c$k.json 2>/dev/null
+      asis=0; [ $k = 0 ] && asis=1
+      case " ${NRISO_ONLY:-$k} " in *" $k "*) ;; *) continue ;; esac
+      while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n; done
+      runjob nriso-$b-$n-c$k /usr/bin/env $E NRISO_OUT=$O/$b-$n-c$k.json NRISO_IDS=$sel \
+        NRISO_TREE=nriso-c$k NRISO_ASIS=$asis $(pyenv $b-$n) -u cloud/envpass.py namerts_isolation.py heldout $n &
       sleep 30
     done
     wait
