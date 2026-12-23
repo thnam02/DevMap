@@ -2134,3 +2134,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - User's decision on the ten projects' 31-worker recordings, recorded in B1C_PREREG.md 7f6c6270 before any check:
   (a) overload check on every step-4 row, (b) 4 pairs per project re-recorded with 11 workers and compared (map, S and
   F selection); verdict rules as the user fixed them. Runs after dask/sympy tool runs, before scoring.
+
+## 2026-12-23T12:14Z: night-watch check
+- Cloud: 16 cj units, none failed: dask 4 and sympy 4 ValueRTS + testmon (4 per set), datasette nrek 8 on the 8 CPUs
+  off the sets. Load 19 (1/5/15 min 19 / 41 / 130), down from 525 after the cut. MemAvailable 95 GiB, disk 160 GB.
+- datasette ranks 0 and 1 "more": both have good rows from 23 Dec 11:51-11:54Z (rank 1 under a fresh key after the
+  key fix); the two FAULT lines in the log are from before it and no longer hold.
+- Waiting, by the rules: pytest-impacted's first job (imp_b1_dask_default, deployed settings) waits in slot.sh for an
+  audit slot (step 4 holds the cap of 16); held-out NameRTS chunks (boto3, fsspec, networkx) stopped by the B1C RULE
+  (memory ample, not counted) and requeued. Both start on cores B1c leaves.
+- PC: idle, hold kept; C: 13 GB; b1c_pull 12:05Z pulled 63 files and committed; unpushed 0. Monitor armed.
+- Integrity: no dask/sympy tool row used; the overload checker is still being written.
