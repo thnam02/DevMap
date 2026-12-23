@@ -1,0 +1,2977 @@
+{
+ "written": "2026-12-23T18:40:15Z",
+ "fair_pairs": 0,
+ "fair_errors": [],
+ "tables": {
+  "B1|proviso": {
+   "aff/fail_v": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1033,
+    "affected_only": 3,
+    "failing_only": 130,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1033,
+    "affected_only": 3,
+    "failing_only": 130,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1047,
+    "affected_only": 3,
+    "failing_only": 116,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1047,
+    "affected_only": 3,
+    "failing_only": 116,
+    "neither": 0
+   }
+  },
+  "B1|testmon": {
+   "aff/fail_v": {
+    "n": 881,
+    "not_computable": 335,
+    "both": 626,
+    "affected_only": 2,
+    "failing_only": 247,
+    "neither": 6
+   },
+   "aff/fail_o": {
+    "n": 881,
+    "not_computable": 335,
+    "both": 625,
+    "affected_only": 3,
+    "failing_only": 239,
+    "neither": 14
+   },
+   "aff_file/fail_v": {
+    "n": 881,
+    "not_computable": 335,
+    "both": 741,
+    "affected_only": 3,
+    "failing_only": 132,
+    "neither": 5
+   },
+   "aff_file/fail_o": {
+    "n": 881,
+    "not_computable": 335,
+    "both": 740,
+    "affected_only": 4,
+    "failing_only": 124,
+    "neither": 13
+   }
+  },
+  "B1|namerts": {
+   "aff/fail_v": {
+    "n": 994,
+    "not_computable": 220,
+    "both": 739,
+    "affected_only": 15,
+    "failing_only": 234,
+    "neither": 6
+   },
+   "aff/fail_o": {
+    "n": 994,
+    "not_computable": 220,
+    "both": 739,
+    "affected_only": 15,
+    "failing_only": 234,
+    "neither": 6
+   },
+   "aff_file/fail_v": {
+    "n": 994,
+    "not_computable": 220,
+    "both": 739,
+    "affected_only": 15,
+    "failing_only": 234,
+    "neither": 6
+   },
+   "aff_file/fail_o": {
+    "n": 994,
+    "not_computable": 220,
+    "both": 739,
+    "affected_only": 15,
+    "failing_only": 234,
+    "neither": 6
+   }
+  },
+  "B1|ekstap": {
+   "aff/fail_v": {
+    "n": 1071,
+    "not_computable": 145,
+    "both": 1036,
+    "affected_only": 8,
+    "failing_only": 25,
+    "neither": 2
+   },
+   "aff/fail_o": {
+    "n": 1071,
+    "not_computable": 145,
+    "both": 1036,
+    "affected_only": 8,
+    "failing_only": 25,
+    "neither": 2
+   },
+   "aff_file/fail_v": {
+    "n": 1071,
+    "not_computable": 145,
+    "both": 1036,
+    "affected_only": 8,
+    "failing_only": 25,
+    "neither": 2
+   },
+   "aff_file/fail_o": {
+    "n": 1071,
+    "not_computable": 145,
+    "both": 1036,
+    "affected_only": 8,
+    "failing_only": 25,
+    "neither": 2
+   }
+  },
+  "B1|traditional": {
+   "aff/fail_v": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1166,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1166,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1166,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 1166,
+    "not_computable": 50,
+    "both": 1166,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   }
+  },
+  "B1b|proviso": {
+   "aff/fail_v": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 180,
+    "affected_only": 0,
+    "failing_only": 1,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 180,
+    "affected_only": 0,
+    "failing_only": 1,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 180,
+    "affected_only": 0,
+    "failing_only": 1,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 180,
+    "affected_only": 0,
+    "failing_only": 1,
+    "neither": 0
+   }
+  },
+  "B1b|testmon": {
+   "aff/fail_v": {
+    "n": 111,
+    "not_computable": 72,
+    "both": 89,
+    "affected_only": 0,
+    "failing_only": 22,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 111,
+    "not_computable": 72,
+    "both": 89,
+    "affected_only": 0,
+    "failing_only": 19,
+    "neither": 3
+   },
+   "aff_file/fail_v": {
+    "n": 111,
+    "not_computable": 72,
+    "both": 91,
+    "affected_only": 0,
+    "failing_only": 20,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 111,
+    "not_computable": 72,
+    "both": 91,
+    "affected_only": 0,
+    "failing_only": 17,
+    "neither": 3
+   }
+  },
+  "B1b|namerts": {
+   "aff/fail_v": {
+    "n": 24,
+    "not_computable": 143,
+    "both": 20,
+    "affected_only": 1,
+    "failing_only": 1,
+    "neither": 2
+   },
+   "aff/fail_o": {
+    "n": 24,
+    "not_computable": 143,
+    "both": 20,
+    "affected_only": 1,
+    "failing_only": 1,
+    "neither": 2
+   },
+   "aff_file/fail_v": {
+    "n": 24,
+    "not_computable": 143,
+    "both": 20,
+    "affected_only": 1,
+    "failing_only": 1,
+    "neither": 2
+   },
+   "aff_file/fail_o": {
+    "n": 24,
+    "not_computable": 143,
+    "both": 20,
+    "affected_only": 1,
+    "failing_only": 1,
+    "neither": 2
+   }
+  },
+  "B1b|ekstap": {
+   "aff/fail_v": {
+    "n": 24,
+    "not_computable": 160,
+    "both": 24,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 24,
+    "not_computable": 160,
+    "both": 24,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 24,
+    "not_computable": 160,
+    "both": 24,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 24,
+    "not_computable": 160,
+    "both": 24,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   }
+  },
+  "B1b|traditional": {
+   "aff/fail_v": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 181,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 181,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 181,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 181,
+    "not_computable": 3,
+    "both": 181,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   }
+  },
+  "B3|proviso": {
+   "aff/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 268,
+    "affected_only": 22,
+    "failing_only": 22,
+    "neither": 2
+   },
+   "aff/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 265,
+    "affected_only": 25,
+    "failing_only": 22,
+    "neither": 2
+   },
+   "aff_file/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 278,
+    "affected_only": 23,
+    "failing_only": 12,
+    "neither": 1
+   },
+   "aff_file/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 275,
+    "affected_only": 26,
+    "failing_only": 12,
+    "neither": 1
+   }
+  },
+  "B3|testmon": {
+   "aff/fail_v": {
+    "n": 283,
+    "not_computable": 6,
+    "both": 189,
+    "affected_only": 21,
+    "failing_only": 37,
+    "neither": 36
+   },
+   "aff/fail_o": {
+    "n": 283,
+    "not_computable": 6,
+    "both": 188,
+    "affected_only": 22,
+    "failing_only": 31,
+    "neither": 42
+   },
+   "aff_file/fail_v": {
+    "n": 283,
+    "not_computable": 6,
+    "both": 193,
+    "affected_only": 23,
+    "failing_only": 33,
+    "neither": 34
+   },
+   "aff_file/fail_o": {
+    "n": 283,
+    "not_computable": 6,
+    "both": 192,
+    "affected_only": 24,
+    "failing_only": 27,
+    "neither": 40
+   }
+  },
+  "B3|namerts": {
+   "aff/fail_v": {
+    "n": 274,
+    "not_computable": 40,
+    "both": 199,
+    "affected_only": 13,
+    "failing_only": 33,
+    "neither": 29
+   },
+   "aff/fail_o": {
+    "n": 274,
+    "not_computable": 40,
+    "both": 190,
+    "affected_only": 22,
+    "failing_only": 21,
+    "neither": 41
+   },
+   "aff_file/fail_v": {
+    "n": 274,
+    "not_computable": 40,
+    "both": 199,
+    "affected_only": 13,
+    "failing_only": 33,
+    "neither": 29
+   },
+   "aff_file/fail_o": {
+    "n": 274,
+    "not_computable": 40,
+    "both": 190,
+    "affected_only": 22,
+    "failing_only": 21,
+    "neither": 41
+   }
+  },
+  "B3|ekstap": {
+   "aff/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 305,
+    "affected_only": 2,
+    "failing_only": 4,
+    "neither": 3
+   },
+   "aff/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 301,
+    "affected_only": 6,
+    "failing_only": 2,
+    "neither": 5
+   },
+   "aff_file/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 305,
+    "affected_only": 2,
+    "failing_only": 4,
+    "neither": 3
+   },
+   "aff_file/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 301,
+    "affected_only": 6,
+    "failing_only": 2,
+    "neither": 5
+   }
+  },
+  "B3|traditional": {
+   "aff/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 294,
+    "affected_only": 20,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 292,
+    "affected_only": 22,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 294,
+    "affected_only": 20,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 314,
+    "not_computable": 8,
+    "both": 292,
+    "affected_only": 22,
+    "failing_only": 0,
+    "neither": 0
+   }
+  },
+  "held-out|proviso": {
+   "aff/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 555,
+    "affected_only": 0,
+    "failing_only": 43,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 555,
+    "affected_only": 0,
+    "failing_only": 43,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 560,
+    "affected_only": 0,
+    "failing_only": 38,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 560,
+    "affected_only": 0,
+    "failing_only": 38,
+    "neither": 0
+   }
+  },
+  "held-out|testmon": {
+   "aff/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 535,
+    "affected_only": 0,
+    "failing_only": 63,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 535,
+    "affected_only": 0,
+    "failing_only": 61,
+    "neither": 2
+   },
+   "aff_file/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 576,
+    "affected_only": 0,
+    "failing_only": 22,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 576,
+    "affected_only": 0,
+    "failing_only": 20,
+    "neither": 2
+   }
+  },
+  "held-out|namerts": {
+   "aff/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 458,
+    "affected_only": 0,
+    "failing_only": 140,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 458,
+    "affected_only": 0,
+    "failing_only": 140,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 458,
+    "affected_only": 0,
+    "failing_only": 140,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 458,
+    "affected_only": 0,
+    "failing_only": 140,
+    "neither": 0
+   }
+  },
+  "held-out|ekstap": {
+   "aff/fail_v": {
+    "n": 596,
+    "not_computable": 2,
+    "both": 540,
+    "affected_only": 0,
+    "failing_only": 56,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 596,
+    "not_computable": 2,
+    "both": 540,
+    "affected_only": 0,
+    "failing_only": 56,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 596,
+    "not_computable": 2,
+    "both": 540,
+    "affected_only": 0,
+    "failing_only": 56,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 596,
+    "not_computable": 2,
+    "both": 540,
+    "affected_only": 0,
+    "failing_only": 56,
+    "neither": 0
+   }
+  },
+  "held-out|traditional": {
+   "aff/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 598,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 598,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_v": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 598,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   },
+   "aff_file/fail_o": {
+    "n": 598,
+    "not_computable": 2,
+    "both": 598,
+    "affected_only": 0,
+    "failing_only": 0,
+    "neither": 0
+   }
+  }
+ },
+ "breaking": {
+  "B1|proviso": {
+   "aff": {
+    "k": 3,
+    "n": 122,
+    "share": 0.0246,
+    "wilson": [
+     0.0084,
+     0.0698
+    ],
+    "not_computable": 12
+   },
+   "aff_file": {
+    "k": 3,
+    "n": 122,
+    "share": 0.0246,
+    "wilson": [
+     0.0084,
+     0.0698
+    ],
+    "not_computable": 12
+   }
+  },
+  "B1|testmon": {
+   "aff": {
+    "k": 2,
+    "n": 90,
+    "share": 0.0222,
+    "wilson": [
+     0.0061,
+     0.0774
+    ],
+    "not_computable": 44
+   },
+   "aff_file": {
+    "k": 3,
+    "n": 90,
+    "share": 0.0333,
+    "wilson": [
+     0.0114,
+     0.0935
+    ],
+    "not_computable": 44
+   }
+  },
+  "B1|namerts": {
+   "aff": {
+    "k": 15,
+    "n": 98,
+    "share": 0.1531,
+    "wilson": [
+     0.095,
+     0.2373
+    ],
+    "not_computable": 36
+   },
+   "aff_file": {
+    "k": 15,
+    "n": 98,
+    "share": 0.1531,
+    "wilson": [
+     0.095,
+     0.2373
+    ],
+    "not_computable": 36
+   }
+  },
+  "B1|ekstap": {
+   "aff": {
+    "k": 8,
+    "n": 99,
+    "share": 0.0808,
+    "wilson": [
+     0.0415,
+     0.1514
+    ],
+    "not_computable": 35
+   },
+   "aff_file": {
+    "k": 8,
+    "n": 99,
+    "share": 0.0808,
+    "wilson": [
+     0.0415,
+     0.1514
+    ],
+    "not_computable": 35
+   }
+  },
+  "B1|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 122,
+    "share": 0.0,
+    "wilson": [
+     -0.0,
+     0.0305
+    ],
+    "not_computable": 12
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 122,
+    "share": 0.0,
+    "wilson": [
+     -0.0,
+     0.0305
+    ],
+    "not_computable": 12
+   }
+  },
+  "B1b|proviso": {
+   "aff": {
+    "k": 0,
+    "n": 173,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0217
+    ],
+    "not_computable": 2
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 173,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0217
+    ],
+    "not_computable": 2
+   }
+  },
+  "B1b|testmon": {
+   "aff": {
+    "k": 0,
+    "n": 107,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0347
+    ],
+    "not_computable": 67
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 107,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0347
+    ],
+    "not_computable": 67
+   }
+  },
+  "B1b|namerts": {
+   "aff": {
+    "k": 1,
+    "n": 24,
+    "share": 0.0417,
+    "wilson": [
+     0.0074,
+     0.2024
+    ],
+    "not_computable": 135
+   },
+   "aff_file": {
+    "k": 1,
+    "n": 24,
+    "share": 0.0417,
+    "wilson": [
+     0.0074,
+     0.2024
+    ],
+    "not_computable": 135
+   }
+  },
+  "B1b|ekstap": {
+   "aff": {
+    "k": 0,
+    "n": 24,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "not_computable": 151
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 24,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "not_computable": 151
+   }
+  },
+  "B1b|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 173,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0217
+    ],
+    "not_computable": 2
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 173,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.0217
+    ],
+    "not_computable": 2
+   }
+  },
+  "B3|proviso": {
+   "aff": {
+    "k": 22,
+    "n": 314,
+    "share": 0.0701,
+    "wilson": [
+     0.0467,
+     0.1038
+    ],
+    "not_computable": 8
+   },
+   "aff_file": {
+    "k": 23,
+    "n": 314,
+    "share": 0.0732,
+    "wilson": [
+     0.0493,
+     0.1075
+    ],
+    "not_computable": 8
+   }
+  },
+  "B3|testmon": {
+   "aff": {
+    "k": 21,
+    "n": 283,
+    "share": 0.0742,
+    "wilson": [
+     0.049,
+     0.1108
+    ],
+    "not_computable": 6
+   },
+   "aff_file": {
+    "k": 23,
+    "n": 283,
+    "share": 0.0813,
+    "wilson": [
+     0.0548,
+     0.119
+    ],
+    "not_computable": 6
+   }
+  },
+  "B3|namerts": {
+   "aff": {
+    "k": 13,
+    "n": 274,
+    "share": 0.0474,
+    "wilson": [
+     0.0279,
+     0.0795
+    ],
+    "not_computable": 40
+   },
+   "aff_file": {
+    "k": 13,
+    "n": 274,
+    "share": 0.0474,
+    "wilson": [
+     0.0279,
+     0.0795
+    ],
+    "not_computable": 40
+   }
+  },
+  "B3|ekstap": {
+   "aff": {
+    "k": 2,
+    "n": 314,
+    "share": 0.0064,
+    "wilson": [
+     0.0017,
+     0.0229
+    ],
+    "not_computable": 8
+   },
+   "aff_file": {
+    "k": 2,
+    "n": 314,
+    "share": 0.0064,
+    "wilson": [
+     0.0017,
+     0.0229
+    ],
+    "not_computable": 8
+   }
+  },
+  "B3|traditional": {
+   "aff": {
+    "k": 20,
+    "n": 314,
+    "share": 0.0637,
+    "wilson": [
+     0.0416,
+     0.0963
+    ],
+    "not_computable": 8
+   },
+   "aff_file": {
+    "k": 20,
+    "n": 314,
+    "share": 0.0637,
+    "wilson": [
+     0.0416,
+     0.0963
+    ],
+    "not_computable": 8
+   }
+  },
+  "held-out|proviso": {
+   "aff": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   }
+  },
+  "held-out|testmon": {
+   "aff": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   }
+  },
+  "held-out|namerts": {
+   "aff": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   }
+  },
+  "held-out|ekstap": {
+   "aff": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   }
+  },
+  "held-out|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 17,
+    "share": 0.0,
+    "wilson": [
+     0.0,
+     0.1843
+    ],
+    "not_computable": 0
+   }
+  }
+ },
+ "incomplete": {
+  "B1|proviso": {
+   "aff": {
+    "k": 3,
+    "n": 3,
+    "share": 1.0,
+    "wilson": [
+     0.4385,
+     1.0
+    ],
+    "incomplete": 3,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 3,
+    "n": 3,
+    "share": 1.0,
+    "wilson": [
+     0.4385,
+     1.0
+    ],
+    "incomplete": 3,
+    "not_computable": 0
+   }
+  },
+  "B1|testmon": {
+   "aff": {
+    "k": 2,
+    "n": 8,
+    "share": 0.25,
+    "wilson": [
+     0.0715,
+     0.5907
+    ],
+    "incomplete": 17,
+    "not_computable": 9
+   },
+   "aff_file": {
+    "k": 3,
+    "n": 8,
+    "share": 0.375,
+    "wilson": [
+     0.1368,
+     0.6943
+    ],
+    "incomplete": 17,
+    "not_computable": 9
+   }
+  },
+  "B1|namerts": {
+   "aff": {
+    "k": 15,
+    "n": 21,
+    "share": 0.7143,
+    "wilson": [
+     0.5004,
+     0.8619
+    ],
+    "incomplete": 26,
+    "not_computable": 5
+   },
+   "aff_file": {
+    "k": 15,
+    "n": 21,
+    "share": 0.7143,
+    "wilson": [
+     0.5004,
+     0.8619
+    ],
+    "incomplete": 26,
+    "not_computable": 5
+   }
+  },
+  "B1|ekstap": {
+   "aff": {
+    "k": 8,
+    "n": 10,
+    "share": 0.8,
+    "wilson": [
+     0.4902,
+     0.9433
+    ],
+    "incomplete": 10,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 8,
+    "n": 10,
+    "share": 0.8,
+    "wilson": [
+     0.4902,
+     0.9433
+    ],
+    "incomplete": 10,
+    "not_computable": 0
+   }
+  },
+  "B1|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "B1b|proviso": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "B1b|testmon": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 3,
+    "not_computable": 3
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 3,
+    "not_computable": 3
+   }
+  },
+  "B1b|namerts": {
+   "aff": {
+    "k": 1,
+    "n": 3,
+    "share": 0.3333,
+    "wilson": [
+     0.0615,
+     0.7923
+    ],
+    "incomplete": 12,
+    "not_computable": 9
+   },
+   "aff_file": {
+    "k": 1,
+    "n": 3,
+    "share": 0.3333,
+    "wilson": [
+     0.0615,
+     0.7923
+    ],
+    "incomplete": 12,
+    "not_computable": 9
+   }
+  },
+  "B1b|ekstap": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 4,
+    "not_computable": 4
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 4,
+    "not_computable": 4
+   }
+  },
+  "B1b|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "B3|proviso": {
+   "aff": {
+    "k": 22,
+    "n": 24,
+    "share": 0.9167,
+    "wilson": [
+     0.7415,
+     0.9768
+    ],
+    "incomplete": 24,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 23,
+    "n": 24,
+    "share": 0.9583,
+    "wilson": [
+     0.7976,
+     0.9926
+    ],
+    "incomplete": 24,
+    "not_computable": 0
+   }
+  },
+  "B3|testmon": {
+   "aff": {
+    "k": 21,
+    "n": 57,
+    "share": 0.3684,
+    "wilson": [
+     0.2552,
+     0.4982
+    ],
+    "incomplete": 58,
+    "not_computable": 1
+   },
+   "aff_file": {
+    "k": 23,
+    "n": 57,
+    "share": 0.4035,
+    "wilson": [
+     0.2862,
+     0.533
+    ],
+    "incomplete": 58,
+    "not_computable": 1
+   }
+  },
+  "B3|namerts": {
+   "aff": {
+    "k": 13,
+    "n": 42,
+    "share": 0.3095,
+    "wilson": [
+     0.1907,
+     0.4603
+    ],
+    "incomplete": 48,
+    "not_computable": 6
+   },
+   "aff_file": {
+    "k": 13,
+    "n": 42,
+    "share": 0.3095,
+    "wilson": [
+     0.1907,
+     0.4603
+    ],
+    "incomplete": 48,
+    "not_computable": 6
+   }
+  },
+  "B3|ekstap": {
+   "aff": {
+    "k": 2,
+    "n": 5,
+    "share": 0.4,
+    "wilson": [
+     0.1176,
+     0.7693
+    ],
+    "incomplete": 5,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 2,
+    "n": 5,
+    "share": 0.4,
+    "wilson": [
+     0.1176,
+     0.7693
+    ],
+    "incomplete": 5,
+    "not_computable": 0
+   }
+  },
+  "B3|traditional": {
+   "aff": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "wilson": [
+     0.8389,
+     1.0
+    ],
+    "incomplete": 20,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 20,
+    "n": 20,
+    "share": 1.0,
+    "wilson": [
+     0.8389,
+     1.0
+    ],
+    "incomplete": 20,
+    "not_computable": 0
+   }
+  },
+  "held-out|proviso": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "held-out|testmon": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "held-out|namerts": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "held-out|ekstap": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  },
+  "held-out|traditional": {
+   "aff": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   },
+   "aff_file": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson": null,
+    "incomplete": 0,
+    "not_computable": 0
+   }
+  }
+ },
+ "lists": {
+  "B1|testmon|aff": [
+   {
+    "project": "pvlib",
+    "pair": "ae7de9738e9714c5a87faece94f5f202486499ce",
+    "sc": "S",
+    "missed": [
+     "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+    ],
+    "cause": "removed or renamed name",
+    "cause_name": null
+   },
+   {
+    "project": "pvlib",
+    "pair": "c18c79670528172194608ca60f84e517350fb94e",
+    "sc": "S",
+    "missed": [
+     "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+    ],
+    "cause": "removed or renamed name",
+    "cause_name": null
+   }
+  ],
+  "B1|namerts|aff": [
+   {
+    "project": "pvlib",
+    "pair": "ae7de9738e9714c5a87faece94f5f202486499ce",
+    "sc": "S",
+    "missed": [
+     "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+    ],
+    "cause": "removed or renamed name",
+    "cause_name": null
+   },
+   {
+    "project": "pvlib",
+    "pair": "c18c79670528172194608ca60f84e517350fb94e",
+    "sc": "S",
+    "missed": [
+     "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+    ],
+    "cause": "removed or renamed name",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+    "sc": "S",
+    "missed": [
+     "tests/examplefiles/vim/phpcomplete.vim::"
+    ],
+    "cause": "import-time value",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "7a45519e886fb5bda97830535720c7a56d9bf150",
+    "sc": "S",
+    "missed": [
+     "tests/snippets/kusto/test_kusto.txt::"
+    ],
+    "cause": "import-time value",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+    "sc": "S",
+    "missed": [
+     "tests/examplefiles/go/generics.go::"
+    ],
+    "cause": "import-time value",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+    "sc": "S",
+    "missed": [
+     "tests/examplefiles/fstar/example.fst::"
+    ],
+    "cause": "import-time value",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+    "sc": "F",
+    "missed": [
+     "tests/examplefiles/fstar/example.fst::"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "pygments",
+    "pair": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+    "sc": "S",
+    "missed": [
+     "tests/examplefiles/swift/test.swift::"
+    ],
+    "cause": "import-time value",
+    "cause_name": null
+   },
+   {
+    "project": "loguru",
+    "pair": "dcf42d962567723c0195bb8b2bb6fd764ecf41ae",
+    "sc": "F",
+    "missed": [
+     "tests/typesafety/test_logger.yml::invalid_add_argument"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "loguru",
+    "pair": "9311c763bb3528f87c3c5a13a25ec7387f2cc545",
+    "sc": "S",
+    "missed": [
+     "tests/test_pickling.py::test_pickling_file_handler",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+     "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+     "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+     "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+     "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+     "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+    ],
+    "cause": "tool-specific",
+    "cause_name": "NameRTS: does not track pytest's configuration"
+   },
+   {
+    "project": "loguru",
+    "pair": "a068c14ba6a5cdfb239b60e89e72262494ff653f",
+    "sc": "F",
+    "missed": [
+     "tests/typesafety/test_logger.yml::async_sink_options",
+     "tests/typesafety/test_logger.yml::await_completion",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+     "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+     "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+     "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+     "tests/typesafety/test_logger.yml::bind",
+     "tests/typesafety/test_logger.yml::catch_as_context_manager",
+     "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+     "tests/typesafety/test_logger.yml::configure_file_handler",
+     "tests/typesafety/test_logger.yml::configure_stream_handler",
+     "tests/typesafety/test_logger.yml::contextualize",
+     "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+     "tests/typesafety/test_logger.yml::file_sink_options",
+     "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+     "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+     "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+     "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+     "tests/typesafety/test_logger.yml::opt",
+     "tests/typesafety/test_logger.yml::patch",
+     "tests/typesafety/test_logger.yml::remove_sink",
+     "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+     "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+     "tests/typesafety/test_logger.yml::using_logging_arguments"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "seaborn",
+    "pair": "03d703b80f0fcc20a037d476af0d1fb25b5f3870",
+    "sc": "S",
+    "missed": [
+     "tests/test_statistics.py"
+    ],
+    "cause": "file that fails to import or collect",
+    "cause_name": null
+   },
+   {
+    "project": "sympy",
+    "pair": "8fcd3ac17435863ffe007ee62e7e8aca997e082b",
+    "sc": "S",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy",
+    "pair": "8fcd3ac17435863ffe007ee62e7e8aca997e082b",
+    "sc": "F",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy",
+    "pair": "f340d66ac76531c8d9e89c67cee6938d1d83f46c",
+    "sc": "F",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   }
+  ],
+  "B1b|testmon|aff": [],
+  "B1b|namerts|aff": [
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21769",
+    "sc": "R",
+    "missed": [
+     "sympy/physics/quantum/tests/test_printing.py::test_cg"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   }
+  ],
+  "B3|testmon|aff": [
+   {
+    "project": "pylint-dev__pylint",
+    "pair": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+    "sc": "A",
+    "missed": [
+     "tests/test_epylint.py::test_epylint_good_command",
+     "tests/test_epylint.py::test_epylint_strange_command",
+     "tests/test_self.py::TestRunTC::test_can_list_directories_without_dunder_init",
+     "tests/test_self.py::TestRunTC::test_do_not_import_files_from_local_directory"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "pylint-dev__pylint",
+    "pair": "pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "tests/test_epylint.py::test_epylint_good_command",
+     "tests/test_epylint.py::test_epylint_strange_command"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sphinx-doc__sphinx",
+    "pair": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+    "sc": "A",
+    "missed": [
+     "tests/test_build_html.py::test_html5_output[includes.html-expect14]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect15]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect16]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect17]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect18]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect19]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect20]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect21]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect22]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect23]",
+     "tests/test_build_html.py::test_html5_output[includes.html-expect24]",
+     "tests/test_build_html.py::test_html5_output[markup.html-expect31]",
+     "tests/test_build_html.py::test_html5_output[markup.html-expect32]",
+     "tests/test_build_html.py::test_html5_output[markup.html-expect61]",
+     "tests/test_build_html.py::test_html5_output[markup.html-expect74]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect120]",
+     "tests/test_build_html.py::test_html5_output[objects.html-expect123]",
+     "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect10]",
+     "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect11]",
+     "tests/test_intl.py::test_html_versionchanges",
+     "tests/test_intl.py::test_noqa",
+     "tests/test_intl.py::test_text_definition_terms",
+     "tests/test_intl.py::test_text_docfields",
+     "tests/test_intl.py::test_text_glossary_term",
+     "tests/test_intl.py::test_text_glossary_term_inconsistencies",
+     "tests/test_intl.py::test_text_inconsistency_warnings",
+     "tests/test_intl.py::test_text_warning_node"
+    ],
+    "cause": "state shared across test files",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22236::test/20240820_honeycomb",
+    "sc": "A",
+    "missed": [
+     "sympy/utilities/tests/test_misc.py::test_debug_output"
+    ],
+    "cause": "state shared within a test file",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "sc": "A",
+    "missed": [
+     "sympy/stats/tests/test_finite_rv.py::test_binomial_numeric",
+     "sympy/stats/tests/test_finite_rv.py::test_cdf",
+     "sympy/stats/tests/test_finite_rv.py::test_given",
+     "sympy/stats/tests/test_finite_rv.py::test_symbolic_conditions",
+     "sympy/stats/tests/test_rv.py::test_issue_6810"
+    ],
+    "cause": "state shared within a test file",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22080::verified/20251110_frogboss-32b",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22080::verified/20250930_zai_glm4-6",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "file read as data",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22080::verified/20240728_sweagent_gpt4o",
+    "sc": "A",
+    "missed": [
+     "sympy/utilities/tests/test_lambdify.py::test_math_transl"
+    ],
+    "cause": "state shared within a test file",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23413::verified/20240728_sweagent_gpt4o",
+    "sc": "A",
+    "missed": [
+     "sympy/combinatorics/tests/test_pc_groups.py::test_exponent_vector",
+     "sympy/combinatorics/tests/test_pc_groups.py::test_induced_pcgs",
+     "sympy/combinatorics/tests/test_pc_groups.py::test_pc_presentation",
+     "sympy/combinatorics/tests/test_rewriting.py"
+    ],
+    "cause": "tool-specific",
+    "cause_name": "testmon: no record holds the changed block"
+   }
+  ],
+  "B3|namerts|aff": [
+   {
+    "project": "pylint-dev__pylint",
+    "pair": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+    "sc": "A",
+    "missed": [
+     "tests/test_epylint.py::test_epylint_good_command",
+     "tests/test_epylint.py::test_epylint_strange_command"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "pylint-dev__pylint",
+    "pair": "pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "tests/test_epylint.py::test_epylint_good_command",
+     "tests/test_epylint.py::test_epylint_strange_command"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sphinx-doc__sphinx",
+    "pair": "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+    "sc": "A",
+    "missed": [
+     "tests/test_build_linkcheck.py::test_limit_rate_bails_out_after_waiting_max_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_clips_wait_time_to_max_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_default_sleep",
+     "tests/test_build_linkcheck.py::test_limit_rate_doubles_previous_wait_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_user_max_delay"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sphinx-doc__sphinx",
+    "pair": "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+    "sc": "A",
+    "missed": [
+     "tests/test_build_linkcheck.py::test_limit_rate_bails_out_after_waiting_max_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_clips_wait_time_to_max_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_default_sleep",
+     "tests/test_build_linkcheck.py::test_limit_rate_doubles_previous_wait_time",
+     "tests/test_build_linkcheck.py::test_limit_rate_user_max_delay"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   },
+   {
+    "project": "sympy__sympy",
+    "pair": "sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev",
+    "sc": "A",
+    "missed": [
+     "sympy/testing/tests/test_code_quality.py::test_files"
+    ],
+    "cause": "not diagnosed",
+    "cause_name": null
+   }
+  ],
+  "held-out|testmon|aff": [],
+  "held-out|namerts|aff": []
+ },
+ "mismatch": [],
+ "noref": {
+  "B1|proviso": {
+   "the tool's entry was scored without one": 48,
+   "the pair's new map is missing": 2
+  },
+  "B1|testmon": {
+   "the tool's entry was scored without one": 331,
+   "the pair's new map is missing": 4
+  },
+  "B1|namerts": {
+   "isolated entry (final rows): reference count not stored and not inferable (single-process entry has no reference count)": 38,
+   "isolated entry (final rows): reference count not stored and not inferable (files differ, not inferable)": 156,
+   "the pair's new map is missing": 2,
+   "the tool's entry was scored without one": 24,
+   "the tool has no result (did not run, error or no row)": 2
+  },
+  "B1|ekstap": {
+   "the tool's entry was scored without one": 143,
+   "the pair's new map is missing": 2
+  },
+  "B1|traditional": {
+   "the tool's entry was scored without one": 48,
+   "the pair's new map is missing": 2
+  },
+  "B1b|namerts": {
+   "isolated entry (final rows): reference count not stored and not inferable (single-process entry has no reference count)": 131,
+   "the tool's entry was scored without one": 12,
+   "the tool has no result (did not run, error or no row)": 17
+  },
+  "B1b|ekstap": {
+   "the tool's entry was scored without one": 160
+  },
+  "B1b|testmon": {
+   "the tool's entry was scored without one": 72,
+   "the tool has no result (did not run, error or no row)": 1
+  },
+  "B1b|proviso": {
+   "the tool's entry was scored without one": 3
+  },
+  "B1b|traditional": {
+   "the tool's entry was scored without one": 3
+  },
+  "B3|namerts": {
+   "the tool has no result (did not run, error or no row)": 8,
+   "isolated entry (final rows): reference count not stored and not inferable (files differ, not inferable)": 32,
+   "isolated entry (final rows): reference count not stored and not inferable (single-process entry has no reference count)": 6,
+   "the tool's entry was scored without one": 2
+  },
+  "B3|testmon": {
+   "the tool has no result (did not run, error or no row)": 33,
+   "the tool's entry was scored without one": 6
+  },
+  "B3|proviso": {
+   "the tool's entry was scored without one": 8
+  },
+  "B3|ekstap": {
+   "the tool's entry was scored without one": 8
+  },
+  "B3|traditional": {
+   "the tool's entry was scored without one": 8
+  },
+  "held-out|proviso": {
+   "the tool's entry was scored without one": 2
+  },
+  "held-out|testmon": {
+   "the tool's entry was scored without one": 2
+  },
+  "held-out|namerts": {
+   "the tool's entry was scored without one": 2
+  },
+  "held-out|ekstap": {
+   "the tool's entry was scored without one": 2,
+   "the tool has no result (did not run, error or no row)": 2
+  },
+  "held-out|traditional": {
+   "the tool's entry was scored without one": 2
+  }
+ },
+ "namerts_b1": {
+  "F": {
+   "aff": {
+    "all": {
+     "k": 384,
+     "n": 498,
+     "share": 0.7711,
+     "wilson": [
+      0.7322,
+      0.8058
+     ]
+    },
+    "breaking": {
+     "k": 13,
+     "n": 16,
+     "share": 0.8125,
+     "wilson": [
+      0.5699,
+      0.9341
+     ]
+    }
+   },
+   "aff_file": {
+    "all": {
+     "k": 384,
+     "n": 498,
+     "share": 0.7711,
+     "wilson": [
+      0.7322,
+      0.8058
+     ]
+    },
+    "breaking": {
+     "k": 13,
+     "n": 16,
+     "share": 0.8125,
+     "wilson": [
+      0.5699,
+      0.9341
+     ]
+    }
+   }
+  },
+  "S": {
+   "aff": {
+    "all": {
+     "k": 370,
+     "n": 496,
+     "share": 0.746,
+     "wilson": [
+      0.7059,
+      0.7823
+     ]
+    },
+    "breaking": {
+     "k": 51,
+     "n": 82,
+     "share": 0.622,
+     "wilson": [
+      0.5138,
+      0.7192
+     ]
+    }
+   },
+   "aff_file": {
+    "all": {
+     "k": 370,
+     "n": 496,
+     "share": 0.746,
+     "wilson": [
+      0.7059,
+      0.7823
+     ]
+    },
+    "breaking": {
+     "k": 51,
+     "n": 82,
+     "share": 0.622,
+     "wilson": [
+      0.5138,
+      0.7192
+     ]
+    }
+   }
+  }
+ },
+ "reconcile": {
+  "projects": {
+   "dask": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 49,
+     "r1_one_process_safe": 46,
+     "r1_one_process_safe_parent_match": 46,
+     "r1_one_process_n_parent_match": 49,
+     "r3_plain_one_process_n": 48,
+     "r3_plain_one_process_safe": 41,
+     "r3_fair_one_process_n": 41,
+     "r3_fair_one_process_safe": 41,
+     "r1_isolated_n": 7,
+     "r1_isolated_safe": 7
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "7073bd348ab1",
+       "missing_files": [
+        "dask/array/_array_expr/tests/test_collection.py",
+        "dask/array/tests/test_array_core.py",
+        "dask/array/tests/test_array_function.py",
+        "dask/array/tests/test_array_utils.py",
+        "dask/array/tests/test_atop.py",
+        "dask/array/tests/test_chunk.py",
+        "dask/array/tests/test_creation.py",
+        "dask/array/tests/test_dispatch.py",
+        "dask/array/tests/test_fft.py",
+        "dask/array/tests/test_gufunc.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "7751beb21807",
+       "missing_files": [
+        "dask/array/tests/test_array_core.py",
+        "dask/array/tests/test_rechunk.py",
+        "dask/bag/tests/test_bag.py",
+        "dask/dataframe/dask_expr/io/tests/test_delayed.py",
+        "dask/dataframe/dask_expr/tests/test_align_partitions.py",
+        "dask/dataframe/dask_expr/tests/test_categorical.py",
+        "dask/dataframe/dask_expr/tests/test_concat.py",
+        "dask/dataframe/dask_expr/tests/test_core.py",
+        "dask/dataframe/dask_expr/tests/test_cumulative.py",
+        "dask/dataframe/dask_expr/tests/test_datetime.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "9f2d9046a29c",
+       "missing_files": [
+        "dask/array/tests/test_array_core.py",
+        "dask/array/tests/test_rechunk.py",
+        "dask/bag/tests/test_bag.py",
+        "dask/dataframe/dask_expr/io/tests/test_delayed.py",
+        "dask/dataframe/dask_expr/io/tests/test_distributed.py",
+        "dask/dataframe/dask_expr/io/tests/test_from_pandas.py",
+        "dask/dataframe/dask_expr/io/tests/test_io.py",
+        "dask/dataframe/dask_expr/io/tests/test_parquet.py",
+        "dask/dataframe/dask_expr/tests/test_align_partitions.py",
+        "dask/dataframe/dask_expr/tests/test_categorical.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   },
+   "loguru": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 48,
+     "r1_one_process_safe_parent_match": 48,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 47,
+     "r3_plain_one_process_safe": 38,
+     "r3_fair_one_process_n": 38,
+     "r3_fair_one_process_safe": 38,
+     "r1_isolated_n": 50,
+     "r1_isolated_safe": 50
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "3ace6db5a8d7",
+       "missing_files": [
+        "tests/test_add_option_enqueue.py",
+        "tests/test_coroutine_sink.py",
+        "tests/test_exceptions_catch.py",
+        "tests/test_filesink_delay.py",
+        "tests/test_filesink_permissions.py",
+        "tests/test_filesink_watch.py",
+        "tests/test_formatting.py",
+        "tests/test_locks.py",
+        "tests/test_opt.py",
+        "tests/test_standard_handler.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "dfe9607a233f",
+       "missing_files": [
+        "tests/test_add_option_enqueue.py",
+        "tests/test_coroutine_sink.py",
+        "tests/test_exceptions_catch.py",
+        "tests/test_filesink_delay.py",
+        "tests/test_filesink_permissions.py",
+        "tests/test_filesink_watch.py",
+        "tests/test_formatting.py",
+        "tests/test_locks.py",
+        "tests/test_opt.py",
+        "tests/test_standard_handler.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   },
+   "pvlib": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 50,
+     "r1_one_process_safe_parent_match": 50,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 45,
+     "r3_plain_one_process_safe": 35,
+     "r3_fair_one_process_n": 35,
+     "r3_fair_one_process_safe": 35,
+     "r1_isolated_n": 50,
+     "r1_isolated_safe": 50
+    },
+    "unsafe_examples": {}
+   },
+   "pylint": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 49,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 49,
+     "r1_one_process_safe_parent_match": 49,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 49,
+     "r3_plain_one_process_safe": 42,
+     "r3_fair_one_process_n": 42,
+     "r3_fair_one_process_safe": 42
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "7d6f3f230e03",
+       "missing_files": [
+        "tests/pyreverse/test_inspector.py",
+        "tests/pyreverse/test_main.py",
+        "tests/pyreverse/test_writer.py",
+        "tests/test_pylint_runners.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   },
+   "seaborn": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 50,
+     "r1_one_process_safe_parent_match": 50,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 50,
+     "r3_plain_one_process_safe": 42,
+     "r3_fair_one_process_n": 42,
+     "r3_fair_one_process_safe": 42,
+     "r1_isolated_n": 50,
+     "r1_isolated_safe": 50
+    },
+    "unsafe_examples": {}
+   },
+   "sphinx": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 49,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 25,
+     "r1_one_process_safe_parent_match": 25,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 19,
+     "r3_plain_one_process_safe": 15,
+     "r3_fair_one_process_n": 15,
+     "r3_fair_one_process_safe": 15,
+     "r1_isolated_n": 50,
+     "r1_isolated_safe": 47
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "08c7ee36cf56",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "10a7a6c56919",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "1156555fcc63",
+       "missing_files": [
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "2b5c693c86cf",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_directives/test_directive_code.py",
+        "tests/test_environment/test_environment.py",
+        "tests/test_extensions/test_ext_coverage.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "342b30e1de39",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_html_image.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py",
+        "tests/test_extensions/test_ext_coverage.py",
+        "tests/test_extensions/test_ext_inheritance_diagram.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "4c89a82c1db1",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "54e80f70ae29",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "6083b5a550d0",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "7121e990e418",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "8923f086769e",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "8c86bad0ef0f",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "8dd7a23feceb",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "90192fc7635d",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "9203f2ff3e2e",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "99e5ccb22f60",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "b5870e6904d4",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "bb6b79b67160",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "c58caeffd71a",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "c76c2ad63c17",
+       "missing_files": [
+        "tests/test_intl/test_intl.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "dcfaa98e8072",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "f224e043bc42",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "f3e8999a5336",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "f578eedb106f",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py",
+        "tests/test_extensions/test_ext_inheritance_diagram.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "fd32eb54dc6c",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "fdf5411c1c32",
+       "missing_files": [
+        "tests/test_builders/test_build_html_download.py",
+        "tests/test_builders/test_build_manpage.py",
+        "tests/test_builders/test_build_texinfo.py",
+        "tests/test_environment/test_environment.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   },
+   "sympy": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 43,
+     "r1_one_process_safe_parent_match": 43,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 41,
+     "r3_plain_one_process_safe": 33,
+     "r3_fair_one_process_n": 33,
+     "r3_fair_one_process_safe": 33
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "09f466791138",
+       "missing_files": [
+        "sympy/plotting/pygletplot/tests/test_plotting.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "13bb6ab638b2",
+       "missing_files": [
+        "sympy/geometry/tests/test_curve.py",
+        "sympy/series/tests/test_fourier.py",
+        "sympy/tensor/tests/test_tensor.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "363f2937d49f",
+       "missing_files": [
+        "sympy/plotting/pygletplot/tests/test_plotting.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "a96ca753d206",
+       "missing_files": [
+        "sympy/geometry/tests/test_curve.py",
+        "sympy/series/tests/test_fourier.py",
+        "sympy/tensor/tests/test_tensor.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "d8c57107dfde",
+       "missing_files": [
+        "sympy/geometry/tests/test_curve.py",
+        "sympy/series/tests/test_fourier.py",
+        "sympy/tensor/tests/test_tensor.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "f08d10cd2d88",
+       "missing_files": [
+        "sympy/core/tests/test_power.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "fe5acc309a24",
+       "missing_files": [
+        "sympy/geometry/tests/test_curve.py",
+        "sympy/series/tests/test_fourier.py",
+        "sympy/tensor/tests/test_tensor.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   },
+   "xarray": {
+    "counts": {
+     "commits": 50,
+     "parent_matches": 50,
+     "r2_published_safe": 50,
+     "r1_one_process_n": 50,
+     "r1_one_process_safe": 47,
+     "r1_one_process_safe_parent_match": 47,
+     "r1_one_process_n_parent_match": 50,
+     "r3_plain_one_process_n": 48,
+     "r3_plain_one_process_safe": 40,
+     "r3_fair_one_process_n": 40,
+     "r3_fair_one_process_safe": 40,
+     "r1_isolated_n": 15,
+     "r1_isolated_safe": 15
+    },
+    "unsafe_examples": {
+     "r1_one_process": [
+      {
+       "commit": "30743945538c",
+       "missing_files": [
+        "xarray/tests/test_dataarray.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "516ec07ef222",
+       "missing_files": [
+        "xarray/tests/test_dataarray.py"
+       ],
+       "parent_matches": true
+      },
+      {
+       "commit": "c43a3749b3ae",
+       "missing_files": [
+        "xarray/tests/test_dataarray.py"
+       ],
+       "parent_matches": true
+      }
+     ]
+    }
+   }
+  },
+  "pooled": {
+   "commits": 400,
+   "parent_matches": 400,
+   "r2_published_safe": 398,
+   "r1_one_process_n": 399,
+   "r1_one_process_safe": 358,
+   "r1_one_process_safe_parent_match": 358,
+   "r1_one_process_n_parent_match": 399,
+   "r3_plain_one_process_n": 347,
+   "r3_plain_one_process_safe": 286,
+   "r3_fair_one_process_n": 286,
+   "r3_fair_one_process_safe": 286,
+   "r1_isolated_n": 222,
+   "r1_isolated_safe": 219
+  },
+  "paper_safer": {
+   "dask": 100.0,
+   "loguru": 100.0,
+   "pvlib": 100.0,
+   "pylint": 98.0,
+   "seaborn": 100.0,
+   "sphinx": 98.0,
+   "sympy": 100.0,
+   "xarray": 100.0
+  }
+ },
+ "b3": {
+  "pairs_in_fair": 0,
+  "errors": [],
+  "rerecorded_maps": [
+   "pydata__xarray-6744::verified/20241001_nfactorial",
+   "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219",
+   "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+   "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o",
+   "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+   "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "sympy__sympy-21596::verified/20241023_emergent",
+   "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini",
+   "sympy__sympy-22456::verified/20250522_tools_claude-4-opus",
+   "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+   "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet",
+   "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sympy__sympy-24213::lite/20240728_sweagent_gpt4o",
+   "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o",
+   "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0",
+   "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24",
+   "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+   "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash"
+  ]
+ },
+ "plain_only": true
+}
