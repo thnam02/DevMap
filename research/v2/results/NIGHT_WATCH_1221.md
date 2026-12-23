@@ -2718,3 +2718,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rerun record: sqlalchemy 26 checked: 2 clean, 24 kept with a second flag; whole-file test_suite.py failure 16 of the
   24 reruns of tonight (PC 10 of 52); kind B 11,832, kind C 16.
 - PC: C: 13 GiB, pulls OK (23:10Z, 16 files), unpushed 0. Monitor re-armed (the "allowed" lines dropped from it).
+
+## 2026-12-23T23:48Z: check
+- Cloud 23:44Z: tier 1 (dask, sympy, sqlalchemy r28) plus tier 3 (pylint, sqlglot nrek); no failure, all ENDs exit 0.
+  Load 50/45/38 (fillband holds tier 3 since 23:43Z). Memory 92 GiB available, disk 121 GiB free.
+- Tier 2: 36 jobs exit 0; kept aside only urllib3 default.
+- Tier 1 left: dask ~11, sympy ~19, sqlalchemy rerun 27 (r25-r27 done).
+- Rerun record: sqlalchemy 29 checked: 3 clean, 26 kept with a second flag; whole-file test_suite.py failure 18 of the
+  27 reruns of tonight (PC 10 of 52); kind B 13,310, kind C 16.
+- PC: C: 13 GiB, pulls OK (23:30Z, 7 files), unpushed 0. callfail replay now on B1b (tmux cfareplay2); e2e timing
+  waiter still waiting for C: 12.5 GiB.
