@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-xarray-c3",
+ "machine": "cloud",
+ "exit": -2,
+ "result": "stopped by memguard (deadlock rule) at 2026-12-22T23:13:17Z; requeued",
+ "start": "2026-12-22T22:21:35Z",
+ "end": "2026-12-22T23:13:22Z",
+ "hours": 0.86,
+ "peak_gib": 29.22,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-xarray.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-xarray-c3.json NRISO_IDS=8796d55a8506,24e83ac253d2,df42715238c0,6a7844eecba7,3a75f6f9266d,7ea28b17bce0,516ec07ef222,a8de733b0ab9,90ee30943aed,3679a5df71cc,02e3ca2d0f6b,5ce69b2b9938, NRISO_TREE=nriso-c3 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python -u cloud/envpass.py namerts_isolation.py b1 xarray",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

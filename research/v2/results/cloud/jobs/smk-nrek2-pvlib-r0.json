@@ -1,0 +1,12 @@
+{
+ "key": "smk-nrek2-pvlib-r0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T13:07:01Z",
+ "end": "2026-12-22T13:14:01Z",
+ "hours": 0.12,
+ "peak_gib": 0.73,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud B1C_TOOLS=namerts,ekstap B1_EKSTAP=1 PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NAMERTS_HOME=/home/cloud_valuerts/proviso-work/v2/NameRTS NAMERTS_DEPS=/home/cloud_valuerts/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 PROVISO_TEST_TIMEOUT=3600 /home/thnam/proviso-work/v2/nrbench-venvs/pvlib/bin/python -u /home/thnam/proviso-dev/research/v2/b1c_smoke.py pvlib 0",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
