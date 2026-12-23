@@ -390,3 +390,24 @@ kind B: all of dask/dataframe/io/tests/test_io.py, 73 tests, lost): rerun with 1
 **Load (user, 23 December 2026, ~13:50Z).** A load of about 68 is acceptable while it stays under about 80. If the
 load stays above 80 for 15 minutes, at most 6 dask and sympy recordings run at once instead of 8 (3 per CPU set);
 running ones are not stopped.
+
+**Recurring everywhere, for every flag (user's decision, 23 December 2026, ~14:50Z; before any comparison between
+tools).** Before a pair is rerun, each test that flags it is compared with the PC's B1 artefacts of the same project
+(the first 3 B1 pairs with all artefacts kept, 11 workers; results/b1c/loadcheck/kindA_ref/PROJECT.json). A flag that
+recurs on the PC is not a reason to rerun:
+ - a test that fails in the recording and also fails in the recording on all 3 PC B1 maps (or DBs) is "recurring
+   everywhere" (kind A for failures): reported with its count and name, does not flag the pair;
+ - a test with no record here and no record on all 3 PC B1 maps is kind A, whatever its outcome in the PC's plain run.
+Pairs already rerun stay as they are and are not rerun again. Reruns in flight finish; new reruns of the ten
+projects wait for the user's answer on the flag table (results/b1c/loadcheck/kinds-20261223/FLAG_TABLE.md); the
+scheduler holds them (~/cloud-queue/b1ct.rerun_hold.json, cloud/b1ct_sched.py 3e92a22b5). dask, sympy, the later
+rounds and pytest-impacted continue. pylint's 40 and sphinx's 37 pairs flagged only by such failures: not rerun.
+Recurring-everywhere tests on the ten projects' step-4 rows (kinds-20261223/recurring_everywhere.json):
+ - pylint, ValueRTS, failed (52 of 52 pairs): tests/config/test_config.py::test_can_read_toml_env_variable,
+   ::test_disable_before_enable_all_takes_effect, ::test_enable_all_disable_all_mutually_exclusive,
+   ::test_enable_before_disable_all_takes_effect.
+ - sphinx, ValueRTS, failed (51 of 51): tests/test_extensions/test_ext_autodoc_importer.py::test_import_native_module_stubs.
+ - sqlalchemy, ValueRTS, failed: 14 tests (test/aaa_profiling/test_memusage.py and garbage-collection tests, e.g.
+   MemUsageWBackendTest::test_with_inheritance, 56 of 56); no record: 68 tests. sqlalchemy's pairs stay flagged by
+   other tests.
+ - datasette, loguru, pvlib, pygments, seaborn, sqlglot, xarray: none.
