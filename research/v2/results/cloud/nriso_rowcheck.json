@@ -1,0 +1,323 @@
+[
+ {
+  "job": "nriso-b1-dask-c0",
+  "result": "oom-kill",
+  "exit": 15,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-dask-c1",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-dask-c1.json",
+  "given": 13,
+  "rows": 1,
+  "isolated_ok": 1,
+  "missing": [
+   "1e3bca3306f1",
+   "267272a71604",
+   "3801bedc7c71",
+   "9f2d9046a29c",
+   "a10e2acf53ad",
+   "ba63b71b6ae6",
+   "bb3302e8ddae",
+   "cf5bf12850c3",
+   "d1bea3f3cafe",
+   "ef1c0131b62f",
+   "ef66102072b5",
+   "f6bd58581379"
+  ],
+  "error_rows": [],
+  "start": "2026-12-21T08:42:09Z",
+  "end": "2026-12-21T09:15:41Z",
+  "hours": 0.56
+ },
+ {
+  "job": "nriso-b1-dask-c2",
+  "result": "oom-kill",
+  "exit": 15,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-dask-c3",
+  "result": "oom-kill",
+  "exit": 15,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-sphinx-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sphinx-c0.json",
+  "given": 13,
+  "rows": 13,
+  "isolated_ok": 13,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T11:59:36Z",
+  "end": "2026-12-20T11:59:51Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sphinx-c2",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sphinx-c2.json",
+  "given": 12,
+  "rows": 12,
+  "isolated_ok": 12,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T11:59:15Z",
+  "end": "2026-12-20T11:59:30Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sqlglot-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sqlglot-c0.json",
+  "given": 13,
+  "rows": 13,
+  "isolated_ok": 13,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T20:11:51Z",
+  "end": "2026-12-20T20:12:07Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sqlglot-c1",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sqlglot-c1.json",
+  "given": 13,
+  "rows": 13,
+  "isolated_ok": 13,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T20:14:02Z",
+  "end": "2026-12-20T20:14:17Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sqlglot-c2",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sqlglot-c2.json",
+  "given": 13,
+  "rows": 13,
+  "isolated_ok": 13,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T20:14:32Z",
+  "end": "2026-12-20T20:14:47Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sqlglot-c3",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-sqlglot-c3.json",
+  "given": 13,
+  "rows": 13,
+  "isolated_ok": 13,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T20:13:42Z",
+  "end": "2026-12-20T20:13:57Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1-sympy-c0",
+  "result": "signal",
+  "exit": 9,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-sympy-c2",
+  "result": "signal",
+  "exit": 9,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-sympy-c3",
+  "result": "signal",
+  "exit": 9,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-xarray-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-xarray-c0.json",
+  "given": 13,
+  "rows": 11,
+  "isolated_ok": 10,
+  "missing": [
+   "57b3c175452e",
+   "d6fae2e860f1"
+  ],
+  "error_rows": [
+   "97fb90b2711c"
+  ],
+  "start": "2026-12-22T05:13:44Z",
+  "end": "2026-12-22T06:23:47Z",
+  "hours": 1.17
+ },
+ {
+  "job": "nriso-b1-xarray-c1",
+  "result": "stopped by memguard (deadlock rule) at 2026-12-22T21:54:50Z; requeued",
+  "exit": -2,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1-xarray-c2",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1-xarray-c2.json",
+  "given": 12,
+  "rows": 5,
+  "isolated_ok": 5,
+  "missing": [
+   "30743945538c",
+   "35f34a5c0d6b",
+   "4de728171e72",
+   "5d5bc5b25739",
+   "c1928469e177",
+   "e243e2bee8d8",
+   "fb49a3b0a832"
+  ],
+  "error_rows": [],
+  "start": "2026-12-22T07:02:23Z",
+  "end": "2026-12-22T08:53:43Z",
+  "hours": 1.86
+ },
+ {
+  "job": "nriso-b1-xarray-c3",
+  "result": "stopped by memguard (deadlock rule) at 2026-12-22T23:13:17Z; requeued",
+  "exit": -2,
+  "checked": false
+ },
+ {
+  "job": "nriso-b1b-mwaskom__seaborn-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1b-mwaskom__seaborn-c0.json",
+  "given": 9,
+  "rows": 9,
+  "isolated_ok": 9,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-21T01:49:07Z",
+  "end": "2026-12-21T03:04:12Z",
+  "hours": 1.25
+ },
+ {
+  "job": "nriso-b1b-pallets__flask-c0",
+  "result": "success",
+  "checked": true,
+  "file": null,
+  "given": 0,
+  "rows": 0,
+  "isolated_ok": 0,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T19:17:19Z",
+  "end": "2026-12-20T19:17:34Z",
+  "hours": 0.0
+ },
+ {
+  "job": "nriso-b1b-pydata__xarray-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1b-pydata__xarray-c0.json",
+  "given": 37,
+  "rows": 37,
+  "isolated_ok": 37,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T12:03:57Z",
+  "end": "2026-12-20T16:41:42Z",
+  "hours": 4.63
+ },
+ {
+  "job": "nriso-b1b-sphinx-doc__sphinx-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b1b-sphinx-doc__sphinx-c0.json",
+  "given": 85,
+  "rows": 85,
+  "isolated_ok": 85,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-22T10:45:46Z",
+  "end": "2026-12-22T10:53:16Z",
+  "hours": 0.13
+ },
+ {
+  "job": "nriso-b3-mwaskom__seaborn-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b3-mwaskom__seaborn-c0.json",
+  "given": 31,
+  "rows": 31,
+  "isolated_ok": 31,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-21T01:49:07Z",
+  "end": "2026-12-21T07:26:46Z",
+  "hours": 5.63
+ },
+ {
+  "job": "nriso-b3-pallets__flask-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b3-pallets__flask-c0.json",
+  "given": 8,
+  "rows": 8,
+  "isolated_ok": 8,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-20T21:18:32Z",
+  "end": "2026-12-20T21:22:18Z",
+  "hours": 0.06
+ },
+ {
+  "job": "nriso-b3-pydata__xarray-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b3-pydata__xarray-c0.json",
+  "given": 93,
+  "rows": 85,
+  "isolated_ok": 85,
+  "missing": [
+   "pydata__xarray-4940::test/20240620_sweagent_claude3.5sonnet",
+   "pydata__xarray-4940::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219",
+   "pydata__xarray-7400::test/20240620_sweagent_claude3.5sonnet",
+   "pydata__xarray-7400::test/20240820_honeycomb",
+   "pydata__xarray-7400::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "pydata__xarray-7400::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219"
+  ],
+  "error_rows": [],
+  "start": "2026-12-22T10:15:15Z",
+  "end": "2026-12-22T10:20:46Z",
+  "hours": 0.09
+ },
+ {
+  "job": "nriso-b3-sphinx-doc__sphinx-c0",
+  "result": "success",
+  "checked": true,
+  "file": "results/cloud/nriso/b3-sphinx-doc__sphinx-c0.json",
+  "given": 125,
+  "rows": 125,
+  "isolated_ok": 125,
+  "missing": [],
+  "error_rows": [],
+  "start": "2026-12-22T10:45:48Z",
+  "end": "2026-12-22T11:32:20Z",
+  "hours": 0.78
+ }
+]
