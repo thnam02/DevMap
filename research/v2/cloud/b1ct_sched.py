@@ -153,10 +153,22 @@ RESERVED_F = f"{H}/cloud-queue/b1ct.reserved_cpus"
 def reserved():
     """(user, 2026-12-23 ~15:10Z) CPUs reserved for a run outside the scheduler (the sqlalchemy trial): no run of the
     scheduler is placed on them while the file exists"""
-    try:
-        return {int(x) for x in open(RESERVED_F).read().replace(",", " ").split()}
-    except (OSError, ValueError):
-        return set()
+    # (user, 2026-12-23 ~18:40Z) also one file per tier-1 lane run outside the scheduler (RESERVED_F.LANE, e.g. xarray's
+    # reruns, cloud/vrlane.sh): the union of all of them
+    import glob
+    out = set()
+    for fn in [RESERVED_F] + sorted(glob.glob(RESERVED_F + ".*")):
+        try:
+            out |= {int(x) for x in open(fn).read().replace(",", " ").split()}
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def lanes():
+    """number of tier-1 lanes outside the scheduler that each keep one place of the cap (RESERVED_F.LANE files)"""
+    import glob
+    return len(glob.glob(RESERVED_F + ".*"))
 
 
 def off_sets(short, fl, want=()):
@@ -194,7 +206,7 @@ def moved_room(fl, pins, want=()):
 def cap():
     """~/cloud-queue/b1c.cap, as for the plain runs (cloud/slot.sh reads the same file): 24, or 16 after a latch."""
     try:
-        return int(open(S.CAPF).read().split()[0])
+        return int(open(S.CAPF).read().split()[0]) - lanes()
     except (OSError, ValueError, IndexError):
         return 16
 
