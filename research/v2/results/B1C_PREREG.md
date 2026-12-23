@@ -502,3 +502,13 @@ of 23 December ~15:10Z where they differ.**
    wait for tiers 3 and 4. The user is told the moment that point is reached, and scoring waits for the user's go.
  Hard stop: when the user reports the credit at 15% or below, unfinished tier 3 and 4 work is recorded as "not run
    (cost)"; tier 1 and 2 rows are pulled, verified and pushed first.
+
+**Reruns at most once (user's decision, 23 December 2026, ~19:30Z; no B1c comparison seen).** A row is rerun at most
+once. A rerun row that is flagged again, kind B or kind C, is kept as recorded, with the flag and its counts stored; no
+third run, on any project. Reason: at the correct worker setting the flag reflects the recorder's own behaviour (the
+same whole-file set-up failure of test/dialect/test_suite.py is in 10 of the PC's 52 stored B1 sqlalchemy maps), and
+rerunning until clean would select favourable recordings. sqlalchemy rank 2 (b1ct-sqlalchemy-r2-vr11-a1: 1,463 tests
+set-up failed, 1,461 of them in test_suite.py; 741 kind B outside the attached-schema list) stands as recorded and
+flagged; the rerun continues. Recorded per project for the paper: rerun rows, rows clean after the rerun, rows kept with
+a second flag, and the tests without a record on those rows; for sqlalchemy also the reruns with the whole-file failure
+of test_suite.py, beside the PC's 10 of 52.
