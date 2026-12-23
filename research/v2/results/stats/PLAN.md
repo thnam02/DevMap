@@ -1215,3 +1215,12 @@ such items) and ValueRTS are not given it.
 
 **Output.** results/NONPYTHON_FAIRNESS.md and .json from research/v2/nonpy_fairness.py (committed before its numbers),
 with a section on NameRTS's 11 B3 cases with a session-level collection failure (PAPER_CHECKS_1224_FOLLOWUP item 3).
+
+### 15a. Part 2: B3 cases with a session-level collection failure (user, 2026-12-24; added before the regeneration)
+
+In stats_causes.py, a B3 case whose row has `collect_failure: "session"` (the patched package does not import, so
+every test file fails to collect; b3.py's causal rule has already traced it to the patch: the base collects, the
+patched collection fails twice) gives every missed test of that case the cause "file that fails to import or collect",
+as rule 2a does for a test file that fails to collect on B1. Checked after the non-Python rule and before the stored
+B3 diagnoses. It concerns the cases where the tool selected nothing (the stats_causes.py fix of the same day); a tool
+that selected anything sees the session's error and has no miss there.
