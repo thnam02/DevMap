@@ -2242,3 +2242,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   selections, outcomes) were kept in proviso-work/v2/kept/cmp40-31w-20261223 (4.7 GB). Disk 140 GB.
 - Per-row kind-A notes: results/b1c/PROJECT/tools_notes.jsonl (dask: "no record: flaky-marked test, always run by the
   tool", n 276); regenerated as new rows are checked.
+
+## 2026-12-23T14:16Z: dask 11-worker reruns of ranks 0 1 4 5 checked
+- r0 r4 r5: kind A only (276): final. r1: kind A 276 + kind C 1 (dask/tests/test_order.py::test_string_ordering_dependents,
+  the same test as rank 6's kind C; it passes on the PC's map). r1 has had its one rerun (31 -> 11 workers, for kind B):
+  kept with the kind-C failure recorded, not rerun again (rule in B1C_PREREG.md f8282fdaf). Told the user.
+- Load 84 (1 min) after the 145 reruns started; loadwatch counts from now (limit 80 for 15 min -> 6 recordings).
