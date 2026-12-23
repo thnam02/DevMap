@@ -2328,3 +2328,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   the recorder) for the failure message (helper, /tmp copy, CPUs 20-29).
 - Tier 3 NameRTS projection per project and the inclusion rule: being worked out (read only).
 - Rule saved: a cloud harness change is tested on one pair / by loading it before it reaches the scheduler.
+
+## 2026-12-23T15:25Z: check
+- Scheduler: b1ct_sched.py a38b63839 (a queued long run no longer keeps set B empty; with xarray reruns queued dask/sympy
+  had set A only: 6 runs, 105 queued). Tested on the cloud first (moved_room import test), restarted 15:19Z, alive, no Traceback.
+- Trial pause, two faults, both fixed: (1) the first freeze failed on an exited pid (redone 15:16Z); (2) the freeze also caught
+  frozen slot.sh waiters holding /tmp/cloudslot.lock, so no job could start 15:16-15:22Z. Thawed 15:22:36Z; job wrappers moved
+  to sqltrial-keep.scope (unfrozen), only the launcher loops frozen (16 processes) 15:23:30Z. Held-out waiters stay blocked by
+  disk.hold (prio), so tier 4 starts nothing. 14 units ran at 15:23Z.
+- Trial rank 31: exit 0, 15:15:23-15:23:38Z, peak 6.9 GiB, load at end 21.37 23.25 33.47. Checker 359c84a00 now checks
+  ValueRTS-only rows (tools_on []), which it skipped before (tested on rank 31). Rank 31 kinds: B 12 (was 77), C 23 (was 32),
+  A_fail 8, A 22; GreenletImportTests 0 (was 3). The 12 B and 19 of 23 C are the same tests as the 31-worker row. Losses
+  remain: no conclusion (user's rule). Rank 3 started 15:23:38Z.
+- pylint: the two wildcard-import tests fail whenever tests/checkers/unittest_imports.py runs in a process that has not imported
+  tests/test_regr.py (which inserts tests/regrtest_data into sys.path), at pylint commits before upstream c0fe1c5cf; extra
+  "import-error" for 'empty'. Cloud B1c: 11 pre-fix maps both False, 40 post-fix maps both True; PC B1 maps all post-fix.
+- Tier 3 projection: the declared rule admits all 12 projects (multiples 0.07-1.02 at step 3; measured B1c 0.39-0.93).
+- PC: ablation/order-in-file runner (05aa5c076 etc.) waits for C: >= 12.5 GiB (12.39 GiB). C: 13 GB df. Monitors running.
