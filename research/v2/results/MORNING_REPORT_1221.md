@@ -2,13 +2,19 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (05:51Z, 22 December)
+## 0. Now (15:40Z, 23 December)
 
-- Final tool: proviso-v2.6.2 (47a42433). No tool has run on B1c. Pair lists frozen (8 of 12): datasette, loguru, pylint, seaborn, sphinx, pvlib, pygments, sqlglot.
-- Timing block (v2.6.2): done 05:49Z, exit 0; warmed first selection matches Track F in 15 of 18 (results/warm_base2/TIMING.md).
-- Warm base round 2: adopted. Dask F row: reproduced by a CPU-set change between base snapshot and selection, warming on and off (NOTES.md); stress test and verdict wait for the user.
-- B1c cloud: back to 24 runs (user, 22 Dec), sqlalchemy and xarray each on its own core; NameRTS on idle CPUs, stopped when B1c waits.
-- NameRTS (7 jobs) starts on the logical CPUs B1c leaves of 32, only while no B1c candidate waits for a place; none started yet.
+- Cloud tiers in force (B1C_PREREG.md 40d59ebd2). Tier 1 left: dask 49 of 58 pairs, sympy 47 of 52 (both at 11 workers),
+  xarray 12 and pylint 4 flagged-tool reruns, the sqlalchemy trial, the 40-pair 11-against-31 comparison. Projected run-hours:
+  tier 1 ~146 (+ up to 75 if the sqlalchemy losses vanish), tier 2 ~18-26, tier 3 ~219 (NameRTS ~119, EkstaP ~100), tier 4 ~27-52.
+- Tier 3: the declared NameRTS inclusion rule (B1C_PREREG.md lines 30-35, applied 22 Dec) admits all 12 projects; none is "not run (cost)".
+- sqlalchemy trial (ValueRTS only, 11 workers, CPUs 30,31): rank 31 done (kind B 77 -> 12, kind C 32 -> 23, GreenletImportTests 3 -> 0;
+  the 12 B and 19 of the 23 C are the same tests as before). Losses remain: no conclusion; rank 3 running; one pair repeated when dask/sympy are idle.
+- pylint wildcard-import tests: fail whenever unittest_imports.py runs without tests/test_regr.py in the process (it puts
+  tests/regrtest_data on sys.path), at pylint commits before upstream c0fe1c5cf (20 Sep 2024); the PC's maps are all post-fix.
+- datasette test_homepage_sort_by_relationships: kind A (declared flaky); checker e7d32269c.
+- PC: ablation and order-in-file replay with v2.6.2 written (v262_rerun.py, abl262.py, orderinfile_cmp.py, lanes/v262_jobs.sh),
+  waiting in tmux v262jobs for C: above 12.5 GiB (now 12.39 GiB); nothing run yet.
 
 ## 1. Stop items waiting for you
 
