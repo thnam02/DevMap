@@ -1863,3 +1863,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sympy 0-8 copied to the cloud (sha256 equal), to be superseded there (machine changed).
 - Gate ~/cloud-queue/moved.ok/dask written; scheduler superseded dask's PC plain rows 03:10:54Z. 102 plain runs to
   redo (sympy 44, dask 58), sharing 12 CPUs at most 8 at a time.
+
+## 03:14Z — night-watch check
+
+- Cloud: no failed unit. 16 runs: sqlalchemy 4 and xarray 2 (long cores), sympy plain r0-r7 (since 02:35Z),
+  datasette reruns r10, r11 (r0-r9 rerun done). 15 step-4 pairs queued, 102 plain runs to redo (sympy 44, dask 58).
+  Step 4 done: 7 of 10 cloud projects complete; datasette 44/55, xarray 50/56, sqlalchemy 50/56. Load 56;
+  MemAvailable 85 GiB; disk 168 GB.
+- PC: no B1c unit; C: 13 GB; nothing unpushed.
