@@ -137,13 +137,26 @@ def group_of(key):
     return "B" if cs & set(GROUPS["B"]) else "A"
 
 
+RESERVED_F = f"{H}/cloud-queue/b1ct.reserved_cpus"
+
+
+def reserved():
+    """(user, 2026-12-23 ~15:10Z) CPUs reserved for a run outside the scheduler (the sqlalchemy trial): no run of the
+    scheduler is placed on them while the file exists"""
+    try:
+        return {int(x) for x in open(RESERVED_F).read().replace(",", " ").split()}
+    except (OSError, ValueError):
+        return set()
+
+
 def off_sets(short, fl, want=()):
     """(user, 2026-12-23) the other projects' CPUs: the shared zone without sets A and B while a moved project has a run
-    in flight or queued"""
+    in flight or queued; never the reserved CPUs"""
+    rs = reserved()
     if any(v[0] in C.MOVED for v in fl.values()) or any(q in C.MOVED for q in want):
         ab = set(GROUPS["A"]) | set(GROUPS["B"])
-        return [c for c in short if c not in ab]
-    return short
+        return [c for c in short if c not in ab and c not in rs]
+    return [c for c in short if c not in rs]
 
 
 def n_other_short(fl, pins):
