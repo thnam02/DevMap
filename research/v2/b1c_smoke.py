@@ -26,18 +26,21 @@ TOOLS = sorted(T.TOOLS)
 
 
 def stored_row():
+    # (2026-12-23) a superseded entry is the old row itself plus its "superseded" reason; a pair rerun under the same id
+    # (B1 datasette, 28 Nov: every pair re-run) keeps its rank and id, so the old row is matched by its whole content
     sup = set()
     f = os.path.join(HERE, "results", "b1", NAME, "superseded.jsonl")
     if os.path.exists(f):
         for x in open(f):
             if x.strip():
                 d = json.loads(x)
-                sup.add((d.get("rank"), d.get("id")))
+                d.pop("superseded", None)
+                sup.add(json.dumps(d, sort_keys=True))
     got = None
     for f in sorted(glob.glob(os.path.join(HERE, "results", "b1", NAME, "rows.w*.jsonl"))):
         for x in open(f):
             r = json.loads(x)
-            if r.get("rank") == RANK and r.get("status") == "ok" and (r["rank"], r["id"]) not in sup:
+            if r.get("rank") == RANK and r.get("status") == "ok" and json.dumps(r, sort_keys=True) not in sup:
                 got = r
     return got
 
