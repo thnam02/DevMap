@@ -211,6 +211,9 @@ def case_counts(c, sc, tool, mv, ev):
     got, left = [], n
     if tool in NONPY_TOOLS and n and all(nonpy(t) for t in mv):
         return [(NONPY, None, n, "PLAN.md 15: every missed failing test is a non-Python item")]
+    if c["bench"] == "B3" and c["row"].get("collect_failure") == "session":
+        # (user, 2026-12-24; PLAN.md 15a) the patched package does not import: every test file fails to collect
+        return [(COLL, None, n, "B3 row: session-level collection failure caused by the patch (b3.py causal rule)")]
     if c["bench"] == "B3":
         cid = c["id"]
         src = []
