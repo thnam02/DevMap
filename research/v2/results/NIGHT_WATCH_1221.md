@@ -2213,3 +2213,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - pytest-impacted: datasette default exit 0 at 13:24Z; loguru default running. Held-out NameRTS chunks still stopped
   by the B1C RULE for slots (memory 85-97 GiB free; not counted) and requeued.
 - PC: idle, hold kept; C: 13 GB; b1c_pull 13:30Z 57 files committed; unpushed 0. Fault and row monitors re-armed.
+
+## 2026-12-23T14:00Z: user's kinds rule set up (A disclosed; B and C flag, rerun once at 11 workers)
+- B1C_PREREG.md f8282fdaf: kinds A/B/C, dask's 276 kind A ("no record: flaky-marked test, always run by the tool"),
+  ranks 2 3 7 final once written, rank 6 rerun once (superseded 13:2xZ, artefacts kept), ranks 0 1 4 5 rerunning
+  (a3, 11 workers); load rule. My reading, stated there: the "rerun once, keep the rerun row if it recurs" rule for
+  rank 6 applies to both B and C.
+- b1c_loadcheck.py 44bfc7684: kinds per tool and row; A = no record here and none on the PC's first 3 B1 pairs
+  (kind-A references results/b1c/loadcheck/kindA_ref/*.json 4b0647e26: dask VR 302 (the 276 + 26 skipped in the
+  body), pygments VR 3 / TM 33, pylint VR 30, sqlalchemy VR 22, others 0); literal reasons kept beside.
+- Load rule: cloud/loadwatch.sh 80da187ce (tmux loadwatch) writes 3 to ~/cloud-queue/b1c.moved_max after 15 minutes
+  above 80; b1ct_sched.py 65bd5f425 reads it (restarted 13:59Z, adopted 16 runs).
+- Kinds check running on the cloud (tmux lc3, read only, nice 19): dask and sympy since 11:29Z, then the ten
+  projects' step-4 rows. B/C pairs to be superseded and rerun at 11 workers when it ends; per-row kind-A notes then.
