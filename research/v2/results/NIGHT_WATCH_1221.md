@@ -2257,3 +2257,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - pytest-impacted: loguru default running. Held-out NameRTS waits for slots (no memory stops).
 - Held for the user: 77 pylint/sphinx pairs (kind C failing also on the PC B1 maps).
 - PC: idle, hold kept; C: 13 GB; b1c_pull 14:12Z 37 files committed. Monitors armed (fault, row watcher).
+
+## 2026-12-23T14:44Z: night-watch check
+- Cloud: 14 cj units, none failed: dask r6 r8 r9, sympy 4, datasette 4, pylint 1, sphinx 2 (reruns, 11 workers).
+  184 step-4 pairs queued. Load 46 (15 min 47): under the 80 limit, loadwatch never reached 15 minutes above.
+  MemAvailable 94 GiB, disk 141 GB.
+- Kind B/C reruns landing (datasette 39 of 55 rows written so far); each will be checked with the kinds rule when its
+  project's reruns finish (rerun once; B/C again -> kept with it recorded).
+- pytest-impacted: loguru default still running. Held-out NameRTS waits for slots.
+- Held for the user: 77 pylint/sphinx pairs.
+- PC: idle, hold kept; C: 13 GB; b1c_pull 14:33Z 41 files committed; unpushed 0. Monitors armed.
