@@ -2499,3 +2499,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   comparison not started. Projection (scheduler's figure): 132 h of tier-1 run time left.
 - PC: C: 13 GiB free (no rise yet), pulls OK (18:34Z, 21 files), 3 commits from the paper-check helper unpushed (it
   pushes its own), progress-tools-pc.json being rewritten by the pull loop.
+
+## 2026-12-23T18:56Z: sympy takes dask's places; tier-1 clock finish; PC items 2-4 done
+- User (~19:00Z): when dask finishes, its places go to sympy, up to memory with 15 GiB free. b1ct_sched.py 14d1ac186:
+  a dask/sympy run starts only if MemAvailable less its measured peak (6 GiB) leaves 15 GiB; the 8 places (4 per set)
+  are shared, so sympy takes dask's as dask's queue empties. Tested on the cloud; restarted 18:55:22Z, alive, no
+  Traceback. More than 8 at once is not opened (load rule of 23 Dec 11:50Z).
+- Measured per-pair times (cloud, exit 0): dask 0.73 h (n 28, peak 5.9 GiB), sympy 1.9 h (n 8, peak 5.0), sqlalchemy
+  rerun 0.19 h (n 2), xarray tool pairs 0.77 h (n 58, peak 8.1). Tier 1 clock finish, see the reply of this time.
+- PC item 2-3 (selection of partial records; no-usable-record table): done, read only, report sent to the user
+  (scratchpad partial_records/report.md). Paper checks done (PAPER_CHECKS_1224.md 44885d85c). Attached-schema list
+  done (sqla_schema_tests.py 448881cdf, list 79c2ad343, SQLA_ATTACHED_SCHEMA.md 790e63ad2): 168 patterns, the 12 in,
+  45 of 49 observed in; TableDDLTest drop_table_if_exists(_via_drop) not in (no schema reference in their source).
+  Checker change to the list: next.
