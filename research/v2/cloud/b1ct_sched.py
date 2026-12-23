@@ -291,8 +291,21 @@ def launch_plain(p, r, n, fl):
     return key
 
 
+def used(key):
+    """(2026-12-23) a key whose job record says exit 0: cloud/cjob.sh never runs it again"""
+    try:
+        return '"exit": 0,' in open(f"{V}/results/cloud/jobs/{key}.json").read()
+    except OSError:
+        return False
+
+
 def launch(p, r, n, fl, x="vt"):
     key = f"b1ct-{p}-r{r}-a{n}" if x == "vt" else f"b1ct-{p}-r{r}-{x}-a{n}"
+    # (2026-12-23 11:51Z) after a restart the attempt number starts again at 1; a key used by an earlier run that ended
+    # with exit 0 would be skipped by cjob.sh (no row: "two runs without a good row"), so take the next unused one
+    while used(key):
+        n += 1
+        key = f"b1ct-{p}-r{r}-a{n}" if x == "vt" else f"b1ct-{p}-r{r}-{x}-a{n}"
     env = ["B1C_MACHINE=cloud", f"PROVISO_TEST_TIMEOUT={C.LIMIT}", "B1C_TOOLS=" + ",".join(ROUND["tools"])]
     script = "b1c_tools.py"
     # (user, 2026-12-23 ~11:50Z) ValueRTS's recording starts PROVISO_WORKERS processes (pipeline.WORKERS: os.cpu_count()
