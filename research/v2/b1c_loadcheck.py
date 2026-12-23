@@ -411,6 +411,18 @@ def report(names, since, machine, indir):
             sp = [x for x in xs if sporadic(x, r_)]
             ex = ", ".join(f"r{x['rank']} ({(x.get(key[0]) or {}).get(key[1] + '_n')})" for x in (sp or xs)[:5])
             print(f"  - {r_}: {len(xs)} pairs, sporadic {len(sp)}; e.g. {ex}")
+        # (user, 2026-12-23) "recurring, same set in every row": per tool and kind, the lost tests common to every
+        # checked row; reported beside the rest, both kept visible (no rule is made from it; nothing is hidden)
+        for tool in ("valuerts", "testmon"):
+            kinds = {k for x in recs for k in ((x.get(tool) or {}).get("lost_by") or {})}
+            for kind in sorted(kinds):
+                sets = [set(((x.get(tool) or {}).get("lost_by") or {}).get(kind) or ()) for x in recs]
+                same = set.intersection(*sets) if sets else set()
+                if same:
+                    rest = [len(z - same) for z in sets]
+                    print(f"- {tool} {kind}: recurring, same set in every row: {len(same)} tests (all {len(recs)} rows); "
+                          f"outside that set per row: min {min(rest)}, median {_med(rest)}, max {max(rest)}; "
+                          f"rows with any outside it: {sum(1 for n in rest if n)}")
         if rec_ids:
             top = sorted(rec_ids, key=lambda k: -freq[k])[:3]
             print(f"- recurrent lost tests: {len(rec_ids)}; e.g. " +
