@@ -40,6 +40,22 @@ rows stay, and the report sets both side by side.
                                                    as b3_testmon_rerun.py; NameRTS's set-up at the base in its own tree,
                                                    each case's patch applied there and selected, scored against the
                                                    stored row's failing tests, universe and times)
+(user, 2026-12-23: "Run all six projects in NameRTS's own mode on the cloud, offline namespace as for every held-out run")
+  python namerts_isolation.py heldout PROJECT     (held-out, with the project's b1-venv python: as b1 PROJECT, but the
+                                                   project configured by heldout_b1.py (register + use: its 50 fixed
+                                                   pairs, rows in results/heldout/b1, its generated files), records
+                                                   keyed HO/PROJECT/ID12, bench "held-out". NameRTS's own mode: its
+                                                   config.py has no ISOLATION_MULTIPROC_N entry for any held-out repo,
+                                                   so isolation with NRISO_POOL (2) as every other project (OWN_N's
+                                                   one-process skip does not apply). Every other NameRTS setting as the
+                                                   stored held-out run (no entry `setting`; NAMERTS_DEPS nr-deps-3.12,
+                                                   as lanes/heldout_lane.sh). Offline as every held-out run: for every
+                                                   project but networkx (heldout_b1.ONLINE) the pairs' commits are
+                                                   fetched online (b1.candidates), then the same command starts again
+                                                   inside heldout_b1's namespace (NETNS for boto3, NETNS2 for the
+                                                   others; HELDOUT_NETNS=1 / 2, as heldout_b1._offline), so the whole
+                                                   process, NameRTS's test runs included, is offline)
+  python namerts_isolation.py heldout-ids PROJECT (the held-out pair ids, 12 characters, as cloud/nriso_cloud.sh lists B1's)
 """
 import glob
 import json
@@ -131,10 +147,13 @@ def summary(o):
 OWN_N = {"sympy": 50, "dask": 40, "xarray": 40, "loguru": 40, "sphinx": 30, "seaborn": 30, "pvlib": 30, "pylint": 1}
 
 
-def run_b1(project):
-    b1.use(project)
+def run_b1(project, bench="B1", prefix="B1", extra=None):
+    # (user, 2026-12-23) bench / prefix / extra: held-out (run_heldout: configured before, no OWN_N skip, records
+    # keyed HO/..., `extra` = the record's network); B1 as before
+    if bench == "B1":
+        b1.use(project)
     res = load()
-    if OWN_N.get(project) == 1:
+    if bench == "B1" and OWN_N.get(project) == 1:
         res.setdefault("skipped", {})[project] = ("NameRTS's own configuration runs it without isolation "
                                                   "(ISOLATION_MULTIPROC_N = 1), as the stored runs did")
         save(res)
@@ -149,18 +168,20 @@ def run_b1(project):
     first = os.environ.get("NRISO_ASIS", "1") != "0"
     for rf, row, groups in pairs:
         c, p = row["id"], row["parent"]
-        key = f"B1/{project}/{c[:12]}"
+        key = f"{prefix}/{project}/{c[:12]}"
         if key in res["pairs"] and "error" not in res["pairs"][key]:
             first = False
             continue
         d = os.path.join(PL.WORK, "b1", c[:12])
         base_setting = next((_nr(row, sc).get("setting") for sc in ("S", "F") if _nr(row, sc) and
                              _nr(row, sc).get("setting")), None) or {}
-        rec = {"bench": "B1", "project": project, "id": c, "rank": row.get("rank"), "groups": groups,
+        rec = {"bench": bench, "project": project, "id": c, "rank": row.get("rank"), "groups": groups,
                "rows_file": os.path.relpath(rf, b1.OUT), "setting": {**base_setting, "NAMERTS_WORKERS": POOL},
                "before": {"init_s": row.get("namerts_init_s"), "universe": row.get("universe"),
                           **{sc: {k: _nr(row, sc).get(k) for k in KEEP if k in _nr(row, sc)}
                              for sc in ("S", "F") if _nr(row, sc)}}}
+        if extra:
+            rec.update(extra)
         k0, t0 = oom_kills(), time.time()
         try:
             tree = PL.make_tree(os.environ.get("NRISO_TREE") or "nriso-w0", p)
@@ -187,6 +208,49 @@ def run_b1(project):
                     len((rec["before"].get(sc) or {}).get("missed_visible") or []),
                     len((iso.get(sc) or {}).get("missed_visible") or [])) for sc in ("S", "F")},
               "init", rec["before"]["init_s"], "->", iso.get("init_s"), "oom", rec["oom_kills"], flush=True)
+
+
+def _heldout_use(project):
+    """(user, 2026-12-23) a held-out project configured as its B1 run had it: heldout_b1.register() (b1.PROJECTS gains
+    the six, b1.OUT = results/heldout/b1, which NS._rows reads; the fixed pairs; the generated files of PL.make_tree),
+    then b1.use. Both are needed before b1_pairs: without register b1.use has no such project and _rows reads B1's."""
+    import heldout_b1 as HB
+    HB.register().use(project)
+    return HB
+
+
+def heldout_ids(project):
+    """(user, 2026-12-23) the held-out project's pair ids (12 characters), in b1_pairs' order (cloud/nriso_cloud.sh)"""
+    _heldout_use(project)
+    return [r["id"][:12] for _, r, _ in b1_pairs(project)]
+
+
+def run_heldout(project):
+    """(user, 2026-12-23) held-out: as run_b1 (NRISO_IDS / NRISO_TREE / NRISO_ASIS / NRISO_FULL), configured by
+    heldout_b1.py. Offline as every held-out run (heldout_b1._offline): unless networkx (heldout_b1.ONLINE, its rows ran
+    online), the pairs' commits are fetched online first (b1.candidates), then this same command (interpreter options
+    and cloud/envpass.py kept: sys.orig_argv) starts again inside the project's namespace (NETNS for boto3, NETNS2 for
+    the others) with HELDOUT_NETNS=1 / 2, so the whole process, NameRTS's set-up and selection runs included, is
+    offline. Each record carries "network", as the held-out rows do."""
+    HB = _heldout_use(project)
+    ns = None if project in HB.ONLINE else HB.netns(project)
+    if ns is not None and os.environ.get("HELDOUT_NETNS") not in ("1", "2"):
+        b1.candidates(50)
+        if ns is HB.NETNS2:
+            HB.netns_hosts()
+        print(f"namerts_isolation: held-out {project} runs offline (network namespace, loopback only)", flush=True)
+        sys.stderr.flush()
+        os.environ["HELDOUT_NETNS"] = "2" if ns is HB.NETNS2 else "1"
+        argv = list(getattr(sys, "orig_argv", None) or [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+        os.execvp(ns[0], ns + [sys.executable] + argv[1:])
+    if ns is None:
+        net = {"mode": "online", "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"}
+    else:
+        net = {"mode": "offline", "namespace": "NETNS2" if ns is HB.NETNS2 else "NETNS",
+               "command": " ".join(ns[:4]) + " '" + ns[4] + "'" + (f" sh {HB.NETNS_HOSTS}" if ns is HB.NETNS2 else ""),
+               "HELDOUT_NETNS": os.environ.get("HELDOUT_NETNS"),
+               "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"}
+    run_b1(project, bench="held-out", prefix="HO", extra={"network": net})
 
 
 def b1b_one(B, P, r, x, setting, cache_sub, excl):
@@ -788,7 +852,7 @@ def measure_report(cap_mb=16384):
 if __name__ == "__main__":
     a = sys.argv[1:]
     import cloud_moved as CM
-    _mv = CM.moved(*(a[1:2] if a[0] in ("b1", "b3") else
+    _mv = CM.moved(*(a[1:2] if a[0] in ("b1", "b3", "heldout") else
                      os.environ.get("NRISO_REPOS", "").split(",") if a[0] == "b1b" else []))
     if _mv:   # (user, 2026-12-20) its remaining work runs on the cloud machine
         print(f"{a[0]} {_mv}: moved to the cloud machine (overnight/cloud_moved); not run here", flush=True)
@@ -807,5 +871,9 @@ if __name__ == "__main__":
         print(fit_n(a[1]))
     elif a[0] == "b3":
         run_b3(a[1])
+    elif a[0] == "heldout":   # (user, 2026-12-23)
+        run_heldout(a[1])
+    elif a[0] == "heldout-ids":
+        print(" ".join(heldout_ids(a[1])))
     else:
         report()
