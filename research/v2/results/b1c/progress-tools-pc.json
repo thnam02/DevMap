@@ -1,28 +1,28 @@
 {
- "at": "2026-12-23T01:44:11Z",
+ "at": "2026-12-23T02:13:56Z",
  "projects": {
   "sympy": {
    "step4": true,
    "pairs": 52,
-   "done_valuerts_testmon": 6,
+   "done_valuerts_testmon": 7,
    "error_rows": 0,
    "left_out": [],
    "running": [
-    6,
-    7
+    7,
+    8
    ],
-   "hours": 7.48
+   "hours": 8.67
   },
   "dask": {
    "step4": true,
    "pairs": 58,
-   "done_valuerts_testmon": 8,
+   "done_valuerts_testmon": 9,
    "error_rows": 0,
    "left_out": [],
    "running": [
-    8
+    9
    ],
-   "hours": 4.64
+   "hours": 5.21
   }
  },
  "note": "pairs done per tool, faults and hours only; no tool comparison"
