@@ -2697,3 +2697,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rerun record: sqlalchemy 21 checked: 2 clean, 19 kept with a second flag; whole-file test_suite.py failure 12 of
   the 19 reruns of tonight (PC 10 of 52); kind B 8,876, kind C 14.
 - PC: C: 13 GiB, pulls OK (22:11Z, 20 files), unpushed 0. Fault monitor re-armed (now also imp-cjob.log exits).
+
+## 2026-12-23T22:47Z: check
+- Cloud 22:44Z: tier 1 (dask r42, r43, sympy r23+, sqlalchemy r23) plus tier 3 (pylint, sqlglot nrek); no tier-1
+  failure, all ENDs exit 0. Load 41/49/42; fillband stopped and requeued 1 tier-4 chunk at 22:42Z (networkx c1).
+  Memory 94 GiB available, disk 123 GiB free. Scheduler: 37 pairs queued, 0 held by places.
+- Tier 2: 30 jobs exit 0; now the no-dep-files configuration (imp_b1_datasette_no-dep-files); urllib3 default kept
+  aside.
+- Tier 1 left: dask ~15, sympy ~22, sqlalchemy rerun 32 (r20-r22 done).
+- Rerun record: sqlalchemy 24 checked: 2 clean, 22 kept with a second flag; whole-file test_suite.py failure 15 of the
+  22 reruns of tonight (PC 10 of 52); kind B 11,093, kind C 14.
+- PC: C: 13 GiB, pulls OK (22:31Z, 19 files), unpushed 0.
