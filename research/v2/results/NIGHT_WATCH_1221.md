@@ -2563,3 +2563,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   reload after coverage starts records it). Same for lexers/_mapping.py, formatters/_mapping.py, unistring.py (0 of
   5,270 records). Experiment on a git-archive copy in /dev/shm, tests/contrast only. Deviation recorded: the helper
   used B1's venv read-only (no install, no bytecode written) instead of a copy; nothing changed in it.
+
+## 2026-12-23T19:23Z: causes fix, regeneration, non-Python class, fairness (items 1-4) done
+- Regenerated: CAUSES_ALL_TOOLS.md 59917c727, AFFECTED_VS_FAILING.md 1ba1846db (+ json cd0699317, 729d1be08,
+  f73f9f8a0); previous kept as *_20261224a (b0108f47a, e4c464976, json 60469f077 2980176b1 023de47fb).
+  stats_causes.py b9b8d09bf (selected nothing -> every failing test missed), 86b0fb254 (non-Python class), 547d15b66
+  (15a); PLAN.md 3201f6d2a (section 15, before numbers), 0d1bad7ba (15a). NONPYTHON_FAIRNESS.md ddd19620f (+json).
+- Fix changes only NameRTS B3: 48 -> 59 (all tools 210 -> 221); ValueRTS/testmon/EkstaP identical (checked: old code
+  reproduces the stored files; fix alone adds exactly the 11). Non-Python class: 9 cases each for NameRTS and EkstaP
+  (the 5 pygments import-time cases + 4 not diagnosed); EkstaP's 5 import-time cases are the same pygments pairs.
+- The 11: all caused by the agent's patch (base collects; patched collection fails twice; 10 of 11 patched files do
+  not compile, sympy-21614 a circular import); ValueRTS, testmon, EkstaP complete on all 11. Cause "file that fails to
+  import or collect" via rule 15a, which the helper ADDED (not asked for): flagged for the user, left in place
+  (least change: it only labels; the counts do not depend on it).
+- Moves > 0.5 points (NameRTS B3, AFFECTED_VS_FAILING): 4.7% -> 5.8%; 30.9% -> 30.2%.
+- Exploratory (PLAN 15): without the 6 B1 pygments non-Python cases, ValueRTS vs NameRTS 11/0 p 9.8e-4; ValueRTS vs
+  EkstaP 1/3 p 0.625 (EkstaP ahead by 2, not significant; full set 7/3 p 0.344): for the user, possible draft wording.
+- Timed runs helper: its quiet check is waiting (other helpers' CPU jobs); least change: let it wait, no overlap.
