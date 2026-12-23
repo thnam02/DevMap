@@ -189,6 +189,21 @@ def moved_active(fl, want=()):
     return any(v[0] in C.MOVED for v in fl.values()) or any(q in C.MOVED for q in want)
 
 
+# (user, 2026-12-23 ~19:00Z) "When dask finishes, give its places to sympy, up to what memory allows with 15 GiB left
+# free": a dask/sympy run starts only if MemAvailable less the project's measured peak (b1ct jobs: dask 5.9, sympy 5.0 GiB,
+# rounded up) leaves at least 15 GiB. The places themselves are shared by the two (MOVED_MAX per set), so sympy takes
+# dask's as dask's queue empties.
+MOVED_PEAK_GIB = {"dask": 6, "sympy": 6}
+
+
+def mem_ok(p):
+    try:
+        ma = int(next(l for l in open("/proc/meminfo") if l.startswith("MemAvailable")).split()[1]) / 2 ** 20
+    except (OSError, StopIteration, ValueError):
+        return True
+    return ma - MOVED_PEAK_GIB.get(p, 6) >= 15
+
+
 def moved_room(fl, pins, want=()):
     """the set the next moved project's run goes to, or None"""
     n = {"A": 0, "B": 0}
@@ -547,7 +562,7 @@ def main():
             # (user, 2026-12-23) the other projects off sets A and B while a moved project has work: their short runs
             # on what is left, one per logical CPU; long runs (a physical core each) wait, every core touching A or B
             ma, so = moved_active(fl, want), off_sets(short, fl, want)
-            cand = [p for p in want if (mroom is not None if p in C.MOVED else
+            cand = [p for p in want if ((mroom is not None and mem_ok(p)) if p in C.MOVED else
                                         (len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else
                                         n_other_short(fl, pins) < len(so))]
             if not cand:
