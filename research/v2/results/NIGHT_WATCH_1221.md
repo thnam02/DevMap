@@ -1943,7 +1943,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   13 + 1 error row) and c2 (5 of 12), B3 xarray c0 (85 of 93); the B1/B3 xarray missing cases are in the merged files
   from earlier runs of the same job (B3 all with a selection; B1 xarray 2 with a selection, 7 without).
 
-## 2026-12-23T05:5xZ (entry written 05:56Z): later rounds prepared (rounds still off until dask's and sympy's plain runs are compared)
+## 2026-12-23T05:51Z: later rounds prepared (rounds still off until dask's and sympy's plain runs are compared)
 - NameRTS/EkstaP start-up fault (datasette "nrek", 22 Dec 20:25Z): cause found. b1.prepare_assets makes side trees
   b1-nr-w0 / b1-ek-w0 under one name per project; b1c_tools.py renamed only the main tree, so the 21 concurrent runs
   checked out over each other's NameRTS/EkstaP tree (shutil.copy and pyc checksum errors). Fix: each pair's side trees
