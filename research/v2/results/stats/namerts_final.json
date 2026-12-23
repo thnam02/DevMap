@@ -7,9 +7,9 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
-  "pairs_iso_failed": 1,
+  "pairs_iso": 7,
+  "pairs_single": 43,
+  "pairs_iso_failed": 3,
   "mean_share": 0.6202259999999999,
   "median_share": 0.83575,
   "single_process_why": "isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs (results/cloud/nriso_memory/b1-dask.json)"
