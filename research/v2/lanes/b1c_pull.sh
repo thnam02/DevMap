@@ -10,6 +10,7 @@ P="datasette loguru pvlib pygments pylint seaborn sqlglot xarray sphinx sqlalche
 # cloud copy holds the PC's rows too), the redo comparison, and their tool files once the PC's final tool rows were
 # copied to the cloud ($W/overnight/b1c_moved.tools/PROJECT exists); their run outputs come to $W/PROJECT/b1c-cloud/,
 # never over the PC's own $W/PROJECT/b1c/
+# (2026-12-23) also every project's tools_superseded.jsonl and later-round rows (more.jsonl, tools-nrek.jsonl)
 M="dask sympy"
 mfiles() { for p in $M; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl b1c/$p/plain_redo.json b1c/$p/PLAIN_REDO.md "
   [ -e $W/overnight/b1c_moved.tools/$p ] && echo -n "b1c/$p/tools.jsonl b1c/$p/tools_superseded.jsonl "; done; }
@@ -20,7 +21,7 @@ while true; do
   # a timing block (a trackf-* unit) on the PC: no transfer, no commit until it ends
   while systemctl --user list-units 'trackf-*' --state=active --no-legend | grep -q .; do sleep 30; done
   T=$(mktemp -d); n=0; bad=0
-  if ssh -o BatchMode=yes -o ConnectTimeout=20 cloud "cd $CR && ls b1c/progress-cloud.json cloud/jobs/b1c-*.json cloud/jobs/wb-*.json cloud/jobs/wr2-*.json cloud/warm_base/*/results/*.jsonl cloud/warm_base2/*/results/*.jsonl cloud/warm_pairs2/*/pairs.jsonl cloud/jobs/wp2-*.json b1c/repinned.jsonl b1c/progress-tools.json cloud/jobs/b1ct-*.json $(for p in $P; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl b1c/$p/tools.jsonl "; done) $(mfiles) 2>/dev/null | xargs sha256sum" > $T/cl 2>/dev/null; [ -s $T/cl ]; then
+  if ssh -o BatchMode=yes -o ConnectTimeout=20 cloud "cd $CR && ls b1c/progress-cloud.json cloud/jobs/b1c-*.json cloud/jobs/wb-*.json cloud/jobs/wr2-*.json cloud/warm_base/*/results/*.jsonl cloud/warm_base2/*/results/*.jsonl cloud/warm_pairs2/*/pairs.jsonl cloud/jobs/wp2-*.json b1c/repinned.jsonl b1c/progress-tools.json cloud/jobs/b1ct-*.json $(for p in $P; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl b1c/$p/tools.jsonl b1c/$p/tools_superseded.jsonl b1c/$p/more.jsonl b1c/$p/tools-nrek.jsonl "; done) $(mfiles) 2>/dev/null | xargs sha256sum" > $T/cl 2>/dev/null; [ -s $T/cl ]; then
     while read -r h f; do
       [ -f "$R/$f" ] && [ "$(sha256sum < "$R/$f" | cut -d' ' -f1)" = "$h" ] || echo "$f"
     done < $T/cl > $T/need
