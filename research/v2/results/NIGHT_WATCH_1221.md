@@ -2311,3 +2311,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   test_string_ordering_dependents (also r1, and r6's first run; not failing on all 3 PC B1 maps). Per the per-tool
   rule: r9's ValueRTS entries superseded, testmon's stand; ValueRTS-only rerun queued (pertool); artefacts kept in
   proviso-work/v2/kept/dask-r9-kindC-20261223.
+
+## 2026-12-23T15:17Z: user's decisions of ~15:10Z (tiers, sqlalchemy trial, pylint, datasette) carried out
+- B1C_PREREG.md 40d59ebd2: tiers 1-4 and the hard stop; the sqlalchemy trial override; datasette
+  test_homepage_sort_by_relationships declared flaky = kind A (both tools).
+- sqlalchemy trial (cloud/sqltrial.sh abce87285, pause fix 89723813f; tmux sqltrial; log ~/cloud-logs/sqltrial.log):
+  rank 31 started 15:15:21Z (load 26.26 50.67 45.45), ValueRTS only, 11 workers, CPUs 30,31 reserved
+  (~/cloud-queue/b1ct.reserved_cpus; b1ct_sched.py 152d76355 keeps every run off them; tested on the cloud first).
+  Tier 3 off (rounds "more" only), cap 16 -> 15, tier 4 launchers + pytest-impacted frozen in scope
+  sqltrial-pause.scope (46 processes; the script's first freeze failed on an exited pid and was redone by hand at
+  ~15:20Z: until then tier 4 launchers and pytest-impacted were not paused). Rank 3 next; all restored at the end.
+- datasette: no more reruns beyond ranks 53 55 64 66; ranks 11 31 35 (clean tool flagged in its rerun): pertool lines
+  keep the clean tool's original entry (checked). b1c_loadcheck.py e7d32269c: A_declared for the flaky test (tested on
+  rank 31: no flag).
+- pylint: no more reruns for the wildcard-import flag; the two tests are being run alone on the cloud (plain and under
+  the recorder) for the failure message (helper, /tmp copy, CPUs 20-29).
+- Tier 3 NameRTS projection per project and the inclusion rule: being worked out (read only).
+- Rule saved: a cloud harness change is tested on one pair / by loading it before it reaches the scheduler.
