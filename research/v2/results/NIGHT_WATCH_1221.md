@@ -1854,3 +1854,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   NameRTS: B1 dask c2 stopped for slots 02:26Z, 02:35Z (not counted). Load 81; MemAvailable 85 GiB; disk 169 GB.
 - PC: hold in force; sympy r7 ended 02:26:22Z; dask r10 and sympy r8 still running. C: 13 GB (over the 12 GB line),
   MemAvailable 15 GiB. Nothing unpushed. nw4.sh's progress line made tolerant of the moved projects' entries.
+
+## 03:12Z — dask moves
+
+- dask's check on the c2d machine ended exit 0: EQUAL on both pairs (17,458 and 17,429 ids, 0 differences; 68 failing
+  on both for 001f4d0a). Pulled as results/cloud_equiv/b1-dask.c2d.json; note added to the amendment in B1C_PREREG.md.
+- PC: last runs ended (dask r10 02:49Z, sympy r8 03:01Z, all ok); no B1c unit on the PC. PC tool rows dask 0-10 and
+  sympy 0-8 copied to the cloud (sha256 equal), to be superseded there (machine changed).
+- Gate ~/cloud-queue/moved.ok/dask written; scheduler superseded dask's PC plain rows 03:10:54Z. 102 plain runs to
+  redo (sympy 44, dask 58), sharing 12 CPUs at most 8 at a time.
