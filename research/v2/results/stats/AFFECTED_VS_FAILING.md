@@ -1,8 +1,10 @@
 # Affected tests against failing tests (plain reference, fair variant pending)
 
-**Regenerated 2026-12-23T18:40:16Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); NameRTS's affected-tests values for isolated entries are inferred from the single-process entry where the selections allow it (papercheck1224_item2.py docstring), else not computable; the reconciliation's "r1 isolated" column reads every isolated record (PC and cloud), the r1 final rows are in papercheck1224_item2.json. The 19 Dec version: `AFFECTED_VS_FAILING_20261219.md`.
+**Regenerated again 2026-12-23T19:19:14Z by `research/v2/causes_regen_1224.py` (user, 24 Dec) with stats_causes.py 547d15b66**: on B3 a tool that selected nothing now misses every failing test (11 NameRTS cases with a session-level collection failure were read as complete); the cause class "failing test is not a Python test file, which the tool does not treat as a test" (NameRTS and EkstaP, PLAN.md 15) and the B3 session-level rule (PLAN.md 15a) are new. The version before this one: `AFFECTED_VS_FAILING_20261224a.md`.
 
-Written 2026-12-23T18:40:16Z by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.namerts_final.json`. PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows (NameRTS final rows).
+**Regenerated 2026-12-23T19:19:14Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); NameRTS's affected-tests values for isolated entries are inferred from the single-process entry where the selections allow it (papercheck1224_item2.py docstring), else not computable; the reconciliation's "r1 isolated" column reads every isolated record (PC and cloud), the r1 final rows are in papercheck1224_item2.json. The 19 Dec version: `AFFECTED_VS_FAILING_20261219.md`.
+
+Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.namerts_final.json`. PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows (NameRTS final rows).
 
 **The affected-tests reference is derived from ValueRTS's recorded maps**: a test is affected when its recorded functions (own record or through a fixture record) include a function holding a changed line. It is NameRTS's SafeR reference computed on our maps, not NameRTS's ground truth (see the reconciliation).
 
@@ -31,7 +33,7 @@ Written 2026-12-23T18:40:16Z by `research/v2/stats_affected.py write` from `resu
 | B1b | traditional rule | 181 | 181 [181] | 0 [0] | 0 [0] | 0 [0] | 3 |
 | B3 | ValueRTS v2.6.0 | 314 | 268 [265] | 22 [25] | 22 [22] | 2 [2] | 8 |
 | B3 | testmon | 283 | 189 [188] | 21 [22] | 37 [31] | 36 [42] | 6 |
-| B3 | NameRTS | 274 | 199 [190] | 13 [22] | 33 [21] | 29 [41] | 40 |
+| B3 | NameRTS | 274 | 196 [190] | 16 [22] | 25 [21] | 37 [41] | 40 |
 | B3 | EkstaP | 314 | 305 [301] | 2 [6] | 4 [2] | 3 [5] | 8 |
 | B3 | traditional rule | 314 | 294 [292] | 20 [22] | 0 [0] | 0 [0] | 8 |
 
@@ -56,7 +58,7 @@ Written 2026-12-23T18:40:16Z by `research/v2/stats_affected.py write` from `resu
 | B1b | traditional rule | 181 | 181 [181] | 0 [0] | 0 [0] | 0 [0] | 3 |
 | B3 | ValueRTS v2.6.0 | 314 | 278 [275] | 23 [26] | 12 [12] | 1 [1] | 8 |
 | B3 | testmon | 283 | 193 [192] | 23 [24] | 33 [27] | 34 [40] | 6 |
-| B3 | NameRTS | 274 | 199 [190] | 13 [22] | 33 [21] | 29 [41] | 40 |
+| B3 | NameRTS | 274 | 196 [190] | 16 [22] | 25 [21] | 37 [41] | 40 |
 | B3 | EkstaP | 314 | 305 [301] | 2 [6] | 4 [2] | 3 [5] | 8 |
 | B3 | traditional rule | 314 | 294 [292] | 20 [22] | 0 [0] | 0 [0] | 8 |
 
@@ -81,7 +83,7 @@ Written 2026-12-23T18:40:16Z by `research/v2/stats_affected.py write` from `resu
 | B1b | traditional rule | 0 / 173 = 0.0% [0.0, 2.2] | 0 / 173 = 0.0% [0.0, 2.2] |
 | B3 | ValueRTS v2.6.0 | 22 / 314 = 7.0% [4.7, 10.4] | 23 / 314 = 7.3% [4.9, 10.8] |
 | B3 | testmon | 21 / 283 = 7.4% [4.9, 11.1] | 23 / 283 = 8.1% [5.5, 11.9] |
-| B3 | NameRTS | 13 / 274 = 4.7% [2.8, 8.0] | 13 / 274 = 4.7% [2.8, 8.0] |
+| B3 | NameRTS | 16 / 274 = 5.8% [3.6, 9.3] | 16 / 274 = 5.8% [3.6, 9.3] |
 | B3 | EkstaP | 2 / 314 = 0.6% [0.2, 2.3] | 2 / 314 = 0.6% [0.2, 2.3] |
 | B3 | traditional rule | 20 / 314 = 6.4% [4.2, 9.6] | 20 / 314 = 6.4% [4.2, 9.6] |
 
@@ -98,7 +100,7 @@ Written 2026-12-23T18:40:16Z by `research/v2/stats_affected.py write` from `resu
 | B1b | EkstaP | 4 | — (4 n/c) | — (4 n/c) |
 | B3 | ValueRTS v2.6.0 | 24 | 22 / 24 = 91.7% [74.2, 97.7] | 23 / 24 = 95.8% [79.8, 99.3] |
 | B3 | testmon | 58 | 21 / 57 = 36.8% [25.5, 49.8] (1 n/c) | 23 / 57 = 40.4% [28.6, 53.3] (1 n/c) |
-| B3 | NameRTS | 48 | 13 / 42 = 30.9% [19.1, 46.0] (6 n/c) | 13 / 42 = 30.9% [19.1, 46.0] (6 n/c) |
+| B3 | NameRTS | 59 | 16 / 53 = 30.2% [19.5, 43.5] (6 n/c) | 16 / 53 = 30.2% [19.5, 43.5] (6 n/c) |
 | B3 | EkstaP | 5 | 2 / 5 = 40.0% [11.8, 76.9] | 2 / 5 = 40.0% [11.8, 76.9] |
 | B3 | traditional rule | 20 | 20 / 20 = 100.0% [83.9, 100.0] | 20 / 20 = 100.0% [83.9, 100.0] |
 
@@ -164,15 +166,15 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 
 - pvlib `ae7de9738e9714c5a87faece94f5f202486499ce` S (plain reference only): 1 missed: `tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated`; cause: removed or renamed name
 - pvlib `c18c79670528172194608ca60f84e517350fb94e` S (plain reference only): 1 missed: `tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated`; cause: removed or renamed name
-- pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S (plain reference only): 1 missed: `tests/examplefiles/vim/phpcomplete.vim::`; cause: import-time value
-- pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S (plain reference only): 1 missed: `tests/snippets/kusto/test_kusto.txt::`; cause: import-time value
-- pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S (plain reference only): 1 missed: `tests/examplefiles/go/generics.go::`; cause: import-time value
-- pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S (plain reference only): 1 missed: `tests/examplefiles/fstar/example.fst::`; cause: import-time value
-- pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F (plain reference only): 1 missed: `tests/examplefiles/fstar/example.fst::`; cause: not diagnosed
-- pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S (plain reference only): 1 missed: `tests/examplefiles/swift/test.swift::`; cause: import-time value
-- loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F (plain reference only): 1 missed: `tests/typesafety/test_logger.yml::invalid_add_argument`; cause: not diagnosed
+- pygments `6a62df1d1fc77af7e9fc61325ef376297cadffbb` S (plain reference only): 1 missed: `tests/examplefiles/vim/phpcomplete.vim::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- pygments `7a45519e886fb5bda97830535720c7a56d9bf150` S (plain reference only): 1 missed: `tests/snippets/kusto/test_kusto.txt::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- pygments `9c436b34ccafdf9376527f66c6e587ffe0d1b84c` S (plain reference only): 1 missed: `tests/examplefiles/go/generics.go::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` S (plain reference only): 1 missed: `tests/examplefiles/fstar/example.fst::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- pygments `7c1961504980a2a60a79e7aa84265ce4a2ca5f49` F (plain reference only): 1 missed: `tests/examplefiles/fstar/example.fst::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- pygments `dab45b6e440a4b3bd05439b425858d94ddb4a5d8` S (plain reference only): 1 missed: `tests/examplefiles/swift/test.swift::`; cause: failing test is not a Python test file, which the tool does not treat as a test
+- loguru `dcf42d962567723c0195bb8b2bb6fd764ecf41ae` F (plain reference only): 1 missed: `tests/typesafety/test_logger.yml::invalid_add_argument`; cause: failing test is not a Python test file, which the tool does not treat as a test
 - loguru `9311c763bb3528f87c3c5a13a25ec7387f2cc545` S (plain reference only): 17 missed: `tests/test_pickling.py::test_pickling_file_handler`, `tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]`, `tests/test_pickling.py::test_pickling_file_handler_compression[gz]`, `tests/test_pickling.py::test_pickling_file_handler_compression[tar]`, `tests/test_pickling.py::test_pickling_file_handler_compression[zip]`, `tests/test_pickling.py::test_pickling_file_handler_retention[10 days]`, `tests/test_pickling.py::test_pickling_file_handler_retention[1000]`, `tests/test_pickling.py::test_pickling_file_handler_retention[retention1]` … (+9); cause: tool-specific (NameRTS: does not track pytest's configuration)
-- loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F (plain reference only): 30 missed: `tests/typesafety/test_logger.yml::async_sink_options`, `tests/typesafety/test_logger.yml::await_completion`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=error]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=info]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=success]` … (+22); cause: not diagnosed
+- loguru `a068c14ba6a5cdfb239b60e89e72262494ff653f` F (plain reference only): 30 missed: `tests/typesafety/test_logger.yml::async_sink_options`, `tests/typesafety/test_logger.yml::await_completion`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=error]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=info]`, `tests/typesafety/test_logger.yml::basic_logger_usage[method=success]` … (+22); cause: failing test is not a Python test file, which the tool does not treat as a test
 - seaborn `03d703b80f0fcc20a037d476af0d1fb25b5f3870` S (plain reference only): 1 missed: `tests/test_statistics.py`; cause: file that fails to import or collect
 - sympy `8fcd3ac17435863ffe007ee62e7e8aca997e082b` S (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
 - sympy `8fcd3ac17435863ffe007ee62e7e8aca997e082b` F (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
@@ -182,10 +184,11 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 
 - sympy__sympy `sympy__sympy-21769` R (plain reference only): 1 missed: `sympy/physics/quantum/tests/test_printing.py::test_cg`; cause: not diagnosed
 
-### NameRTS, B3 (0 fair, 13 plain only)
+### NameRTS, B3 (0 fair, 16 plain only)
 
 - pylint-dev__pylint `pylint-dev__pylint-4492::test/20240728_s` A (plain reference only): 2 missed: `tests/test_epylint.py::test_epylint_good_command`, `tests/test_epylint.py::test_epylint_strange_command`; cause: not diagnosed
 - pylint-dev__pylint `pylint-dev__pylint-5136::test/20250131_a` A (plain reference only): 2 missed: `tests/test_epylint.py::test_epylint_good_command`, `tests/test_epylint.py::test_epylint_strange_command`; cause: not diagnosed
+- pydata__xarray `pydata__xarray-6721::verified/20250726_m` A (plain reference only): 11643 missed: `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[ceil-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[floor-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_accessor_method[round-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_calendar`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[ceil-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[floor-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[round-D]`, `xarray/tests/test_accessor_dt.py::TestDatetimeAccessor::test_dask_accessor_method[strftime-%Y-%m-%d %H:%M:%S]` … (+11635); cause: file that fails to import or collect
 - sphinx-doc__sphinx `sphinx-doc__sphinx-9602::verified/202409` A (plain reference only): 5 missed: `tests/test_build_linkcheck.py::test_limit_rate_bails_out_after_waiting_max_time`, `tests/test_build_linkcheck.py::test_limit_rate_clips_wait_time_to_max_time`, `tests/test_build_linkcheck.py::test_limit_rate_default_sleep`, `tests/test_build_linkcheck.py::test_limit_rate_doubles_previous_wait_time`, `tests/test_build_linkcheck.py::test_limit_rate_user_max_delay`; cause: not diagnosed
 - sympy__sympy `sympy__sympy-21596::verified/20250117_wa` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
 - sympy__sympy `sympy__sympy-23808::test/20250227_sweage` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
@@ -194,8 +197,10 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 - sympy__sympy `sympy__sympy-21286::test/20250131_amazon` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
 - sphinx-doc__sphinx `sphinx-doc__sphinx-10449::verified/20240` A (plain reference only): 5 missed: `tests/test_build_linkcheck.py::test_limit_rate_bails_out_after_waiting_max_time`, `tests/test_build_linkcheck.py::test_limit_rate_clips_wait_time_to_max_time`, `tests/test_build_linkcheck.py::test_limit_rate_default_sleep`, `tests/test_build_linkcheck.py::test_limit_rate_doubles_previous_wait_time`, `tests/test_build_linkcheck.py::test_limit_rate_user_max_delay`; cause: not diagnosed
 - sympy__sympy `sympy__sympy-22714::lite/20241203_Kortix` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
+- sympy__sympy `sympy__sympy-22914::verified/20241001_nf` A (plain reference only): 10353 missed: `sympy/algebras/tests/test_quaternion.py::test_issue_16318`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_axis_angle_simplification`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_construction`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_evalf`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_functions` … (+10345); cause: file that fails to import or collect
 - sympy__sympy `sympy__sympy-21101::test/20250131_amazon` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
 - sympy__sympy `sympy__sympy-21436::test/20241121_autoco` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
+- sympy__sympy `sympy__sympy-21614::lite/20241117_reprod` A (plain reference only): 9915 missed: `sympy/algebras/tests/test_quaternion.py::test_issue_16318`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_construction`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_functions`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_multiplication`, `sympy/algebras/tests/test_quaternion.py::test_quaternion_rotation_iss1593`, `sympy/assumptions/tests/test_assumptions_2.py::test_equal` … (+9907); cause: file that fails to import or collect
 - sympy__sympy `sympy__sympy-22080::verified/20250405_am` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: not diagnosed
 
 ### testmon, B1 (0 fair, 2 plain only)
