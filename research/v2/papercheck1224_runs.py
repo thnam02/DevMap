@@ -191,7 +191,7 @@ def ds_testmon(label, deselect):
 CWDWATCH = r'''
 import json, os
 OUT = os.environ["PC1224_CWDWATCH"]
-state = {"first_gone_after": None, "chdirs": [], "phases": 0}
+state = {"first_gone_after": None, "gone": [], "chdirs": [], "phases": 0, "tests": 0}
 _cwd = [os.getcwd()]
 def _check(item, when):
     state["phases"] += 1
@@ -199,11 +199,18 @@ def _check(item, when):
         c = os.getcwd()
     except FileNotFoundError:
         c = None
-    if c is None and state["first_gone_after"] is None:
-        state["first_gone_after"] = {"nodeid": item.nodeid, "phase": when, "cwd_before": _cwd[0], "phase_no": state["phases"]}
+    if when == "setup":
+        state["tests"] += 1
+    if c is None and _cwd[0] is not None:
+        ev = {"nodeid": item.nodeid, "phase": when, "cwd_before": _cwd[0], "phase_no": state["phases"],
+              "test_no": state["tests"]}
+        if state["first_gone_after"] is None:
+            state["first_gone_after"] = ev
+        state["gone"].append(ev)
+        _cwd[0] = None
         json.dump(state, open(OUT, "w"), indent=1)
     if c is not None and c != _cwd[0]:
-        state["chdirs"].append({"nodeid": item.nodeid, "phase": when, "from": _cwd[0], "to": c})
+        state["chdirs"].append({"nodeid": item.nodeid, "phase": when, "from": _cwd[0], "to": c, "test_no": state["tests"]})
         _cwd[0] = c
         json.dump(state, open(OUT, "w"), indent=1)
 import pytest
@@ -219,6 +226,8 @@ def pytest_runtest_call(item):
 def pytest_runtest_teardown(item):
     yield
     _check(item, "teardown")
+def pytest_runtest_logreport(report):
+    state["last_report"] = [report.nodeid, report.when]
 def pytest_sessionfinish(session):
     json.dump(state, open(OUT, "w"), indent=1)
 '''
