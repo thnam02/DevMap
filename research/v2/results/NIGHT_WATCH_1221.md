@@ -2687,3 +2687,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - imp_heldout s3transfer, packaging exit 0; imp_b1b_pylint-dev__pylint exit 0; imp_b1b_pallets__flask exit 0 with an
   empty log and no row: correct, B1b flask has no counted instance (all its instances excluded by the inclusion rule:
   70-80% of tests fail at base, universe under 5 s; 8 of 8 rows checked in rows.w1/w2). Not a failure.
+
+## 2026-12-23T22:17Z: check
+- Cloud 22:14Z: tier 1 (dask r39-r41, sympy r22+, sqlalchemy r20) plus tier 3 (pylint, seaborn, sqlglot nrek); no
+  failure in tier 1, all ENDs exit 0. Load 28/28/31 (in the band). Memory 99 GiB available, disk 125 GiB free.
+- Tier 2: 22 jobs exit 0 so far; kept aside: imp_heldout_urllib3_default (exit 1, .gitignore pathspec; see 22:01Z).
+  (imp_b1_dask_default's exit-1 line in imp-cjob.log is an early attempt; its record is exit 0 from 13:10Z.)
+- Tier 1 left: dask ~17, sympy ~24, sqlalchemy rerun 35 (r16-r19 done).
+- Rerun record: sqlalchemy 21 checked: 2 clean, 19 kept with a second flag; whole-file test_suite.py failure 12 of
+  the 19 reruns of tonight (PC 10 of 52); kind B 8,876, kind C 14.
+- PC: C: 13 GiB, pulls OK (22:11Z, 20 files), unpushed 0. Fault monitor re-armed (now also imp-cjob.log exits).
