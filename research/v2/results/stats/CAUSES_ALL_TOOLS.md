@@ -1,6 +1,8 @@
 # One cause for every incomplete case, every tool, every benchmark
 
-Written 2026-12-19T13:36:40Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.json` (run 2026-12-19T13:36:35Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS one process). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
+**Regenerated 2026-12-23T18:40:16Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); testmon, EkstaP and ValueRTS unchanged. Causes of NameRTS's isolated misses come from the stored diagnoses where the same test was diagnosed, else "not diagnosed". The 19 Dec version: `CAUSES_ALL_TOOLS_20261219.md`.
+
+Written 2026-12-23T18:40:15Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.namerts_final.json` (run 2026-12-23T18:40:12Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS final rows). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
 
 **As far as the stored diagnoses go** (written before Part 1's fair variant; nothing new was diagnosed).
 
@@ -29,8 +31,8 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 | NameRTS | removed or renamed name | 3 | 0 | 0 | 0 | 3 |
 | NameRTS | file that fails to import or collect | 4 | 0 | 0 | 0 | 4 |
 | NameRTS | tool-specific (NameRTS: does not track pytest's configuration) | 1 | 0 | 0 | 0 | 1 |
-| NameRTS | not diagnosed | 14 | 0 | 11 | 50 | 75 |
-| NameRTS | **all incomplete** | 27 | 0 | 11 | 50 | 88 |
+| NameRTS | not diagnosed | 13 | 0 | 12 | 48 | 73 |
+| NameRTS | **all incomplete** | 26 | 0 | 12 | 48 | 86 |
 | EkstaP | import-time value | 5 | 0 | 0 | 0 | 5 |
 | EkstaP | not diagnosed | 5 | 0 | 4 | 5 | 14 |
 | EkstaP | **all incomplete** | 10 | 0 | 4 | 5 | 19 |
@@ -41,7 +43,7 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 |---|---|---|---|
 | ValueRTS v2.6.0 | 3 | 27 | 5 |
 | testmon | 21 | 78 | 19 |
-| NameRTS | 75 | 88 | 0 |
+| NameRTS | 73 | 86 | 0 |
 | EkstaP | 14 | 19 | 0 |
 
 ### The 8 undiagnosed testmon cases on B3
@@ -69,7 +71,7 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 | removed or renamed name | 3 | 3 of 3 | 3 of 3 |
 | file that fails to import or collect | 5 | 5 of 5 | 5 of 5 |
 | tool-specific | 8 | 6 of 8 | 6 of 8 |
-| not diagnosed | 87 | 75 of 87 | 81 of 87 |
+| not diagnosed | 85 | 75 of 85 | 79 of 85 |
 
 ## Every case
 
@@ -208,7 +210,6 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B1 sphinx `fdf5411c1c329c8242eef939dfc639e03f1ba42c` S: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: order-dependent failure (test file unchanged) 1
 - B1 sqlalchemy `f1693787ade67c1dbb62b2295122814c3abe3ae9` S: 13 missed visible (13 original) -> **removed or renamed name**; source: MISS_CAUSES message names secondary_covers_parent_primary_key, which the pair removes or renames; namerts_verify why: None 13
 - B1 sqlglot `cb5d8da1bac8eafb2b64618ff205dddbe53664f7` S: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
-- B1 sqlglot `f5dd70bff7ebce048d6bdd3f782328104c6c119d` S: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
 - B1 sympy `155ebb1e55809340e320dd892d5d7378d61f77e4` F: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
 - B1 sympy `8fcd3ac17435863ffe007ee62e7e8aca997e082b` S: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: not S-only: S equals F (no test file changed) 1
 - B1 sympy `8fcd3ac17435863ffe007ee62e7e8aca997e082b` F: 1 missed visible (1 original) -> **not diagnosed**; namerts_verify why: None 1
@@ -218,6 +219,7 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B1b sphinx-doc__sphinx `sphinx-doc__sphinx-11502` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sphinx-doc__sphinx `sphinx-doc__sphinx-11503` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sphinx-doc__sphinx `sphinx-doc__sphinx-11544` R: 1 missed visible (1 original) -> **not diagnosed**
+- B1b sphinx-doc__sphinx `sphinx-doc__sphinx-8599` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sphinx-doc__sphinx `sphinx-doc__sphinx-9658` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sphinx-doc__sphinx `sphinx-doc__sphinx-9987` R: 1 missed visible (1 original) -> **not diagnosed**
 - B1b sympy__sympy `sympy__sympy-21614` R: 1 missed visible (1 original) -> **not diagnosed**
@@ -238,19 +240,17 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240723_` A: 17 missed visible (17 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240725_` A: 428 missed visible (428 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20241` A: 1343 missed visible (1343 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20250` A: 3 missed visible (3 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10807::test/20240620_` A: 3 missed visible (3 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11445::verified/20250` A: 252 missed visible (252 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11445::verified/20250` A: 232 missed visible (232 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11503::test/20250131_` A: 24 missed visible (24 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11510::verified/20241` A: 34 missed visible (34 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11510::verified/20250` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11544::test/20240728_` A: 1410 missed visible (1410 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202505` A: 7 missed visible (7 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202505` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202507` A: 5 missed visible (5 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9602::verified/202409` A: 5 missed visible (5 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9658::verified/202410` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9658::verified/202506` A: 1 missed visible (1 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9698::verified/202409` A: 7 missed visible (7 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9698::verified/202409` A: 2 missed visible (2 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9829::test/20240820_h` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9931::test/20240620_s` A: 5 missed visible (5 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-21101::test/20250131_amazon` A: 1 missed visible (1 original) -> **not diagnosed**
