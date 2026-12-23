@@ -2406,3 +2406,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - imp_b1_sqlalchemy_default still waits (since 16:27Z): slot.sh's ready-task gate (load + fresh + 1 <= 16) with dask/sympy
   at 11 workers; the "more" runs (same tier) start in the same gaps. No nrek run starts while it waits. Watching.
 - sqlalchemy repeat waits (dask/sympy active). PC: v262jobs waits (its 12.5 GiB gate); pulls pushed; monitors running.
+
+## 2026-12-23T17:44Z: check
+- C: 12,524 MiB free (12.23 GiB; 12,587 MiB at 17:14Z): ~240 MiB above 12 GiB, ~5 h at this rate. Asked the user (free
+  space on Windows, or pause the pulls at 12 GB); no answer yet. Nothing changed on Windows.
+- Cloud: imp_b1_sqlalchemy_default started (waited 16:27Z-~17:3xZ). 16 b1ct units (dask 3, sympy 5, seaborn nrek 7, pylint
+  nrek 1), 3 held-out NameRTS chunks (fsspec c2, networkx c0, c1) on the logical CPUs B1c leaves; memguard stops and
+  requeues one whenever a B1c run waits (16:37, 17:23, 17:33Z), loadguard holds new ones while an audit job waits. Load 75
+  (69.6 at 17:30Z, no above-limit run); 82 GiB available, 131 GB free; no failed unit; scheduler alive.
+- dask 20 of 58, sympy 11 of 52. dask r17 ValueRTS-only rerun clean (all three test_string_ordering_dependents reruns clean);
+  dask r18, r19 and sympy r9, r10, r11 clean: final.
+- PC: v262jobs waits (its 12.5 GiB gate); pulls pushed; monitors running.
