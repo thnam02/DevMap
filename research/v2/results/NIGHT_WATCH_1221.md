@@ -1979,3 +1979,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Smoke (B1 datasette): NameRTS started in all three (rank 0 old code 06:20Z; ranks 1 and 2 together, new code with
   their own side trees, 06:42Z; init ~1,530 s each, three jobs on CPUs 28-31); EkstaP init running. Results to follow.
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 06:29Z: 5 files pulled and committed, unpushed 0.
+
+## 2026-12-23T07:14Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 20, dask 22, all ok, no timeout; 52
+  still to run. Load 25.9, MemAvailable 105 GiB, disk 166 GB free; rounds=[].
+- Smoke (B1 datasette 0, 1, 2): NameRTS and EkstaP started in all three; now on the scenario runs. Two of this
+  session's waiters on them timed out (my own timeout, not the units). The final NameRTS tables were sent again on
+  request (NAMERTS_FINAL.md 9af8dcca, NAMERTS_ISOLATED_VS_ONEPROCESS.md 3a96ad92, NRISO_ROWCHECK.md 3ac61040; copies in
+  a new folder Desktop\Research\namerts_final on the Windows side, reported to the user).
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 07:11Z: 6 files pulled and committed, unpushed 0.
