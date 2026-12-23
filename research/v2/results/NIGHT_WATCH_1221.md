@@ -1871,3 +1871,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   Step 4 done: 7 of 10 cloud projects complete; datasette 44/55, xarray 50/56, sqlalchemy 50/56. Load 56;
   MemAvailable 85 GiB; disk 168 GB.
 - PC: no B1c unit; C: 13 GB; nothing unpushed.
+
+## 03:45Z — night-watch check
+
+- Cloud: no failed unit. 16 runs = the cap: sqlalchemy 4 and xarray 4 (long cores), sympy plain r0-r7 (since 02:35Z;
+  the PC's sympy plain runs took a median 3,631 s, max 4,376 s, so ~03:40-04:00Z expected). datasette reruns r0-r19
+  done 03:36Z; 2 pairs queued behind the cap (not idle CPUs). Step 4: datasette 54/55, xarray 51/56, sqlalchemy
+  52/56, 7 projects complete. Load 50; MemAvailable 84 GiB; disk 166 GB.
+- PC: no B1c unit; C: 13 GB; nothing unpushed.
