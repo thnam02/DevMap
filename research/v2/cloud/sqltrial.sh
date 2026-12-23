@@ -8,7 +8,9 @@
 H=/home/thnam; V=$H/proviso-dev/research/v2; Q=$H/cloud-queue; LOG=$H/cloud-logs/sqltrial.log; RANKS=${SQLTRIAL_RANKS:-"31 3"}
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 log() { echo "$(date -u +%FT%TZ) $*" >> $LOG; }
-desc() { local p=$1; echo $p; for c in $(pgrep -P $p); do desc $c; done; }
+# job wrappers (cjob.sh, its slot.sh waiter and the job) are left out: a frozen slot.sh waiter holds /tmp/cloudslot.lock
+# and blocks every job start (15:16-15:22Z on 23 Dec)
+desc() { local p=$1; grep -q cjob.sh /proc/$p/cmdline 2>/dev/null && return; echo $p; for c in $(pgrep -P $p); do desc $c; done; }
 cp $Q/b1c.cap $Q/b1c.cap.before-trial; cp $Q/b1ct.rounds $Q/b1ct.rounds.before-trial
 echo 30,31 > $Q/b1ct.reserved_cpus
 grep -vx nrek $Q/b1ct.rounds.before-trial > $Q/b1ct.rounds.new; mv $Q/b1ct.rounds.new $Q/b1ct.rounds
