@@ -1820,3 +1820,29 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   dask c2. Load 43. MemAvailable 88 GiB, disk 171 GB.
 - PC step 4: dask 9/58, sympy 7/52 done ok; dask r9, sympy r7, r8 running. C: 14.1 GB (runner's measure): no hold yet;
   the next start after it falls under 14 holds. MemAvailable 13 GiB. Nothing unpushed.
+
+## 02:43Z — dask and sympy move to the cloud (user, 23 Dec ~02:15Z)
+
+- PC: no new B1c pair starts from 02:20:46Z (overnight/b1c_pc.hold); running: dask r10 (started 02:19:05Z), sympy r7,
+  r8; their rows are kept and superseded (machine changed) when the cloud scheduler takes the projects' tool rows.
+- Limits checked against the PC: tasks per unit cloud 143,995 / PC 29,802; ulimit -u 479,985 / 99,341; stack 8 MiB
+  both; open files 65,536 both; the harness's 10 GB address-space cap the same. Thread room probe (dask's environment,
+  MALLOC_ARENA_MAX=96, under the 10 GB cap): 12 visible CPUs 343 threads on both machines; 32 CPUs on the cloud 143
+  (the 12-21 cause: thread pools sized by CPUs). unit_props/dask's CPUAffinity=0-11 are now long-run cores, so dask
+  runs on 12 CPUs of the shared zone (8-15, 24-27).
+- dask's equivalence check on the c2d machine started 02:27:12Z (cloud/equiv_one.sh EQUIV_AFFINITY, 7d63011f; run
+  directly, unit cj-b1ct-equiv-dask-c2d: slot.sh's CPU-demand rule held it behind the long runs and a waiting check
+  holds every other start). The earlier result kept as results/cloud_equiv/b1-dask.run7.json (cloud).
+- Amendment in B1C_PREREG.md (485ffa34) before anything ran; b1c.py f56e1ea9 (MOVED, redo_todo, compare; B1's 1,800 s
+  limit, final timeouts, 12 CPUs); cloud/b1ct_sched.py 76bb600f + 5450df41 (plain phase first, gate
+  ~/cloud-queue/moved.ok/PROJECT, at most 8 moved runs, PC tool rows superseded); lanes/b1c_pull.sh (dask/sympy files,
+  outputs to b1c-cloud/; tools_superseded and later-round rows of every project). PC's dask/sympy row files copied to
+  the cloud (the cloud's older copies kept as *.cloud-before-20261223.jsonl; its 21 Dec outputs moved to
+  b1c.cloud-20261221/). Environment hashes on the cloud: dask c5efda39, sympy 3e9a6f03 (B1's).
+- sympy gate 02:35Z: 8 plain runs started 02:35:28Z (r0-r7). Scheduler restarted 02:35Z and 02:37Z (a pkill pattern also
+  matched the restart's own shell; down 1.5 min, adopted all 16 runs).
+- datasette: 21 step-4 rows (ranks 0-20) superseded 02:38Z (tools_superseded.jsonl), rerun by the scheduler after the
+  moved projects; cause and fix results/b1c/datasette/SELECTION_OVERWRITE.md; fix b1c_tools.py (later round's PL.WORK
+  at its own root, step-4 folder checked), deployed; later rounds stay off.
+- Reports sent: results/b1c/PAIR_LISTS.md (12 projects, 657 pairs), NAMERTS_ISOLATED_VS_ONEPROCESS.md, trackf/V262.md
+  (note: the 9 pylint rows are equal after tree-path renaming).
