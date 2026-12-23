@@ -2487,3 +2487,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Tier 1 d) the 40-pair comparison (cmp40.json, kept 31-worker artefacts): runner not written yet; it starts when dask's
   queue empties (~9 h); sqlalchemy ranks 0, 1, 12, 20 get 11-worker recordings from the rerun anyway.
 - Open: the 8 leftover xarray isolation pairs (old tier 4) are not in the new tier list; nr_fill keeps them lowest.
+
+## 2026-12-23T18:48Z: check
+- Cloud: 12 B1c units + 1 pytest-impacted, no failure. dask 3, sympy 5 (8 at once), sqlalchemy rerun r0 done (exit 0,
+  18:44Z), r1 running; xarray lanes r4 (CPU 28) and r10 (CPU 29) running from 18:44:53Z. Load 23-27 at 18:45Z, 46.8 at
+  18:47Z (a dask pair starting); fillband alive (log written only on action or at :00/:30). Memory 91 GiB available,
+  disk 129 GiB free. memguard stopped and requeued 3 tier-4 chunks (B1c candidates waiting): tier rule.
+- Tier 3 runs off sets A and B while dask/sympy have work (existing rule), so after the seaborn runs ended none
+  started: correct under "a lower tier never holds a core a higher tier waits for".
+- Tier 1 pairs left: dask 35 (23/58 done), sympy 40 (12/52), sqlalchemy 53, xarray 12 (2 running); 40-pair
+  comparison not started. Projection (scheduler's figure): 132 h of tier-1 run time left.
+- PC: C: 13 GiB free (no rise yet), pulls OK (18:34Z, 21 files), 3 commits from the paper-check helper unpushed (it
+  pushes its own), progress-tools-pc.json being rewritten by the pull loop.
