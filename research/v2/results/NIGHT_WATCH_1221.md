@@ -2285,3 +2285,23 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - b1c_loadcheck.py f9aa2b9d8 (A_fail; A = no record on all 3 PC maps whatever the PC plain outcome) broke ref mode
   (NameError), fixed 4d9c95307; references rebuilt (with the PC's failure sets) and deployed. The finished reruns
   are not yet checked.
+
+## 2026-12-23T15:07Z: per-tool reruns; reruns checked; scheduler outage 14:52-15:04Z
+- B1C_PREREG.md 2601741d1: a flagged pair is rerun only for its flagged tool; a clean tool row stands
+  (results/b1c/PROJECT/tools_pertool.jsonl per pair, also for the pairs already rerun with both tools).
+- OUTAGE: b1ct_sched.py 3e92a22b5 (held()) crashed at its first loop at 14:52Z (UnboundLocalError: main()'s local
+  'held' shadowed the function). No B1c run was started 14:52-15:04Z; runs in flight were unaffected (systemd
+  units). Fixed 0e6e4e108 (rerun_held), restarted 15:04:48Z; per-tool scheduler decfbac02. Lesson: restart check
+  must look at the tmux pane, not only the log.
+- Reruns checked (11 workers, kinds with the PC test; /tmp/b1c_lc4 on the cloud): datasette 43 pairs: ValueRTS
+  cleared 11/33, remains 22 (test_serve_localhost_http no record 6 of 21; test_sql_time_limit, homepage_sort,
+  startup_hook C); testmon cleared 16/34, remains 18 (test_homepage_sort_by_relationships fails again in 18);
+  loguru 2: cleared; pylint 5: ValueRTS remains 5 (unittest_imports test_wildcard_import_init/_non_init fail again;
+  they pass on the PC maps); sphinx 8: cleared (VR 6, TM 2); xarray: none rerun yet.
+- datasette testmon test_homepage_sort_by_relationships: fails in testmon's recording on 4 of the PC's 52 stored
+  DBs too (48 ok): not cloud-only. Failure message not kept (testmon DB has only a failed flag; output not stored).
+- Started per flagged tool (11 workers): datasette 4 (53 55 testmon; 64 66 VR only), loguru 2, pylint 7 (VR),
+  sphinx 6, xarray 12 (VR); sqlalchemy trial r31 (77 tests with no record) and r3 (2302), VR only: queued; as a long
+  run it starts only when no dask/sympy run is active (scheduler rule of 23 Dec ~11:50Z).
+- PC: user's go for the ablation (proviso-v2.6.2) and the order-in-file replay on all four benchmarks, stored
+  recordings only, lowest priority, pausing for timing blocks, C: above 12 GB: started by a helper (background).
