@@ -2665,3 +2665,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Lane A DONE 21:30:15Z (r48 exit 0). All 12 xarray ValueRTS reruns (11 workers, pinned CPU) exit 0 and clean in the
   overload check (12 of 12, no kind B or C). Lane reservation files removed; CPUs 28, 29 back to the scheduler. The
   xarray ranks stay in b1ct.rerun_hold.json (no further run).
+
+## 2026-12-23T21:46Z: check
+- Cloud 21:44Z: tier 1 (dask r37-r39, sympy r22-r26, sqlalchemy r16); no failure, all ENDs exit 0. Load 26/40/42.
+  Memory 101 GiB available, disk 125 GiB free. 43 dask/sympy pairs queued.
+- Tier 1 left: dask ~19, sympy ~26, sqlalchemy rerun 39 (r14, r15 done), xarray 0 (complete).
+- Rerun record: sqlalchemy 17 checked: 2 clean, 15 kept with a second flag; whole-file test_suite.py failure 9 of the
+  15 reruns of tonight (PC 10 of 52); kind B 6,659, kind C 12.
+- Tier 2: w1 networkx; w2 boto3, w3 fsspec in the load gate. PC: C: 13 GiB, pulls OK (21:32Z, 13 files), unpushed 0.
