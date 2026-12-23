@@ -55,6 +55,16 @@ XR = ("more", "nrek")
 NR_NODEPS = {"sqlalchemy", "datasette", "sqlglot", "pygments"}   # as cloud/nriso_cloud.sh: NAMERTS_DEPS unset
 
 
+def imp_waiting():
+    """(user, 2026-12-23 tiers) pytest-impacted jobs (keys imp_*, tier 2) waiting in cloud/slot.sh for a place."""
+    import subprocess
+    try:
+        out = subprocess.run(["pgrep", "-af", "cloud/slot.sh"], capture_output=True, text=True).stdout
+    except OSError:
+        return 0
+    return len({l.split()[-1] for l in out.splitlines() if l.split() and l.split()[-1].startswith("imp_")})
+
+
 def rounds():
     try:
         return [x for x in open(RFILE).read().split() if x in XR]
@@ -543,6 +553,16 @@ def main():
             fl[k] = (p, r, "a", "vt")
             running.setdefault(p, []).append(r)
             room -= 1
+        # (user, 2026-12-23: "a lower tier never takes a core or memory a higher tier is waiting for") while a
+        # pytest-impacted job (tier 2) waits for a place, no NameRTS/EkstaP run (tier 3) starts and its place is left
+        # free; at 16:14Z imp_b1_sphinx_default had waited 50 min while 7 pygments nrek runs started
+        iw = imp_waiting()
+        if iw:
+            for q in list(xwant):
+                xwant[q] = [e for e in xwant[q] if e[1] != "nrek"]
+                if not xwant[q]:
+                    del xwant[q]
+            room -= iw
         while room > 0 and xwant:      # later rounds: the places no vt pair could take
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
