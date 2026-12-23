@@ -2535,3 +2535,23 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   Computed with the partial_records analysis (analyse.py restricted to sqlalchemy), scratchpad only.
 - The per-project rerun record for the paper (rerun rows, clean after rerun, kept with a second flag, tests without
   a record; sqlalchemy whole-file failures beside the PC's 10 of 52): to be produced from the checker rows.
+
+## 2026-12-23T19:16Z: check; night rules from now (user asleep until ~02:00Z)
+- Night rules (user): carry on with what is decided; non-stop questions -> least-change choice, recorded here; at
+  tier-1 completion with all rows checked: no B1c scoring, no comparison, only pull/verify/push, then tiers 2-4; pulls
+  pause at C: 8 GiB; MORNING_REPORT_1224.md by 02:00Z.
+- Cloud 19:14Z: 12 B1c units + pytest-impacted (w1 xarray, w2 boto3; the old loop ended at its stop file after
+  imp_b1_sympy_default exit 0, peak 11.1 GiB; w3 takes over). No failure. Load 49 (1/5/15 min 49/46/44) with tiers 3
+  and 4 held by fillband: what runs is tier 1 and 2 only, so nothing lower is left to stop; under the 80-load rule.
+  Memory 85 GiB available, disk 128 GiB free.
+- Tier 1 left: dask 32 of 58 (26 done, 3 running), sympy 39 of 52 (13 done, 5 running), sqlalchemy rerun 51 (r0-r2
+  done, r4 running), xarray reruns 10 (r4, r10 done clean; r13, r30 running), 40-pair comparison not started.
+- Rerun record (checker on the newest row per rerun rank; ranks of the per-tool reruns):
+  dask 3 reruns: 3 clean. datasette 4 (53,55,64,66): 4 kept with a second flag (B 5 tests, C 3). loguru 2 (39,42): 2
+  clean. pylint 7 (45-50,52): 7 kept, kind C 14 tests (wildcard import, no more reruns by decision). sphinx 6: 5 clean,
+  1 kept (rank 47, C 3). sqlalchemy 5 of 56 so far: r1 clean; r0, r3, r31 kept C (2 DDL tests each); r2 kept B (741);
+  whole-file test_suite.py failure 1 of 5 reruns (PC 10 of 52). xarray 2 of 12: clean.
+  (tools_pertool.jsonl also has "rerun" lines for other ranks of datasette/loguru/pylint/sphinx with no newer row:
+  not counted as reruns here.)
+- PC: C: 13 GiB, pulls OK (19:14Z, 11 files), unpushed 0. Helpers running: timed runs 1-2, causes fix/fairness,
+  testmon _mapping trace, call-failed replay, recorder-only failures.
