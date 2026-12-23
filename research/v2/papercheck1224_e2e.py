@@ -21,8 +21,8 @@ via trackf's PROVISO_PY_PYLINT) because its sync installs the commit's pinned as
 (never on C:), one project at a time, removed after the project. Environment of both children: trackf.env_for("v2.6.2").
 
 Block rules: the driver runs in a systemd scope named pc1224-timing-e2e-* (other jobs' gates read it as a timing
-block); it starts after 300 s with 1-minute load under 1.0 and no other unit (the v262 job's scope allowed only while
-it is waiting), records load and units at the start, before every item and at the end, samples other units every 30 s,
+block); it starts after 300 s with 1-minute load under 1.0 and no other unit using CPU (over 0.5 s in 10 s; a job
+waiting at its gate is idle), records load and units at the start, before every item and at the end, samples other units every 30 s,
 and waits between items while C: has less than 12.5 GiB free (C_MIN; logged).
 
   papercheck1224_e2e.py test            the first item only; prints its comparison (the full run refuses unless
@@ -127,8 +127,34 @@ def v262_waiting():
     return " WAIT before " in last
 
 
+_CPU = {}
+
+
+def _unit_cpu(u):
+    """CPU seconds used so far by the user unit u (its cgroup's cpu.stat), or None."""
+    import glob as _g
+    uid = os.getuid()
+    for d in _g.glob(f"/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service/**/{u}", recursive=True):
+        try:
+            for ln in open(os.path.join(d, "cpu.stat")):
+                if ln.startswith("usage_usec"):
+                    return int(ln.split()[1]) / 1e6
+        except OSError:
+            pass
+    return None
+
+
 def busy():
-    return [u for u in units() if not (u.startswith("v262job-") and v262_waiting())]
+    """Other units that used more than 0.5 s of CPU since the previous call (about 10 s apart): a job waiting at its
+    own gate (e.g. one that waits while this timing block runs) is idle, not busy. Every unit is recorded in state()."""
+    out = []
+    for u in units():
+        c = _unit_cpu(u)
+        prev = _CPU.get(u)
+        _CPU[u] = c
+        if c is None or prev is None or c - prev > 0.5:
+            out.append(u)
+    return out
 
 
 def state():
@@ -153,6 +179,8 @@ def quiet(settle_s=300):
 
 
 class Watch:
+    """Units that used CPU (busy()) while the block ran, sampled every 30 s (busy() compares with its last reading)."""
+
     def __init__(self):
         self.seen, self.stop = {}, threading.Event()
         self.t = threading.Thread(target=self.loop, daemon=True)
