@@ -14,12 +14,18 @@ P="datasette loguru pvlib pygments pylint seaborn sqlglot xarray sphinx sqlalche
 M="dask sympy"
 mfiles() { for p in $M; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl b1c/$p/plain_redo.json b1c/$p/PLAIN_REDO.md "
   [ -e $W/overnight/b1c_moved.tools/$p ] && echo -n "b1c/$p/tools.jsonl b1c/$p/tools_superseded.jsonl "; done; }
+# (user, 2026-12-23 ~17:50Z, C: disk) only result rows and small report files come to the PC: the runs' outputs (maps,
+# testmon DBs, trees, logs) stay on the cloud (the copies beside, ~1.8 GB, were what grew the WSL disk). Rows are pulled
+# down to 8 GiB free on C:; below that the round is skipped and the results wait on the cloud.
+CMIN_MIB=8192
+cfree() { df -BM --output=avail /mnt/c | tail -1 | tr -dc 0-9; }
 log() { echo "$(date -u +%FT%TZ) b1c_pull: $*" >> $L; }
 exec 9>/tmp/b1c_pull.lock; flock -n 9 || exit 0
 log start
 while true; do
   # a timing block (a trackf-* unit) on the PC: no transfer, no commit until it ends
   while systemctl --user list-units 'trackf-*' --state=active --no-legend | grep -q .; do sleep 30; done
+  if [ "$(cfree)" -lt $CMIN_MIB ]; then log "PAUSE: C: $(cfree) MiB free, under 8 GiB: no pull this round"; sleep 1200; continue; fi
   T=$(mktemp -d); n=0; bad=0
   if ssh -o BatchMode=yes -o ConnectTimeout=20 cloud "cd $CR && ls b1c/progress-cloud.json cloud/jobs/b1c-*.json cloud/jobs/wb-*.json cloud/jobs/wr2-*.json cloud/warm_base/*/results/*.jsonl cloud/warm_base2/*/results/*.jsonl cloud/warm_pairs2/*/pairs.jsonl cloud/jobs/wp2-*.json b1c/repinned.jsonl b1c/progress-tools.json cloud/jobs/b1ct-*.json $(for p in $P; do echo -n "b1c/$p/plain.jsonl b1c/$p/superseded.jsonl b1c/$p/tools.jsonl b1c/$p/tools_superseded.jsonl b1c/$p/more.jsonl b1c/$p/tools-nrek.jsonl "; done) $(mfiles) 2>/dev/null | xargs sha256sum" > $T/cl 2>/dev/null; [ -s $T/cl ]; then
     while read -r h f; do
@@ -34,8 +40,6 @@ while true; do
         (cd $D && git add -- "research/v2/results/$f" && $G commit -q -m "$f: pulled from the cloud, sha256 equal" -- "research/v2/results/$f") && n=$((n + 1))
       else bad=$((bad + 1)); fi
     done < $T/need
-    for p in $P; do mkdir -p $W/$p/b1c; rsync -az cloud:proviso-work/v2/$p/b1c/ $W/$p/b1c/ 2>/dev/null; done
-    for p in $M; do mkdir -p $W/$p/b1c-cloud; rsync -az cloud:proviso-work/v2/$p/b1c/ $W/$p/b1c-cloud/ 2>/dev/null; done
     (cd $D && timeout 200 git push -q origin eval-pc 2>/dev/null || timeout 200 git push -q origin eval-pc 2>/dev/null)
     log "$n files pulled and committed, $bad changed while copying (next round); unpushed $(cd $D && git log origin/eval-pc..eval-pc --oneline | wc -l)"
   else log "ALERT cloud not reachable"; fi
