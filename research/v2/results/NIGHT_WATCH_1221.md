@@ -1958,3 +1958,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (committed before any selection); impacted.py gets B1b (scenario R) and B3 (scenario A) in unstaged mode, trees
   re-created from stored data as namerts_isolation does (the installed 0.47.3 has --git-mode unstaged; checked);
   cloud/impacted_all.sh runs every project and both configurations, one cjob unit at a time. Not started.
+
+## 2026-12-23T06:04Z: check
+- Cloud: 16 cj-b1ct plain-run units (dask r13-r20, sympy r12-...), 0 failed units; plain runs redone today: sympy 12,
+  dask 13, all ok, no timeout; 69 still to run (16 running). Load 22.6, MemAvailable 104 GiB, disk 166 GB free.
+  rounds=[] (later rounds off as agreed). Smoke units cj-smk-nrek4/5 (B1 datasette ranks 0, 1, 2) running.
+- PC: no B1c unit (hold since 02:20:46Z), no timing block, load 0.1, C: 13 GB free (over 12; under 14: told before,
+  unchanged), unpushed 0. b1c_pull loop running (last round 05:47Z). Stopped one stale waiter of this session's own
+  (warm_pairs2 finished 21 Dec 19:37Z). Monitor re-armed 05:4xZ.
