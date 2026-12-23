@@ -18,6 +18,7 @@ Partial: projects whose isolation runs are still in progress count only through 
 | B1 | seaborn | 50 | 50 | 0 | 100 | 11 | 8 (8) → 8 (8) | 1 (1) → 1 (1) | 0 | 39.9 → 39.9 | 30.6 → 30.6 | +0.00 |
 | B1 | sphinx | 50 | 50 | 0 | 100 | 16 | 13 (13) → 13 (13) | 0 (0) → 0 (0) | 0 | 68.6 → 70.0 | 61.9 → 64.4 | +1.40 |
 | B1 | sqlglot | 52 | 52 | 0 | 104 | 15 | 13 (13) → 14 (14) | 1 (1) → 1 (1) | 1 | 64.7 → 66.1 | 97.7 → 99.4 | +1.43 |
+| B1 | xarray | 42 | 15 | 0 | 30 | 1 | 1 (1) → 1 (1) | 0 (0) → 0 (0) | 0 | 48.8 → 49.1 | 37.6 → 37.6 | +0.31 |
 | B1b | mwaskom__seaborn | 9 | 9 | 0 | 9 | 9 | 9 (9) → 9 (9) | 0 (0) → 0 (0) | 0 | 25.2 → 25.2 | 8.1 → 8.1 | +0.00 |
 | B1b | pydata__xarray | 37 | 34 | 0 | 34 | 32 | 32 (32) → 32 (32) | 0 (0) → 0 (0) | 0 | 46.6 → 46.6 | 36.5 → 36.5 | +0.00 |
 | B1b | sphinx-doc__sphinx | 85 | 64 | 0 | 64 | 59 | 52 (52) → 52 (52) | 7 (7) → 7 (7) | 0 | 56.2 → 57.1 | 63.5 → 63.7 | +0.84 |
@@ -32,7 +33,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 
 | Bench | Project | Counted pairs | Isolated | Single-process: not run in isolation (memory, cost) | Single-process: isolated run failed | Single-process: not yet run | Note |
 |---|---|---|---|---|---|---|---|
-| B1 | dask | 50 | 0 | 50 | 0 | 0 | chunk 3: not yet isolated: rerun without the harness cap (the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)); isolation not run (cost): peak 18.8 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
+| B1 | dask | 50 | 0 | 50 | 0 | 0 | chunk 3: not yet isolated: rerun without the harness cap (the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22)); isolation not run (cost): peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
 | B1 | datasette | 52 | 52 | 0 | 0 | 0 | — |
 | B1 | loguru | 50 | 50 | 0 | 0 | 0 | — |
 | B1 | pvlib | 50 | 50 | 0 | 0 | 0 | — |
@@ -43,7 +44,7 @@ Isolated counts every pair with an isolated result; in brackets, those whose sto
 | B1 | sqlalchemy | 52 | 0 | 0 | 0 | 52 | — |
 | B1 | sqlglot | 52 | 52 | 0 | 0 | 0 | — |
 | B1 | sympy | 50 | 0 | 50 | 0 | 0 | did not run in isolation (memory): ~195 GB per pair needed, 125 GiB machine |
-| B1 | xarray | 50 | 0 | 50 | 0 | 0 | isolation not run (cost): peak 28.5 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
+| B1 | xarray | 50 | 15 | 35 | 0 | 0 | isolation not run (cost): peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs |
 | B1b | mwaskom__seaborn | 9 | 9 | 0 | 0 | 0 | — |
 | B1b | pydata__xarray | 37 | 37 (3) | 0 | 0 | 0 | — |
 | B1b | pylint-dev__pylint | 21 | 0 | 0 | 0 | 21 | — |
@@ -61,19 +62,19 @@ Pooled per benchmark:
 
 | Bench | Scenarios | Breaking | Complete 1-proc → iso | No failing selected 1-proc → iso | Visible misses differ | Mean share % 1-proc → iso | Mean diff pts (min, max) |
 |---|---|---|---|---|---|---|---|
-| B1 | 712 | 81 | 59 (59) → 60 (60) | 16 (16) → 16 (16) | 1 | 41.8 → 42.3 | +0.48 (-62.6, +95.3) |
+| B1 | 742 | 82 | 60 (60) → 61 (61) | 16 (16) → 16 (16) | 1 | 42.1 → 42.5 | +0.48 (-62.6, +95.3) |
 | B1b | 107 | 100 | 93 (93) → 93 (93) | 7 (7) → 7 (7) | 0 | 50.5 → 51.0 | +0.50 (-0.9, +16.2) |
 | B3 | 257 | 173 | 145 (140) → 147 (142) | 10 (10) → 10 (10) | 5 | 55.9 → 56.1 | +0.29 (-0.9, +14.0) |
 
 Scenarios with no counted case (no stored failing-test list; time share only, left out of breaking, complete and none-selected): B3 mwaskom__seaborn 16; B3 pallets__flask 8 (not a counted B3 project); B3 pydata__xarray 19; B3 sphinx-doc__sphinx 41.
 
-Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1 xarray; B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sympy__sympy.
+Counted projects with no isolated result in the files read: B1 dask; B1 pylint; B1 sqlalchemy; B1 sympy (did not run: memory); B1b pylint-dev__pylint; B1b pytest-dev__pytest; B1b sympy__sympy; B3 pylint-dev__pylint; B3 pytest-dev__pytest; B3 sympy__sympy.
 
 B1 dask chunk 3 (12 pairs): **not yet isolated: rerun without the harness cap**: the two out-of-memory kills of 21 December were caused by the harness's 24 GiB cap (MemoryMax=25441032K, the PC's memory, from ~/cloud-queue/unit_props/dask, set for dask's check and applied by cloud/cjob.sh to the NameRTS chunks too), not by the machine (user, 2026-12-22). Until its pairs have isolated results, NameRTS's result for them is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask-c3.json).
 
-B1 dask (50 pairs without an isolated result): **isolation not run (cost)**: peak 18.8 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
+B1 dask (50 pairs without an isolated result): **isolation not run (cost)**: peak 33.3 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-dask.json).
 
-B1 xarray (50 pairs without an isolated result): **isolation not run (cost)**: peak 28.5 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-xarray.json).
+B1 xarray (35 pairs without an isolated result): **isolation not run (cost)**: peak 29.2 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1-xarray.json).
 
 B1b sympy__sympy (25 pairs without an isolated result): **isolation not run (cost)**: peak 109.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 4 times; running it alone would have held up B1c. NameRTS's result for these pairs is the stored single-process rows, labelled as such (results/cloud/nriso_memory/b1b-sympy__sympy.json).
 
