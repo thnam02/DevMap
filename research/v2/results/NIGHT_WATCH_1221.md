@@ -1942,3 +1942,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (1 of 13; 12 counted pairs with no isolated row anywhere: single-process, job left out for cost), B1 xarray c0 (11 of
   13 + 1 error row) and c2 (5 of 12), B3 xarray c0 (85 of 93); the B1/B3 xarray missing cases are in the merged files
   from earlier runs of the same job (B3 all with a selection; B1 xarray 2 with a selection, 7 without).
+
+## : later rounds prepared (rounds still off until dask's and sympy's plain runs are compared)
+- NameRTS/EkstaP start-up fault (datasette "nrek", 22 Dec 20:25Z): cause found. b1.prepare_assets makes side trees
+  b1-nr-w0 / b1-ek-w0 under one name per project; b1c_tools.py renamed only the main tree, so the 21 concurrent runs
+  checked out over each other's NameRTS/EkstaP tree (shutil.copy and pyc checksum errors). Fix: each pair's side trees
+  are its own (TREE-b1-nr-w0 ...), removed after the pair (b1c_tools.py, committed). cloud/b1ct_sched.py: a nrek row
+  whose NameRTS or EkstaP "init failed" now counts as an error run (rerun once, then FAULT), not as done; scheduler
+  restarted by pid 05:50:26Z, 16 runs adopted. No stored B1 row has such an error, so this costs nothing normally.
+- b1c_smoke.py: superseded B1 rows are now matched by content (datasette's B1 pairs were rerun on 28 Nov under the same
+  ids, so rank+id matched every row). Smoke on B1 datasette: rank 0 on the old code (PL.WORK fix), ranks 1 and 2 at
+  the same time on the new code (side-tree fix under concurrency); results to follow.
+- b1c_more.py one-tree-per-pair fix: committed (2c870b46) and deployed (md5 equal).
+- pytest-impacted on the four existing benchmarks: settings.json gets b1/*, heldout/*, b1b/*, b3/* from layouts only
+  (committed before any selection); impacted.py gets B1b (scenario R) and B3 (scenario A) in unstaged mode, trees
+  re-created from stored data as namerts_isolation does (the installed 0.47.3 has --git-mode unstaged; checked);
+  cloud/impacted_all.sh runs every project and both configurations, one cjob unit at a time. Not started.
