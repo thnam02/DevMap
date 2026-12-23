@@ -2592,3 +2592,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   test_ext_autodoc.py, MISS_DIAGNOSIS_SPHINX.md c49fd1af2), but ORDER_DEPENDENT.md lists the test (line 28, rows 32-36)
   without describing the hook. Case b in all 40 B1 sphinx maps that contain it.
 - Copies in /dev/shm only (deleted); sphinx runs in a private network namespace.
+
+## 2026-12-23T19:45Z: check
+- Cloud 19:44Z: tier 1 only running (dask 3, sympy 5, sqlalchemy r6, xarray r32/r35); no failure. Load 70/58/49
+  (dask/sympy starts; under the 80 rule). Memory 93 GiB available, disk 127 GiB free. fillband allowed tier 3 again
+  at 19:33Z (load 26.5); tier 4 still held.
+- Tier 2: the 3 pytest-impacted jobs (b1 xarray, heldout boto3, heldout fsspec) wait in slot.sh's load gate (load +
+  cpus <= 16), since 18:42Z / 19:15Z: held by the load of tier 1, not by a place. Least change (night rule): left as
+  is; they start when the load dips (imp_b1_sympy did at 18:39Z). Recorded for the user.
+- Tier 1 left: dask 30 of 58 (28 done), sympy 36 of 52 (16 done), sqlalchemy rerun 49 (r0-r2, r4, r5 done), xarray
+  reruns 8 (4 done, clean). Projection unchanged (dask ~03:00Z, sympy ~07:30Z, sqlalchemy ~05:00Z, xarray ~23:30Z).
+- Rerun record: sqlalchemy 7 checked: 1 clean, 6 kept with a second flag (r0, r3, r4, r31 C; r2, r5 B); kind B tests
+  1,482 in all; whole-file test_suite.py failure 2 of 7 reruns (r2, r5; PC 10 of 52). xarray 4 checked, 4 clean.
+- PC: C: 13 GiB; pulls OK (19:33Z, 12 files); 3 commits of the timed-runs helper (its quiet-check scripts) unpushed:
+  it pushes its own.
