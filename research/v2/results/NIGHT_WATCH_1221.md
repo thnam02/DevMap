@@ -2639,3 +2639,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   B each), against the PC's 10 of 52. Checked read only for a stale schema file: none (each tree has only its own
   current pysqlite_test_schema.db; trees are per rank). Kept as recorded, by decision. dask 3/3, xarray 6/6 clean.
 - PC: C: 13 GiB, pulls OK (20:13Z, 10 files), unpushed 0.
+
+## 2026-12-23T20:45Z: check
+- Cloud 20:44Z: tier 1 (dask r33-r35, sympy r18-r22, sqlalchemy r12, xarray r42/r47); no failure, all ENDs exit 0.
+  Load 55/54/45 (fillband: tier 3 allowed 20:25Z, held again 20:40Z). Memory 95 GiB available, disk 127 GiB free.
+- Tier 2: imp_b1_xarray_default exit 0 at 20:39Z (peak 12.8 GiB); w1 now imp_heldout_networkx_default; w2 boto3 and
+  w3 fsspec still in the load gate.
+- Tier 1 left: dask ~24, sympy ~30, sqlalchemy rerun 43 (r9-r11 done), xarray reruns 4 (8 done, clean).
+- Rerun record: sqlalchemy 13 checked: 2 clean, 11 kept with a second flag; whole-file test_suite.py failure 6 of the
+  11 reruns of tonight (PC 10 of 52); kind B 4,442 tests, kind C 10 in all. xarray 8/8 clean.
+- PC: C: 13 GiB, pulls OK (20:33Z, 8 files), unpushed 0; end-to-end timing waiter waiting for C: 12.5 GiB; callfail
+  replay still running.
