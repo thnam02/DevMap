@@ -1921,3 +1921,24 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   pytest-impacted) stay off: they would share those cores while the plain runs are ~20% slower than on the PC against
   the 1,800 s limit, and the user put the moved projects first. Load 26; MemAvailable 109 GiB; disk 166 GB.
 - PC: no B1c unit; C: 13 GB; nothing unpushed. Monitor re-armed.
+
+## 05:31Z — user (23 Dec ~05:30Z): final NameRTS report; row check; plan for after the plain runs
+
+- Later rounds stay off until dask's and sympy's plain runs are done (~10:30-11:00Z); then compare with the PC walk,
+  list differing pairs in B1C_PREREG.md, then start together: ValueRTS + testmon on dask/sympy (first claim on the
+  cores, long suites on their own), and on the rest the later rounds of the ten finished projects (order-in-file,
+  pytest-impacted both configurations, EkstaP, NameRTS by the declared rule) and pytest-impacted on the four existing
+  benchmarks.
+- namerts_final.py (2a49e169) -> results/stats/NAMERTS_FINAL.md (9af8dcca): NameRTS per counted case, isolated where
+  there is one, else stored single-process, with why. Pooled stored -> final: B1 complete 95 -> 96 of 116 breaking,
+  mean share 44.9 -> 45.3; **B1b complete 124 -> 147 of 175 (+13.1 pts), did not run 41 -> 17**; B3 complete 253 ->
+  255 of 322, median share 61.1 -> 64.7; held-out unchanged (all single-process: isolation waits for the user since
+  12-06). Moves over 0.5 pts reported to the user with the file; no paper table changed.
+- Labels found while building it: pylint (B1, B1b, B3) single-process is NameRTS's own mode (n = 1); B1b/B3 pytest: no
+  isolation planned (NameRTS records nothing); B1 sqlalchemy: queued, never started (stored runs stop at collection);
+  27 B1 xarray pairs and 1 B1 dask pair have isolated entries in which NameRTS did not run (single-process used).
+  nriso_compare.py (72a0bfb5): the left-out dask record supersedes the stale chunk-3 note; reasons per project.
+- nriso_rowcheck.py (2e7a84ad) -> results/cloud/NRISO_ROWCHECK.md: 4 success records short of their cases: B1 dask c1
+  (1 of 13; 12 counted pairs with no isolated row anywhere: single-process, job left out for cost), B1 xarray c0 (11 of
+  13 + 1 error row) and c2 (5 of 12), B3 xarray c0 (85 of 93); the B1/B3 xarray missing cases are in the merged files
+  from earlier runs of the same job (B3 all with a selection; B1 xarray 2 with a selection, 7 without).
