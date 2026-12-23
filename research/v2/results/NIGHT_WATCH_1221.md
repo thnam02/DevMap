@@ -2158,3 +2158,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   57/0/0, xarray 56/12/12. NameRTS and EkstaP cannot be checked (no per-test record); pytest-impacted runs no tests.
 - Nothing rerun (user: "do not rerun until I answer"). The literal rule would flag nearly every dask/sympy pair on
   recurrent harness losses; which rule item 3 uses for dask/sympy goes to the user. dask/sympy: no row since 11:29Z yet.
+
+## 2026-12-23T12:44Z: night-watch check; first dask cloud rows checked
+- Cloud: 16 cj units, none failed: dask r2 r3 r6 r7 (restarted, 11 recorder workers), sympy 4, loguru nrek 8. Load
+  32 (46 / 52 over 5 / 15 min). MemAvailable 107 GiB, disk 158 GB. pytest-impacted and held-out NameRTS still wait for
+  slots (step 4 at its cap of 16).
+- dask: 4 tool rows on the cloud (r0 r1 r4 r5, started 11:29-11:30Z, recorded with 31 workers, maps written
+  11:56-11:57Z, i.e. during the overload). b1c_loadcheck: all 4 flagged on ValueRTS: 349 passing tests absent from
+  the map in every one (the same count each: looks recurring, not load) and 1-2 failed in the recording; testmon none.
+  Not rerun yet: which rule decides a flagged pair is with the user. sympy: no cloud row yet.
+- PC: idle, hold kept; C: 13 GB; b1c_pull 12:26Z 39 files committed; unpushed 0. Monitor re-armed.
