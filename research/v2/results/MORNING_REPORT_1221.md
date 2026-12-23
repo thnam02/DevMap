@@ -176,3 +176,5 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 12-23 04:44Z: cloud step 4 for the ten cloud projects at 649/650 (sqlalchemy r63 running); xarray complete. dask/sympy
   plain runs: 8 running, 94 queued; set B opens when r63 ends (~05:00-05:20Z).
 - correction to the line above: 546 of 547 pairs (657 less dask 58 and sympy 52), not 649/650.
+- 12-23 05:15Z: cloud step 4 complete for the ten cloud projects (547/547, 04:52Z). dask/sympy plain runs: 16 redone, all
+  equal to the PC walk; 16 running, 78 to start; done ~10:30-11:00Z, then their ValueRTS + testmon. NameRTS queue empty.
