@@ -2025,3 +2025,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 40, dask 46 (86 of 110), all ok, no
   timeout; 8 still to queue. Load 27.7, MemAvailable 110 GiB, disk 166 GB free; rounds=[].
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 09:38Z: 7 files pulled and committed, unpushed 0.
+
+## 2026-12-23T10:14Z: check
+- Cloud: cj-b1ct plain-run units still running (dask r60-r94, sympy r42-...), 0 failed; plain runs redone today:
+  sympy 42, dask 51 (93 of 110), all ok, no timeout; 2 still to queue. Load 19.1, MemAvailable 107 GiB, disk 166 GB
+  free; rounds=[]. The monitor reports when no plain-run unit is left; the compare follows.
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 09:59Z: 9 files pulled and committed, unpushed 0.
