@@ -1,0 +1,5 @@
+# dask: plain runs redone on the cloud for the frozen list (amendment of 23 December 2026)
+
+Listed pairs 58; redone on the cloud 58 (complete). Breaking in S: PC walk 15, cloud 15 (over the redone pairs). Pairs whose status differs: 0.
+
+No listed pair differs.
