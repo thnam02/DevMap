@@ -2179,3 +2179,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   349 tests in all 4, none outside; ValueRTS failed: 1 test common to all 4, r0 one more.
 - 349 diagnosis (a-e) started, read only; no dask row is final until the user answers. Each new dask/sympy cloud row
   is checked as it lands (watcher /tmp/lcwatch.sh on the cloud, read only, nice 19).
+
+## 2026-12-23T13:03Z: dask 349 diagnosis done (results/b1c/loadcheck/dask349/DASK349.md 2d85c618): to the user
+- 349 = 276 + 73, the same ids in all four 31-worker rows. 276: one flaky-marked test_groupby function, missing in
+  every map on both machines at both worker counts (recorder + pytest-rerunfailures, from code; no experiment).
+  73: all of dask/dataframe/io/tests/test_io.py, missing only at 31 workers (its recorder child wrote no part; cause
+  not logged). Unmapped tests are always run by ValueRTS (impact.py:2211) and added by the harness: cost, never a miss.
+  The p2p-shuffle recording failures at 31 workers pass at 11. No rule made; user decides.
