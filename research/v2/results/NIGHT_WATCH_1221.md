@@ -2103,3 +2103,25 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - imp_b1_datasette_default never started: it was waiting for an audit slot (loadguard hold, B1c has the cores) when
   the old impacted_all.sh was ended with its tmux session; no unit, log or record exists for it. One impacted_all.sh
   runs now (pid 3043492), its first job imp_b1_dask_default waiting for a slot with the deployed settings.
+
+## 2026-12-23T11:55Z: user's four items on load and xarray (23 Dec ~11:45Z)
+- Item 1: B1 xarray's 27 crashed pairs not rerun. All 54 of their isolated scenario runs ended "node down" or signal 11
+  with no memory kill. namerts_final.py 234ba963 labels them "isolated run crashed (native crash in the test run)" and
+  uses the single-process entries; NAMERTS_FINAL.md 99af1334 (also B1 dask: 3 pairs the same way; the "no isolated
+  result" lines now count only pairs with no isolated record: B1 xarray 8, dask 40). The 8 stay queued last.
+- Item 2: load source. ValueRTS's recording (dc_engine.forkrec) starts PROVISO_WORKERS processes; unset, pipeline.py
+  takes os.cpu_count() - 1 = 31 (it ignores the run's 12-CPU set; B1's PC had 12 CPUs: 11). Each sympy run had 32
+  forkrec processes, all runnable. A dask run: ~20 processes, ~370-580 threads, 13-20 runnable (dask's thread pools sized
+  from the 12 CPUs it sees: 12-13 threads per spawned worker, 24-38 in the recording process). testmon: one pytest process.
+- Changes (cloud/b1ct_sched.py 7e08ccf4, 9dc500d6; deployed, md5 equal): at most 4 dask/sympy runs per CPU set (8 in
+  total); the other projects' runs off sets A and B while dask/sympy have work (their short runs on the 8 remaining
+  logical CPUs, long runs wait); PROVISO_WORKERS=11 for every new run (B1's value). Stopped on the user's order at
+  11:50:4xZ, marker ~/cloud-queue/stopped/KEY and load-cut-20261223.txt first: dask r2 r3 r6 r7, sympy r2 r3 r6 r7
+  (requeued; no rows lost: tool rows are written at the end). Load 525 -> 145 at 11:55Z; the 4 sympy runs still in
+  flight record with 31 workers until their recordings end; new runs record with 11.
+- Scheduler bug found and fixed (9dc500d6): after a restart the attempt numbers start at 1, and keys used on 22 Dec
+  with exit 0 were skipped by cjob.sh, so datasette rank 1 "more" faulted (no row). Keys with an exit-0 record are now
+  skipped; the restart cleared the fault and the pair runs again.
+- Item 3: B1C_PREREG.md 815d85e5 (dated note: harness condition, decided without any comparison looked at). Checker
+  b1c_loadcheck.py being written; no dask/sympy tool row is used before it passes the check.
+- Item 4: same checker, once over the ten finished projects; counts to the user, no rerun.
