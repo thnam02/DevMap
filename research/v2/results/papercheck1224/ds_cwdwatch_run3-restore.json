@@ -1,0 +1,1489 @@
+{
+ "first_gone_after": {
+  "nodeid": "tests/test_api.py::test_config_force_https_urls",
+  "phase": "call",
+  "cwd_before": "/dev/shm/pc1224/ds/tmp/tmppmzytdo8",
+  "phase_no": 275,
+  "test_no": 92,
+  "restored_to": "/dev/shm/pc1224/ds/tree"
+ },
+ "gone": [
+  {
+   "nodeid": "tests/test_api.py::test_config_force_https_urls",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmppmzytdo8",
+   "phase_no": 275,
+   "test_no": 92,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp1pckyat_",
+   "phase_no": 1269,
+   "test_no": 424,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_facets.py::test_other_types_of_facet_in_metadata",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp9tpsbfmd",
+   "phase_no": 2325,
+   "test_no": 776,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_facets.py::test_metadata_facet_ordering",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2328,
+   "test_no": 777,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_static_mounts",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2501,
+   "test_no": 835,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_static_mounts_hash_cache_control",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2504,
+   "test_no": 836,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_memory_database_page",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2507,
+   "test_no": 837,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_not_allowed_methods",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2510,
+   "test_no": 838,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_row_page_does_not_truncate",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2525,
+   "test_no": 843,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_query_page_truncates",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2528,
+   "test_no": 844,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_database_download_for_immutable",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2615,
+   "test_no": 873,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_database_download_disallowed_for_memory",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2621,
+   "test_no": 875,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_allow_download_off",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2624,
+   "test_no": 876,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_allow_sql_off",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2627,
+   "test_no": 877,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_stored_query_show_hide_metadata_option[False--None-/_memory/one?_hide_sql=1-hide]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2660,
+   "test_no": 888,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_stored_query_show_hide_metadata_option[False-?_hide_sql=1-_hide_sql-/_memory/one-show]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2663,
+   "test_no": 889,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_stored_query_show_hide_metadata_option[True--None-/_memory/one?_show_sql=1-show]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2666,
+   "test_no": 890,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_stored_query_show_hide_metadata_option[True-?_show_sql=1-_show_sql-/_memory/one-hide]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2669,
+   "test_no": 891,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_config_template_debug_on",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2699,
+   "test_no": 901,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_debug_context_includes_extra_template_vars",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2705,
+   "test_no": 903,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_base_url_affects_permanent_redirects",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp5hcmsczz",
+   "phase_no": 2774,
+   "test_no": 926,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_edit_sql_link_not_shown_if_user_lacks_permission[True]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2795,
+   "test_no": 933,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_html.py::test_edit_sql_link_not_shown_if_user_lacks_permission[False]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 2798,
+   "test_no": 934,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[True-None-200-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpu3ufn5t_",
+   "phase_no": 4223,
+   "test_no": 1410,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[True-allow1-403-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4226,
+   "test_no": 1411,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[True-allow2-403-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4229,
+   "test_no": 1412,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[False-None-200-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4232,
+   "test_no": 1413,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[False-allow1-403-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4235,
+   "test_no": 1414,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_database[False-allow2-403-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4238,
+   "test_no": 1415,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_database_list_respects_view_database",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4241,
+   "test_no": 1416,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_database_list_respects_view_table",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4244,
+   "test_no": 1417,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[True-None-200-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4247,
+   "test_no": 1418,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[True-allow1-403-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4250,
+   "test_no": 1419,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[True-allow2-403-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4253,
+   "test_no": 1420,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[False-None-200-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4256,
+   "test_no": 1421,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[False-allow1-403-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4259,
+   "test_no": 1422,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_table[False-allow2-403-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4262,
+   "test_no": 1423,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_table_list_respects_view_table",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4265,
+   "test_no": 1424,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_query[None-200-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4268,
+   "test_no": 1425,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_query[allow1-403-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4271,
+   "test_no": 1426,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_query[allow2-403-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4274,
+   "test_no": 1427,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_execute_sql[config0]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4277,
+   "test_no": 1428,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_execute_sql[config1]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4280,
+   "test_no": 1429,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_query_list_respects_view_query",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4283,
+   "test_no": 1430,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_allow_unauthenticated[allow0-403]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4334,
+   "test_no": 1447,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_allow_unauthenticated[allow1-200]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 4337,
+   "test_no": 1448,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_extra_template_vars",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_extra_template_vars0",
+   "phase_no": 5091,
+   "test_no": 1714,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_plugins_async_template_function",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_plugins_async_template_fu0",
+   "phase_no": 5121,
+   "test_no": 1724,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_with_datasette[path1]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "phase_no": 5217,
+   "test_no": 1756,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_with_datasette[path2]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 5220,
+   "test_no": 1757,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_override",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 5223,
+   "test_no": 1758,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_csrftoken",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_routes_csrf0",
+   "phase_no": 5229,
+   "test_no": 1760,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_render_message",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_routes_rend0",
+   "phase_no": 5238,
+   "test_no": 1763,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_magic_parameters",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_magic_param0",
+   "phase_no": 5256,
+   "test_no": 1769,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_forbidden",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_forbidden0",
+   "phase_no": 5259,
+   "test_no": 1770,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpvv710a5k",
+   "phase_no": 6080,
+   "test_no": 2045,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_blocked_cross_site",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpy4nqyemx",
+   "phase_no": 6083,
+   "test_no": 2046,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_no_cookies_no_csrf",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpzc97lzai",
+   "phase_no": 6086,
+   "test_no": 2047,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_custom_success_message",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmplv652t7y",
+   "phase_no": 6089,
+   "test_no": 2048,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_error",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp91i_p99_",
+   "phase_no": 6092,
+   "test_no": 2049,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_on_success_message_sql",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmphrimxm0s",
+   "phase_no": 6095,
+   "test_no": 2050,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_error_in_on_success_message_sql",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpclsovvpb",
+   "phase_no": 6098,
+   "test_no": 2051,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_custom_params",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpdwuyssj3",
+   "phase_no": 6101,
+   "test_no": 2052,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_pages_vary_by_credentials",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp8q_dzi1z",
+   "phase_no": 6104,
+   "test_no": 2053,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_post_body",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpcoi0lb5o",
+   "phase_no": 6107,
+   "test_no": 2054,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-name=NameGoesHere-?_json=1]",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmp7xindu6u",
+   "phase_no": 6110,
+   "test_no": 2055,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[headers1-name=NameGoesHere-None]",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmptnk08726",
+   "phase_no": 6113,
+   "test_no": 2056,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-name=NameGoesHere&_json=1-None]",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpjcp_j5ic",
+   "phase_no": 6116,
+   "test_no": 2057,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-{\"name\": \"NameGoesHere\", \"_json\": 1}-None]",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpr1l8y30f",
+   "phase_no": 6119,
+   "test_no": 2058,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_permissions_on_database_page",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmptngka4ag",
+   "phase_no": 6122,
+   "test_no": 2059,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_permissions",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpnxi61uol",
+   "phase_no": 6125,
+   "test_no": 2060,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_write_custom_template",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpxgiu__r2",
+   "phase_no": 6170,
+   "test_no": 2075,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_write_query_disabled_for_immutable_database",
+   "phase": "teardown",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpi4hb596e",
+   "phase_no": 6173,
+   "test_no": 2076,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_query_extra_private_for_arbitrary_sql",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6289,
+   "test_no": 2115,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_query_extra_query_reports_bound_params",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6292,
+   "test_no": 2116,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_query_extra_query_does_not_echo_querystring",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6295,
+   "test_no": 2117,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_query_extra_private_false_when_sql_is_public",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6298,
+   "test_no": 2118,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_searchmode[table_metadata0-_search=te*+AND+do*-expected_rows0]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6418,
+   "test_no": 2158,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_searchmode[table_metadata1-_search=te*+AND+do*-expected_rows1]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6421,
+   "test_no": 2159,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_searchmode[table_metadata2-_search=te*+AND+do*&_searchmode=raw-expected_rows2]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6424,
+   "test_no": 2160,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_searchmode[table_metadata3-_search=te*+AND+do*&_searchmode=escaped-expected_rows3]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6427,
+   "test_no": 2161,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_table_filters_quote_identifiers",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6457,
+   "test_no": 2171,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_table_filter_extra_where_disabled_if_no_sql_allowed",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6472,
+   "test_no": 2176,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_allow_facet_off",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tmp/tmpxtckb9x2",
+   "phase_no": 6505,
+   "test_no": 2187,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_suggest_facets_off",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6508,
+   "test_no": 2188,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_column_details_extra_defaults_and_notnull",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6571,
+   "test_no": 2209,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_column_details_extra_generated_columns",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6574,
+   "test_no": 2210,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_generated_columns_are_visible_in_datasette",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6598,
+   "test_no": 2218,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_table_cell_truncation",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6760,
+   "test_no": 2272,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_base_url_export_links_when_database_matches_prefix",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6820,
+   "test_no": 2292,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_table_fragment_custom_table_include",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6913,
+   "test_no": 2323,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_custom_table_include",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6967,
+   "test_no": 2341,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_facet_more_links[5-/fixtures/facetable?_facet=_neighborhood-2-True-/fixtures/facetable?_facet=_neighborhood&_facet_size=max]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6994,
+   "test_no": 2350,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_facet_more_links[5-/fixtures/facetable?_facet=_neighborhood&_facet_size=50-5-True-/fixtures/facetable?_facet=_neighborhood&_facet_size=max]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 6997,
+   "test_no": 2351,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_facet_more_links[20-/fixtures/facetable?_facet=_neighborhood&_facet_size=max-14-False-None]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7000,
+   "test_no": 2352,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_facet_more_links[5-/fixtures/facetable?_facet=_neighborhood&_facet_size=max-5-True-None]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7003,
+   "test_no": 2353,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_unavailable_table_does_not_break_sort_relationships",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7006,
+   "test_no": 2354,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_facet_total",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7012,
+   "test_no": 2356,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_allow_facet_off[True]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7027,
+   "test_no": 2361,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_table_html.py::test_allow_facet_off[False]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7030,
+   "test_no": 2362,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_tracer.py::test_trace[True]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7528,
+   "test_no": 2528,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_tracer.py::test_trace[False]",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7531,
+   "test_no": 2529,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_tracer.py::test_trace_silently_fails_for_large_page",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7534,
+   "test_no": 2530,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_tracer.py::test_trace_query_errors",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7537,
+   "test_no": 2531,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_tracer.py::test_trace_parallel_queries",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7543,
+   "test_no": 2533,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_utils.py::test_temporary_docker_directory_uses_hard_link",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7798,
+   "test_no": 2618,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_utils.py::test_temporary_docker_directory_uses_copy_if_hard_link_fails",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7801,
+   "test_no": 2619,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  },
+  {
+   "nodeid": "tests/test_utils.py::test_temporary_docker_directory_quotes_args",
+   "phase": "call",
+   "cwd_before": "/dev/shm/pc1224/ds/tree",
+   "phase_no": 7804,
+   "test_no": 2620,
+   "restored_to": "/dev/shm/pc1224/ds/tree"
+  }
+ ],
+ "chdirs": [
+  {
+   "nodeid": "tests/test_package.py::test_package_with_port",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner0",
+   "test_no": 3
+  },
+  {
+   "nodeid": "tests/test_package.py::test_package",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner0",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner1",
+   "test_no": 4
+  },
+  {
+   "nodeid": "tests/test_cli.py::test_inspect_cli_writes_to_file",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner1",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp8b_4_yyj",
+   "test_no": 5
+  },
+  {
+   "nodeid": "tests/test_api.py::test_database_page_for_database_with_dot_in_name",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmp8b_4_yyj",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpu3m0st95",
+   "test_no": 63
+  },
+  {
+   "nodeid": "tests/test_api.py::test_sql_time_limit",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpu3m0st95",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpkynxklid",
+   "test_no": 65
+  },
+  {
+   "nodeid": "tests/test_api.py::test_databases_json",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpkynxklid",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpsmc6dy0w",
+   "test_no": 80
+  },
+  {
+   "nodeid": "tests/test_api.py::test_config_cache_size",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpsmc6dy0w",
+   "to": "/dev/shm/pc1224/ds/tmp/tmppmzytdo8",
+   "test_no": 91
+  },
+  {
+   "nodeid": "tests/test_api.py::test_cors[/fixtures.db-200]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmptt0ht2jq",
+   "test_no": 93
+  },
+  {
+   "nodeid": "tests/test_api.py::test_database_with_space_in_name[/]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmptt0ht2jq",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpo90zf6ho",
+   "test_no": 101
+  },
+  {
+   "nodeid": "tests/test_api.py::test_common_prefix_database_names",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpo90zf6ho",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp3qux51ps",
+   "test_no": 107
+  },
+  {
+   "nodeid": "tests/test_api.py::test_inspect_file_used_for_count",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmp3qux51ps",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp1pckyat_",
+   "test_no": 108
+  },
+  {
+   "nodeid": "tests/test_crossdb.py::test_crossdb_join",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpwce4xhjj",
+   "test_no": 551
+  },
+  {
+   "nodeid": "tests/test_csv.py::test_max_csv_mb",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpwce4xhjj",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpwjjf5nep",
+   "test_no": 616
+  },
+  {
+   "nodeid": "tests/test_csv.py::test_csv_trace",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpwjjf5nep",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpzof1zo95",
+   "test_no": 619
+  },
+  {
+   "nodeid": "tests/test_custom_pages.py::test_custom_pages_view_name",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpzof1zo95",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpr2zdetxa",
+   "test_no": 622
+  },
+  {
+   "nodeid": "tests/test_custom_pages.py::test_custom_pages_with_base_url",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpr2zdetxa",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp9tpsbfmd",
+   "test_no": 624
+  },
+  {
+   "nodeid": "tests/test_html.py::test_base_url_config[True-/]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp5hcmsczz",
+   "test_no": 904
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_padlock[/-None-200-200]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpu3ufn5t_",
+   "test_no": 1392
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_view_instance[/]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp07i_mn14",
+   "test_no": 1449
+  },
+  {
+   "nodeid": "tests/test_permissions.py::test_permissions_cascade[/-permissions0-403]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmp07i_mn14",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "test_no": 1461
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_extra_template_vars",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_extra_template_vars0",
+   "test_no": 1714
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_extra_template_vars",
+   "phase": "teardown",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "test_no": 1714
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_plugins_async_template_function",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_plugins_async_template_fu0",
+   "test_no": 1724
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_plugins_async_template_function",
+   "phase": "teardown",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpb22v_vk3",
+   "test_no": 1724
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_csrftoken",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_routes_csrf0",
+   "test_no": 1760
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_routes_render_message",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_routes_rend0",
+   "test_no": 1763
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_register_magic_parameters",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_register_magic_param0",
+   "test_no": 1769
+  },
+  {
+   "nodeid": "tests/test_plugins.py::test_hook_forbidden",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/test_hook_forbidden0",
+   "test_no": 1770
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_requires_gcloud",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner2",
+   "test_no": 1853
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_prompts_for_service",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner2",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner3",
+   "test_no": 1855
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner3",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner4",
+   "test_no": 1856
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[1Gi-None-None-None-None---memory 1Gi]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner4",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner5",
+   "test_no": 1857
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[2G-None-None-None-None---memory 2G]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner5",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner6",
+   "test_no": 1858
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[256Mi-None-None-None-None---memory 256Mi]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner6",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner7",
+   "test_no": 1859
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[4-None-None-None-None-None]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner7",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner8",
+   "test_no": 1860
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[GB-None-None-None-None-None]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner8",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner9",
+   "test_no": 1861
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-1-None-None-None---cpu 1]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner9",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner10",
+   "test_no": 1862
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-2-None-None-None---cpu 2]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner10",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner11",
+   "test_no": 1863
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-3-None-None-None-None]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner11",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner12",
+   "test_no": 1864
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-4-None-None-None---cpu 4]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner12",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner13",
+   "test_no": 1865
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[2G-4-None-None-None---memory 2G --cpu 4]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner13",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner14",
+   "test_no": 1866
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-None-1800-None-None---timeout 1800]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner14",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner15",
+   "test_no": 1867
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-None-None-2-None---min-instances 2]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner15",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner16",
+   "test_no": 1868
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-None-None-2-4---min-instances 2 --max-instances 4]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner16",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner17",
+   "test_no": 1869
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_memory_cpu[None-2-None-None-4---cpu 2 --max-instances 4]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner17",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner18",
+   "test_no": 1870
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_plugin_secrets",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner18",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner19",
+   "test_no": 1871
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_apt_get_install",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner19",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner20",
+   "test_no": 1872
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_extra_options[---setting force_https_urls on]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner20",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner21",
+   "test_no": 1873
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_extra_options[--setting base_url /foo---setting base_url /foo --setting force_https_urls on]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner21",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner22",
+   "test_no": 1874
+  },
+  {
+   "nodeid": "tests/test_publish_cloudrun.py::test_publish_cloudrun_extra_options[--setting force_https_urls off---setting force_https_urls off]",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner22",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner23",
+   "test_no": 1875
+  },
+  {
+   "nodeid": "tests/test_publish_heroku.py::test_publish_heroku_requires_heroku",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner23",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner24",
+   "test_no": 1876
+  },
+  {
+   "nodeid": "tests/test_publish_heroku.py::test_publish_heroku_installs_plugin",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner24",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner25",
+   "test_no": 1877
+  },
+  {
+   "nodeid": "tests/test_publish_heroku.py::test_publish_heroku",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner25",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner26",
+   "test_no": 1879
+  },
+  {
+   "nodeid": "tests/test_publish_heroku.py::test_publish_heroku_plugin_secrets",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner26",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner27",
+   "test_no": 1880
+  },
+  {
+   "nodeid": "tests/test_publish_heroku.py::test_publish_heroku_generate_dir",
+   "phase": "call",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner27",
+   "to": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner28",
+   "test_no": 1881
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/pytest-of-thnam/pytest-0/runner28",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpvv710a5k",
+   "test_no": 2045
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_blocked_cross_site",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpy4nqyemx",
+   "test_no": 2046
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_no_cookies_no_csrf",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpzc97lzai",
+   "test_no": 2047
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_custom_success_message",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmplv652t7y",
+   "test_no": 2048
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_insert_error",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp91i_p99_",
+   "test_no": 2049
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_on_success_message_sql",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmphrimxm0s",
+   "test_no": 2050
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_error_in_on_success_message_sql",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpclsovvpb",
+   "test_no": 2051
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_custom_params",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpdwuyssj3",
+   "test_no": 2052
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_pages_vary_by_credentials",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp8q_dzi1z",
+   "test_no": 2053
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_post_body",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpcoi0lb5o",
+   "test_no": 2054
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-name=NameGoesHere-?_json=1]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmp7xindu6u",
+   "test_no": 2055
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[headers1-name=NameGoesHere-None]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmptnk08726",
+   "test_no": 2056
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-name=NameGoesHere&_json=1-None]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpjcp_j5ic",
+   "test_no": 2057
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_json_response[None-{\"name\": \"NameGoesHere\", \"_json\": 1}-None]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpr1l8y30f",
+   "test_no": 2058
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_permissions_on_database_page",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmptngka4ag",
+   "test_no": 2059
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_query_permissions",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpnxi61uol",
+   "test_no": 2060
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_magic_parameters[_actor_id-root]",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmppzx514il",
+   "test_no": 2061
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_write_custom_template",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tmp/tmppzx514il",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpxgiu__r2",
+   "test_no": 2075
+  },
+  {
+   "nodeid": "tests/test_stored_queries.py::test_stored_write_query_disabled_for_immutable_database",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpi4hb596e",
+   "test_no": 2076
+  },
+  {
+   "nodeid": "tests/test_table_api.py::test_page_size_matching_max_returned_rows",
+   "phase": "setup",
+   "from": "/dev/shm/pc1224/ds/tree",
+   "to": "/dev/shm/pc1224/ds/tmp/tmpxtckb9x2",
+   "test_no": 2180
+  }
+ ],
+ "phases": 8504,
+ "tests": 2853,
+ "last_report": [
+  "tests/test_write_wrapper.py::test_multiple_renames_in_one_write",
+  "teardown"
+ ],
+ "label": "run3-restore",
+ "restore": true,
+ "timed": true,
+ "deselect": [],
+ "what": "testmon recording, harness command plus the cwd-watch plugin, which changes back to the tree when a test has removed the working directory",
+ "db": {
+  "test_execution": 2853,
+  "distinct_tests": 2853,
+  "failed": 2,
+  "environments": 1
+ },
+ "quiet_start": {
+  "at": "2026-12-23T19:48:39Z",
+  "loadavg": [
+   0.01,
+   0.07,
+   0.46
+  ],
+  "units": [
+   "run-r193924f925f4498db24171ebf9a50bb4.scope",
+   "v262job-1-3364102.scope"
+  ],
+  "v262_waiting": true,
+  "top": [
+   "3577086  4.8    2368 python",
+   "   1015  1.0  281327 python3",
+   "3635421  0.5       1 git-remote-http",
+   "    349  0.0  281363 systemd",
+   "3483715  0.0    6999 bash",
+   "3633735  0.0     310 python"
+  ],
+  "c_free_gib": 12.09
+ },
+ "end": {
+  "at": "2026-12-23T19:50:41Z",
+  "loadavg": [
+   0.74,
+   0.34,
+   0.51
+  ],
+  "units": [
+   "run-r193924f925f4498db24171ebf9a50bb4.scope",
+   "v262job-1-3364102.scope"
+  ],
+  "v262_waiting": true,
+  "top": [
+   "3577086  4.5    2493 python",
+   "3640600  3.0       0 wsl-pro-service",
+   "   1015  1.0  281451 python3",
+   "3633735  0.0     434 python",
+   "    349  0.0  281488 systemd",
+   "3483715  0.0    7124 bash"
+  ],
+  "c_free_gib": 12.09
+ },
+ "secs_mono": 124.572,
+ "rc": 1,
+ "secs": 121.629,
+ "summary_line": "2 failed, 2775 passed, 55 skipped, 6 xfailed, 15 xpassed, 143 subtests passed in 121.52s (0:02:01)",
+ "internalerror": false,
+ "nofile": [
+  65536,
+  65536
+ ],
+ "tmpdir": "/dev/shm/pc1224/ds/tmp",
+ "cmd": [
+  "/dev/shm/pc1224/venv/bin/python",
+  "-m",
+  "pytest",
+  "--testmon",
+  "-p",
+  "no:randomly",
+  "--tb=no",
+  "-q",
+  "--continue-on-collection-errors",
+  "-p",
+  "pc1224_cwdwatch",
+  "tests"
+ ],
+ "stdout_tail": "............................................... [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 42%]\n........................sss............................................. [ 45%]\n........................x................x..x........xx................. [ 47%]\n.....................................XXX................................ [ 50%]\n........................................................................ [ 53%]\n........................................................................ [ 55%]\n...............ssssssssssssssssssssssssssssssssssssssssssss............. [ 58%]\n........................................................................ [ 60%]\n........................................................................ [ 63%]\n...ssss................................................................. [ 65%]\n........F............................................................... [ 68%]\n........................................................................ [ 70%]\n.........................s.............................................. [ 73%]\n............................................................XXXXXXXX.... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 80%]\n........................................................................ [ 83%]\n........................................................................ [ 85%]\n........................................................................ [ 88%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 95%]\n........................................................................ [ 98%]\n............................................                             [100%]\n=========================== short test summary info ============================\nFAILED tests/test_allowed_many.py::test_allowed_many_more_than_sqlite_compound_select_limit\nFAILED tests/test_pytest_autoclose_plugin.py::test_auto_close_of_instances_made_in_test_body\n2 failed, 2775 passed, 55 skipped, 6 xfailed, 15 xpassed, 143 subtests passed in 121.52s (0:02:01)\n"
+}
