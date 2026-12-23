@@ -2,14 +2,15 @@
 
 Last updated: see the commit time. Details and the time of every decision: results/NIGHT_WATCH_1221.md.
 
-## 0. Now (15:40Z, 23 December)
+## 0. Now (16:00Z, 23 December)
 
 - Cloud tiers in force (B1C_PREREG.md 40d59ebd2). Tier 1 left: dask 49 of 58 pairs, sympy 47 of 52 (both at 11 workers),
   xarray 12 and pylint 4 flagged-tool reruns, the sqlalchemy trial, the 40-pair 11-against-31 comparison. Projected run-hours:
   tier 1 ~146 (+ up to 75 if the sqlalchemy losses vanish), tier 2 ~18-26, tier 3 ~219 (NameRTS ~119, EkstaP ~100), tier 4 ~27-52.
 - Tier 3: the declared NameRTS inclusion rule (B1C_PREREG.md lines 30-35, applied 22 Dec) admits all 12 projects; none is "not run (cost)".
-- sqlalchemy trial (ValueRTS only, 11 workers, CPUs 30,31): rank 31 done (kind B 77 -> 12, kind C 32 -> 23, GreenletImportTests 3 -> 0;
-  the 12 B and 19 of the 23 C are the same tests as before). Losses remain: no conclusion; rank 3 running; one pair repeated when dask/sympy are idle.
+- sqlalchemy trial done (ValueRTS only, 11 workers, CPUs 30,31): kind B 77 -> 12 (rank 31) and 2302 -> 12 (rank 3), the same
+  12 tests on both; kind C 32 -> 23 and 36 -> 21, mostly the same tests; GreenletImportTests 0 on both. Losses remain: no
+  conclusion; rank 31 is repeated once dask and sympy have no run active (tmux sqlrepeat).
 - pylint wildcard-import tests: fail whenever unittest_imports.py runs without tests/test_regr.py in the process (it puts
   tests/regrtest_data on sys.path), at pylint commits before upstream c0fe1c5cf (20 Sep 2024); the PC's maps are all post-fix.
 - datasette test_homepage_sort_by_relationships: kind A (declared flaky); checker e7d32269c.
