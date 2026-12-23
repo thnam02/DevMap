@@ -359,3 +359,34 @@ pairs are rerun for all tools. (b) differs on any pair of a project -> stop and 
 ValueRTS rows are then rerun with 11 workers, and testmon's with them. These checks run after dask's and sympy's tool
 runs in priority and before the scoring; no comparison between tools is computed meanwhile. Later rounds and
 pytest-impacted continue on the cores left over.
+
+**Kinds of lost test (user's decision, 23 December 2026, ~13:50Z; after the dask diagnosis
+results/b1c/loadcheck/dask349/DASK349.md, before any comparison between tools).** Every test the overload check
+finds lost (it passed in the pair's plain run) is one of three kinds, per tool:
+ A  recurring everywhere: no record in this recording (absent, or ValueRTS "unrecorded") and no record either in
+    the PC's B1 artefacts (11 workers) of the project's first 3 B1 pairs with all artefacts kept (the kind-A
+    reference, results/b1c/loadcheck/kindA_ref/PROJECT.json). Disclosed, not flagged, not rerun. ValueRTS runs
+    every collected test it has no record of (src/dc_engine/impact.py:2211 at proviso-v2.6.2), and the harness adds
+    them to its selection (b1.py add_missing), so they cost test time and cannot cause a miss.
+ B  lost in this recording: no record here, but recorded on the PC's B1 maps (testmon recording nothing counts as B).
+ C  failed in the recording but passes in the plain run.
+Only B and C flag a pair. A flagged pair is rerun once for all tools with 11 workers; old rows kept and superseded.
+If the rerun shows B or C again, the rerun row is kept with it recorded (the user's rule for dask rank 6, applied to
+both kinds). Applied to dask and sympy as their rows arrive and to the ten finished projects' step-4 rows before any
+scoring; counts per project and kind go to the user. The literal check (every lost test) stays in each record and
+report beside the kinds. b1c_loadcheck.py (ref / check / report / notes).
+
+**dask: 276 kind-A tests (user, 23 December 2026).** The 276 parametrised cases of
+dask/dataframe/tests/test_groupby.py::test_dataframe_aggregations_multilevel, marked @pytest.mark.flaky(reruns=5),
+have no record in any ValueRTS map: the PC's B1 maps (v2.5.1), the PC's B1c maps and the cloud's at 11 and 31
+workers. Mechanism read from the code, not tested: pytest-rerunfailures reports a flaky-marked test's result only
+after all its phases, and the recorder writes a map entry at teardown only for a test it has already seen reported.
+Recorded in each dask row (results/b1c/dask/tools_notes.jsonl) as "no record: flaky-marked test, always run by the
+tool", with the count: a disclosed recorder limitation, the same on the PC's B1 maps. Not flagged, not rerun.
+Consequences of the kinds for dask: ranks 2, 3 and 7 (11 workers) kind A only: final once written; rank 6 one kind-C
+failure (dask/tests/test_order.py::test_string_ordering_dependents): rerun once; ranks 0, 1, 4 and 5 (31 workers,
+kind B: all of dask/dataframe/io/tests/test_io.py, 73 tests, lost): rerun with 11 workers.
+
+**Load (user, 23 December 2026, ~13:50Z).** A load of about 68 is acceptable while it stays under about 80. If the
+load stays above 80 for 15 minutes, at most 6 dask and sympy recordings run at once instead of 8 (3 per CPU set);
+running ones are not stopped.
