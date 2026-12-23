@@ -1972,3 +1972,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   still to run. Load 24.7, MemAvailable 105 GiB, disk 165 GB free; rounds=[]. Smoke units (B1 datasette 0, 1, 2) still
   running (NameRTS start-up slow: three jobs share CPUs 28-31).
 - PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 06:08Z: 14 files pulled and committed, unpushed 0.
+
+## 2026-12-23T06:44Z: check
+- Cloud: 16 cj-b1ct plain-run units, 0 failed; plain runs redone today: sympy 19, dask 16, all ok, no timeout; 59
+  still to run. Load 28.1, MemAvailable 104 GiB, disk 165 GB free; rounds=[].
+- Smoke (B1 datasette): NameRTS started in all three (rank 0 old code 06:20Z; ranks 1 and 2 together, new code with
+  their own side trees, 06:42Z; init ~1,530 s each, three jobs on CPUs 28-31); EkstaP init running. Results to follow.
+- PC: no B1c unit, no timing block, C: 13 GB free, b1c_pull 06:29Z: 5 files pulled and committed, unpushed 0.
