@@ -168,3 +168,5 @@ Not adopted under the 12a rule; the 40 cases were not run (results/statedeps/SUM
 - 12-23 02:44Z: dask and sympy move to the cloud (user, amendment in B1C_PREREG.md): PC holds new starts since 02:20Z;
   sympy's 52 plain runs being redone on the cloud (8 running); dask's check on the c2d machine running (dask moves only
   if it passes). datasette's 21 overwritten pairs queued for rerun. Reports sent: PAIR_LISTS.md, NameRTS table, V262.md.
+- 12-23 03:14Z: dask's check on the c2d machine EQUAL (03:10Z); dask and sympy both moved, 102 plain runs to redo on the
+  cloud. PC runs no B1c pairs. Cloud step 4: 7 of 10 projects complete, datasette reruns under way.
