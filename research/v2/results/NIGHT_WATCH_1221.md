@@ -3293,3 +3293,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   recorded on 6 CPUs).
 - Ranks 1-39 queued the same way (pertool.json "", tools_pertool.jsonl superseding each first-round ValueRTS entry);
   the scheduler runs pylint one at a time (~2.5 min each). Overload check on the 40 new rows when done.
+
+## 2026-12-24T09:04Z: user's request ~09:05Z: paper numbers file; sympy's 4 31-worker rows rerun at 11
+- PAPER_NUMBERS_20261224.md (+ json): helper started (stored data only, no B1c; script committed first).
+- B1C_PREREG.md 7bd2e0ecd (dated): pylint rerun (rule fails), sympy's 4 rows rerun, sqlalchemy stopped/descriptive.
+- sympy ranks 0, 1, 4, 5 (31 processes, 23 Dec 11:29-11:30Z): map folders kept in kept/sympy-step4-31w-20261224
+  (886 MB); their tier-3 runs ended by 08:41Z (nothing reads the folders now); queued ValueRTS only via pertool.json,
+  tools_pertool.jsonl (new file) supersedes each first-round ValueRTS entry; testmon entries stand.
+- Comparison: xarray r1, r2, r12: S/F identical (map differences: funcs on a few dask/zarr backend tests).
