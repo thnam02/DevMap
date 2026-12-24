@@ -2795,3 +2795,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - cloud/cmp40wait.sh 3c325c76e (tmux cmp40wait, started 01:51Z): waits until dask + sympy pairs left < 8 (their places;
   25 left now), then loguru r0 alone on CPU 28 as the one-pair test, compares it, and only then starts the other 39 on
   lanes A (CPU 28) and B (CPU 29). A failed test stops it. Expected start ~05:00-06:00Z.
+
+## 2026-12-24T02:19Z: check; dask r60 flagged (rerun queued); r49 flag not reproduced (for the user)
+- Overload check started 01:44Z (output read 02:14Z): dask 51 rows flagged r23 (kept) and r49 (kind C, ValueRTS).
+  ValueRTS rerun of r49 queued 02:14Z. My mistake: I restarted the check before reading r49's details, so the first
+  tools_pertool.jsonl line (02:14:31Z) has an empty start and test list, and the first artefact copy found no id. The
+  artefacts were then kept (kept/dask-r49-kindC-20261224, map of 00:54Z) before the rerun started (b1ct-dask-r49-a2,
+  02:15:12Z). A correcting line (02:18:55Z, "corrects_line_at") gives the full fields; the incomplete line stays.
+- The check run 02:14-02:18Z gives r49 (same row, start 00:45:55Z) NOT flagged, and flags r60 (row of 01:25Z, end
+  02:09Z) kind C on dask/tests/test_order.py::test_string_ordering_dependents. So the check's result for r49 is not
+  reproduced. Night rule (least change, nothing lost): r49's rerun goes on, both rows kept, for the user; r60 = first
+  flag: ValueRTS rerun once (pertool "60" = "", tools_pertool line), artefacts kept (kept/dask-r60-kindC-20261224).
+- Cloud 02:14Z: tier 1 dask 51/58, sympy 34/52, sqlalchemy rerun r40 done (39 ENDs, all rc 0); tier 2 61 exit 0 (urllib3
+  both kept aside). Load 37/33/32. Memory 94 GiB available, disk 115 GiB free. cmp40wait waiting (a) left 25 at 01:51Z).
+- PC: C: 12.08 GiB, pulls OK (02:08Z, 21 files), unpushed 0.
