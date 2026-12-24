@@ -81,6 +81,7 @@ C_MIN, C_PAUSE = 9.0, 9.5
 os.environ["PATH"] = os.path.expanduser("~/.local/bin") + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin")   # uv
 SUMMARY = re.compile(r"(\d+) (failed|passed|skipped|xfailed|xpassed|errors?|deselected|warnings?)")
 TREE_RE = re.compile(r"(?:/home/[^\s\]\[:]*?/trees/[^/\]\[:]+|/dev/shm/pc1224tm/w\d+/[^/\]\[:]+)/")
+SWE_HOW = [None]
 SELECT_M = {"pylint-dev__pylint-4339": ["-m", ""]}   # as its counted row (testmon_pylint_m.py): selection only
 
 
@@ -538,31 +539,45 @@ def env_copy(py, wi):
     return os.path.join(dst, "bin", "python")
 
 
-def swe_tree(x, tree, with_fix):
-    """b1b.fixed_tree (with_fix) / b3.base_tree in `tree`: base + test patch (+ reference fix), committed with the base's
-    date (same hash), installed (editable, no dependencies) into PL.PY."""
+def swe_tree(x, tree, with_fix, want):
+    """The stored F (B1b) / base tree (B3) commit `want` in `tree`: fetched from the harness tree that still holds it (as
+    testmon_pytest_rerecord.build_f), so the tree is the stored one byte for byte; else built as b1b.fixed_tree /
+    b3.base_tree build it (base + test patch (+ reference fix), committed with the base's date) and its hash compared by
+    the caller. Then installed (editable, no dependencies) into PL.PY."""
     import b1b
     import swe_probe as P
     src = P.repo_clone(x["instance_id"].rsplit("-", 1)[0])
     P.ensure_commit(src, x["base_commit"])
     clone_tree(src, tree)
-    b1b.git(tree, "fetch", "-q", src, x["base_commit"], check=False)
-    PL.plain_checkout(tree, x["base_commit"])
-    b1b.git(tree, "checkout", "-q", "-f", x["base_commit"])
-    b1b.git(tree, "clean", "-q", "-fdx", "-e", ".dc-engine")
-    for what in (("test_patch", "patch") if with_fix else ("test_patch",)):
-        if x.get(what):
-            b1b.git(tree, "apply", "-", inp=x[what] if x[what].endswith("\n") else x[what] + "\n")
-    b1b.git(tree, "add", "-A")
-    when = b1b.git(tree, "log", "-1", "--format=%cI", x["base_commit"]).strip()
-    os.environ.update(GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
-    try:
-        b1b.git(tree, "commit", "-q", "--allow-empty", "-m",
-                f"{x['instance_id']}: " + ("fixed version with its tests" if with_fix else "base with the reference tests"))
-    finally:
-        os.environ.pop("GIT_AUTHOR_DATE", None)
-        os.environ.pop("GIT_COMMITTER_DATE", None)
+    have = [t for t in sorted(glob.glob(os.path.join(PL.WORK, "trees", "*")))
+            if os.path.isdir(os.path.join(t, ".git")) and subprocess.run(
+                ["git", "-C", t, "cat-file", "-e", f"{want}^{{commit}}"], capture_output=True).returncode == 0] if want else []
+    if have:
+        b1b.git(tree, "fetch", "-q", have[0], want)
+        PL.plain_checkout(tree, want)
+        b1b.git(tree, "checkout", "-q", "-f", want)
+        b1b.git(tree, "clean", "-q", "-fdx", "-e", ".dc-engine")
+        how = f"fetched from {os.path.relpath(have[0], W)}"
+    else:
+        b1b.git(tree, "fetch", "-q", src, x["base_commit"], check=False)
+        PL.plain_checkout(tree, x["base_commit"])
+        b1b.git(tree, "checkout", "-q", "-f", x["base_commit"])
+        b1b.git(tree, "clean", "-q", "-fdx", "-e", ".dc-engine")
+        for what in (("test_patch", "patch") if with_fix else ("test_patch",)):
+            if x.get(what):
+                b1b.git(tree, "apply", "-", inp=x[what] if x[what].endswith("\n") else x[what] + "\n")
+        b1b.git(tree, "add", "-A")
+        when = b1b.git(tree, "log", "-1", "--format=%cI", x["base_commit"]).strip()
+        os.environ.update(GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+        try:
+            b1b.git(tree, "commit", "-q", "--allow-empty", "-m",
+                    f"{x['instance_id']}: " + ("fixed version with its tests" if with_fix else "base with the reference tests"))
+        finally:
+            os.environ.pop("GIT_AUTHOR_DATE", None)
+            os.environ.pop("GIT_COMMITTER_DATE", None)
+        how = "built (no harness tree holds the stored commit)"
     f = b1b.git(tree, "rev-parse", "HEAD").strip()
+    SWE_HOW[0] = how
     r = P.run(["uv", "pip", "install", "-q", "--python", PL.PY, "--no-deps", "-e", tree], timeout=1800)
     b1b.keep_generated(tree)
     inst = {}
@@ -585,11 +600,12 @@ def b1b_case(wi, py, cid, row, stored, d, db_old, x, ctl=False):
     set_tmp(wi)
     tree = os.path.join(wdir(wi), f"tmcg-swe-w{wi}")
     cov_old = PL.jload(os.path.join(d, "covmap.json"))
-    f, inst = swe_tree(x, tree, True)
     want = ((cov_old.get("__base__") or {}).get("commit") or "").strip()
+    f, inst = swe_tree(x, tree, True, want)
     if f != want:
         raise RuntimeError(f"F {f[:10]} differs from the stored map's {want[:10]}")
     out = {"bench": "B1b", "project": row["repo"], "id": cid, "version": row.get("version"), "f": f, "at": now(),
+           "tree": SWE_HOW[0],
            "python": py, "install": inst or "editable", "stored_database": os.path.relpath(db_old, W),
            "counted_row": "redo (valuerts-v2.5.1)" if stored else "native"}
     dep = b1b.deps_fingerprint(py, row["repo"])
@@ -656,11 +672,12 @@ def b3_instance(wi, py, inst, cs, meta, lines_done):
     set_tmp(wi)
     tree = os.path.join(wdir(wi), f"tmcg-swe-w{wi}")
     m = meta[inst]
-    f, ins = swe_tree(m, tree, False)
+    f, ins = swe_tree(m, tree, False, row0.get("base_commit_tree"))
     if f != row0.get("base_commit_tree"):
         raise RuntimeError(f"base tree {f[:10]} differs from the stored {str(row0.get('base_commit_tree'))[:10]}")
     d = cs[0][5]
     head = {"bench": "B3", "project": row0["repo"], "instance": inst, "version": row0.get("version"), "f": f,
+            "tree": SWE_HOW[0],
             "python": py, "install": ins or "editable", "stored_database": os.path.relpath(cs[0][6], W),
             "testmon_extra": PL.CFG.get("testmon_extra") or []}
     db, rinfo = record(tree, wi)
