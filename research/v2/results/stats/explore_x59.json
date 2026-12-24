@@ -1,5 +1,5 @@
 {
- "written": "2026-12-18T13:22:43Z",
+ "written": "2026-12-24T08:40:45Z",
  "plan": "results/stats/PLAN.md section 6",
  "exploratory": true,
  "x5": {
@@ -30,18 +30,18 @@
      "n": 116,
      "detected": 109,
      "undetected": 7,
-     "complete": 104,
+     "complete": 103,
      "detected_wilson": [
       0.8807,
       0.9705
      ],
      "complete_wilson": [
-      0.8279,
-      0.9398
+      0.8177,
+      0.9333
      ],
      "detected_orig": 101,
      "undetected_orig": 15,
-     "complete_orig": 93,
+     "complete_orig": 92,
      "detected_orig_wilson": [
       0.7976,
       0.92
@@ -286,18 +286,18 @@
      "n": 322,
      "detected": 322,
      "undetected": 0,
-     "complete": 264,
+     "complete": 260,
      "detected_wilson": [
       0.9882,
       1.0
      ],
      "complete_wilson": [
-      0.7742,
-      0.858
+      0.7609,
+      0.8468
      ],
      "detected_orig": 318,
      "undetected_orig": 4,
-     "complete_orig": 257,
+     "complete_orig": 254,
      "detected_orig_wilson": [
       0.9685,
       0.9952
@@ -1282,18 +1282,18 @@
       "n": 84,
       "detected": 84,
       "undetected": 0,
-      "complete": 74,
+      "complete": 70,
       "detected_wilson": [
        0.9563,
        1.0
       ],
       "complete_wilson": [
-       0.7946,
-       0.934
+       0.7395,
+       0.898
       ],
       "detected_orig": 84,
       "undetected_orig": 0,
-      "complete_orig": 73,
+      "complete_orig": 70,
       "detected_orig_wilson": [
        0.9563,
        1.0
@@ -1724,13 +1724,13 @@
       "n": 608,
       "escalate": 109,
       "escalate_orig": 101,
-      "plain_mean": 0.395,
-      "plain_median": 0.2005,
-      "policy_mean": 0.493,
-      "policy_median": 0.4421,
+      "plain_mean": 0.3561,
+      "plain_median": 0.1731,
+      "policy_mean": 0.456,
+      "policy_median": 0.2931,
       "e2e_n": 608,
-      "e2e_plain_median": 0.2362,
-      "e2e_policy_median": 0.506
+      "e2e_plain_median": 0.2193,
+      "e2e_policy_median": 0.3473
      },
      "projects": {
       "dask": {
@@ -1749,13 +1749,13 @@
        "n": 52,
        "escalate": 6,
        "escalate_orig": 5,
-       "plain_mean": 0.9363,
-       "plain_median": 0.9374,
-       "policy_mean": 0.94,
-       "policy_median": 0.9471,
+       "plain_mean": 0.4816,
+       "plain_median": 0.4552,
+       "policy_mean": 0.5075,
+       "policy_median": 0.5721,
        "e2e_n": 52,
-       "e2e_plain_median": 1.0062,
-       "e2e_policy_median": 1.0244
+       "e2e_plain_median": 0.4997,
+       "e2e_policy_median": 0.6084
       },
       "loguru": {
        "n": 50,
@@ -2366,23 +2366,23 @@
      "clusters": 12,
      "few_clusters": true,
      "valuerts_median": 0.2101,
-     "other_median": 0.4421,
+     "other_median": 0.2931,
      "median_diff": 0.0,
      "median_diff_ci": [
       0.0,
-      0.0
+      0.0016
      ],
-     "lower": 204,
-     "equal": 189,
-     "higher": 215,
-     "p": 0.02718914569665685,
+     "lower": 177,
+     "equal": 187,
+     "higher": 244,
+     "p": 0.2140311096654286,
      "wilcoxon": {
-      "p": 0.02718914569665685,
+      "p": 0.2140311096654286,
       "method": "approx",
-      "n_nonzero": 419,
-      "W+": 38516.5,
-      "W-": 49473.5,
-      "rank_biserial": -0.1245
+      "n_nonzero": 421,
+      "W+": 47519.5,
+      "W-": 41311.5,
+      "rank_biserial": 0.0699
      }
     },
     "namerts": {
@@ -3177,13 +3177,13 @@
     },
     "testmon": {
      "n": 52,
-     "median_share": 0.9374,
-     "median_e2e": 1.0062,
+     "median_share": 0.4552,
+     "median_e2e": 0.4997,
      "e2e_n": 52,
-     "median_saved_s": -0.5,
-     "mean_saved_s": 0.1808,
-     "negative_share": 0.5385,
-     "median_sel_s": 5.5,
+     "median_saved_s": 36.855,
+     "mean_saved_s": 45.029,
+     "negative_share": 0.0192,
+     "median_sel_s": 2.7,
      "median_full_s": 87.94,
      "provisional": 0,
      "gap_run": 0,
@@ -4587,13 +4587,13 @@
      },
      "testmon": {
       "n": 352,
-      "median_share": 0.7324,
-      "median_e2e": 0.751,
+      "median_share": 0.4507,
+      "median_e2e": 0.4752,
       "e2e_n": 352,
-      "median_saved_s": 41.945,
-      "mean_saved_s": 85.1152,
-      "negative_share": 0.1278,
-      "median_sel_s": 2.18,
+      "median_saved_s": 48.975,
+      "mean_saved_s": 91.7405,
+      "negative_share": 0.0511,
+      "median_sel_s": 1.945,
       "median_full_s": 103.73,
       "provisional": 128,
       "gap_run": 0,
@@ -5745,8 +5745,8 @@
     "record_source": {
      "row": 52
     },
-    "mean_saved_s": 0.1808,
-    "payback_changes": 260.8
+    "mean_saved_s": 45.029,
+    "payback_changes": 1.0
    }
   },
   "fsspec": {
