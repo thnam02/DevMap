@@ -2953,3 +2953,23 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Lanes D1/D2 DONE 04:44-04:45Z. All 55 datasette ranks (0-49, 53, 55, 59, 64, 66) have a tmcg rerun with exit 0; rows
   in results/b1c/datasette/tools-tmcg.jsonl (machine cloud). testmon check on every rerun DB against the plain run's
   tests: 0 missing on all 55, no testmon error. B1c datasette's testmon is complete. Lane reservations removed.
+
+## 2026-12-24T04:58Z: sqlalchemy rerun record final; diagnosis done; file-ignore adjustment, controls again
+- sqlalchemy ValueRTS rerun (54 pairs, done 04:41Z) overload check: rerun record (rerunrec, 56 rerun rows incl. the 2
+  earlier): 8 clean, 48 kept with a second flag (rule 639fe8b22, no third run); kind B 25,109 tests (24,376 of them
+  attached-schema), kind C 28; whole-file test_suite.py failure 34 of 56 (PC 10 of 52). dask 8: 6 clean, 2 kept;
+  xarray 12 clean.
+- PC datasette B1 re-recording: 52 of 52 done, all complete (short 0%).
+- Diagnosis (helper, 03:57-04:57Z; diag1224/dxwrap.py 67090973e, tm_crashdiag.py 2b836c161; outputs ~/proviso-work/dx1224):
+  sphinx (B1b/B3, v3.0-7.3): tests/test_quickstart.py renders sphinx/templates/quickstart/Makefile_t (no ".") ->
+  testmon get_file IndexError at a batch write; plain pytest --testmon crashes the same; --ignore of the test file:
+  every plain test recorded but that file's 10. pylint-4339 (2.8): unittest_lint.py fake_path sets sys.path to ints ->
+  coverage TypeError at testmon's batch close; same with plain pytest --testmon; --ignore: all but that file's 51.
+  loguru r43: tests/test_repr.py monkeypatches builtins.callable recursively -> pytest INTERNALERROR (RecursionError)
+  after test 1,361 with or without testmon; the stored plain run is cut the same way (1,360 of 1,392): a project-test
+  crash, not testmon's -> for the user. B1 dask 2 pairs: not reproduced (cause unknown; no testmon crash found).
+- Adjustment (pygments kind, item 3): pipeline.py ad90ce2f9 testmon_ignore_files (opt-in; no project sets it in the
+  pipeline config); tm_cwdguard_1224.py 6815bea18 sets it for sphinx (tests/test_quickstart.py) and pylint
+  (tests/lint/unittest_lint.py) in its SWE re-recordings only. Controls again (control2 ->
+  results/papercheck1224/tm_ignore_controls.json) started 04:57Z: datasette, sphinx-10021, pvlib. Re-recording of the
+  170 sphinx/pylint cases only if they pass; then listed in TOOL_ADJUSTMENTS.md. dask's 2 stay flagged (rule 5).
