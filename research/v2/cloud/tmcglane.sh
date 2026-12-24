@@ -22,7 +22,12 @@ on_cpu() {
   done; }
 done_ok() { grep -q '"exit": 0' $V/results/cloud/jobs/$1.json 2>/dev/null; }
 for pr in $PAIRS; do
-  p=${pr%%:*}; rk=${pr##*:}; PY=$H/proviso-work/v2/nrbench-venvs/$p/bin/python
+  p=${pr%%:*}; rk=${pr##*:}
+  # the interpreter per project as the scheduler's (cloud/b1c_sched.py PY): datasette the PC's Python build,
+  # pygments and sqlglot B1's 86 packages, the others their nrbench venv
+  case $p in datasette) PY=$H/proviso-work/venv-pcpy-datasette/bin/python ;;
+    pygments|sqlglot) PY=$H/proviso-work/venv-b1c-86/bin/python ;;
+    *) PY=$H/proviso-work/v2/nrbench-venvs/$p/bin/python ;; esac
   for a in 1 2; do
     key=b1ct-$p-r$rk-tmcg-a$a
     if done_ok $key; then break; fi
