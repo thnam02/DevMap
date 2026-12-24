@@ -3105,3 +3105,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-24T06:01Z: pvlib verdict: 31-worker rows stand
 - pvlib's 4 comparison pairs (0, 1, 3, 4): identical at 11 vs 31 (maps, fixtures, S and F selections). No selection
   difference, so no control needed; rule item 4: pvlib's 31-worker rows STAND.
+
+## 2026-12-24T06:15Z: check; testmon re-recordings all done and committed; statistics helper started
+- PC: re-recording done: B1 datasette 52/52, B1b sphinx 85/85 + pylint-4339, B3 sphinx 84/84; no error; all within
+  1% of the plain run except pylint-4339 at 3.94% = its 51 ignored tests (always selected). Committed one file each
+  (cd8a0887d, 3f2981d05, 1f3095ffe, ad11cd881, cb99c540f, 122c5528e), pushed. B1 dask 2 stay flagged (rule 5).
+  Statistics helper started: every testmon figure old beside new (B1, B1b, B3), item 7, sensitivity without short
+  pairs; new dated outputs only. C: 11.67 GiB (11,951 MiB), under 12: the new databases; nothing else writing.
+- Cloud 06:14Z: tier 1: dask 58/58; dask overload check: 58 rows, r23/r60 kept with their second flag (already
+  recorded), no new flag; sympy 47/52 checked clean; sympy 5 left. cmp40 lanes A (7 ENDs) / B (3), pygments running;
+  no fault. Tier 2: 64. Load 44/47/45 (fillband), memory 86 GiB available, disk 94 GiB free.
