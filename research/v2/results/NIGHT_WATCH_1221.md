@@ -3215,3 +3215,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Item 2: 5 sphinx + 5 datasette: entries vs plain run match each case's database_check; quickstart tests counted
   as selected (via testmon_always_added) and in the time share (0.08-0.27% of suite time); recomputed = row.
 - Item 4: regeneration helper started (dated copies first; non-testmon figures must stay identical).
+
+## 2026-12-24T08:04Z: pylint FAILS the rule (item 4, B1C_PREREG 3fdd47698): stopped for the user
+- pylint's 4 comparison pairs, selection differences with path-renamed test ids counted as the same test:
+  11 vs 31: r0 0, r4 0, r8 S 3 / F 3 (test_check_parallel test_cyclic_import_parallel*: only at 31), r1 S 16 / F 17
+  (9 only at 31: benchmark *_j2, unittest_lint test_multiprocessing[1,2], test_custom_should_analyze_file,
+  test_self test_jobs_score, test_similar test_duplicate_code_parallel; 7 / 8 only at 11:
+  test_lint_module_output_update test_update_of_functional_output[*]). Total S 19, F 20.
+  11 vs 11 (controls r0, r1, r4, r8, all exit 0): 0 in S and F.
+- Why: the parallel / multiprocessing tests are not recorded in the 11-worker maps (each recorded on one CPU), so a
+  31-worker map holds dependencies the 11-worker map lacks: a recording-setting effect. The 7 output-update tests:
+  cause not established (class: other).
+- Rule: 11v31 differences larger than 11v11 -> pylint's remaining 31-worker ValueRTS rows are rerun at 11 (one rerun)
+  before scoring. Per the user's instruction, not started: waiting for the user.
+- Not-scored marker added to results/b1c/sqlglot/tools-cmp40.jsonl. sqlglot r9, r13: identical.
