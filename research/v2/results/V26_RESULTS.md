@@ -1,3 +1,5 @@
+> Predates the 24 Dec 2026 testmon re-recordings. It holds no testmon figures (ValueRTS v2.5.1 against v2.6.0 only), so none of it changes; for testmon's figures see results/stats/STATS.md (52d8d9a69) and results/TESTMON_FIGURES_20261224.md.
+
 # v2.6.0 beside v2.5.1 (Track E)
 
 **Scoring rule: missed_visible (the visible rule) is the main scoring; the original rule (missed) is beside it.**
