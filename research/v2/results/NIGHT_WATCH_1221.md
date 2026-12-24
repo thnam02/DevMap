@@ -2911,3 +2911,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   testmon reruns D1 4 + D2 5 exit 0 (plus r0, r5, r6), no fault. urllib3 default exit 0 (50 rows); no-dep-files started
   03:24Z. Tier 2: 63 exit 0. cmp40 waiting. Load 26/35/35; memory 102 GiB available; disk 110 GiB free. Job-hours 216.98.
 - PC: C: 12.07 GiB (12,359 MiB); pulls OK (03:27Z), unpushed 0. Loguru reruns and the sphinx adjustment wait for the user.
+
+## 2026-12-24T03:51Z: urllib3 reruns done
+- imp_heldout_urllib3_no-dep-files exit 0, 50 rows (03:51Z); with default (03:24Z, exit 0, 50 rows) both urllib3
+  pytest-impacted jobs are done after the commit_state fix 7699621d9. Rows come back with the next pull.
