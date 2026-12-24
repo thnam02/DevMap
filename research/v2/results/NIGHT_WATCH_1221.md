@@ -3650,3 +3650,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   c2). No failure. Load 9.9, 81 GiB available, disk 51 GB after the clean-up.
 - PC: ablation b1 pvlib done (50 records, exit 0, b8ef664ea), pygments started 22:41Z. C: 38 GB, 32 sessions.
 - FRONTIER helper ended without a report; asked for its state (it waits for sqlalchemy's round).
+
+## 2026-12-24T22:44Z: FRONTIER helper state
+- Script frontier_20261225.py 6e03b9c72 committed before its numbers; tested to /dev/shm (B1/B1b/B3/held-out equal
+  PAPER_NUMBERS_20261224; B1c equal SCORE_20261224 on the cloud). It pulled results/impacted/rows.jsonl from the
+  cloud (138bd3a3f, sha256 checked; the PC's 5 smoke rows are its unchanged start). Waits for the PC copy of
+  sqlalchemy tools-nrek.jsonl (56 ok ranks, sha equal to the cloud) and every B1c later-round file the freeze reads
+  (dask more.jsonl among the missing): the pull after sqlalchemy's round brings all B1c projects' later-round files.
