@@ -3308,3 +3308,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (AppData\Local\Claude-Data\...\vm_bundles\claudevm.bundle\rootfs.vhdx, 7.2 GB). Nothing on Windows touched.
 - Paper-numbers helper stopped before writing anything (nothing committed). PC loops left running (they write inside
   the existing WSL disk); git fsck clean. Cloud unaffected (pylint and sympy reruns, comparison table continue).
+
+## 2026-12-24T09:14Z: check 09:14Z; C: still full; comparison complete
+- C: 0 bytes free. VALORANT uninstall (user's go, game only): Riot's uninstaller started 09:09Z, its window opened;
+  the user interrupted my look at the window; the game folder is still there (33.1 GB) and nothing more was done.
+- Cloud: no failed unit; 19 running. pylint reruns: r0-r7 done, r8 running (one at a time, ~2.5 min); sympy r0,1,4,5
+  queued. Load 28, memory 66 GiB available, disk 63 GiB free.
+- 40-pair comparison complete (lanes A, B, D: 0 FAULT; one error row datasette r2 05:13Z = the clone race, redone ok).
+  Not-scored markers on all 12 comparison row files (xarray cmp40, sqlalchemy cmp40b added 09:10Z).
+- PC: loops up (31 tmux sessions), git clean against origin.
