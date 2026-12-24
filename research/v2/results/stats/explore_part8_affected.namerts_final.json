@@ -1,5 +1,5 @@
 {
- "written": "2026-12-23T19:19:13Z",
+ "written": "2026-12-24T21:22:33Z",
  "fair_pairs": 0,
  "fair_errors": [],
  "tables": {
@@ -41,33 +41,33 @@
    "aff/fail_v": {
     "n": 881,
     "not_computable": 335,
-    "both": 626,
+    "both": 607,
     "affected_only": 2,
-    "failing_only": 247,
-    "neither": 6
+    "failing_only": 265,
+    "neither": 7
    },
    "aff/fail_o": {
     "n": 881,
     "not_computable": 335,
-    "both": 625,
+    "both": 606,
     "affected_only": 3,
-    "failing_only": 239,
-    "neither": 14
+    "failing_only": 257,
+    "neither": 15
    },
    "aff_file/fail_v": {
     "n": 881,
     "not_computable": 335,
-    "both": 741,
-    "affected_only": 3,
-    "failing_only": 132,
+    "both": 733,
+    "affected_only": 4,
+    "failing_only": 139,
     "neither": 5
    },
    "aff_file/fail_o": {
     "n": 881,
     "not_computable": 335,
-    "both": 740,
-    "affected_only": 4,
-    "failing_only": 124,
+    "both": 732,
+    "affected_only": 5,
+    "failing_only": 131,
     "neither": 13
    }
   },
@@ -209,35 +209,35 @@
   },
   "B1b|testmon": {
    "aff/fail_v": {
-    "n": 111,
-    "not_computable": 72,
-    "both": 89,
+    "n": 130,
+    "not_computable": 53,
+    "both": 81,
     "affected_only": 0,
-    "failing_only": 22,
+    "failing_only": 49,
     "neither": 0
    },
    "aff/fail_o": {
-    "n": 111,
-    "not_computable": 72,
-    "both": 89,
+    "n": 130,
+    "not_computable": 53,
+    "both": 81,
     "affected_only": 0,
-    "failing_only": 19,
+    "failing_only": 46,
     "neither": 3
    },
    "aff_file/fail_v": {
-    "n": 111,
-    "not_computable": 72,
-    "both": 91,
+    "n": 130,
+    "not_computable": 53,
+    "both": 106,
     "affected_only": 0,
-    "failing_only": 20,
+    "failing_only": 24,
     "neither": 0
    },
    "aff_file/fail_o": {
-    "n": 111,
-    "not_computable": 72,
-    "both": 91,
+    "n": 130,
+    "not_computable": 53,
+    "both": 106,
     "affected_only": 0,
-    "failing_only": 17,
+    "failing_only": 21,
     "neither": 3
    }
   },
@@ -379,35 +379,35 @@
   },
   "B3|testmon": {
    "aff/fail_v": {
-    "n": 283,
-    "not_computable": 6,
-    "both": 189,
-    "affected_only": 21,
-    "failing_only": 37,
-    "neither": 36
+    "n": 280,
+    "not_computable": 9,
+    "both": 173,
+    "affected_only": 20,
+    "failing_only": 47,
+    "neither": 40
    },
    "aff/fail_o": {
-    "n": 283,
-    "not_computable": 6,
-    "both": 188,
-    "affected_only": 22,
-    "failing_only": 31,
-    "neither": 42
+    "n": 280,
+    "not_computable": 9,
+    "both": 172,
+    "affected_only": 21,
+    "failing_only": 42,
+    "neither": 45
    },
    "aff_file/fail_v": {
-    "n": 283,
-    "not_computable": 6,
-    "both": 193,
-    "affected_only": 23,
-    "failing_only": 33,
-    "neither": 34
+    "n": 280,
+    "not_computable": 9,
+    "both": 191,
+    "affected_only": 25,
+    "failing_only": 29,
+    "neither": 35
    },
    "aff_file/fail_o": {
-    "n": 283,
-    "not_computable": 6,
-    "both": 192,
-    "affected_only": 24,
-    "failing_only": 27,
+    "n": 280,
+    "not_computable": 9,
+    "both": 190,
+    "affected_only": 26,
+    "failing_only": 24,
     "neither": 40
    }
   },
@@ -719,12 +719,12 @@
     "not_computable": 44
    },
    "aff_file": {
-    "k": 3,
+    "k": 4,
     "n": 90,
-    "share": 0.0333,
+    "share": 0.0444,
     "wilson": [
-     0.0114,
-     0.0935
+     0.0174,
+     0.1088
     ],
     "not_computable": 44
    }
@@ -820,23 +820,23 @@
   "B1b|testmon": {
    "aff": {
     "k": 0,
-    "n": 107,
+    "n": 125,
     "share": 0.0,
     "wilson": [
      0.0,
-     0.0347
+     0.0298
     ],
-    "not_computable": 67
+    "not_computable": 49
    },
    "aff_file": {
     "k": 0,
-    "n": 107,
+    "n": 125,
     "share": 0.0,
     "wilson": [
      0.0,
-     0.0347
+     0.0298
     ],
-    "not_computable": 67
+    "not_computable": 49
    }
   },
   "B1b|namerts": {
@@ -929,24 +929,24 @@
   },
   "B3|testmon": {
    "aff": {
-    "k": 21,
-    "n": 283,
-    "share": 0.0742,
+    "k": 20,
+    "n": 280,
+    "share": 0.0714,
     "wilson": [
-     0.049,
-     0.1108
+     0.0467,
+     0.1077
     ],
-    "not_computable": 6
+    "not_computable": 9
    },
    "aff_file": {
-    "k": 23,
-    "n": 283,
-    "share": 0.0813,
+    "k": 25,
+    "n": 280,
+    "share": 0.0893,
     "wilson": [
-     0.0548,
-     0.119
+     0.0612,
+     0.1285
     ],
-    "not_computable": 6
+    "not_computable": 9
    }
   },
   "B3|namerts": {
@@ -1154,24 +1154,24 @@
   "B1|testmon": {
    "aff": {
     "k": 2,
-    "n": 8,
-    "share": 0.25,
+    "n": 9,
+    "share": 0.2222,
     "wilson": [
-     0.0715,
-     0.5907
+     0.0632,
+     0.5474
     ],
-    "incomplete": 17,
+    "incomplete": 18,
     "not_computable": 9
    },
    "aff_file": {
-    "k": 3,
-    "n": 8,
-    "share": 0.375,
+    "k": 4,
+    "n": 9,
+    "share": 0.4444,
     "wilson": [
-     0.1368,
-     0.6943
+     0.1888,
+     0.7333
     ],
-    "incomplete": 17,
+    "incomplete": 18,
     "not_computable": 9
    }
   },
@@ -1363,26 +1363,26 @@
   },
   "B3|testmon": {
    "aff": {
-    "k": 21,
-    "n": 57,
-    "share": 0.3684,
+    "k": 20,
+    "n": 60,
+    "share": 0.3333,
     "wilson": [
-     0.2552,
-     0.4982
+     0.2273,
+     0.4594
     ],
-    "incomplete": 58,
-    "not_computable": 1
+    "incomplete": 62,
+    "not_computable": 2
    },
    "aff_file": {
-    "k": 23,
-    "n": 57,
-    "share": 0.4035,
+    "k": 25,
+    "n": 60,
+    "share": 0.4167,
     "wilson": [
-     0.2862,
-     0.533
+     0.3006,
+     0.5427
     ],
-    "incomplete": 58,
-    "not_computable": 1
+    "incomplete": 62,
+    "not_computable": 2
    }
   },
   "B3|namerts": {
@@ -1804,42 +1804,6 @@
      "tests/test_epylint.py::test_epylint_strange_command"
     ],
     "cause": "not diagnosed",
-    "cause_name": null
-   },
-   {
-    "project": "sphinx-doc__sphinx",
-    "pair": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
-    "sc": "A",
-    "missed": [
-     "tests/test_build_html.py::test_html5_output[includes.html-expect14]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect15]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect16]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect17]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect18]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect19]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect20]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect21]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect22]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect23]",
-     "tests/test_build_html.py::test_html5_output[includes.html-expect24]",
-     "tests/test_build_html.py::test_html5_output[markup.html-expect31]",
-     "tests/test_build_html.py::test_html5_output[markup.html-expect32]",
-     "tests/test_build_html.py::test_html5_output[markup.html-expect61]",
-     "tests/test_build_html.py::test_html5_output[markup.html-expect74]",
-     "tests/test_build_html.py::test_html5_output[objects.html-expect120]",
-     "tests/test_build_html.py::test_html5_output[objects.html-expect123]",
-     "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect10]",
-     "tests/test_build_html.py::test_html5_output[subdir/includes.html-expect11]",
-     "tests/test_intl.py::test_html_versionchanges",
-     "tests/test_intl.py::test_noqa",
-     "tests/test_intl.py::test_text_definition_terms",
-     "tests/test_intl.py::test_text_docfields",
-     "tests/test_intl.py::test_text_glossary_term",
-     "tests/test_intl.py::test_text_glossary_term_inconsistencies",
-     "tests/test_intl.py::test_text_inconsistency_warnings",
-     "tests/test_intl.py::test_text_warning_node"
-    ],
-    "cause": "state shared across test files",
     "cause_name": null
    },
    {
@@ -34147,7 +34111,7 @@
    "the tool's entry was scored without one": 160
   },
   "B1b|testmon": {
-   "the tool's entry was scored without one": 72,
+   "the tool's entry was scored without one": 53,
    "the tool has no result (did not run, error or no row)": 1
   },
   "B1b|proviso": {
@@ -34164,7 +34128,7 @@
   },
   "B3|testmon": {
    "the tool has no result (did not run, error or no row)": 33,
-   "the tool's entry was scored without one": 6
+   "the tool's entry was scored without one": 9
   },
   "B3|proviso": {
    "the tool's entry was scored without one": 8
