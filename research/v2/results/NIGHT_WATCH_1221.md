@@ -3028,3 +3028,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Per the rule (user, 24 Dec ~05:10Z) the comparison is stopped for the user: lane scripts A, B, C (mine) killed
   between pairs 05:3xZ; the 3 running pairs (datasette r2 a2, loguru r1, pvlib r1) finish and keep their rows; lane CPU
   reservations removed when they end. 33 pairs not started. No tool comparison computed.
+
+## 2026-12-24T05:25Z: cmp40 running pairs ended; job records missing (my stop)
+- datasette r2 a2 (05:21-05:24Z), loguru r1 (05:22-05:24Z), pvlib r1 (05:21-05:25Z): rows status ok in
+  tools-cmp40.jsonl, units ended without failure (journal: "Consumed ..." with no failed state), but no job record
+  (results/cloud/jobs/b1ct-*-cmp40-*.json): killing my lane scripts also ended cjob.sh, which writes the record after
+  the unit. Recorded here as the substitute; rows kept. Lane CPU reservations removed 05:25Z.
+- cmp40 rows so far: 10 ok (datasette 0, 1, 2, 15; loguru 0, 1, 2, 4; pvlib 1) + datasette r2's first error row
+  (kept, superseded by a2). 30 pairs not started. Stopped for the user.
