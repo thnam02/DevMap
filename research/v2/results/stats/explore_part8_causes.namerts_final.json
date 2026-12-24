@@ -1,5 +1,5 @@
 {
- "written": "2026-12-23T19:19:09Z",
+ "written": "2026-12-24T21:22:30Z",
  "cases": [
   {
    "bench": "B1",
@@ -843,6 +843,27 @@
     "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
     "tests/typesafety/test_logger.yml::using_log_function[level=30]",
     "tests/typesafety/test_logger.yml::using_logging_arguments"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true
+  },
+  {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "9bce2eec7c2b68dec545dcdd1810a5dcebf98d30",
+   "sc": "S",
+   "tool": "testmon",
+   "missed_visible": 1,
+   "missed_original": 1,
+   "cause": "not diagnosed",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "not diagnosed": 1
+   },
+   "sources": [],
+   "tests": [
+    "tests/test_telemetry_registry.py::test_registry_matches_the_expected_names"
    ],
    "v26_complete": true,
    "v26_order_complete": true
@@ -2399,6 +2420,42 @@
    "project": "sphinx-doc__sphinx",
    "id": "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent",
    "sc": "A",
+   "tool": "testmon",
+   "missed_visible": 13,
+   "missed_original": 13,
+   "cause": "not diagnosed",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "not diagnosed": 13
+   },
+   "sources": [],
+   "tests": [
+    "tests/test_setup_command.py::test_build_sphinx",
+    "tests/test_setup_command.py::test_build_sphinx_multiple_builders",
+    "tests/test_setup_command.py::test_build_sphinx_warning_return_zero_status",
+    "tests/test_setup_command.py::test_build_sphinx_with_nonascii_path",
+    "tests/test_versioning.py::test_add_uids",
+    "tests/test_versioning.py::test_added",
+    "tests/test_versioning.py::test_deleted",
+    "tests/test_versioning.py::test_deleted_end",
+    "tests/test_versioning.py::test_insert",
+    "tests/test_versioning.py::test_insert_beginning",
+    "tests/test_versioning.py::test_insert_similar",
+    "tests/test_versioning.py::test_modified",
+    "tests/test_versioning.py::test_picklablility"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 1803,
+   "testmon_record_s": 127.2,
+   "run_s": 20.0
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent",
+   "sc": "A",
    "tool": "namerts",
    "missed_visible": 1343,
    "missed_original": 1343,
@@ -2640,14 +2697,14 @@
    "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
    "sc": "A",
    "tool": "testmon",
-   "missed_visible": 248,
-   "missed_original": 248,
+   "missed_visible": 249,
+   "missed_original": 249,
    "cause": "state shared across test files",
    "name": null,
    "mixed": true,
    "counts": {
     "state shared across test files": 192,
-    "not diagnosed": 56
+    "not diagnosed": 57
    },
    "sources": [
     "miss_diagnosis_b3.json (shared build; holders' files against the missed tests')"
@@ -2860,6 +2917,38 @@
    "universe": 1247,
    "testmon_record_s": 297.4,
    "run_s": 43.5
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11445::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+   "sc": "A",
+   "tool": "testmon",
+   "missed_visible": 9,
+   "missed_original": 9,
+   "cause": "not diagnosed",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "not diagnosed": 9
+   },
+   "sources": [],
+   "tests": [
+    "tests/test_versioning.py::test_add_uids",
+    "tests/test_versioning.py::test_added",
+    "tests/test_versioning.py::test_deleted",
+    "tests/test_versioning.py::test_deleted_end",
+    "tests/test_versioning.py::test_insert",
+    "tests/test_versioning.py::test_insert_beginning",
+    "tests/test_versioning.py::test_insert_similar",
+    "tests/test_versioning.py::test_modified",
+    "tests/test_versioning.py::test_picklablility"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 1851,
+   "testmon_record_s": 0.0,
+   "run_s": 12.7
   },
   {
    "bench": "B3",
@@ -3707,19 +3796,22 @@
    "id": "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
    "sc": "A",
    "tool": "testmon",
-   "missed_visible": 3,
-   "missed_original": 17,
+   "missed_visible": 6,
+   "missed_original": 19,
    "cause": "not diagnosed",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 3
+    "not diagnosed": 6
    },
    "sources": [],
    "tests": [
     "tests/test_ext_autodoc_mock.py",
     "tests/test_ext_napoleon_docstring.py::GoogleDocstringTest::test_pep526_annotations",
-    "tests/test_ext_napoleon_docstring.py::TestNumpyDocstring::test_pep526_annotations"
+    "tests/test_ext_napoleon_docstring.py::TestNumpyDocstring::test_pep526_annotations",
+    "tests/test_util_inspect.py::test_TypeAliasForwardRef",
+    "tests/test_util_inspect.py::test_signature_annotations",
+    "tests/test_util_typing.py"
    ],
    "v26_complete": true,
    "v26_order_complete": true,
@@ -3969,6 +4061,38 @@
    "universe": 1657,
    "testmon_record_s": 123.6,
    "run_s": 63.1
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet",
+   "sc": "A",
+   "tool": "testmon",
+   "missed_visible": 9,
+   "missed_original": 9,
+   "cause": "not diagnosed",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "not diagnosed": 9
+   },
+   "sources": [],
+   "tests": [
+    "tests/test_versioning.py::test_add_uids",
+    "tests/test_versioning.py::test_added",
+    "tests/test_versioning.py::test_deleted",
+    "tests/test_versioning.py::test_deleted_end",
+    "tests/test_versioning.py::test_insert",
+    "tests/test_versioning.py::test_insert_beginning",
+    "tests/test_versioning.py::test_insert_similar",
+    "tests/test_versioning.py::test_modified",
+    "tests/test_versioning.py::test_picklablility"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 2008,
+   "testmon_record_s": 165.1,
+   "run_s": 18.7
   },
   {
    "bench": "B3",
@@ -5529,6 +5653,38 @@
    "universe": 1803,
    "testmon_record_s": 122.2,
    "run_s": 67.3
+  },
+  {
+   "bench": "B3",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o",
+   "sc": "A",
+   "tool": "testmon",
+   "missed_visible": 9,
+   "missed_original": 10,
+   "cause": "not diagnosed",
+   "name": null,
+   "mixed": false,
+   "counts": {
+    "not diagnosed": 9
+   },
+   "sources": [],
+   "tests": [
+    "tests/test_versioning.py::test_add_uids",
+    "tests/test_versioning.py::test_added",
+    "tests/test_versioning.py::test_deleted",
+    "tests/test_versioning.py::test_deleted_end",
+    "tests/test_versioning.py::test_insert",
+    "tests/test_versioning.py::test_insert_beginning",
+    "tests/test_versioning.py::test_insert_similar",
+    "tests/test_versioning.py::test_modified",
+    "tests/test_versioning.py::test_picklablility"
+   ],
+   "v26_complete": true,
+   "v26_order_complete": true,
+   "universe": 1884,
+   "testmon_record_s": 142.7,
+   "run_s": 13.2
   },
   {
    "bench": "B3",
