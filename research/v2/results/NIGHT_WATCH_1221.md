@@ -3279,3 +3279,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   memory 76 GiB available, disk 67 GiB free (warn at 40).
 - PC: b1c_pull 08:44Z, unpushed 0. C: 10.13 GiB (10,371 MiB), under 12 GB and falling with each pull (statistics
   work and pulls); nothing large is being written. If it reaches 9.5 GiB the pulls are the next to watch.
+
+## 2026-12-24T08:51Z: pylint r0 rerun started; sqlalchemy r0 control done (descriptive)
+- b1ct-pylint-r0-a3 started 08:49:22Z by the scheduler: B1C_TOOLS empty (ValueRTS only), PROVISO_WORKERS=11, CPUs
+  20-23,30,31 (6 CPUs; 28, 29 still reserved by comparison lanes A, B), like pylint's earlier 11-process reruns
+  (20-23,28-31 or 20-23,28-29).
+- sqlalchemy r0 control (cmp40b, exit 0, 08:49Z): 11 vs 11 S/F 39 only in the first recording (failed in it), against
+  7 at 11 vs 31. Descriptive only (no standing 31-worker sqlalchemy row). Lane D done; its CPU reservation released.
