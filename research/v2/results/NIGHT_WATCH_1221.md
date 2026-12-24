@@ -3415,3 +3415,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - H2: ValueRTS median 38.2% / testmon 37.7%; lower/equal/higher 142/12/201; Wilcoxon p 0.0214, Holm 0.0214:
   significant in the direction opposite to H2 (ValueRTS's share higher on the import-time pairs). STOP ITEM
   (result contradicting the paper draft's B1 claim): reported to the user; nothing changed.
+
+## 2026-12-24T16:02Z: PAPER_NUMBERS_20261224 written and sent
+- Script 214c9ae66 (committed before running), json 22e2612ef, md c70d9cc67; stored data only, no B1c row; runs at
+  nice 19 after the timing block (13:05Z); the helper's 09:23-09:25Z dev run fell in the block's settling phase,
+  before the first timed item (09:26:48Z).
+- Moves over 0.5 pp against PAPER_CHECKS.md of 20 Dec are testmon's re-recordings (the same figures as
+  TESTMON_FIGURES_20261224.md f94c0c707, e.g. A2 B3 testmon median 24.9 -> 12.3%). A2 ValueRTS vs testmon now has
+  ValueRTS's share significantly higher on B1b and B3 (B3 p 1e-11) and on B1 before Holm (p 0.028); with B1c's H2
+  (ValueRTS higher, p 0.021) this contradicts the draft's share claim: STOP ITEM, reported to the user, nothing changed.
+- Track F e2e: ValueRTS v2.6.2 first after recording 23.6 / 38.0%, 98 over 100%; testmon recomputed 20.0 / 39.4%,
+  56 over 100% (selection times still from the old databases); ValueRTS faster on 297, slower on 311.
