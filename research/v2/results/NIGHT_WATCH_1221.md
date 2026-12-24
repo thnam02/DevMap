@@ -3377,3 +3377,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   unchanged (pylint nrek 26 left), sqlalchemy and xarray 56 each per round. Scheduler restarted ~13:16Z (pid 3615255 ->
   382229, nothing killed); xarray "more" runs started at once.
 - Freeze/score: waiting for the user's answer (93 testmon rows with unknown short status; datasette ranks 5/6).
+
+## 2026-12-24T13:44Z: check 13:44Z
+- Cloud: no failed unit; 13 running: xarray "more" 8 (the long-run limit of 8, one core each), pylint nrek 1,
+  held-out NameRTS isolation 4. xarray "more" rows since the fix: 144, 0 errors. sqlalchemy waits for a long place.
+  Load 16, 79 GiB available, disk 64 GB. Nothing else cleared is queued.
+- PC: 30 tmux sessions (pc1224e2ewait ended with its block), C: 38 GB, git clean. Freeze/score wait for the user.
