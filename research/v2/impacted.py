@@ -131,7 +131,11 @@ def select(tree, base, st, config="default"):
 
 def commit_state(tree):
     # the scenario's own files only: not the harness's (.dc-engine: b1.affected's state; .tdad), which PL.reset keeps
-    PL.git(tree, "add", "-A", "--", ".", ":(exclude).dc-engine", ":(exclude).tdad", check=True)
+    # (user, 2026-12-24) the exclusion is done by unstaging, not by an exclude pathspec: git refuses a pathspec that
+    # names a path the project's .gitignore ignores (held-out urllib3 ignores .dc-engine: exit 1 in both its jobs);
+    # the commit's content is the same as before for every other project
+    PL.git(tree, "add", "-A", "--", ".", check=True)
+    PL.git(tree, "rm", "--cached", "-r", "-q", "--ignore-unmatch", "--", ".dc-engine", ".tdad", check=True)
     subprocess.run(["git", *GIT_ID, "-C", tree, "commit", "-q", "--no-verify", "--allow-empty", "-m", "scenario"],
                    check=True, capture_output=True)
 
