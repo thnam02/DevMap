@@ -3391,3 +3391,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sqlalchemy more 56 / nrek 56, xarray nrek 56, pylint nrek 18). Scheduler restarted 14:14Z (382229 -> 679136,
   adopted 9 runs, nothing killed); sqlalchemy's "more" pairs take long places as xarray's nrek runs end.
 - Load 18, 58 GiB available, disk 59 GB; PC C: 38 GB, git clean. Freeze/score wait for the user.
+
+## 2026-12-24T14:44Z: check 14:44Z
+- Cloud: no failed unit; 12 running: sqlalchemy "more" 8 (tier 2, after the 14:14Z fix; 45 rows, 0 errors so far),
+  pylint nrek, held-out NameRTS isolation 4. Load 19, 80 GiB available, disk 59 GB.
+- B1C_PREREG.md 6d43fe4a1 (user ~14:50Z): unknown testmon short status reported two ways; duplicates of one
+  adjustment: earliest complete scored. Freeze/score scripts being updated; nothing run for scoring yet.
+- PC: 30 tmux sessions, C: 38 GB, git clean.
