@@ -3268,3 +3268,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - pylint rerun (user's go): 40 map folders of the standing 31-worker rows copied to
   kept/pylint-step4-31w-20261224 (1.9 GB; the rerun deletes them). Rank 0 queued first as the test pair (pertool.json
   ""; tools_pertool.jsonl line superseding its ValueRTS entry); ranks 1-39 follow once its row is checked.
+
+## 2026-12-24T08:47Z: check 08:46Z
+- Correction: the stray scheduler was stopped at ~08:44Z (not ~08:53Z as written above).
+- Overload check (tmux lcds, done 08:18Z): dask 58 rows, r23 and r60 kept with their second flag (as recorded);
+  sympy: all 53 cloud rows checked, none flagged (the 9 rows not checked are PC rows of 22-23 Dec, superseded,
+  machine changed). Tier 1 dask and sympy: complete and checked.
+- Cloud: no failed unit; running: 13 sympy nrek (tier 3), 2 xarray cmp40 (lanes A, B: r1, r0), 1 sqlalchemy cmp40b
+  (r0 control), 1 held-out boto3 isolation. pylint r0 rerun queued, waits for a free slot (cap 16 full). Load 44,
+  memory 76 GiB available, disk 67 GiB free (warn at 40).
+- PC: b1c_pull 08:44Z, unpushed 0. C: 10.13 GiB (10,371 MiB), under 12 GB and falling with each pull (statistics
+  work and pulls); nothing large is being written. If it reaches 9.5 GiB the pulls are the next to watch.
