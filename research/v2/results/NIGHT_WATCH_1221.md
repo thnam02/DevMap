@@ -2997,3 +2997,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   [10:00], [rotation3]) and the setup/teardown fixture record of tests/test_filesink_rotation.py: time-based (file
   rotation by clock time).
 - sqlalchemy whole-file failure question: read-only helper started (lowest priority).
+
+## 2026-12-24T05:14Z: check
+- Cloud 05:14Z: tier 1 dask/sympy 7 pairs left (cmp40wait 05:04Z); cmp40 lanes A/B running (2 ENDs exit 0, no fault);
+  tier 2: 64 exit 0; fillband stopped/requeued tier-4 packaging c0 at 05:04Z (load >40). Load 34/39/40; memory 60
+  GiB available (above 15); disk 101 GiB free.
+- PC: re-recording B1b sphinx 22 of 85 done, each short only by test_quickstart.py's 10-11 tests (0.57-0.60%, under
+  1%; always selected), rc 1 (test failures), no INTERNALERROR; as-is check "not checkable" (SWE version carries its
+  install date, as in the controls). B3 84 and pylint-4339 to do. The 4 ERROR lines are the 03:59Z ones. C: 12.05 GiB;
+  pull 05:06Z, unpushed 0.
