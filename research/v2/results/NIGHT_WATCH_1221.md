@@ -2773,3 +2773,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Same deterministic cause as its default twin (22:01Z): impacted.py commit_state's git add of an excluded path that
   urllib3's .gitignore ignores ("Use -f if you really want to add them"). Not retried (not transient), marked failed,
   kept aside; waits for the user's decision on the harness fix (morning report item 2).
+
+## 2026-12-24T01:44Z: check
+- Cloud 01:44Z: 20 cj units; tier 1 dask 50/58, sympy 33/52, sqlalchemy rerun r37 done (rc 0; 36 ENDs); tier 2 54
+  exit 0, both urllib3 jobs kept aside; no other failure. Load 15/28/35: fillband allowed tier 3 again at 01:43Z (tier
+  4 still held). Memory 96 GiB available, disk 117 GiB free. B1c job-hours 200.49 at 01:28Z.
+- Overload check started again at 01:44Z (tmux lcds).
+- PC: C: 12.07 GiB free (12,364 MiB), pulls OK (01:28Z, 8 files), unpushed 0.
