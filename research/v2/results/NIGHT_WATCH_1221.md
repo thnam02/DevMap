@@ -2985,3 +2985,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cmp40_compare.py (W/b1c-cmp40 instead of W/PROJECT/b1c-cmp40), fixed c750679f1 and deployed; verdict "map differs"
   (per-test funcs of 2 tests differ: test_pickling_file_handler_rotation[10:00], [rotation3]; tests, fixtures counts and
   S/F selections identical). cmp40wait restarted 05:04Z: lanes A (20 pairs, CPU 28) and B (19, CPU 29) started.
+
+## 2026-12-24T05:13Z: user's decisions ~05:10Z (loguru, cmp40 reporting, sqlalchemy question)
+- loguru: B1C_PREREG.md 80f6276f9 (dated): short testmon recordings kept as recorded, flagged "testmon recording
+  short", no file-ignore (loguru's own test cuts the plain run too); r43 rerun row stands; 9 held reruns cancelled
+  (tools_pertool.jsonl lines "cancelled"); results/b1c/loguru/testmon_short.json (cloud, comes back with the pull):
+  11 rows, 1,249-1,250 recorded of 1,325-1,360 plain-run tests (5.7-8.2% short).
+- cmp40: per-pair watcher (cloud /tmp/c40mon2.sh -> monitor): S/F identical or not; map differences classed
+  time-based / random-input / other; a selection difference or an "other" map difference: list it and stop for the
+  user. No tool comparison computed. loguru r0: S/F same; map: funcs of 2 tests (test_pickling_file_handler_rotation
+  [10:00], [rotation3]) and the setup/teardown fixture record of tests/test_filesink_rotation.py: time-based (file
+  rotation by clock time).
+- sqlalchemy whole-file failure question: read-only helper started (lowest priority).
