@@ -1,0 +1,60 @@
+{
+ "key": "nriso-heldout-s3transfer",
+ "machine": "cloud",
+ "exit": 0,
+ "start": "2026-12-24T07:10:27Z",
+ "end": "2026-12-24T13:01:11Z",
+ "hours": 5.85,
+ "peak_gib": 2.86,
+ "chunks": [
+  {
+   "key": "nriso-heldout-s3transfer-c0",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T08:49:32Z",
+   "end": "2026-12-24T08:55:02Z",
+   "hours": 0.09,
+   "peak_gib": 2.72,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer-c0.json NRISO_IDS=3f46a178efdf,30b8295ba114,7b476f7a09cf,3aef34e5d238,127fc61600f3,dd5ba2a1e708,54cdf1dc47ca,5f876effa466,8fdaa347ce1f,0b00ce1cb23d,1cf8b4d478a4,c4d0f878c38c,f6e0cf3b5f47, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout s3transfer",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-s3transfer-c1",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T08:54:51Z",
+   "end": "2026-12-24T09:02:51Z",
+   "hours": 0.13,
+   "peak_gib": 2.73,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer-c1.json NRISO_IDS=cddafab89e1d,9be530df91b9,69136db4bb15,e4aecdbd60fc,5c1cedc75ea9,5454d970c3ea,6234b47394b2,d637c121d52c,e6a2ac3ebd17,67f9820d4318,136b3c2b5e05,136d00a52541,0d7a87f8c103, NRISO_TREE=nriso-c1 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout s3transfer",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-s3transfer-c2",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T12:34:10Z",
+   "end": "2026-12-24T12:39:40Z",
+   "hours": 0.09,
+   "peak_gib": 2.75,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer-c2.json NRISO_IDS=077dddd830f7,0adbd15052b7,700d5b1110b7,6e147eb3ee8a,3d602128ee63,5dbc94dea928,a7e4a61585d6,860ecf9fa915,87f7c6a7a6d5,e4c1f404a22e,bc23c928b5d9,d03ee7d213a1, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout s3transfer",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-s3transfer-c3",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T12:49:11Z",
+   "end": "2026-12-24T13:01:11Z",
+   "hours": 0.2,
+   "peak_gib": 2.86,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer-c3.json NRISO_IDS=43e29784c05d,7386d40e119d,6a428faef393,9281a7c9a5a5,2d09805478b4,c3bc3c0103db,f4341ad2ce17,0bdf38af3b1f,e62ef2bf735b,a2037b3e0821,cb67175a3444,7b8a5cdb0bb4, NRISO_TREE=nriso-c3 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout s3transfer",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  }
+ ],
+ "note": "cloud figures: for the user's report only, not for any timing table"
+}
