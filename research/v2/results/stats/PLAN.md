@@ -1218,6 +1218,8 @@ with a section on NameRTS's 11 B3 cases with a session-level collection failure 
 
 ### 15a. Part 2: B3 cases with a session-level collection failure (user, 2026-12-24; added before the regeneration)
 
+(Added by a helper on 23-24 Dec without being asked for; kept, approved by the user on 24 December 2026.)
+
 In stats_causes.py, a B3 case whose row has `collect_failure: "session"` (the patched package does not import, so
 every test file fails to collect; b3.py's causal rule has already traced it to the patch: the base collects, the
 patched collection fails twice) gives every missed test of that case the cause "file that fails to import or collect",
