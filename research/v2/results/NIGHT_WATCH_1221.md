@@ -3506,3 +3506,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: 9 running: sqlalchemy nrek 8 (first pairs still in progress; error rows still the 5 of the start-up race),
   urllib3 isolation c3. No new failure. Load 9, 85 GiB available; disk 59 GB after the log gzip (finished 19:35Z).
 - PC: datasette timing block running (24 of 52 timed); C: 38 GB. B1c causes diagnosis helper started (cloud, read only).
+
+## 2026-12-24T19:54Z: B1c causes diagnosis (exploratory, post hoc)
+- **Plan and code.** PLAN.md section 16 is eec2b3fb8. Section 16a is b4d1480ff: the fixture rule was narrowed and the dir() rule added, after a trial run whose output went to /tmp and was not kept. The script b1c_causes_20261225.py is b38d36cba. It was committed before its run, then run once on the cloud at nice 19 and ionice idle, with 89 GiB free.
+- **Outputs.** causes_b1c_20261225.json is f0d5d3482 and CAUSES_B1C_20261225.md is 578bd6b05. Both sha256s match the cloud copies. The copies on the cloud were removed afterwards. No stored row, map or database changed; the testmon databases were read from /dev/shm copies.
+- **testmon, 16 cases.** Import-time value 10 (established), data file 2 (established), subprocess 2 (established) and 1 (likely), fixture credited to another test 1 (established; sphinx 38).
+- **ValueRTS, 4 cases.** Removed name 1 (sqlalchemy 12, established), fixture credited to another test 1 (sphinx 38, established), data file 1 (datasette 64, likely), not diagnosed 1 (dask 10). No missed test failed in the call phase during recording: every `ok` is True.
