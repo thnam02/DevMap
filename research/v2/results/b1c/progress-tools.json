@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T17:15:12Z",
+ "at": "2026-12-24T17:34:40Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -93,7 +93,7 @@
    "error_rows": 0,
    "superseded_rows": 14,
    "hours": 38.84,
-   "done_namerts_ekstap": 31,
+   "done_namerts_ekstap": 36,
    "done_order_impacted": 56,
    "later_round_error_rows": 0
   },
