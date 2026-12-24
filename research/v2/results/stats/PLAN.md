@@ -1226,3 +1226,49 @@ patched collection fails twice) gives every missed test of that case the cause "
 as rule 2a does for a test file that fails to collect on B1. Checked after the non-Python rule and before the stored
 B3 diagnoses. It concerns the cases where the tool selected nothing (the stats_causes.py fix of the same day); a tool
 that selected anything sees the session's error and has no miss there.
+
+## 16. Exploratory, post hoc: causes of the incomplete B1c breaking cases (user, 2026-12-24 ~19:50Z; after B1c was scored)
+
+Not part of B1c's declared tests: H1 and H2 stand as scored once (SCORE_20261224.md) and nothing here changes a scored
+row, map or database (all read-only; testmon databases are read from copies). **Order of work, stated plainly:** the
+helper read the stored evidence of the 19 cases (diffs, testmon records, ValueRTS maps, S outcomes) before this section
+was written, so the rules below were written knowing those cases; they are descriptive and post hoc.
+
+**Cases.** H1's breaking pairs (freeze_20261224.json, read through b1c_score_20261224.load) where ValueRTS or testmon
+is incomplete under the visible rule (stats_ab.value): 15 only ValueRTS complete, 3 only testmon complete, 1 neither;
+the original rule's status is shown beside. Per case: project, commit, the freeze's change class (import_time_class),
+the changed lines' kind (from the parent's and the commit's AST: function body, def line, decorator, class-level
+statement, module-level assignment / import / statement, docstring, comment, blank), and the failing tests missed by
+the incomplete tool (missed_visible of the scored row). Scenario S keeps test files as at the parent, so only changed
+non-test files are causes.
+
+**testmon record.** The scored testmon row's database (the freeze's db path). For each missed test and each changed
+non-test .py file: whether the test's record holds any block of the file, and whether it holds a block that the change
+alters (testmon 2.2.0's own block checksums, testmon.process_code, of the file at the parent and at the commit; a
+recorded checksum absent from the commit's set is a changed block). Also the number of other tests whose records hold
+a changed block (same test file named).
+
+**ValueRTS record.** The scored ValueRTS row's map (covmap.json): the test's entries, their recording outcome (`ok`),
+the recorded functions in changed files (def lines checked against the changed functions), its fixtures (`fx`).
+
+**Cause, first rule that applies** (classes as on B1, plus ValueRTS's call-phase class):
+1. removed name: a changed non-test file removes or renames a name that a file kept at the parent references (git grep
+   at the parent), and the failing id fails as a whole file in the S outcomes. Established when both are shown.
+2. file that fails to import: the failing id fails as a whole file in the S outcomes (rule 1 not shown). Established.
+3. failed in the call phase during recording (ValueRTS only): the map entry's `ok` is false. Established.
+4. subprocess: the test, or a helper in its own file that it calls, starts processes (ProcessPoolExecutor,
+   multiprocessing, subprocess, sys.executable), and the record holds no changed block. Established when the record
+   holds no block of the changed file at all; likely when it holds other blocks of it.
+5. data file: (a) the test (or a helper / fixture of its file) names a data file that the change deletes or renames, or
+   (b) the test reads the package's source files as text (os.walk / glob with open / read_text): established; (c)
+   ValueRTS: the record holds a changed non-Python file and no changed Python function: likely.
+6. fixture credited to another test: the test uses a module- or session-scoped fixture of the project (ValueRTS map
+   `fx`), other tests of the same file hold a changed block, and the test's record holds none. Established.
+7. import-time value: the record holds no block of any changed file, and the change in those files includes module- or
+   class-level lines. Established when every changed line of those files (other than blank / comment) is module- or
+   class-level; likely otherwise.
+8. not diagnosed: none of the above; the evidence found is listed.
+
+**Output.** research/v2/b1c_causes_20261225.py (committed before its output) -> results/b1c/CAUSES_B1C_20261225.md and
+.json: one row per case, then a count by cause per tool (cases and missed tests), each marked established or likely.
+Labelled "Exploratory, post hoc diagnosis (not part of the declared tests; H1/H2 unchanged)".
