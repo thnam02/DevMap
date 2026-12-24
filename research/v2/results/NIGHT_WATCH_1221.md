@@ -3006,3 +3006,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   1%; always selected), rc 1 (test failures), no INTERNALERROR; as-is check "not checkable" (SWE version carries its
   install date, as in the controls). B3 84 and pylint-4339 to do. The 4 ERROR lines are the 03:59Z ones. C: 12.05 GiB;
   pull 05:06Z, unpushed 0.
+
+## 2026-12-24T05:21Z: two of my faults fixed (B3 folder; cmp40 source-clone race)
+- PC: B3 sphinx cases errored at writing (05:17Z, the B3 path also wrote into a folder not yet made); my driver stopped
+  (pid), fix d0a3f7cb5, restarted 05:18Z; interrupted and errored cases are redone (error lines kept).
+- Cloud cmp40: datasette r2 (lane A, 05:13:29Z) wrote an error row ("reference is not a tree": empty clone) with job
+  exit 0: lanes A and B started the project's first round pairs 2 s apart and both cloned W/datasette/b1c-cmp40/src;
+  one got an empty clone. The lane counted exit 0 as done. Fixes: the round's source clones made ahead for all ten
+  projects (pvlib, pylint, seaborn, sphinx, xarray, pygments, sqlalchemy, sqlglot cloned; datasette, loguru existed),
+  serially; cloud/cmp40lane.sh 9e011138e: done = exit 0 and the newest round row ok; an error row gets its one retry
+  (running lanes A/B keep the old script; their later pairs no longer race). datasette r2 retried as a2 on lane C
+  (CPU 22) 05:21Z. The other cmp40 rows so far: ok (loguru 0, datasette 15, 0).
