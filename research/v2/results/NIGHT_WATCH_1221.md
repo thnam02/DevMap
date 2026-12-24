@@ -3332,3 +3332,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   room (unit pc1224-timing-e2e-run-*, ~30 s per item, ~5-6 h, to ~15:00Z). The paper-numbers helper ran its script
   ~09:23-09:25Z, inside the block's settling phase, then stopped it; held until the block ends (timing blocks quiet).
   Script written, not committed yet.
+
+## 2026-12-24T09:40Z: sympy tier-1 reruns behind NameRTS; scheduler fix adaeabe18
+- sympy ranks 0,1,4,5 (ValueRTS at 11, tier 1) had not started since 08:4xZ: 15 moved-project NameRTS runs (tier 3)
+  held every moved place, and the later-round loop refilled each ending one without the moved-place check.
+- Fix (harness, research/ only): cloud/b1ct_sched.py adaeabe18 - no moved project's later-round run starts while a
+  moved project's step-4 pair waits. Loaded first (copy imported on the cloud: sympy todo [0,1,4,5], moved_room None).
+- Scheduler restarted 09:38-09:39Z (pid 249066 -> 3615255; first send-keys missed the pane, ~1.5 min without a
+  scheduler; adopted 14 runs; nothing killed). Before the stop the old process had started sympy r0-a3 (09:38:03Z).
+- Paper numbers: held for the timing block (to ~15:00Z) pending the user's choice; script written, not committed.
