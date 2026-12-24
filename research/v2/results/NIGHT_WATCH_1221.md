@@ -2927,3 +2927,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Diagnosis helper started ~03:57Z, limit 06:55Z: sphinx-10021, loguru r43, B1 dask 2, B1b pylint-4339; plain
   pytest --testmon check; pygments-kind adjustment tried on copies only, nothing listed or re-recorded by it.
 - Item 7 (absent tests) was answered at 03:1xZ: results/TESTMON_ABSENT_TESTS.md 2afb26ff7.
+
+## 2026-12-24T04:04Z: datasette B1 re-recording: first 4 cases failed at writing, fixed, running at 4 workers
+- 03:59Z: the first 4 B1 datasette cases ended in an error after recording: the new selections folder
+  (testmon-cwdguard-20261224/) was never created (the controls never wrote one). Error lines kept in cases.jsonl; the
+  cases are redone. My driver stopped (pid), fix 6a5212175 (makes the folder), test with 1 worker: a8e13cc489b4 complete
+  (2,935 recorded vs plain 2,849, short 0%; selection S 2,597 -> 2, F 2,597 -> 35; as-is check equal). Driver back to 4
+  workers 04:04Z (an interrupted c435 try wrote nothing; no duplicate units).
