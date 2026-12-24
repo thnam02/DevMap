@@ -3435,3 +3435,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-24T16:44Z: check 16:44Z
 - Cloud: no failed unit; 12 running: xarray nrek 8, held-out NameRTS isolation 4. Load 47 (1 min) / 29 (5 min):
   a short peak, not 5 minutes above 40, nothing stopped. 98 GiB available, disk 47 GB. PC: C: 38 GB, git clean.
+
+## 2026-12-24T17:14Z: check 17:14Z
+- Cloud: no failed unit; 12 running: xarray nrek 8 (r38 reached), held-out NameRTS isolation 4. Load 17,
+  84 GiB available, disk 46 GB. PC: C: 38 GB, git clean.
