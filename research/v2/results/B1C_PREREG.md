@@ -639,3 +639,11 @@ is committed).** datasette ranks 5 and 6: if the earlier re-recording's complete
 evidence (the row's own counts, the run's log, the 24 Dec check outputs), the later one is scored, whose database
 exists and passes the check. The freeze file records which row is scored for each rank and on what evidence. The same
 fallback applies to any other duplicate pair: the earliest row whose completeness can be shown is scored.
+
+**Tonight's cost cuts withdrawn (user, 24 December 2026, ~19:30Z).** The user reported the credit at 56%, far above the
+15% hard stop, so the declared tier rule applies. The two cuts made at ~18:20Z are withdrawn: sqlalchemy's tier-3
+round (NameRTS single-process and EkstaP) on B1c runs, as the inclusion rule admitted it, and the "NameRTS not run
+(cost)" record for it is withdrawn; the last held-out NameRTS isolation chunk of urllib3 (c3, 13 pairs) runs, and its
+"isolation not run (cost)" record is withdrawn. Reason: the hard stop was not reached, and cutting a project after
+other tools' rows were seen is what the rule excludes. The three-stop rule for NameRTS isolation jobs still applies
+(three memory-guard stops: "isolation not run (cost)" with the measured peak).
