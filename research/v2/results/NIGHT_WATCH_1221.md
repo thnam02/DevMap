@@ -3538,3 +3538,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Commits: rows b415a56a7, blocks f4de0b62b, test 0c8508cc8; kept old TRACKF_E2E_FINAL.pre-tmds-20261224.md 70db9c9c6,
   .json 197f3a36f; TRACKF_E2E_FINAL.md f4b6869b0, trackf_e2e_final.json 452de2b5f, TRACKF_RECORDINGS.md 4d4979b44 (new
   file: no stored recording table existed; datasette testmon cell 92.5 s median, old 31.1 s beside).
+
+## 2026-12-24T20:44Z: check 20:44Z
+- Cloud: 9 running (sqlalchemy nrek 8, ranks up to r15 started; 8 ok + 5 race-error rows written; urllib3 isolation
+  c3). No failure. Load 9.7, 80 GiB available, disk 52 GB.
+- PC: datasette testmon timing block ended 20:38:44Z, kept (helper's report; commits 61528a891 ... 4d4979b44);
+  order-in-file b1 sympy resumed 20:39Z (39 of 50 rows); ablation follows (v262_jobs2). C: 38 GB.
