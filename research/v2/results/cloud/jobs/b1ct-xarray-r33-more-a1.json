@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-xarray-r33-more-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T13:28:03Z",
+ "end": "2026-12-24T13:30:18Z",
+ "hours": 0.04,
+ "peak_gib": 1.69,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud B1C_IMPACTED_CONFIGS=default,no-dep-files PROVISO_WORKERS=11 B1C_CPU=1 /home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_more.py pair xarray 33",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
