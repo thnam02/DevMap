@@ -3115,3 +3115,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud 06:14Z: tier 1: dask 58/58; dask overload check: 58 rows, r23/r60 kept with their second flag (already
   recorded), no new flag; sympy 47/52 checked clean; sympy 5 left. cmp40 lanes A (7 ENDs) / B (3), pygments running;
   no fault. Tier 2: 64. Load 44/47/45 (fillband), memory 86 GiB available, disk 94 GiB free.
+
+## 2026-12-24T06:36Z: pygments: random-input map differences only
+- pygments' 4 comparison pairs (0, 1, 2, 8; ranks 1, 2, 8 checked directly on the maps before the watcher reported
+  them): map differences only in tests/test_basic_api.py::test_random_input[*] (75, 63, 61, 33 parametrisations;
+  the test feeds random text to each lexer): random-input; no fixture difference. S/F selections identical on r0; the
+  others follow from the watcher. If all 4 have identical selections, pygments' 31-worker rows stand (rule item 4).
