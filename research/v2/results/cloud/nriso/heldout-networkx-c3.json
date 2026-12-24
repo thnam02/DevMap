@@ -1,0 +1,790 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/networkx/6855cd586982": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "6855cd586982cc2e4710b8eb87251ccf56674bf1",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 93.7,
+    "universe": 9495,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0701,
+     "test_s": 3.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 782.2,
+    "did_not_run": null,
+    "universe": 9495,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 30,
+     "files": 1,
+     "time_share": 0.0701,
+     "test_s": 3.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/tests/test_graph_hashing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 799.6,
+   "at": "2026-12-24T14:01:51Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/010548255cfe": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 108.8,
+    "universe": 9489,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.37,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 775.5,
+    "did_not_run": null,
+    "universe": 9489,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 19,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.37,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/flow/tests/test_mincost.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 792.4,
+   "at": "2026-12-24T14:15:03Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/a2c859eb56cb": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 97.4,
+    "universe": 9386,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 761.0,
+    "did_not_run": null,
+    "universe": 9386,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/centrality/tests/test_group.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 777.7,
+   "at": "2026-12-24T14:28:01Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/c1ebe046ec67": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 109.1,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 758.2,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/centrality/tests/test_group.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 773.8,
+   "at": "2026-12-24T14:40:55Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/f1baf0318551": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "f1baf0318551bb74aa084802085ee5fcb1e60277",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 137.0,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 868.8,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/centrality/tests/test_group.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 910.6,
+   "at": "2026-12-24T16:18:45Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/4106c33b2ad8": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "4106c33b2ad8582804241d4352d08f213b45c05d",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 130.0,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 744.3,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 763.9,
+   "at": "2026-12-24T16:31:29Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/9ec50e847776": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 114.4,
+    "universe": 9338,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 38,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 735.0,
+    "did_not_run": null,
+    "universe": 9338,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 38,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/generators/tests/test_small.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 751.6,
+   "at": "2026-12-24T16:44:01Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/675034adb14a": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "675034adb14a790336121e4e0f9d8097b880ec41",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 107.3,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2036,
+     "files": 2,
+     "time_share": 0.0708,
+     "test_s": 3.77,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 760.6,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 2036,
+     "files": 2,
+     "time_share": 0.0708,
+     "test_s": 3.77,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/isomorphism/tests/test_common.py",
+      "networkx/algorithms/isomorphism/tests/test_ismags.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 800.3,
+   "at": "2026-12-24T16:57:21Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/68206456ba00": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "68206456ba00ec15c9e557330f58e2d8052b21b6",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 111.0,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 770.8,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 800.0,
+   "at": "2026-12-24T17:10:41Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/8e0b38e1a113": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 109.3,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 776.1,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/centrality/tests/test_group.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 798.1,
+   "at": "2026-12-24T17:23:59Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/a7d049b4992a": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 112.0,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 771.1,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 792.6,
+   "at": "2026-12-24T17:37:12Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/853bb2c8caa3": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "853bb2c8caa3293378675f2c38683c3b34221314",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 98.7,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 768.7,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 795.3,
+   "at": "2026-12-24T17:50:27Z",
+   "machine": "cloud"
+  }
+ }
+}
