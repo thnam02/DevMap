@@ -2758,3 +2758,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   report; branch explore/callfail-always 2bb9d7ec1184; commits 7904e1053, c746e07d9, 375812eff); estimate 5-9 h from
   23:35Z. Provisional (not committed): B1 S complete 605 -> 608 (the 3 sphinx stub cases), F 608/608; time share mean
   34.50% -> 35.92%.
+
+## 2026-12-24T01:16Z: check; MORNING_REPORT_1224.md written
+- Cloud 01:14Z: tier 1 dask 49/58, sympy 32/52, sqlalchemy rerun r35 done (rc 0); tier 2 46 exit 0, urllib3 default
+  kept aside; no failure. Load 37/31/33. Memory 101 GiB available, disk 119 GiB free.
+- Overload check at 01:14Z (newest row per rank): dask 49 rows, only r23 flagged (its kept rerun, second flag);
+  sympy 32 rows, none flagged.
+- C: is 12.08 GiB free (12,366 MiB by df -BM): the "13 GiB" in my checks tonight was df -h rounding up. Above the
+  8 GiB pull line, under the 12.5 GiB line for the timed runs (part 1 still waits). Corrected in the morning report.
+- MORNING_REPORT_1224.md written (tier 1 per project, rerun record, paper checks, draft contradictions, items waiting
+  for the user, machine hours: B1c job-hours 132.92 at 18:54Z -> 197.65 at 01:08Z).
