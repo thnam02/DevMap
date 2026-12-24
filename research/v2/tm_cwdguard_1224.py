@@ -826,7 +826,8 @@ def run_unit(key, wi):
 
 def driver(workers, only):
     us = units(all_cases())
-    keys = [k for k in us if not only or k.split(":")[0] in only]
+    # --only takes a unit prefix: "b1", "swe" or "b1:datasette"
+    keys = [k for k in us if not only or k.split(":")[0] in only or ":".join(k.split(":")[:2]) in only]
     # long SWE units first, then B1 pairs (dask first)
     keys.sort(key=lambda k: (0 if k.startswith("swe:") else 1 if ":dask:" in k else 2, -len(us[k])))
     log(f"driver: {len(keys)} units, {sum(len(us[k]) for k in keys)} cases, {workers} workers")
