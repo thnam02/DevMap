@@ -3477,3 +3477,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed unit; 7 running: xarray nrek 4 (last ones, r80 the latest start), held-out isolation 3 (one
   chunk ended). No sqlalchemy nrek started. Load 8, 103 GiB available, disk 42 GB.
 - PC: datasette testmon timing block running (pc1224-timing-tmds); v262 replay waits at its gate; C: 38 GB.
+
+## 2026-12-24T19:14Z: check 19:14Z
+- Cloud: xarray's NameRTS round finished (56 of 56; last run r80 ended 19:13:54Z); sqlalchemy nrek 0 ("NameRTS not
+  run (cost)"), none started. B1c later rounds done except that. 3 held-out isolation chunks still running, no
+  failure. Load 2.5, 112 GiB available, disk 43 GB.
+- PC: datasette timing block running; v262 runners wait at their gate; C: 38 GB.
