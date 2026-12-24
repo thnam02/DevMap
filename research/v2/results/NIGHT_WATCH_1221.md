@@ -3666,3 +3666,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ~/cloud-queue/stopped/KEY at a unit's end, and the 19:18Z stop's marker was never consumed (its launcher had been
   stopped). The record is kept as written; the hand merge states c1's true end. c2's stale marker (19:17:36Z) moved
   to ~/cloud-queue/stopped-consumed-stale-nriso-heldout-urllib3-c2 (as for dask/xarray before) so its record is right.
+
+## 2026-12-24T23:25Z: held-out NameRTS isolation complete; pulled
+- urllib3 c2 exit 0 at 23:21Z (12 of 12); the launcher merged all four chunks: heldout-urllib3.json 50 pairs = 13 +
+  13 + 12 + 12, job record exit 0 (its start/end/hours cover only the 21:57-23:21Z launcher; cloud figures, report
+  only). c1's chunk record stays exit -2 from the stale 19:18Z marker; its pairs are complete (13 of 13).
+- All six held-out projects' isolation files (nriso/heldout-*, jobs/nriso-heldout-*, aside copies excluded) had never
+  been on the PC: 60 files pulled by rsync, sha256 equal to the cloud, one commit each, pushed.
