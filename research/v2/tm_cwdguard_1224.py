@@ -489,7 +489,7 @@ def b1_case(wi, proj, cid, row, stored, d, db_old, ctl=False):
             o = {"as_is_check": chk, "ref_reproduced": ref_ok, "ref_sizes": sizes, "new": e, "old": old}
             if extra:
                 raw, vr = extra
-                o["selections"] = b1.save_selections(seldir, sc, raw) if not ctl else None
+                o["selections"] = save_sel(seldir, sc, raw) if not ctl else None
                 o["visible_rule"] = vr
                 raws[sc] = raw["testmon"]
             raws[sc + "_asis"] = asis.get("got")
@@ -647,7 +647,7 @@ def b1b_case(wi, py, cid, row, stored, d, db_old, x, ctl=False):
              "selection_args": m}
         if extra:
             raw, vr = extra
-            o["selections"] = None if ctl else b1.save_selections(os.path.join(d, f"testmon-{TAG}"), "R", raw)
+            o["selections"] = None if ctl else save_sel(os.path.join(d, f"testmon-{TAG}"), "R", raw)
             o["visible_rule"] = vr
             raws["R"] = raw["testmon"]
         raws["R_asis"] = asis.get("got")
@@ -766,6 +766,12 @@ def write_case(bench, proj, out, newrow):
               "short%": (out.get("database_check") or {}).get("short_pct"), "rc": (out.get("recording") or {}).get("exit"),
               **{k: [(v.get("old") or {}).get("selected"), (v.get("new") or {}).get("selected"),
                      (v.get("as_is_check") or {}).get("result")] for k, v in sc.items()}})
+
+
+def save_sel(d, which, raw):
+    """b1.save_selections into the new testmon-cwdguard folder, made first (the controls never wrote one)."""
+    os.makedirs(d, exist_ok=True)
+    return b1.save_selections(d, which, raw)
 
 
 def run_unit(key, wi):
