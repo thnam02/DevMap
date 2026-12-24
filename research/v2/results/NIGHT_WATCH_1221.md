@@ -3326,3 +3326,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 
 ## 2026-12-24T09:16Z: C: freed by the user
 - The user uninstalled VALORANT: C: 37.4 GB free (09:25Z). Paper-numbers helper resumed (stops if C: < 15 GB).
+
+## 2026-12-24T09:34Z: timing block running; paper numbers held
+- The papercheck1224_e2e waiter (tmux pc1224e2ewait) started its full 608-item timed run at 09:21Z, once C: had
+  room (unit pc1224-timing-e2e-run-*, ~30 s per item, ~5-6 h, to ~15:00Z). The paper-numbers helper ran its script
+  ~09:23-09:25Z, inside the block's settling phase, then stopped it; held until the block ends (timing blocks quiet).
+  Script written, not committed yet.
