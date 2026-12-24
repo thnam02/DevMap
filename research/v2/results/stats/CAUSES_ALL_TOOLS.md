@@ -1,10 +1,12 @@
 # One cause for every incomplete case, every tool, every benchmark
 
-**Regenerated again 2026-12-23T19:19:14Z by `research/v2/causes_regen_1224.py` (user, 24 Dec) with stats_causes.py 547d15b66**: on B3 a tool that selected nothing now misses every failing test (11 NameRTS cases with a session-level collection failure were read as complete); the cause class "failing test is not a Python test file, which the tool does not treat as a test" (NameRTS and EkstaP, PLAN.md 15) and the B3 session-level rule (PLAN.md 15a) are new. The version before this one: `CAUSES_ALL_TOOLS_20261224a.md`.
+**Scoring rule: the visible rule is the main scoring (`missed_visible`); the original rule (`missed`) is beside it where a table gives both.**
 
-**Regenerated 2026-12-23T19:19:14Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); testmon, EkstaP and ValueRTS unchanged. Causes of NameRTS's isolated misses come from the stored diagnoses where the same test was diagnosed, else "not diagnosed". The 19 Dec version: `CAUSES_ALL_TOOLS_20261219.md`.
+**Regenerated 2026-12-24T21:22:34Z by `research/v2/causes_regen_1225.py write` (user, 25 Dec) with testmon's 24 Dec re-recordings** substituted in 222 cases (B1 datasette, B1b sphinx and pylint-4339, B3 sphinx; regen_tmcg_20261224.transplant); ValueRTS, EkstaP, NameRTS final rows and the cause rules (stats_causes.py) unchanged. The version before this one: `CAUSES_ALL_TOOLS.pre-tmcg-20261225.md`.
 
-Written 2026-12-23T19:19:13Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.namerts_final.json` (run 2026-12-23T19:19:09Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS final rows). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
+**Regenerated 2026-12-24T21:22:34Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); testmon, EkstaP and ValueRTS unchanged. Causes of NameRTS's isolated misses come from the stored diagnoses where the same test was diagnosed, else "not diagnosed". The 19 Dec version: `CAUSES_ALL_TOOLS_20261219.md`.
+
+Written 2026-12-24T21:22:33Z by `research/v2/stats_causes.py write` from `results/stats/explore_part8_causes.namerts_final.json` (run 2026-12-24T21:22:30Z). PLAN.md section 8 and 8a, Part 2: **exploratory, decided after the main results were seen**; stored data only. Incomplete case: a tool's pair-scenario with an unselected confirmed failing test under the visible rule (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E); testmon, NameRTS and EkstaP are the v2.5.1 rows (NameRTS final rows). One cause per case: the cause holding most of its missed tests (ties: the earlier cause in the list); mixed cases list every count.
 
 **As far as the stored diagnoses go** (written before Part 1's fair variant; nothing new was diagnosed).
 
@@ -27,8 +29,8 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 | testmon | removed or renamed name | 2 | 0 | 0 | 0 | 2 |
 | testmon | file that fails to import or collect | 0 | 0 | 0 | 1 | 1 |
 | testmon | tool-specific (testmon: no record holds the changed block) | 0 | 0 | 0 | 5 | 5 |
-| testmon | not diagnosed | 10 | 0 | 3 | 8 | 21 |
-| testmon | **all incomplete** | 17 | 0 | 3 | 58 | 78 |
+| testmon | not diagnosed | 11 | 0 | 3 | 12 | 26 |
+| testmon | **all incomplete** | 18 | 0 | 3 | 62 | 83 |
 | NameRTS | failing test is not a Python test file, which the tool does not treat as a test | 9 | 0 | 0 | 0 | 9 |
 | NameRTS | removed or renamed name | 3 | 0 | 0 | 0 | 3 |
 | NameRTS | file that fails to import or collect | 4 | 0 | 0 | 11 | 15 |
@@ -44,14 +46,14 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 | Tool | Not diagnosed | Of incomplete cases | Mixed cases |
 |---|---|---|---|
 | ValueRTS v2.6.0 | 3 | 27 | 5 |
-| testmon | 21 | 78 | 19 |
+| testmon | 26 | 83 | 19 |
 | NameRTS | 69 | 97 | 0 |
 | EkstaP | 10 | 19 | 0 |
 
-### The 8 undiagnosed testmon cases on B3
+### The 12 undiagnosed testmon cases on B3
 
 A diagnosis as FIX_ESTIMATE 1c and testmon_why.py made one, per case: the case's testmondata at the base (re-recorded if not kept), the changed blocks' fingerprints at the patched state (testmon's own `process_code`), each missed test's records against those blocks, and a rerun of the missed tests' files at the patched state for the failure message and the collection check. Not run.
-Time, from the rows' own recorded times (testmon's recording plus the case's patched-state run, an upper bound per case): 0.8 h on the main slice, side slice slower. Cases:
+Time, from the rows' own recorded times (testmon's recording plus the case's patched-state run, an upper bound per case): 0.9 h on the main slice, side slice slower. Cases:
 
 - pydata__xarray `pydata__xarray-6857::test/20240728_sweagent_gpt4o`: 1 missed (visible), universe 11695, testmon recording 500.1 s, run 70.7 s
 - pylint-dev__pylint `pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o`: 4 missed (visible), universe 1240, testmon recording 247.8 s, run 26.9 s
@@ -59,8 +61,12 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - pytest-dev__pytest `pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128`: 1 missed (visible), universe 3412, testmon recording 310.8 s, run 142.0 s
 - mwaskom__seaborn `mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o`: 15 missed (visible), universe 2097, testmon recording 281.7 s, run 9.3 s
 - mwaskom__seaborn `mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct`: 12 missed (visible), universe 1876, testmon recording 326.5 s, run 9.8 s
+- sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20241120_artemis_agent`: 13 missed (visible), universe 1803, testmon recording 127.2 s, run 20.0 s
+- sphinx-doc__sphinx `sphinx-doc__sphinx-11445::verified/20250807_mini-v1.7.0_gpt-oss-120b`: 9 missed (visible), universe 1851, testmon recording 0.0 s, run 12.7 s
 - pylint-dev__pylint `pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev`: 2 missed (visible), universe 1213, testmon recording 273.4 s, run 14.1 s
-- sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet`: 3 missed (visible), universe 1747, testmon recording 111.9 s, run 49.2 s
+- sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet`: 6 missed (visible), universe 1747, testmon recording 111.9 s, run 49.2 s
+- sphinx-doc__sphinx `sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet`: 9 missed (visible), universe 2008, testmon recording 165.1 s, run 18.7 s
+- sphinx-doc__sphinx `sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o`: 9 missed (visible), universe 1884, testmon recording 142.7 s, run 13.2 s
 
 ## Per cause: how many of its pair-scenarios ValueRTS v2.6.0 completes
 
@@ -74,7 +80,7 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 | removed or renamed name | 3 | 3 of 3 | 3 of 3 |
 | file that fails to import or collect | 16 | 16 of 16 | 16 of 16 |
 | tool-specific | 8 | 6 of 8 | 6 of 8 |
-| not diagnosed | 82 | 72 of 82 | 76 of 82 |
+| not diagnosed | 83 | 73 of 83 | 77 of 83 |
 
 ## Every case
 
@@ -110,6 +116,7 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 
 ### testmon
 
+- B1 datasette `9bce2eec7c2b68dec545dcdd1810a5dcebf98d30` S: 1 missed visible (1 original) -> **not diagnosed**
 - B1 pvlib `ae7de9738e9714c5a87faece94f5f202486499ce` S: 1 missed visible (1 original) -> **removed or renamed name**; source: MISS_CAUSES message names first_solar_spectral_correction, which the pair removes or renames
 - B1 pvlib `c18c79670528172194608ca60f84e517350fb94e` S: 1 missed visible (1 original) -> **removed or renamed name**; source: MISS_CAUSES message names sapm_spectral_loss, which the pair removes or renames
 - B1 pygments `4a8a7b2c28b4567fa124f7efb5272ab9403f9938` S: 1 missed visible (1 original) -> **import-time value**; source: MISS_CAUSES: ValueRTS's view lists import-time values and no changed function
@@ -141,9 +148,13 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10435::verified/20250` A: 27 missed visible (27 original) -> **state shared across test files**; source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10449::verified/20241` A: 2 missed visible (2 original) -> **state shared within a test file**; source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240723_` A: 2 missed visible (2 original) -> **state shared within a test file**; source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240725_` A: 3 missed visible (17 original) -> **not diagnosed**
-- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20250` A: 248 missed visible (248 original) -> **state shared across test files** (mixed: state shared across test files 192, not diagnosed 56); source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10451::lite/20240725_` A: 6 missed visible (19 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20241` A: 13 missed visible (13 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20250` A: 249 missed visible (249 original) -> **state shared across test files** (mixed: state shared across test files 192, not diagnosed 57); source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10673::verified/20251` A: 21 missed visible (21 original) -> **state shared across test files**; source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11445::verified/20250` A: 9 missed visible (9 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11510::verified/20241` A: 9 missed visible (9 original) -> **not diagnosed**
+- B3 sphinx-doc__sphinx `sphinx-doc__sphinx-11544::test/20240728_` A: 9 missed visible (10 original) -> **not diagnosed**
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202505` A: 198 missed visible (198 original) -> **state shared across test files** (mixed: state shared across test files 178, not diagnosed 20); source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9591::verified/202507` A: 1 missed visible (1 original) -> **state shared within a test file**; source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-9698::verified/202409` A: 198 missed visible (198 original) -> **state shared across test files** (mixed: state shared across test files 178, not diagnosed 20); source: miss_diagnosis_b3.json (shared build; holders' files against the missed tests')
@@ -311,3 +322,14 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 - B3 sympy__sympy `sympy__sympy-21436::test/20241121_autoco` A: 1 missed visible (1 original) -> **not diagnosed**
 - B3 sympy__sympy `sympy__sympy-24152::lite/20250515_codart` A: 1 missed visible (1 original) -> **not diagnosed**
 
+
+
+## testmon's new incomplete cases: the 24 Dec read-only diagnosis beside
+
+stats_causes classes cases it cannot match to a stored diagnosis "not diagnosed". For testmon's cases that are incomplete only with the re-recorded rows, the read-only check of the new databases (NIGHT_WATCH_1221.md 2026-12-24T08:01Z) found:
+
+- B1 9bce2eec: import-time value: tests/test_telemetry_registry.py::test_registry_matches_the_expected_names reads module-level values built at import (testmon's import-time blind spot)
+- B3 sphinx-doc__sphinx-10673: test_versioning.py: the module fixture's coverage is credited to the file's first test (test_get_ratio, selected); test_setup_command.py runs setup.py in a subprocess
+- B3 sphinx-doc__sphinx-11445: shared fixture credited to the first test (test_versioning.py module fixture)
+- B3 sphinx-doc__sphinx-11510: shared fixture credited to the first test (test_versioning.py module fixture)
+- B3 sphinx-doc__sphinx-11544: shared fixture credited to the first test (test_versioning.py module fixture)
