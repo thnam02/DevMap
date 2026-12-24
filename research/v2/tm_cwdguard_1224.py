@@ -739,7 +739,7 @@ def b3_instance(wi, py, inst, cs, meta, lines_done):
                     A["visible_rule"] = vr
                     dc = os.path.join(d, f"testmon-{TAG}",
                                       re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{c['split']}-{c['submission']}"))
-                    sel_ref = b1.save_selections(dc, "A", raw)
+                    sel_ref = save_sel(dc, "A", raw)
                 if row.get("collect_failure") == "session":
                     b3.session_visible(A)
                 summ = b3.summary(A, row["universe_s"], row["universe"]).get("testmon")
