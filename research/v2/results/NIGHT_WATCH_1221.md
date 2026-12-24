@@ -3317,3 +3317,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 40-pair comparison complete (lanes A, B, D: 0 FAULT; one error row datasette r2 05:13Z = the clone race, redone ok).
   Not-scored markers on all 12 comparison row files (xarray cmp40, sqlalchemy cmp40b added 09:10Z).
 - PC: loops up (31 tmux sessions), git clean against origin.
+
+## 2026-12-24T09:15Z: comparison verdict table sent; VALORANT: the user confirms it
+- Verdicts (rule item 4): stand: datasette, loguru, pvlib, pygments, seaborn, sphinx, sqlglot, xarray; rerun at 11:
+  pylint (19/20 vs 0/0; running); sqlalchemy: no verdict (no standing 31-worker row; descriptive). sympy's 4 rows
+  rerun at the user's request; dask none.
+- VALORANT: the user confirms the uninstall in the Riot Client; nothing more done by this session on Windows.
