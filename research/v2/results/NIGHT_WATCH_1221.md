@@ -3017,3 +3017,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   serially; cloud/cmp40lane.sh 9e011138e: done = exit 0 and the newest round row ok; an error row gets its one retry
   (running lanes A/B keep the old script; their later pairs no longer race). datasette r2 retried as a2 on lane C
   (CPU 22) 05:21Z. The other cmp40 rows so far: ok (loguru 0, datasette 15, 0).
+
+## 2026-12-24T05:23Z: cmp40 STOPPED for the user: an "other" map difference (datasette)
+- Verdicts so far (S and F selections identical on every pair): loguru 0, 2, 4: funcs of 2 tests
+  (test_pickling_file_handler_rotation[10:00], [rotation3]) + the setup/teardown record of test_filesink_rotation.py:
+  time-based. datasette 0: funcs differ on 233 tests, datasette 15 on 205: OTHER: once-per-process functions
+  (database.py:138, :993, app.py:719, :742, :1537, sql_functions.py:5, utils:416) attributed to the first test that
+  triggers them in each worker process, which changes with the worker count (31 vs 11): not time-based, not
+  random-input.
+- Per the rule (user, 24 Dec ~05:10Z) the comparison is stopped for the user: lane scripts A, B, C (mine) killed
+  between pairs 05:3xZ; the 3 running pairs (datasette r2 a2, loguru r1, pvlib r1) finish and keep their rows; lane CPU
+  reservations removed when they end. 33 pairs not started. No tool comparison computed.
