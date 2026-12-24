@@ -3483,3 +3483,21 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   run (cost)"), none started. B1c later rounds done except that. 3 held-out isolation chunks still running, no
   failure. Load 2.5, 112 GiB available, disk 43 GB.
 - PC: datasette timing block running; v262 runners wait at their gate; C: 38 GB.
+
+## 2026-12-24T19:30Z: user's correction of ~19:30Z: cost cuts withdrawn (credit 56%)
+- B1C_PREREG.md 92257076a: dated note; the hard stop (15%) was not reached and cutting a project after other tools'
+  rows were seen is what the rule excludes. The ~18:20Z records "NameRTS not run (cost)" (sqlalchemy) and "isolation
+  not run (cost)" (urllib3 c3) above are withdrawn.
+- sqlalchemy's tier-3 round (NameRTS + EkstaP) runs: skip list emptied 19:17Z; 8 runs started 19:17:2xZ. Ranks 1-5's
+  first attempts failed in 6 s ("git checkout ... reference is not a tree"; their logs: "cloned an empty
+  repository"): the round's source clone (b1c-nrek/src) was still being made by the first run (finished 19:17:53Z).
+  Transient; the scheduler's retry (a2, 19:18:00Z) found the clone complete; all 8 have NameRTS trees and run. The 5
+  error rows stay in tools-nrek.jsonl (skipped by the scoring's row rule). Skip list was set again 19:4xZ while this
+  was checked, emptied again after.
+- urllib3 c3: started 19:2xZ (tmux nriso-heldout-urllib3-c3, NRISO_ONLY=3; offline namespace). networkx c2,
+  packaging c3, urllib3 c1, c2 ended; urllib3's four chunks are merged by hand when c3 ends.
+- Cloud disk 36 GB (watch, 19:2xZ): removed 3,360 /tmp tmp* entries older than 24 h and not open (1.8 GB); gzip of
+  the NameRTS logs of the 8 finished nrek rounds (b1c-nrek/nr-logs, ~25 GB, files idle 60 min, not open; tmux gzlogs);
+  every file listed in ~/cloud-logs/disk-1224.log. Nothing else removed.
+- b1c_other_tools_20261225.py tested on a copy (output /tmp; rc 0; its ValueRTS/testmon/traditional figures equal
+  SCORE_20261224.md's); not committed yet; the table is written once, after sqlalchemy's round.
