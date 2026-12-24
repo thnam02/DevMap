@@ -3057,3 +3057,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   mem.record_processes = 4 (RESTART_PLAN: 1 worker, 4 recording processes, CPUs 0-5), not 11. The B1c rule "B1's
   value: 11" (PROVISO_WORKERS=11) therefore does not match B1 for these two projects; B1c's sqlalchemy and xarray
   reruns used 11. For the user; nothing changed.
+
+## 2026-12-24T05:41Z: user's decision ~05:45Z: 11 processes kept; comparison resumed with an 11-against-11 control
+- B1C_PREREG.md 3fdd47698 (dated; no tool comparison seen; the comparison pairs concern ValueRTS's own maps and
+  selections only): sqlalchemy/xarray stay at 11 recording processes; facts table of recording processes and CPU sets
+  for all benchmarks; 11-against-11 control for every pair with a selection or "other" map difference; per-project
+  rule (31-worker rows stand if 11v31 selection differences <= 11v11 ones, else that project's remaining 31-worker
+  ValueRTS rows rerun at 11); scoring waits.
+- cmp40_compare.py b75795fec (--a-round/--b-round), cmp40lane.sh ce1226912 (CMP40_ROUND); tested on both settings
+  (11v31 as before; 11v11 all "not run yet"). Round cmp40b source clones made ahead for all ten projects.
+- 05:40Z: lanes A (CPU 28, 16 pairs) and B (CPU 29, 15 pairs): the 31 remaining pairs (round cmp40); lane D (CPU 22,
+  round cmp40b): datasette 0, 1, 2, 15. All wait for a tier-3 unit (pylint r39 nrek) pinned to those CPUs.
+- Watcher (cloud /tmp/c40mon2.sh) reports both comparisons per pair. Facts-table helper started (read only;
+  results/RECORDING_PROCESSES.md).
