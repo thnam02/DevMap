@@ -1,0 +1,234 @@
+{
+ "loguru": {
+  "scenarios": 100,
+  "full_suite_scenarios": 18,
+  "column_mean_median": [
+   8.436,
+   11.546
+  ],
+  "item4_23dec": [
+   8.436,
+   11.546
+  ],
+  "kinds": {
+   "own: subprocess (likely: the test file starts processes)": {
+    "distinct_tests": 107,
+    "share_mean_median": [
+     8.436,
+     11.546
+    ],
+    "top3_groups": [
+     [
+      "tests/test_exceptions_formatting.py::test_exception_others",
+      2.398
+     ],
+     [
+      "tests/test_exceptions_formatting.py::test_backtrace",
+      2.249
+     ],
+     [
+      "tests/test_exceptions_formatting.py::test_diagnose",
+      1.541
+     ]
+    ],
+    "groups": 5
+   }
+  },
+  "fixture_keys": [],
+  "in_every_selection": {
+   "n": 0,
+   "tests": []
+  },
+  "column_top3_groups": [
+   [
+    "tests/test_exceptions_formatting.py::test_exception_others",
+    2.398
+   ],
+   [
+    "tests/test_exceptions_formatting.py::test_backtrace",
+    2.249
+   ],
+   [
+    "tests/test_exceptions_formatting.py::test_diagnose",
+    1.541
+   ]
+  ]
+ },
+ "pylint": {
+  "scenarios": 100,
+  "full_suite_scenarios": 10,
+  "column_mean_median": [
+   6.722,
+   7.885
+  ],
+  "item4_23dec": [
+   6.722,
+   7.885
+  ],
+  "kinds": {
+   "nomap-param": {
+    "distinct_tests": 27,
+    "share_mean_median": [
+     0.101,
+     0.0
+    ],
+    "top3_groups": [
+     [
+      "tests/testutils/test_lint_module_output_update.py::test_update_of_functional_output",
+      0.092
+     ],
+     [
+      "tests/test_self.py::TestRunTC::test_stdin",
+      0.009
+     ]
+    ],
+    "groups": 2
+   },
+   "own: subprocess (likely: the test file starts processes)": {
+    "distinct_tests": 18,
+    "share_mean_median": [
+     6.722,
+     7.885
+    ],
+    "top3_groups": [
+     [
+      "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options",
+      2.607
+     ],
+     [
+      "tests/test_self.py::TestCallbackOptions::test_help_msg",
+      1.457
+     ],
+     [
+      "tests/test_self.py::TestCallbackOptions::test_generate_toml_config",
+      0.777
+     ]
+    ],
+    "groups": 8
+   }
+  },
+  "fixture_keys": [],
+  "in_every_selection": {
+   "n": 0,
+   "tests": []
+  },
+  "column_top3_groups": [
+   [
+    "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options",
+    2.607
+   ],
+   [
+    "tests/test_self.py::TestCallbackOptions::test_help_msg",
+    1.457
+   ],
+   [
+    "tests/test_self.py::TestCallbackOptions::test_generate_toml_config",
+    0.777
+   ]
+  ]
+ },
+ "datasette": {
+  "scenarios": 104,
+  "full_suite_scenarios": 10,
+  "column_mean_median": [
+   6.882,
+   7.605
+  ],
+  "item4_23dec": [
+   6.882,
+   7.605
+  ],
+  "kinds": {
+   "fixture": {
+    "distinct_tests": 2,
+    "share_mean_median": [
+     0.026,
+     0.026
+    ],
+    "top3_groups": [
+     [
+      "tests/test_cli_serve_server.py::test_serve_unix_domain_socket",
+      0.014
+     ],
+     [
+      "tests/test_cli_serve_server.py::test_serve_localhost_http",
+      0.011
+     ]
+    ],
+    "groups": 2
+   },
+   "own: subprocess (likely: a conftest.py fixture above the test file starts processes)": {
+    "distinct_tests": 3,
+    "share_mean_median": [
+     0.648,
+     0.0
+    ],
+    "top3_groups": [
+     [
+      "tests/test_cli_serve_server.py::test_startup_hook_background_task_runs_on_serving_loop",
+      0.324
+     ],
+     [
+      "tests/test_cli_serve_server.py::test_startup_error_fails_fast_before_port_binds",
+      0.291
+     ],
+     [
+      "tests/test_telemetry_testing_kit.py::test_kit_module_itself_never_imports_the_sdk",
+      0.033
+     ]
+    ],
+    "groups": 3
+   },
+   "own: subprocess (likely: the test file starts processes)": {
+    "distinct_tests": 10,
+    "share_mean_median": [
+     6.208,
+     7.381
+    ],
+    "top3_groups": [
+     [
+      "tests/test_pytest_autoclose_plugin.py::test_opt_out_via_ini",
+      1.467
+     ],
+     [
+      "tests/test_pytest_autoclose_plugin.py::test_fixture_scoped_instance_is_not_closed",
+      1.456
+     ],
+     [
+      "tests/test_cli_serve_server.py::test_sigint_runs_shutdown_hooks",
+      0.808
+     ]
+    ],
+    "groups": 10
+   }
+  },
+  "fixture_keys": [
+   [
+    "tests::ds_unix_domain_socket_server@[0]",
+    93
+   ],
+   [
+    "tests::ds_localhost_http_server@[0]",
+    62
+   ]
+  ],
+  "in_every_selection": {
+   "n": 0,
+   "tests": []
+  },
+  "column_top3_groups": [
+   [
+    "tests/test_pytest_autoclose_plugin.py::test_opt_out_via_ini",
+    1.467
+   ],
+   [
+    "tests/test_pytest_autoclose_plugin.py::test_fixture_scoped_instance_is_not_closed",
+    1.456
+   ],
+   [
+    "tests/test_cli_serve_server.py::test_startup_hook_background_task_runs_on_serving_loop",
+    1.051
+   ]
+  ]
+ }
+}
