@@ -15,7 +15,7 @@ import sys
 V = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 KEPT = os.path.join(W, "kept", "cmp40-31w-20261223")
-NEW = os.path.join(W, "b1c-cmp40", "b1")
+# the round writes under the project's work folder: PL.WORK/b1c-cmp40/b1/ID12 with PL.WORK = W/PROJECT (b1c_tools.py)
 PAIRS = os.path.join(V, "results", "b1c", "loadcheck", "kinds-20261223", "cmp40.json")
 MAP_KEYS = ("funcs", "classes", "always", "fx")      # what is recorded per test; "time" and "ok" are measurements
 
@@ -42,7 +42,7 @@ def newest_row(project, rank):
 def compare_pair(project, x):
     rank, cid = x["rank"], x["id"]
     out = {"project": project, "rank": rank, "id": cid, "breaking": x.get("breaking")}
-    kd, nd = os.path.join(KEPT, f"{project}-r{rank}-{cid[:12]}"), os.path.join(NEW, cid[:12])
+    kd, nd = os.path.join(KEPT, f"{project}-r{rank}-{cid[:12]}"), os.path.join(W, project, "b1c-cmp40", "b1", cid[:12])
     row = newest_row(project, rank)
     out["row"] = None if row is None else {k: row.get(k) for k in ("start", "status", "error", "workers", "record_again")}
     if row is None or row.get("status") == "error" or not os.path.exists(os.path.join(nd, "covmap.json")):
