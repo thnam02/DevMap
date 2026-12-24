@@ -1,0 +1,3396 @@
+{
+ "pairs": {
+  "HO/boto3/8367ea93808b": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 740.7,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "as_is_check": {
+    "init_s": 988.6,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "isolated": {
+    "init_s": 1044.1,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 2043.7,
+   "at": "2026-12-24T05:38:35Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/a0eb97d2bd10": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "a0eb97d2bd10fa51b7ec212609acb1c6160f6998",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 593.9,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 922.1,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 927.6,
+   "at": "2026-12-24T06:55:55Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/22ba32b4b053": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 583.7,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1015.7,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1022.2,
+   "at": "2026-12-24T07:12:57Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/3755d3acd73d": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "3755d3acd73da0fc52c079965e271724e0f68044",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 573.2,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1031.2,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1035.8,
+   "at": "2026-12-24T07:30:13Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/024beed3da4a": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "024beed3da4a8d86dd8d5b89eb18d7924da748ae",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 637.1,
+    "universe": 1538,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 923.3,
+    "did_not_run": null,
+    "universe": 1538,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 929.9,
+   "at": "2026-12-24T09:20:12Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/6b03fe3f848c": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 584.3,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 964.2,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 969.7,
+   "at": "2026-12-24T09:36:21Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/117bf30473f7": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "117bf30473f73a2398e54a01a466292e81ea6262",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 547.0,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 888.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 892.9,
+   "at": "2026-12-24T10:29:12Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/fd4bd17d9501": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "fd4bd17d950135fdfe27e249d5f44481263ab248",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 453.5,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 912.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 916.9,
+   "at": "2026-12-24T10:44:29Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/f5581ba376ab": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 529.2,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 874.7,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 879.8,
+   "at": "2026-12-24T10:59:09Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/97c94267beac": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "97c94267beacd31360bdcde884cd294215bb3341",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 550.0,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 976.9,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 980.9,
+   "at": "2026-12-24T11:15:30Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/f2605d9b8bcc": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 582.7,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 864.3,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 869.5,
+   "at": "2026-12-24T11:29:59Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/9506482f327a": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "9506482f327a433726a9498a3946c09e209ebfae",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 518.8,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 889.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 893.7,
+   "at": "2026-12-24T11:44:53Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/bc6248938c18": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "bc6248938c188c427b902be1362e85e0bce2be32",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 541.5,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 928.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 933.3,
+   "at": "2026-12-24T12:00:26Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/1ed03968e753": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "1ed03968e75360fefc605171905b86b0e64f7549",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 743.8,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1243.3,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1252.2,
+   "at": "2026-12-23T11:41:38Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/b0ef46593f83": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 593.7,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1132.6,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1138.1,
+   "at": "2026-12-23T18:24:52Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/79109820731d": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "79109820731d82542af19c600f7f2cbfa9876b17",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 590.5,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 913.2,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 918.6,
+   "at": "2026-12-24T04:57:24Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/f87bd415809e": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "f87bd415809edb1f1c010241e94a974010dae153",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 569.6,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1048.9,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1054.5,
+   "at": "2026-12-24T05:14:59Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/cad6fc247902": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "cad6fc24790294a409d84a0dc69be2209894f674",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 643.0,
+    "universe": 1534,
+    "S": {
+     "selected": 952,
+     "files": 8,
+     "time_share": 0.9492,
+     "test_s": 582.44,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 956,
+     "files": 9,
+     "time_share": 0.9492,
+     "test_s": 582.44,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 977.6,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 952,
+     "files": 8,
+     "time_share": 0.9492,
+     "test_s": 582.44,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/docs/test_dynamodb.py",
+      "tests/functional/docs/test_smoke.py",
+      "tests/functional/dynamodb/test_stubber_conditions.py",
+      "tests/functional/dynamodb/test_table.py",
+      "tests/functional/test_dynamodb.py",
+      "tests/functional/test_smoke.py",
+      "tests/integration/test_dynamodb.py",
+      "tests/unit/dynamodb/test_transform.py"
+     ]
+    },
+    "F": {
+     "selected": 956,
+     "files": 9,
+     "time_share": 0.9492,
+     "test_s": 582.44,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/docs/test_dynamodb.py",
+      "tests/functional/docs/test_smoke.py",
+      "tests/functional/dynamodb/test_stubber_conditions.py",
+      "tests/functional/dynamodb/test_table.py",
+      "tests/functional/test_dynamodb.py",
+      "tests/functional/test_smoke.py",
+      "tests/integration/test_dynamodb.py",
+      "tests/unit/docs/test_utils.py",
+      "tests/unit/dynamodb/test_transform.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 982.9,
+   "at": "2026-12-24T05:31:22Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/8497462b46b6": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "8497462b46b68dce45949279ca7cd10f884d1a9e",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 587.4,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 972.7,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 978.9,
+   "at": "2026-12-24T07:05:49Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/3fa3f507d591": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 543.2,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1065.5,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1073.4,
+   "at": "2026-12-24T07:23:42Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/ca7458bacab4": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 537.8,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1130.0,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1138.3,
+   "at": "2026-12-24T07:42:40Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/3557491c6c13": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "3557491c6c13cc69596d5391f77b7febef579065",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 549.7,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 899.5,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 904.0,
+   "at": "2026-12-24T08:59:43Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/65340debb639": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "65340debb6393c434f864f86245c46aad08ab3fe",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 580.1,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 884.5,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 888.7,
+   "at": "2026-12-24T09:14:31Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/378d6705ec7c": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 492.4,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 906.9,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 911.4,
+   "at": "2026-12-24T09:29:43Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/399bd00bf646": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "399bd00bf646ab04c63c00a20847975cb8920d30",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 556.9,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 910.5,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 915.2,
+   "at": "2026-12-24T12:17:38Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/238d6ecf8284": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 536.3,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 914.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 918.4,
+   "at": "2026-12-24T12:32:57Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/c810942ef93d": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "c810942ef93dc922a52a890edfed35cf40151982",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 622.0,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 851.3,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 856.8,
+   "at": "2026-12-24T12:55:55Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/7c4ea12f1336": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 575.0,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 825.8,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 831.1,
+   "at": "2026-12-24T13:09:46Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/b227dd16318b": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "b227dd16318b4a8eb6a10370f4fd642bd6aa8a9d",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 597.1,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 840.2,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 845.0,
+   "at": "2026-12-24T13:23:51Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/5f71de5799f7": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "5f71de5799f75541ad26071ee0f21450636782df",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 600.8,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 866.5,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 870.7,
+   "at": "2026-12-24T13:38:22Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/ed37b7307d34": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 608.9,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 817.2,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 821.4,
+   "at": "2026-12-24T13:52:03Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/f0464ef1e875": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 539.8,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 835.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 840.1,
+   "at": "2026-12-24T14:06:03Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/c0c0756bdd51": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "c0c0756bdd5154d1261479348fa06831189f1858",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 534.0,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 800.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 804.4,
+   "at": "2026-12-24T14:19:28Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/899bd858c111": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "899bd858c1116f2bacdf614b3af4ed0f7f5a0dee",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 557.3,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 841.6,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 846.3,
+   "at": "2026-12-24T14:33:34Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/9b19947c3cfc": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 538.8,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 786.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 790.4,
+   "at": "2026-12-24T14:46:45Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/fac0859a5381": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "fac0859a5381737c27dd088886e99286031db120",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 486.3,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 769.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 774.1,
+   "at": "2026-12-24T14:59:39Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/76d6266fbb63": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 483.9,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 779.4,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 783.2,
+   "at": "2026-12-24T15:12:42Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/79f46cc4d591": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 540.1,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 768.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 772.9,
+   "at": "2026-12-24T15:25:35Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/52040c72bf13": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+   "rank": 3,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 618.2,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 825.8,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 836.1,
+   "at": "2026-12-24T13:10:15Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/51cc771b0f04": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+   "rank": 7,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 576.0,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 817.8,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 822.0,
+   "at": "2026-12-24T13:49:38Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/af133c55518b": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "af133c55518b2804d9299e5d7cde8cdc422fde73",
+   "rank": 11,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 597.0,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 841.4,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 845.5,
+   "at": "2026-12-24T14:03:44Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/9b4cfdaff5ce": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+   "rank": 15,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 604.8,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 812.9,
+    "did_not_run": null,
+    "universe": 1537,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 817.0,
+   "at": "2026-12-24T14:17:21Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/6b6c175381a9": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+   "rank": 19,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 604.4,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 840.1,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 844.0,
+   "at": "2026-12-24T14:31:25Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/807ecf82324a": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+   "rank": 23,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 547.7,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 786.8,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 791.0,
+   "at": "2026-12-24T14:44:36Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/ea1363487385": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "ea1363487385e9c0788b08208a33f0c3e0c25951",
+   "rank": 27,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 533.5,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 755.7,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 759.3,
+   "at": "2026-12-24T14:57:15Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/3abaa49c8b7c": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+   "rank": 31,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 528.3,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 787.6,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 792.3,
+   "at": "2026-12-24T15:10:27Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/1a2fc5c27d88": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "1a2fc5c27d8830186f75423e25293dc5a97694bc",
+   "rank": 35,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 563.5,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 765.6,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 769.1,
+   "at": "2026-12-24T15:23:16Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/82c6dbe501e5": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+   "rank": 39,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 539.8,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 808.9,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 812.5,
+   "at": "2026-12-24T15:36:49Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/931d5a231405": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+   "rank": 43,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 507.1,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 804.0,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 808.2,
+   "at": "2026-12-24T15:50:17Z",
+   "machine": "cloud"
+  },
+  "HO/boto3/fba1e41a696d": {
+   "bench": "held-out",
+   "project": "boto3",
+   "id": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+   "rank": 47,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "boto3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 514.6,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS",
+    "command": "unshare -rn sh -c 'ip link set lo up && exec \"$@\"'",
+    "HELDOUT_NETNS": "1",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 789.1,
+    "did_not_run": null,
+    "universe": 1534,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 792.9,
+   "at": "2026-12-24T16:03:30Z",
+   "machine": "cloud"
+  }
+ }
+}
