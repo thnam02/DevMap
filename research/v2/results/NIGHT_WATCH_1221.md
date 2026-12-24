@@ -3286,3 +3286,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (20-23,28-31 or 20-23,28-29).
 - sqlalchemy r0 control (cmp40b, exit 0, 08:49Z): 11 vs 11 S/F 39 only in the first recording (failed in it), against
   7 at 11 vs 31. Descriptive only (no standing 31-worker sqlalchemy row). Lane D done; its CPU reservation released.
+
+## 2026-12-24T08:52Z: pylint r0 test pair checked; ranks 1-39 queued
+- b1ct-pylint-r0-a3: exit 0, row ok, tools_on [] (ValueRTS only), 11 record processes, CPUs 20-23,30,31, recorded anew
+  (record 122 s, peak 873 MB; map content differs from the kept 31-worker one; same 2,006 tests, parallel tests
+  recorded on 6 CPUs).
+- Ranks 1-39 queued the same way (pertool.json "", tools_pertool.jsonl superseding each first-round ValueRTS entry);
+  the scheduler runs pylint one at a time (~2.5 min each). Overload check on the 40 new rows when done.
