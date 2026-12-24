@@ -3458,3 +3458,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (nriso_cloud.sh heldout urllib3, pid 271726, started by this session) stopped 18:2xZ so c3 never starts; c1/c2
   carry on under their own runjob shells. urllib3's merge (heldout-urllib3.json + job record) is done by hand
   when c1/c2 end. urllib3 c3's 13 pairs: "isolation not run (cost)".
+
+## 2026-12-24T18:37Z: user's order of ~18:50Z: ablation before the rest of the order-in-file replay
+- v262_jobs.sh's loop (pid 3364102, this session's) stopped with SIGKILL during b1 sympy (pair 34/50); sympy's process
+  (2032894) runs on to its end. Status at the stop: order-in-file B1 7 of 12 done (pvlib pygments loguru datasette
+  sqlglot pylint seaborn), sympy running; rows not yet committed; ablation and always-run breakdown not started.
+- lanes/v262_jobs2.sh 906009a0d (tmux v262jobs2, started 18:36Z): waits for sympy's process, deletes its trees, stops
+  the old loop's watcher (3364105) as the trap would; commits the 8 projects' order-in-file rows one commit each; runs
+  abl262.py on all 12 B1 projects, B1b and B3 (each part committed when it ends), abl262.py write; then waits for
+  ~/proviso-work/v2/overnight/v262.resume (made after the ablation table is sent); then the rest of the replay,
+  committed after each project. The datasette testmon timing block (helper, tmux pc1224-timing-*) comes first: both
+  scripts' gate waits per item while it runs.
+- Ablation summary table (user's item 3: per variant, B1 commit-scenarios with a missed failing test, B1b and B3 cases
+  with one, mean share of test time; all 12 projects; old beside, differences listed): written from the records after
+  the ablation. Old figures: the stored v2.5.1 ablation has B1 only (11 projects, no sympy); B1b and B3 have none.
