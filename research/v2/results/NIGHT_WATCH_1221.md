@@ -3501,3 +3501,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   every file listed in ~/cloud-logs/disk-1224.log. Nothing else removed.
 - b1c_other_tools_20261225.py tested on a copy (output /tmp; rc 0; its ValueRTS/testmon/traditional figures equal
   SCORE_20261224.md's); not committed yet; the table is written once, after sqlalchemy's round.
+
+## 2026-12-24T19:44Z: check 19:44Z
+- Cloud: 9 running: sqlalchemy nrek 8 (first pairs still in progress; error rows still the 5 of the start-up race),
+  urllib3 isolation c3. No new failure. Load 9, 85 GiB available; disk 59 GB after the log gzip (finished 19:35Z).
+- PC: datasette timing block running (24 of 52 timed); C: 38 GB. B1c causes diagnosis helper started (cloud, read only).
