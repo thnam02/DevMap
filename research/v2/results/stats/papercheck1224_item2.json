@@ -1,6 +1,6 @@
 {
  "mode": "write",
- "written": "2026-12-23T19:19:13Z",
+ "written": "2026-12-24T21:22:34Z",
  "substituted": {
   "B1 S": 378,
   "B1 F": 378,
@@ -298,5 +298,14 @@
    "final_isolated_safe": 219,
    "final_no_selection": 1
   }
+ },
+ "tmcg_20261225": {
+  "substituted": 222,
+  "redo_marked": 18,
+  "other_fields_differ": 0,
+  "new_rows_unused": 0,
+  "substituted B1": 52,
+  "substituted B1b": 86,
+  "substituted B3": 84
  }
 }
