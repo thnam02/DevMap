@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-xarray-r1-cmp40-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T08:35:55Z",
+ "end": "2026-12-24T08:59:26Z",
+ "hours": 0.39,
+ "peak_gib": 4.21,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS= PROVISO_WORKERS=11 B1C_ROUND=cmp40 B1C_RECORD_AGAIN=1 B1C_CPU=28 /home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python -u /home/thnam/proviso-dev/research/v2/b1c_tools.py pair xarray 1",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
