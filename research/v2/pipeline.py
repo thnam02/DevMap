@@ -384,14 +384,17 @@ def covmap(tree=None, out=None, workers=None):
 
 
 def _noext_test_files(tree):
-    """Files without an extension under the test targets (see testmon_ignore_noext)."""
+    """Test files testmon runs without, their tests counted as always selected: files without an extension under the
+    test targets (see testmon_ignore_noext) and, where set, the test files in testmon_ignore_files (user, 2026-12-24:
+    a test there makes testmon's recording stop; TOOL_ADJUSTMENTS.md)."""
+    extra = [f for f in CFG.get("testmon_ignore_files", ()) if os.path.exists(os.path.join(tree, f))]
     if not CFG.get("testmon_ignore_noext"):
-        return []
-    out = []
+        return sorted(extra)
+    out = list(extra)
     for t in CFG["targets"]:
         for d, _, fs in os.walk(os.path.join(tree, t)):
             out += [os.path.relpath(os.path.join(d, f), tree) for f in fs if "." not in f]
-    return sorted(out)
+    return sorted(set(out))
 
 
 def _testmon_args(tree):
@@ -1602,6 +1605,9 @@ def report():
         lines += [f"TDAD: {TDAD_SKIP[REPO]}", ""]
     if CFG.get("file_coverage_na"):
         lines += [f"file_coverage: not reported here: {CFG['file_coverage_na']}", ""]
+    if CFG.get("testmon_ignore_files"):
+        lines += [f"testmon: run without {', '.join(CFG['testmon_ignore_files'])} (a test there stops testmon's "
+                  "recording); their tests count as always selected by testmon and file_coverage", ""]
     if CFG.get("testmon_ignore_noext"):
         lines += ["testmon: run without the test files that have no extension (pytest-testmon crashes on them); their "
                   "tests count as always selected by testmon and file_coverage", ""]
