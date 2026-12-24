@@ -1,6 +1,6 @@
 # Traditional test-selection metrics (v2.5.1)
 
-Written 2026-12-17T14:29:16Z by `research/v2/stats_ab.py b` from the final rows (the same sets as results/stats/STATS.md), every tool, every project of B1 and held-out, and B1b. The earlier 5-project file is kept as results/classic.2026-11-27.md. Units: pair-scenarios (B1 and held-out: S and F; B1b: R); every changed pair is included, breaking or not, unless a column says otherwise.
+Written 2026-12-24T08:40:10Z by `research/v2/stats_ab.py b` from the final rows (the same sets as results/stats/STATS.md), every tool, every project of B1 and held-out, and B1b. The earlier 5-project file is kept as results/classic.2026-11-27.md. Units: pair-scenarios (B1 and held-out: S and F; B1b: R); every changed pair is included, breaking or not, unless a column says otherwise.
 
 **Definitions.**
 - **Safety violations**: pair-scenarios with a failing test where a failing test is not selected (visible rule: `missed_visible`; original rule beside: `missed`), out of the pair-scenarios with a failing test, and out of all changed pair-scenarios.
@@ -15,10 +15,10 @@ Written 2026-12-17T14:29:16Z by `research/v2/stats_ab.py b` from the final rows 
 
 | Set | Tool | Pair-scenarios | Safety violations visible (original) of breaking / of all | SafeR (func reference) | Strict (exec reference) | Selection ratio mean / median | Time ratio mean / median | End-to-end mean / median |
 |---|---|---|---|---|---|---|---|---|
-| B1 | ValueRTS | 1216 | 3 (3) of 134 / of 1216 | 131 of 1166 (11.2%); 119,149 of 1,944,684 tests; 116 file-level | 704 of 1216 (57.9%); 4,237,584 of 6,936,463 tests; 702 file-level | 27.7% / 10.7% | 35.8% / 18.2% | 49.1% / 37.1% (280 provisional) |
+| B1 | ValueRTS | 1216 | 3 (3) of 134 / of 1216 | 131 of 1166 (11.2%); 119,151 of 1,944,684 tests; 116 file-level | 704 of 1216 (57.9%); 4,237,918 of 6,936,463 tests; 702 file-level | 27.7% / 10.6% | 35.7% / 18.2% | 49.1% / 37.1% (280 provisional) |
 | B1 | traditional rule | 1216 | 0 (0) of 134 / of 1216 | 0 of 1166 (0.0%); 0 of 1,944,684 tests; 0 file-level | 0 of 1216 (0.0%); 0 of 6,936,463 tests; 0 file-level | 72.9% / 100.0% | 74.7% / 100.0% | 74.7% / 100.0% (280 provisional) |
-| B1 | testmon | 1216 | 17 (28) of 134 / of 1216 | 253 of 881 (28.7%); 365,061 of 1,882,280 tests; 137 file-level | 731 of 927 (78.9%); 3,691,326 of 6,237,617 tests; 695 file-level | 33.7% / 11.7% | 40.8% / 23.2% | 45.9% / 27.4% (280 provisional) |
-| B1 | NameRTS | 1212 | 27 (27) of 133 / of 1212 | 393 of 1148 (34.2%); 503,817 of 1,904,656 tests; 393 file-level | 955 of 1198 (79.7%); 3,676,963 of 6,714,591 tests; 955 file-level | 38.4% / 29.3% | 45.1% / 38.5% | 49.4% / 40.6% (278 provisional) |
+| B1 | testmon | 1216 | 18 (29) of 134 / of 1216 | 272 of 881 (30.9%); 370,299 of 1,882,280 tests; 144 file-level | 749 of 927 (80.8%); 3,777,353 of 6,237,617 tests; 734 file-level | 28.9% / 11.1% | 37.1% / 18.7% | 41.8% / 22.7% (280 provisional) |
+| B1 | NameRTS | 1214 | 27 (27) of 134 / of 1214 | 390 of 1150 (33.9%); 440,895 of 1,938,816 tests; 390 file-level | 955 of 1200 (79.6%); 3,600,402 of 6,749,355 tests; 955 file-level | 38.9% / 29.9% | 45.6% / 39.7% | 49.9% / 42.2% (278 provisional) |
 | B1 | EkstaP | 1216 | 10 (10) of 134 / of 1216 | 27 of 1071 (2.5%); 56,234 of 1,909,216 tests; 27 file-level | 221 of 1117 (19.8%); 685,771 of 5,946,008 tests; 221 file-level | 85.5% / 100.0% | 85.4% / 100.0% | 87.3% / 100.6% (280 provisional) |
 | B1 | TDAD | 1076 | 90 (90) of 110 / of 1076 | 664 of 939 (70.7%); 1,733,189 of 1,830,540 tests; 640 file-level | 908 of 973 (93.3%); 5,455,368 of 5,699,712 tests; 894 file-level | 5.0% / 2.4% | 5.9% / 1.0% | 6.6% / 1.8% (236 provisional) |
 | held-out | ValueRTS | 600 | 0 (0) of 17 / of 600 | 43 of 598 (7.2%); 118,763 of 382,176 tests; 38 file-level | 333 of 600 (55.5%); 3,213,806 of 3,988,581 tests; 331 file-level | 8.7% / 1.7% | 12.2% / 3.6% | 25.2% / 6.7% (600 provisional) |
@@ -27,11 +27,11 @@ Written 2026-12-17T14:29:16Z by `research/v2/stats_ab.py b` from the final rows 
 | held-out | NameRTS | 600 | 0 (0) of 17 / of 600 | 140 of 598 (23.4%); 23,100 of 382,176 tests; 140 file-level | 455 of 600 (75.8%); 2,875,442 of 3,988,581 tests; 455 file-level | 11.7% / 0.0% | 14.5% / 0.0% | 22.3% / 7.1% (600 provisional) |
 | held-out | EkstaP | 598 | 0 (0) of 17 / of 598 | 56 of 596 (9.4%); 6,447 of 380,962 tests; 56 file-level | 113 of 598 (18.9%); 382,835 of 3,984,439 tests; 113 file-level | 74.4% / 100.0% | 75.0% / 100.0% | 80.8% / 102.0% (598 provisional) |
 | held-out | TDAD | 600 | 15 (15) of 17 / of 600 | 263 of 598 (44.0%); 323,847 of 382,176 tests; 249 file-level | 506 of 600 (84.3%); 3,824,108 of 3,988,581 tests; 497 file-level | 4.1% / 0.9% | 3.6% / 0.1% | 5.5% / 1.5% (600 provisional) |
-| B1b | ValueRTS | 177 | 0 (0) of 168 / of 177 | 0 of 174 (0.0%); 0 of 142,193 tests; 0 file-level | 57 of 177 (32.2%); 177,887 of 382,839 tests; 57 file-level | 29.5% / 8.8% | 44.8% / 29.9% | 65.6% / 47.9% (159 provisional) |
-| B1b | traditional rule | 177 | 0 (0) of 168 / of 177 | 0 of 174 (0.0%); 0 of 142,193 tests; 0 file-level | 0 of 177 (0.0%); 0 of 382,839 tests; 0 file-level | 53.3% / 75.2% | 61.8% / 95.2% | 61.8% / 95.2% (7 provisional) |
-| B1b | testmon | 175 | 3 (9) of 166 / of 175 | 20 of 103 (19.4%); 4,233 of 36,130 tests; 18 file-level | 73 of 105 (69.5%); 100,878 of 158,972 tests; 71 file-level | 35.3% / 24.7% | 46.9% / 38.5% | 52.7% / 44.1% (6 provisional) |
-| B1b | NameRTS | 135 | 9 (9) of 127 / of 135 | 2 of 16 (12.5%); 12 of 2,649 tests; 2 file-level | 15 of 17 (88.2%); 52,371 of 63,694 tests; 15 file-level | 43.5% / 45.2% | 49.4% / 47.8% | 54.2% / 65.1% |
-| B1b | EkstaP | 176 | 4 (4) of 167 / of 176 | 0 of 16 (0.0%); 0 of 2,740 tests; 0 file-level | 4 of 17 (23.5%); 18,076 of 63,785 tests; 4 file-level | 94.0% / 100.0% | 93.5% / 100.0% | 94.7% / 101.8% (7 provisional) |
+| B1b | ValueRTS | 184 | 0 (0) of 175 / of 184 | 1 of 181 (0.6%); 6,845 of 152,515 tests; 1 file-level | 62 of 184 (33.7%); 222,003 of 432,500 tests; 62 file-level | 28.7% / 8.7% | 43.8% / 28.2% | 63.6% / 45.3% (159 provisional) |
+| B1b | traditional rule | 184 | 0 (0) of 175 / of 184 | 0 of 181 (0.0%); 0 of 152,515 tests; 0 file-level | 0 of 184 (0.0%); 0 of 432,500 tests; 0 file-level | 54.0% / 75.9% | 61.3% / 95.2% | 61.3% / 95.2% (7 provisional) |
+| B1b | testmon | 183 | 3 (9) of 174 / of 183 | 49 of 130 (37.7%); 4,484 of 51,566 tests; 24 file-level | 119 of 132 (90.2%); 147,179 of 224,577 tests; 116 file-level | 28.3% / 11.1% | 39.7% / 24.7% | 44.5% / 33.0% (6 provisional) |
+| B1b | NameRTS | 143 | 11 (11) of 135 / of 143 | 3 of 24 (12.5%); 14 of 13,073 tests; 3 file-level | 21 of 25 (84.0%); 78,230 of 113,459 tests; 21 file-level | 43.4% / 44.0% | 49.0% / 47.8% | 53.6% / 58.2% |
+| B1b | EkstaP | 184 | 4 (4) of 175 / of 184 | 0 of 24 (0.0%); 0 of 13,073 tests; 0 file-level | 6 of 25 (24.0%); 26,197 of 113,459 tests; 6 file-level | 93.4% / 100.0% | 92.9% / 100.0% | 93.4% / 101.8% (7 provisional) |
 | B1b | TDAD | 159 | 100 (100) of 150 / of 159 | 106 of 116 (91.4%); 108,224 of 115,410 tests; 102 file-level | 114 of 118 (96.6%); 252,194 of 272,114 tests; 112 file-level | 4.0% / 2.9% | 4.5% / 2.2% | 5.7% / 3.3% (7 provisional) |
 
 ## Per project
@@ -45,7 +45,7 @@ NameRTS: one process
 | B1 dask | ValueRTS | 100 | 0 (0) of 8 / of 100 | 10 of 96 (10.4%); 20,802 of 427,630 tests; 10 file-level | 38 of 100 (38.0%); 431,762 of 1,043,873 tests; 38 file-level | 36.0% / 11.6% | 42.5% / 26.9% | 44.4% / 29.9% (16 provisional) |
 | B1 dask | traditional rule | 100 | 0 (0) of 8 / of 100 | 0 of 96 (0.0%); 0 of 427,630 tests; 0 file-level | 0 of 100 (0.0%); 0 of 1,043,873 tests; 0 file-level | 60.8% / 100.0% | 63.4% / 100.0% | 63.4% / 100.0% (16 provisional) |
 | B1 dask | testmon | 100 | 0 (0) of 8 / of 100 | 48 of 96 (50.0%); 12,445 of 427,630 tests; 16 file-level | 97 of 100 (97.0%); 405,432 of 1,043,873 tests; 97 file-level | 38.7% / 25.8% | 44.4% / 27.8% | 45.4% / 28.8% (16 provisional) |
-| B1 dask | NameRTS | 98 | 0 (0) of 7 / of 98 | 18 of 94 (19.1%); 87,584 of 393,470 tests; 18 file-level | 78 of 98 (79.6%); 282,455 of 1,009,109 tests; 78 file-level | 57.2% / 67.7% | 56.7% / 67.8% | 57.7% / 68.7% (16 provisional) |
+| B1 dask | NameRTS | 100 | 0 (0) of 8 / of 100 | 15 of 96 (15.6%); 24,662 of 427,630 tests; 15 file-level | 78 of 100 (78.0%); 205,894 of 1,043,873 tests; 78 file-level | 62.3% / 69.7% | 62.5% / 83.8% | 63.6% / 84.6% (16 provisional) |
 | B1 dask | EkstaP | 100 | 0 (0) of 8 / of 100 | 0 of 96 (0.0%); 0 of 427,630 tests; 0 file-level | 0 of 100 (0.0%); 0 of 1,043,873 tests; 0 file-level | 100.0% / 100.0% | 100.0% / 100.0% | 100.2% / 100.2% (16 provisional) |
 | B1 dask | TDAD | 100 | 6 (6) of 8 / of 100 | 92 of 96 (95.8%); 404,791 of 427,630 tests; 91 file-level | 100 of 100 (100.0%); 984,458 of 1,043,873 tests; 100 file-level | 4.6% / 1.5% | 2.8% / 0.7% | 3.2% / 1.1% (16 provisional) |
 
@@ -57,7 +57,7 @@ NameRTS: one process; replaced by the isolation rerun when it lands (queued)
 |---|---|---|---|---|---|---|---|---|
 | B1 datasette | ValueRTS | 104 | 0 (0) of 6 / of 104 | 10 of 96 (10.4%); 643 of 73,698 tests; 5 file-level | 55 of 104 (52.9%); 80,416 of 198,500 tests; 55 file-level | 42.6% / 34.5% | 59.4% / 70.3% | 59.9% / 70.7% |
 | B1 datasette | traditional rule | 104 | 0 (0) of 6 / of 104 | 0 of 96 (0.0%); 0 of 73,698 tests; 0 file-level | 0 of 104 (0.0%); 0 of 198,500 tests; 0 file-level | 71.7% / 100.0% | 77.8% / 100.0% | 77.8% / 100.0% |
-| B1 datasette | testmon | 104 | 0 (1) of 6 / of 104 | 11 of 96 (11.5%); 407 of 73,698 tests; 4 file-level | 84 of 104 (80.8%); 7,841 of 198,500 tests; 63 file-level | 94.4% / 93.7% | 93.8% / 94.7% | 100.2% / 101.1% |
+| B1 datasette | testmon | 104 | 1 (2) of 6 / of 104 | 30 of 96 (31.2%); 5,645 of 73,698 tests; 11 file-level | 102 of 104 (98.1%); 93,868 of 198,500 tests; 102 file-level | 38.3% / 26.4% | 49.7% / 48.1% | 52.9% / 52.3% |
 | B1 datasette | NameRTS | 104 | 0 (0) of 6 / of 104 | 53 of 96 (55.2%); 7,295 of 73,698 tests; 53 file-level | 102 of 104 (98.1%); 70,275 of 198,500 tests; 102 file-level | 55.8% / 62.5% | 64.3% / 77.7% | 67.0% / 80.5% |
 | B1 datasette | EkstaP | 104 | 0 (0) of 6 / of 104 | 1 of 96 (1.0%); 1 of 73,698 tests; 1 file-level | 1 of 104 (1.0%); 11 of 198,500 tests; 1 file-level | 99.0% / 100.0% | 99.0% / 100.0% | 100.5% / 101.4% |
 | B1 datasette | TDAD | 104 | 4 (4) of 6 / of 104 | 57 of 74 (77.0%); 50,178 of 52,438 tests; 57 file-level | 74 of 74 (100.0%); 127,112 of 132,010 tests; 74 file-level | 3.5% / 2.2% | 3.1% / 1.5% | 4.0% / 2.5% |
@@ -107,8 +107,8 @@ NameRTS: one process
 
 | Set | Tool | Pair-scenarios | Safety violations visible (original) of breaking / of all | SafeR (func reference) | Strict (exec reference) | Selection ratio mean / median | Time ratio mean / median | End-to-end mean / median |
 |---|---|---|---|---|---|---|---|---|
-| B1 pylint | ValueRTS | 100 | 0 (0) of 12 / of 100 | 11 of 98 (11.2%); 563 of 36,026 tests; 9 file-level | 46 of 100 (46.0%); 67,170 of 123,894 tests; 46 file-level | 30.7% / 18.8% | 41.8% / 32.5% | 47.2% / 38.1% |
-| B1 pylint | traditional rule | 100 | 0 (0) of 12 / of 100 | 0 of 98 (0.0%); 0 of 36,026 tests; 0 file-level | 0 of 100 (0.0%); 0 of 123,894 tests; 0 file-level | 61.3% / 100.0% | 66.4% / 100.0% | 66.4% / 100.0% |
+| B1 pylint | ValueRTS | 100 | 0 (0) of 12 / of 100 | 11 of 98 (11.2%); 565 of 36,026 tests; 9 file-level | 46 of 100 (46.0%); 67,504 of 123,894 tests; 46 file-level | 30.3% / 18.2% | 41.3% / 31.9% | 46.7% / 37.6% |
+| B1 pylint | traditional rule | 100 | 0 (0) of 12 / of 100 | 0 of 98 (0.0%); 0 of 36,026 tests; 0 file-level | 0 of 100 (0.0%); 0 of 123,894 tests; 0 file-level | 61.0% / 100.0% | 66.0% / 100.0% | 66.0% / 100.0% |
 | B1 pylint | testmon | 100 | 0 (0) of 12 / of 100 | 1 of 19 (5.3%); 1 of 13,610 tests; 0 file-level | 19 of 19 (100.0%); 11,259 of 33,471 tests; 16 file-level | 30.5% / 32.3% | 38.7% / 42.5% | 40.7% / 44.3% |
 | B1 pylint | NameRTS | 100 | 0 (0) of 12 / of 100 | 14 of 98 (14.3%); 1,710 of 36,026 tests; 14 file-level | 68 of 100 (68.0%); 61,528 of 123,894 tests; 68 file-level | 45.5% / 59.7% | 64.8% / 90.2% | 67.6% / 93.2% |
 | B1 pylint | EkstaP | 100 | 0 (0) of 12 / of 100 | 0 of 98 (0.0%); 0 of 36,026 tests; 0 file-level | 54 of 100 (54.0%); 108 of 123,894 tests; 54 file-level | 92.9% / 99.9% | 93.0% / 100.0% | 94.6% / 101.5% |
@@ -226,7 +226,7 @@ NameRTS: one process
 |---|---|---|---|---|---|---|---|---|
 | B1b pylint-dev__pylint | ValueRTS | 21 | 0 (0) of 19 / of 21 | 0 of 20 (0.0%); 0 of 7,501 tests; 0 file-level | 2 of 21 (9.5%); 1,067 of 22,085 tests; 2 file-level | 76.9% / 100.0% | 85.3% / 100.0% | 180.2% / 223.2% (21 provisional) |
 | B1b pylint-dev__pylint | traditional rule | 21 | 0 (0) of 19 / of 21 | 0 of 20 (0.0%); 0 of 7,501 tests; 0 file-level | 0 of 21 (0.0%); 0 of 22,085 tests; 0 file-level | 79.7% / 100.0% | 85.4% / 100.0% | 85.4% / 100.0% |
-| B1b pylint-dev__pylint | testmon | 21 | 1 (6) of 19 / of 21 | 3 of 8 (37.5%); 167 of 1,700 tests; 3 file-level | 9 of 9 (100.0%); 6,796 of 9,404 tests; 8 file-level | 33.6% / 37.5% | 49.4% / 63.4% | 52.7% / 67.4% |
+| B1b pylint-dev__pylint | testmon | 21 | 1 (6) of 19 / of 21 | 4 of 9 (44.4%); 168 of 1,764 tests; 3 file-level | 10 of 10 (100.0%); 7,877 of 10,595 tests; 9 file-level | 33.5% / 37.5% | 49.3% / 63.4% | 52.7% / 67.4% |
 | B1b pylint-dev__pylint | NameRTS | 11 | 0 (0) of 10 / of 11 | –; 0 of 0 tests; 0 file-level | –; 0 of 0 tests; 0 file-level | 39.7% / 47.2% | 65.1% / 92.7% | 76.5% / 96.4% |
 | B1b pylint-dev__pylint | EkstaP | 21 | 1 (1) of 19 / of 21 | –; 0 of 0 tests; 0 file-level | –; 0 of 0 tests; 0 file-level | 92.3% / 99.8% | 90.5% / 100.0% | 103.1% / 102.6% |
 | B1b pylint-dev__pylint | TDAD | 21 | 12 (12) of 19 / of 21 | 14 of 16 (87.5%); 6,553 of 6,804 tests; 13 file-level | 17 of 17 (100.0%); 19,382 of 20,162 tests; 17 file-level | 3.6% / 3.9% | 1.5% / 0.2% | 1.9% / 0.8% |
@@ -252,7 +252,7 @@ NameRTS: one process; replaced by the isolation rerun when it lands (queued)
 |---|---|---|---|---|---|---|---|---|
 | B1b sphinx-doc__sphinx | ValueRTS | 85 | 0 (0) of 80 / of 85 | 0 of 85 (0.0%); 0 of 22,140 tests; 0 file-level | 40 of 85 (47.1%); 48,686 of 78,984 tests; 40 file-level | 21.4% / 8.5% | 45.4% / 34.1% | 61.2% / 58.1% (85 provisional) |
 | B1b sphinx-doc__sphinx | traditional rule | 85 | 0 (0) of 80 / of 85 | 0 of 85 (0.0%); 0 of 22,140 tests; 0 file-level | 0 of 85 (0.0%); 0 of 78,984 tests; 0 file-level | 56.1% / 76.1% | 67.1% / 95.9% | 67.1% / 95.9% |
-| B1b sphinx-doc__sphinx | testmon | 85 | 0 (0) of 80 / of 85 | 15 of 67 (22.4%); 74 of 17,442 tests; 14 file-level | 45 of 67 (67.2%); 24,089 of 64,585 tests; 44 file-level | 48.0% / 36.3% | 57.7% / 48.3% | 62.6% / 53.2% |
+| B1b sphinx-doc__sphinx | testmon | 85 | 0 (0) of 80 / of 85 | 41 of 85 (48.2%); 312 of 22,140 tests; 18 file-level | 82 of 85 (96.5%); 36,631 of 78,984 tests; 80 file-level | 34.2% / 19.3% | 43.9% / 32.5% | 46.9% / 36.4% |
 | B1b sphinx-doc__sphinx | NameRTS | 64 | 7 (7) of 59 / of 64 | –; 0 of 0 tests; 0 file-level | –; 0 of 0 tests; 0 file-level | 55.1% / 57.4% | 56.2% / 63.5% | 61.3% / 70.8% |
 | B1b sphinx-doc__sphinx | EkstaP | 85 | 0 (0) of 80 / of 85 | –; 0 of 0 tests; 0 file-level | –; 0 of 0 tests; 0 file-level | 96.7% / 100.0% | 96.5% / 100.0% | 102.4% / 102.4% |
 | B1b sphinx-doc__sphinx | TDAD | 85 | 47 (47) of 80 / of 85 | 47 of 53 (88.7%); 10,491 of 11,305 tests; 47 file-level | 50 of 53 (94.3%); 44,423 of 46,480 tests; 50 file-level | 3.5% / 2.9% | 6.1% / 5.6% | 7.0% / 6.5% |
@@ -263,11 +263,11 @@ NameRTS: one process
 
 | Set | Tool | Pair-scenarios | Safety violations visible (original) of breaking / of all | SafeR (func reference) | Strict (exec reference) | Selection ratio mean / median | Time ratio mean / median | End-to-end mean / median |
 |---|---|---|---|---|---|---|---|---|
-| B1b sympy__sympy | ValueRTS | 18 | 0 (0) of 18 / of 18 | 0 of 17 (0.0%); 0 of 2,751 tests; 0 file-level | 6 of 18 (33.3%); 58,195 of 63,798 tests; 6 file-level | 3.0% / 0.8% | 7.7% / 1.0% | 10.0% / 5.3% |
-| B1b sympy__sympy | traditional rule | 18 | 0 (0) of 18 / of 18 | 0 of 17 (0.0%); 0 of 2,751 tests; 0 file-level | 0 of 18 (0.0%); 0 of 63,798 tests; 0 file-level | 34.6% / 1.7% | 46.8% / 14.2% | 46.8% / 14.2% |
-| B1b sympy__sympy | testmon | 17 | 1 (1) of 17 / of 17 | 1 of 16 (6.2%); 8 of 2,399 tests; 0 file-level | 17 of 17 (100.0%); 60,140 of 63,444 tests; 17 file-level | 2.0% / 1.0% | 8.7% / 0.1% | 11.1% / 2.6% |
-| B1b sympy__sympy | NameRTS | 17 | 2 (2) of 17 / of 17 | 2 of 16 (12.5%); 12 of 2,649 tests; 2 file-level | 15 of 17 (88.2%); 52,371 of 63,694 tests; 15 file-level | 28.2% / 8.8% | 29.8% / 1.8% | 34.2% / 7.6% |
-| B1b sympy__sympy | EkstaP | 17 | 0 (0) of 17 / of 17 | 0 of 16 (0.0%); 0 of 2,740 tests; 0 file-level | 4 of 17 (23.5%); 18,076 of 63,785 tests; 4 file-level | 77.8% / 100.0% | 73.5% / 100.0% | 74.1% / 100.5% |
+| B1b sympy__sympy | ValueRTS | 25 | 0 (0) of 25 / of 25 | 1 of 24 (4.2%); 6,845 of 13,073 tests; 1 file-level | 11 of 25 (44.0%); 102,311 of 113,459 tests; 11 file-level | 4.4% / 1.0% | 15.1% / 1.5% | 17.5% / 5.8% |
+| B1b sympy__sympy | traditional rule | 25 | 0 (0) of 25 / of 25 | 0 of 24 (0.0%); 0 of 13,073 tests; 0 file-level | 0 of 25 (0.0%); 0 of 113,459 tests; 0 file-level | 45.0% / 3.7% | 49.3% / 26.2% | 49.3% / 26.2% |
+| B1b sympy__sympy | testmon | 25 | 1 (1) of 25 / of 25 | 3 of 24 (12.5%); 20 of 13,073 tests; 2 file-level | 25 of 25 (100.0%); 92,818 of 113,459 tests; 25 file-level | 8.3% / 1.0% | 18.4% / 1.2% | 21.0% / 3.4% |
+| B1b sympy__sympy | NameRTS | 25 | 4 (4) of 25 / of 25 | 3 of 24 (12.5%); 14 of 13,073 tests; 3 file-level | 21 of 25 (84.0%); 78,230 of 113,459 tests; 21 file-level | 32.1% / 9.0% | 35.5% / 2.3% | 40.2% / 8.3% |
+| B1b sympy__sympy | EkstaP | 25 | 0 (0) of 25 / of 25 | 0 of 24 (0.0%); 0 of 13,073 tests; 0 file-level | 6 of 25 (24.0%); 26,197 of 113,459 tests; 6 file-level | 78.4% / 100.0% | 76.6% / 100.0% | 77.3% / 100.6% |
 | B1b sympy__sympy | TDAD | 0 | 0 (0) of 0 / of 0 | –; 0 of 0 tests; 0 file-level | –; 0 of 0 tests; 0 file-level | – | – | – |
 
 ### held-out boto3
