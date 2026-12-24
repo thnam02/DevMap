@@ -3150,3 +3150,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   memory 69 GiB available, disk 92 GiB free.
 - PC: b1c_pull 06:25Z committed, unpushed 0; C: 11.66 GiB (unchanged; nothing writing). Monitors re-armed.
 - Waiting for the user: testmon figures (stop item: contradict the paper draft); duplicate B1c step-4 rows.
+
+## 2026-12-24T07:14Z: check 07:14Z; pylint r4 11v11 control; queued control fixed
+- pylint r4 control (cmp40b, exit 0, 06:46Z): 11 vs 11: S 50/50, F 51/51, no selection difference; tests differ only
+  by the 11 path-named ids on each side; funcs differ on 30. The 41 parallel tests (test_check_parallel etc.) are
+  absent from both 11-worker maps on one CPU: a recording-setting effect on the map, not run-to-run noise; no
+  selection difference at either setting.
+- My queued control for pylint r0 (tmux cmp40D2) never started: its wait matched its own session name (tmux prefix
+  match). Killed (my session), started directly 07:14Z (lane D, CPU 22, waits for a tier-3 unit).
+- Cloud: 20 cj units running, none failed; sympy 51 ranks with ok rows (units r49, r52, r55 running); cmp40 lane A 14
+  ok (sphinx), B 11 ok (sqlalchemy); no FAULT. Load 41, memory 75 GiB available, disk 85 GiB free.
+- PC: b1c_pull 07:05Z, 43 files, unpushed 0. C: 11.22 GiB (11,494 MiB; pulled results); under 12.
