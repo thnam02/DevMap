@@ -1,0 +1,157 @@
+{
+ "k": 50,
+ "key": "b1/datasette/05ca128c028627c2c43261832377b14ed2b23898/S",
+ "project": "datasette",
+ "id": "05ca128c028627c2c43261832377b14ed2b23898",
+ "parent": "8614bb7779924d41148a676ea8f71ac77f3e72fc",
+ "block": "M20261224T183004Z",
+ "at": "2026-12-24T18:38:50Z",
+ "state": {
+  "at": "2026-12-24T18:38:50Z",
+  "loadavg": [
+   0.06,
+   0.44,
+   0.8
+  ],
+  "units": [
+   "v262job-8-3364102.scope"
+  ],
+  "v262_waiting": false,
+  "c_free_gib": 37.39,
+  "top": [
+   "2032894 24.9   10145 python",
+   "   1015  1.0  365802 python3",
+   "2220696  0.1     542 python",
+   "    349  0.0  365838 systemd",
+   "3483715  0.0   91475 bash"
+  ]
+ },
+ "record": {
+  "rc": 0,
+  "process_s": 121.94,
+  "process_mono_s": 127.18,
+  "stderr": null,
+  "kind": "record",
+  "pid": 2235529,
+  "python": "/home/thnam/proviso-work/venv/bin/python",
+  "harness_python": "/home/thnam/proviso-work/venv-v26/bin/python",
+  "tmpdir": "/dev/shm/pc1224tm/w9/tmp",
+  "record_s": 121.726,
+  "record_mono_s": 126.965,
+  "db": "/dev/shm/pc1224tm/w9/db/testmondata",
+  "info": {
+   "record_s": 121.7,
+   "exit": 1,
+   "summary_line": "3 failed, 2774 passed, 55 skipped, 6 xfailed, 15 xpassed, 143 subtests passed in 122.78s (0:02:02)",
+   "summary": {
+    "failed": 3,
+    "passed": 2774,
+    "skipped": 55,
+    "xfailed": 6,
+    "xpassed": 15
+   },
+   "cwdguard": true,
+   "internalerror": false,
+   "restores": {
+    "tests": 2853,
+    "restored_gone": 108,
+    "restored_changed": 49,
+    "first_gone": [
+     [
+      "tests/test_api.py::test_config_force_https_urls",
+      "call"
+     ],
+     [
+      "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+      "call"
+     ],
+     [
+      "tests/test_facets.py::test_other_types_of_facet_in_metadata",
+      "call"
+     ],
+     [
+      "tests/test_facets.py::test_metadata_facet_ordering",
+      "call"
+     ],
+     [
+      "tests/test_html.py::test_static_mounts",
+      "call"
+     ]
+    ],
+    "first_changed": [
+     [
+      "tests/test_package.py::test_package_with_port",
+      "teardown",
+      "/dev/shm/pc1224tm/w9/tmp/pytest-of-thnam/pytest-0/runner0"
+     ],
+     [
+      "tests/test_package.py::test_package",
+      "teardown",
+      "/dev/shm/pc1224tm/w9/tmp/pytest-of-thnam/pytest-0/runner1"
+     ],
+     [
+      "tests/test_cli.py::test_inspect_cli_writes_to_file",
+      "teardown",
+      "/dev/shm/pc1224tm/w9/tmp/tmprarlz3gi"
+     ],
+     [
+      "tests/test_api.py::test_database_page_for_database_with_dot_in_name",
+      "teardown",
+      "/dev/shm/pc1224tm/w9/tmp/tmpwnxcuj7o"
+     ],
+     [
+      "tests/test_api.py::test_sql_time_limit",
+      "teardown",
+      "/dev/shm/pc1224tm/w9/tmp/tmpq5b5h_lk"
+     ]
+    ]
+   }
+  }
+ },
+ "database_check": {
+  "recorded": 2853,
+  "listed": 2853,
+  "plain": 2798,
+  "plain_recorded": 2798,
+  "plain_not_recorded": 0,
+  "plain_not_recorded_examples": [],
+  "recorded_not_in_plain": 55,
+  "short_pct": 0.0
+ },
+ "complete": true,
+ "apply_s": 0.019,
+ "select": {
+  "rc": 0,
+  "process_s": 3.175,
+  "process_mono_s": 3.175,
+  "stderr": null,
+  "kind": "select",
+  "pid": 2240614,
+  "python": "/home/thnam/proviso-work/venv/bin/python",
+  "harness_python": "/home/thnam/proviso-work/venv-v26/bin/python",
+  "tmpdir": "/dev/shm/pc1224tm/w9/tmp",
+  "selection_s": 3.109,
+  "selection_mono_s": 3.109,
+  "inner_secs": 3.11,
+  "status": {
+   "message": "testmon: ",
+   "select": true,
+   "collect": true,
+   "package_check": {
+    "result": "same",
+    "packages": 87
+   }
+  },
+  "error": null,
+  "collect_errors": [],
+  "selected": 2124
+ },
+ "vs_rerecording": {
+  "equal": true,
+  "more": 0,
+  "fewer": 0,
+  "examples": []
+ },
+ "leftover_killed": 0,
+ "ok": true
+}
