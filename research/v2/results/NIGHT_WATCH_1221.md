@@ -3366,3 +3366,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Timing block E20261224T092109Z ended 13:05Z: 608/608 items, exit 0 both steps, 608/608 selections equal to Track F's
   v2.6.2; other units seen: none. Waiter committed rows 757192e47, blocks 3f5abaa37, test dcb243dc3,
   trackf_e2e_final.json 78ae271bb, TRACKF_E2E_FINAL.md cafed5f41, pushed.
+
+## 2026-12-24T13:17Z: check 13:14Z; later rounds for sqlalchemy and xarray (scheduler fix b8029d537)
+- Cloud 13:14Z: no failed unit; only 10 running (pylint nrek 1, held-out NameRTS isolation 9); 66 GB free.
+- Found: sqlalchemy's and xarray's later rounds (tier 2 "more": order-in-file and pytest-impacted; tier 3 "nrek") had
+  never started. Their ValueRTS reruns ran outside the scheduler (cloud/vrlane.sh) and stay in b1ct.rerun_hold.json, so
+  the scheduler counted them as pairs still to launch (sqlalchemy 56, xarray 12) and kept the later rounds closed.
+- Fix (harness, research/ only): cloud/b1ct_sched.py b8029d537 - held ranks with a ValueRTS-only ok row get their later
+  rounds after that row; held ranks no longer keep the later rounds closed. Loaded first: other ten projects' queues
+  unchanged (pylint nrek 26 left), sqlalchemy and xarray 56 each per round. Scheduler restarted ~13:16Z (pid 3615255 ->
+  382229, nothing killed); xarray "more" runs started at once.
+- Freeze/score: waiting for the user's answer (93 testmon rows with unknown short status; datasette ranks 5/6).
