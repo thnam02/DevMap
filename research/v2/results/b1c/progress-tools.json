@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T19:12:54Z",
+ "at": "2026-12-24T19:32:18Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -93,7 +93,7 @@
    "error_rows": 0,
    "superseded_rows": 14,
    "hours": 38.84,
-   "done_namerts_ekstap": 55,
+   "done_namerts_ekstap": 56,
    "done_order_impacted": 56,
    "later_round_error_rows": 0
   },
@@ -115,7 +115,7 @@
    "hours": 10.31,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 56,
-   "later_round_error_rows": 0
+   "later_round_error_rows": 5
   },
   "sphinx": {
    "pairs": 51,
