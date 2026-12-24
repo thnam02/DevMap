@@ -3403,3 +3403,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed unit; 12 running: sqlalchemy "more" 4 (156 rows, 0 errors; last pairs queued), xarray nrek 3
   (taking long places as sqlalchemy's tier-2 runs end), pylint nrek 1, held-out NameRTS isolation 4.
   Load 18, 76 GiB available, disk 55 GB. PC: C: 38 GB, git clean. Freeze/score scripts still being updated.
+
+## 2026-12-24T15:54Z: B1c scored once
+- Scripts committed first: b1c_freeze_20261224.py b772820bb, b1c_score_20261224.py 765e94904.
+- --mark 15:40Z: datasette tools-tmcg.jsonl ranks 5, 6 earlier rows (03:22Z) marked "duplicate, not scored"
+  (completeness not shown from stored evidence; later rows scored, 2408 entries, 0 of 2366 plain tests missing);
+  committed 790ca60bc. Freeze 15:43-15:50Z: stop check passes (657 pairs, 0 missing, 0 unsettled, 0 unmarked);
+  freeze_20261224.json 3928032c3, FREEZE_20261224.md a1bc077d9.
+- selftest 45/45, check exit 0; run once 15:53:46Z: score_20261224.json d1b393a20, SCORE_20261224.md 977073257.
+- H1 (visible): ValueRTS 173/177, testmon 161/177; only ValueRTS 15, only testmon 3; McNemar p 0.0075, Holm 0.0151.
+- H2: ValueRTS median 38.2% / testmon 37.7%; lower/equal/higher 142/12/201; Wilcoxon p 0.0214, Holm 0.0214:
+  significant in the direction opposite to H2 (ValueRTS's share higher on the import-time pairs). STOP ITEM
+  (result contradicting the paper draft's B1 claim): reported to the user; nothing changed.
