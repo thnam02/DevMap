@@ -1,10 +1,12 @@
 # Affected tests against failing tests (plain reference, fair variant pending)
 
-**Regenerated again 2026-12-23T19:19:14Z by `research/v2/causes_regen_1224.py` (user, 24 Dec) with stats_causes.py 547d15b66**: on B3 a tool that selected nothing now misses every failing test (11 NameRTS cases with a session-level collection failure were read as complete); the cause class "failing test is not a Python test file, which the tool does not treat as a test" (NameRTS and EkstaP, PLAN.md 15) and the B3 session-level rule (PLAN.md 15a) are new. The version before this one: `AFFECTED_VS_FAILING_20261224a.md`.
+**Scoring rule: the visible rule is the main scoring (`missed_visible`); the original rule (`missed`) is beside it where a table gives both.**
 
-**Regenerated 2026-12-23T19:19:14Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); NameRTS's affected-tests values for isolated entries are inferred from the single-process entry where the selections allow it (papercheck1224_item2.py docstring), else not computable; the reconciliation's "r1 isolated" column reads every isolated record (PC and cloud), the r1 final rows are in papercheck1224_item2.json. The 19 Dec version: `AFFECTED_VS_FAILING_20261219.md`.
+**Regenerated 2026-12-24T21:22:34Z by `research/v2/causes_regen_1225.py write` (user, 25 Dec) with testmon's 24 Dec re-recordings** substituted in 222 cases (B1 datasette, B1b sphinx and pylint-4339, B3 sphinx; regen_tmcg_20261224.transplant); ValueRTS, EkstaP, NameRTS final rows and the cause rules (stats_causes.py) unchanged. The version before this one: `AFFECTED_VS_FAILING.pre-tmcg-20261225.md`.
 
-Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.namerts_final.json`. PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows (NameRTS final rows).
+**Regenerated 2026-12-24T21:22:34Z by `research/v2/papercheck1224_item2.py write` (user, 24 Dec) with NameRTS's final rows** (NAMERTS_FINAL.md: the isolated entry where the pair has one, else the stored single-process entry); NameRTS's affected-tests values for isolated entries are inferred from the single-process entry where the selections allow it (papercheck1224_item2.py docstring), else not computable; the reconciliation's "r1 isolated" column reads every isolated record (PC and cloud), the r1 final rows are in papercheck1224_item2.json. The 19 Dec version: `AFFECTED_VS_FAILING_20261219.md`.
+
+Written 2026-12-24T21:22:34Z by `research/v2/stats_affected.py write` from `results/stats/explore_part8_affected.namerts_final.json`. PLAN.md section 8, 8a and 8b, Part 1: **exploratory, decided after the main results were seen**; stored data only; nothing about the tool is chosen because of it. Units: pair-scenarios (B1 and held-out S and F, B1b R, B3 A counted). ValueRTS is v2.6.0 default (Track E rows); the other tools are the v2.5.1 rows (NameRTS final rows).
 
 **The affected-tests reference is derived from ValueRTS's recorded maps**: a test is affected when its recorded functions (own record or through a fixture record) include a function holding a changed line. It is NameRTS's SafeR reference computed on our maps, not NameRTS's ground truth (see the reconciliation).
 
@@ -17,7 +19,7 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | Benchmark | Tool | Pair-scenarios | Safe by both | Affected only | Failing only | Neither | Not computable |
 |---|---|---|---|---|---|---|---|
 | B1 | ValueRTS v2.6.0 | 1166 | 1033 [1033] | 3 [3] | 130 [130] | 0 [0] | 50 |
-| B1 | testmon | 881 | 626 [625] | 2 [3] | 247 [239] | 6 [14] | 335 |
+| B1 | testmon | 881 | 607 [606] | 2 [3] | 265 [257] | 7 [15] | 335 |
 | B1 | NameRTS | 994 | 739 [739] | 15 [15] | 234 [234] | 6 [6] | 220 |
 | B1 | EkstaP | 1071 | 1036 [1036] | 8 [8] | 25 [25] | 2 [2] | 145 |
 | B1 | traditional rule | 1166 | 1166 [1166] | 0 [0] | 0 [0] | 0 [0] | 50 |
@@ -27,12 +29,12 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | held-out | EkstaP | 596 | 540 [540] | 0 [0] | 56 [56] | 0 [0] | 2 |
 | held-out | traditional rule | 598 | 598 [598] | 0 [0] | 0 [0] | 0 [0] | 2 |
 | B1b | ValueRTS v2.6.0 | 181 | 180 [180] | 0 [0] | 1 [1] | 0 [0] | 3 |
-| B1b | testmon | 111 | 89 [89] | 0 [0] | 22 [19] | 0 [3] | 72 |
+| B1b | testmon | 130 | 81 [81] | 0 [0] | 49 [46] | 0 [3] | 53 |
 | B1b | NameRTS | 24 | 20 [20] | 1 [1] | 1 [1] | 2 [2] | 143 |
 | B1b | EkstaP | 24 | 24 [24] | 0 [0] | 0 [0] | 0 [0] | 160 |
 | B1b | traditional rule | 181 | 181 [181] | 0 [0] | 0 [0] | 0 [0] | 3 |
 | B3 | ValueRTS v2.6.0 | 314 | 268 [265] | 22 [25] | 22 [22] | 2 [2] | 8 |
-| B3 | testmon | 283 | 189 [188] | 21 [22] | 37 [31] | 36 [42] | 6 |
+| B3 | testmon | 280 | 173 [172] | 20 [21] | 47 [42] | 40 [45] | 9 |
 | B3 | NameRTS | 274 | 196 [190] | 16 [22] | 25 [21] | 37 [41] | 40 |
 | B3 | EkstaP | 314 | 305 [301] | 2 [6] | 4 [2] | 3 [5] | 8 |
 | B3 | traditional rule | 314 | 294 [292] | 20 [22] | 0 [0] | 0 [0] | 8 |
@@ -42,7 +44,7 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | Benchmark | Tool | Pair-scenarios | Safe by both | Affected only | Failing only | Neither | Not computable |
 |---|---|---|---|---|---|---|---|
 | B1 | ValueRTS v2.6.0 | 1166 | 1047 [1047] | 3 [3] | 116 [116] | 0 [0] | 50 |
-| B1 | testmon | 881 | 741 [740] | 3 [4] | 132 [124] | 5 [13] | 335 |
+| B1 | testmon | 881 | 733 [732] | 4 [5] | 139 [131] | 5 [13] | 335 |
 | B1 | NameRTS | 994 | 739 [739] | 15 [15] | 234 [234] | 6 [6] | 220 |
 | B1 | EkstaP | 1071 | 1036 [1036] | 8 [8] | 25 [25] | 2 [2] | 145 |
 | B1 | traditional rule | 1166 | 1166 [1166] | 0 [0] | 0 [0] | 0 [0] | 50 |
@@ -52,12 +54,12 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | held-out | EkstaP | 596 | 540 [540] | 0 [0] | 56 [56] | 0 [0] | 2 |
 | held-out | traditional rule | 598 | 598 [598] | 0 [0] | 0 [0] | 0 [0] | 2 |
 | B1b | ValueRTS v2.6.0 | 181 | 180 [180] | 0 [0] | 1 [1] | 0 [0] | 3 |
-| B1b | testmon | 111 | 91 [91] | 0 [0] | 20 [17] | 0 [3] | 72 |
+| B1b | testmon | 130 | 106 [106] | 0 [0] | 24 [21] | 0 [3] | 53 |
 | B1b | NameRTS | 24 | 20 [20] | 1 [1] | 1 [1] | 2 [2] | 143 |
 | B1b | EkstaP | 24 | 24 [24] | 0 [0] | 0 [0] | 0 [0] | 160 |
 | B1b | traditional rule | 181 | 181 [181] | 0 [0] | 0 [0] | 0 [0] | 3 |
 | B3 | ValueRTS v2.6.0 | 314 | 278 [275] | 23 [26] | 12 [12] | 1 [1] | 8 |
-| B3 | testmon | 283 | 193 [192] | 23 [24] | 33 [27] | 34 [40] | 6 |
+| B3 | testmon | 280 | 191 [190] | 25 [26] | 29 [24] | 35 [40] | 9 |
 | B3 | NameRTS | 274 | 196 [190] | 16 [22] | 25 [21] | 37 [41] | 40 |
 | B3 | EkstaP | 314 | 305 [301] | 2 [6] | 4 [2] | 3 [5] | 8 |
 | B3 | traditional rule | 314 | 294 [292] | 20 [22] | 0 [0] | 0 [0] | 8 |
@@ -67,7 +69,7 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | Benchmark | Tool | per test, plain | per file, plain |
 |---|---|---|---|
 | B1 | ValueRTS v2.6.0 | 3 / 122 = 2.5% [0.8, 7.0] | 3 / 122 = 2.5% [0.8, 7.0] |
-| B1 | testmon | 2 / 90 = 2.2% [0.6, 7.7] | 3 / 90 = 3.3% [1.1, 9.3] |
+| B1 | testmon | 2 / 90 = 2.2% [0.6, 7.7] | 4 / 90 = 4.4% [1.7, 10.9] |
 | B1 | NameRTS | 15 / 98 = 15.3% [9.5, 23.7] | 15 / 98 = 15.3% [9.5, 23.7] |
 | B1 | EkstaP | 8 / 99 = 8.1% [4.2, 15.1] | 8 / 99 = 8.1% [4.2, 15.1] |
 | B1 | traditional rule | 0 / 122 = 0.0% [-0.0, 3.0] | 0 / 122 = 0.0% [-0.0, 3.0] |
@@ -77,12 +79,12 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | held-out | EkstaP | 0 / 17 = 0.0% [0.0, 18.4] | 0 / 17 = 0.0% [0.0, 18.4] |
 | held-out | traditional rule | 0 / 17 = 0.0% [0.0, 18.4] | 0 / 17 = 0.0% [0.0, 18.4] |
 | B1b | ValueRTS v2.6.0 | 0 / 173 = 0.0% [0.0, 2.2] | 0 / 173 = 0.0% [0.0, 2.2] |
-| B1b | testmon | 0 / 107 = 0.0% [0.0, 3.5] | 0 / 107 = 0.0% [0.0, 3.5] |
+| B1b | testmon | 0 / 125 = 0.0% [0.0, 3.0] | 0 / 125 = 0.0% [0.0, 3.0] |
 | B1b | NameRTS | 1 / 24 = 4.2% [0.7, 20.2] | 1 / 24 = 4.2% [0.7, 20.2] |
 | B1b | EkstaP | 0 / 24 = 0.0% [0.0, 13.8] | 0 / 24 = 0.0% [0.0, 13.8] |
 | B1b | traditional rule | 0 / 173 = 0.0% [0.0, 2.2] | 0 / 173 = 0.0% [0.0, 2.2] |
 | B3 | ValueRTS v2.6.0 | 22 / 314 = 7.0% [4.7, 10.4] | 23 / 314 = 7.3% [4.9, 10.8] |
-| B3 | testmon | 21 / 283 = 7.4% [4.9, 11.1] | 23 / 283 = 8.1% [5.5, 11.9] |
+| B3 | testmon | 20 / 280 = 7.1% [4.7, 10.8] | 25 / 280 = 8.9% [6.1, 12.8] |
 | B3 | NameRTS | 16 / 274 = 5.8% [3.6, 9.3] | 16 / 274 = 5.8% [3.6, 9.3] |
 | B3 | EkstaP | 2 / 314 = 0.6% [0.2, 2.3] | 2 / 314 = 0.6% [0.2, 2.3] |
 | B3 | traditional rule | 20 / 314 = 6.4% [4.2, 9.6] | 20 / 314 = 6.4% [4.2, 9.6] |
@@ -92,14 +94,14 @@ Written 2026-12-23T19:19:13Z by `research/v2/stats_affected.py write` from `resu
 | Benchmark | Tool | Incomplete (visible) | per test, plain | per file, plain |
 |---|---|---|---|---|
 | B1 | ValueRTS v2.6.0 | 3 | 3 / 3 = 100.0% [43.9, 100.0] | 3 / 3 = 100.0% [43.9, 100.0] |
-| B1 | testmon | 17 | 2 / 8 = 25.0% [7.1, 59.1] (9 n/c) | 3 / 8 = 37.5% [13.7, 69.4] (9 n/c) |
+| B1 | testmon | 18 | 2 / 9 = 22.2% [6.3, 54.7] (9 n/c) | 4 / 9 = 44.4% [18.9, 73.3] (9 n/c) |
 | B1 | NameRTS | 26 | 15 / 21 = 71.4% [50.0, 86.2] (5 n/c) | 15 / 21 = 71.4% [50.0, 86.2] (5 n/c) |
 | B1 | EkstaP | 10 | 8 / 10 = 80.0% [49.0, 94.3] | 8 / 10 = 80.0% [49.0, 94.3] |
 | B1b | testmon | 3 | — (3 n/c) | — (3 n/c) |
 | B1b | NameRTS | 12 | 1 / 3 = 33.3% [6.2, 79.2] (9 n/c) | 1 / 3 = 33.3% [6.2, 79.2] (9 n/c) |
 | B1b | EkstaP | 4 | — (4 n/c) | — (4 n/c) |
 | B3 | ValueRTS v2.6.0 | 24 | 22 / 24 = 91.7% [74.2, 97.7] | 23 / 24 = 95.8% [79.8, 99.3] |
-| B3 | testmon | 58 | 21 / 57 = 36.8% [25.5, 49.8] (1 n/c) | 23 / 57 = 40.4% [28.6, 53.3] (1 n/c) |
+| B3 | testmon | 62 | 20 / 60 = 33.3% [22.7, 45.9] (2 n/c) | 25 / 60 = 41.7% [30.1, 54.3] (2 n/c) |
 | B3 | NameRTS | 59 | 16 / 53 = 30.2% [19.5, 43.5] (6 n/c) | 16 / 53 = 30.2% [19.5, 43.5] (6 n/c) |
 | B3 | EkstaP | 5 | 2 / 5 = 40.0% [11.8, 76.9] | 2 / 5 = 40.0% [11.8, 76.9] |
 | B3 | traditional rule | 20 | 20 / 20 = 100.0% [83.9, 100.0] | 20 / 20 = 100.0% [83.9, 100.0] |
@@ -208,11 +210,10 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 - pvlib `ae7de9738e9714c5a87faece94f5f202486499ce` S (plain reference only): 1 missed: `tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated`; cause: removed or renamed name
 - pvlib `c18c79670528172194608ca60f84e517350fb94e` S (plain reference only): 1 missed: `tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated`; cause: removed or renamed name
 
-### testmon, B3 (0 fair, 21 plain only)
+### testmon, B3 (0 fair, 20 plain only)
 
 - pylint-dev__pylint `pylint-dev__pylint-4492::test/20240728_s` A (plain reference only): 4 missed: `tests/test_epylint.py::test_epylint_good_command`, `tests/test_epylint.py::test_epylint_strange_command`, `tests/test_self.py::TestRunTC::test_can_list_directories_without_dunder_init`, `tests/test_self.py::TestRunTC::test_do_not_import_files_from_local_directory`; cause: not diagnosed
 - pylint-dev__pylint `pylint-dev__pylint-5136::test/20250131_a` A (plain reference only): 2 missed: `tests/test_epylint.py::test_epylint_good_command`, `tests/test_epylint.py::test_epylint_strange_command`; cause: not diagnosed
-- sphinx-doc__sphinx `sphinx-doc__sphinx-10435::verified/20250` A (plain reference only): 27 missed: `tests/test_build_html.py::test_html5_output[includes.html-expect14]`, `tests/test_build_html.py::test_html5_output[includes.html-expect15]`, `tests/test_build_html.py::test_html5_output[includes.html-expect16]`, `tests/test_build_html.py::test_html5_output[includes.html-expect17]`, `tests/test_build_html.py::test_html5_output[includes.html-expect18]`, `tests/test_build_html.py::test_html5_output[includes.html-expect19]`, `tests/test_build_html.py::test_html5_output[includes.html-expect20]`, `tests/test_build_html.py::test_html5_output[includes.html-expect21]` … (+19); cause: state shared across test files
 - sympy__sympy `sympy__sympy-21596::verified/20250117_wa` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: file read as data
 - sympy__sympy `sympy__sympy-23808::test/20250227_sweage` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: file read as data
 - sympy__sympy `sympy__sympy-23808::test/20250131_amazon` A (plain reference only): 1 missed: `sympy/testing/tests/test_code_quality.py::test_files`; cause: file read as data
@@ -241,7 +242,7 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 | B1b | NameRTS | the tool has no result (did not run, error or no row) | 17 |
 | B1b | NameRTS | the tool's entry was scored without one | 12 |
 | B1b | ValueRTS v2.6.0 | the tool's entry was scored without one | 3 |
-| B1b | testmon | the tool's entry was scored without one | 72 |
+| B1b | testmon | the tool's entry was scored without one | 53 |
 | B1b | testmon | the tool has no result (did not run, error or no row) | 1 |
 | B1b | traditional rule | the tool's entry was scored without one | 3 |
 | B1 | EkstaP | the tool's entry was scored without one | 143 |
@@ -264,7 +265,7 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 | B3 | NameRTS | the tool's entry was scored without one | 2 |
 | B3 | ValueRTS v2.6.0 | the tool's entry was scored without one | 8 |
 | B3 | testmon | the tool has no result (did not run, error or no row) | 33 |
-| B3 | testmon | the tool's entry was scored without one | 6 |
+| B3 | testmon | the tool's entry was scored without one | 9 |
 | B3 | traditional rule | the tool's entry was scored without one | 8 |
 | held-out | EkstaP | the tool's entry was scored without one | 2 |
 | held-out | EkstaP | the tool has no result (did not run, error or no row) | 2 |
@@ -281,4 +282,5 @@ Reading the gap: r2 against the paper checks we read its files as it did; r1 aga
 - What cannot be computed: a per-test execution reference at the patched state (the maps are recorded at the base, as for every benchmark), and NameRTS's own ground truth, which exists only for its 8 projects.
 
 Recomputed reference against stored `skipped_func`: 0 mismatches; fair recomputation errors: 0.
+
 
