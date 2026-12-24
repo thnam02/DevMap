@@ -1288,3 +1288,43 @@ rules. Both are fixed here, before the committed run:
   changed files.
 
 The other rules are unchanged. Case selection and output are unchanged.
+
+## 17. Exploratory: what ValueRTS's "always-run for other reasons" tests are, loguru, pylint, datasette (user, 2026-12-23 ~19:05Z; recorded 2026-12-25 before any number of this breakdown)
+
+The request (user, 23 Dec): from the item 4 table of 23 Dec (NIGHT_WATCH_1221.md 2026-12-23T19:03Z, "tests with no
+usable record"), column "always-run for other reasons", say for loguru, pylint and datasette what these tests are (no
+map entry, parametrised ids that differ between runs, tests generated at collection, other), with counts and the three
+largest groups by time. Stored maps only. No definition was written down before; this section is it. Script:
+`always_run_1225.py`, committed before its numbers.
+
+**Data** (item 4's): every row of results/b1/<project>/rerun-v2.6.0/rows.jsonl with status ok, scenarios S and F
+whose proviso entry has a selection and no timeout; the row's map (`rerun.map`); the v2.6.0 selection (the
+`selections_rerun` side file, key "v2.6.0"; None = full suite); the plain run's `base_outcomes.json` beside the map;
+the row's `universe_s`.
+
+**The column** (item 4's definition): a test of a map whose entry is not `unrecorded` (set-up failed or never
+reported; those are item 4's "set-up failures" column) and either (own) its own `always` flag is set, or (fixture) one
+of its fixture keys is an `always` key of the map's `__fixtures__`. The recorder (covplugin.py) sets `always` when the
+test, or a fixture it ran, started a subprocess whose program can run the package's code (a Python interpreter,
+pytest, a shell, a launcher, a command named after the package) or whose arguments it could not read, launched a
+multiprocessing process or forked without a worker record, or a worker's record could not be merged. The map does not
+store which of these happened.
+
+**Kinds**, each selected test one kind, first match:
+1. *own*, split by static evidence in the test file at the row's parent commit (git show; "likely", not established):
+   *subprocess* (the file uses subprocess / Popen / sys.executable / os.system / pexpect), *process/fork*
+   (multiprocessing / Process( / os.fork / process pools / concurrent.futures / joblib), else *reason not established*;
+2. *fixture* (the always fixture keys are listed);
+   (1 + 2 = the column; it is checked against item 4's mean / median, loguru 8.436 / 11.546%, pylint 6.722 / 7.885%,
+   datasette 6.882 / 7.605%; a difference is reported, not adjusted.)
+3. beside the column, the user's other kinds, which the column cannot hold by its definition (a test with no map
+   entry has no flag) but which the tool also always runs (impact: a test the map does not know runs):
+   *nomap-param*: a selected universe test with no map entry, a parametrised id ("[...]") whose function has map
+   entries with other parameters (ids that differ between runs); *nomap-gen*: no map entry for its function at all
+   (generated at collection, or not seen at record); *nomap-other*.
+
+**Time**: summed plain-run base seconds of selected tests that passed in the plain run, over `universe_s`, per
+scenario (a full-suite selection counts 0, item 4's rule); mean and median over scenarios. **Groups**: test file plus
+function, parameters dropped; the three largest by mean share, per kind and for the column. Beside: the number of
+tests in every non-full selection of the project. Output: results/stats/ALWAYS_RUN_1225.md and
+results/stats/always_run_1225.json.
