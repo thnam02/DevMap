@@ -3644,3 +3644,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   open) and removal of /tmp tmp* / pytest-of-* entries older than 24 h not in use (tmux gzlogs2). Disk 39 -> 47 GB
   within 4 min (still running). Every file listed in ~/cloud-logs/disk-1224.log. No row file, map or testmon
   database touched.
+
+## 2026-12-24T22:44Z: check 22:44Z
+- Cloud: scheduler alive; 10 running (sqlalchemy nrek 8, 24 of 56 ranks ok, fourth wave since 22:32Z; urllib3 c1,
+  c2). No failure. Load 9.9, 81 GiB available, disk 51 GB after the clean-up.
+- PC: ablation b1 pvlib done (50 records, exit 0, b8ef664ea), pygments started 22:41Z. C: 38 GB, 32 sessions.
+- FRONTIER helper ended without a report; asked for its state (it waits for sqlalchemy's round).
