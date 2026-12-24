@@ -145,6 +145,10 @@ def main():
          "Break-even = recording s / saving per change s = changes needed to pay back one recording, from the "
          "project's median saving and (beside) its mean saving. \"never\": the saving is zero or negative (the tool "
          "costs more than running the full suite).", "",
+         "Clocks: recording seconds are wall clock as Track F ran them (ValueRTS with B1's 4 recording processes, "
+         "testmon in one process); full-suite and test seconds are summed per-test durations of the plain run "
+         "(`universe_s`, `test_s`), selection seconds wall clock. A break-even below 1 means one recording costs less "
+         "than the time one selection saves.", "",
          "| Project | Items | full suite median s | ValueRTS recording s | ValueRTS saving median / mean s (items < 0) | "
          "ValueRTS break-even, median / mean | testmon recording s | testmon saving median / mean s (items < 0) | "
          "testmon break-even, median / mean |", "|---|---|---|---|---|---|---|---|---|"]
