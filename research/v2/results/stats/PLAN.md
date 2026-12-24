@@ -1272,3 +1272,19 @@ the recorded functions in changed files (def lines checked against the changed f
 **Output.** research/v2/b1c_causes_20261225.py (committed before its output) -> results/b1c/CAUSES_B1C_20261225.md and
 .json: one row per case, then a count by cause per tool (cases and missed tests), each marked established or likely.
 Labelled "Exploratory, post hoc diagnosis (not part of the declared tests; H1/H2 unchanged)".
+
+### 16a. Two rule changes after a trial run (helper, 2026-12-24 ~20:30Z; before any committed output)
+
+A trial run of the script, with its output written only to /tmp and not kept, showed two problems with section 16's
+rules. Both are fixed here, before the committed run:
+- **Rule 6 was too broad.** It fired on any session fixture used by every test of the project, such as dask's
+  `allow_distributed_async_clients` and datasette's `check_actions_are_documented`. It is narrowed:
+  - **Applies when:** the test uses a module-scoped fixture instance (`<name>@<test file>[0]` in the map's `fx`);
+    tests of its file that share that instance hold a changed function, in their own records or their fixtures'
+    records; and neither the test's own record nor its own fixtures hold one.
+  - **Established** when the shared fixture's name says it holds a shared result or cache. **Likely** otherwise.
+- **New rule 7a, checked before rule 6.** "Import-time value" is established when the test enumerates a module's names
+  (`dir(`), the change adds names bound at module level in a changed file, and the record holds no block of the
+  changed files.
+
+The other rules are unchanged. Case selection and output are unchanged.
