@@ -2825,3 +2825,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   92 B1b items replayed on a rebuilt commit with another id (in memory; all equal Track E's default), given apart.
 - Helper's note for the user: v262_rerun's timing gate matches "b1b" inside tmux spawn-scope UUIDs (blocked the
   helper once); the v262 job's gate has the same weakness. Not changed.
+
+## 2026-12-24T02:48Z: check (user awake ~02:45Z, asked for a report)
+- Overload check 02:44-02:47Z (newest row per rank): sympy 36 rows, none flagged. dask 53 rows: r49's rerun row
+  (02:15Z) clean; r60's rerun row (02:24Z) flagged again, kind C, dask/tests/test_order.py::
+  test_string_ordering_dependents: kept with the second flag as recorded, no third run (rule 639fe8b22). dask rerun
+  record now: 8 reruns (r1, r9, r13, r17, r23, r30, r49, r60): 6 clean, 2 kept with a second flag (r23, r60).
+- Cloud 02:44Z: dask 53/58 (r63, r79 running), sympy 34/52 (7 running), sqlalchemy rerun r43 done (42 ENDs, all rc 0);
+  tier 2 61 exit 0. Load 51/50/41; fillband holds tier 3 since 02:40Z. Memory 95 GiB available, disk 112 GiB free.
+  cmp40wait: 23 a) pairs left. Note: running nrek units pinned to CPUs 20-23,28,29; the comparison lanes wait for
+  units on CPUs 28/29 to end (nothing killed).
+- PC: C: 12.07 GiB, pulls OK (02:28Z, 25 files), unpushed 0.
