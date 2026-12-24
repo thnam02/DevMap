@@ -3070,3 +3070,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   round cmp40b): datasette 0, 1, 2, 15. All wait for a tier-3 unit (pylint r39 nrek) pinned to those CPUs.
 - Watcher (cloud /tmp/c40mon2.sh) reports both comparisons per pair. Facts-table helper started (read only;
   results/RECORDING_PROCESSES.md).
+
+## 2026-12-24T05:44Z: check
+- Cloud 05:44Z: tier 1 a) dask 58/58 DONE (progress 05:25Z), sympy 47/52 (4 running); dask's overload check
+  started (tmux lcds; previous output read first: dask 53 rows, r23/r60 kept with their second flag, sympy 36 clean).
+  Tier 3 dask nrek on dask's CPU set. cmp40 lanes A/B and control lane D started their pairs 05:43Z. Tier 2: 64 exit 0.
+  Load 28/32/39; memory 74 GiB available; disk 97 GiB free. Job-hours 234.35.
+- PC: re-recording B1b sphinx 65/85, B3 37/84, pylint-4339 to do; datasette 52/52. C: 11.89 GiB (12,180 MiB):
+  under the checklist's 12 GB, from the re-recordings' new databases (script pauses at 9.5 GiB); pulls continue
+  (pause at 8 GiB). Pull 05:26Z, unpushed 0.
