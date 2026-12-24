@@ -3079,3 +3079,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: re-recording B1b sphinx 65/85, B3 37/84, pylint-4339 to do; datasette 52/52. C: 11.89 GiB (12,180 MiB):
   under the checklist's 12 GB, from the re-recordings' new databases (script pauses at 9.5 GiB); pulls continue
   (pause at 8 GiB). Pull 05:26Z, unpushed 0.
+
+## 2026-12-24T05:51Z: recording-process facts table; xarray correction; duplicate standing rows
+- results/RECORDING_PROCESSES.md 08dc47eff (helper, read only; checked: thnam02, one file). B1 PC: 4 processes per
+  map for all projects but sympy (12, unit vo-sympy-main); xarray on CPU 9, sqlalchemy on CPUs 0-5 from rank 2, the
+  rest not bound. B1b: 4 (sphinx 57 rows at 1 on CPUs 6-8; pytest 1 row at 1). B3: 4 (launcher default; CPU sets
+  from timing_note_beside). Held-out: 4, CPUs 6,7,8,10,11. B1c: first round 31 processes; reruns and cmp40 11.
+- Correction (B1C_PREREG.md 4465e659e): B1c xarray's 46 standing first-round rows were recorded at 31 processes on
+  one CPU each (verified on the rows: 58 rows at 31, 12 at 11); my report to the user said 11. Covered by item 4's rule.
+- For the user: several B1c ranks have two standing step-4 rows of the same commit, neither marked superseded
+  (datasette 0, 1; loguru, pvlib, pylint, seaborn 0; pygments 0, 1; xarray 0, 1); which one scoring reads is not
+  established.
+- cmp40b datasette 0 (11 vs 11): S/F same; funcs differ on 183 tests (233 at 11 vs 31): the once-per-process
+  difference also appears between two 11-worker recordings.
