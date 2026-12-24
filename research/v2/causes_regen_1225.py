@@ -32,6 +32,8 @@ KEEP = [("CAUSES_ALL_TOOLS.md", "CAUSES_ALL_TOOLS.pre-tmcg-20261225.md"),
         ("explore_part8_affected.namerts_final.json", "explore_part8_affected.namerts_final.pre-tmcg-20261225.json"),
         ("papercheck1224_item2.json", "papercheck1224_item2.pre-tmcg-20261225.json")]
 TMP = "/dev/shm/cr1225"
+RULE = ("**Scoring rule: the visible rule is the main scoring (`missed_visible`); the original rule (`missed`) is beside "
+        "it where a table gives both.**")
 
 
 def keep():
@@ -116,7 +118,7 @@ def main():
     extra += [f"- {b} {i}: {why}" for (b, i), why in PN.NEW_MISS_CAUSES.items()]
     for md, kept in ((SC.MD, KEEP[0][1]), (SF.MD, KEEP[1][1])):
         s = open(md).read().split("\n")
-        s[2:2] = [note.replace("{kept}", kept), ""]
+        s[2:2] = [RULE, "", note.replace("{kept}", kept), ""]
         if md == SC.MD:
             s += extra
         open(md, "w").write("\n".join(s) + "\n")
