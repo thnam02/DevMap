@@ -2780,3 +2780,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   4 still held). Memory 96 GiB available, disk 117 GiB free. B1c job-hours 200.49 at 01:28Z.
 - Overload check started again at 01:44Z (tmux lcds).
 - PC: C: 12.07 GiB free (12,364 MiB), pulls OK (01:28Z, 8 files), unpushed 0.
+
+## 2026-12-24T01:51Z: tier 1 d) runner written, tested, waiting for its start condition
+- b1c_tools.py 94378a04b: B1C_RECORD_AGAIN=1 with a B1C_ROUND records ValueRTS's map afresh in the round's own folder
+  instead of copying the step-4 map (rows tools-ROUND.jsonl, files PL.WORK/b1c-ROUND/b1/ID12, step-4 folder checked
+  unchanged). Without the variable nothing changes (the running nrek rounds are unaffected). Copied to the cloud (md5
+  equal).
+- cloud/cmp40_compare.py 25bc52094: per pair of cmp40.json, kept 31-worker artefacts against the 11-worker re-recording:
+  tests, per test funcs/classes/always/fx (time and ok not compared; ok differences counted beside), __global__,
+  __fixtures__, ValueRTS's S and F selections; verdict identical or the differences. Self-test on the cloud: a kept
+  map against itself "identical"; one test dropped + one value changed "map differs" (1, 1); no row "not run yet".
+- cloud/cmp40lane.sh b990330cd: one pair at a time on a reserved CPU (as vrlane.sh), keys b1ct-P-rN-cmp40-aK (outside
+  the scheduler), ValueRTS only, 11 workers, one retry.
+- cloud/cmp40wait.sh 3c325c76e (tmux cmp40wait, started 01:51Z): waits until dask + sympy pairs left < 8 (their places;
+  25 left now), then loguru r0 alone on CPU 28 as the one-pair test, compares it, and only then starts the other 39 on
+  lanes A (CPU 28) and B (CPU 29). A failed test stops it. Expected start ~05:00-06:00Z.
