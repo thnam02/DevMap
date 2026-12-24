@@ -1,3 +1,5 @@
+> Predates the 24 Dec 2026 testmon re-recordings. None of its testmon figures is affected: its rows are the November main-benchmark rows under results/<project>/ (planted bugs and real commits), none of them a re-recorded case. testmon's current figures on B1, B1b and B3: results/stats/STATS.md (52d8d9a69) and results/TESTMON_FIGURES_20261224.md.
+
 # sqlglot (7f1cf60c88; targets tests)
 
 ## Planted bugs: 95 changes, 59 break tests (778 failing tests)
