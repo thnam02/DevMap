@@ -3596,3 +3596,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Output results/stats/BREAKEVEN_1225.md 4112140e1, breakeven_1225.json d68d2c582. Pushed.
 - Break-even (changes, from the median saving; mean saving beside): ValueRTS 0.2 (sqlalchemy) to 14.9 (pygments), median over projects 0.9 (mean-based 1.0); testmon 1.3 (pvlib, seaborn) to 6.2 (loguru), median 2.6 (2.7). Every project pays back for both tools; no project has a median or mean saving at or below zero; items with a negative saving are counted per project (most: ValueRTS datasette 16, sqlglot 14; testmon sqlglot 21, sqlalchemy 14).
 - Clocks noted in the file: ValueRTS's recording is Track F's 4-process wall clock, testmon's one process; suite and test seconds are summed per-test durations.
+
+## 2026-12-24T21:30Z: night item (e), the subprocess toy (fork; the one allowed experiment)
+- Script research/v2/subprocess_toy_1225.py (11ca23bae), committed before the run; ValueRTS = proviso-v2.6.2 imported read-only from ~/devmap-v262 (47a424339, src clean); testmon 2.2.0 in a fresh venv copy in /dev/shm/st1225 (site-packages copied from ~/proviso-work/venv, the original only read). nice 19, ionice idle, 4G scope; run 21:29Z, exit 0.
+- Output results/subprocess_toy_20261225.json 2c959f1a2, write-up results/SUBPROCESS_TOY_20261225.md 0f2ca0bf7 (exact commands and outputs). Pushed. /dev/shm temp dirs of items (a)-(e) deleted (own files only).
+- ValueRTS: the record holds none of the subprocess's code (funcs []) but marks both subprocess tests always; a change to compute_sub (reached only in the subprocess) selects both failing tests (complete); they are also selected for every other change (D, F).
+- testmon: its database holds only tests/test_sub.py for the subprocess tests; the change to compute_sub selects nothing: both failing tests missed. In-process changes select exactly the calling test.
