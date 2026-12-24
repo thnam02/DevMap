@@ -3398,3 +3398,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - B1C_PREREG.md 6d43fe4a1 (user ~14:50Z): unknown testmon short status reported two ways; duplicates of one
   adjustment: earliest complete scored. Freeze/score scripts being updated; nothing run for scoring yet.
 - PC: 30 tmux sessions, C: 38 GB, git clean.
+
+## 2026-12-24T15:14Z: check 15:14Z
+- Cloud: no failed unit; 12 running: sqlalchemy "more" 4 (156 rows, 0 errors; last pairs queued), xarray nrek 3
+  (taking long places as sqlalchemy's tier-2 runs end), pylint nrek 1, held-out NameRTS isolation 4.
+  Load 18, 76 GiB available, disk 55 GB. PC: C: 38 GB, git clean. Freeze/score scripts still being updated.
