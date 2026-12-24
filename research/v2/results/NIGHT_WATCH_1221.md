@@ -3618,3 +3618,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Stored-data items (helper) done and sent: CAUSES_ALL_TOOLS 2a65e63fd, AFFECTED_VS_FAILING 019d5f7c2, ORDERING
   8a8ee34eb, ALWAYS_RUN_1225 a3dfd889d, BREAKEVEN_1225 4112140e1, SUBPROCESS_TOY_20261225 0f2ca0bf7. Possible draft
   conflict: ORDERING B3 testmon comparison 39/11 (Holm 2.7e-4) -> 27/11 (Holm 0.042); recorded, nothing acted on.
+
+## 2026-12-24T21:44Z: check 21:44Z
+- Cloud: scheduler alive; 9 running (sqlalchemy nrek 8, 16 of 56 ranks ok; urllib3 isolation c3). No failure. Load
+  9.3, 86 GiB available, disk 46 GB.
+- PC: 32 tmux sessions; ablation (v262_jobs3) on b1 pvlib, items progressing since 21:31:56Z; C: 38 GB.
