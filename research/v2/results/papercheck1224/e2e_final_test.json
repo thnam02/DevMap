@@ -1,0 +1,113 @@
+{
+ "k": 0,
+ "key": "b1/dask/001f4d0aa614f8f91f250f6df3def4779b083b1c/S",
+ "project": "dask",
+ "id": "001f4d0aa614f8f91f250f6df3def4779b083b1c",
+ "parent": "3801bedc7c71c83f37e836af71f740974c0434b3",
+ "block": "E20261224T091529Z",
+ "at": "2026-12-24T09:20:31Z",
+ "state": {
+  "at": "2026-12-24T09:20:31Z",
+  "loadavg": [
+   0.08,
+   0.03,
+   0.04
+  ],
+  "units": [
+   "v262job-1-3364102.scope"
+  ],
+  "v262_waiting": true,
+  "c_free_gib": 37.4,
+  "top": [
+   " 973919  3.1       1 ssh",
+   "   1015  1.0  331278 python3",
+   " 971889  0.1     316 python",
+   "    349  0.0  331315 systemd",
+   "3483715  0.0   56951 bash"
+  ]
+ },
+ "tool_commit": "47a4243395ab19f62e881fe64fb1a26951486ca3",
+ "warm": {
+  "rc": 0,
+  "process_s": 34.579,
+  "process_mono_s": 34.579,
+  "stderr": null,
+  "kind": "warm",
+  "pid": 973932,
+  "python": "/home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python",
+  "fix": null,
+  "impact": "/home/thnam/devmap-v262/src/dc_engine/impact.py",
+  "caches_before": [],
+  "map_load_s": 2.094,
+  "map_load_mono_s": 2.094,
+  "warm_s": 31.999,
+  "warm_mono_s": 31.999,
+  "base_snapshot": true,
+  "caches_after": [
+   "import_funcs.json",
+   "importstate_base.json",
+   "lookup_patterns.json",
+   "names_index3.json"
+  ]
+ },
+ "apply_s": 0.096,
+ "select": {
+  "rc": 0,
+  "process_s": 3.151,
+  "process_mono_s": 3.151,
+  "stderr": null,
+  "kind": "select",
+  "pid": 975300,
+  "python": "/home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python",
+  "fix": null,
+  "impact": "/home/thnam/devmap-v262/src/dc_engine/impact.py",
+  "caches_before": [
+   "import_funcs.json",
+   "importstate_base.json",
+   "lookup_patterns.json",
+   "names_index3.json"
+  ],
+  "map_load_s": 1.139,
+  "map_load_mono_s": 1.139,
+  "first_s": 1.773,
+  "first_mono_s": 1.773,
+  "per_base_parts_s": 0.021,
+  "parts": {
+   "a_base_snapshot": 0.0,
+   "a_import_funcs": 0.021,
+   "a_base_analyses": 0.0,
+   "b_snapshot": 0.0,
+   "c_rest": 1.752
+  },
+  "parts_mono": {
+   "a_base_snapshot": 0.0,
+   "a_import_funcs": 0.021,
+   "a_base_analyses": 0.0,
+   "b_snapshot": 0.0,
+   "c_rest": 1.752
+  },
+  "full": false,
+  "reason": null,
+  "selected_raw": 73,
+  "caches_after": [
+   "import_funcs.json",
+   "importstate_base.json",
+   "lookup_patterns.json",
+   "names_index3.json"
+  ]
+ },
+ "vs_trackf_v262": {
+  "equal": true,
+  "more": 0,
+  "fewer": 0,
+  "examples_more": [],
+  "examples_fewer": []
+ },
+ "vs_stored_v260": {
+  "equal": true,
+  "more": 0,
+  "fewer": 0,
+  "examples_more": [],
+  "examples_fewer": []
+ }
+}
