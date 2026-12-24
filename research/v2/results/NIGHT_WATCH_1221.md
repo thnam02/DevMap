@@ -3522,3 +3522,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - First 6 ok rows (ranks 1, 2, 3, 5, 6, 7; ended 20:22-20:23Z): 3,863-3,934 s each (median ~3,904 s, ~65 min), 8 runs
   side by side (one core each). Both tools' entries present, no error. Projection: 50 pairs left over 8 places =
   ~6.3 rounds x ~65 min = ~6.8 h: finish ~03:00-04:00Z on 25 Dec (cloud machine; not a timing figure).
+
+## 2026-12-24T20:39Z: item 1 done: testmon's complete datasette recording timed (quiet block)
+- tm_ds_timing_1224.py 61528a891 (committed before its numbers): tm_cwdguard_1224's recording (cwd plugin) and Track F's
+  testmon selection step (S), each in a new process, 52 B1 datasette pairs in Track F's order; tmux/scope
+  pc1224-timing-tmds (the v262 replay paused at its pair boundaries).
+- Test block M20261224T183004Z (1 item, 18:38:50-18:40:55Z) kept; run block M20261224T184118Z (52 items,
+  18:46:18-20:38:44Z, start load 0.48, end 0.99, CPUs 0-11) kept, other units seen: none. 52/52 ok, pytest exit 1
+  on all (the 2 known failing tests), 52/52 complete (no plain test without a record); selection equal to the
+  re-recording's on 50/52 (266eaddb7370: 3 fewer, 926c6ed2cbc7: 1 more; recordings differ run to run).
+- Recording s median 92.5 / mean 127.4 / total 6,622.6 (24 Dec re-recording, not quiet: 123.4 / 161.3; Track F's
+  recording 31.1 s was cut short). Selection S s median 2.24 / mean 2.17 (Track F on the old databases: 3.28 / 3.28).
+- TRACKF_E2E_FINAL testmon (re-recorded rows, datasette re-timed): median 20.0%, mean 39.3%, 56 over 100%; old row
+  beside 22.4 / 43.3 / 78 (reproduced exactly). ValueRTS first selection after recording 297 faster / 311 slower.
+- Commits: rows b415a56a7, blocks f4de0b62b, test 0c8508cc8; kept old TRACKF_E2E_FINAL.pre-tmds-20261224.md 70db9c9c6,
+  .json 197f3a36f; TRACKF_E2E_FINAL.md f4b6869b0, trackf_e2e_final.json 452de2b5f, TRACKF_RECORDINGS.md 4d4979b44 (new
+  file: no stored recording table existed; datasette testmon cell 92.5 s median, old 31.1 s beside).
