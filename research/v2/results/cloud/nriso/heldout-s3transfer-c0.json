@@ -1,0 +1,943 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/s3transfer/3f46a178efdf": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "3f46a178efdf0db6821ee5ef749b174833c8ca1a",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 41.9,
+    "universe": 748,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "as_is_check": {
+    "init_s": 77.4,
+    "did_not_run": null,
+    "universe": 748,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "isolated": {
+    "init_s": 118.3,
+    "did_not_run": null,
+    "universe": 748,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 209.7,
+   "at": "2026-12-24T07:23:20Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/30b8295ba114": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "30b8295ba11409b7c7910aa1a39304f43b493c16",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 41.5,
+    "universe": 742,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 70.1,
+    "did_not_run": null,
+    "universe": 742,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 73.7,
+   "at": "2026-12-24T07:53:09Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/7b476f7a09cf": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "7b476f7a09cf8656937eea5017c00b6f66f33078",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 42.3,
+    "universe": 717,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 64.3,
+    "did_not_run": null,
+    "universe": 717,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 67.1,
+   "at": "2026-12-24T07:54:17Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/3aef34e5d238": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "3aef34e5d2381dfdd3a0ab87ae435a6b8e95e37d",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 42.2,
+    "universe": 704,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 61.4,
+    "did_not_run": null,
+    "universe": 704,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 65.1,
+   "at": "2026-12-24T07:55:22Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/127fc61600f3": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "127fc61600f30fa9c1e4c9bf5e7bb84fbb9b9c00",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 38.6,
+    "universe": 695,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 91.7,
+    "did_not_run": null,
+    "universe": 695,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 96.7,
+   "at": "2026-12-24T08:08:31Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/dd5ba2a1e708": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "dd5ba2a1e708a484ad91148c403204224a226e60",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 39.2,
+    "universe": 689,
+    "S": {
+     "selected": 42,
+     "files": 2,
+     "time_share": 0.1009,
+     "test_s": 3.26,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 42,
+     "files": 2,
+     "time_share": 0.1009,
+     "test_s": 3.26,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 88.8,
+    "did_not_run": null,
+    "universe": 689,
+    "S": {
+     "selected": 42,
+     "files": 2,
+     "time_share": 0.1009,
+     "test_s": 3.26,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/unit/test_copies.py"
+     ]
+    },
+    "F": {
+     "selected": 42,
+     "files": 2,
+     "time_share": 0.1009,
+     "test_s": 3.26,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/unit/test_copies.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 93.4,
+   "at": "2026-12-24T08:10:05Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/54cdf1dc47ca": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "54cdf1dc47ca3184b88564a611b13502bf2ef077",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 35.4,
+    "universe": 688,
+    "S": {
+     "selected": 108,
+     "files": 5,
+     "time_share": 0.2134,
+     "test_s": 5.56,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 108,
+     "files": 5,
+     "time_share": 0.2134,
+     "test_s": 5.56,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 90.1,
+    "did_not_run": null,
+    "universe": 688,
+    "S": {
+     "selected": 108,
+     "files": 5,
+     "time_share": 0.2134,
+     "test_s": 5.56,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/functional/test_processpool.py",
+      "tests/integration/test_s3transfer.py",
+      "tests/unit/test_crt.py",
+      "tests/unit/test_processpool.py"
+     ]
+    },
+    "F": {
+     "selected": 108,
+     "files": 5,
+     "time_share": 0.2134,
+     "test_s": 5.56,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/functional/test_processpool.py",
+      "tests/integration/test_s3transfer.py",
+      "tests/unit/test_crt.py",
+      "tests/unit/test_processpool.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 95.4,
+   "at": "2026-12-24T08:11:40Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/5f876effa466": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "5f876effa4666e13d931cff9f403704ed603f000",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 35.3,
+    "universe": 688,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 90.0,
+    "did_not_run": null,
+    "universe": 688,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 93.9,
+   "at": "2026-12-24T08:13:14Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/8fdaa347ce1f": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "8fdaa347ce1ffd058375c104523c9e342024b691",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 35.1,
+    "universe": 686,
+    "S": {
+     "selected": 354,
+     "files": 8,
+     "time_share": 0.6673,
+     "test_s": 17.57,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 354,
+     "files": 8,
+     "time_share": 0.6673,
+     "test_s": 17.57,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 63.7,
+    "did_not_run": null,
+    "universe": 686,
+    "S": {
+     "selected": 354,
+     "files": 8,
+     "time_share": 0.6673,
+     "test_s": 17.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/functional/test_delete.py",
+      "tests/functional/test_download.py",
+      "tests/functional/test_manager.py",
+      "tests/functional/test_upload.py",
+      "tests/unit/test_download.py",
+      "tests/unit/test_futures.py",
+      "tests/unit/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 354,
+     "files": 8,
+     "time_share": 0.6673,
+     "test_s": 17.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_copy.py",
+      "tests/functional/test_delete.py",
+      "tests/functional/test_download.py",
+      "tests/functional/test_manager.py",
+      "tests/functional/test_upload.py",
+      "tests/unit/test_download.py",
+      "tests/unit/test_futures.py",
+      "tests/unit/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 67.5,
+   "at": "2026-12-24T08:50:40Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/0b00ce1cb23d": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "0b00ce1cb23d3ef733b6dbaab791aa0980358903",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 34.9,
+    "universe": 684,
+    "S": {
+     "selected": 109,
+     "files": 2,
+     "time_share": 0.3121,
+     "test_s": 9.06,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 109,
+     "files": 2,
+     "time_share": 0.3121,
+     "test_s": 9.06,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 53.5,
+    "did_not_run": null,
+    "universe": 684,
+    "S": {
+     "selected": 109,
+     "files": 2,
+     "time_share": 0.3121,
+     "test_s": 9.06,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_download.py",
+      "tests/unit/test_download.py"
+     ]
+    },
+    "F": {
+     "selected": 109,
+     "files": 2,
+     "time_share": 0.3121,
+     "test_s": 9.06,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_download.py",
+      "tests/unit/test_download.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 56.8,
+   "at": "2026-12-24T08:51:36Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/1cf8b4d478a4": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "1cf8b4d478a4f6baf9eae1e68cbd00c72688beff",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 34.9,
+    "universe": 683,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 53.3,
+    "did_not_run": null,
+    "universe": 683,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/functional/test_crt.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 56.4,
+   "at": "2026-12-24T08:52:33Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/c4d0f878c38c": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "c4d0f878c38cf19bc0540a9b921b0a33f5724eb7",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 34.4,
+    "universe": 679,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 70.7,
+    "did_not_run": null,
+    "universe": 679,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 74.4,
+   "at": "2026-12-24T08:53:47Z",
+   "machine": "cloud"
+  },
+  "HO/s3transfer/f6e0cf3b5f47": {
+   "bench": "held-out",
+   "project": "s3transfer",
+   "id": "f6e0cf3b5f470d6822550958035cd9d609e488d2",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "s3transfer/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 35.0,
+    "universe": 673,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 62.4,
+    "did_not_run": null,
+    "universe": 673,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 66.2,
+   "at": "2026-12-24T08:54:53Z",
+   "machine": "cloud"
+  }
+ }
+}
