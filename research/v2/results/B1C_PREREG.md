@@ -633,3 +633,9 @@ any tool comparison seen; before the freeze file is committed).**
    rows from the same adjustment, the earliest complete one is scored.
 3. Then as given: freeze file, stop check, scoring script committed, one run, SCORE_20261224.md pushed and sent.
 4. Then the paper-numbers script, with testmon's end-to-end figures recomputed beside TRACKF_E2E_FINAL.md's ValueRTS row.
+
+**Duplicate re-recordings: fallback (user, 24 December 2026, ~15:20Z; no tool comparison seen; before the freeze file
+is committed).** datasette ranks 5 and 6: if the earlier re-recording's completeness cannot be shown from stored
+evidence (the row's own counts, the run's log, the 24 Dec check outputs), the later one is scored, whose database
+exists and passes the check. The freeze file records which row is scored for each rank and on what evidence. The same
+fallback applies to any other duplicate pair: the earliest row whose completeness can be shown is scored.
