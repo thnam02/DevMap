@@ -585,3 +585,11 @@ selections at 11 against 31 recording processes only).**
    rerun, as the rerun rule allows) before scoring. The verdict is reported per project; the work waits for the user
    only if a project fails.
 5. Scoring waits for the user's go.
+
+**Correction to the amendment of 24 December ~05:45Z (main session, 24 December 2026, ~06:00Z; a correction of fact, no
+decision changed).** Its item 1 says B1c's sqlalchemy and xarray recordings are at 11 recording processes. That holds
+for sqlalchemy (all 56 standing rows: 11 processes on CPUs 30-31). For xarray it holds only for the 12 reruns (11
+processes on CPU 28 or 29); its standing first-round rows (46 rows, 44 ranks) were recorded with 31 processes, each on
+one CPU of 0-7 (results/RECORDING_PROCESSES.md 08dc47eff; row fields mem.record_processes and cpu_set). The statement
+came from the main session's report to the user, not from the rows. xarray's 31-process rows are covered by item 4's
+rule like every project's.
