@@ -2973,3 +2973,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (tests/lint/unittest_lint.py) in its SWE re-recordings only. Controls again (control2 ->
   results/papercheck1224/tm_ignore_controls.json) started 04:57Z: datasette, sphinx-10021, pvlib. Re-recording of the
   170 sphinx/pylint cases only if they pass; then listed in TOOL_ADJUSTMENTS.md. dask's 2 stay flagged (rule 5).
+
+## 2026-12-24T05:06Z: adjustment controls pass, listed, re-recording started; cmp40 started after a path fix
+- Controls with the file-ignore (results/papercheck1224/tm_ignore_controls.json 867dda032): all pass. sphinx-10021
+  1,753 recorded = all collected but test_quickstart.py's tests (plain 1,742: 1,732 recorded + the file's 10 always
+  selected; no INTERNALERROR); pvlib 1,433 = 1,433, S/F selection identical; datasette complete.
+- TOOL_ADJUSTMENTS.md b03fa50b2: the row (sphinx test_quickstart.py, pylint 2.8 unittest_lint.py, 24 Dec re-recordings).
+- Re-recording of B1b sphinx 85, B3 sphinx 84, pylint-4339 started 05:03Z on the PC (tmux pc1224tm2, 4 workers,
+  --only swe). B1 dask 2 not included (rule 5: flagged "testmon recording short"). loguru: for the user.
+- cmp40: test pair loguru r0 (05:02-05:03Z, exit 0) first compared as "no 11-worker map": a wrong path in
+  cmp40_compare.py (W/b1c-cmp40 instead of W/PROJECT/b1c-cmp40), fixed c750679f1 and deployed; verdict "map differs"
+  (per-test funcs of 2 tests differ: test_pickling_file_handler_rotation[10:00], [rotation3]; tests, fixtures counts and
+  S/F selections identical). cmp40wait restarted 05:04Z: lanes A (20 pairs, CPU 28) and B (19, CPU 29) started.
