@@ -1,0 +1,3371 @@
+{
+ "written": "2026-12-24T19:53:32Z",
+ "script_sha256": "b77a6b38b35687f666ae3cd5a3f1befce3c3dc51a7037fc795a7666b82b5c5ee",
+ "testmon_version": null,
+ "plan": "results/stats/PLAN.md sections 16 and 16a",
+ "cases": [
+  {
+   "project": "datasette",
+   "rank": 64,
+   "id": "3c1012dcc2995d184ea24fe70e8ccd6580592aff",
+   "parent": "d8605ef4c2c054610d2f4fbf1c00d182afa617e4",
+   "part": "extension",
+   "change_class": "both",
+   "status": {
+    "proviso": {
+     "visible": false,
+     "original": false
+    },
+    "testmon": {
+     "visible": true,
+     "original": true
+    }
+   },
+   "failing": [
+    "tests/test_html.py::test_query_parameter_form_fields",
+    "tests/test_stored_queries.py::test_custom_params"
+   ],
+   "changed_files": [
+    {
+     "file": "datasette/templates/_sql_parameter_scripts.html",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/templates/_sql_parameters.html",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/views/execute_write.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 1,
+      "function body": 1
+     },
+     "tm_changed": [
+      -1345356100,
+      -971172526
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_render_form"
+     ],
+     "changed_def_lines": [
+      213
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "SQL_PARAMETER_FORM_PREFIX"
+     ]
+    },
+    {
+     "file": "datasette/views/query_helpers.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 12,
+      "module-level assignment": 1,
+      "blank": 1
+     },
+     "tm_changed": [
+      -76555399,
+      78989529
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_coerce_execute_write_payload"
+     ],
+     "changed_def_lines": [
+      281
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "SQL_PARAMETER_FORM_PREFIX"
+     ]
+    },
+    {
+     "file": "tests/test_api_write.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "tests/test_html.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "tests/test_stored_queries.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "proviso": {
+     "missed_visible": [
+      "tests/test_html.py::test_query_parameter_form_fields"
+     ],
+     "missed_original": [
+      "tests/test_html.py::test_query_parameter_form_fields"
+     ],
+     "source": {
+      "map": "WORK/datasette/b1/3c1012dcc299/covmap.json"
+     },
+     "tests": {
+      "tests/test_html.py::test_query_parameter_form_fields": {
+       "cause": "data file",
+       "basis": "likely",
+       "evidence": "the record holds the changed datasette/templates/_sql_parameter_scripts.html, datasette/templates/_sql_parameters.html and no changed Python function",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 1,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [
+         "datasette/views/query_helpers.py"
+        ],
+        "holds_changed_nonpython_file": [
+         "datasette/templates/_sql_parameter_scripts.html",
+         "datasette/templates/_sql_parameters.html"
+        ],
+        "other_tests_holding_changed_function": 27,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": [
+         "tests::check_actions_are_documented@[0]",
+         "tests::ds_client@[0]",
+         "tests::install_event_tracking_plugin@[0]"
+        ]
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "datasette",
+   "rank": 66,
+   "id": "6eaa9e31993d1b35a7252246aab31837a365ae56",
+   "parent": "911954347e4ad55ba4f5cf6b576095299e3b76a5",
+   "part": "extension",
+   "change_class": "both",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/test_docs.py::test_view_classes_are_documented"
+   ],
+   "changed_files": [
+    {
+     "file": "datasette/app.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 1,
+      "function body": 4
+     },
+     "tm_changed": [
+      1607414917,
+      926213379
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_routes"
+     ],
+     "changed_def_lines": [
+      2311
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "QueryEditView"
+     ]
+    },
+    {
+     "file": "datasette/default_query_actions.py",
+     "status": "A",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 2,
+      "blank": 5,
+      "decorator": 1,
+      "def line": 2,
+      "comment": 2,
+      "function body": 36
+     },
+     "tm_changed": [],
+     "tm_changed_names": [],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": [
+      "QueryResource",
+      "hookimpl",
+      "query_actions"
+     ]
+    },
+    {
+     "file": "datasette/plugins.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level assignment": 1
+     },
+     "tm_changed": [
+      -587319283
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "datasette/templates/_query_form_styles.html",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/templates/query_create.html",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/templates/query_delete.html",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/templates/query_edit.html",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/templates/query_list.html",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "datasette/views/query_helpers.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "def line": 11,
+      "function body": 16,
+      "blank": 2
+     },
+     "tm_changed": [
+      -277460619,
+      -206710281,
+      2081937692,
+      1134914244,
+      -1614826958,
+      -1865466518
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_apply_query_data_types",
+      "_inserted_row_url",
+      "_prepare_query_create",
+      "_prepare_query_update",
+      "_table_columns"
+     ],
+     "changed_def_lines": [
+      439,
+      480,
+      488,
+      535,
+      592
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "_query_edit_form_context"
+     ]
+    },
+    {
+     "file": "datasette/views/stored_queries.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "def line": 19,
+      "function body": 128,
+      "module-level import": 1,
+      "class-level statement": 4,
+      "blank": 13
+     },
+     "tm_changed": [
+      1258358134,
+      -1986145920
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "post"
+     ],
+     "changed_def_lines": [
+      341,
+      413,
+      470
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "QueryEditView",
+      "_query_edit_form_context"
+     ]
+    },
+    {
+     "file": "docs/changelog.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "docs/plugins.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "docs/sql_queries.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "tests/test_docs.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "tests/test_queries.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/test_docs.py::test_view_classes_are_documented"
+     ],
+     "missed_original": [
+      "tests/test_docs.py::test_view_classes_are_documented"
+     ],
+     "source": {
+      "testmon_db": "WORK/datasette/b1c-tmcg/b1/6eaa9e31993d/testmondata",
+      "testmon_db_mtime": "2026-12-24T04:44:56Z",
+      "testmon_db_now_mtime": "2026-12-24T04:44:56Z"
+     },
+     "tests": {
+      "tests/test_docs.py::test_view_classes_are_documented": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the test enumerates a module's names (dir()); the change adds module-level names app.py: QueryEditView; default_query_actions.py: QueryResource, hookimpl, query_actions; query_helpers.py: _query_edit_form_context; stored_queries.py: QueryEditView, _query_edit_form_context; the record holds no block of the changed files",
+       "record": {
+        "records": 1,
+        "files": {
+         "datasette/app.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 1492,
+          "same_file_tests_holding_changed_block": 3
+         },
+         "datasette/default_query_actions.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         },
+         "datasette/plugins.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 1381,
+          "same_file_tests_holding_changed_block": 3
+         },
+         "datasette/views/query_helpers.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 214,
+          "same_file_tests_holding_changed_block": 0
+         },
+         "datasette/views/stored_queries.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 19,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 1135,
+         "same_file_tests_holding_changed_function": 3,
+         "shared_fixtures": [
+          "tests/test_docs.py::documented_views@[0]",
+          "tests::check_actions_are_documented@[0]",
+          "tests::install_event_tracking_plugin@[0]"
+         ]
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pvlib",
+   "rank": 20,
+   "id": "d6379ef681f99c54cfea698728d71493ae25f1d7",
+   "parent": "7abccdaada618a374091d9ab6ab4aaecdb3a6b5b",
+   "part": "core",
+   "change_class": "docstring/formatting only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_basic",
+    "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_csv",
+    "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_epw",
+    "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_json",
+    "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_map_variables"
+   ],
+   "changed_files": [
+    {
+     "file": "docs/sphinx/source/whatsnew/v0.11.2.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/pvgis_tmy_test.csv",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/pvgis_tmy_test.dat",
+     "status": "D",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2020.csv",
+     "status": "D",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2020.epw",
+     "status": "D",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2020.json",
+     "status": "D",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2020.txt",
+     "status": "D",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2023.csv",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2023.epw",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2023.json",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_2005_2023.txt",
+     "status": "A",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/data/tmy_45.000_8.000_userhorizon.json",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pvlib/iotools/pvgis.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "docstring": 9,
+      "blank": 1
+     },
+     "tm_changed": [
+      633138440
+     ],
+     "tm_changed_names": [
+      "get_pvgis_tmy"
+     ],
+     "changed_def_lines": [
+      416
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "pvlib/tests/iotools/test_pvgis.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_basic",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_csv",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_epw",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_json",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_map_variables"
+     ],
+     "missed_original": [
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_basic",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_csv",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_epw",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_json",
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_map_variables"
+     ],
+     "source": {
+      "testmon_db": "WORK/pvlib/b1/d6379ef681f9/testmondata",
+      "testmon_db_mtime": "2026-12-22T15:28:27Z",
+      "testmon_db_now_mtime": "2026-12-22T15:28:27Z"
+     },
+     "tests": {
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_basic": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test names pvgis_tmy_test.dat, tmy_45.000_8.000_2005_2020.txt, which the change deletes",
+       "record": {
+        "records": 1,
+        "files": {
+         "pvlib/iotools/pvgis.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pvlib/iotools/pvgis.py",
+          "pvlib/tests/iotools/test_pvgis.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_csv": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test names pvgis_tmy_test.dat, tmy_45.000_8.000_2005_2020.csv, which the change deletes",
+       "record": {
+        "records": 1,
+        "files": {
+         "pvlib/iotools/pvgis.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pvlib/iotools/pvgis.py",
+          "pvlib/tests/iotools/test_pvgis.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_epw": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test names pvgis_tmy_test.dat, tmy_45.000_8.000_2005_2020.epw, which the change deletes",
+       "record": {
+        "records": 1,
+        "files": {
+         "pvlib/iotools/pvgis.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pvlib/iotools/pvgis.py",
+          "pvlib/tests/iotools/test_pvgis.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_json": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test names pvgis_tmy_test.dat, tmy_45.000_8.000_2005_2020.json, which the change deletes",
+       "record": {
+        "records": 1,
+        "files": {
+         "pvlib/iotools/pvgis.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pvlib/iotools/pvgis.py",
+          "pvlib/tests/iotools/test_pvgis.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "pvlib/tests/iotools/test_pvgis.py::test_read_pvgis_tmy_map_variables": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test names tmy_45.000_8.000_2005_2020.json, which the change deletes",
+       "record": {
+        "records": 1,
+        "files": {
+         "pvlib/iotools/pvgis.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pvlib/iotools/pvgis.py",
+          "pvlib/tests/iotools/test_pvgis.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 2,
+   "id": "e5e4cf7b61141a2eb9ce321360beaf279a07f223",
+   "parent": "27afd50c783af7ebe7bd7e3119699cceb075b545",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/examplefiles/boogie/test.bpl::"
+   ],
+   "changed_files": [
+    {
+     "file": "AUTHORS",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "CHANGES",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pygments/lexers/verification.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 13
+     },
+     "tm_changed": [
+      -2041805086
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/examplefiles/boogie/test.bpl.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/examplefiles/boogie/test.bpl::"
+     ],
+     "missed_original": [
+      "tests/examplefiles/boogie/test.bpl::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/e5e4cf7b6114/testmondata",
+      "testmon_db_mtime": "2026-12-22T16:57:35Z",
+      "testmon_db_now_mtime": "2026-12-22T16:57:35Z"
+     },
+     "tests": {
+      "tests/examplefiles/boogie/test.bpl::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/verification.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/verification.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 13,
+   "id": "94702fe584fefd899fb1ae473381c716af470640",
+   "parent": "147c5b3b7e61111a88888c4b88a7343ff1ba1418",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/examplefiles/kotlin/example.kt::"
+   ],
+   "changed_files": [
+    {
+     "file": "CHANGES",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "pygments/lexers/jvm.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 2,
+      "comment": 3
+     },
+     "tm_changed": [
+      -1302801806
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/examplefiles/kotlin/example.kt.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/kotlin/test_nullable_type_does_not_consume_following_char.txt",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/examplefiles/kotlin/example.kt::"
+     ],
+     "missed_original": [
+      "tests/examplefiles/kotlin/example.kt::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/94702fe584fe/testmondata",
+      "testmon_db_mtime": "2026-12-22T18:23:38Z",
+      "testmon_db_now_mtime": "2026-12-22T18:23:38Z"
+     },
+     "tests": {
+      "tests/examplefiles/kotlin/example.kt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/jvm.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 23,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/jvm.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 47,
+   "id": "e3a3c54b58c7f80bc4db887e471d4f91c77844ed",
+   "parent": "d7c3453e342dac319f58e4091f4ef183cc49d802",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/examplefiles/haskell/example.hs::",
+    "tests/examplefiles/lhs/Sudoku.lhs::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/haskell.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 3
+     },
+     "tm_changed": [
+      -973017794
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/examplefiles/haskell/example.hs.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/examplefiles/lhs/Sudoku.lhs.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/haskell/test_char_escape_literals.txt",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/examplefiles/haskell/example.hs::"
+     ],
+     "missed_original": [
+      "tests/examplefiles/haskell/example.hs::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/e3a3c54b58c7/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:08:51Z",
+      "testmon_db_now_mtime": "2026-12-22T20:08:51Z"
+     },
+     "tests": {
+      "tests/examplefiles/haskell/example.hs::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/haskell.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 14,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/haskell.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 49,
+   "id": "c3d93adb9827fc054c3c12b47bde31c781a36a93",
+   "parent": "4f06bcf8a5ba3f2b5bda24a26ccf041a1a65d91e",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/examplefiles/asn1/x509.asn1::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/asn1.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 4
+     },
+     "tm_changed": [
+      836979611
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/examplefiles/asn1/x509.asn1.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/asn1/negative-integer.txt",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/examplefiles/asn1/x509.asn1::"
+     ],
+     "missed_original": [
+      "tests/examplefiles/asn1/x509.asn1::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/c3d93adb9827/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:10:07Z",
+      "testmon_db_now_mtime": "2026-12-22T20:10:07Z"
+     },
+     "tests": {
+      "tests/examplefiles/asn1/x509.asn1::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/asn1.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/asn1.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 67,
+   "id": "bdd74ebf8e7accc93f149cae6f90fd4acd4560d9",
+   "parent": "ab32ec27604257c5aa48b7484bec1e9bccc9a4d5",
+   "part": "extension",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/snippets/elpi/test_pred.txt::",
+    "tests/snippets/elpi/test_quotations.txt::",
+    "tests/snippets/elpi/test_type.txt::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/elpi.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 36,
+      "blank": 2
+     },
+     "tm_changed": [
+      -1982373123
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/snippets/elpi/test_func.txt",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/elpi/test_pred.txt",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/elpi/test_quotations.txt",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/elpi/test_type.txt",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/snippets/elpi/test_pred.txt::",
+      "tests/snippets/elpi/test_quotations.txt::",
+      "tests/snippets/elpi/test_type.txt::"
+     ],
+     "missed_original": [
+      "tests/snippets/elpi/test_pred.txt::",
+      "tests/snippets/elpi/test_quotations.txt::",
+      "tests/snippets/elpi/test_type.txt::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/bdd74ebf8e7a/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:19:56Z",
+      "testmon_db_now_mtime": "2026-12-22T20:19:56Z"
+     },
+     "tests": {
+      "tests/snippets/elpi/test_pred.txt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/elpi.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/elpi.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "tests/snippets/elpi/test_quotations.txt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/elpi.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/elpi.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      },
+      "tests/snippets/elpi/test_type.txt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/elpi.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/elpi.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 75,
+   "id": "0c1efaf68410a31f1bc1c11b90299b32272e9e04",
+   "parent": "9b50756aa0891ba73a708e0dc2e5fadf1bd06b31",
+   "part": "extension",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/examplefiles/org/example.org::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/markup.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "comment": 1,
+      "class-level statement": 14
+     },
+     "tm_changed": [
+      81675156
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/examplefiles/org/example.org",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/examplefiles/org/example.org.output",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/examplefiles/org/example.org::"
+     ],
+     "missed_original": [
+      "tests/examplefiles/org/example.org::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/0c1efaf68410/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:20:12Z",
+      "testmon_db_now_mtime": "2026-12-22T20:20:12Z"
+     },
+     "tests": {
+      "tests/examplefiles/org/example.org::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/markup.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 74,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/markup.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 89,
+   "id": "96fff34d1196f95e556ba41a6eb90f358bd9916f",
+   "parent": "b03c2ac29da8e03b8463902734dbeb185d8b0876",
+   "part": "extension",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/snippets/tablegen/test_code_blocks.txt::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/tablegen.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 6,
+      "comment": 2
+     },
+     "tm_changed": [
+      348480059
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/snippets/tablegen/test_code_blocks.txt",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/snippets/tablegen/test_comments.txt",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/snippets/tablegen/test_code_blocks.txt::"
+     ],
+     "missed_original": [
+      "tests/snippets/tablegen/test_code_blocks.txt::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/96fff34d1196/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:20:11Z",
+      "testmon_db_now_mtime": "2026-12-22T20:20:11Z"
+     },
+     "tests": {
+      "tests/snippets/tablegen/test_code_blocks.txt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/tablegen.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 0,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/tablegen.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "pygments",
+   "rank": 112,
+   "id": "a9858663ed85219ed7475f5877b22b9cb49f660f",
+   "parent": "5822fd1fda4ded57651b6e95664da2c37bd0ed58",
+   "part": "extension",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/snippets/ini/test_quoted_entries.txt::"
+   ],
+   "changed_files": [
+    {
+     "file": "pygments/lexers/configs.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 8
+     },
+     "tm_changed": [
+      -249650667
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/snippets/ini/test_quoted_entries.txt",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/snippets/ini/test_quoted_entries.txt::"
+     ],
+     "missed_original": [
+      "tests/snippets/ini/test_quoted_entries.txt::"
+     ],
+     "source": {
+      "testmon_db": "WORK/pygments/b1/a9858663ed85/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:21:13Z",
+      "testmon_db_now_mtime": "2026-12-22T20:21:13Z"
+     },
+     "tests": {
+      "tests/snippets/ini/test_quoted_entries.txt::": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement",
+       "record": {
+        "records": 1,
+        "files": {
+         "pygments/lexers/configs.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 23,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "pygments/lexers/configs.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sqlglot",
+   "rank": 13,
+   "id": "65a0e22447fcca9ea4a89f6167954fbb872c8e6d",
+   "parent": "4b01d2ba95358e3746a4cd33541ff252e571f80e",
+   "part": "core",
+   "change_class": "both",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/test_optimizer.py::TestOptimizer::test_file_schema",
+    "tests/test_optimizer.py::TestOptimizer::test_journal",
+    "tests/test_optimizer.py::TestOptimizer::test_optimize",
+    "tests/test_optimizer.py::TestOptimizer::test_pushdown_projection",
+    "tests/test_optimizer.py::TestOptimizer::test_pushdown_projections_keeps_positionally_aliased_columns"
+   ],
+   "changed_files": [
+    {
+     "file": "sqlglot-integration-tests",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "sqlglot/optimizer/pushdown_projections.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 10,
+      "module-level statement": 2,
+      "comment": 85,
+      "module-level assignment": 4,
+      "class-level statement": 14,
+      "def line": 28,
+      "function body": 494,
+      "docstring": 73,
+      "blank": 68
+     },
+     "tm_changed": [
+      1727716827,
+      -706226081,
+      1118799613,
+      -127167770,
+      -1324202485,
+      197062701,
+      1980504323,
+      -1193617415,
+      1979309350
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_group_by_ordinal_refs",
+      "_is_implicit_group_by_all",
+      "_is_self_referencing_cte",
+      "_output_column_refs",
+      "_remove_unused_selections",
+      "collect",
+      "default_selection",
+      "pushdown_projections"
+     ],
+     "changed_def_lines": [
+      43,
+      55,
+      69,
+      73,
+      269,
+      355,
+      370,
+      383
+     ],
+     "removed_names": [
+      "PruningFrame",
+      "SELECT_ALL",
+      "SET_RETURNING_FUNCTIONS",
+      "_remove_unused_selections"
+     ],
+     "added_module_names": [
+      "DependencyNode",
+      "ProjectionReachability",
+      "_projection_properties",
+      "deque",
+      "projection_reachability",
+      "prune_projections"
+     ]
+    },
+    {
+     "file": "sqlglot/optimizer/qualify_columns.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 25,
+      "def line": 5,
+      "module-level import": 1,
+      "comment": 1
+     },
+     "tm_changed": [
+      384200322,
+      77059786,
+      -352888798
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_expand_order_by_and_distinct_on",
+      "_expand_positional_references"
+     ],
+     "changed_def_lines": [
+      489,
+      538
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "Counter"
+     ]
+    },
+    {
+     "file": "tests/fixtures/optimizer/optimizer.sql",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/fixtures/optimizer/pushdown_projections.sql",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/test_optimizer.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_projection"
+     ],
+     "missed_original": [
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_projection"
+     ],
+     "source": {
+      "testmon_db": "WORK/sqlglot/b1/65a0e22447fc/testmondata",
+      "testmon_db_mtime": "2026-12-22T15:17:31Z",
+      "testmon_db_now_mtime": "2026-12-22T15:17:31Z"
+     },
+     "tests": {
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_projection": {
+       "cause": "subprocess",
+       "basis": "established",
+       "evidence": "the test or a helper of its file uses ProcessPoolExecutor; the record holds no block of the changed files",
+       "record": {
+        "records": 1,
+        "files": {
+         "sqlglot/optimizer/pushdown_projections.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 63,
+          "same_file_tests_holding_changed_block": 14
+         },
+         "sqlglot/optimizer/qualify_columns.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 172,
+          "same_file_tests_holding_changed_block": 45
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": true,
+         "holds_function_of_changed_file": [
+          "sqlglot/optimizer/pushdown_projections.py",
+          "sqlglot/optimizer/qualify_columns.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 159,
+         "same_file_tests_holding_changed_function": 50,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sqlglot",
+   "rank": 37,
+   "id": "1a782c55a8f2bad4ac9ca7e28b1a1b1164840894",
+   "parent": "8c3b9893f72f0913fa0a8a4188d55c8cc6692ad5",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/dialects/test_singlestore.py::TestSingleStore::test_math_functions"
+   ],
+   "changed_files": [
+    {
+     "file": "sqlglot/generators/mysql.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 1,
+      "comment": 1,
+      "class-level statement": 1
+     },
+     "tm_changed": [
+      883090618
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": [
+      "if_sql"
+     ]
+    },
+    {
+     "file": "tests/dialects/test_mysql.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "tests/dialects/test_singlestore.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/dialects/test_singlestore.py::TestSingleStore::test_math_functions"
+     ],
+     "missed_original": [
+      "tests/dialects/test_singlestore.py::TestSingleStore::test_math_functions"
+     ],
+     "source": {
+      "testmon_db": "WORK/sqlglot/b1/1a782c55a8f2/testmondata",
+      "testmon_db_mtime": "2026-12-22T18:01:43Z",
+      "testmon_db_now_mtime": "2026-12-22T18:01:43Z"
+     },
+     "tests": {
+      "tests/dialects/test_singlestore.py::TestSingleStore::test_math_functions": {
+       "cause": "import-time value",
+       "basis": "established",
+       "evidence": "the record holds no block of the changed files; changed lines: class-level statement, module-level import",
+       "record": {
+        "records": 1,
+        "files": {
+         "sqlglot/generators/mysql.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 97,
+          "same_file_tests_holding_changed_block": 12
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sqlglot",
+   "rank": 69,
+   "id": "5cfb5997a99010940138670adf3d6b34ac5a0a08",
+   "parent": "5bd170049d9d4d079e7200f55eaaacde294d1ca1",
+   "part": "extension",
+   "change_class": "both",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/test_optimizer.py::TestOptimizer::test_pushdown_predicates"
+   ],
+   "changed_files": [
+    {
+     "file": "sqlglot/optimizer/pushdown_predicates.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 7,
+      "module-level assignment": 1,
+      "blank": 2
+     },
+     "tm_changed": [
+      -1125940170,
+      -516460230
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_replace_alias"
+     ],
+     "changed_def_lines": [
+      288
+     ],
+     "removed_names": [],
+     "added_module_names": [
+      "OPERATOR_EXPRESSIONS"
+     ]
+    },
+    {
+     "file": "tests/fixtures/optimizer/pushdown_predicates.sql",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_predicates"
+     ],
+     "missed_original": [
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_predicates"
+     ],
+     "source": {
+      "testmon_db": "WORK/sqlglot/b1/5cfb5997a990/testmondata",
+      "testmon_db_mtime": "2026-12-22T19:42:49Z",
+      "testmon_db_now_mtime": "2026-12-22T19:42:49Z"
+     },
+     "tests": {
+      "tests/test_optimizer.py::TestOptimizer::test_pushdown_predicates": {
+       "cause": "subprocess",
+       "basis": "established",
+       "evidence": "the test or a helper of its file uses ProcessPoolExecutor; the record holds no block of the changed files",
+       "record": {
+        "records": 1,
+        "files": {
+         "sqlglot/optimizer/pushdown_predicates.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 52,
+          "same_file_tests_holding_changed_block": 12
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": true,
+         "holds_function_of_changed_file": [
+          "sqlglot/optimizer/pushdown_predicates.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 7,
+         "same_file_tests_holding_changed_function": 3,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sqlglot",
+   "rank": 72,
+   "id": "64d6f59a4981d35f362fecc615a4e3ce764bebb7",
+   "parent": "70951c72dff3fb694040353e8db330756a242a7a",
+   "part": "extension",
+   "change_class": "function body only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/test_optimizer.py::TestOptimizer::test_simplify"
+   ],
+   "changed_files": [
+    {
+     "file": "sqlglot/optimizer/simplify.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "comment": 1,
+      "function body": 19,
+      "blank": 1
+     },
+     "tm_changed": [
+      -1576764528
+     ],
+     "tm_changed_names": [
+      "_simplify_comparison"
+     ],
+     "changed_def_lines": [
+      950
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/fixtures/optimizer/simplify.sql",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "tests/test_optimizer.py::TestOptimizer::test_simplify"
+     ],
+     "missed_original": [
+      "tests/test_optimizer.py::TestOptimizer::test_simplify"
+     ],
+     "source": {
+      "testmon_db": "WORK/sqlglot/b1/64d6f59a4981/testmondata",
+      "testmon_db_mtime": "2026-12-22T20:09:58Z",
+      "testmon_db_now_mtime": "2026-12-22T20:09:58Z"
+     },
+     "tests": {
+      "tests/test_optimizer.py::TestOptimizer::test_simplify": {
+       "cause": "subprocess",
+       "basis": "likely",
+       "evidence": "the test or a helper of its file uses ProcessPoolExecutor; the record holds other blocks of the changed file, not the changed one",
+       "record": {
+        "records": 1,
+        "files": {
+         "sqlglot/optimizer/simplify.py": {
+          "holds_block_of_file": true,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 5,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "sqlglot/optimizer/simplify.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 0,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": []
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sympy",
+   "rank": 52,
+   "id": "b7d92cef87a0d683302aed14bb2bb6f13fc94d54",
+   "parent": "3c33a8283cd02e2e012b57435bd6212ed915a0bc",
+   "part": "extension",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": true,
+     "original": true
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "sympy/core/tests/test_args.py::test_all_classes_are_tested"
+   ],
+   "changed_files": [
+    {
+     "file": "sympy/codegen/numpy_nodes.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "module-level import": 1,
+      "blank": 26,
+      "class-level statement": 6,
+      "docstring": 24,
+      "def line": 2,
+      "function body": 2
+     },
+     "tm_changed": [
+      234767998
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": [
+      "Max",
+      "Min",
+      "amax",
+      "amin",
+      "maximum",
+      "minimum"
+     ]
+    },
+    {
+     "file": "sympy/core/tests/test_args.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "sympy/printing/numpy.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "def line": 5,
+      "function body": 15,
+      "blank": 6
+     },
+     "tm_changed": [
+      1790331515,
+      1365070700,
+      1468451667,
+      -958163199,
+      518020576,
+      217739334,
+      1148850206,
+      -738073220,
+      1345312110,
+      976819239,
+      -66525112,
+      -1896834113,
+      282577061,
+      1475460049,
+      -1677080251,
+      569935509,
+      -1239558743,
+      -85048765,
+      1340237729,
+      -644222108,
+      -600112668,
+      -1630269500,
+      1508187556,
+      453645188,
+      160068534,
+      -1784732,
+      1912273574,
+      -260847052,
+      399026632,
+      -151768729,
+      -1091334849,
+      853691335,
+      195446812,
+      1291883462
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "__init__",
+      "_print_And",
+      "_print_BlockMatrix",
+      "_print_Ci",
+      "_print_Identity",
+      "_print_Integral",
+      "_print_MatrixBase",
+      "_print_Max",
+      "_print_Min",
+      "_print_Mod",
+      "_print_NDimArray",
+      "_print_Or",
+      "_print_Si",
+      "_print_SparseRepMatrix",
+      "_print_airyai",
+      "_print_airyaiprime",
+      "_print_airybi",
+      "_print_airybiprime",
+      "_print_arg",
+      "_print_assoc_legendre",
+      "_print_bernoulli",
+      "_print_betainc",
+      "_print_betainc_regularized",
+      "_print_fresnelc",
+      "_print_fresnels",
+      "_print_harmonic",
+      "_print_im",
+      "_print_lowergamma",
+      "_print_re",
+      "_print_sinc",
+      "_print_uppergamma"
+     ],
+     "changed_def_lines": [
+      47,
+      193,
+      200,
+      220,
+      223,
+      225,
+      228,
+      231,
+      235,
+      238,
+      241,
+      250,
+      257,
+      261,
+      329,
+      333,
+      348,
+      355,
+      362,
+      369,
+      376,
+      384,
+      389,
+      394,
+      399,
+      404,
+      409,
+      414,
+      418,
+      421,
+      439,
+      444,
+      469,
+      492,
+      497,
+      505
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "sympy/utilities/tests/test_lambdify.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "testmon": {
+     "missed_visible": [
+      "sympy/core/tests/test_args.py::test_all_classes_are_tested"
+     ],
+     "missed_original": [
+      "sympy/core/tests/test_args.py::test_all_classes_are_tested"
+     ],
+     "source": {
+      "testmon_db": "WORK/sympy/b1/b7d92cef87a0/testmondata",
+      "testmon_db_mtime": "2026-12-24T07:07:56Z",
+      "testmon_db_now_mtime": "2026-12-24T07:07:56Z"
+     },
+     "tests": {
+      "sympy/core/tests/test_args.py::test_all_classes_are_tested": {
+       "cause": "data file",
+       "basis": "established",
+       "evidence": "the test walks the package and reads its files as text; the record holds no changed block",
+       "record": {
+        "records": 1,
+        "files": {
+         "sympy/codegen/numpy_nodes.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 9,
+          "same_file_tests_holding_changed_block": 2
+         },
+         "sympy/printing/numpy.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 63,
+          "same_file_tests_holding_changed_block": 0
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [
+          "sympy::check_disabled@sympy/core/tests/test_args.py[0]",
+          "sympy::file_clear_cache@sympy/core/tests/test_args.py[0]"
+         ],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 0,
+         "examples": [],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [
+          "sympy/codegen/numpy_nodes.py",
+          "sympy/core/tests/test_args.py"
+         ],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 63,
+         "same_file_tests_holding_changed_function": 0,
+         "shared_fixtures": [
+          "sympy::check_disabled@sympy/core/tests/test_args.py[0]",
+          "sympy::file_clear_cache@sympy/core/tests/test_args.py[0]"
+         ]
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "dask",
+   "rank": 10,
+   "id": "5a3dfb42d4d6fd733e5e40d43c112ea687827449",
+   "parent": "1221d345e513d1d2381928c0ddf99fe61ec05e39",
+   "part": "core",
+   "change_class": "both",
+   "status": {
+    "proviso": {
+     "visible": false,
+     "original": false
+    },
+    "testmon": {
+     "visible": true,
+     "original": true
+    }
+   },
+   "failing": [
+    "dask/dataframe/dask_expr/tests/test_collection.py::test_len",
+    "dask/dataframe/dask_expr/tests/test_collection.py::test_serialization"
+   ],
+   "changed_files": [
+    {
+     "file": "dask/_expr.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 14,
+      "class-level statement": 1,
+      "blank": 1
+     },
+     "tm_changed": [
+      -980332358,
+      303942595,
+      1644333642
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "__reduce__",
+      "_reconstruct"
+     ],
+     "changed_def_lines": [
+      148,
+      152
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "dask/dataframe/dask_expr/_repartition.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 7,
+      "blank": 3,
+      "decorator": 1,
+      "def line": 2,
+      "comment": 1
+     },
+     "tm_changed": [
+      -107231853,
+      1269338062,
+      -347321441,
+      -1230785475,
+      325025875,
+      1206052657,
+      -1639611172,
+      -1551652294
+     ],
+     "tm_changed_names": [
+      "<module>",
+      "_clean_new_division_boundaries",
+      "_compute_mem_usages",
+      "_divisions",
+      "_get_mem_usages",
+      "_layer",
+      "_nsplits",
+      "_partition_boundaries"
+     ],
+     "changed_def_lines": [
+      52,
+      174,
+      192,
+      210,
+      214,
+      223,
+      248,
+      251,
+      393,
+      426,
+      430,
+      447,
+      452,
+      486,
+      499,
+      507
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "dask/dataframe/dask_expr/io/parquet.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "class-level statement": 1
+     },
+     "tm_changed": [
+      -2060181172
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "dask/dataframe/dask_expr/tests/test_collection.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "dask/tests/test_expr.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "proviso": {
+     "missed_visible": [
+      "dask/dataframe/dask_expr/tests/test_collection.py::test_len"
+     ],
+     "missed_original": [
+      "dask/dataframe/dask_expr/tests/test_collection.py::test_len"
+     ],
+     "source": {
+      "map": "WORK/dask/b1/5a3dfb42d4d6/covmap.json"
+     },
+     "tests": {
+      "dask/dataframe/dask_expr/tests/test_collection.py::test_len": {
+       "cause": "not diagnosed",
+       "basis": "-",
+       "evidence": "record holds a changed function: False; 4956 other tests hold one",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 1,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [
+         "dask/_expr.py",
+         "dask/dataframe/dask_expr/_repartition.py",
+         "dask/dataframe/dask_expr/tests/test_collection.py"
+        ],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 4956,
+        "same_file_tests_holding_changed_function": 886,
+        "shared_fixtures": [
+         "::allow_distributed_async_clients@[0]"
+        ]
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sqlalchemy",
+   "rank": 12,
+   "id": "05f32b3e0a628b39721e1f1b5185e23a45dc20b0",
+   "parent": "ba12aa03c46530fd47cfca2173676960a69bb31f",
+   "part": "core",
+   "change_class": "import-time only",
+   "status": {
+    "proviso": {
+     "visible": false,
+     "original": false
+    },
+    "testmon": {
+     "visible": true,
+     "original": false
+    }
+   },
+   "failing": [
+    "test/dialect/mssql/test_types.py",
+    "test/dialect/oracle/test_dialect.py",
+    "test/dialect/oracle/test_types.py",
+    "test/dialect/postgresql/test_types.py",
+    "test/dialect/test_suite.py"
+   ],
+   "changed_files": [
+    {
+     "file": "lib/sqlalchemy/testing/requirements.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "def line": 2
+     },
+     "tm_changed": [
+      723851867
+     ],
+     "tm_changed_names": [
+      "<module>"
+     ],
+     "changed_def_lines": [],
+     "removed_names": [
+      "update_returning_guard"
+     ],
+     "added_module_names": []
+    },
+    {
+     "file": "lib/sqlalchemy/testing/suite/test_dialect.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    },
+    {
+     "file": "test/requirements.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "proviso": {
+     "missed_visible": [
+      "test/dialect/mssql/test_types.py",
+      "test/dialect/oracle/test_dialect.py",
+      "test/dialect/oracle/test_types.py",
+      "test/dialect/postgresql/test_types.py",
+      "test/dialect/test_suite.py"
+     ],
+     "missed_original": [
+      "test/dialect/mssql/test_types.py",
+      "test/dialect/oracle/test_dialect.py",
+      "test/dialect/oracle/test_types.py",
+      "test/dialect/postgresql/test_types.py",
+      "test/dialect/test_suite.py"
+     ],
+     "source": {
+      "map": "WORK/sqlalchemy/b1/05f32b3e0a62/covmap.json"
+     },
+     "tests": {
+      "test/dialect/mssql/test_types.py": {
+       "cause": "removed name",
+       "basis": "established",
+       "evidence": "lib/sqlalchemy/testing/requirements.py removes `update_returning_guard`; kept-at-parent files name it: lib/sqlalchemy/testing/suite/test_dialect.py:710:    @testing.requires.update_returning_guard; test/requirements.py:127:    def update_returning_guard(self):; test/dialect/mssql/test_types.py fails as a whole file in the S outcomes",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 183,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 0,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": []
+       },
+       "original_rule_missed": true
+      },
+      "test/dialect/oracle/test_dialect.py": {
+       "cause": "removed name",
+       "basis": "established",
+       "evidence": "lib/sqlalchemy/testing/requirements.py removes `update_returning_guard`; kept-at-parent files name it: lib/sqlalchemy/testing/suite/test_dialect.py:710:    @testing.requires.update_returning_guard; test/requirements.py:127:    def update_returning_guard(self):; test/dialect/oracle/test_dialect.py fails as a whole file in the S outcomes",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 29,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 0,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": []
+       },
+       "original_rule_missed": true
+      },
+      "test/dialect/oracle/test_types.py": {
+       "cause": "removed name",
+       "basis": "established",
+       "evidence": "lib/sqlalchemy/testing/requirements.py removes `update_returning_guard`; kept-at-parent files name it: lib/sqlalchemy/testing/suite/test_dialect.py:710:    @testing.requires.update_returning_guard; test/requirements.py:127:    def update_returning_guard(self):; test/dialect/oracle/test_types.py fails as a whole file in the S outcomes",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 99,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [
+         "lib/sqlalchemy/testing/requirements.py"
+        ],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 0,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": []
+       },
+       "original_rule_missed": true
+      },
+      "test/dialect/postgresql/test_types.py": {
+       "cause": "removed name",
+       "basis": "established",
+       "evidence": "lib/sqlalchemy/testing/requirements.py removes `update_returning_guard`; kept-at-parent files name it: lib/sqlalchemy/testing/suite/test_dialect.py:710:    @testing.requires.update_returning_guard; test/requirements.py:127:    def update_returning_guard(self):; test/dialect/postgresql/test_types.py fails as a whole file in the S outcomes",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 673,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 0,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": []
+       },
+       "original_rule_missed": true
+      },
+      "test/dialect/test_suite.py": {
+       "cause": "removed name",
+       "basis": "established",
+       "evidence": "lib/sqlalchemy/testing/requirements.py removes `update_returning_guard`; kept-at-parent files name it: lib/sqlalchemy/testing/suite/test_dialect.py:710:    @testing.requires.update_returning_guard; test/requirements.py:127:    def update_returning_guard(self):; test/dialect/test_suite.py fails as a whole file in the S outcomes",
+       "record": {
+        "shared_module_fixture_instances": [],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 0,
+        "examples": [],
+        "entries": 1780,
+        "recording_ok_false": 202,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [
+         "lib/sqlalchemy/testing/requirements.py",
+         "lib/sqlalchemy/testing/suite/test_dialect.py"
+        ],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 0,
+        "same_file_tests_holding_changed_function": 0,
+        "shared_fixtures": []
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "project": "sphinx",
+   "rank": 38,
+   "id": "74c16867892ba222fc22c094bb707dc335c01cd2",
+   "parent": "a15c149a607a1dcbc07e0058108194726d382d9f",
+   "part": "core",
+   "change_class": "function body only",
+   "status": {
+    "proviso": {
+     "visible": false,
+     "original": false
+    },
+    "testmon": {
+     "visible": false,
+     "original": false
+    }
+   },
+   "failing": [
+    "tests/test_builders/test_build_latex.py::test_footnote",
+    "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables",
+    "tests/test_builders/test_build_latex.py::test_latex_table_longtable",
+    "tests/test_builders/test_build_latex.py::test_latex_table_tabulars",
+    "tests/test_builders/test_build_latex.py::test_reference_in_caption_and_codeblock_in_footnote"
+   ],
+   "changed_files": [
+    {
+     "file": "CHANGES.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "doc/usage/restructuredtext/directives.rst",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "sphinx/texinputs/sphinxlatextables.sty",
+     "status": "M",
+     "test_file": false,
+     "python": false
+    },
+    {
+     "file": "sphinx/writers/latex.py",
+     "status": "M",
+     "test_file": false,
+     "python": true,
+     "kinds": {
+      "function body": 66,
+      "comment": 15
+     },
+     "tm_changed": [
+      869915349,
+      -1387483678,
+      -1501126532,
+      -1445564883,
+      725219402,
+      862878012,
+      -1966306084,
+      -1022590841,
+      1043392382,
+      -776906268,
+      102348411,
+      -2014069443,
+      1167595344,
+      -509253045,
+      1871866555,
+      -1387862144,
+      1267152911
+     ],
+     "tm_changed_names": [
+      "__init__",
+      "_visit_named_admonition",
+      "depart_entry",
+      "get_colspec",
+      "visit_admonition",
+      "visit_block_quote",
+      "visit_bullet_list",
+      "visit_centered",
+      "visit_definition_list",
+      "visit_desc",
+      "visit_entry",
+      "visit_enumerated_list",
+      "visit_field_list",
+      "visit_hlist",
+      "visit_line_block",
+      "visit_option_list",
+      "visit_seealso"
+     ],
+     "changed_def_lines": [
+      90,
+      109,
+      197,
+      269,
+      341,
+      800,
+      1104,
+      1340,
+      1399,
+      1446,
+      1456,
+      1502,
+      1543,
+      1586,
+      1594,
+      1798,
+      1808,
+      2309,
+      2321,
+      2371
+     ],
+     "removed_names": [],
+     "added_module_names": []
+    },
+    {
+     "file": "tests/roots/test-latex-table/complex.rst",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/complex_spanning_cell.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/grid_table.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/grid_table_with_tabularcolumns.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/gridtable.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/gridtable_with_tabularcolumn.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_align.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_align_option.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_caption.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_stub_columns_and_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_stub_columns_and_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_verbatim.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_widths.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_widths_and_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_widths_and_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_having_widths_option.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_with_tabularcolumn.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/longtable_with_tabularcolumns.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/simple_table.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_caption.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_stub_columns_and_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_stub_columns_and_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_three_paragraphs_cell_in_first_col.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_threeparagraphs_cell_in_first_col.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_verbatim.tex",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_widths.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_widths_and_formerly_problematic.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_widths_and_problematic_cell.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_having_widths_option.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/table_with_tabularcolumns.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/tabular_having_align_option.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/tabular_having_widths.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/tabularcolumn.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/tabulary_having_align_option.tex",
+     "status": "A",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/expects/tabulary_having_widths.tex",
+     "status": "D",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/longtable.rst",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/roots/test-latex-table/tabular.rst",
+     "status": "M",
+     "test_file": true,
+     "python": false
+    },
+    {
+     "file": "tests/test_builders/test_build_latex.py",
+     "status": "M",
+     "test_file": true,
+     "python": true
+    }
+   ],
+   "tools": {
+    "proviso": {
+     "missed_visible": [
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables",
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable"
+     ],
+     "missed_original": [
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables",
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable"
+     ],
+     "source": {
+      "map": "WORK/sphinx/b1/74c16867892b/covmap.json"
+     },
+     "tests": {
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables": {
+       "cause": "fixture credited to another test",
+       "basis": "established",
+       "evidence": "uses the module-scoped instance(s) ::_shared_result_cache; 77 test(s) of its file sharing it hold a changed function (e.g. `test_writer`, `test_latex_basic`); its own record and fixtures hold none",
+       "record": {
+        "shared_module_fixture_instances": [
+         "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]"
+        ],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 77,
+        "examples": [
+         "tests/test_builders/test_build_latex.py::test_writer",
+         "tests/test_builders/test_build_latex.py::test_latex_basic",
+         "tests/test_builders/test_build_latex.py::test_latex_basic_manual"
+        ],
+        "entries": 1,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 118,
+        "same_file_tests_holding_changed_function": 77,
+        "shared_fixtures": [
+         "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]",
+         "::sphinx_test_tempdir@[0]",
+         "tests::rootdir@[0]"
+        ]
+       },
+       "original_rule_missed": true
+      },
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable": {
+       "cause": "fixture credited to another test",
+       "basis": "established",
+       "evidence": "uses the module-scoped instance(s) ::_shared_result_cache; 77 test(s) of its file sharing it hold a changed function (e.g. `test_writer`, `test_latex_basic`); its own record and fixtures hold none",
+       "record": {
+        "shared_module_fixture_instances": [
+         "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]"
+        ],
+        "own_fixtures_hold_changed_function": false,
+        "same_file_tests_sharing_it_that_hold_changed_function": 77,
+        "examples": [
+         "tests/test_builders/test_build_latex.py::test_writer",
+         "tests/test_builders/test_build_latex.py::test_latex_basic",
+         "tests/test_builders/test_build_latex.py::test_latex_basic_manual"
+        ],
+        "entries": 1,
+        "recording_ok_false": 0,
+        "holds_changed_function": false,
+        "holds_function_of_changed_file": [],
+        "holds_changed_nonpython_file": [],
+        "other_tests_holding_changed_function": 118,
+        "same_file_tests_holding_changed_function": 77,
+        "shared_fixtures": [
+         "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]",
+         "::sphinx_test_tempdir@[0]",
+         "tests::rootdir@[0]"
+        ]
+       },
+       "original_rule_missed": true
+      }
+     }
+    },
+    "testmon": {
+     "missed_visible": [
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables",
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable"
+     ],
+     "missed_original": [
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables",
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable"
+     ],
+     "source": {
+      "testmon_db": "WORK/sphinx/b1/74c16867892b/testmondata",
+      "testmon_db_mtime": "2026-12-22T17:52:15Z",
+      "testmon_db_now_mtime": "2026-12-22T17:52:15Z"
+     },
+     "tests": {
+      "tests/test_builders/test_build_latex.py::test_latex_table_complex_tables": {
+       "cause": "fixture credited to another test",
+       "basis": "established",
+       "evidence": "uses the module-scoped instance(s) ::_shared_result_cache; 77 test(s) of its file sharing it hold a changed function (e.g. `test_writer`, `test_latex_basic`); its own record and fixtures hold none",
+       "record": {
+        "records": 1,
+        "files": {
+         "sphinx/writers/latex.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 46,
+          "same_file_tests_holding_changed_block": 39
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [
+          "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]"
+         ],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 77,
+         "examples": [
+          "tests/test_builders/test_build_latex.py::test_writer",
+          "tests/test_builders/test_build_latex.py::test_latex_basic",
+          "tests/test_builders/test_build_latex.py::test_latex_basic_manual"
+         ],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 118,
+         "same_file_tests_holding_changed_function": 77,
+         "shared_fixtures": [
+          "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]",
+          "::sphinx_test_tempdir@[0]",
+          "tests::rootdir@[0]"
+         ]
+        }
+       },
+       "original_rule_missed": true
+      },
+      "tests/test_builders/test_build_latex.py::test_latex_table_longtable": {
+       "cause": "fixture credited to another test",
+       "basis": "established",
+       "evidence": "uses the module-scoped instance(s) ::_shared_result_cache; 77 test(s) of its file sharing it hold a changed function (e.g. `test_writer`, `test_latex_basic`); its own record and fixtures hold none",
+       "record": {
+        "records": 1,
+        "files": {
+         "sphinx/writers/latex.py": {
+          "holds_block_of_file": false,
+          "holds_changed_block": false,
+          "other_tests_holding_changed_block": 46,
+          "same_file_tests_holding_changed_block": 39
+         }
+        },
+        "map": {
+         "shared_module_fixture_instances": [
+          "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]"
+         ],
+         "own_fixtures_hold_changed_function": false,
+         "same_file_tests_sharing_it_that_hold_changed_function": 77,
+         "examples": [
+          "tests/test_builders/test_build_latex.py::test_writer",
+          "tests/test_builders/test_build_latex.py::test_latex_basic",
+          "tests/test_builders/test_build_latex.py::test_latex_basic_manual"
+         ],
+         "entries": 1,
+         "recording_ok_false": 0,
+         "holds_changed_function": false,
+         "holds_function_of_changed_file": [],
+         "holds_changed_nonpython_file": [],
+         "other_tests_holding_changed_function": 118,
+         "same_file_tests_holding_changed_function": 77,
+         "shared_fixtures": [
+          "::_shared_result_cache@tests/test_builders/test_build_latex.py[0]",
+          "::sphinx_test_tempdir@[0]",
+          "tests::rootdir@[0]"
+         ]
+        }
+       },
+       "original_rule_missed": true
+      }
+     }
+    }
+   }
+  }
+ ]
+}
