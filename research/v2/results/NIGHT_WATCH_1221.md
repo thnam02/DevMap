@@ -2905,3 +2905,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   write their records), restarted as D1 (CPU 22) / D2 (CPU 23) with the 50 datasette pairs not yet done; T reservation
   files removed. tools_pertool.jsonl correction lines for loguru r44-49, 51, 60, 61 (not rerun, held) and a note on r43.
 - urllib3: imp_heldout_urllib3_default exit 0, 50 rows (fix 7699621d9 works); no-dep-files next.
+
+## 2026-12-24T03:44Z: check
+- Cloud 03:44Z: tier 1 dask 55/58, sympy 39/52 (progress 03:27Z); sqlalchemy rerun 48 ENDs, all rc 0 (r49 last);
+  testmon reruns D1 4 + D2 5 exit 0 (plus r0, r5, r6), no fault. urllib3 default exit 0 (50 rows); no-dep-files started
+  03:24Z. Tier 2: 63 exit 0. cmp40 waiting. Load 26/35/35; memory 102 GiB available; disk 110 GiB free. Job-hours 216.98.
+- PC: C: 12.07 GiB (12,359 MiB); pulls OK (03:27Z), unpushed 0. Loguru reruns and the sphinx adjustment wait for the user.
