@@ -316,6 +316,7 @@ def rerun_held(p):
 
 
 PERTOOL_F = f"{H}/cloud-queue/b1ct.pertool.json"
+NSKIP_F = f"{H}/cloud-queue/b1ct.nrek_skip"
 
 
 def pertool(p):
@@ -516,6 +517,9 @@ def main():
             if ks:
                 want[p] = ks
             # later rounds: on pairs with a good vt row, once none of this project's vt pairs is left to launch
+            # (user, 2026-12-24 ~18:20Z) sqlalchemy's NameRTS round is not run: "NameRTS not run (cost)"; projects in
+            # ~/cloud-queue/b1ct.nrek_skip (one per line) get no "nrek" run (runs in flight finish)
+            nskip = set(open(NSKIP_F).read().split()) if os.path.exists(NSKIP_F) else set()
             if on and everything:
                 vs = {x_["rank"]: x_["start"] for x_ in tool_rows(p) if x_.get("rank") in done and x_.get("status") == "ok"
                       and not x_.get("error")}
@@ -532,6 +536,8 @@ def main():
                 vs.update(lane)
                 xs = x_status(p, vs)
                 for x in on:
+                    if x == "nrek" and p in nskip:
+                        continue
                     xd, xe = xs[x]
                     for r in sorted(set(done) | set(lane), key=ranks.index):
                         if r in xd or (p, r, x) in given_up:
