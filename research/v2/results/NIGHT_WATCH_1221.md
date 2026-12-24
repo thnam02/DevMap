@@ -3352,3 +3352,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed unit; 17 running; scheduler 3615255 up. Tier 1: pylint 30/40 ok (r31 running), sympy r0, r1, r4
   done, r5 running; 0 error rows. Load 28, 81 GiB available, disk 57 GiB free.
 - PC: 31 tmux sessions; timing block at item 224 of 608, kept quiet; C: 38 GB free; git clean against origin.
+
+## 2026-12-24T13:06Z: held lines (PC quiet 10:30-13:05Z), timing block ended
+- 10:38Z tier 1 complete: pylint 40/40 and sympy 4/4 ValueRTS reruns at 11, exit 0, ok, ValueRTS only, workers 11;
+  overload check (b1c_loadcheck check, since 08:40Z) on all 44: none flagged, all checkable.
+- Checks 10:44, 11:14, 11:44, 12:14, 12:44Z: no failed unit; scheduler 3615255 up.
+- 12:44Z cloud disk 37 GB (< 40): compressed 184 finished NameRTS logs (gzip; b3-sympy__sympy, b1b-sympy__sympy and
+  xarray nr-logs, last written 22 Dec) and removed 13,493 /tmp/tmp* entries of the cloud user older than 24 h;
+  66 GB free at 12:58Z. No row file, map or testmon database touched (list: ~/cloud-logs/disk-1224.log).
+- User's go for B1c scoring (~12:05Z): once, after the block; freeze + stop check, scoring script committed first.
+  Dry run (cloud, /tmp): 657 pairs, stop check passes; scripts not committed. Open question to the user: testmon
+  rows whose short status cannot be checked (database gone), and datasette ranks 5/6 (two tmcg rows each).
+- Timing block E20261224T092109Z ended 13:05Z: 608/608 items, exit 0 both steps, 608/608 selections equal to Track F's
+  v2.6.2; other units seen: none. Waiter committed rows 757192e47, blocks 3f5abaa37, test dcb243dc3,
+  trackf_e2e_final.json 78ae271bb, TRACKF_E2E_FINAL.md cafed5f41, pushed.
