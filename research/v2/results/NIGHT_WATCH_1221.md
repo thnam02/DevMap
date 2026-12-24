@@ -3638,3 +3638,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   c1, c2 requeued). No failure. Load 9.2, 87 GiB available, disk 44 GB.
 - PC: ablation b1 pvlib 27 of 50 records (~1.5 min an item, one CPU): B1's ~620 items alone ~15 h at this pace,
   then B1b and B3; it will not end tonight. No exit 1 since the fix. C: 38 GB, 32 tmux sessions.
+
+## 2026-12-24T22:40Z: cloud disk 39 GB (watch): logs compressed, old temporary files removed
+- Night rule: gzip of finished NameRTS logs (sqlalchemy b1c-nrek, held-out and B1 nr-logs; files idle 60 min, not
+  open) and removal of /tmp tmp* / pytest-of-* entries older than 24 h not in use (tmux gzlogs2). Disk 39 -> 47 GB
+  within 4 min (still running). Every file listed in ~/cloud-logs/disk-1224.log. No row file, map or testmon
+  database touched.
