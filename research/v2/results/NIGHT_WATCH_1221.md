@@ -3301,3 +3301,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (886 MB); their tier-3 runs ended by 08:41Z (nothing reads the folders now); queued ValueRTS only via pertool.json,
   tools_pertool.jsonl (new file) supersedes each first-round ValueRTS entry; testmon entries stand.
 - Comparison: xarray r1, r2, r12: S/F identical (map differences: funcs on a few dask/zarr backend tests).
+
+## 2026-12-24T09:08Z: STOP ITEM: C: full (0 bytes free) - Windows side, for the user
+- C: 0 bytes free at ~09:07Z (16:07 local). The WSL disk file has not grown since 08:46Z (334 GiB), so the drop from
+  12 GB is on the Windows side; among recent writes: the Claude app's VM bundle
+  (AppData\Local\Claude-Data\...\vm_bundles\claudevm.bundle\rootfs.vhdx, 7.2 GB). Nothing on Windows touched.
+- Paper-numbers helper stopped before writing anything (nothing committed). PC loops left running (they write inside
+  the existing WSL disk); git fsck clean. Cloud unaffected (pylint and sympy reruns, comparison table continue).
