@@ -3544,3 +3544,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   c3). No failure. Load 9.7, 80 GiB available, disk 52 GB.
 - PC: datasette testmon timing block ended 20:38:44Z, kept (helper's report; commits 61528a891 ... 4d4979b44);
   order-in-file b1 sympy resumed 20:39Z (39 of 50 rows); ablation follows (v262_jobs2). C: 38 GB.
+
+## 2026-12-24T20:48Z: TRACKF_RECORDINGS.md confirmed as the paper's recording-time source (user); two additions
+- trackf_recordings_1225.py 619ab1d8c (tested on a copy in /dev/shm first); previous table kept
+  TRACKF_RECORDINGS.pre-v262col-20261225.md 581a06560; TRACKF_RECORDINGS.md 4a58fe3bf.
+- Final-tool column: record.py differs from v2.5.1 to v2.6.2 only by the warm-base step at the end of record()
+  (impact.warm_base); v2.6.2 recording = Track F's recording + median warm_s of the project's items in block
+  E20261224T092109Z (stored). A sum of two measurements, labelled so. loguru: 2 of 50 warm_s negative as stored
+  (-0.28, -0.25 s), shown in the cell. Each cell's block and date listed under the table.
+- PC order unchanged: sympy order-in-file, commits per project, then the ablation (v262_jobs2).
