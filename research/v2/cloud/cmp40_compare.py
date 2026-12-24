@@ -17,6 +17,11 @@ W = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 KEPT = os.path.join(W, "kept", "cmp40-31w-20261223")
 # the round writes under the project's work folder: PL.WORK/b1c-cmp40/b1/ID12 with PL.WORK = W/PROJECT (b1c_tools.py)
 PAIRS = os.path.join(V, "results", "b1c", "loadcheck", "kinds-20261223", "cmp40.json")
+# (user, 2026-12-24 ~05:45Z) --a-round R and --b-round R2: the same comparison between two 11-worker rounds (cmp40 against
+# cmp40b, the 11-against-11 control). Default: the kept 31-worker run (a) against round cmp40 (b). Field names keep
+# "_31" for side a and "_11" for side b.
+A_ROUND = sys.argv[sys.argv.index("--a-round") + 1] if "--a-round" in sys.argv else None
+B_ROUND = sys.argv[sys.argv.index("--b-round") + 1] if "--b-round" in sys.argv else "cmp40"
 MAP_KEYS = ("funcs", "classes", "always", "fx")      # what is recorded per test; "time" and "ok" are measurements
 
 
@@ -29,8 +34,8 @@ def canon(v):
     return json.dumps(v, sort_keys=True)
 
 
-def newest_row(project, rank):
-    f = os.path.join(V, "results", "b1c", project, "tools-cmp40.jsonl")
+def newest_row(project, rank, rnd=None):
+    f = os.path.join(V, "results", "b1c", project, f"tools-{rnd or B_ROUND}.jsonl")
     best = None
     for line in open(f) if os.path.exists(f) else []:
         r = json.loads(line)
@@ -42,7 +47,15 @@ def newest_row(project, rank):
 def compare_pair(project, x):
     rank, cid = x["rank"], x["id"]
     out = {"project": project, "rank": rank, "id": cid, "breaking": x.get("breaking")}
-    kd, nd = os.path.join(KEPT, f"{project}-r{rank}-{cid[:12]}"), os.path.join(W, project, "b1c-cmp40", "b1", cid[:12])
+    kd = os.path.join(KEPT, f"{project}-r{rank}-{cid[:12]}") if A_ROUND is None else \
+        os.path.join(W, project, f"b1c-{A_ROUND}", "b1", cid[:12])
+    nd = os.path.join(W, project, f"b1c-{B_ROUND}", "b1", cid[:12])
+    out["a"], out["b"] = A_ROUND or "kept 31-worker", B_ROUND
+    if A_ROUND is not None:
+        ra = newest_row(project, rank, A_ROUND)
+        if ra is None or ra.get("status") != "ok" or not os.path.exists(os.path.join(kd, "covmap.json")):
+            out["verdict"] = "not run yet"
+            return out
     row = newest_row(project, rank)
     out["row"] = None if row is None else {k: row.get(k) for k in ("start", "status", "error", "workers", "record_again")}
     if row is None or row.get("status") == "error" or not os.path.exists(os.path.join(nd, "covmap.json")):
@@ -91,7 +104,8 @@ def compare_pair(project, x):
 
 def main():
     dest = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(
-        V, "results", "b1c", "loadcheck", "cmp40", "compare.jsonl")
+        V, "results", "b1c", "loadcheck", "cmp40", "compare.jsonl" if A_ROUND is None and B_ROUND == "cmp40" else
+        f"compare-{A_ROUND or 'kept31'}-{B_ROUND}.jsonl")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     doc = load(PAIRS)
     rows = [compare_pair(p, x) for p, xs in doc.items() for x in xs]
