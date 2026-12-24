@@ -3673,3 +3673,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   only). c1's chunk record stays exit -2 from the stale 19:18Z marker; its pairs are complete (13 of 13).
 - All six held-out projects' isolation files (nriso/heldout-*, jobs/nriso-heldout-*, aside copies excluded) had never
   been on the PC: 60 files pulled by rsync, sha256 equal to the cloud, one commit each, pushed.
+
+## 2026-12-24T23:44Z: check 23:44Z
+- Cloud: scheduler alive; 8 running (sqlalchemy nrek, 32 of 56 ranks ok; fifth wave since 23:34Z). Waves of 8 at
+  ~65 min: ranks 49-56 start ~01:45Z, round ends ~02:50Z (after the 02:00Z morning report). Load 8.9, 89 GiB, disk
+  44 GB. No other unit: held-out isolation done.
+- PC: ablation b1 pygments 21 records (pygments items ~3.3 min each), no exit 1; C: 37 GB, 32 sessions.
