@@ -184,6 +184,28 @@ def testmon_tests(db):
         c.close()
 
 
+def testmon_entries(db):
+    """(user, 2026-12-24; B1C_PREREG.md "testmon's recordings") The tests with a database entry: a recorded execution
+    with a duration. testmon 2.2.0 lists every collected test at the start and fills the duration when a 250-test batch
+    is written, so a run cut short keeps names without one. Read from a copy with its -wal/-shm (immutable=1 would miss
+    rows still in the WAL)."""
+    import shutil
+    import tempfile
+    d = tempfile.mkdtemp(dir="/dev/shm" if os.path.isdir("/dev/shm") else None)
+    try:
+        for ext in ("", "-wal", "-shm"):
+            if os.path.exists(db + ext):
+                shutil.copy(db + ext, os.path.join(d, "t" + ext))
+        c = sqlite3.connect(os.path.join(d, "t"))
+        try:
+            return {n for (n,) in c.execute("select test_name from test_execution "
+                                              "where duration is not null and duration != ''")}
+        finally:
+            c.close()
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def in_window(path, row):
     st = os.stat(path).st_mtime
     t0 = epoch(row["start"])
@@ -344,6 +366,19 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
                 for k, s in (("absent", absent), ("failed", failed)):
                     if s:
                         out["reasons"].append(f"testmon_{k}")
+                # (user, 2026-12-24) testmon's own check: tests with a database entry against the plain run's
+                # tests (skips included); short by more than 1% of them, the plain run's skips not counted as
+                # missing, flags the row ("testmon_short"); the skipped part is reported beside
+                ent = testmon_entries(db)
+                miss = coll - ent
+                miss_sk = miss & set(sk)
+                t.update(entries=len(ent), plain_tests=len(coll), short_n=len(miss),
+                         short_skipped_in_plain_n=len(miss_sk), short_not_skipped_n=len(miss - miss_sk),
+                         short_frac=round(len(miss) / len(coll), 4) if coll else None,
+                         short_not_skipped_frac=round(len(miss - miss_sk) / len(coll), 4) if coll else None,
+                         short_ids=ids(miss - miss_sk))
+                if coll and len(miss - miss_sk) > 0.01 * len(coll):
+                    t["short"] = True
     out["testmon"] = t
     ref = load_ref(p)
     out["kindA_ref"] = (ref or {}).get("pairs")
@@ -375,6 +410,8 @@ def check_row(p, r, plain_rows, nrek, more, machine="cloud"):
                 fr.append(f"{tool}_{k}")
     if "testmon_no_db" in out["reasons"]:
         fr.append("testmon_B")
+    if t.get("short"):
+        fr.append("testmon_short")
     out["flag_reasons"] = sorted(set(fr))
     # later rounds
     lat = {}
