@@ -3036,3 +3036,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   the unit. Recorded here as the substitute; rows kept. Lane CPU reservations removed 05:25Z.
 - cmp40 rows so far: 10 ok (datasette 0, 1, 2, 15; loguru 0, 1, 2, 4; pvlib 1) + datasette r2's first error row
   (kept, superseded by a2). 30 pairs not started. Stopped for the user.
+
+## 2026-12-24T05:27Z: cmp40: a selection difference (datasette r1)
+- datasette r1: "map and selection differ": S and F each select one test more at 11 workers
+  (tests/test_api.py::test_sql_time_limit; 98 vs 99), none fewer; funcs differ on 249 tests (once-per-process
+  functions as r0/r15). test_sql_time_limit exercises datasette's SQL time limit (a query interrupted after a time
+  limit), so its recorded functions depend on timing.
+- datasette r2: map differs, S/F same (13/14). loguru r1: time-based (as r0/2/4), S/F same. pvlib r1: identical.
+- Totals of the 10 compared: identical 1 (pvlib 1); time-based only 4 (loguru 0, 1, 2, 4); other 4 (datasette 0, 1, 2,
+  15); selection difference 1 (datasette 1, +1 test at 11 workers). Stopped for the user since 05:23Z.
