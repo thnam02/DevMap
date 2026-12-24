@@ -3448,3 +3448,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed unit; 12 running: xarray nrek 8 (r77 reached), held-out NameRTS isolation 4. Load 50 (1 min) /
   26 (5 min): a short peak again, nothing stopped. 91 GiB available, disk 42 GB (watch armed for < 40).
 - PC: C: 38 GB, git clean.
+
+## 2026-12-24T18:21Z: user's order (~18:20Z): cloud wind-down
+- sqlalchemy's NameRTS round is not run: "NameRTS not run (cost)". b1ct_sched.py 56fa62a9d: projects in
+  ~/cloud-queue/b1ct.nrek_skip get no nrek run; file holds "sqlalchemy". Loaded and checked on the cloud first;
+  scheduler restarted 18:19Z (pid 1515319, adopted 8 xarray nrek runs); no sqlalchemy nrek run had started (0 in log).
+- Held-out NameRTS isolation: running chunks finish, no new ones. networkx (c2 running) and packaging (c3 running)
+  have no chunk left to launch. urllib3: c0 done, c1 and c2 running, c3 not started; its launcher loop
+  (nriso_cloud.sh heldout urllib3, pid 271726, started by this session) stopped 18:2xZ so c3 never starts; c1/c2
+  carry on under their own runjob shells. urllib3's merge (heldout-urllib3.json + job record) is done by hand
+  when c1/c2 end. urllib3 c3's 13 pairs: "isolation not run (cost)".
