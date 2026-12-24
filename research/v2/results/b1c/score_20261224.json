@@ -1,0 +1,2316 @@
+{
+ "written": "2026-12-24T15:53:47Z",
+ "freeze_written": "2026-12-24T15:43:17Z",
+ "counts": {
+  "pairs": 657,
+  "breaking": 177,
+  "core": 600,
+  "h2_pairs": 355,
+  "testmon_short_gt_1pct": 10,
+  "testmon_short_not_checkable": 91,
+  "import_time_core_classes": {
+   "function body only": 189,
+   "both": 235,
+   "import-time only": 120,
+   "docstring/formatting only": 56
+  }
+ },
+ "main_family": {
+  "size": 2,
+  "alpha": 0.05
+ },
+ "original_family": {
+  "size": 2,
+  "alpha": 0.05
+ },
+ "sensitivity_family": {
+  "size": 2,
+  "alpha": 0.05
+ },
+ "sensitivity_b_family": {
+  "size": 2,
+  "alpha": 0.05
+ },
+ "main": {
+  "H1": {
+   "label": "H1: breaking pairs, S, visible rule",
+   "n": 177,
+   "clusters": 12,
+   "both_complete": 158,
+   "valuerts_only": 15,
+   "other_only": 3,
+   "neither": 1,
+   "valuerts_complete": 173,
+   "other_complete": 161,
+   "valuerts_wilson": [
+    0.9433,
+    0.9912
+   ],
+   "other_wilson": [
+    0.8582,
+    0.9436
+   ],
+   "diff": 0.0678,
+   "diff_ci": [
+    -0.0111,
+    0.1722
+   ],
+   "p": 0.007537841796875,
+   "few_clusters": true,
+   "p_holm": 0.01507568359375,
+   "testable": true,
+   "reject_at_0.05": true
+  },
+  "H2": {
+   "label": "H2: core import-time pairs, S, share of test time",
+   "n": 355,
+   "clusters": 12,
+   "few_clusters": true,
+   "valuerts_median": 0.3823,
+   "valuerts_mean": 0.4771,
+   "other_median": 0.3774,
+   "other_mean": 0.4476,
+   "median_diff": 0.0078,
+   "median_diff_ci": [
+    -0.0026,
+    0.0283
+   ],
+   "lower": 142,
+   "equal": 12,
+   "higher": 201,
+   "p": 0.021431173240908426,
+   "wilcoxon": {
+    "p": 0.021431173240908426,
+    "method": "approx",
+    "n_nonzero": 343,
+    "W+": 33725.5,
+    "W-": 25270.5,
+    "rank_biserial": 0.1433
+   },
+   "per_project": {
+    "dask": {
+     "n": 39,
+     "valuerts_median": 0.2132,
+     "other_median": 0.679,
+     "lower": 8,
+     "equal": 0,
+     "higher": 31
+    },
+    "datasette": {
+     "n": 30,
+     "valuerts_median": 0.9112,
+     "other_median": 0.9043,
+     "lower": 11,
+     "equal": 0,
+     "higher": 19
+    },
+    "loguru": {
+     "n": 20,
+     "valuerts_median": 0.5958,
+     "other_median": 0.7862,
+     "lower": 6,
+     "equal": 1,
+     "higher": 13
+    },
+    "pvlib": {
+     "n": 16,
+     "valuerts_median": 0.0063,
+     "other_median": 0.137,
+     "lower": 13,
+     "equal": 2,
+     "higher": 1
+    },
+    "pygments": {
+     "n": 41,
+     "valuerts_median": 0.0257,
+     "other_median": 0.0494,
+     "lower": 27,
+     "equal": 0,
+     "higher": 14
+    },
+    "pylint": {
+     "n": 30,
+     "valuerts_median": 0.827,
+     "other_median": 0.7653,
+     "lower": 7,
+     "equal": 0,
+     "higher": 23
+    },
+    "seaborn": {
+     "n": 27,
+     "valuerts_median": 0.3064,
+     "other_median": 0.2972,
+     "lower": 19,
+     "equal": 2,
+     "higher": 6
+    },
+    "sphinx": {
+     "n": 35,
+     "valuerts_median": 0.8244,
+     "other_median": 0.5011,
+     "lower": 10,
+     "equal": 1,
+     "higher": 24
+    },
+    "sqlalchemy": {
+     "n": 43,
+     "valuerts_median": 0.5675,
+     "other_median": 0.5366,
+     "lower": 12,
+     "equal": 5,
+     "higher": 26
+    },
+    "sqlglot": {
+     "n": 32,
+     "valuerts_median": 0.7192,
+     "other_median": 0.0956,
+     "lower": 5,
+     "equal": 0,
+     "higher": 27
+    },
+    "sympy": {
+     "n": 19,
+     "valuerts_median": 0.0139,
+     "other_median": 0.047,
+     "lower": 8,
+     "equal": 0,
+     "higher": 11
+    },
+    "xarray": {
+     "n": 23,
+     "valuerts_median": 0.2617,
+     "other_median": 0.6037,
+     "lower": 16,
+     "equal": 1,
+     "higher": 6
+    }
+   },
+   "p_holm": 0.021431173240908426,
+   "testable": true,
+   "reject_at_0.05": true
+  }
+ },
+ "original": {
+  "H1 (original rule)": {
+   "label": "H1: original rule",
+   "n": 177,
+   "clusters": 12,
+   "both_complete": 144,
+   "valuerts_only": 29,
+   "other_only": 2,
+   "neither": 2,
+   "valuerts_complete": 173,
+   "other_complete": 146,
+   "valuerts_wilson": [
+    0.9433,
+    0.9912
+   ],
+   "other_wilson": [
+    0.7621,
+    0.8738
+   ],
+   "diff": 0.1525,
+   "diff_ci": [
+    0.0734,
+    0.2542
+   ],
+   "p": 4.628673195838928e-07,
+   "few_clusters": true,
+   "p_holm": 9.257346391677856e-07,
+   "testable": true,
+   "reject_at_0.05": true
+  },
+  "H2": {
+   "label": "H2: core import-time pairs, S, share of test time",
+   "n": 355,
+   "clusters": 12,
+   "few_clusters": true,
+   "valuerts_median": 0.3823,
+   "valuerts_mean": 0.4771,
+   "other_median": 0.3774,
+   "other_mean": 0.4476,
+   "median_diff": 0.0078,
+   "median_diff_ci": [
+    -0.0026,
+    0.0283
+   ],
+   "lower": 142,
+   "equal": 12,
+   "higher": 201,
+   "p": 0.021431173240908426,
+   "wilcoxon": {
+    "p": 0.021431173240908426,
+    "method": "approx",
+    "n_nonzero": 343,
+    "W+": 33725.5,
+    "W-": 25270.5,
+    "rank_biserial": 0.1433
+   },
+   "per_project": {
+    "dask": {
+     "n": 39,
+     "valuerts_median": 0.2132,
+     "other_median": 0.679,
+     "lower": 8,
+     "equal": 0,
+     "higher": 31
+    },
+    "datasette": {
+     "n": 30,
+     "valuerts_median": 0.9112,
+     "other_median": 0.9043,
+     "lower": 11,
+     "equal": 0,
+     "higher": 19
+    },
+    "loguru": {
+     "n": 20,
+     "valuerts_median": 0.5958,
+     "other_median": 0.7862,
+     "lower": 6,
+     "equal": 1,
+     "higher": 13
+    },
+    "pvlib": {
+     "n": 16,
+     "valuerts_median": 0.0063,
+     "other_median": 0.137,
+     "lower": 13,
+     "equal": 2,
+     "higher": 1
+    },
+    "pygments": {
+     "n": 41,
+     "valuerts_median": 0.0257,
+     "other_median": 0.0494,
+     "lower": 27,
+     "equal": 0,
+     "higher": 14
+    },
+    "pylint": {
+     "n": 30,
+     "valuerts_median": 0.827,
+     "other_median": 0.7653,
+     "lower": 7,
+     "equal": 0,
+     "higher": 23
+    },
+    "seaborn": {
+     "n": 27,
+     "valuerts_median": 0.3064,
+     "other_median": 0.2972,
+     "lower": 19,
+     "equal": 2,
+     "higher": 6
+    },
+    "sphinx": {
+     "n": 35,
+     "valuerts_median": 0.8244,
+     "other_median": 0.5011,
+     "lower": 10,
+     "equal": 1,
+     "higher": 24
+    },
+    "sqlalchemy": {
+     "n": 43,
+     "valuerts_median": 0.5675,
+     "other_median": 0.5366,
+     "lower": 12,
+     "equal": 5,
+     "higher": 26
+    },
+    "sqlglot": {
+     "n": 32,
+     "valuerts_median": 0.7192,
+     "other_median": 0.0956,
+     "lower": 5,
+     "equal": 0,
+     "higher": 27
+    },
+    "sympy": {
+     "n": 19,
+     "valuerts_median": 0.0139,
+     "other_median": 0.047,
+     "lower": 8,
+     "equal": 0,
+     "higher": 11
+    },
+    "xarray": {
+     "n": 23,
+     "valuerts_median": 0.2617,
+     "other_median": 0.6037,
+     "lower": 16,
+     "equal": 1,
+     "higher": 6
+    }
+   },
+   "p_holm": 0.021431173240908426,
+   "testable": true,
+   "reject_at_0.05": true
+  }
+ },
+ "sensitivity": {
+  "H1 without testmon short": {
+   "label": "sensitivity (a) H1",
+   "n": 172,
+   "clusters": 12,
+   "both_complete": 153,
+   "valuerts_only": 15,
+   "other_only": 3,
+   "neither": 1,
+   "valuerts_complete": 168,
+   "other_complete": 156,
+   "valuerts_wilson": [
+    0.9417,
+    0.9909
+   ],
+   "other_wilson": [
+    0.8542,
+    0.9419
+   ],
+   "diff": 0.0698,
+   "diff_ci": [
+    -0.0113,
+    0.1771
+   ],
+   "p": 0.007537841796875,
+   "few_clusters": true,
+   "p_holm": 0.01507568359375,
+   "testable": true,
+   "reject_at_0.05": true
+  },
+  "H2 without testmon short": {
+   "label": "sensitivity (a) H2",
+   "n": 354,
+   "clusters": 12,
+   "few_clusters": true,
+   "valuerts_median": 0.3568,
+   "valuerts_mean": 0.4757,
+   "other_median": 0.3755,
+   "other_mean": 0.4467,
+   "median_diff": 0.0077,
+   "median_diff_ci": [
+    -0.003,
+    0.0282
+   ],
+   "lower": 142,
+   "equal": 12,
+   "higher": 200,
+   "p": 0.024276457032195033,
+   "wilcoxon": {
+    "p": 0.024276457032195033,
+    "method": "approx",
+    "n_nonzero": 342,
+    "W+": 33448.5,
+    "W-": 25204.5,
+    "rank_biserial": 0.1406
+   },
+   "per_project": {
+    "dask": {
+     "n": 39,
+     "valuerts_median": 0.2132,
+     "other_median": 0.679,
+     "lower": 8,
+     "equal": 0,
+     "higher": 31
+    },
+    "datasette": {
+     "n": 30,
+     "valuerts_median": 0.9112,
+     "other_median": 0.9043,
+     "lower": 11,
+     "equal": 0,
+     "higher": 19
+    },
+    "loguru": {
+     "n": 19,
+     "valuerts_median": 0.2942,
+     "other_median": 0.7962,
+     "lower": 6,
+     "equal": 1,
+     "higher": 12
+    },
+    "pvlib": {
+     "n": 16,
+     "valuerts_median": 0.0063,
+     "other_median": 0.137,
+     "lower": 13,
+     "equal": 2,
+     "higher": 1
+    },
+    "pygments": {
+     "n": 41,
+     "valuerts_median": 0.0257,
+     "other_median": 0.0494,
+     "lower": 27,
+     "equal": 0,
+     "higher": 14
+    },
+    "pylint": {
+     "n": 30,
+     "valuerts_median": 0.827,
+     "other_median": 0.7653,
+     "lower": 7,
+     "equal": 0,
+     "higher": 23
+    },
+    "seaborn": {
+     "n": 27,
+     "valuerts_median": 0.3064,
+     "other_median": 0.2972,
+     "lower": 19,
+     "equal": 2,
+     "higher": 6
+    },
+    "sphinx": {
+     "n": 35,
+     "valuerts_median": 0.8244,
+     "other_median": 0.5011,
+     "lower": 10,
+     "equal": 1,
+     "higher": 24
+    },
+    "sqlalchemy": {
+     "n": 43,
+     "valuerts_median": 0.5675,
+     "other_median": 0.5366,
+     "lower": 12,
+     "equal": 5,
+     "higher": 26
+    },
+    "sqlglot": {
+     "n": 32,
+     "valuerts_median": 0.7192,
+     "other_median": 0.0956,
+     "lower": 5,
+     "equal": 0,
+     "higher": 27
+    },
+    "sympy": {
+     "n": 19,
+     "valuerts_median": 0.0139,
+     "other_median": 0.047,
+     "lower": 8,
+     "equal": 0,
+     "higher": 11
+    },
+    "xarray": {
+     "n": 23,
+     "valuerts_median": 0.2617,
+     "other_median": 0.6037,
+     "lower": 16,
+     "equal": 1,
+     "higher": 6
+    }
+   },
+   "p_holm": 0.024276457032195033,
+   "testable": true,
+   "reject_at_0.05": true
+  }
+ },
+ "sensitivity_b": {
+  "H1 without testmon short or unknown": {
+   "label": "sensitivity (b) H1",
+   "n": 153,
+   "clusters": 12,
+   "both_complete": 135,
+   "valuerts_only": 15,
+   "other_only": 2,
+   "neither": 1,
+   "valuerts_complete": 150,
+   "other_complete": 137,
+   "valuerts_wilson": [
+    0.9439,
+    0.9933
+   ],
+   "other_wilson": [
+    0.8369,
+    0.9346
+   ],
+   "diff": 0.085,
+   "diff_ci": [
+    0.0,
+    0.1976
+   ],
+   "p": 0.002349853515625,
+   "few_clusters": true,
+   "p_holm": 0.00469970703125,
+   "testable": true,
+   "reject_at_0.05": true
+  },
+  "H2 without testmon short or unknown": {
+   "label": "sensitivity (b) H2",
+   "n": 288,
+   "clusters": 12,
+   "few_clusters": true,
+   "valuerts_median": 0.268,
+   "valuerts_mean": 0.4507,
+   "other_median": 0.274,
+   "other_mean": 0.423,
+   "median_diff": 0.0066,
+   "median_diff_ci": [
+    -0.018,
+    0.0353
+   ],
+   "lower": 123,
+   "equal": 6,
+   "higher": 159,
+   "p": 0.07351472290963688,
+   "wilcoxon": {
+    "p": 0.07351472290963688,
+    "method": "approx",
+    "n_nonzero": 282,
+    "W+": 22404.5,
+    "W-": 17498.5,
+    "rank_biserial": 0.1229
+   },
+   "per_project": {
+    "dask": {
+     "n": 39,
+     "valuerts_median": 0.2132,
+     "other_median": 0.679,
+     "lower": 8,
+     "equal": 0,
+     "higher": 31
+    },
+    "datasette": {
+     "n": 24,
+     "valuerts_median": 0.9086,
+     "other_median": 0.9022,
+     "lower": 8,
+     "equal": 0,
+     "higher": 16
+    },
+    "loguru": {
+     "n": 19,
+     "valuerts_median": 0.2942,
+     "other_median": 0.7962,
+     "lower": 6,
+     "equal": 1,
+     "higher": 12
+    },
+    "pvlib": {
+     "n": 16,
+     "valuerts_median": 0.0063,
+     "other_median": 0.137,
+     "lower": 13,
+     "equal": 2,
+     "higher": 1
+    },
+    "pygments": {
+     "n": 41,
+     "valuerts_median": 0.0257,
+     "other_median": 0.0494,
+     "lower": 27,
+     "equal": 0,
+     "higher": 14
+    },
+    "pylint": {
+     "n": 22,
+     "valuerts_median": 0.814,
+     "other_median": 0.7812,
+     "lower": 7,
+     "equal": 0,
+     "higher": 15
+    },
+    "seaborn": {
+     "n": 27,
+     "valuerts_median": 0.3064,
+     "other_median": 0.2972,
+     "lower": 19,
+     "equal": 2,
+     "higher": 6
+    },
+    "sphinx": {
+     "n": 29,
+     "valuerts_median": 0.6618,
+     "other_median": 0.4913,
+     "lower": 8,
+     "equal": 1,
+     "higher": 20
+    },
+    "sqlalchemy": {
+     "n": 3,
+     "valuerts_median": 0.5365,
+     "other_median": 0.574,
+     "lower": 1,
+     "equal": 0,
+     "higher": 2
+    },
+    "sqlglot": {
+     "n": 32,
+     "valuerts_median": 0.7192,
+     "other_median": 0.0956,
+     "lower": 5,
+     "equal": 0,
+     "higher": 27
+    },
+    "sympy": {
+     "n": 19,
+     "valuerts_median": 0.0139,
+     "other_median": 0.047,
+     "lower": 8,
+     "equal": 0,
+     "higher": 11
+    },
+    "xarray": {
+     "n": 17,
+     "valuerts_median": 0.2617,
+     "other_median": 0.6037,
+     "lower": 13,
+     "equal": 0,
+     "higher": 4
+    }
+   },
+   "p_holm": 0.07351472290963688,
+   "testable": true,
+   "reject_at_0.05": false
+  }
+ },
+ "h1_per_project": {
+  "visible": {
+   "dask": {
+    "n": 15,
+    "both": 14,
+    "testmon_only": 1
+   },
+   "datasette": {
+    "n": 15,
+    "both": 13,
+    "testmon_only": 1,
+    "valuerts_only": 1
+   },
+   "loguru": {
+    "n": 15,
+    "both": 15
+   },
+   "pvlib": {
+    "n": 12,
+    "both": 11,
+    "valuerts_only": 1
+   },
+   "pygments": {
+    "n": 15,
+    "valuerts_only": 8,
+    "both": 7
+   },
+   "pylint": {
+    "n": 15,
+    "both": 15
+   },
+   "seaborn": {
+    "n": 15,
+    "both": 15
+   },
+   "sphinx": {
+    "n": 15,
+    "both": 14,
+    "neither": 1
+   },
+   "sqlalchemy": {
+    "n": 15,
+    "testmon_only": 1,
+    "both": 14
+   },
+   "sqlglot": {
+    "n": 15,
+    "both": 11,
+    "valuerts_only": 4
+   },
+   "sympy": {
+    "n": 15,
+    "both": 14,
+    "valuerts_only": 1
+   },
+   "xarray": {
+    "n": 15,
+    "both": 15
+   }
+  },
+  "original": {
+   "dask": {
+    "n": 15,
+    "both": 11,
+    "testmon_only": 1,
+    "valuerts_only": 3
+   },
+   "datasette": {
+    "n": 15,
+    "both": 13,
+    "testmon_only": 1,
+    "valuerts_only": 1
+   },
+   "loguru": {
+    "n": 15,
+    "both": 15
+   },
+   "pvlib": {
+    "n": 12,
+    "both": 11,
+    "valuerts_only": 1
+   },
+   "pygments": {
+    "n": 15,
+    "valuerts_only": 9,
+    "both": 6
+   },
+   "pylint": {
+    "n": 15,
+    "both": 15
+   },
+   "seaborn": {
+    "n": 15,
+    "valuerts_only": 2,
+    "both": 13
+   },
+   "sphinx": {
+    "n": 15,
+    "both": 12,
+    "neither": 1,
+    "valuerts_only": 2
+   },
+   "sqlalchemy": {
+    "n": 15,
+    "neither": 1,
+    "both": 13,
+    "valuerts_only": 1
+   },
+   "sqlglot": {
+    "n": 15,
+    "both": 11,
+    "valuerts_only": 4
+   },
+   "sympy": {
+    "n": 15,
+    "both": 12,
+    "valuerts_only": 3
+   },
+   "xarray": {
+    "n": 15,
+    "both": 12,
+    "valuerts_only": 3
+   }
+  },
+  "visible_without_short": {
+   "dask": {
+    "n": 15,
+    "both": 14,
+    "testmon_only": 1
+   },
+   "datasette": {
+    "n": 15,
+    "both": 13,
+    "testmon_only": 1,
+    "valuerts_only": 1
+   },
+   "loguru": {
+    "n": 10,
+    "both": 10
+   },
+   "pvlib": {
+    "n": 12,
+    "both": 11,
+    "valuerts_only": 1
+   },
+   "pygments": {
+    "n": 15,
+    "valuerts_only": 8,
+    "both": 7
+   },
+   "pylint": {
+    "n": 15,
+    "both": 15
+   },
+   "seaborn": {
+    "n": 15,
+    "both": 15
+   },
+   "sphinx": {
+    "n": 15,
+    "both": 14,
+    "neither": 1
+   },
+   "sqlalchemy": {
+    "n": 15,
+    "testmon_only": 1,
+    "both": 14
+   },
+   "sqlglot": {
+    "n": 15,
+    "both": 11,
+    "valuerts_only": 4
+   },
+   "sympy": {
+    "n": 15,
+    "both": 14,
+    "valuerts_only": 1
+   },
+   "xarray": {
+    "n": 15,
+    "both": 15
+   }
+  },
+  "visible_without_short_or_unknown": {
+   "dask": {
+    "n": 15,
+    "both": 14,
+    "testmon_only": 1
+   },
+   "datasette": {
+    "n": 12,
+    "both": 10,
+    "testmon_only": 1,
+    "valuerts_only": 1
+   },
+   "loguru": {
+    "n": 10,
+    "both": 10
+   },
+   "pvlib": {
+    "n": 12,
+    "both": 11,
+    "valuerts_only": 1
+   },
+   "pygments": {
+    "n": 15,
+    "valuerts_only": 8,
+    "both": 7
+   },
+   "pylint": {
+    "n": 11,
+    "both": 11
+   },
+   "seaborn": {
+    "n": 15,
+    "both": 15
+   },
+   "sphinx": {
+    "n": 13,
+    "both": 12,
+    "neither": 1
+   },
+   "sqlalchemy": {
+    "n": 7,
+    "both": 7
+   },
+   "sqlglot": {
+    "n": 15,
+    "both": 11,
+    "valuerts_only": 4
+   },
+   "sympy": {
+    "n": 15,
+    "both": 14,
+    "valuerts_only": 1
+   },
+   "xarray": {
+    "n": 13,
+    "both": 13
+   }
+  }
+ },
+ "sensitivity_counts": {
+  "a": {
+   "pairs": 647,
+   "breaking": 172,
+   "h2": 354,
+   "left_out_pairs": 10,
+   "left_out_breaking": 5,
+   "left_out_h2": 1
+  },
+  "b": {
+   "pairs": 556,
+   "breaking": 153,
+   "h2": 288,
+   "left_out_pairs": 101,
+   "left_out_breaking": 24,
+   "left_out_h2": 67
+  }
+ },
+ "sensitivity_left_out": {
+  "breaking": 5,
+  "h2": 1
+ },
+ "descriptive": {
+  "proviso": {
+   "name": "ValueRTS",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 177,
+     "complete_visible": 173,
+     "no_failing_selected_visible": 1,
+     "n_original": 177,
+     "complete_original": 173,
+     "no_failing_selected_original": 1
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 12,
+     "no_failing_selected_visible": 0,
+     "n_original": 12,
+     "complete_original": 12,
+     "no_failing_selected_original": 0
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 1
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.5873,
+     "mean": 0.5775
+    },
+    "all": {
+     "n": 600,
+     "median": 0.1656,
+     "mean": 0.3808
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.3235,
+     "mean": 0.4608
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.0,
+     "mean": 0.1003
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0226,
+     "mean": 0.289
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.7611,
+     "mean": 0.5736
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.0892,
+     "mean": 0.2764
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 0.5832,
+     "mean": 0.5223
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.0138,
+     "mean": 0.1332
+    },
+    "xarray": {
+     "n": 50,
+     "median": 0.0922,
+     "mean": 0.3022
+    },
+    "dask": {
+     "n": 50,
+     "median": 0.1759,
+     "mean": 0.4265
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 0.5104,
+     "mean": 0.481
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 0.1869,
+     "mean": 0.4267
+    }
+   },
+   "pairs_finished": 657
+  },
+  "testmon": {
+   "name": "testmon",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 1
+    },
+    "all": {
+     "n_visible": 177,
+     "complete_visible": 161,
+     "no_failing_selected_visible": 13,
+     "n_original": 177,
+     "complete_original": 146,
+     "no_failing_selected_original": 23
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 11,
+     "no_failing_selected_visible": 1,
+     "n_original": 12,
+     "complete_original": 11,
+     "no_failing_selected_original": 1
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 7,
+     "no_failing_selected_visible": 7,
+     "n_original": 15,
+     "complete_original": 6,
+     "no_failing_selected_original": 8
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 13,
+     "no_failing_selected_original": 2
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 11,
+     "no_failing_selected_visible": 3,
+     "n_original": 15,
+     "complete_original": 11,
+     "no_failing_selected_original": 3
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 12,
+     "no_failing_selected_original": 3
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 12,
+     "no_failing_selected_original": 3
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 12,
+     "no_failing_selected_original": 1
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 13,
+     "no_failing_selected_original": 1
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 12,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.7103,
+     "mean": 0.5656
+    },
+    "all": {
+     "n": 600,
+     "median": 0.1385,
+     "mean": 0.3469
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.7596,
+     "mean": 0.4926
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.0042,
+     "mean": 0.1233
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0461,
+     "mean": 0.1058
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.736,
+     "mean": 0.4694
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.0784,
+     "mean": 0.3081
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 0.0956,
+     "mean": 0.2812
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.0075,
+     "mean": 0.1638
+    },
+    "xarray": {
+     "n": 50,
+     "median": 0.2024,
+     "mean": 0.3442
+    },
+    "dask": {
+     "n": 50,
+     "median": 0.6016,
+     "mean": 0.4623
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 0.475,
+     "mean": 0.4697
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 0.1699,
+     "mean": 0.3774
+    }
+   },
+   "pairs_finished": 657
+  },
+  "traditional": {
+   "name": "traditional rule",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 177,
+     "complete_visible": 176,
+     "no_failing_selected_visible": 1,
+     "n_original": 177,
+     "complete_original": 176,
+     "no_failing_selected_original": 1
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 12,
+     "no_failing_selected_visible": 0,
+     "n_original": 12,
+     "complete_original": 12,
+     "no_failing_selected_original": 0
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 1
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7583
+    },
+    "all": {
+     "n": 600,
+     "median": 1.0,
+     "mean": 0.7183
+    },
+    "loguru": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7449
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.0209,
+     "mean": 0.3516
+    },
+    "pygments": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9019
+    },
+    "pylint": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7998
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.6388
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7945
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.3128,
+     "mean": 0.4946
+    },
+    "xarray": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.6136
+    },
+    "dask": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8393
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8782
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8037
+    }
+   },
+   "pairs_finished": 657
+  },
+  "impacted:default": {
+   "name": "pytest-impacted (default)",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 167,
+     "complete_visible": 135,
+     "no_failing_selected_visible": 31,
+     "n_original": 167,
+     "complete_original": 135,
+     "no_failing_selected_original": 31
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 2,
+     "complete_visible": 2,
+     "no_failing_selected_visible": 0,
+     "n_original": 2,
+     "complete_original": 2,
+     "no_failing_selected_original": 0
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 1,
+     "no_failing_selected_visible": 14,
+     "n_original": 15,
+     "complete_original": 1,
+     "no_failing_selected_original": 14
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 5,
+     "no_failing_selected_visible": 10,
+     "n_original": 15,
+     "complete_original": 5,
+     "no_failing_selected_original": 10
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 8,
+     "no_failing_selected_visible": 7,
+     "n_original": 15,
+     "complete_original": 8,
+     "no_failing_selected_original": 7
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.9454,
+     "mean": 0.9207
+    },
+    "all": {
+     "n": 552,
+     "median": 0.9996,
+     "mean": 0.7931
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.8173,
+     "mean": 0.8381
+    },
+    "pvlib": {
+     "n": 2,
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0001,
+     "mean": 0.0726
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.0103,
+     "mean": 0.434
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.9997,
+     "mean": 0.9798
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7196
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.9929,
+     "mean": 0.9166
+    },
+    "xarray": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.98
+    },
+    "dask": {
+     "n": 50,
+     "median": 0.9999,
+     "mean": 0.9999
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9494
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9056
+    }
+   },
+   "pairs_finished": 604
+  },
+  "impacted:no-dep-files": {
+   "name": "pytest-impacted (no-dep-files)",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 167,
+     "complete_visible": 134,
+     "no_failing_selected_visible": 32,
+     "n_original": 167,
+     "complete_original": 134,
+     "no_failing_selected_original": 32
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 2,
+     "complete_visible": 2,
+     "no_failing_selected_visible": 0,
+     "n_original": 2,
+     "complete_original": 2,
+     "no_failing_selected_original": 0
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 1,
+     "no_failing_selected_visible": 14,
+     "n_original": 15,
+     "complete_original": 1,
+     "no_failing_selected_original": 14
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 4,
+     "no_failing_selected_visible": 11,
+     "n_original": 15,
+     "complete_original": 4,
+     "no_failing_selected_original": 11
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 8,
+     "no_failing_selected_visible": 7,
+     "n_original": 15,
+     "complete_original": 8,
+     "no_failing_selected_original": 7
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.9435,
+     "mean": 0.9041
+    },
+    "all": {
+     "n": 552,
+     "median": 0.998,
+     "mean": 0.7874
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.8167,
+     "mean": 0.8312
+    },
+    "pvlib": {
+     "n": 2,
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0001,
+     "mean": 0.0726
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.0002,
+     "mean": 0.414
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.9997,
+     "mean": 0.9798
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.7196
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.9928,
+     "mean": 0.9162
+    },
+    "xarray": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.98
+    },
+    "dask": {
+     "n": 50,
+     "median": 0.9999,
+     "mean": 0.9999
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9494
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8858
+    }
+   },
+   "pairs_finished": 604
+  },
+  "order": {
+   "name": "ValueRTS order-in-file",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 177,
+     "complete_visible": 175,
+     "no_failing_selected_visible": 1,
+     "n_original": 177,
+     "complete_original": 175,
+     "no_failing_selected_original": 1
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 12,
+     "no_failing_selected_visible": 0,
+     "n_original": 12,
+     "complete_original": 12,
+     "no_failing_selected_original": 0
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlalchemy": {
+     "n_visible": 15,
+     "complete_visible": 14,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 14,
+     "no_failing_selected_original": 1
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.8657,
+     "mean": 0.6844
+    },
+    "all": {
+     "n": 600,
+     "median": 0.3689,
+     "mean": 0.4669
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.4824,
+     "mean": 0.4969
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.0,
+     "mean": 0.1152
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0334,
+     "mean": 0.2953
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.9008,
+     "mean": 0.7858
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.2707,
+     "mean": 0.3594
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 0.7957,
+     "mean": 0.6341
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.0352,
+     "mean": 0.1899
+    },
+    "xarray": {
+     "n": 50,
+     "median": 0.1926,
+     "mean": 0.3835
+    },
+    "dask": {
+     "n": 50,
+     "median": 0.2847,
+     "mean": 0.486
+    },
+    "sqlalchemy": {
+     "n": 50,
+     "median": 0.9556,
+     "mean": 0.6024
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 0.6318,
+     "mean": 0.5703
+    }
+   },
+   "pairs_finished": 657,
+   "rows_before_scored_valuerts_row": 0
+  },
+  "namerts": {
+   "name": "NameRTS (single-process)",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 12,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 12,
+     "no_failing_selected_original": 1
+    },
+    "all": {
+     "n_visible": 119,
+     "complete_visible": 89,
+     "no_failing_selected_visible": 26,
+     "n_original": 119,
+     "complete_original": 89,
+     "no_failing_selected_original": 26
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 10,
+     "no_failing_selected_visible": 2,
+     "n_original": 12,
+     "complete_original": 10,
+     "no_failing_selected_original": 2
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 1,
+     "no_failing_selected_visible": 14,
+     "n_original": 15,
+     "complete_original": 1,
+     "no_failing_selected_original": 14
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 6,
+     "no_failing_selected_visible": 8,
+     "n_original": 15,
+     "complete_original": 6,
+     "no_failing_selected_original": 8
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 2,
+     "complete_visible": 2,
+     "no_failing_selected_visible": 0,
+     "n_original": 2,
+     "complete_original": 2,
+     "no_failing_selected_original": 0
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 13,
+     "no_failing_selected_visible": 1,
+     "n_original": 15,
+     "complete_original": 13,
+     "no_failing_selected_original": 1
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 0.747,
+     "mean": 0.5415
+    },
+    "all": {
+     "n": 419,
+     "median": 0.2253,
+     "mean": 0.3873
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.0,
+     "mean": 0.058
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0,
+     "mean": 0.0239
+    },
+    "pylint": {
+     "n": 50,
+     "median": 0.9467,
+     "mean": 0.6953
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 0.2413,
+     "mean": 0.3493
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 0.4466,
+     "mean": 0.5052
+    },
+    "sympy": {
+     "n": 50,
+     "median": 0.0532,
+     "mean": 0.339
+    },
+    "xarray": {
+     "n": 14,
+     "median": 0.3084,
+     "mean": 0.3503
+    },
+    "dask": {
+     "n": 5,
+     "median": 0.8195,
+     "mean": 0.7
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 0.6116,
+     "mean": 0.5655
+    }
+   },
+   "pairs_finished": 449
+  },
+  "ekstap": {
+   "name": "EkstaP",
+   "breaking": {
+    "datasette": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "all": {
+     "n_visible": 139,
+     "complete_visible": 124,
+     "no_failing_selected_visible": 15,
+     "n_original": 139,
+     "complete_original": 124,
+     "no_failing_selected_original": 15
+    },
+    "loguru": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "pvlib": {
+     "n_visible": 12,
+     "complete_visible": 11,
+     "no_failing_selected_visible": 1,
+     "n_original": 12,
+     "complete_original": 11,
+     "no_failing_selected_original": 1
+    },
+    "pygments": {
+     "n_visible": 15,
+     "complete_visible": 1,
+     "no_failing_selected_visible": 14,
+     "n_original": 15,
+     "complete_original": 1,
+     "no_failing_selected_original": 14
+    },
+    "pylint": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "seaborn": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sqlglot": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "sympy": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    },
+    "xarray": {
+     "n_visible": 2,
+     "complete_visible": 2,
+     "no_failing_selected_visible": 0,
+     "n_original": 2,
+     "complete_original": 2,
+     "no_failing_selected_original": 0
+    },
+    "dask": {
+     "n_visible": 5,
+     "complete_visible": 5,
+     "no_failing_selected_visible": 0,
+     "n_original": 5,
+     "complete_original": 5,
+     "no_failing_selected_original": 0
+    },
+    "sphinx": {
+     "n_visible": 15,
+     "complete_visible": 15,
+     "no_failing_selected_visible": 0,
+     "n_original": 15,
+     "complete_original": 15,
+     "no_failing_selected_original": 0
+    }
+   },
+   "core_share": {
+    "datasette": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "all": {
+     "n": 479,
+     "median": 1.0,
+     "mean": 0.7936
+    },
+    "loguru": {
+     "n": 50,
+     "median": 0.9072,
+     "mean": 0.9211
+    },
+    "pvlib": {
+     "n": 50,
+     "median": 0.5,
+     "mean": 0.5
+    },
+    "pygments": {
+     "n": 50,
+     "median": 0.0001,
+     "mean": 0.0698
+    },
+    "pylint": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9
+    },
+    "seaborn": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8605
+    },
+    "sqlglot": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.9493
+    },
+    "sympy": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.8818
+    },
+    "xarray": {
+     "n": 14,
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "dask": {
+     "n": 15,
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "sphinx": {
+     "n": 50,
+     "median": 1.0,
+     "mean": 0.94
+    }
+   },
+   "pairs_finished": 516
+  }
+ },
+ "files_grown_since_freeze": {
+  "results/b1c/pylint/tools-nrek.jsonl": 6342
+ },
+ "script_sha256": "80706d02c7abfc814c6483d0fbf234837ea16c48dd09a3da66bf28ba05832218",
+ "stats_ab_sha256": "1ccc8c1bb0c3a3f3bb98077f3ec631421cab3c202c1d6f9868c0d2823b59da61",
+ "versions": {
+  "python": "3.12.3",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5"
+ }
+}
