@@ -3657,3 +3657,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cloud (138bd3a3f, sha256 checked; the PC's 5 smoke rows are its unchanged start). Waits for the PC copy of
   sqlalchemy tools-nrek.jsonl (56 ok ranks, sha equal to the cloud) and every B1c later-round file the freeze reads
   (dask more.jsonl among the missing): the pull after sqlalchemy's round brings all B1c projects' later-round files.
+
+## 2026-12-24T23:15Z: check 23:14Z; urllib3 c1 done, its job record misreads an old stop
+- Cloud: scheduler alive; 9 running (sqlalchemy nrek 8, 24 of 56 ranks ok, next wave ~23:35Z; urllib3 c2). Load
+  9.8, 83 GiB available, disk 50 GB. PC: ablation b1 pygments 12 records, no exit 1; C: 38 GB, 32 sessions.
+- urllib3 c1 (requeued run 21:57-22:47Z) ended normally with 13 of 13 pairs in heldout-urllib3-c1.json, but its job
+  record says exit -2 "stopped by memguard (deadlock rule) at 2026-12-24T19:18:06Z": cjob.sh reads
+  ~/cloud-queue/stopped/KEY at a unit's end, and the 19:18Z stop's marker was never consumed (its launcher had been
+  stopped). The record is kept as written; the hand merge states c1's true end. c2's stale marker (19:17:36Z) moved
+  to ~/cloud-queue/stopped-consumed-stale-nriso-heldout-urllib3-c2 (as for dask/xarray before) so its record is right.
