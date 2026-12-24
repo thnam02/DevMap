@@ -3229,3 +3229,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rule: 11v31 differences larger than 11v11 -> pylint's remaining 31-worker ValueRTS rows are rerun at 11 (one rerun)
   before scoring. Per the user's instruction, not started: waiting for the user.
 - Not-scored marker added to results/b1c/sqlglot/tools-cmp40.jsonl. sqlglot r9, r13: identical.
+
+## 2026-12-24T08:12Z: item 4: by-kind split regenerated; STATS.md and classic.md held for the user
+- regen_tmcg_20261224.py bb28f5d81 (wrapper; writes to /dev/shm; modes old/new). Checked: thnam02, one file each,
+  no trailer, pushed.
+- By-kind split: old copies IMPORT_TIME_SPLIT.pre-tmcg-20261224.md 4c5a6463d, import_time_split.pre-tmcg-20261224.json
+  d2295ce43; regenerated IMPORT_TIME_SPLIT.md 45ea4baa7, import_time_split.json d34c5e9d8. Old mode reproduces the
+  committed files; only testmon cells change (testmon misses 20 -> 21).
+- STATS.md held: the substitution changes testmon figures only (plus Holm p of families with testmon), but the
+  generator no longer reproduces section X1 (ValueRTS e2e: explore_e2e.json predates the 18 Dec pylint re-score;
+  pylint median 24.5 -> 23.9%). classic.md held: last written 17 Dec, the generator now also changes non-testmon
+  figures (B1b 177 -> 184 rows incl. sympy 25; NameRTS 1212 -> 1214; pylint re-score). Both wait for the user.
+- V26_RESULTS.md and report-all.md: no testmon content fed by the re-recorded rows; left as they are.
