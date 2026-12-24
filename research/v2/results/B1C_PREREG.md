@@ -620,3 +620,16 @@ at 11), so its comparison cannot change a row; it was stopped (user, ~08:50Z) an
 11-against-11 selection differences 1,635 (ranks 12 and 20) against 1,694 at 11 against 31, because the whole-file
 set-up failure of test_suite.py occurs at random. dask has no standing 31-worker ValueRTS row. B1c scoring waits for
 the user's go.
+
+**testmon rows of unknown short status and duplicate re-recordings (user, 24 December 2026, ~14:50Z; decided without
+any tool comparison seen; before the freeze file is committed).**
+1. testmon rows whose short status cannot be checked (database gone): H1 and H2 on all pairs are unaffected. The
+   sensitivity analysis is reported two ways: (a) unknown rows counted as not short, (b) unknown rows left out together
+   with the known short ones. Both are in SCORE_20261224.md with their pair counts. The 93 are listed by project in the
+   freeze file, with why each database is gone. (Freeze dry run, 24 Dec ~13:00Z: sqlalchemy 46, xarray 12, pylint 12,
+   datasette 11, sphinx 10, loguru 2; known short by more than 1%: loguru 10.)
+2. datasette ranks 5 and 6: scoring reads the earlier re-recording if it is complete (every test of the plain run
+   recorded); otherwise the later. The other row is marked "duplicate, not scored". General rule: where a pair has two
+   rows from the same adjustment, the earliest complete one is scored.
+3. Then as given: freeze file, stop check, scoring script committed, one run, SCORE_20261224.md pushed and sent.
+4. Then the paper-numbers script, with testmon's end-to-end figures recomputed beside TRACKF_E2E_FINAL.md's ValueRTS row.
