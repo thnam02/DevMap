@@ -3323,3 +3323,6 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   pylint (19/20 vs 0/0; running); sqlalchemy: no verdict (no standing 31-worker row; descriptive). sympy's 4 rows
   rerun at the user's request; dask none.
 - VALORANT: the user confirms the uninstall in the Riot Client; nothing more done by this session on Windows.
+
+## 2026-12-24T09:16Z: C: freed by the user
+- The user uninstalled VALORANT: C: 37.4 GB free (09:25Z). Paper-numbers helper resumed (stops if C: < 15 GB).
