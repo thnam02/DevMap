@@ -3134,3 +3134,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Sensitivity (item 6): only B1 dask's 2 pairs remain short >1% (pylint-4339 3.9% = ignored file); conclusions same
   with or without them. Not regenerated: report-all.md, V26_RESULTS.md, STATS.md, classic.md etc.
 - Under the night-watch stop rule (a result contradicting the paper draft) reported to the user; nothing else acted on.
+
+## 2026-12-24T06:41Z: cmp40: pygments r1 random-input; pylint r4 "other" (test-set difference), control started
+- pygments r1: S/F same; funcs differ only on test_random_input[*] (63; random-input).
+- pylint r4: S/F same; tests 2,004 (31) vs 1,963 (11): 11 renamed test ids on each side (ids contain the tree path,
+  which differs between rounds) and 41 tests only in the 31-worker map (test_check_parallel.py 31, benchmark *_j2 5,
+  unittest_lint test_multiprocessing and similar 5): parallel/multiprocessing tests absent from the 11-worker map
+  recorded on one CPU; cause not established (no skip in the test files; the tree is removed). funcs differ on 3
+  (2 functional used_before_assignment cases, test_pylint_run_dont_crash_with_cgroupv2[max 100000]). Classed "other":
+  11-against-11 control started (lane D, CPU 22, round cmp40b; waits for a tier-3 unit on that CPU).
