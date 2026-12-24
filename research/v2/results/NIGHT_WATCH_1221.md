@@ -3383,3 +3383,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   held-out NameRTS isolation 4. xarray "more" rows since the fix: 144, 0 errors. sqlalchemy waits for a long place.
   Load 16, 79 GiB available, disk 64 GB. Nothing else cleared is queued.
 - PC: 30 tmux sessions (pc1224e2ewait ended with its block), C: 38 GB, git clean. Freeze/score wait for the user.
+
+## 2026-12-24T14:15Z: check 14:14Z; later rounds in tier order (scheduler fix 80ef04da1)
+- Cloud: no failed unit; 13 running. xarray "more" finished (168 rows, 0 errors); xarray nrek (tier 3) then took all 8
+  long places while sqlalchemy's "more" (tier 2) waited: the later-round loop took projects in list order.
+- Fix: cloud/b1ct_sched.py 80ef04da1 - tier 2 ("more") before tier 3 ("nrek") across projects. Loaded first (queues:
+  sqlalchemy more 56 / nrek 56, xarray nrek 56, pylint nrek 18). Scheduler restarted 14:14Z (382229 -> 679136,
+  adopted 9 runs, nothing killed); sqlalchemy's "more" pairs take long places as xarray's nrek runs end.
+- Load 18, 58 GiB available, disk 59 GB; PC C: 38 GB, git clean. Freeze/score wait for the user.
