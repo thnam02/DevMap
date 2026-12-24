@@ -323,6 +323,8 @@ def record(tree, wi):
                                                 "first_gone": (g.get("restored_gone") or [])[:5],
                                                 "first_changed": (g.get("restored_changed") or [])[:5]}}
     if info["exit"] not in (0, 1):
+        ie = [l_ for l_ in tail if l_.startswith("INTERNALERROR>")]
+        info["internalerror_lines"] = "\n".join(ie[-60:])[-6000:]
         info["stdout_tail"] = "\n".join(tail[-30:])[-3000:]
         info["stderr_tail"] = (lp.get("stderr") or "")[-2000:]
     if lp.get("cwdguard_out") and os.path.exists(lp["cwdguard_out"]):
@@ -923,6 +925,7 @@ def control():
             out, _, info = b1b_case(0, py, sph[2], sph[3], sph[4], sph[5], sph[6], P.load_instances()[sph[2]], ctl=True)
             res["a_sphinx"] = {"id": sph[2], "version": sph[3]["version"], **every_test(info, out),
                                "record_s": out["recording"]["record_s"], "env_deps": out["env_deps"],
+                               "recording": out["recording"], "tree": out.get("tree"),
                                "as_is_checks": {k: v["as_is_check"] for k, v in out["scenarios"].items()},
                                "selected_old_new": {k: [v["old"].get("selected"), v["new"].get("selected")]
                                                     for k, v in out["scenarios"].items()}}
