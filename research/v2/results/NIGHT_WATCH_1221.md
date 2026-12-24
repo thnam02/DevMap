@@ -3632,3 +3632,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   stops: the three-stop rule does not count them. Requeued per the night rule: markers removed, NRISO_ONLY="1 2"
   launcher in tmux nriso-heldout-urllib3-c12 (22:0xZ); finished pairs are kept, the rest run; its end merges all
   four urllib3 chunks. networkx, packaging, boto3, fsspec, s3transfer: all four chunks exit 0.
+
+## 2026-12-24T22:14Z: check 22:14Z
+- Cloud: scheduler alive; 10 running (sqlalchemy nrek 8, 16 ranks ok, third wave since ~21:28Z; urllib3 isolation
+  c1, c2 requeued). No failure. Load 9.2, 87 GiB available, disk 44 GB.
+- PC: ablation b1 pvlib 27 of 50 records (~1.5 min an item, one CPU): B1's ~620 items alone ~15 h at this pace,
+  then B1b and B3; it will not end tonight. No exit 1 since the fix. C: 38 GB, 32 tmux sessions.
