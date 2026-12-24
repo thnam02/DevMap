@@ -76,6 +76,7 @@ def main():
         if rowset in cache:
             return cache[rowset]
         cases, notes = base_load(rowset)
+        orig = {(c["bench"], c["id"]): c["row"] for c in PI._ORIG_LOAD(rowset)[0]}   # before NameRTS substitution
         out = []
         for c in cases:
             k = (c["bench"], c["id"])
@@ -84,7 +85,7 @@ def main():
                 continue
             seen.add(k)
             row = copy.deepcopy(c["row"])
-            if TM._strip(NR[k]) != TM._strip(c["row"]):
+            if TM._strip(NR[k]) != TM._strip(orig[k]):
                 stat["other_fields_differ"] += 1
             RT.transplant(c["bench"], row, NR[k], count=False)
             sc = c["sc"]
@@ -93,6 +94,7 @@ def main():
                 row[sc]["rescore_status"]["testmon"] = TM.MARK
                 stat["redo_marked"] += 1
             stat["substituted"] += 1
+            stat[f"substituted {c['bench']}"] = stat.get(f"substituted {c['bench']}", 0) + 1
             out.append({**c, "row": row})
         stat["new_rows_unused"] = sum(1 for k in NR if k not in seen)
         notes = {**notes, "rows": (notes.get("rows", "") + "; testmon: 24 Dec re-recordings substituted").lstrip("; ")}
