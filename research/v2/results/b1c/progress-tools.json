@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T13:58:47Z",
+ "at": "2026-12-24T14:38:22Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -53,7 +53,7 @@
    "error_rows": 0,
    "superseded_rows": 13,
    "hours": 8.56,
-   "done_namerts_ekstap": 32,
+   "done_namerts_ekstap": 38,
    "done_order_impacted": 52,
    "later_round_error_rows": 0
   },
@@ -93,8 +93,8 @@
    "error_rows": 0,
    "superseded_rows": 14,
    "hours": 38.84,
-   "done_namerts_ekstap": 0,
-   "done_order_impacted": 52,
+   "done_namerts_ekstap": 8,
+   "done_order_impacted": 56,
    "later_round_error_rows": 0
   },
   "dask": {
@@ -114,7 +114,7 @@
    "superseded_rows": 56,
    "hours": 10.31,
    "done_namerts_ekstap": 0,
-   "done_order_impacted": 0,
+   "done_order_impacted": 6,
    "later_round_error_rows": 0
   },
   "sphinx": {
