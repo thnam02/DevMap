@@ -531,3 +531,27 @@ no B1c row scored).**
 5. dask/tests/test_order.py::test_string_ordering_dependents is flaky under the recorder: a kind-C flag from this test
    alone is recorded and does not trigger a rerun. Rows already rerun stand (dask r1, r9, r13, r17, r23, r30, r49, r60;
    r23 and r60 kept with a second flag).
+
+**testmon's short recordings: causes, reruns and reporting (user's decision, 24 December 2026, ~03:55Z; no B1c
+comparison seen, no B1c row scored).** The controls of 24 December (results/papercheck1224/tm_cwdguard_controls.json):
+the plugin gives datasette a complete recording and leaves pvlib unchanged; sphinx (B1b sphinx-10021) still stops,
+inside testmon (IndexError in testmon_core.py get_file), with no working-directory change; B1c loguru rank 43 rerun with
+the plugin stays short (1,250 of 1,360 tests).
+1. datasette continues with the plugin: B1c's pairs on the cloud (tier 1), and the 52 stored B1 pairs (on the PC while C:
+   allows, else on the cloud with machine="cloud"). Old rows are kept under dated names.
+2. The other cut-offs (sphinx-10021; B1c loguru rank 43; B1 dask's 2 pairs; B1b pylint-4339) are diagnosed, at most 3
+   hours of work, on the PC or idle cloud cores, with pytest's output kept: the cause for each, whether an adjustment of
+   the same kind as pygments' (TOOL_ADJUSTMENTS.md) applies, and whether a plain `pytest --testmon` in the project,
+   without the harness, crashes the same way.
+3. If such an adjustment fixes a cause: the controls are run again (one affected pair records every test of the plain
+   run; pvlib unchanged), the adjustment is listed in TOOL_ADJUSTMENTS.md, and testmon is re-recorded on the affected
+   stored cases and on B1c's loguru pairs.
+4. Rerun rule, amended: a row gets at most one rerun per listed adjustment that fixes a tool's crash. B1c loguru rank 43
+   may be rerun once more under a working adjustment. The at-most-once rule for flags that reflect a tool's normal
+   behaviour (23 December) is unchanged.
+5. If the 3 hours pass without a working adjustment for a cause, the work stops there: those recordings stay as
+   recorded, flagged "testmon recording short", with the count of tests recorded per row.
+6. H1 and H2 are computed on all pairs, as declared. A sensitivity analysis repeats both without the pairs whose testmon
+   recording is short by more than 1% after all reruns. Both are reported. The same two-way reporting applies to B1,
+   B1b and B3.
+7. Scoring of B1c waits for items 1 to 5 and the 40-pair comparison of 11 against 31 workers.
