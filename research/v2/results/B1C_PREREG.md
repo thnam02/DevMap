@@ -555,3 +555,13 @@ the plugin stays short (1,250 of 1,360 tests).
    recording is short by more than 1% after all reruns. Both are reported. The same two-way reporting applies to B1,
    B1b and B3.
 7. Scoring of B1c waits for items 1 to 5 and the 40-pair comparison of 11 against 31 workers.
+
+**loguru's short testmon recordings (user's decision, 24 December 2026, ~05:10Z; no B1c comparison seen, no B1c row
+scored).** B1c loguru's short testmon recordings (ranks 43-49, 51, 60, 61, and rank 43's rerun with the plugin, round
+tmcg) are kept as recorded, flagged "testmon recording short", with the tests recorded per row
+(results/b1c/loguru/testmon_short.json: 1,249-1,250 of 1,325-1,360 plain-run tests). No file-ignore is used: the
+cut-off comes from loguru's own test (tests/test_repr.py monkeypatches builtins.callable with a function that calls
+itself; pytest stops with an INTERNALERROR after test 1,361 with or without testmon), and the plain run is cut at the
+same test, so this is testmon's real behaviour there. Rank 43's rerun row stands. The 9 held reruns (ranks 44-49, 51,
+60, 61) are cancelled. The declared sensitivity analysis (H1 and H2 without the pairs whose testmon recording is short
+by more than 1%) covers these pairs.
