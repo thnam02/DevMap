@@ -11,12 +11,16 @@ computed tonight (night rule). The full record of the night is in NIGHT_WATCH_12
 | sympy (ValueRTS + testmon) | 32 / 52 | 20 | 1.9 h | ~07:30Z (dask's places go to sympy, 15 GiB kept free) |
 | sqlalchemy ValueRTS rerun (54 pairs, 11 workers) | ~36 / 56 ranks | ~20 | 0.19 h, one at a time | ~05:00Z |
 | xarray's 12 reruns | 12 / 12 | 0 | - | done 21:30Z, all clean |
-| 40-pair 11-against-31 comparison | not started | 40 | - | ~10:00Z or later |
+| 40-pair 11-against-31 comparison | waiting to start (runner ready) | 40 | - | start ~05:00-06:00Z, finish ~10:00Z or later |
 
 - **Every tier-1 unit that ended tonight ended with exit 0 and rows; no unit failed.**
-- **The 40-pair comparison runner is not yet written.** The pair list (cmp40.json) and the kept 31-worker artefacts
-  (kept/cmp40-31w-20261223) are ready. It must be written and tested on one pair before sympy's queue drops below its
-  places (around 07:00Z). This is the next PC item after this report.
+- **The 40-pair comparison runner is written and tested; it waits for its start condition** (01:51Z, tmux cmp40wait):
+  b1c_tools.py 94378a04b, cloud/cmp40_compare.py 25bc52094 (self-test passed), cmp40lane.sh b990330cd, cmp40wait.sh
+  3c325c76e.
+  - It starts when dask and sympy have fewer than 8 pairs left (25 at 01:51Z).
+  - It runs loguru r0 alone first, as the one-pair test, then the other 39 on two reserved CPUs.
+  - It compares each pair's map and ValueRTS selection with the kept 31-worker run. A difference on any pair is a stop
+    and report, per B1C_PREREG.
 - **The scoring point (tier 1 a-d complete, every row past the overload check) has not been reached.** It comes after
   the comparison, so not before about 10:00Z.
 
@@ -116,7 +120,6 @@ flag; there is no third run. Counts below are for the newest row per rerun rank.
    clean and r23 was flagged again.
 4. **stats PLAN.md 15a (0d1bad7ba):** added by a helper and not asked for. Keep it or drop it.
 5. **Tier 2 waits behind tier 1 for slots by the load gate.** No job was lost; it is slower.
-6. **The 40-pair comparison runner:** I will write it next, then test it on one pair before it reaches the scheduler.
 
 ## 6. Machine hours overnight
 
