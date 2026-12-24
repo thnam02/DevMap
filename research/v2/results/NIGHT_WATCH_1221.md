@@ -3512,3 +3512,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - **Outputs.** causes_b1c_20261225.json is f0d5d3482 and CAUSES_B1C_20261225.md is 578bd6b05. Both sha256s match the cloud copies. The copies on the cloud were removed afterwards. No stored row, map or database changed; the testmon databases were read from /dev/shm copies.
 - **testmon, 16 cases.** Import-time value 10 (established), data file 2 (established), subprocess 2 (established) and 1 (likely), fixture credited to another test 1 (established; sphinx 38).
 - **ValueRTS, 4 cases.** Removed name 1 (sqlalchemy 12, established), fixture credited to another test 1 (sphinx 38, established), data file 1 (datasette 64, likely), not diagnosed 1 (dask 10). No missed test failed in the call phase during recording: every `ok` is True.
+
+## 2026-12-24T20:14Z: check 20:14Z
+- Cloud: 9 running (sqlalchemy nrek 8, in their first pairs since 19:17-19:18Z, ~56 min, no ok row yet, no new error;
+  urllib3 isolation c3). Load 9, 88 GiB available, disk 58 GB. B1c causes diagnosis done (578bd6b05), sent.
+- PC: datasette timing block running; C: 38 GB.
