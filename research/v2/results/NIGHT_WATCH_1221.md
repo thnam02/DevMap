@@ -3569,3 +3569,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: scheduler alive (1515319); 9 running (sqlalchemy nrek 8, 8 ranks ok so far, second wave since 20:22Z;
   urllib3 isolation c3). No failure. Load 9.9, 81 GiB available, disk 51 GB.
 - PC: 31 tmux sessions; sympy order-in-file 47 of 50; v262_jobs2 waiting on it; C: 38 GB.
+
+## 2026-12-24T21:22Z: night item (a), CAUSES_ALL_TOOLS / AFFECTED_VS_FAILING with testmon's 24 Dec re-recordings (fork, stored data only)
+- Started after "v262_jobs2: start abl262.py" (21:20:17Z); nice 19, ionice idle, 6G user scope; C: 37.3 GiB.
+- Script research/v2/causes_regen_1225.py (d4c6ca870, 7ddd3e98c, cfd705ef5): papercheck1224_item2's write pipeline (NameRTS final rows) with testmon's re-recorded entries transplanted (regen_tmcg_20261224.transplant) in 222 cases (B1 52, B1b 86, B3 84); other fields equal to the stored rows in all 222. Check run in /dev/shm/cr1225: only testmon lines differ from the old files.
+- Old files kept and committed first: results/stats/CAUSES_ALL_TOOLS.pre-tmcg-20261225.md 4cc5138e5, AFFECTED_VS_FAILING.pre-tmcg-20261225.md c2f055c41, explore_part8_causes.namerts_final.pre-tmcg-20261225.json b760cb9db, explore_part8_affected.namerts_final.pre-tmcg-20261225.json bdbea63ff, papercheck1224_item2.pre-tmcg-20261225.json 5e674cb28.
+- New: CAUSES_ALL_TOOLS.md 2a65e63fd, AFFECTED_VS_FAILING.md 019d5f7c2, explore_part8_causes.namerts_final.json 05e931758, explore_part8_affected.namerts_final.json 7b2509262, papercheck1224_item2.json abc34d8cd. Pushed.
+- testmon incomplete cases (visible rule): B1 17 -> 18, B1b 3 -> 3, B3 58 -> 62, all 78 -> 83; "not diagnosed" 21 -> 26 (B1 datasette 9bce2eec and B3 sphinx 10673/11445/11510/11544 new; their 24 Dec read-only diagnosis listed beside in a closing section). Other tools unchanged.
