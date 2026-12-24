@@ -3341,3 +3341,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Scheduler restarted 09:38-09:39Z (pid 249066 -> 3615255; first send-keys missed the pane, ~1.5 min without a
   scheduler; adopted 14 runs; nothing killed). Before the stop the old process had started sympy r0-a3 (09:38:03Z).
 - Paper numbers: held for the timing block (to ~15:00Z) pending the user's choice; script written, not committed.
+
+## 2026-12-24T09:44Z: check 09:44Z
+- Cloud: no failed unit; 15 running. Scheduler 3615255 up. Tier 1: pylint 20/40 ok (r20 running), sympy r0 and r1
+  running (r1 started 09:41Z after the fix), r4 and r5 queued. Load 28, 88 GiB available, disk 59 GiB free.
+- PC: 31 tmux sessions; timing block pc1224-timing-e2e-run running (item 31 of 608 at 09:44Z), kept quiet;
+  C: 38 GB free; git clean against origin.
