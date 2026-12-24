@@ -3121,3 +3121,16 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   them): map differences only in tests/test_basic_api.py::test_random_input[*] (75, 63, 61, 33 parametrisations;
   the test feeds random text to each lexer): random-input; no fixture difference. S/F selections identical on r0; the
   others follow from the watcher. If all 4 have identical selections, pygments' 31-worker rows stand (rule item 4).
+
+## 2026-12-24T06:37Z: testmon statistics regenerated, old beside new: STOP item (contradicts the paper draft) - for the user
+- stats_tmcg_20261224.py e1500bcf1, TESTMON_FIGURES_20261224.json ab5451647, .md f94c0c707 (checked: thnam02, one
+  file each, no trailer, pushed). New dated outputs only; stats outputs untouched; no B1c row read.
+- With complete recordings testmon is cheaper: B1b A2 share median 37.1 -> 24.7% (ValueRTS 27.6%), ValueRTS now
+  significantly dearer (Holm 0.001); B3 A2 share 24.9 -> 12.3% (ValueRTS 22.2%), Holm 8.8e-10; end-to-end likewise.
+  H2 B1 p 0.00013 -> 0.058 (no longer significant); H2 B3 p 0.611 -> 0.014 (ValueRTS dearer). Safety: testmon a little
+  less complete: A1 B1 visible 104 -> 103 of 116 (Holm 0.113 -> 0.051); B3 264 -> 260 of 322; B3 sphinx 74 -> 70.
+- 5 cases changed complete -> incomplete for testmon (B1 datasette 9bce2eec; B3 sphinx 10673, 11445, 11510, 11544:
+  test_versioning.py, test_setup_command.py misses) - not yet checked whether they reflect testmon's behaviour.
+- Sensitivity (item 6): only B1 dask's 2 pairs remain short >1% (pylint-4339 3.9% = ignored file); conclusions same
+  with or without them. Not regenerated: report-all.md, V26_RESULTS.md, STATS.md, classic.md etc.
+- Under the night-watch stop rule (a result contradicting the paper draft) reported to the user; nothing else acted on.
