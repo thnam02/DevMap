@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T08:24:11Z",
+ "at": "2026-12-24T08:43:44Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -83,8 +83,8 @@
    "error_rows": 0,
    "superseded_rows": 9,
    "hours": 95.58,
-   "done_namerts_ekstap": 1,
-   "done_order_impacted": 51,
+   "done_namerts_ekstap": 11,
+   "done_order_impacted": 52,
    "later_round_error_rows": 0
   },
   "xarray": {
