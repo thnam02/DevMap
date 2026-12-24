@@ -1,5 +1,9 @@
 # Failure-first ordering
 
+**Scoring rule: the visible rule is the main scoring (a failing test counts as caught unless it is in the tool's `missed_visible`); the original rule (`missed`) is beside it in ordering.json (`T1_original`).**
+
+**Regenerated 2026-12-24T21:24:56Z by `research/v2/ordering_tmcg_1225.py rewrite` (user, 25 Dec) with testmon's 24 Dec re-recordings** in 171 re-recorded cases (B1 datasette, B1b sphinx and pylint-4339, B3 sphinx): testmon's selection and caught tests from the re-recording; check: the old selection recomputed this way gives the stored T1 in 171 of 171 of these cases. Every other tool and case: ordering.json of 21 Dec, unchanged. The version before this one: `ORDERING.pre-tmcg-20261225.md`.
+
 **Exploratory, added after the main results were seen (PLAN.md section 13).** Stored data only; no test runs. Selection seconds are not included in any time below.
 
 Ordering does not reduce the time needed to confirm that a change breaks nothing; that cost is the test-time share already reported.
@@ -24,9 +28,9 @@ Ordering does not reduce the time needed to confirm that a change breaks nothing
 | v2.6.0+order | O2 (tests) | 91 (78%) | 105 (91%) | 108 (93%) | 114 (98%) | 0.1% | 2.6% | 0 of 116 |
 | v2.6.0+order | OR | 96 (83%) | 107 (92%) | 110 (95%) | 112 (97%) | 0.1% | 2.2% | 0 of 116 |
 | v2.6.0+order | OR (tests) | 115 (99%) | 116 (100%) | 116 (100%) | 116 (100%) | 0.0% | 0.1% | 0 of 116 |
-| testmon | O0 | 30 (26%) | 51 (44%) | 66 (57%) | 81 (70%) | 5.9% | 20.3% | 7 of 116 |
-| testmon | O0 (tests) | 30 (26%) | 51 (44%) | 66 (57%) | 81 (70%) | 5.9% | 20.3% | 7 of 116 |
-| testmon | O1 | 43 (37%) | 65 (56%) | 71 (61%) | 79 (68%) | 1.9% | 24.4% | 7 of 116 |
+| testmon | O0 | 30 (26%) | 51 (44%) | 66 (57%) | 81 (70%) | 5.9% | 20.2% | 7 of 116 |
+| testmon | O0 (tests) | 30 (26%) | 51 (44%) | 66 (57%) | 81 (70%) | 5.9% | 20.2% | 7 of 116 |
+| testmon | O1 | 44 (38%) | 66 (57%) | 73 (63%) | 79 (68%) | 1.8% | 24.2% | 7 of 116 |
 | testmon | O1 (tests) | 78 (67%) | 89 (77%) | 93 (80%) | 104 (90%) | 0.1% | 4.4% | 7 of 116 |
 | testmon | OR | 92 (79%) | 102 (88%) | 104 (90%) | 107 (92%) | 0.1% | 1.5% | 7 of 116 |
 | testmon | OR (tests) | 108 (93%) | 109 (94%) | 109 (94%) | 109 (94%) | 0.0% | 0.1% | 7 of 116 |
@@ -75,11 +79,11 @@ Ordering does not reduce the time needed to confirm that a change breaks nothing
 | v2.6.0+order | O2 (tests) | 139 (79%) | 157 (90%) | 163 (93%) | 169 (97%) | 0.0% | 3.2% | 0 of 175 |
 | v2.6.0+order | OR | 133 (76%) | 163 (93%) | 167 (95%) | 174 (99%) | 0.1% | 1.8% | 0 of 175 |
 | v2.6.0+order | OR (tests) | 173 (99%) | 175 (100%) | 175 (100%) | 175 (100%) | 0.0% | 0.1% | 0 of 175 |
-| testmon | O0 | 26 (15%) | 46 (26%) | 55 (31%) | 72 (41%) | 31.8% | 49.6% | 2 of 175 |
-| testmon | O0 (tests) | 26 (15%) | 46 (26%) | 55 (31%) | 72 (41%) | 31.8% | 49.6% | 2 of 175 |
-| testmon | O1 | 46 (26%) | 55 (31%) | 72 (41%) | 97 (55%) | 22.1% | 25.5% | 2 of 175 |
-| testmon | O1 (tests) | 103 (59%) | 131 (75%) | 149 (85%) | 167 (95%) | 0.6% | 4.6% | 2 of 175 |
-| testmon | OR | 127 (73%) | 159 (91%) | 163 (93%) | 172 (98%) | 0.2% | 2.1% | 2 of 175 |
+| testmon | O0 | 26 (15%) | 48 (27%) | 57 (33%) | 81 (46%) | 29.2% | 46.3% | 2 of 175 |
+| testmon | O0 (tests) | 26 (15%) | 48 (27%) | 57 (33%) | 81 (46%) | 29.2% | 46.3% | 2 of 175 |
+| testmon | O1 | 51 (29%) | 70 (40%) | 79 (45%) | 112 (64%) | 17.0% | 21.5% | 2 of 175 |
+| testmon | O1 (tests) | 110 (63%) | 141 (81%) | 154 (88%) | 167 (95%) | 0.5% | 4.0% | 2 of 175 |
+| testmon | OR | 129 (74%) | 161 (92%) | 163 (93%) | 172 (98%) | 0.2% | 2.0% | 2 of 175 |
 | testmon | OR (tests) | 172 (98%) | 173 (99%) | 173 (99%) | 173 (99%) | 0.0% | 0.1% | 2 of 175 |
 | namerts | O0 | 14 (8%) | 20 (11%) | 24 (14%) | 30 (17%) | 45.0% | 69.0% | 36 of 175 |
 | namerts | O0 (tests) | 14 (8%) | 20 (11%) | 24 (14%) | 30 (17%) | 45.0% | 69.0% | 36 of 175 |
@@ -126,10 +130,10 @@ Ordering does not reduce the time needed to confirm that a change breaks nothing
 | v2.6.0+order | O2 (tests) | 308 (96%) | 319 (99%) | 320 (99%) | 320 (99%) | 0.0% | 0.3% | 0 of 322 |
 | v2.6.0+order | OR | 274 (85%) | 307 (95%) | 309 (96%) | 318 (99%) | 0.0% | 1.8% | 0 of 322 |
 | v2.6.0+order | OR (tests) | 322 (100%) | 322 (100%) | 322 (100%) | 322 (100%) | 0.0% | 0.0% | 0 of 322 |
-| testmon | O0 | 165 (51%) | 230 (71%) | 250 (78%) | 269 (84%) | 0.8% | 10.3% | 0 of 322 |
-| testmon | O0 (tests) | 165 (51%) | 230 (71%) | 250 (78%) | 269 (84%) | 0.8% | 10.3% | 0 of 322 |
-| testmon | O1 | 219 (68%) | 267 (83%) | 286 (89%) | 295 (92%) | 0.1% | 5.1% | 0 of 322 |
-| testmon | O1 (tests) | 286 (89%) | 312 (97%) | 314 (98%) | 318 (99%) | 0.0% | 1.0% | 0 of 322 |
+| testmon | O0 | 165 (51%) | 230 (71%) | 252 (78%) | 270 (84%) | 0.8% | 10.2% | 0 of 322 |
+| testmon | O0 (tests) | 165 (51%) | 230 (71%) | 252 (78%) | 270 (84%) | 0.8% | 10.2% | 0 of 322 |
+| testmon | O1 | 225 (70%) | 279 (87%) | 288 (89%) | 295 (92%) | 0.1% | 4.7% | 0 of 322 |
+| testmon | O1 (tests) | 289 (90%) | 313 (97%) | 314 (98%) | 318 (99%) | 0.0% | 0.9% | 0 of 322 |
 | testmon | OR | 284 (88%) | 312 (97%) | 315 (98%) | 318 (99%) | 0.0% | 1.0% | 0 of 322 |
 | testmon | OR (tests) | 322 (100%) | 322 (100%) | 322 (100%) | 322 (100%) | 0.0% | 0.0% | 0 of 322 |
 | namerts | O0 | 130 (40%) | 173 (54%) | 191 (59%) | 218 (68%) | 1.8% | 16.4% | 17 of 322 |
@@ -214,9 +218,9 @@ ValueRTS v2.6.0 default with O2 against testmon with O1, whole test files ordere
 
 | benchmark | cases | ValueRTS only | testmon only | p | Holm p |
 |---|---|---|---|---|---|
-| B1 | 116 | 22 | 14 | 0.243 | 0.486 |
-| B1b | 175 | 78 | 1 | 2.647e-22 | 1.059e-21 |
-| B3 | 322 | 39 | 11 | 9.021e-05 | 0.0002706 |
+| B1 | 116 | 21 | 14 | 0.3105 | 0.621 |
+| B1b | 175 | 62 | 0 | 4.337e-19 | 1.735e-18 |
+| B3 | 322 | 27 | 11 | 0.01385 | 0.04156 |
 | held-out | 17 | 2 | 1 | 1 | 1 |
 
 O2 for testmon: testmon's stored data keeps its selected test ids only, not the changed blocks each test depends on, so O2 is not computed for testmon.
