@@ -3045,3 +3045,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - datasette r2: map differs, S/F same (13/14). loguru r1: time-based (as r0/2/4), S/F same. pvlib r1: identical.
 - Totals of the 10 compared: identical 1 (pvlib 1); time-based only 4 (loguru 0, 1, 2, 4); other 4 (datasette 0, 1, 2,
   15); selection difference 1 (datasette 1, +1 test at 11 workers). Stopped for the user since 05:23Z.
+
+## 2026-12-24T05:31Z: sqlalchemy whole-file failure: stored-data answer; a settings finding for the user
+- Helper (read-only): within the 56 cloud reruns nothing stored separates the 34 failing from the 22 clean (all 11
+  recording processes on CPUs 30,31; same file order, test_suite.py ~179th of 211-213; recording time, load,
+  concurrent jobs alike; no error text kept: --tb=no). Across rounds the failure rises with processes per CPU: first
+  cloud round 31 processes on 2 CPUs 55 of 56; reruns 11 on 2 CPUs 34 of 56; PC 4 on 6 CPUs 10 of 52 (different
+  commits, machine, order: suggestive only). Likely mechanism from source: sqlalchemy's sqlite provision attaches one
+  file pysqlite_test_schema.db in the tree root for every process, so concurrent recording processes share it.
+- FINDING (checked on the PC rows): B1's PC maps of sqlalchemy (52 of 52) and xarray (50 of 50) were recorded with
+  mem.record_processes = 4 (RESTART_PLAN: 1 worker, 4 recording processes, CPUs 0-5), not 11. The B1c rule "B1's
+  value: 11" (PROVISO_WORKERS=11) therefore does not match B1 for these two projects; B1c's sqlalchemy and xarray
+  reruns used 11. For the user; nothing changed.
