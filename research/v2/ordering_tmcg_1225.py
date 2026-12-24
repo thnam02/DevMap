@@ -11,6 +11,7 @@ tools and cases are the stored rows of ordering.json, unchanged. The report is o
   ordering_tmcg_1225.py check   output to /dev/shm/or1225 only
   ordering_tmcg_1225.py write   the current files kept as ORDERING.pre-tmcg-20261225.md / ordering.pre-tmcg-20261225.json
                                 (refuses to overwrite them), then ORDERING.md and ordering.json written
+  ordering_tmcg_1225.py rewrite the same from the kept 21 Dec copies (which must exist; they are not touched)
 """
 import copy
 import json
@@ -25,7 +26,7 @@ sys.path.insert(0, HERE)
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    if mode not in ("check", "write"):
+    if mode not in ("check", "write", "rewrite"):
         sys.exit(__doc__)
     import paper_numbers_20261224 as PN
     import ordering as OR
@@ -39,6 +40,10 @@ def main():
         for _, b in keep:
             if os.path.exists(b):
                 sys.exit(f"{b} exists: not overwritten")
+    if mode == "rewrite":   # the kept 21 Dec files are the source (ordering.json is already the regenerated one)
+        if not all(os.path.exists(b) for _, b in keep):
+            sys.exit("kept files missing: use write")
+        src_md, src_js = keep[0][1], keep[1][1]
     PN.tm_selections()
     cases, _ = PN.load_paper()
     st = json.load(open(src_js))
@@ -73,7 +78,9 @@ def main():
             f"{len(val)} of these cases. Every other tool and case: ordering.json of 21 Dec, unchanged. The version "
             "before this one: `ORDERING.pre-tmcg-20261225.md`.")
     s = text.split("\n")
-    s[2:2] = [note, ""]
+    s[2:2] = ["**Scoring rule: the visible rule is the main scoring (a failing test counts as caught unless it is in "
+              "the tool's `missed_visible`); the original rule (`missed`) is beside it in ordering.json "
+              "(`T1_original`).**", "", note, ""]
     if mode == "write":
         for a, b in keep:
             shutil.copy2(a, b)
