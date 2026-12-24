@@ -3553,3 +3553,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   E20261224T092109Z (stored). A sum of two measurements, labelled so. loguru: 2 of 50 warm_s negative as stored
   (-0.28, -0.25 s), shown in the cell. Each cell's block and date listed under the table.
 - PC order unchanged: sympy order-in-file, commits per project, then the ablation (v262_jobs2).
+
+## 2026-12-24T21:01Z: night of 24/25 Dec set up (user's night instructions; user asleep until ~02:00Z)
+- Waits (background, this session): ablation part end or any failure in v262.log; sqlalchemy nrek round done (56 ok
+  ranks) or stalled 15 min; urllib3 c3 unit end; cloud idle; fault/disk monitor re-armed each 30 min; check every
+  30 min (cron); MORNING_REPORT_1225.md reminder 01:23Z.
+- Ablation summary script abl262_summary_1225.py e57622ba1 (tested on the stored v2.5.1 records standing in for new:
+  every cell equal, no difference); runs once ABLATION_V262.md is written.
+- Order kept: cloud 1-4 as listed; PC replay sympy -> commits -> ablation -> send -> resume marker -> rest of replay.
+  The PC's stored-data items (FRONTIER, causes/affected, ORDERING testmon, always-run, break-even, subprocess toy)
+  start once the ablation has started, at nice 19 beside it, one at a time (least change: nothing waits a day for
+  the replay). TRACKF_RECORDINGS.md's two additions: done (4a58fe3bf).
