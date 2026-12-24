@@ -3161,3 +3161,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: 20 cj units running, none failed; sympy 51 ranks with ok rows (units r49, r52, r55 running); cmp40 lane A 14
   ok (sphinx), B 11 ok (sqlalchemy); no FAULT. Load 41, memory 75 GiB available, disk 85 GiB free.
 - PC: b1c_pull 07:05Z, 43 files, unpushed 0. C: 11.22 GiB (11,494 MiB; pulled results); under 12.
+
+## 2026-12-24T07:43Z: cmp40: missed reports (stale watchers); pylint r1/r8, sqlalchemy r12/r20 selection differences; controls
+- My comparison watcher's remote loop outlived each expired monitor: 4 copies ran on the cloud (05:41-07:11Z) and
+  marked pairs seen, so 07:11-07:41Z reported nothing. Stopped all 4 (mine, by pid after checking the command); the
+  watcher now stops earlier copies when it starts.
+- Reported now: seaborn 0, 2, 4 identical (all 4 seaborn pairs identical); sphinx 1, 4 identical; sphinx 0, 12: S/F
+  same, funcs differ only on test_build_linkcheck.py::test_requests_timeout (time-based).
+- pylint r1: S 1,141 (31) vs 1,132 (11): 17 only at 31 (benchmark *_j2, unittest_lint test_multiprocessing,
+  test_check_parallel: parallel tests absent from the 11-worker map), 8 only at 11 (the path-named ids, renamed);
+  F 18/9 likewise. pylint r8: S/F 3 only at 31 (test_check_parallel test_cyclic_import_parallel*). Class: other
+  (worker setting: parallel tests unrecorded at 11 on one CPU).
+- sqlalchemy r12: S/F 40 only at 31 (always-selected at 31: ComputedColumnTest, KeyTargetingTest
+  test_adapt_result_columns: failed in the 31-worker recording); funcs differ on 607. sqlalchemy r20: 31-worker map
+  826 tests fewer, 1,629 selected only at 31 (test_suite.py always-selected: whole-file failure in the recording), 25
+  only at 11 (test_immediate_load.py: tests absent from the 31-worker map). Class: failed in recording.
+- Controls queued 07:43Z, lane D CPU 22, round cmp40b: pylint 1, 8, sqlalchemy 12, 20.
