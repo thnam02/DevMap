@@ -3426,3 +3426,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (ValueRTS higher, p 0.021) this contradicts the draft's share claim: STOP ITEM, reported to the user, nothing changed.
 - Track F e2e: ValueRTS v2.6.2 first after recording 23.6 / 38.0%, 98 over 100%; testmon recomputed 20.0 / 39.4%,
   56 over 100% (selection times still from the old databases); ValueRTS faster on 297, slower on 311.
+
+## 2026-12-24T16:14Z: check 16:14Z
+- Cloud: no failed unit; 12 running: xarray nrek 8 (long places), held-out NameRTS isolation 4; pylint nrek at r39.
+  sqlalchemy "more" finished (168 rows, 0 errors); its nrek follows xarray's. Load 17, 37 GiB available, disk 49 GB.
+- PC: 30 tmux sessions, C: 38 GB, git clean.
