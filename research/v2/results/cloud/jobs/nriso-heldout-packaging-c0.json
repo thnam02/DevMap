@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-packaging-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T10:30:07Z",
+ "end": "2026-12-24T13:21:45Z",
+ "hours": 2.86,
+ "peak_gib": 5.82,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging-c0.json NRISO_IDS=38b09627c236,641a31f7efd7,b8ecefd3f425,cf2cdf099375,f1c57155f973,72f951fde68c,3a124d720dca,a00861f4cb12,8b564133a5ad,799d70f457e7,b32ed54d81d3,7d0611d420c8,15d351650206, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout packaging",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
