@@ -2889,3 +2889,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   03:13Z). Tier 2: 62 exit 0; urllib3 default waits in slot.sh (load gate) since 02:54Z. Load 27/30/36. Memory 99 GiB
   available, disk 111 GiB free. cmp40wait waiting.
 - PC: C: 12.07 GiB; pulls OK (03:07Z); the items 2-3 helper started tmux pc1224tm-ctl (controls).
+
+## 2026-12-24T03:24Z: item 2 controls: sphinx FAILS (not a cwd crash); loguru test stays short; loguru reruns held; urllib3 fixed
+- Helper (items 2-3): controls in results/papercheck1224/tm_cwdguard_controls.json 02d7e5c5c (script tm_cwdguard_1224.py
+  3c7f4a498, eaf66a0ef, 19a01f32f, a6995037c; checked: thnam02, one file each, no trailer, pushed).
+  datasette 05ca128c PASS (all 2,853 collected tests recorded = plain 2,798 + 55 skipped; 108 gone + 49 changed
+  restored). pvlib 0b6e1690a600 PASS (1,433 = 1,433 tests; S/F selection identical, 264 ids). B1b sphinx-10021 FAIL:
+  INTERNALERROR after 1,750 tests, 1,500 recorded of 1,763, the plugin saw no cwd change; crash in testmon_core.py:93
+  get_file (filename.rsplit(".",1)[1] IndexError: a file name without "." reaches testmon at a batch write). Item 3
+  NOT started (rule: stop on a failed control). The 85 B1b + 84 B3 sphinx cases need another adjustment: the user's.
+- Cloud: one-pair test loguru r43 (tmcg, 03:21-03:22Z, exit 0): still short, 1,250 of 1,360 (111 missing), plugin
+  restored nothing: loguru's cut-off is not a cwd one either. Its rerun row is short again (kept as recorded, rule
+  639fe8b22). The other 9 loguru reruns HELD (least change: a rerun the plugin cannot fix would use their one rerun):
+  lanes T1/T2 (my own scripts) stopped at 03:24Z between launches (their running units datasette r5, r6 continue and
+  write their records), restarted as D1 (CPU 22) / D2 (CPU 23) with the 50 datasette pairs not yet done; T reservation
+  files removed. tools_pertool.jsonl correction lines for loguru r44-49, 51, 60, 61 (not rerun, held) and a note on r43.
+- urllib3: imp_heldout_urllib3_default exit 0, 50 rows (fix 7699621d9 works); no-dep-files next.
