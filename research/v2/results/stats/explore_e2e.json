@@ -1,5 +1,5 @@
 {
- "written": "2026-12-17T14:48:51Z",
+ "written": "2026-12-24T08:40:43Z",
  "n": 608,
  "projects": [
   "dask",
@@ -17,13 +17,13 @@
  ],
  "overall": {
   "n": 608,
-  "vr_median": 0.3543,
-  "tm_median": 0.2362,
-  "median_diff": 0.0237,
-  "lower": 261,
-  "higher": 347,
-  "p_raw": 0.0003077099291126173,
-  "rank_biserial": 0.1689
+  "vr_median": 0.3534,
+  "tm_median": 0.2193,
+  "median_diff": 0.0328,
+  "lower": 226,
+  "higher": 382,
+  "p_raw": 1.1705101764968903e-11,
+  "rank_biserial": 0.3176
  },
  "per_project": {
   "dask": {
@@ -51,12 +51,12 @@
   "datasette": {
    "n": 52,
    "vr_median": 0.6424,
-   "tm_median": 1.0062,
-   "median_diff": -0.372,
-   "lower": 48,
-   "higher": 4,
-   "p_raw": 2.890312417445782e-09,
-   "rank_biserial": -0.9463,
+   "tm_median": 0.4997,
+   "median_diff": 0.0537,
+   "lower": 13,
+   "higher": 39,
+   "p_raw": 0.0016786322822173894,
+   "rank_biserial": 0.5007,
    "provisional": 0,
    "vr_sel_source": [
     "TOOL_COST main-slice run (one pair, applied to every pair)"
@@ -69,7 +69,7 @@
     "the stored row's testmon selection call (B1's own run)"
    ],
    "vr_sel_s_median": 0.5,
-   "tm_sel_s_median": 5.5
+   "tm_sel_s_median": 2.7
   },
   "loguru": {
    "n": 50,
@@ -139,9 +139,9 @@
   },
   "pylint": {
    "n": 50,
-   "vr_median": 0.2452,
+   "vr_median": 0.2394,
    "tm_median": 0.4123,
-   "median_diff": 0.1159,
+   "median_diff": 0.1116,
    "lower": 9,
    "higher": 41,
    "p_raw": 0.011200519477185367,
@@ -364,12 +364,12 @@
  "without_provisional": {
   "n": 468,
   "vr_median": 0.3631,
-  "tm_median": 0.2311,
-  "median_diff": 0.0306,
-  "lower": 184,
-  "higher": 284,
-  "p_raw": 7.590677387524088e-06,
-  "rank_biserial": 0.2388
+  "tm_median": 0.2107,
+  "median_diff": 0.0482,
+  "lower": 149,
+  "higher": 319,
+  "p_raw": 7.181932025165289e-16,
+  "rank_biserial": 0.4304
  },
  "without_affected_and_provisional": {
   "n": 64,
