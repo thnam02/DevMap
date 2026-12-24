@@ -15,7 +15,9 @@ checked on every item against Track E's stored v2.6.0 raw default selection (<sc
 
 Records (one per item, appended, resumable): <PROVISO_WORK>/cfareplay/<bench>[_<project>].jsonl
 B1b: where no B1b worker tree still holds the map's fixed commit, it is rebuilt (fetch_or_rebuild) and used only if
-its commit id equals the map's; such records carry fixed_commit_rebuilt.
+its commit id equals the map's; such records carry fixed_commit_rebuilt. With CFA_SUBSTITUTE=1 (a second pass) a rebuilt
+commit whose id differs stands in for the map's commit in memory (fixed_commit_rebuilt.substituted_for); those items are
+reported apart.
 Gate before each item: no timing block (v262_rerun._timing_blocks), C: free at least 8.5 GiB (else this job's own tree
 is deleted and it waits), then sidegate. Run under nice 19 / ionice idle with a memory cap.
 
@@ -114,7 +116,16 @@ def fetch_or_rebuild(tree, src, want):
         CUR["meta"] = P.load_instances()
     fc = RS._fixed_commit(tree, src, CUR["meta"][CUR["id"]])
     REBUILT[CUR["id"]] = {"rebuilt": fc, "equal": fc == want}
-    return fc if fc == want else ""
+    if fc == want:
+        return fc
+    if os.environ.get("CFA_SUBSTITUTE") == "1" and fc and CUR.get("cov") is not None:
+        # second pass only (user's task: report what this changes): the rebuilt commit stands in for the map's, in
+        # memory (the stored map is not changed); such items are reported apart, and used only where the default's
+        # raw selection equals Track E's stored one
+        CUR["cov"].setdefault("__base__", {})["commit"] = fc
+        REBUILT[CUR["id"]]["substituted_for"] = want
+        return fc
+    return ""
 
 
 def gate(item):
@@ -314,6 +325,13 @@ def setup():
     _FETCH = RS._fetch_commit
     RS._fetch_commit = fetch_or_rebuild
     G.setup([("cfa", "cfa")], "cfa", "cfaside")
+    _lm = R.load_map
+
+    def load_map(path, rel_):
+        cov = _lm(path, rel_)
+        CUR["cov"] = cov
+        return cov
+    R.load_map = load_map
     R.redo, R.new_rows, R.append_row, R.done_ids, R.preflight, R._summary = (redo, new_rows, append_row, done_ids,
                                                                              preflight, _summary)
     V.gate = gate
@@ -408,11 +426,23 @@ def write():
         groups[f"B1 {sc}"] = group([r for p in B1_ORDER for r in b1all[p]], sc)
         for p in B1_ORDER:
             groups[f"B1 {sc} {p}"] = group(b1all[p], sc)
+    subst = {}
     for bench, sc in (("b1b", "R"), ("b3", "A")):
-        recs = list(records(bench, None).values())
+        recs0 = list(records(bench, None).values())
+        sub = [r for r in recs0 if (r.get("fixed_commit_rebuilt") or {}).get("substituted_for")]
+        ver = [r for r in sub if r["check"][sc]["track_e_raw_equal"] is True and not r["check"][sc]["track_e_entry_differs"]]
+        recs = [r for r in recs0 if r not in sub]
         inc = [r for r in recs if (r.get("inclusion") or {}).get("included")]
         groups[f"{bench.upper()} counted"] = group(inc, sc)
         groups[f"{bench.upper()} all items"] = group(recs, sc)
+        if sub:
+            inc_v = inc + [r for r in ver if (r.get("inclusion") or {}).get("included")]
+            groups[f"{bench.upper()} counted, with substituted commits"] = group(inc_v, sc)
+            groups[f"{bench.upper()} all items, with substituted commits"] = group(recs + ver, sc)
+            subst[bench] = {"substituted": len(sub), "default_equals_track_e": len(ver),
+                            "not_verified": sorted(r["id"] for r in sub if r not in ver),
+                            "substituted_counted": sum(1 for r in sub if (r.get("inclusion") or {}).get("included")),
+                            "verified_counted": sum(1 for r in ver if (r.get("inclusion") or {}).get("included"))}
         for repo in sorted({r.get("repo") for r in recs}):
             groups[f"{bench.upper()} counted {repo}"] = group([r for r in inc if r.get("repo") == repo], sc)
     done = {"b1": {p: len(b1all[p]) for p in B1_ORDER}, "b1b": len(records("b1b", None)),
@@ -420,7 +450,7 @@ def write():
     out = {"plan": "results/stats/PLAN.md section 14", "script": "research/v2/callfail_replay.py",
            "branch": BRANCH, "branch_commit": BR_COMMIT, "base_tag": "proviso-v2.6.2",
            "written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "items_done": done, "items_to_do": n_rows,
-           "groups": groups}
+           "substituted_commits": subst, "groups": groups}
     pj = os.path.join(RES, "CALLFAIL_ALWAYS_REPLAY.json")
     open(pj + ".new", "w").write(json.dumps(out, indent=1) + "\n")
     os.replace(pj + ".new", pj)
@@ -456,8 +486,14 @@ def write():
                 f"{cv['default']} -> {cv['callfail']} | {co['default']} -> {co['callfail']} | "
                 f"{tm['default']} -> {tm['callfail']} | {md['default']} -> {md['callfail']} | {g['items_changed']} | "
                 f"{g['added_tests']} | {skc} | {other or '-'} |")
-    for k in ("B1 S", "B1 F", "B1B counted", "B1B all items", "B3 counted", "B3 all items"):
-        L.append(row(k, groups[k]))
+    for k in ("B1 S", "B1 F", "B1B counted", "B1B all items", "B1B counted, with substituted commits",
+              "B1B all items, with substituted commits", "B3 counted", "B3 all items"):
+        if k in groups:
+            L.append(row(k, groups[k]))
+    L += ["", "B1b items whose map's fixed commit no worker tree holds any more and whose rebuild gives another commit "
+          "id: the rebuilt commit stands in for the map's (in memory). They are left out of the plain rows and given "
+          "in the `with substituted commits` rows only where the default's raw selection and scored entry equal Track "
+          f"E's stored v2.6.0 ones: {json.dumps(subst)}."]
     L += ["", "## B1 per project", "",
           "| Project, scenario | items | complete, visible | complete, original | time share mean % | time share median % "
           "| items changed | added tests | added, plain outcome |", "|---|---|---|---|---|---|---|---|---|"]
@@ -495,7 +531,9 @@ def write():
                  f"{g['removed_tests']}; added time mean {g.get('added_time_share_mean_pct', 0)} pp, max "
                  f"{g.get('added_time_share_max_pct', 0)} pp")
     L += ["", "## Check: the default replay against Track E's stored v2.6.0 default", ""]
-    for k in ("B1 S", "B1 F", "B1B all items", "B3 all items"):
+    for k in ("B1 S", "B1 F", "B1B all items", "B1B all items, with substituted commits", "B3 all items"):
+        if k not in groups:
+            continue
         g = groups[k]
         c = g["check_raw_equal"]
         L.append(f"- {k}: raw selection equal {c['true']}, differs {c['false']}, no stored side file {c['none']}; "
