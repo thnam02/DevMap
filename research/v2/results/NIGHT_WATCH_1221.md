@@ -3201,3 +3201,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - A "not scored" marker line (no rank field, so the lanes' and the comparison's readers skip it) appended at 07:57Z to
   the 10 comparison row files on the cloud; sqlglot, xarray (cmp40) and sqlalchemy (cmp40b) get theirs when their
   files are created.
+
+## 2026-12-24T08:01Z: items 1-2 clean; item 4 started
+- Item 1 (helper, read only; checked on its raw output): the 5 newly missed testmon cases are testmon's own
+  selection. Each missed test had only a placeholder record in the old database (duration NULL, one fsha-NULL file
+  entry: listed at collection, never filled, so selected as changed); in the new database it is recorded with
+  dependencies, none changed. datasette 9bce2eec: test_registry_matches_the_expected_names reads module-level values
+  built at import (import-time blind spot). B3 sphinx 10673, 11445, 11510, 11544: test_versioning.py's module fixture
+  coverage goes to its first test (test_get_ratio, selected); test_setup_command.py runs setup.py in a subprocess.
+  test_quickstart.py ignore and cwdguard ruled out (no references; 0 restores in those sphinx recordings). Same tree
+  as the old recordings (fsha equal). Side note: the old datasette 9bce2eec database has 13 files fingerprinted
+  from a tree matching neither parent nor commit: unexplained, no effect on the verdict.
+- Item 2: 5 sphinx + 5 datasette: entries vs plain run match each case's database_check; quickstart tests counted
+  as selected (via testmon_always_added) and in the time share (0.08-0.27% of suite time); recomputed = row.
+- Item 4: regeneration helper started (dated copies first; non-testmon figures must stay identical).
