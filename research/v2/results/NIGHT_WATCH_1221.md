@@ -2728,3 +2728,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   27 reruns of tonight (PC 10 of 52); kind B 13,310, kind C 16.
 - PC: C: 13 GiB, pulls OK (23:30Z, 7 files), unpushed 0. callfail replay now on B1b (tmux cfareplay2); e2e timing
   waiter still waiting for C: 12.5 GiB.
+
+## 2026-12-24T00:25Z: check; 3 dask rows flagged kind C (missed earlier), ValueRTS reruns queued
+- Overload check on every dask and sympy row since 11:29Z (newest row per rank): sympy 28 rows, none flagged; dask
+  47 rows, 3 flagged kind C, ValueRTS only, all the same test (dask/tests/test_order.py::
+  test_string_ordering_dependents): r1 (13:18Z), r23 (17:59Z), r30 (19:41Z). Missed until now: the overload monitor
+  (btf8w64fe) expired after ~18:30Z and was not re-armed; from now the check runs at every night check.
+- Decided rule applied (first flag: the flagged tool rerun once, the clean tool's row stands): tools_pertool.jsonl
+  lines for r1, r23, r30 (ValueRTS superseded, testmon standing); b1ct.pertool.json dask "1", "23", "30" = "" (ValueRTS
+  only, as r9/r13/r17; first written as "testmon" by mistake and corrected within ~2 min, before any launch). Artefacts
+  kept in kept/dask-r{1,23,30}-kindC-20261224/b1 (map, selections, testmon DB). Same test as the r9/r13/r17 reruns
+  (all clean then); the user's answer on treating it as kind A is still open.
+- Cloud 00:14Z: tier 1 (dask r47, r48, sympy, sqlalchemy r33) plus tier 3 (pylint, sqlglot); no failure. Load
+  46/37/36. Memory 83 GiB available, disk 121 GiB free. Tier 2: 39 exit 0; urllib3 default kept aside.
+- Rerun record: sqlalchemy 33 checked: 3 clean, 30 kept with a second flag; whole-file failure 20 of the 31 reruns of
+  tonight (PC 10 of 52); kind B 14,788, kind C 20. sqlalchemy rerun left 23.
+- PC: C: 13 GiB, pulls OK (00:09Z, 17 files), unpushed 0.
