@@ -605,3 +605,18 @@ Checked on the rows (main session, 07:55Z): after tools_superseded.jsonl, only d
 for one rank (ranks 1, 23, 30, 49, 60: the first row's ValueRTS entry is superseded per tool, its testmon entry
 stands; the later row is the ValueRTS rerun), so the rule reads one row per pair and tool everywhere. B1c scoring
 still waits for the user's go.
+
+**pylint and sympy: ValueRTS rerun at 11 recording processes (user, 24 December 2026, ~08:40Z and ~09:05Z; no
+tool comparison seen).** pylint fails item 4's rule of the ~05:45Z amendment: on its 4 comparison pairs, the
+11-against-31 selection differences (S 19, F 20 tests, path-renamed test ids counted as one test) are larger than
+the 11-against-11 ones (0). Its 40 standing 31-worker ValueRTS rows (ranks 0-39) are rerun at 11, once each, ValueRTS
+only (B1C_TOOLS empty), through the scheduler's per-tool rerun list (~/cloud-queue/b1ct.pertool.json), with
+tools_pertool.jsonl superseding each first-round ValueRTS entry; testmon's entries of those rows stand. sympy's 4
+standing 31-worker ValueRTS rows (ranks 0, 1, 4, 5; recorded 23 Dec 11:29-11:30Z) were not among the compared
+projects; they are rerun the same way at 11, once each (user). Both are tier 1; the overload check (B1C_PREREG.md
+85a4ff329) applies to the new rows. Each old map folder (map, selections, testmon database) is kept under
+proviso-work/v2/kept/ before the rerun replaces it. sqlalchemy has no standing 31-worker ValueRTS row (all 56 rerun
+at 11), so its comparison cannot change a row; it was stopped (user, ~08:50Z) and its figures are descriptive only:
+11-against-11 selection differences 1,635 (ranks 12 and 20) against 1,694 at 11 against 31, because the whole-file
+set-up failure of test_suite.py occurs at random. dask has no standing 31-worker ValueRTS row. B1c scoring waits for
+the user's go.
