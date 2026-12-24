@@ -3623,3 +3623,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: scheduler alive; 9 running (sqlalchemy nrek 8, 16 of 56 ranks ok; urllib3 isolation c3). No failure. Load
   9.3, 86 GiB available, disk 46 GB.
 - PC: 32 tmux sessions; ablation (v262_jobs3) on b1 pvlib, items progressing since 21:31:56Z; C: 38 GB.
+
+## 2026-12-24T21:59Z: held-out NameRTS isolation: urllib3 c3 done; c1 and c2 requeued
+- urllib3 c3: exit 0 (21:53Z), 12 of 12 pairs, peak 2.37 GiB; its launcher merged the chunk files it saw.
+- urllib3 c1 (10 of 13 pairs) and c2 (7 of 12) had no job record: memguard's B1C RULE stopped them at 19:18:06Z and
+  19:17:36Z to give slots to sqlalchemy's nrek round (tier 3 before tier 4), with requeue markers; the loop that
+  requeues them lived in the urllib3 launcher stopped at ~18:2xZ, so they were not restarted. Slot stops, not memory
+  stops: the three-stop rule does not count them. Requeued per the night rule: markers removed, NRISO_ONLY="1 2"
+  launcher in tmux nriso-heldout-urllib3-c12 (22:0xZ); finished pairs are kept, the rest run; its end merges all
+  four urllib3 chunks. networkx, packaging, boto3, fsspec, s3transfer: all four chunks exit 0.
