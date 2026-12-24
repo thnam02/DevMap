@@ -3189,3 +3189,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   16 ok, B 12 ok (sqlalchemy r1, r0 running); lane D control pylint r1 running; one watcher process. No FAULT.
   Load 43/46/43, memory 47 GiB available, disk 77 GiB free (was 92 at 06:44Z: sqlalchemy recordings; warn at 40).
 - PC: b1c_pull 07:25Z, unpushed 0; C: 11.22 GiB (unchanged). Monitors armed.
+
+## 2026-12-24T07:55Z: user's decisions of ~07:50Z; row-reading rule declared; comparison rows marked
+- User: (1) check testmon's 5 newly missed cases (helper, read only, started); (2) sanity check of the new rows (same
+  helper); (3) the B1c row-reading rule, declared in B1C_PREREG.md b5b00d96a (first-round step-4 row unless
+  superseded, then the rerun row; cmp40/cmp40b never scored); (4) once (1) is clean, regenerate STATS.md, classic.md,
+  report-all.md, V26_RESULTS.md and the by-kind split, old files kept under dated names; (5) B1c scoring waits.
+- Checked: after tools_superseded.jsonl only dask has two standing tools.jsonl rows per rank (5 ranks, resolved per
+  tool by tools_pertool.jsonl). The earlier helper's list of duplicate ranks did not apply tools_superseded.jsonl:
+  corrected.
+- A "not scored" marker line (no rank field, so the lanes' and the comparison's readers skip it) appended at 07:57Z to
+  the 10 comparison row files on the cloud; sqlglot, xarray (cmp40) and sqlalchemy (cmp40b) get theirs when their
+  files are created.
