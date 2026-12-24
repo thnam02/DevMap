@@ -205,9 +205,24 @@ def append_row(bench, proj, conf_dir, rec):
     G.after_row()
 
 
+def _summary(res, checks, scens):
+    """(2026-12-25) The progress line after each item. v26_rerun._summary names Track E's selections ("check" and its
+    configurations), which an ablation item's results do not have: it raised KeyError 'check' after the item's record
+    was written, so each run ended after one item. Here: per scenario the number of variants selected and the all-on
+    check."""
+    out = {}
+    for sc in scens:
+        r = res.get(sc) if isinstance(res, dict) else None
+        c = (checks or {}).get(sc) if isinstance(checks, dict) else None
+        out[sc] = {"variants": len(r) if isinstance(r, dict) else None,
+                   "check": (c or {}).get("same", (c or {}).get("equal")) if isinstance(c, dict) else None}
+    return out
+
+
 def setup():
     G.setup([("ablation", "ablation-v2.6.2")], "abl262", "abl262side")
     R.redo, R.new_rows, R.append_row, R.done_ids = redo, new_rows, append_row, done_ids
+    R._summary = _summary
 
 
 def status():
