@@ -593,3 +593,15 @@ processes on CPU 28 or 29); its standing first-round rows (46 rows, 44 ranks) we
 one CPU of 0-7 (results/RECORDING_PROCESSES.md 08dc47eff; row fields mem.record_processes and cpu_set). The statement
 came from the main session's report to the user, not from the rows. xarray's 31-process rows are covered by item 4's
 rule like every project's.
+
+**Which B1c row scoring reads (user, 24 December 2026, ~07:55Z; declared before any tool comparison is seen).** No
+B1c tool comparison has been computed or seen; the 40-pair comparison reports concern ValueRTS's own maps and
+selections only. Scoring reads, per pair and per tool, the first-round step-4 row (results/b1c/PROJECT/tools.jsonl)
+unless that tool's row was superseded under the rerun rules (tools_superseded.jsonl for the whole row,
+tools_pertool.jsonl for one tool), in which case it reads the rerun row that replaced it (the rerun's row in
+tools.jsonl, or in the round named by replaced_by_round, e.g. tools-tmcg.jsonl). Rows of the comparison rounds
+(tools-cmp40.jsonl, tools-cmp40b.jsonl) are never scored; each of those files carries a marker line saying so.
+Checked on the rows (main session, 07:55Z): after tools_superseded.jsonl, only dask has two standing tools.jsonl rows
+for one rank (ranks 1, 23, 30, 49, 60: the first row's ValueRTS entry is superseded per tool, its testmon entry
+stands; the later row is the ValueRTS rerun), so the rule reads one row per pair and tool everywhere. B1c scoring
+still waits for the user's go.
