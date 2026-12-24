@@ -58,6 +58,11 @@ TOOLS = set(filter(None, os.environ.get("B1C_TOOLS", "testmon").split(",")))
 # PROVISO_WORK as a real path (/home/thnam is a link; NameRTS resolves the project root and refuses paths through it).
 ROUND = os.environ.get("B1C_ROUND", "")
 SUF = f"-{ROUND}" if ROUND else ""
+# (2026-12-24) B1C_RECORD_AGAIN=1 with a ROUND: the round records ValueRTS's map afresh in its own folder instead of
+# starting from a copy of the step-4 map (tier 1 d, the 40-pair comparison of 11 against 31 workers, B1C_PREREG.md
+# "Worker count on the ten finished projects" (b)): rows to tools-ROUND.jsonl, files to PL.WORK/b1c-ROUND/b1/ID12,
+# the step-4 folder checked unchanged as for every round.
+RECORD_AGAIN = bool(ROUND) and os.environ.get("B1C_RECORD_AGAIN") == "1"
 # (fix, 2026-12-23) b1.run_pair writes every file of a pair to PL.WORK/b1/ID12 whatever out_dir is: in the "nrek" round
 # of 22 Dec 20:25-20:33Z that was the step-4 folder, and 46 of datasette's step-4 selection files (ranks 0-20) were
 # overwritten (results/b1c/datasette/SELECTION_OVERWRITE.md). A later round now runs with PL.WORK set to its own root
@@ -101,7 +106,8 @@ def run(p, c, plain_dir, tree_name, out_dir):
             raise RuntimeError(f"round {ROUND}: no step-4 map {src}")
         if os.path.realpath(out_dir) != os.path.realpath(os.path.join(PL.WORK, f"b1c-{ROUND}", "b1", c[:12])):
             raise RuntimeError(f"round {ROUND}: out_dir {out_dir} is not PL.WORK/b1c-{ROUND}/b1/ID12")
-        shutil.copyfile(src, os.path.join(out_dir, "covmap.json"))
+        if not RECORD_AGAIN:
+            shutil.copyfile(src, os.path.join(out_dir, "covmap.json"))
         before = listing(step4)
     read, made = [], []
     o_run, o_tree, o_av, o_work = PL.run_tests, PL.make_tree, B.tools_available, PL.WORK
@@ -136,7 +142,8 @@ def run(p, c, plain_dir, tree_name, out_dir):
             ch = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
             raise RuntimeError(f"round {ROUND}: the step-4 folder {step4} changed during the run: {ch[:10]}")
     row.update({"warm_base": w.result(), "plain_runs_read": sorted(read), "plain_runs_made": sorted(made),
-                "tag": TAG, "tool_commit": COMMIT, "tools_on": sorted(TOOLS)})
+                "tag": TAG, "tool_commit": COMMIT, "tools_on": sorted(TOOLS), "record_again": RECORD_AGAIN,
+                "workers": os.environ.get("PROVISO_WORKERS")})
     return row
 
 
