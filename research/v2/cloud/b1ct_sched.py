@@ -519,10 +519,21 @@ def main():
             if on and everything:
                 vs = {x_["rank"]: x_["start"] for x_ in tool_rows(p) if x_.get("rank") in done and x_.get("status") == "ok"
                       and not x_.get("error")}
+                # (2026-12-24 ~13:20Z) held ranks rerun outside the scheduler (cloud/vrlane.sh, ValueRTS only at 11, e.g.
+                # sqlalchemy's 56 and xarray's 12): their later rounds (tier 2 "more", tier 3 "nrek") run after the
+                # rerun row; before this, such ranks counted as pairs still to launch, so no later round ever started
+                # for sqlalchemy or xarray
+                hl = rerun_held(p)
+                lane = {}
+                for x_ in tool_rows(p):
+                    if x_.get("rank") in hl and x_.get("rank") not in done and x_.get("tools_on") == [] \
+                            and x_.get("status") == "ok" and not x_.get("error"):
+                        lane[x_["rank"]] = max(lane.get(x_["rank"], ""), x_["start"])
+                vs.update(lane)
                 xs = x_status(p, vs)
                 for x in on:
                     xd, xe = xs[x]
-                    for r in sorted(done, key=ranks.index):
+                    for r in sorted(set(done) | set(lane), key=ranks.index):
                         if r in xd or (p, r, x) in given_up:
                             continue
                         all_done = False
@@ -530,7 +541,7 @@ def main():
                             given_up.add((p, r, x))
                             log(f"FAULT {p} rank {r} round {x}: two runs without a good row; left out (listed)")
                             continue
-                        if not [q for q in todo if q not in running.get(p, [])]:     # no vt pair left to launch
+                        if not [q for q in todo if q not in running.get(p, []) and q not in hl]:  # no vt pair left
                             if (p, r, x) not in xrun and not (p in S.ONE_AT_A_TIME and running.get(p)):
                                 xwant.setdefault(p, []).append((r, x))
         progress(fz)
