@@ -2882,3 +2882,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   r42 not included (not checkable, no evidence it is short): for the user. tools_pertool.jsonl: testmon superseded,
   replaced_by_round tmcg, for these 65 ranks.
 - urllib3 jobs: default waiting in slot.sh since 02:54Z (load gate).
+
+## 2026-12-24T03:16Z: check
+- Cloud 03:16Z: tier 1 dask 53/58, sympy 36/52, sqlalchemy rerun r46 done (45 ENDs, all rc 0); testmon reruns lanes T1/T2
+  running (r0 test done; the FAULT line of 03:08Z is the wrong-interpreter try, superseded by the exit-0 run at
+  03:13Z). Tier 2: 62 exit 0; urllib3 default waits in slot.sh (load gate) since 02:54Z. Load 27/30/36. Memory 99 GiB
+  available, disk 111 GiB free. cmp40wait waiting.
+- PC: C: 12.07 GiB; pulls OK (03:07Z); the items 2-3 helper started tmux pc1224tm-ctl (controls).
