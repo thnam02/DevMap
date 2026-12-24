@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-networkx-c3",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T16:03:35Z",
+ "end": "2026-12-24T17:50:40Z",
+ "hours": 1.78,
+ "peak_gib": 31.02,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-networkx.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-networkx-c3.json NRISO_IDS=6855cd586982,010548255cfe,a2c859eb56cb,c1ebe046ec67,f1baf0318551,4106c33b2ad8,9ec50e847776,675034adb14a,68206456ba00,8e0b38e1a113,a7d049b4992a,853bb2c8caa3, NRISO_TREE=nriso-c3 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/networkx/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout networkx",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
