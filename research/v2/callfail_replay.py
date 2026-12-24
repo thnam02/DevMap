@@ -399,6 +399,8 @@ def group(items, sc):
             k = _kind(k)
             g["added_by_plain_outcome"][k] = g["added_by_plain_outcome"].get(k, 0) + 1
             g["added_time_s"] += t
+            g.setdefault("added_time_s_by_plain_outcome", {})
+            g["added_time_s_by_plain_outcome"][k] = g["added_time_s_by_plain_outcome"].get(k, 0) + t
         adds.append((v.get("time_share") or 0) - (d.get("time_share") or 0))
         x = ch["track_e_raw_equal"]
         g["check_raw_equal"]["none" if x is None else "true" if x else "false"] += 1
@@ -414,6 +416,7 @@ def group(items, sc):
         g["added_time_share_mean_pct"] = round(100 * statistics.mean(adds), 4)
         g["added_time_share_max_pct"] = round(100 * max(adds), 4)
     g["added_time_s"] = round(g["added_time_s"], 2)
+    g["added_time_s_by_plain_outcome"] = {k: round(v, 2) for k, v in g.get("added_time_s_by_plain_outcome", {}).items()}
     return g
 
 
@@ -429,6 +432,10 @@ def write():
     subst = {}
     for bench, sc in (("b1b", "R"), ("b3", "A")):
         recs0 = list(records(bench, None).values())
+        extra = [r for r in recs0 if r.get("track_e") is None]   # rows added to the benchmark after Track E
+        recs0 = [r for r in recs0 if r.get("track_e") is not None]
+        if extra:
+            groups[f"{bench.upper()} rows added after Track E (not in the rows above)"] = group(extra, sc)
         sub = [r for r in recs0 if (r.get("fixed_commit_rebuilt") or {}).get("substituted_for")]
         ver = [r for r in sub if r["check"][sc]["track_e_raw_equal"] is True and not r["check"][sc]["track_e_entry_differs"]]
         recs = [r for r in recs0 if r not in sub]
@@ -487,13 +494,19 @@ def write():
                 f"{tm['default']} -> {tm['callfail']} | {md['default']} -> {md['callfail']} | {g['items_changed']} | "
                 f"{g['added_tests']} | {skc} | {other or '-'} |")
     for k in ("B1 S", "B1 F", "B1B counted", "B1B all items", "B1B counted, with substituted commits",
-              "B1B all items, with substituted commits", "B3 counted", "B3 all items"):
+              "B1B all items, with substituted commits", "B3 counted", "B3 all items",
+              "B3 rows added after Track E (not in the rows above)"):
         if k in groups:
             L.append(row(k, groups[k]))
     L += ["", "B1b items whose map's fixed commit no worker tree holds any more and whose rebuild gives another commit "
           "id: the rebuilt commit stands in for the map's (in memory). They are left out of the plain rows and given "
           "in the `with substituted commits` rows only where the default's raw selection and scored entry equal Track "
           f"E's stored v2.6.0 ones: {json.dumps(subst)}."]
+    L += ["", "Plain-run time of the added tests (s, summed over items), by plain outcome: "
+          + "; ".join(f"{k}: {json.dumps(groups[k].get('added_time_s_by_plain_outcome', {}))}"
+                      for k in ("B1 S", "B1 F", "B1B counted, with substituted commits", "B3 counted")
+                      if k in groups) + ". An xfail test runs its body, so its plain time is counted; a call-phase "
+          "skip takes about none."]
     L += ["", "## B1 per project", "",
           "| Project, scenario | items | complete, visible | complete, original | time share mean % | time share median % "
           "| items changed | added tests | added, plain outcome |", "|---|---|---|---|---|---|---|---|---|"]
