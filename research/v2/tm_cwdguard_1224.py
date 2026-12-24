@@ -67,6 +67,12 @@ import pipeline as PL  # noqa: E402
 import visible  # noqa: E402
 
 TAG = "cwdguard-20261224"
+# (user, 2026-12-24 ~03:55Z, B1C_PREREG.md item 3) test files testmon runs without, their tests counted as always
+# selected (pipeline._noext_test_files, the pygments kind): sphinx's test_quickstart.py renders the template
+# sphinx/templates/quickstart/Makefile_t, a file name without a "." that crashes testmon's get_file; pylint 2.8's
+# tests/lint/unittest_lint.py fakes sys.path with ints, which crashes coverage at testmon's batch close
+# (diag1224/tm_crashdiag.py, ~/proviso-work/dx1224)
+TM_IGNORE = {"sphinx-doc__sphinx": ["tests/test_quickstart.py"], "pylint-dev__pylint": ["tests/lint/unittest_lint.py"]}
 ASIS = "as_is_20261224"
 SHM = "/dev/shm/pc1224tm"
 W = PL.BASE_WORK
@@ -599,6 +605,7 @@ def b1b_case(wi, py, cid, row, stored, d, db_old, x, ctl=False):
     import b1b
     import b3  # noqa: F401  (its import adds PL.CFG["testmon_extra"] to testmon's runs: SELECT_M needs it)
     b1b.configure(row["repo"], py)
+    PL.CFG["testmon_ignore_files"] = TM_IGNORE.get(row["repo"], [])
     set_tmp(wi)
     tree = os.path.join(wdir(wi), f"tmcg-swe-w{wi}")
     cov_old = PL.jload(os.path.join(d, "covmap.json"))
@@ -671,6 +678,7 @@ def b3_instance(wi, py, inst, cs, meta, lines_done):
     import swe_install_edits as IE
     row0 = cs[0][3]
     b3.configure(row0["repo"], row0["version"], py)
+    PL.CFG["testmon_ignore_files"] = TM_IGNORE.get(row0["repo"], [])
     set_tmp(wi)
     tree = os.path.join(wdir(wi), f"tmcg-swe-w{wi}")
     m = meta[inst]
@@ -757,6 +765,10 @@ def b3_instance(wi, py, inst, cs, meta, lines_done):
 
 def write_case(bench, proj, out, newrow):
     od = out_dir(bench, proj)
+    ign = list(PL.CFG.get("testmon_ignore_files") or [])
+    out["testmon_ignore_files"] = ign
+    if newrow is not None:
+        newrow["testmon_ignore_files"] = ign
     append(os.path.join(od, "cases.jsonl"), out)
     if newrow is not None:
         append(os.path.join(od, "rows.jsonl"), newrow)
@@ -899,7 +911,11 @@ def control():
                 "collected_minus_plain": len(col) - dc["plain"],
                 "pytest_summary": out["recording"]["summary"], "exit": out["recording"]["exit"],
                 "internalerror": out["recording"]["internalerror"], "restores": out["recording"]["restores"],
-                "pass": col <= rec and dc["plain_not_recorded"] == 0}
+                "ignored_files": list(PL.CFG.get("testmon_ignore_files") or []),
+                "not_recorded_in_ignored_files": len({x for x in col - rec if x.split("::")[0] in
+                                                      set(PL.CFG.get("testmon_ignore_files") or [])}),
+                "pass": (col <= rec and dc["plain_not_recorded"] == 0) if not PL.CFG.get("testmon_ignore_files") else
+                        not {x for x in col - rec if x.split("::")[0] not in set(PL.CFG["testmon_ignore_files"])}}
 
     # a) B1 datasette (the Track F recording pair) and one B1b sphinx instance: every test of the plain run recorded
     ds = next(c for c in cases if c[0] == "B1" and c[1] == "datasette" and c[2].startswith("05ca128c"))
@@ -997,6 +1013,10 @@ def control():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "control":
+        control()
+    elif a[0] == "control2":
+        # (user, 2026-12-24 ~03:55Z) the controls again with TM_IGNORE: one affected pair (sphinx) and pvlib
+        CONTROLS = os.path.join(RES, "papercheck1224", "tm_ignore_controls.json")
         control()
     elif a[0] == "run":
         os.makedirs(SHM, exist_ok=True)
