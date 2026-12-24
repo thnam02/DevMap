@@ -2809,3 +2809,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud 02:14Z: tier 1 dask 51/58, sympy 34/52, sqlalchemy rerun r40 done (39 ENDs, all rc 0); tier 2 61 exit 0 (urllib3
   both kept aside). Load 37/33/32. Memory 94 GiB available, disk 115 GiB free. cmp40wait waiting (a) left 25 at 01:51Z).
 - PC: C: 12.08 GiB, pulls OK (02:08Z, 21 files), unpushed 0.
+
+## 2026-12-24T02:38Z: call-failed-always replay (exploratory) done
+- results/CALLFAIL_ALWAYS_REPLAY.md 79d45ccc3, .json c6a1b2214; runner callfail_replay.py c746e07d9, 375812eff,
+  707897709, e121863b4; definition stats/PLAN.md 14 7904e1053 first. Side branch explore/callfail-always 2bb9d7ec1184
+  (pushed; behind PROVISO_CALLFAIL_ALWAYS, "0" = v2.6.2). Checked here: 7 commits thnam02, one file each, no trailer,
+  on origin/eval-pc.
+- Default replay = Track E's stored default on all 608 B1 S, 608 B1 F, 288 B1b; B3 360 of 361 (sphinx-11503 OpenHands:
+  35 against 134 tests selected, same map and universe, not explained).
+- Variant (visible rule; original same): B1 S complete 605 -> 608 (the 3 sphinx test_import_native_module_stubs
+  cases), nothing else completes or becomes incomplete. Time share mean B1 S 34.50 -> 35.92, B1 F 38.00 -> 39.39,
+  B1b counted 42.40 -> 43.46, B3 counted 45.31 -> 47.03; sqlalchemy B1 S mean 27.95 -> 37.80. Added tests in B1b/B3
+  are almost all plain-run call-skips or xfails (xfails carry the time); B1's cannot be split (no skips file).
+- Left out: 7 B1b pytest items (uv cache no longer resolves the install), 5 B3 pytest cases (base commit in no tree);
+  92 B1b items replayed on a rebuilt commit with another id (in memory; all equal Track E's default), given apart.
+- Helper's note for the user: v262_rerun's timing gate matches "b1b" inside tmux spawn-scope UUIDs (blocked the
+  helper once); the v262 job's gate has the same weakness. Not changed.
