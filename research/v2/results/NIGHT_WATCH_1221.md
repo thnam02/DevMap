@@ -2915,3 +2915,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-24T03:51Z: urllib3 reruns done
 - imp_heldout_urllib3_no-dep-files exit 0, 50 rows (03:51Z); with default (03:24Z, exit 0, 50 rows) both urllib3
   pytest-impacted jobs are done after the commit_state fix 7699621d9. Rows come back with the next pull.
+
+## 2026-12-24T03:56Z: user's decision ~03:55Z: testmon cut-offs
+- B1C_PREREG.md f2eaffde6 and TOOL_ADJUSTMENTS.md f343f07cc amended, dated (no comparison seen): datasette continues;
+  other cut-offs diagnosed within 3 h; rerun at most once per listed fixing adjustment (loguru r43 once more);
+  else flagged "testmon recording short" with counts; H1/H2 on all pairs plus sensitivity without short >1% pairs, also
+  B1, B1b, B3; B1c scoring waits for items 1-5 and cmp40.
+- datasette B1 52 stored pairs: tm_cwdguard_1224.py 598317af7 (--only b1:datasette), started 03:54Z in tmux pc1224tm1
+  on the PC (4 workers, C: 12.06 GiB, pause under 9.5). Old rows kept (new rows in testmon-cwdguard-20261224/).
+- B1c datasette reruns continue on the cloud (lanes D1/D2).
+- Diagnosis helper started ~03:57Z, limit 06:55Z: sphinx-10021, loguru r43, B1 dask 2, B1b pylint-4339; plain
+  pytest --testmon check; pygments-kind adjustment tried on copies only, nothing listed or re-recorded by it.
+- Item 7 (absent tests) was answered at 03:1xZ: results/TESTMON_ABSENT_TESTS.md 2afb26ff7.
