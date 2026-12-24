@@ -594,8 +594,12 @@ def main():
             pins, short, res = S.zones(fl)
             nshort = len(fl) - len(pins)
             ma, so = moved_active(fl, want), off_sets(short, fl, want)
-            cand = [p for p in xwant if ((len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else
-                                         n_other_short(fl, pins) < len(so))]
+            # (2026-12-24 ~09:40Z; user's tier rule of 23 Dec) a moved project's later-round run (NameRTS, tier 3) does
+            # not start while a moved project's step-4 pair (tier 1, e.g. sympy's ValueRTS reruns at 11) waits for a
+            # moved place: at 09:37Z 15 nrek runs held every moved place and each one ending was refilled by another
+            mwait = any(q in C.MOVED and want[q] for q in want)
+            cand = [p for p in xwant if not (p in C.MOVED and mwait) and
+                    ((len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else n_other_short(fl, pins) < len(so))]
             if not cand:
                 break
             p = cand[0]
