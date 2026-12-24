@@ -2744,3 +2744,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Rerun record: sqlalchemy 33 checked: 3 clean, 30 kept with a second flag; whole-file failure 20 of the 31 reruns of
   tonight (PC 10 of 52); kind B 14,788, kind C 20. sqlalchemy rerun left 23.
 - PC: C: 13 GiB, pulls OK (00:09Z, 17 files), unpushed 0.
+
+## 2026-12-24T00:57Z: check; dask reruns r1, r23, r30 done
+- dask ValueRTS reruns: r1 (end 00:40Z), r23 (00:46Z), r30 (00:55Z), all exit 0. Rerun record dask: 6 reruns checked
+  (r1, r9, r13, r17, r23, r30): 5 clean; r23 kept with a second flag (kind C 1 test, ValueRTS), as recorded, no third
+  run (rule 639fe8b22).
+- Cloud 00:44Z: tier 1 dask, sympy, sqlalchemy r34; tier 3 pylint, sqlglot; no failure. Load 36/42/39; fillband
+  stopped/requeued nriso boto3 c0 at 00:42Z (load stop, not a memory stop). Memory 95 GiB available, disk 119 GiB free.
+  Tier 2: 43 exit 0; urllib3 default kept aside.
+- Progress (tools): dask 48/58, sympy 29/52; sqlalchemy rerun 34 checked: 3 clean, 31 kept; whole-file failure 21 of
+  32 reruns of tonight (PC 10 of 52); kind B 15,527, kind C 20.
+- PC: C: 13 GiB, pulls OK (00:29Z), unpushed 0. callfail replay: B1 done, B1b running, B3 next (helper's interim
+  report; branch explore/callfail-always 2bb9d7ec1184; commits 7904e1053, c746e07d9, 375812eff); estimate 5-9 h from
+  23:35Z. Provisional (not committed): B1 S complete 605 -> 608 (the 3 sphinx stub cases), F 608/608; time share mean
+  34.50% -> 35.92%.
