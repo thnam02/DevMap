@@ -3251,3 +3251,20 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   session ends (replaced atomically).
 - PC: b1c_pull 08:04Z, unpushed 0; C: 11.20 GiB.
 - Waiting for the user: pylint rerun at 11 (rule fails); STATS.md / classic.md catch-up choice.
+
+## 2026-12-24T08:45Z: user's decisions of ~08:40Z and ~08:50Z; statistics regenerated; pylint reruns; sqlalchemy comparison stopped
+- STATS.md, classic.md regenerated in full (helper; checked: thnam02, one file each, no trailer, pushed): dated copies
+  b2804c8e6, 77dd13bc2, 131ee173e, f32a267ca, c0429c11a, 3b2a88a63; regenerated 52d8d9a69 (STATS.md), 3137c2610,
+  c4efacf77, d200b9f91, 8b3e17dd9 (classic.md), e6cb06bc0. Top lines: V26_RESULTS.md 0dd745a71, report-all.md
+  0295bc9d7. Moves sent to the user in 4 groups (testmon; pylint re-score; later B1b rows; other = 17 Dec dask NameRTS
+  keywords and the dask 267272 rerun, which classic.md predated).
+- sqlalchemy: no standing 31-worker ValueRTS row (56 rows at 11), so the comparison cannot change a row: rank 0's
+  running control finishes, rank 1's control cancelled (waiter c40Dq2 removed, mine). Descriptive only: 11 vs 11
+  selection differences 1,635 (ranks 12, 20) against 11 vs 31 1,694: test_suite.py's whole-file set-up failure occurs
+  at random. Standing 31-worker ValueRTS rows elsewhere: datasette 8, loguru 53, pvlib 55, pygments 57, pylint 40,
+  seaborn 51, sphinx 37, sqlglot 57, xarray 44, sympy 4 (not in the comparison); dask none.
+- My error: `b1ct_sched.py --help` started a second scheduler (it takes no options) 08:40:33Z; stopped ~08:53Z by pid
+  (mine). It started b1ct-sympy-r21/r22/r23-nrek (each once, no duplicate unit; 16 running, cap 16); nothing else.
+- pylint rerun (user's go): 40 map folders of the standing 31-worker rows copied to
+  kept/pylint-step4-31w-20261224 (1.9 GB; the rerun deletes them). Rank 0 queued first as the test pair (pertool.json
+  ""; tools_pertool.jsonl line superseding its ValueRTS entry); ranks 1-39 follow once its row is checked.
