@@ -565,3 +565,23 @@ itself; pytest stops with an INTERNALERROR after test 1,361 with or without test
 same test, so this is testmon's real behaviour there. Rank 43's rerun row stands. The 9 held reruns (ranks 44-49, 51,
 60, 61) are cancelled. The declared sensitivity analysis (H1 and H2 without the pairs whose testmon recording is short
 by more than 1%) covers these pairs.
+
+**Recording processes and the 40-pair comparison (user's decision, 24 December 2026, ~05:45Z; no tool comparison
+seen: the 10 comparison pairs reported so far, 9 of them before this decision, concern ValueRTS's own maps and
+selections at 11 against 31 recording processes only).**
+1. B1c's sqlalchemy and xarray recordings stay as they are, at 11 recording processes; they are not redone at 4 (B1's
+   PC maps of both projects were recorded with 4 processes on CPUs 0-5). Reason: the count is a run setting; more
+   processes only add always-run tests to ValueRTS (measured under 0.2% of suite time on sqlalchemy), so the difference
+   works against ValueRTS and cannot remove a failing test from its selection.
+2. The number of recording processes and the CPU set of ValueRTS's recordings are established for the paper, from
+   stored data and logs only, for every project of B1, B1b, B3, held-out and B1c (per row group: first round, reruns),
+   with the source of each figure, and "not established" where it cannot be.
+3. The 40-pair comparison resumes. For every pair with a selection difference or an "other" map difference (including
+   datasette ranks 0, 1, 2 and 15), one more recording at 11 workers is made, and the 11-against-11 difference is
+   reported beside the 11-against-31 one: tests whose record differs, tests selected in one and not the other, and why
+   (failed in recording, time-based, random input, other).
+4. Rule: a project's 31-worker rows stand if, on its comparison pairs, the 11-against-31 selection differences are no
+   larger than the 11-against-11 ones. Otherwise that project's remaining 31-worker ValueRTS rows are rerun at 11 (one
+   rerun, as the rerun rule allows) before scoring. The verdict is reported per project; the work waits for the user
+   only if a project fails.
+5. Scoring waits for the user's go.
