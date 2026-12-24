@@ -2948,3 +2948,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   reruns 48 exit 0 (D1 24, D2 24) + r0, no fault. cmp40 waiting. Load 22/25/29, memory 87 GiB available, disk 106 GiB.
 - PC: datasette B1 re-recording 51 of 52 done, all complete (short 0%), last one running. C: 12.05 GiB; pull 04:26Z,
   unpushed 0. Diagnosis helper running (to 06:55Z).
+
+## 2026-12-24T04:46Z: B1c datasette testmon reruns done and checked
+- Lanes D1/D2 DONE 04:44-04:45Z. All 55 datasette ranks (0-49, 53, 55, 59, 64, 66) have a tmcg rerun with exit 0; rows
+  in results/b1c/datasette/tools-tmcg.jsonl (machine cloud). testmon check on every rerun DB against the plain run's
+  tests: 0 missing on all 55, no testmon error. B1c datasette's testmon is complete. Lane reservations removed.
