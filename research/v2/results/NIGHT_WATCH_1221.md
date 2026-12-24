@@ -2859,3 +2859,26 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   Same mechanism on dask's per-tool reruns: kept copies exist for r1, r23, r30, r49, r60 (and r17).
 - Helpers started: item 1 (stored rows: testmon's treatment of a test absent from its DB, on the 174) and items 2-3
   (controls, then re-recording the 174 on the PC if C: allows).
+
+## 2026-12-24T03:15Z: item 1 done; B1c testmon check and reruns started; lane interpreter fix
+- Item 1 (helper): results/TESTMON_ABSENT_TESTS.md 2afb26ff7 (script fd1021acc, json fb8cff150; checked: thnam02, one
+  file each, no trailer, pushed). testmon selects a test without a record (listed-unrecorded: dummy checksum -> affected;
+  absent: never on the deselect list), except a test absent from the DB in a file testmon skips collecting as stable.
+  Stored: 191,983 of 191,983 listed-unrecorded selected; 15,012 of 15,851 absent selected (the 839 in uncollected
+  files). Short recordings: selected share mean 0.586 against 0.211 on the other rows; complete (visible) 212/222
+  against 1,095/1,158. No paper statistic recomputed.
+- New testmon check (b1c_loadcheck 583af7afc) on B1c: datasette 53 of 55 short (500 of 2,378), r64/r66 not checkable
+  (DB removed by the ValueRTS-only rerun); loguru 10 of 57 short (r43-49, r51, r60, r61; 1,250 of ~1,360), r42 not
+  checkable (same); sympy 0 of 38 short (17 were short only against the DB's own list: not against the plain run);
+  sqlalchemy: the 10 kept DBs have entries >= plain tests (missing 0); 36 DBs removed by the rerun, not checkable.
+- cloud/tmcglane.sh 1d0b101c9 (+ 628bc8b64): testmon reruns as round tmcg (B1C_TOOLS=testmon, cwd plugin, step-4 map
+  copied, rows tools-tmcg.jsonl, step-4 folder checked unchanged). First try of the test pair: exit 127, wrong
+  interpreter (datasette has no nrbench venv); job records renamed *.no-venv-20261224 (kept); fixed to the scheduler's
+  interpreters in tmcglane.sh and cmp40lane.sh (8fe6c32c8, before cmp40 starts).
+- One-pair test datasette r0 (03:09-03:13Z, exit 0, 228 s): DB 2,420 entries = all 2,378 plain tests + its skips
+  (missing 0); plugin restored 108 removed and 49 changed directories; step-4 folder unchanged; testmon S selected 36.
+- Started 03:16Z: lanes T1 (CPU 22) and T2 (CPU 23), 32 pairs each: datasette r1-49, 53, 55, 59, 64, 66 and loguru r43-49,
+  51, 60, 61. datasette r64/r66 included (least change: every datasette recording without the plugin is short); loguru
+  r42 not included (not checkable, no evidence it is short): for the user. tools_pertool.jsonl: testmon superseded,
+  replaced_by_round tmcg, for these 65 ranks.
+- urllib3 jobs: default waiting in slot.sh since 02:54Z (load gate).
