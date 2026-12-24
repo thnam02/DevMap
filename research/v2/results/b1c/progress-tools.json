@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T03:46:47Z",
+ "at": "2026-12-24T04:06:23Z",
  "round": {
   "name": "vt",
   "tools": [
@@ -53,7 +53,7 @@
    "error_rows": 0,
    "superseded_rows": 13,
    "hours": 7.06,
-   "done_namerts_ekstap": 27,
+   "done_namerts_ekstap": 29,
    "done_order_impacted": 52,
    "later_round_error_rows": 0
   },
@@ -109,10 +109,10 @@
   },
   "sqlalchemy": {
    "pairs": 56,
-   "done_valuerts_testmon": 50,
+   "done_valuerts_testmon": 52,
    "error_rows": 0,
    "superseded_rows": 56,
-   "hours": 9.37,
+   "hours": 9.67,
    "done_namerts_ekstap": 0,
    "done_order_impacted": 0,
    "later_round_error_rows": 0
@@ -123,11 +123,11 @@
    "error_rows": 0,
    "superseded_rows": 14,
    "hours": 8.53,
-   "done_namerts_ekstap": 37,
+   "done_namerts_ekstap": 43,
    "done_order_impacted": 51,
    "later_round_error_rows": 3
   }
  },
- "hours": 219.8,
+ "hours": 220.09,
  "note": "pairs done per tool, faults and hours only; no comparison"
 }
