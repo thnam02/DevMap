@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-boto3-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T12:41:38Z",
+ "end": "2026-12-24T15:25:46Z",
+ "hours": 2.74,
+ "peak_gib": 13.4,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-boto3.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-boto3-c2.json NRISO_IDS=c810942ef93d,7c4ea12f1336,b227dd16318b,5f71de5799f7,ed37b7307d34,f0464ef1e875,c0c0756bdd51,899bd858c111,9b19947c3cfc,fac0859a5381,76d6266fbb63,79f46cc4d591, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/boto3/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout boto3",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
