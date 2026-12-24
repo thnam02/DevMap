@@ -3564,3 +3564,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   The PC's stored-data items (FRONTIER, causes/affected, ORDERING testmon, always-run, break-even, subprocess toy)
   start once the ablation has started, at nice 19 beside it, one at a time (least change: nothing waits a day for
   the replay). TRACKF_RECORDINGS.md's two additions: done (4a58fe3bf).
+
+## 2026-12-24T21:14Z: check 21:14Z
+- Cloud: scheduler alive (1515319); 9 running (sqlalchemy nrek 8, 8 ranks ok so far, second wave since 20:22Z;
+  urllib3 isolation c3). No failure. Load 9.9, 81 GiB available, disk 51 GB.
+- PC: 31 tmux sessions; sympy order-in-file 47 of 50; v262_jobs2 waiting on it; C: 38 GB.
