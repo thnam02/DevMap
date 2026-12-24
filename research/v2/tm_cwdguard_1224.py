@@ -78,6 +78,7 @@ B1_PY = {"datasette": os.path.expanduser("~/proviso-work/venv/bin/python"),
          "dask": os.path.join(W, "nrbench-venvs", "dask", "bin", "python"),
          "pvlib": os.path.join(W, "nrbench-venvs", "pvlib", "bin", "python")}
 C_MIN, C_PAUSE = 9.0, 9.5
+os.environ["PATH"] = os.path.expanduser("~/.local/bin") + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin")   # uv
 SUMMARY = re.compile(r"(\d+) (failed|passed|skipped|xfailed|xpassed|errors?|deselected|warnings?)")
 TREE_RE = re.compile(r"(?:/home/[^\s\]\[:]*?/trees/[^/\]\[:]+|/dev/shm/pc1224tm/w\d+/[^/\]\[:]+)/")
 SELECT_M = {"pylint-dev__pylint-4339": ["-m", ""]}   # as its counted row (testmon_pylint_m.py): selection only
@@ -400,7 +401,21 @@ def retree(universe, trees):
     return VO._retree(set(universe), trees)
 
 
+def redo_map(d, row, stored):
+    """The map the counted row was scored with (abl251.map_of's rule): the pair's own (native rows); a redo row whose
+    record_s says "map from valuerts-v2.5": that redo's map; else the v2.5.1 redo's. None when it is no longer kept."""
+    if not stored:
+        p = os.path.join(d, "covmap.json")
+    elif str(row.get("record_s", "")).startswith("map from valuerts-v2.5"):
+        p = os.path.join(d, "valuerts-v2.5", "covmap.json")
+    else:
+        p = os.path.join(d, "valuerts-v2.5.1", "covmap.json")
+    return p if os.path.exists(p) else None
+
+
 def ref_of(tree, cov, universe, sc_row):
+    if cov is None:
+        return {}, False, "the map the row was scored with is no longer kept"
     ref, _ = b1.affected(tree, cov, set(universe))
     sizes = {k: (None if v is None else len(v)) for k, v in ref.items()}
     return ref, sizes == (sc_row.get("ref") or {}), sizes
@@ -441,10 +456,11 @@ def b1_case(wi, proj, cid, row, stored, d, db_old, ctl=False):
     u, _ = b1.universe_at(cov_old, base, PL.failing(base), row.get("universe_def") or "map")
     if len(u) != row.get("universe"):
         raise RuntimeError(f"universe {len(u)} differs from the row's {row.get('universe')}")
-    mp = os.path.join(d, "valuerts-v2.5.1", "covmap.json") if stored else os.path.join(d, "covmap.json")
-    rt = retree(u, [tree, os.path.join(PL.WORK, "trees", "vo-v2.5.1")])
+    mp = redo_map(d, row, stored)
+    rt = retree(u, [tree, os.path.join(PL.WORK, "trees", "vo-v2.5.1"), os.path.join(PL.WORK, "trees", "vo-v2.5")])
     import valuerts_only as VO
-    cov_ref = VO._retree_map(PL.jload(mp) if mp != os.path.join(d, "covmap.json") else cov_old, rt)
+    cov_ref = None if mp is None else VO._retree_map(PL.jload(mp) if mp != os.path.join(d, "covmap.json") else cov_old, rt)
+    out["ref_map"] = None if mp is None else os.path.relpath(mp, W)
     seldir = os.path.join(d, f"testmon-{TAG}")
     newrow = json.loads(json.dumps(row))
     label = tool_label()
@@ -590,9 +606,10 @@ def b1b_case(wi, py, cid, row, stored, d, db_old, x, ctl=False):
     if len(u) != row.get("universe"):
         raise RuntimeError(f"universe {len(u)} differs from the row's {row.get('universe')}")
     import valuerts_only as VO
-    rt = retree(u, [tree, os.path.join(PL.WORK, "trees", "vo-v2.5.1")])
-    mp = os.path.join(d, "valuerts-v2.5.1", "covmap.json")
-    cov_ref = VO._retree_map(PL.jload(mp) if stored and os.path.exists(mp) else cov_old, rt)
+    rt = retree(u, [tree, os.path.join(PL.WORK, "trees", "vo-v2.5.1"), os.path.join(PL.WORK, "trees", "vo-v2.5")])
+    mp = redo_map(d, row, stored)
+    cov_ref = None if mp is None else VO._retree_map(PL.jload(mp) if mp != os.path.join(d, "covmap.json") else cov_old, rt)
+    out["ref_map"] = None if mp is None else os.path.relpath(mp, W)
     label = tool_label()
     newrow = json.loads(json.dumps(row))
     raws = {}
