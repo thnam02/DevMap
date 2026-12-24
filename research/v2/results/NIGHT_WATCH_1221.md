@@ -3101,3 +3101,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   functions credited to the first test in each process: present at 11 vs 11 too.
 - Rule (B1C_PREREG.md 3fdd47698 item 4): 11v31 selection differences (2 tests in all) are no larger than 11v11 (2):
   datasette's 31-worker rows STAND.
+
+## 2026-12-24T06:01Z: pvlib verdict: 31-worker rows stand
+- pvlib's 4 comparison pairs (0, 1, 3, 4): identical at 11 vs 31 (maps, fixtures, S and F selections). No selection
+  difference, so no control needed; rule item 4: pvlib's 31-worker rows STAND.
