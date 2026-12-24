@@ -2836,3 +2836,26 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cmp40wait: 23 a) pairs left. Note: running nrek units pinned to CPUs 20-23,28,29; the comparison lanes wait for
   units on CPUs 28/29 to end (nothing killed).
 - PC: C: 12.07 GiB, pulls OK (02:28Z, 25 files), unpushed 0.
+
+## 2026-12-24T03:02Z: user's go of 24 Dec (~02:50Z): testmon cwd plugin, checks, reruns; urllib3 fix; dask ordering test; 15a
+- B1C_PREREG.md 85a4ff329 (dated, no comparison seen): testmon's check counts tests with a database entry against the
+  plain run's tests (>1% short flags); cwd plugin for testmon's re-recordings and reruns; B1c datasette 53 and loguru
+  10 rerun, sqlalchemy 46 / sympy 17 checked for skipped-only; scoring also waits for this; dask
+  test_string_ordering_dependents alone no longer triggers a rerun (rows already rerun stand).
+- plug/cwdguard.py 43a95c94f; pipeline.py 7e66441c0 (PROVISO_TESTMON_CWDGUARD=1, opt-in so runs under way keep their
+  settings); TOOL_ADJUSTMENTS.md 0b18da589. stats/PLAN.md 3806e23df (15a kept: added by a helper, approved 24 Dec).
+- impacted.py 7699621d9 (commit_state: git add -A then git rm --cached of .dc-engine/.tdad instead of an exclude
+  pathspec; unit test in a scratch repo, ignored and not ignored: same staged files); TOOL_ADJUSTMENTS.md 22c6c4f8c.
+  Deployed to the cloud with pipeline.py and the plugin (md5 equal). Rerun: tmux urllib3fix, default first (the
+  one-pair test), no-dep-files only if it ends with exit 0.
+- b1c_loadcheck.py 583af7afc: testmon_entries (WAL-aware, on a copy) against the plain run's collected tests; flag
+  "testmon_short" when the missing tests that the plain run did not skip exceed 1%; the skipped part is reported beside.
+  Test on rows: datasette r0, r1 entries 500 of 2,378 (flagged); loguru r0-r3, pvlib r0, sympy r0 complete (not flagged).
+- FOUND: the sqlalchemy ValueRTS-only rerun (b1c_tools.run removes the pair's folder first) deletes the standing
+  step-4 testmon DB of each rank it reruns. 36 of sqlalchemy's 46 B1c testmon DBs are gone (ranks rerun so far); the
+  testmon rows and their selections stay in tools.jsonl. The 10 left were copied at 03:00Z to
+  kept/sqlalchemy-testmon-step4-20261224 (801 MB) before the rerun reaches them. Last night's count (tm_recorded_count,
+  20:04Z) had 5 of them: entries 27,240-27,515 against ~27,200 plain tests, i.e. not short against the plain run.
+  Same mechanism on dask's per-tool reruns: kept copies exist for r1, r23, r30, r49, r60 (and r17).
+- Helpers started: item 1 (stored rows: testmon's treatment of a test absent from its DB, on the 174) and items 2-3
+  (controls, then re-recording the 174 on the PC if C: allows).
