@@ -613,8 +613,12 @@ def main():
                     ((len(pins) < S.LONG_MAX and not ma) if S.is_long(p) else n_other_short(fl, pins) < len(so))]
             if not cand:
                 break
-            p = cand[0]
-            r, x = xwant[p].pop(0)
+            # (2026-12-24 ~14:15Z; tier rule of 23 Dec) tier 2 ("more": order-in-file, pytest-impacted) before tier 3
+            # ("nrek"), across projects: at 14:14Z xarray's nrek runs held all 8 long places while sqlalchemy's "more"
+            # pairs waited for one
+            c2 = [q for q in cand if any(e[1] == "more" for e in xwant[q])]
+            p = (c2 or cand)[0]
+            r, x = xwant[p].pop(next((j for j, e in enumerate(xwant[p]) if e[1] == "more"), 0))
             if not xwant[p] or p in S.ONE_AT_A_TIME:
                 del xwant[p]
             n = tries.get((p, r, x), 0) + 1
