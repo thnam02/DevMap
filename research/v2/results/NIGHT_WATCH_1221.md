@@ -3092,3 +3092,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   established.
 - cmp40b datasette 0 (11 vs 11): S/F same; funcs differ on 183 tests (233 at 11 vs 31): the once-per-process
   difference also appears between two 11-worker recordings.
+
+## 2026-12-24T05:57Z: datasette verdict under the declared rule: 31-worker rows stand
+- Control lane D done 05:57Z (4 pairs, round cmp40b, exit 0, rows ok). datasette, all 4 comparison pairs:
+  11v31: selection differences S 0/0/1/0, F 0/0/1/0 (r1: test_sql_time_limit, +1 at 11); funcs differ 233/249/192/205.
+  11v11: selection differences S 0/1/0/0, F 0/1/0/0 (r1: test_sql_time_limit, in one 11-worker run only); funcs differ
+  183/182/103/160. Why: test_sql_time_limit is time-based (SQL time limit); the map differences are once-per-process
+  functions credited to the first test in each process: present at 11 vs 11 too.
+- Rule (B1C_PREREG.md 3fdd47698 item 4): 11v31 selection differences (2 tests in all) are no larger than 11v11 (2):
+  datasette's 31-worker rows STAND.
