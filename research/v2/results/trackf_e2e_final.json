@@ -34,7 +34,7 @@
    "sel_median_s": 5.814500000000001,
    "sel_mean_s": 11.032728618421052
   },
-  "ValueRTS v2.6.2, first selection after recording (this run)": {
+  "ValueRTS v2.6.2, first selection after recording": {
    "n": 608,
    "median": 0.23579165405102787,
    "mean": 0.38012022966800374,
@@ -42,7 +42,15 @@
    "sel_median_s": 1.9955,
    "sel_mean_s": 3.7672631578947366
   },
-  "testmon": {
+  "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "median": 0.2002258294941009,
+   "mean": 0.39284773024183794,
+   "over_100": 56,
+   "sel_median_s": 1.8054999999999999,
+   "sel_mean_s": 17.867041118421053
+  },
+  "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "median": 0.22407902317854228,
    "mean": 0.43283362332073216,
@@ -85,7 +93,7 @@
     "sel_median_s": 8.646,
     "sel_mean_s": 7.187034653465346
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 202,
     "median": 0.2559271913422383,
     "mean": 0.3706123870936832,
@@ -93,7 +101,15 @@
     "sel_median_s": 1.9575,
     "sel_mean_s": 2.2316089108910893
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 202,
+    "median": 0.1960836175796536,
+    "mean": 0.3566688881591766,
+    "over_100": 24,
+    "sel_median_s": 1.4135,
+    "sel_mean_s": 1.434361386138614
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 202,
     "median": 0.1962480302911752,
     "mean": 0.3767858645963483,
@@ -136,7 +152,7 @@
     "sel_median_s": 1.36,
     "sel_mean_s": 3.6680738916256157
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 203,
     "median": 0.27415437987857766,
     "mean": 0.43646223760856667,
@@ -144,7 +160,15 @@
     "sel_median_s": 0.609,
     "sel_mean_s": 1.1397881773399015
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 203,
+    "median": 0.3025116353715295,
+    "mean": 0.4319013277148952,
+    "over_100": 8,
+    "sel_median_s": 1.403,
+    "sel_mean_s": 1.5825221674876848
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 203,
     "median": 0.6078812691914023,
     "mean": 0.5316441540777475,
@@ -187,7 +211,7 @@
     "sel_median_s": 11.658,
     "sel_mean_s": 22.22413300492611
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 203,
     "median": 0.12146559428060769,
     "mean": 0.33323922763883357,
@@ -195,7 +219,15 @@
     "sel_median_s": 4.274,
     "sel_mean_s": 7.922827586206896
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 203,
+    "median": 0.15681515713582111,
+    "mean": 0.3897947539544831,
+    "over_100": 24,
+    "sel_median_s": 23.331,
+    "sel_mean_s": 50.50329064039409
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 203,
     "median": 0.15681515713582111,
     "mean": 0.3897947539544831,
@@ -207,31 +239,61 @@
   }
  },
  "faster_slower": {
-  "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
+  "ValueRTS v2.6.0, per change (TRACKF_E2E) | testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "faster": 305,
+   "slower": 303,
+   "equal": 0
+  },
+  "ValueRTS v2.6.0, cold incl. base (TRACKF_E2E) | testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "faster": 245,
+   "slower": 363,
+   "equal": 0
+  },
+  "ValueRTS v2.6.2, per change (TRACKF_E2E) | testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "faster": 307,
+   "slower": 301,
+   "equal": 0
+  },
+  "ValueRTS v2.6.2, cold incl. base (TRACKF_E2E) | testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "faster": 242,
+   "slower": 366,
+   "equal": 0
+  },
+  "ValueRTS v2.6.2, first selection after recording | testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+   "n": 608,
+   "faster": 297,
+   "slower": 311,
+   "equal": 0
+  },
+  "ValueRTS v2.6.0, per change (TRACKF_E2E) | testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "faster": 336,
    "slower": 272,
    "equal": 0
   },
-  "ValueRTS v2.6.0, cold incl. base (TRACKF_E2E)": {
+  "ValueRTS v2.6.0, cold incl. base (TRACKF_E2E) | testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "faster": 276,
    "slower": 332,
    "equal": 0
   },
-  "ValueRTS v2.6.2, per change (TRACKF_E2E)": {
+  "ValueRTS v2.6.2, per change (TRACKF_E2E) | testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "faster": 338,
    "slower": 270,
    "equal": 0
   },
-  "ValueRTS v2.6.2, cold incl. base (TRACKF_E2E)": {
+  "ValueRTS v2.6.2, cold incl. base (TRACKF_E2E) | testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "faster": 272,
    "slower": 336,
    "equal": 0
   },
-  "ValueRTS v2.6.2, first selection after recording (this run)": {
+  "ValueRTS v2.6.2, first selection after recording | testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
    "n": 608,
    "faster": 328,
    "slower": 280,
@@ -241,7 +303,6 @@
  "projects": {
   "dask": {
    "items": 50,
-   "universe_s_median": 809.52,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.250291230955555,
@@ -274,7 +335,7 @@
     "sel_median_s": 4.0215,
     "sel_mean_s": 14.01388
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.2516311156731389,
     "mean": 0.43039657227407385,
@@ -282,7 +343,15 @@
     "sel_median_s": 2.489,
     "sel_mean_s": 5.4645
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.21492411406159403,
+    "mean": 0.43320740388523554,
+    "over_100": 5,
+    "sel_median_s": 6.753500000000001,
+    "sel_mean_s": 6.5229800000000004
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.21492411406159403,
     "mean": 0.43320740388523554,
@@ -293,7 +362,6 @@
   },
   "datasette": {
    "items": 52,
-   "universe_s_median": 87.94,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 52,
     "median": 0.8736036730776966,
@@ -326,7 +394,7 @@
     "sel_median_s": 5.247999999999999,
     "sel_mean_s": 4.058326923076923
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 52,
     "median": 0.8744005102773771,
     "mean": 0.624211647432088,
@@ -334,7 +402,15 @@
     "sel_median_s": 1.1925,
     "sel_mean_s": 1.4958846153846155
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 52,
+    "median": 0.4856844611175313,
+    "mean": 0.5069658932620158,
+    "over_100": 1,
+    "sel_median_s": 2.24,
+    "sel_mean_s": 2.1736730769230768
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 52,
     "median": 0.9877769600940127,
     "mean": 0.9744932584921637,
@@ -345,7 +421,6 @@
   },
   "loguru": {
    "items": 50,
-   "universe_s_median": 72.96000000000001,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.16592672003873501,
@@ -378,7 +453,7 @@
     "sel_median_s": 0.5525,
     "sel_mean_s": 0.56116
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.1671347570223024,
     "mean": 0.39551572392240947,
@@ -386,7 +461,15 @@
     "sel_median_s": 0.213,
     "sel_mean_s": 0.32088
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.8265977972756463,
+    "mean": 0.5752869845489698,
+    "over_100": 6,
+    "sel_median_s": 0.853,
+    "sel_mean_s": 0.7569400000000001
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.8265977972756463,
     "mean": 0.5752869845489698,
@@ -397,7 +480,6 @@
   },
   "pvlib": {
    "items": 50,
-   "universe_s_median": 49.900000000000006,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.031896659466044266,
@@ -430,7 +512,7 @@
     "sel_median_s": 4.869,
     "sel_mean_s": 4.12214
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.03610767775118069,
     "mean": 0.11683342797301156,
@@ -438,7 +520,15 @@
     "sel_median_s": 1.29,
     "sel_mean_s": 1.22708
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.03943226315425593,
+    "mean": 0.20690082256827988,
+    "over_100": 0,
+    "sel_median_s": 1.209,
+    "sel_mean_s": 1.2093
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.03943226315425593,
     "mean": 0.20690082256827988,
@@ -449,7 +539,6 @@
   },
   "pygments": {
    "items": 52,
-   "universe_s_median": 13.780000000000001,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 52,
     "median": 0.2583617529880478,
@@ -482,7 +571,7 @@
     "sel_median_s": 11.6385,
     "sel_mean_s": 9.995653846153846
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 52,
     "median": 0.2894624270119319,
     "mean": 0.3378240005557497,
@@ -490,7 +579,15 @@
     "sel_median_s": 3.5534999999999997,
     "sel_mean_s": 3.0047884615384617
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 52,
+    "median": 0.15583158823158821,
+    "mean": 0.17049473845475008,
+    "over_100": 0,
+    "sel_median_s": 1.4449999999999998,
+    "sel_mean_s": 1.3249038461538463
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 52,
     "median": 0.15583158823158821,
     "mean": 0.17049473845475008,
@@ -501,7 +598,6 @@
   },
   "pylint": {
    "items": 50,
-   "universe_s_median": 99.13499999999999,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.191980641455539,
@@ -534,7 +630,7 @@
     "sel_median_s": 0.935,
     "sel_mean_s": 2.63322
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.1923853545702931,
     "mean": 0.3760973239921872,
@@ -542,7 +638,15 @@
     "sel_median_s": 0.6325000000000001,
     "sel_mean_s": 0.8094
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.4063223366333665,
+    "mean": 0.3922156927327021,
+    "over_100": 0,
+    "sel_median_s": 1.234,
+    "sel_mean_s": 1.25946
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.4063223366333665,
     "mean": 0.3922156927327021,
@@ -553,7 +657,6 @@
   },
   "seaborn": {
    "items": 50,
-   "universe_s_median": 262.195,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.12556267767134943,
@@ -586,7 +689,7 @@
     "sel_median_s": 4.1225000000000005,
     "sel_mean_s": 5.00562
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.12583785010179335,
     "mean": 0.3301783400083676,
@@ -594,7 +697,15 @@
     "sel_median_s": 0.5625,
     "sel_mean_s": 1.29876
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.27275376972799237,
+    "mean": 0.3532299593391947,
+    "over_100": 0,
+    "sel_median_s": 2.0125,
+    "sel_mean_s": 2.1261
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.27275376972799237,
     "mean": 0.3532299593391947,
@@ -605,7 +716,6 @@
   },
   "sphinx": {
    "items": 50,
-   "universe_s_median": 63.31,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.24488120717439685,
@@ -638,7 +748,7 @@
     "sel_median_s": 10.2355,
     "sel_mean_s": 9.0898
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.2525958597428394,
     "mean": 0.4274329567177798,
@@ -646,7 +756,15 @@
     "sel_median_s": 2.614,
     "sel_mean_s": 2.61054
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.20811064649997751,
+    "mean": 0.38441924474569805,
+    "over_100": 4,
+    "sel_median_s": 1.4395,
+    "sel_mean_s": 1.63012
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.20811064649997751,
     "mean": 0.38441924474569805,
@@ -657,7 +775,6 @@
   },
   "sqlalchemy": {
    "items": 52,
-   "universe_s_median": 1132.1,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 52,
     "median": 0.0402745957178008,
@@ -690,7 +807,7 @@
     "sel_median_s": 13.26,
     "sel_mean_s": 16.86026923076923
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 52,
     "median": 0.042232420639581665,
     "mean": 0.28933092846566755,
@@ -698,7 +815,15 @@
     "sel_median_s": 5.166,
     "sel_mean_s": 11.719942307692307
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 52,
+    "median": 0.38771182940063387,
+    "mean": 0.5164983916821275,
+    "over_100": 14,
+    "sel_median_s": 104.03999999999999,
+    "sel_mean_s": 150.46315384615386
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 52,
     "median": 0.38771182940063387,
     "mean": 0.5164983916821275,
@@ -709,7 +834,6 @@
   },
   "sqlglot": {
    "items": 52,
-   "universe_s_median": 53.79,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 52,
     "median": 0.7363968625178907,
@@ -742,7 +866,7 @@
     "sel_median_s": 10.062999999999999,
     "sel_mean_s": 7.596519230769231
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 52,
     "median": 0.7396363380117605,
     "mean": 0.5987857808751691,
@@ -750,7 +874,15 @@
     "sel_median_s": 3.1695,
     "sel_mean_s": 2.592596153846154
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 52,
+    "median": 0.5079911472539831,
+    "mean": 0.5557189715985417,
+    "over_100": 21,
+    "sel_median_s": 1.684,
+    "sel_mean_s": 1.5675961538461538
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 52,
     "median": 0.5079911472539831,
     "mean": 0.5557189715985417,
@@ -761,7 +893,6 @@
   },
   "sympy": {
    "items": 50,
-   "universe_s_median": 1075.9650000000001,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.06524777686922045,
@@ -794,7 +925,7 @@
     "sel_median_s": 53.531,
     "sel_mean_s": 48.2494
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.0691633374157961,
     "mean": 0.25101829042878937,
@@ -802,7 +933,15 @@
     "sel_median_s": 6.8505,
     "sel_mean_s": 9.12268
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.05565955889832541,
+    "mean": 0.21939872863247362,
+    "over_100": 0,
+    "sel_median_s": 28.262,
+    "sel_mean_s": 31.57934
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.05565955889832541,
     "mean": 0.21939872863247362,
@@ -813,7 +952,6 @@
   },
   "xarray": {
    "items": 50,
-   "universe_s_median": 385.48,
    "ValueRTS v2.6.0, per change (TRACKF_E2E)": {
     "n": 50,
     "median": 0.19445965799696385,
@@ -846,7 +984,7 @@
     "sel_median_s": 3.7005,
     "sel_mean_s": 10.43156
    },
-   "ValueRTS v2.6.2, first selection after recording (this run)": {
+   "ValueRTS v2.6.2, first selection after recording": {
     "n": 50,
     "median": 0.1947529588226568,
     "mean": 0.37063090582448505,
@@ -854,7 +992,15 @@
     "sel_median_s": 2.357,
     "sel_mean_s": 5.39034
    },
-   "testmon": {
+   "testmon (24 Dec re-recorded rows; datasette re-timed in this block)": {
+    "n": 50,
+    "median": 0.210921967518041,
+    "mean": 0.39270444849086333,
+    "over_100": 5,
+    "sel_median_s": 9.795000000000002,
+    "sel_mean_s": 10.42848
+   },
+   "testmon (old rows; the previous TRACKF_E2E_FINAL row)": {
     "n": 50,
     "median": 0.210921967518041,
     "mean": 0.39270444849086333,
@@ -864,11 +1010,187 @@
    }
   }
  },
+ "testmon_datasette_timing": {
+  "items": 52,
+  "blocks": [
+   {
+    "block": "M20261224T184118Z",
+    "which": "run",
+    "start": {
+     "at": "2026-12-24T18:46:18Z",
+     "loadavg": [
+      0.48,
+      0.39,
+      0.65
+     ],
+     "units": [
+      "v262job-8-3364102.scope"
+     ],
+     "v262_waiting": true,
+     "c_free_gib": 37.38,
+     "top": [
+      "2032894 23.8   10610 python",
+      "2242523  4.3       1 ssh",
+      "   1015  1.0  366267 python3",
+      "2240793  0.2     311 python",
+      "    349  0.0  366303 systemd"
+     ]
+    },
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "items": 52,
+    "env": {
+     "python": "3.12.16",
+     "packages": 88,
+     "hash": "83a6ccb73a54c1cd"
+    },
+    "end": {
+     "at": "2026-12-24T20:38:44Z",
+     "loadavg": [
+      0.99,
+      1.03,
+      1.05
+     ],
+     "units": [
+      "v262job-8-3364102.scope"
+     ],
+     "v262_waiting": true,
+     "c_free_gib": 37.35,
+     "top": [
+      "2032894 14.4   17588 python",
+      "2570890  2.8       1 ssh",
+      "   1015  1.0  373244 python3",
+      "    349  0.0  373281 systemd",
+      "3483715  0.0   98917 bash"
+     ]
+    },
+    "others_seen": {},
+    "discarded": false
+   }
+  ],
+  "record_s": {
+   "n": 52,
+   "median": 92.511,
+   "mean": 127.357,
+   "total": 6622.6,
+   "min": 81.668,
+   "max": 224.622
+  },
+  "record_mono_s": {
+   "n": 52,
+   "median": 96.138,
+   "mean": 131.803,
+   "total": 6853.8,
+   "min": 83.382,
+   "max": 233.248
+  },
+  "record_process_s": {
+   "n": 52,
+   "median": 92.571,
+   "mean": 127.415,
+   "total": 6625.6,
+   "min": 81.725,
+   "max": 224.677
+  },
+  "selection_s": {
+   "n": 52,
+   "median": 2.24,
+   "mean": 2.174,
+   "total": 113.0,
+   "min": 1.061,
+   "max": 3.101
+  },
+  "selection_mono_s": {
+   "n": 52,
+   "median": 2.24,
+   "mean": 2.193,
+   "total": 114.0,
+   "min": 1.061,
+   "max": 3.101
+  },
+  "complete": 52,
+  "exit": {
+   "1": 52
+  },
+  "equal_rerecording": 50,
+  "differs": [
+   "266eaddb7370",
+   "926c6ed2cbc7"
+  ],
+  "old": {
+   "trackf_selection_s_old_db": {
+    "n": 52,
+    "median": 3.279,
+    "mean": 3.284,
+    "total": 170.8,
+    "min": 2.682,
+    "max": 3.635
+   },
+   "rerecording_record_s_not_quiet": {
+    "n": 52,
+    "median": 123.35,
+    "mean": 161.26,
+    "total": 8385.5,
+    "min": 100.8,
+    "max": 264.5
+   },
+   "rerecording_selection_s_not_quiet": {
+    "n": 52,
+    "median": 2.7,
+    "mean": 2.726,
+    "total": 141.8,
+    "min": 1.4,
+    "max": 4.38
+   },
+   "trackf_recording": {
+    "block": "R20261221T031333Z",
+    "bench": "b1",
+    "project": "datasette",
+    "id": "05ca128c028627c2c43261832377b14ed2b23898",
+    "version": "testmon",
+    "at": "2026-12-21T03:18:46Z",
+    "rc": 0,
+    "process_s": 31.21,
+    "process_mono_s": 33.174,
+    "stderr": null,
+    "result": {
+     "recorded": true,
+     "record_s": 31.142,
+     "record_mono_s": 33.106,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette",
+     "nofile": [
+      65536,
+      65536
+     ],
+     "pytest_rc": 3,
+     "pytest_out": "/home/thnam/proviso-work/v2/trackf/pytest-out/b1/datasette/testmon-20261221T031846Z.txt"
+    },
+    "covers": "testmon",
+    "rerecord": true,
+    "supersedes_at": [
+     "2026-12-19T13:22:10Z"
+    ],
+    "reason": "the testmon and ValueRTS recordings of R20261220T115631Z ran under the 1024 open-file limit that cut its suite to 832 of 2,798 tests; re-recorded under the suite run conditions of R20261220T191943Z (open files 65,536, tmpfs TMPDIR) (user, 2026-12-21)"
+   }
+  }
+ },
  "selection_equal_trackf_v262": 608,
- "selection_differs": [],
  "warm_s_median": 10.1555,
  "first_per_base_s_median": 0.024,
- "blocks": [
+ "e2e_blocks": [
   {
    "block": "E20261224T091529Z",
    "which": "test",
@@ -994,10 +1316,16 @@
    "discarded": false
   }
  ],
- "trackf_e2e_check": {
-  "ValueRTS v2.6.0, per change (TRACKF_E2E)": 0.22950394671421842,
-  "ValueRTS v2.6.0, cold incl. base (TRACKF_E2E)": 0.31719491847879044,
-  "ValueRTS v2.6.2, per change (TRACKF_E2E)": 0.23031171972048203,
-  "ValueRTS v2.6.2, cold incl. base (TRACKF_E2E)": 0.3226823638290476
+ "check_old_row": {
+  "previous": {
+   "median": 0.22407902317854228,
+   "mean": 0.43283362332073216,
+   "over_100": 78
+  },
+  "here": {
+   "median": 0.22407902317854228,
+   "mean": 0.43283362332073216,
+   "over_100": 78
+  }
  }
 }
