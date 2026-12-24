@@ -3241,3 +3241,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   pylint median 24.5 -> 23.9%). classic.md held: last written 17 Dec, the generator now also changes non-testmon
   figures (B1b 177 -> 184 rows incl. sympy 25; NameRTS 1212 -> 1214; pylint re-score). Both wait for the user.
 - V26_RESULTS.md and report-all.md: no testmon content fed by the re-recorded rows; left as they are.
+
+## 2026-12-24T08:14Z: check 08:14Z; sympy tier 1 complete; overload check started
+- Cloud: 18 cj units running, none failed. sympy: all 52 ranks have ok rows (tier 1 ValueRTS + testmon done for dask
+  and sympy); overload check rerun started 08:15Z (tmux lcds, /tmp/lcds2.sh, read only). cmp40 lane A 19 ok, B 15 ok
+  (xarray r12, r2 running); D: sqlalchemy r12 control running, r20 next, then queued r0, r1. No FAULT.
+  Load 48/47/45, memory 45 GiB available, disk 72 GiB free (warn at 40).
+- Watcher: one extra copy (07:43Z) was still running; stopped (mine). /tmp/c40mon2.sh now exits when its ssh
+  session ends (replaced atomically).
+- PC: b1c_pull 08:04Z, unpushed 0; C: 11.20 GiB.
+- Waiting for the user: pylint rerun at 11 (rule fails); STATS.md / classic.md catch-up choice.
