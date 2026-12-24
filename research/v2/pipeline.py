@@ -451,11 +451,20 @@ def testmon(tree=None, db=None):
         tree = tree or make_tree("base", CFG["commit"])
         reset(tree)
         t = time.time()
+        # (user, 2026-12-24; TOOL_ADJUSTMENTS.md) PROVISO_TESTMON_CWDGUARD=1: testmon's recording runs with
+        # plug/cwdguard.py, which puts the process back in the tree when a test has removed or changed the working
+        # directory (testmon 2.2.0 otherwise crashes at a batch close and keeps a partial database). Opt-in, so that
+        # runs already under way keep their settings; the re-recordings and reruns of 24 Dec set it.
+        guard = os.environ.get("PROVISO_TESTMON_CWDGUARD") == "1"
+        gout = os.path.join(WORK, f"cwdguard-{os.path.basename(db)}-{time.strftime('%Y%m%dT%H%M%S')}.json")
         r = subprocess.run([PY, "-m", "pytest", "--testmon", "-p", "no:randomly", "--tb=no", "-q",
+                            *(["-p", "cwdguard"] if guard else []),
                             "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                             *CFG["targets"]], cwd=tree,
-                           env=env(tree, [PLUG]), capture_output=True, text=True, timeout=7200)
-        LAST_PYTEST[0] = {"what": "testmon", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
+                           env=env(tree, [PLUG], **({"CWDGUARD_OUT": gout} if guard else {})),
+                           capture_output=True, text=True, timeout=7200)
+        LAST_PYTEST[0] = {"what": "testmon", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr,
+                          "cwdguard": guard, "cwdguard_out": gout if guard else None}
         shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
         made = os.path.join(tree, ".testmondata")
         if r.returncode < 0:   # (2026-12-06, user) recording killed by a signal: its database is cut short, never used
