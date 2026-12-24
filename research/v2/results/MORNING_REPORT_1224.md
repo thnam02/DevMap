@@ -118,8 +118,15 @@ flag; there is no third run. Counts below are for the newest row per rerun rank.
    - It needs a harness fix under research/ (not src). Its no-dep-files twin will fail the same way.
 3. **test_string_ordering_dependents (dask):** should it count as kind A? It was flagged on 6 dask rows. 5 reruns were
    clean and r23 was flagged again.
-4. **stats PLAN.md 15a (0d1bad7ba):** added by a helper and not asked for. Keep it or drop it.
-5. **Tier 2 waits behind tier 1 for slots by the load gate.** No job was lost; it is slower.
+4. **dask overload check not reproduced on r49 (02:14Z):** the check started at 01:44Z flagged r49 kind C. The
+   check run at 02:14-02:18Z gives the same row as clean, and flags r60 instead (same test,
+   test_string_ordering_dependents).
+   - r49's ValueRTS rerun had started, and goes on; both rows are kept. r60's rerun is queued.
+   - Whether the check is reliable on this test is your question, together with item 3.
+   - My mistake: I first recorded r49's rerun with an empty start and test list. A correcting line follows it, and
+     the artefacts were kept before the rerun.
+5. **stats PLAN.md 15a (0d1bad7ba):** added by a helper and not asked for. Keep it or drop it.
+6. **Tier 2 waits behind tier 1 for slots by the load gate.** No job was lost; it is slower.
 
 ## 6. Machine hours overnight
 
