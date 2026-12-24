@@ -3472,3 +3472,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Ablation summary table (user's item 3: per variant, B1 commit-scenarios with a missed failing test, B1b and B3 cases
   with one, mean share of test time; all 12 projects; old beside, differences listed): written from the records after
   the ablation. Old figures: the stored v2.5.1 ablation has B1 only (11 projects, no sympy); B1b and B3 have none.
+
+## 2026-12-24T18:44Z: check 18:44Z
+- Cloud: no failed unit; 7 running: xarray nrek 4 (last ones, r80 the latest start), held-out isolation 3 (one
+  chunk ended). No sqlalchemy nrek started. Load 8, 103 GiB available, disk 42 GB.
+- PC: datasette testmon timing block running (pc1224-timing-tmds); v262 replay waits at its gate; C: 38 GB.
