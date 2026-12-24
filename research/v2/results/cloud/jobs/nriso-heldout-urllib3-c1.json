@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-urllib3-c1",
+ "machine": "cloud",
+ "exit": -2,
+ "result": "stopped by memguard (deadlock rule) at 2026-12-24T19:18:06Z; requeued",
+ "start": "2026-12-24T21:57:20Z",
+ "end": "2026-12-24T22:47:22Z",
+ "hours": 0.83,
+ "peak_gib": 2.23,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-urllib3.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-urllib3-c1.json NRISO_IDS=6da1f82193a6,2aa7e9c35234,257a7dfa161c,01cd60b539f8,a164d79c8cf7,ed0ed075c6b9,09217b75d51f,0716e3153434,3f587c61a1a6,7a802a49bb78,ba8b97b0df7c,07408cec79d1,e18a0d1a1592, NRISO_TREE=nriso-c1 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout urllib3",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
