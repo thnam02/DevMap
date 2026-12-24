@@ -2941,3 +2941,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   84 GiB available, disk 108 GiB free. Job-hours 220.09.
 - PC: datasette B1 re-recording 13 cases done, all complete (short 0%), as-is checks equal; the 4 ERROR lines are the
   03:59Z ones. C: 12.06 GiB; pull 04:06Z, unpushed 0. Diagnosis helper running (to 06:55Z).
+
+## 2026-12-24T04:44Z: check; sqlalchemy rerun done
+- Cloud 04:44Z: sqlalchemy ValueRTS rerun DONE 04:41Z: 54 pairs, all rc 0 / exit 0; overload check on all its rows
+  running (tmux lcsq, --since 2026-12-23T18:30Z). dask 56/58, sympy 40/52 (progress 04:06Z). B1c datasette testmon
+  reruns 48 exit 0 (D1 24, D2 24) + r0, no fault. cmp40 waiting. Load 22/25/29, memory 87 GiB available, disk 106 GiB.
+- PC: datasette B1 re-recording 51 of 52 done, all complete (short 0%), last one running. C: 12.05 GiB; pull 04:26Z,
+  unpushed 0. Diagnosis helper running (to 06:55Z).
