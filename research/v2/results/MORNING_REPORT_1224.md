@@ -81,12 +81,18 @@ flag; there is no third run. Counts below are for the newest row per rerun rank.
 - **sqlalchemy attached-schema set** (SQLA_ATTACHED_SCHEMA.md 790e63ad2, 168 patterns):
   - The overload check uses it from 19:02Z.
   - Tested on ranks 3 and 31: kind C went from 21 to 2 and from 23 to 2. The DDL tests stay under the usual rules.
-- **Call-failed-always replay (exploratory, side branch explore/callfail-always; PLAN.md section 14 7904e1053 first):**
-  - Still running: B1 is done, B1b is running, and B3 comes next. Expected finish about 05:00-08:30Z.
-  - Provisional B1 figures, not committed:
-    - S complete cases go from 605 to 608 (the 3 sphinx stub cases); F stays at 608/608.
-    - Time share: the mean goes from 34.50% to 35.92% and the median from 15.08% to 18.01%.
-    - sqlalchemy's mean goes from 27.95% to 37.80%.
+- **Call-failed-always replay (exploratory), done:** CALLFAIL_ALWAYS_REPLAY.md 79d45ccc3 (json c6a1b2214). The
+  definition is in stats/PLAN.md section 14 (7904e1053), committed first. The variant is on the side branch
+  explore/callfail-always.
+  - **Check:** with the variant off, the replay equals Track E's stored selections on all B1 S/F and B1b items, and on
+    B3 360 of 361. sphinx-11503 OpenHands selects 35 tests against 134; not explained.
+  - **Complete cases:** only B1 S goes from 605 to 608 (the 3 sphinx stub cases), under both rules. Nothing else
+    changes.
+  - **Time share means:** B1 S 34.50 -> 35.92, B1 F 38.00 -> 39.39, B1b 42.40 -> 43.46, B3 45.31 -> 47.03.
+    sqlalchemy B1 S goes from 27.95 to 37.80.
+  - **Added tests:** in B1b and B3 they are almost all plain-run call-skips or xfails, and the xfails carry the time.
+    B1's cannot be split.
+  - **Left out:** 12 pytest items could not be replayed offline.
 
 ## 4. Results that contradict the draft
 
