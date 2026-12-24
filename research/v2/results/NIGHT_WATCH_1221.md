@@ -3602,3 +3602,19 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Output results/subprocess_toy_20261225.json 2c959f1a2, write-up results/SUBPROCESS_TOY_20261225.md 0f2ca0bf7 (exact commands and outputs). Pushed. /dev/shm temp dirs of items (a)-(e) deleted (own files only).
 - ValueRTS: the record holds none of the subprocess's code (funcs []) but marks both subprocess tests always; a change to compute_sub (reached only in the subprocess) selects both failing tests (complete); they are also selected for every other change (D, F).
 - testmon: its database holds only tests/test_sub.py for the subprocess tests; the change to compute_sub selects nothing: both failing tests missed. In-process changes select exactly the calling test.
+
+## 2026-12-24T21:31Z: ablation: harness fault fixed, runner resumed
+- 21:20Z v262_jobs2: sympy order-in-file ended (50 rows); the 8 projects' rows committed one each (ffa1c6bac
+  1343190c1 c2e510ba6 01219d9d4 e68641bb2 5d91d6ed5 a847fd168 67e00acfd), pushed.
+- Ablation: every abl262.py b1 run exited 1 after its first item (pvlib, pygments, loguru, datasette: 1 record each,
+  committed 8057ba2a6 380909c94 dc7d72018 a32e98caf): v26_rerun._summary, the progress line after each item, names
+  Track E's selections and raised KeyError 'check' after the item's record was written. Harness fault (research/):
+  abl262.py e734965ad gives the ablation its own progress line (load-tested on a copy). The records written are good
+  (written before the crash) and are kept; the resumed runs skip them.
+- v262_jobs2's loop (pid 2234796, this session's) stopped between items with SIGKILL; its sqlglot process (old code)
+  ends after its item. lanes/v262_jobs3.sh 87c327d58 (tmux v262jobs3, 21:30Z): waits for that process, then the
+  ablation on all 12 projects (resume), B1b, B3, write, the resume marker wait, the rest of the replay committed per
+  project. Restart once per the night rule; if it fails the same way, it is left and recorded.
+- Stored-data items (helper) done and sent: CAUSES_ALL_TOOLS 2a65e63fd, AFFECTED_VS_FAILING 019d5f7c2, ORDERING
+  8a8ee34eb, ALWAYS_RUN_1225 a3dfd889d, BREAKEVEN_1225 4112140e1, SUBPROCESS_TOY_20261225 0f2ca0bf7. Possible draft
+  conflict: ORDERING B3 testmon comparison 39/11 (Holm 2.7e-4) -> 27/11 (Holm 0.042); recorded, nothing acted on.
