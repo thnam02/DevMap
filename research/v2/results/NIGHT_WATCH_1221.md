@@ -2768,3 +2768,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   8 GiB pull line, under the 12.5 GiB line for the timed runs (part 1 still waits). Corrected in the morning report.
 - MORNING_REPORT_1224.md written (tier 1 per project, rerun record, paper checks, draft contradictions, items waiting
   for the user, machine hours: B1c job-hours 132.92 at 18:54Z -> 197.65 at 01:08Z).
+
+## 2026-12-24T01:32Z: tier 2: imp_heldout_urllib3_no-dep-files exit 1, kept aside
+- Same deterministic cause as its default twin (22:01Z): impacted.py commit_state's git add of an excluded path that
+  urllib3's .gitignore ignores ("Use -f if you really want to add them"). Not retried (not transient), marked failed,
+  kept aside; waits for the user's decision on the harness fix (morning report item 2).
