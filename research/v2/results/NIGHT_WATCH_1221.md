@@ -3143,3 +3143,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   recorded on one CPU; cause not established (no skip in the test files; the tree is removed). funcs differ on 3
   (2 functional used_before_assignment cases, test_pylint_run_dont_crash_with_cgroupv2[max 100000]). Classed "other":
   11-against-11 control started (lane D, CPU 22, round cmp40b; waits for a tier-3 unit on that CPU).
+
+## 2026-12-24T06:44Z: check 06:44Z: no failure
+- Cloud: 19 cj units running, none failed; tmux sessions as before. cmp40 lane A 10 ok (pylint r1 running), B 6 ok
+  (pylint r0), D control pylint r4 cmp40b started 06:42Z; no FAULT. sympy 47/52 (progress file 06:05Z). Load 34/36/41,
+  memory 69 GiB available, disk 92 GiB free.
+- PC: b1c_pull 06:25Z committed, unpushed 0; C: 11.66 GiB (unchanged; nothing writing). Monitors re-armed.
+- Waiting for the user: testmon figures (stop item: contradict the paper draft); duplicate B1c step-4 rows.
