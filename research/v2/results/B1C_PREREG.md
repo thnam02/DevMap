@@ -512,3 +512,22 @@ set-up failed, 1,461 of them in test_suite.py; 741 kind B outside the attached-s
 flagged; the rerun continues. Recorded per project for the paper: rerun rows, rows clean after the rerun, rows kept with
 a second flag, and the tests without a record on those rows; for sqlalchemy also the reruns with the whole-file failure
 of test_suite.py, beside the PC's 10 of 52.
+
+**testmon's recordings and the dask ordering test (user's decision, 24 December 2026, ~02:55Z; no B1c comparison seen,
+no B1c row scored).**
+1. testmon's own check. The overload check counted distinct test names in testmon's database, which a cut-short
+   recording passes: testmon 2.2.0 lists every collected test at the start and writes the records in batches of 250, so
+   a run that crashes at a batch close (a test removed the working directory) keeps a partial database
+   (results/PAPER_CHECKS_1224_RUNS.md). From now testmon's check counts the tests with a database entry (a recorded
+   execution with a duration) against the plain run's tests, and flags a recording short by more than 1%.
+2. testmon's recordings that are reruns or re-recordings from 24 December run with the harness plugin plug/cwdguard.py
+   (PROVISO_TESTMON_CWDGUARD=1; TOOL_ADJUSTMENTS.md), which puts the process back in the tree when a test has removed or
+   changed the working directory. It is used for testmon's runs only. Before any rerun, controls: with the plugin, one
+   datasette and one sphinx pair record every test of the plain run (skips included); on one pair whose recording is
+   complete (pvlib), the plugin changes neither the database's test set nor the selection.
+3. B1c, tier 1, before scoring: testmon rerun with the plugin on datasette's 53 short rows and loguru's 10. sqlalchemy's
+   46 and sympy's 17 are checked for whether they are short only by skipped tests; if not, they are rerun too.
+4. Scoring waits for item 3 as well as the 40-pair comparison of 11 against 31 workers.
+5. dask/tests/test_order.py::test_string_ordering_dependents is flaky under the recorder: a kind-C flag from this test
+   alone is recorded and does not trigger a rerun. Rows already rerun stand (dask r1, r9, r13, r17, r23, r30, r49, r60;
+   r23 and r60 kept with a second flag).
