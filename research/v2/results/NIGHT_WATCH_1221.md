@@ -2934,3 +2934,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   cases are redone. My driver stopped (pid), fix 6a5212175 (makes the folder), test with 1 worker: a8e13cc489b4 complete
   (2,935 recorded vs plain 2,849, short 0%; selection S 2,597 -> 2, F 2,597 -> 35; as-is check equal). Driver back to 4
   workers 04:04Z (an interrupted c435 try wrote nothing; no duplicate units).
+
+## 2026-12-24T04:14Z: check
+- Cloud 04:14Z: dask 56/58, sympy 40/52 (04:06Z); sqlalchemy rerun 51 ENDs, no fault (r58 running); B1c datasette
+  testmon reruns 30 exit 0 (D1 15, D2 15) + r0, no fault; cmp40 waiting (a) left 14). Load 26/23/24 (fillband), memory
+  84 GiB available, disk 108 GiB free. Job-hours 220.09.
+- PC: datasette B1 re-recording 13 cases done, all complete (short 0%), as-is checks equal; the 4 ERROR lines are the
+  03:59Z ones. C: 12.06 GiB; pull 04:06Z, unpushed 0. Diagnosis helper running (to 06:55Z).
