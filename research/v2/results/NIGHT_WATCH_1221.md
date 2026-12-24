@@ -3177,3 +3177,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   826 tests fewer, 1,629 selected only at 31 (test_suite.py always-selected: whole-file failure in the recording), 25
   only at 11 (test_immediate_load.py: tests absent from the 31-worker map). Class: failed in recording.
 - Controls queued 07:43Z, lane D CPU 22, round cmp40b: pylint 1, 8, sqlalchemy 12, 20.
+
+## 2026-12-24T07:43Z: verdicts under rule item 4 (B1C_PREREG 3fdd47698): 31-worker rows stand for six projects
+- No selection difference at 11 vs 31 on any comparison pair, so the rule's condition holds (0 <= 11v11):
+  pvlib (0,1,3,4), seaborn (0,1,2,4), sphinx (0,1,4,12), loguru (0,1,2,4; map: time-based), pygments (0,1,2,8; map:
+  random-input), plus datasette by its controls. pylint and sqlalchemy wait for their controls; the other projects'
+  pairs are still running.
