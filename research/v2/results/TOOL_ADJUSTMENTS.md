@@ -127,3 +127,12 @@ B1c's plain runs of datasette on the cloud (ranks 0 and 1) ran with TMPDIR on th
 now applies to datasette's plain runs and every tool alike, so no tool gains from it. The rows are superseded and run
 again. sqlglot's `MALLOC_ARENA_MAX=96` now reaches its test runs in B1c too, and unpinned cloud runs may use 12 CPUs, as
 on the PC. Full comparison: `b1c/SETTINGS_AUDIT.md`.
+
+**testmon's short recordings (user's decision, 24 December 2026, ~03:55Z; no B1c comparison seen).** The working-directory
+plugin (row above, `plug/cwdguard.py`) fixes datasette's cut-off only. sphinx (B1b sphinx-10021) still crashes inside
+testmon (IndexError in `testmon_core.py` `get_file`, line 93) without a working-directory change; B1c loguru rank 43
+stays short with the plugin (1,250 of 1,360 tests). The causes of these cut-offs, and of B1 dask's 2 pairs and B1b
+pylint-4339, are diagnosed within 3 hours of work. An adjustment of the same kind as pygments' (above) is listed here
+only once the controls pass with it. Without one, the recordings stay as recorded, flagged "testmon recording short"
+with the count of tests recorded per row, and H1 and H2 are reported on all pairs and, as a sensitivity analysis,
+without the pairs short by more than 1% (B1C_PREREG.md).
