@@ -62,12 +62,12 @@ Common set: **537** of the 608 classified changes with the scenario (99 of 116 b
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 328 | 81 | 3 | 0 | 11 | 19 | 7 | 69 | 20.4 | 100.0 | 46.5 | 53.6 | 100.0 | 0.7 |
-| **pooled** | no | 209 | 18 | 0 | 0 | 0 | 1 | 0 | 13 | 9.7 | 27.3 | 6.3 | 16.8 | 100.0 | 0.2 |
+| **pooled** | yes | 328 | 81 | 3 | 0 | 12 | 19 | 7 | 69 | 20.4 | 100.0 | 32.8 | 53.6 | 100.0 | 0.7 |
+| **pooled** | no | 209 | 18 | 0 | 0 | 0 | 1 | 0 | 13 | 9.7 | 27.3 | 5.4 | 16.8 | 100.0 | 0.2 |
 | dask | yes | 19 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 70.3 | 100.0 | 76.1 | 87.7 | 100.0 | 0.6 |
 | dask | no | 31 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 11.6 | 11.6 | 3.7 | 50.2 | 100.0 | 0.3 |
-| datasette | yes | 34 | 5 | 0 | 0 | 0 | 0 | 0 | 3 | 92.0 | 100.0 | 98.0 | 89.4 | 100.0 | 1.4 |
-| datasette | no | 18 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 27.3 | 27.3 | 90.1 | 63.5 | 100.0 | 1.1 |
+| datasette | yes | 34 | 5 | 0 | 0 | 1 | 0 | 0 | 3 | 92.0 | 100.0 | 86.6 | 89.4 | 100.0 | 1.4 |
+| datasette | no | 18 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 27.3 | 27.3 | 18.9 | 63.5 | 100.0 | 1.1 |
 | loguru | yes | 18 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 55.7 | 100.0 | 87.0 | 77.8 | 97.8 | 0.1 |
 | loguru | no | 32 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 12.2 | 100.0 | 23.2 | 0.1 | 94.5 | 0.0 |
 | pvlib | yes | 36 | 11 | 0 | 0 | 2 | 3 | 0 | 9 | 0.7 | 100.0 | 6.0 | 0.8 | 100.0 | 1.8 |
@@ -93,12 +93,12 @@ Common set: **537** of the 608 classified changes with the scenario (11 of 18 br
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 328 | 7 | 0 | 0 | 2 | 1 | 1 | 5 | 26.7 | 100.0 | 50.5 | 54.0 | 100.0 | 1.9 |
-| **pooled** | no | 209 | 4 | 0 | 0 | 0 | 2 | 2 | 3 | 14.4 | 30.5 | 13.2 | 25.0 | 100.0 | 1.7 |
+| **pooled** | yes | 328 | 7 | 0 | 0 | 2 | 1 | 1 | 5 | 26.7 | 100.0 | 38.7 | 54.0 | 100.0 | 1.9 |
+| **pooled** | no | 209 | 4 | 0 | 0 | 0 | 2 | 2 | 3 | 14.4 | 30.5 | 7.4 | 25.0 | 100.0 | 1.7 |
 | dask | yes | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 70.8 | 100.0 | 77.7 | 87.7 | 100.0 | 1.1 |
 | dask | no | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13.9 | 14.4 | 5.1 | 50.2 | 100.0 | 1.1 |
-| datasette | yes | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 92.1 | 100.0 | 98.6 | 90.5 | 100.0 | 2.8 |
-| datasette | no | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28.3 | 28.6 | 90.1 | 63.8 | 100.0 | 3.5 |
+| datasette | yes | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 92.1 | 100.0 | 89.5 | 90.5 | 100.0 | 2.8 |
+| datasette | no | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28.3 | 28.6 | 19.3 | 63.8 | 100.0 | 3.5 |
 | loguru | yes | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 55.7 | 100.0 | 87.1 | 77.8 | 97.8 | 0.5 |
 | loguru | no | 32 | 2 | 0 | 0 | 0 | 2 | 2 | 2 | 16.0 | 100.0 | 83.4 | 13.2 | 95.4 | 0.3 |
 | pvlib | yes | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.4 | 100.0 | 13.9 | 2.1 | 100.0 | 1.9 |
@@ -124,14 +124,14 @@ Common set: **118** of the 184 classified changes with the scenario (110 of 175 
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 50 | 48 | 0 | 0 | 0 | 3 | 0 | 34 | 55.7 | 100.0 | 87.9 | 72.3 | 100.0 | 2.6 |
-| **pooled** | no | 68 | 62 | 0 | 0 | 0 | 4 | 0 | 42 | 13.8 | 16.3 | 20.2 | 41.0 | 100.0 | 2.4 |
+| **pooled** | yes | 50 | 48 | 0 | 0 | 0 | 3 | 0 | 34 | 55.7 | 100.0 | 79.6 | 72.3 | 100.0 | 2.6 |
+| **pooled** | no | 68 | 62 | 0 | 0 | 0 | 4 | 0 | 42 | 13.8 | 16.3 | 10.5 | 41.0 | 100.0 | 2.4 |
 | pylint | yes | 7 | 6 | 0 | 0 | 0 | 0 | 0 | 3 | 100.0 | 100.0 | 79.5 | 93.5 | 100.0 | 0.1 |
 | pylint | no | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 3 | 32.5 | 34.1 | 21.6 | 61.1 | 100.0 | 0.4 |
 | seaborn | yes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – | – | – | – |
 | seaborn | no | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 8 | 6.2 | 6.2 | 6.2 | 8.1 | 99.4 | 0.1 |
-| sphinx | yes | 30 | 30 | 0 | 0 | 0 | 3 | 0 | 21 | 39.4 | 100.0 | 74.7 | 69.1 | 100.0 | 4.9 |
-| sphinx | no | 34 | 29 | 0 | 0 | 0 | 4 | 0 | 16 | 25.4 | 26.6 | 30.5 | 54.1 | 100.0 | 6.0 |
+| sphinx | yes | 30 | 30 | 0 | 0 | 0 | 3 | 0 | 21 | 39.4 | 100.0 | 63.1 | 69.1 | 100.0 | 4.9 |
+| sphinx | no | 34 | 29 | 0 | 0 | 0 | 4 | 0 | 16 | 25.4 | 26.6 | 15.2 | 54.1 | 100.0 | 6.0 |
 | xarray | yes | 13 | 12 | 0 | 0 | 0 | 0 | 0 | 10 | 94.0 | 100.0 | 94.7 | 70.4 | 100.0 | 0.5 |
 | xarray | no | 21 | 20 | 0 | 0 | 0 | 0 | 0 | 15 | 3.9 | 10.4 | 3.9 | 24.5 | 100.0 | 1.3 |
 
@@ -143,7 +143,7 @@ Every missed failing test (visible rule) on every change the tool ran, by the or
 
 | Benchmark | Scenario | Tool | Missed tests | import-time change | function-body change | removed or renamed name | undecided | not explained by the compared source files |
 |---|---|---|---|---|---|---|---|---|
-| B1 | S | testmon | 12 (12) | 9 (9) | 1 (1) | 2 (2) | 0 | 0 |
+| B1 | S | testmon | 13 (13) | 10 (10) | 1 (1) | 2 (2) | 0 | 0 |
 | B1 | S | NameRTS | 50 (21) | 27 (11) | 2 (2) | 17 (5) | 4 (3) | 0 |
 | B1 | S | EkstaP | 8 (7) | 5 (5) | 0 | 0 | 3 (2) | 0 |
 | B1 | F | testmon | 5 (5) | 3 (3) | 2 (2) | 0 | 0 | 0 |
@@ -153,7 +153,7 @@ Every missed failing test (visible rule) on every change the tool ran, by the or
 | B1b | R | NameRTS | 17 (11) | 2 (2) | 10 (4) | 3 (3) | 2 (2) | 0 |
 | B1b | R | EkstaP | 6 (4) | 0 | 2 (2) | 0 | 4 (2) | 0 |
 
-How each was decided: function-body change, class function body only: 22; import-time change, class import-time only: 23; import-time change, message: the test file fails to import or collect: 8; import-time change, record: the test ran no changed function at P: 20; not explained by the compared source files, no package source file: 60; removed or renamed name, class import-time only: 3; removed or renamed name, message names removed 'MarkerStyle': 1; removed or renamed name, message names removed 'WeightedEstimateAggregator': 1; removed or renamed name, message names removed 'first_solar_spectral_correction': 2; removed or renamed name, message names removed 'sapm_spectral_loss': 2; removed or renamed name, message names removed 'secondary_covers_parent_primary_key': 13; undecided, ran a changed function; no message kept: 4; undecided, ran a changed function; the message does not decide: 9.
+How each was decided: function-body change, class function body only: 22; import-time change, class import-time only: 23; import-time change, message: the test file fails to import or collect: 8; import-time change, record: the test ran no changed function at P: 21; not explained by the compared source files, no package source file: 60; removed or renamed name, class import-time only: 3; removed or renamed name, message names removed 'MarkerStyle': 1; removed or renamed name, message names removed 'WeightedEstimateAggregator': 1; removed or renamed name, message names removed 'first_solar_spectral_correction': 2; removed or renamed name, message names removed 'sapm_spectral_loss': 2; removed or renamed name, message names removed 'secondary_covers_parent_primary_key': 13; undecided, ran a changed function; no message kept: 4; undecided, ran a changed function; the message does not decide: 9.
 
 Undecided (marked):
 
@@ -179,12 +179,12 @@ A change is counted once in every kind it has. Per kind: changes, breaking chang
 
 | Kind | Changes | Breaking | ValueRTS | traditional rule | testmon | NameRTS | EkstaP | TDAD |
 |---|---|---|---|---|---|---|---|---|
-| module-level table or constant | 69 | 19 | 2 | 0 | 4 | 7 | 1 | 17 |
-| class attribute | 88 | 23 | 1 | 0 | 5 | 9 | 6 | 22 |
-| decorator or default | 67 | 30 | 1 | 0 | 2 | 3 | 0 | 25 |
-| signature | 87 | 37 | 2 | 0 | 3 | 4 | 0 | 31 |
-| import | 145 | 43 | 3 | 0 | 5 | 9 | 1 | 36 |
-| removed or added name | 188 | 66 | 3 | 0 | 8 | 12 | 0 | 56 |
+| module-level table or constant | 69 | 19 | 2 | 0 | 5 | 7 | 1 | 17 |
+| class attribute | 88 | 23 | 1 | 0 | 6 | 9 | 6 | 22 |
+| decorator or default | 67 | 30 | 1 | 0 | 3 | 3 | 0 | 25 |
+| signature | 87 | 37 | 2 | 0 | 4 | 4 | 0 | 31 |
+| import | 145 | 43 | 3 | 0 | 6 | 9 | 1 | 36 |
+| removed or added name | 188 | 66 | 3 | 0 | 9 | 12 | 0 | 56 |
 | other | 7 | 2 | 0 | 0 | 1 | 0 | 0 | 2 |
 
 328 changes in the group; 151 have a single kind (module-level table or constant 21, class attribute 48, decorator or default 6, signature 8, import 20, removed or added name 46, other 2), the others several.
@@ -254,14 +254,14 @@ Common set: **182** of 308 classified cases.
 
 | Project | Touches import-time code | Changes | Breaking | ValueRTS: changes with a miss | traditional rule: changes with a miss | testmon: changes with a miss | NameRTS: changes with a miss | EkstaP: changes with a miss | TDAD: changes with a miss | ValueRTS: median % time | traditional rule: median % time | testmon: median % time | NameRTS: median % time | EkstaP: median % time | TDAD: median % time |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **pooled** | yes | 88 | 88 | 7 | 3 | 4 | 18 | 1 | 70 | 87.9 | 100.0 | 84.7 | 86.4 | 100.0 | 3.0 |
-| **pooled** | no | 94 | 94 | 9 | 9 | 9 | 8 | 0 | 78 | 18.2 | 28.9 | 27.7 | 52.9 | 100.0 | 2.9 |
+| **pooled** | yes | 88 | 88 | 7 | 3 | 7 | 18 | 1 | 70 | 87.9 | 100.0 | 84.7 | 86.4 | 100.0 | 3.0 |
+| **pooled** | no | 94 | 94 | 9 | 9 | 9 | 8 | 0 | 78 | 18.2 | 28.9 | 12.4 | 52.9 | 100.0 | 2.9 |
 | pylint | yes | 12 | 12 | 0 | 0 | 2 | 5 | 1 | 9 | 100.0 | 100.0 | 81.3 | 93.4 | 100.0 | 0.1 |
 | pylint | no | 5 | 5 | 0 | 0 | 0 | 1 | 0 | 5 | 76.3 | 76.3 | 4.1 | 4.3 | 100.0 | 0.1 |
 | seaborn | yes | 7 | 7 | 0 | 0 | 1 | 0 | 0 | 7 | 4.3 | 100.0 | 4.3 | 4.4 | 99.2 | 0.0 |
 | seaborn | no | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 4.2 | 4.2 | 4.2 | 4.3 | 99.2 | 0.2 |
-| sphinx | yes | 41 | 41 | 7 | 3 | 0 | 12 | 0 | 33 | 49.8 | 100.0 | 94.9 | 86.5 | 100.0 | 6.5 |
-| sphinx | no | 40 | 40 | 9 | 9 | 9 | 7 | 0 | 30 | 25.7 | 29.1 | 30.7 | 48.9 | 100.0 | 5.1 |
+| sphinx | yes | 41 | 41 | 7 | 3 | 3 | 12 | 0 | 33 | 49.8 | 100.0 | 84.9 | 86.5 | 100.0 | 6.5 |
+| sphinx | no | 40 | 40 | 9 | 9 | 9 | 7 | 0 | 30 | 25.7 | 29.1 | 14.2 | 48.9 | 100.0 | 5.1 |
 | xarray | yes | 28 | 28 | 0 | 0 | 1 | 1 | 0 | 21 | 82.1 | 100.0 | 88.2 | 56.4 | 100.0 | 1.2 |
 | xarray | no | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 36 | 9.6 | 23.6 | 17.8 | 93.9 | 100.0 | 2.3 |
 
@@ -269,12 +269,12 @@ Kinds:
 
 | Kind | Changes | Breaking | ValueRTS | traditional rule | testmon | NameRTS | EkstaP | TDAD |
 |---|---|---|---|---|---|---|---|---|
-| module-level table or constant | 15 | 15 | 0 | 0 | 2 | 5 | 0 | 9 |
+| module-level table or constant | 15 | 15 | 0 | 0 | 5 | 5 | 0 | 9 |
 | class attribute | 14 | 14 | 3 | 0 | 0 | 4 | 0 | 13 |
 | decorator or default | 20 | 20 | 1 | 1 | 1 | 1 | 0 | 19 |
-| signature | 33 | 33 | 2 | 2 | 2 | 7 | 0 | 29 |
-| import | 41 | 41 | 1 | 0 | 2 | 10 | 0 | 30 |
-| removed or added name | 43 | 43 | 4 | 1 | 2 | 10 | 1 | 34 |
+| signature | 33 | 33 | 2 | 2 | 3 | 7 | 0 | 29 |
+| import | 41 | 41 | 1 | 0 | 4 | 10 | 0 | 30 |
+| removed or added name | 43 | 43 | 4 | 1 | 3 | 10 | 1 | 34 |
 | other | 3 | 3 | 1 | 0 | 1 | 1 | 0 | 3 |
 
 88 changes in the group; 39 have a single kind (module-level table or constant 3, class attribute 4, signature 4, import 14, removed or added name 14), the others several.
