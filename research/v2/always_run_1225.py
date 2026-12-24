@@ -11,7 +11,9 @@ the plain run's base_outcomes.json beside the map ({test: [passed, base_s]}); un
 Kinds (PLAN.md 17), each test one kind, first match:
   own       map entry not "unrecorded", its own always flag set. Sub-kind from the test file at the row's parent
             commit (static, "likely"): subprocess (file has subprocess / Popen / sys.executable / os.system),
-            process/fork (multiprocessing / Process( / os.fork / ProcessPool), else "reason not established".
+            process/fork (multiprocessing / Process( / os.fork / ProcessPool); if the test file shows neither, the same
+            read of the conftest.py files above it (added after the first run; recorded in the md), else "reason not
+            established".
   fixture   map entry not "unrecorded", own flag not set, one of its fx keys an always key of __fixtures__.
   -- the column of item 4 is own + fixture --
   nomap-param   in the universe and the selection, no map entry, id has "[...]" and the same file::function has map
@@ -62,12 +64,19 @@ def func_of(n):
 _SRC = {}
 
 
+def _show(proj, commit, f):
+    p = subprocess.run(["git", "-C", os.path.join(W, proj, "src"), "show", f"{commit}:{f}"], capture_output=True,
+                       text=True)
+    return p.stdout if p.returncode == 0 else None
+
+
 def src_kind(proj, commit, f):
+    """the test file first; if it shows no process use, the conftest.py files above it (fixtures it may use)"""
     k = (proj, commit, f)
     if k not in _SRC:
-        p = subprocess.run(["git", "-C", os.path.join(W, proj, "src"), "show", f"{commit}:{f}"], capture_output=True,
-                           text=True)
-        t = p.stdout if p.returncode == 0 else None
+        t = _show(proj, commit, f)
+        parts = f.split("/")[:-1]
+        confs = [c for c in ("/".join(parts[:i] + ["conftest.py"]) for i in range(len(parts), -1, -1))]
         if t is None:
             _SRC[k] = "test file not readable"
         elif SUBP.search(t):
@@ -75,7 +84,15 @@ def src_kind(proj, commit, f):
         elif PROC.search(t):
             _SRC[k] = "process/fork (likely: the test file uses multiprocessing or fork)"
         else:
-            _SRC[k] = "reason not established (no subprocess/process use in the test file)"
+            _SRC[k] = "reason not established (no subprocess/process use in the test file or its conftest.py)"
+            for c in confs:
+                ct = _show(proj, commit, c)
+                if ct and SUBP.search(ct):
+                    _SRC[k] = "subprocess (likely: a conftest.py fixture above the test file starts processes)"
+                    break
+                if ct and PROC.search(ct):
+                    _SRC[k] = "process/fork (likely: a conftest.py above the test file uses multiprocessing or fork)"
+                    break
     return _SRC[k]
 
 
@@ -186,7 +203,11 @@ def write(res, path):
          "own + fixture = item 4's column. Beside the column, also always run because the map does not know them: "
          "**nomap-param** (no entry, a parametrised id whose function has entries with other parameters: ids that "
          "differ between runs), **nomap-gen** (no entry for the function at all: generated at collection or not seen "
-         "at record), **nomap-other**.", ""]
+         "at record), **nomap-other**. The sub-kind is read per commit, so a test whose file changed between commits "
+         "can appear under two sub-kinds (its distinct count in each). **Deviation from PLAN.md 17, recorded:** PLAN.md 17 "
+         "reads the test file only; the conftest.py files above it were added after the first run (in /dev/shm, "
+         "before this file) showed datasette tests in tests/test_cli_serve_server.py whose file shows no process use "
+         "at some commits while their server fixture lives in a conftest.py.", ""]
     for p, x in res.items():
         L += [f"## {p}", "",
               f"{x['scenarios']} scenarios ({x['full_suite_scenarios']} full-suite). Column (own + fixture): mean / "
