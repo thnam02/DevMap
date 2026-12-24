@@ -1,6 +1,6 @@
 # Statistics on the headline comparisons (v2.5.1)
 
-Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows only (no tool or test run, no row changed). Plan: results/stats/PLAN.md (2082bae9; amendments 4b55a782), fixed before any number was computed. Environment: a separate venv for these scripts only, Python 3.12.3, scipy 1.18.1, numpy 2.5.5. Bootstrap: 10,000 resamples, seed 20261217, percentile intervals, clusters as in the plan. ¹ fewer than 20 clusters: percentile cluster-bootstrap intervals tend to be too narrow with this few clusters.
+Written 2026-12-24T08:40:10Z by `research/v2/stats_ab.py a` from the stored rows only (no tool or test run, no row changed). Plan: results/stats/PLAN.md (2082bae9; amendments 4b55a782), fixed before any number was computed. Environment: a separate venv for these scripts only, Python 3.12.3, scipy 1.18.1, numpy 2.5.5. Bootstrap: 10,000 resamples, seed 20261217, percentile intervals, clusters as in the plan. ¹ fewer than 20 clusters: percentile cluster-bootstrap intervals tend to be too narrow with this few clusters.
 
 **Rows.** The same sets the benchmark reports use: B1 as results/b1/VALUERTS_V25.md and END_TO_END.md (the v2.5.1 redo rows for pvlib, pygments, loguru, datasette, sqlglot, pylint, seaborn, sympy; the rows run in full on v2.5.1 for sphinx, xarray, dask, sqlalchemy); B1b as VALUERTS_V25.md and results/b1b/report.md (the instances the inclusion rule keeps: 184; redo rows 270, rows run in full on v2.5.1 25); B3 as results/b3/report.md's counted cases (reproduced, inclusion rule: 322); held-out as results/heldout/b1/report.md (every pair). **Differences**: END_TO_END.md's B1b figures do not apply the inclusion rule (here they do, as the B1b report does); the three B1b rows that ran through the disk freeze of 2026-12-16 (sympy 20428, 23117, 24152) were run again on 2026-12-18 and the reruns are counted like every row; the freeze rows are kept in results/b1b/superseded.jsonl (user, 2026-12-17/18); a tool entry that did not run (`did_not_run`) or has an error is left out of that tool's pairs.
 
@@ -16,17 +16,17 @@ Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows
 
 | Comparison | n | both / VR only / other only / neither | ValueRTS complete (Wilson 95%) | other complete (Wilson 95%) | difference (95% bootstrap) | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
-| A1 B1 ValueRTS vs testmon | 116 | 104 / 9 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 104 (89.7%; 82.8–94.0%) | +7.8 pp [+2.1, +15.3] pp ¹ | 0.0039 | 0.1133 |
+| A1 B1 ValueRTS vs testmon | 116 | 103 / 10 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 103 (88.8%; 81.8–93.3%) | +8.6 pp [+3.2, +16.4] pp ¹ | 0.0020 | 0.0508 |
 | A1 B1 ValueRTS vs NameRTS | 116 | 95 / 18 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 95 (81.9%; 73.9–87.8%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0003 |
 | A1 B1 ValueRTS vs EkstaP | 116 | 106 / 7 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 109 (94.0%; 88.1–97.0%) | +3.5 pp [-6.4, +20.0] pp ¹ | 0.3438 | 1.0000 |
 | A1 B1 ValueRTS vs traditional rule | 116 | 113 / 0 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 116 (100.0%; 96.8–100.0%) | -2.6 pp [-7.6, +0.0] pp ¹ | 0.2500 | 1.0000 |
 | A1 B1b ValueRTS vs testmon | 183 | 180 / 3 / 0 / 0 | 183 (100.0%; 97.9–100.0%) | 180 (98.4%; 95.3–99.4%) | +1.6 pp [+0.0, +3.8] pp | 0.2500 | 1.0000 |
-| A1 B1b ValueRTS vs NameRTS | 143 | 132 / 11 / 0 / 0 | 143 (100.0%; 97.4–100.0%) | 132 (92.3%; 86.8–95.7%) | +7.7 pp [+3.5, +12.6] pp | 0.0010 | 0.0303 |
+| A1 B1b ValueRTS vs NameRTS | 143 | 132 / 11 / 0 / 0 | 143 (100.0%; 97.4–100.0%) | 132 (92.3%; 86.8–95.7%) | +7.7 pp [+3.5, +12.6] pp | 0.0010 | 0.0264 |
 | A1 B1b ValueRTS vs EkstaP | 184 | 180 / 4 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 180 (97.8%; 94.5–99.2%) | +2.2 pp [+0.5, +4.3] pp | 0.1250 | 1.0000 |
 | A1 B1b ValueRTS vs traditional rule | 184 | 184 / 0 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 184 (100.0%; 98.0–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
-| A1 B3 ValueRTS vs testmon | 322 | 255 / 43 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 264 (82.0%; 77.4–85.8%) | +10.6 pp [+5.6, +15.9] pp | <0.0001 | <0.0001 |
-| A1 B3 ValueRTS vs NameRTS | 314 | 238 / 52 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 253 (80.6%; 75.8–84.6%) | +11.8 pp [+6.3, +17.3] pp | <0.0001 | 0.0003 |
-| A1 B3 ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0186 |
+| A1 B3 ValueRTS vs testmon | 322 | 251 / 47 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 260 (80.7%; 76.1–84.7%) | +11.8 pp [+7.0, +16.9] pp | <0.0001 | <0.0001 |
+| A1 B3 ValueRTS vs NameRTS | 314 | 238 / 52 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 253 (80.6%; 75.8–84.6%) | +11.8 pp [+6.3, +17.3] pp | <0.0001 | 0.0002 |
+| A1 B3 ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0164 |
 | A1 B3 ValueRTS vs traditional rule | 322 | 291 / 7 / 11 / 13 | 298 (92.5%; 89.1–94.9%) | 302 (93.8%; 90.6–95.9%) | -1.2 pp [-4.4, +1.8] pp | 0.4807 | 1.0000 |
 
 ### A1, B3 per project (visible rule; main family)
@@ -42,19 +42,19 @@ Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows
 | A1 B3 pydata__xarray ValueRTS vs EkstaP | 74 | 74 / 0 / 0 / 0 | 74 (100.0%; 95.1–100.0%) | 74 (100.0%; 95.1–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 pydata__xarray ValueRTS vs traditional rule | 74 | 74 / 0 / 0 / 0 | 74 (100.0%; 95.1–100.0%) | 74 (100.0%; 95.1–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
 | A1 B3 pylint-dev__pylint ValueRTS vs testmon | 18 | 16 / 2 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 16 (88.9%; 67.2–96.9%) | +11.1 pp [+0.0, +36.4] pp ¹ | 0.5000 | 1.0000 |
-| A1 B3 pylint-dev__pylint ValueRTS vs NameRTS | 18 | 11 / 7 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 11 (61.1%; 38.6–79.7%) | +38.9 pp [+11.1, +70.0] pp ¹ | 0.0156 | 0.3906 |
+| A1 B3 pylint-dev__pylint ValueRTS vs NameRTS | 18 | 11 / 7 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 11 (61.1%; 38.6–79.7%) | +38.9 pp [+11.1, +70.0] pp ¹ | 0.0156 | 0.3438 |
 | A1 B3 pylint-dev__pylint ValueRTS vs EkstaP | 18 | 17 / 1 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 17 (94.4%; 74.2–99.0%) | +5.6 pp [+0.0, +13.6] pp ¹ | 1.0000 | 1.0000 |
 | A1 B3 pylint-dev__pylint ValueRTS vs traditional rule | 18 | 18 / 0 / 0 / 0 | 18 (100.0%; 82.4–100.0%) | 18 (100.0%; 82.4–100.0%) | +0.0 pp [+0.0, +0.0] pp ¹ | – | – |
 | A1 B3 pytest-dev__pytest ValueRTS vs testmon | 8 | 6 / 2 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 6 (75.0%; 40.9–92.8%) | +25.0 pp [+0.0, +50.0] pp ¹ | 0.5000 | 1.0000 |
 | A1 B3 pytest-dev__pytest ValueRTS vs NameRTS | 0 | – | – | – | – | – | – |
 | A1 B3 pytest-dev__pytest ValueRTS vs EkstaP | 8 | 6 / 2 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 6 (75.0%; 40.9–92.8%) | +25.0 pp [+0.0, +50.0] pp ¹ | 0.5000 | 1.0000 |
 | A1 B3 pytest-dev__pytest ValueRTS vs traditional rule | 8 | 8 / 0 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 8 (100.0%; 67.6–100.0%) | +0.0 pp [+0.0, +0.0] pp ¹ | – | – |
-| A1 B3 sphinx-doc__sphinx ValueRTS vs testmon | 84 | 67 / 1 / 7 / 9 | 68 (81.0%; 71.3–87.9%) | 74 (88.1%; 79.5–93.4%) | -7.1 pp [-14.0, -1.1] pp | 0.0703 | 1.0000 |
+| A1 B3 sphinx-doc__sphinx ValueRTS vs testmon | 84 | 63 / 5 / 7 / 9 | 68 (81.0%; 71.3–87.9%) | 70 (83.3%; 74.0–89.8%) | -2.4 pp [-9.9, +4.7] pp | 0.7744 | 1.0000 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs NameRTS | 84 | 52 / 16 / 10 / 6 | 68 (81.0%; 71.3–87.9%) | 62 (73.8%; 63.5–82.0%) | +7.1 pp [-4.8, +20.0] pp | 0.3269 | 1.0000 |
-| A1 B3 sphinx-doc__sphinx ValueRTS vs EkstaP | 84 | 68 / 0 / 16 / 0 | 68 (81.0%; 71.3–87.9%) | 84 (100.0%; 95.6–100.0%) | -19.1 pp [-28.4, -9.5] pp | <0.0001 | 0.0011 |
+| A1 B3 sphinx-doc__sphinx ValueRTS vs EkstaP | 84 | 68 / 0 / 16 / 0 | 68 (81.0%; 71.3–87.9%) | 84 (100.0%; 95.6–100.0%) | -19.1 pp [-28.4, -9.5] pp | <0.0001 | 0.0010 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs traditional rule | 84 | 68 / 0 / 4 / 12 | 68 (81.0%; 71.3–87.9%) | 72 (85.7%; 76.7–91.6%) | -4.8 pp [-10.6, +0.0] pp | 0.1250 | 1.0000 |
 | A1 B3 sympy__sympy ValueRTS vs testmon | 123 | 80 / 35 / 2 / 6 | 115 (93.5%; 87.7–96.7%) | 82 (66.7%; 57.9–74.4%) | +26.8 pp [+17.8, +35.9] pp | <0.0001 | <0.0001 |
-| A1 B3 sympy__sympy ValueRTS vs NameRTS | 123 | 92 / 23 / 5 / 3 | 115 (93.5%; 87.7–96.7%) | 97 (78.9%; 70.8–85.2%) | +14.6 pp [+5.9, +23.6] pp | 0.0009 | 0.0297 |
+| A1 B3 sympy__sympy ValueRTS vs NameRTS | 123 | 92 / 23 / 5 / 3 | 115 (93.5%; 87.7–96.7%) | 97 (78.9%; 70.8–85.2%) | +14.6 pp [+5.9, +23.6] pp | 0.0009 | 0.0261 |
 | A1 B3 sympy__sympy ValueRTS vs EkstaP | 123 | 113 / 2 / 8 / 0 | 115 (93.5%; 87.7–96.7%) | 121 (98.4%; 94.3–99.6%) | -4.9 pp [-10.9, +0.8] pp | 0.1094 | 1.0000 |
 | A1 B3 sympy__sympy ValueRTS vs traditional rule | 123 | 108 / 7 / 7 / 1 | 115 (93.5%; 87.7–96.7%) | 115 (93.5%; 87.7–96.7%) | +0.0 pp [-7.2, +7.0] pp | 1.0000 | 1.0000 |
 
@@ -62,7 +62,7 @@ Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows
 
 | Comparison | n | both / VR only / other only / neither | ValueRTS complete (Wilson 95%) | other complete (Wilson 95%) | difference (95% bootstrap) | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
-| A1 B1 ValueRTS vs testmon | 116 | 93 / 20 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 93 (80.2%; 72.0–86.4%) | +17.2 pp [+8.6, +25.8] pp ¹ | <0.0001 | <0.0001 |
+| A1 B1 ValueRTS vs testmon | 116 | 92 / 21 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 92 (79.3%; 71.1–85.7%) | +18.1 pp [+9.5, +26.9] pp ¹ | <0.0001 | <0.0001 |
 | A1 B1 ValueRTS vs NameRTS | 116 | 95 / 18 / 0 / 3 | 113 (97.4%; 92.7–99.1%) | 95 (81.9%; 73.9–87.8%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0002 |
 | A1 B1 ValueRTS vs EkstaP | 116 | 106 / 7 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 109 (94.0%; 88.1–97.0%) | +3.5 pp [-6.4, +20.0] pp ¹ | 0.3438 | 1.0000 |
 | A1 B1 ValueRTS vs traditional rule | 116 | 113 / 0 / 3 / 0 | 113 (97.4%; 92.7–99.1%) | 116 (100.0%; 96.8–100.0%) | -2.6 pp [-7.6, +0.0] pp ¹ | 0.2500 | 1.0000 |
@@ -70,7 +70,7 @@ Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows
 | A1 B1b ValueRTS vs NameRTS | 143 | 132 / 11 / 0 / 0 | 143 (100.0%; 97.4–100.0%) | 132 (92.3%; 86.8–95.7%) | +7.7 pp [+3.5, +12.6] pp | 0.0010 | 0.0195 |
 | A1 B1b ValueRTS vs EkstaP | 184 | 180 / 4 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 180 (97.8%; 94.5–99.2%) | +2.2 pp [+0.5, +4.3] pp | 0.1250 | 1.0000 |
 | A1 B1b ValueRTS vs traditional rule | 184 | 184 / 0 / 0 / 0 | 184 (100.0%; 98.0–100.0%) | 184 (100.0%; 98.0–100.0%) | +0.0 pp [+0.0, +0.0] pp | – | – |
-| A1 B3 ValueRTS vs testmon | 322 | 248 / 50 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 257 (79.8%; 75.1–83.8%) | +12.7 pp [+7.5, +18.4] pp | <0.0001 | <0.0001 |
+| A1 B3 ValueRTS vs testmon | 322 | 245 / 53 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 254 (78.9%; 74.1–83.0%) | +13.7 pp [+8.6, +19.1] pp | <0.0001 | <0.0001 |
 | A1 B3 ValueRTS vs NameRTS | 314 | 238 / 52 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 253 (80.6%; 75.8–84.6%) | +11.8 pp [+6.3, +17.3] pp | <0.0001 | 0.0002 |
 | A1 B3 ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0120 |
 | A1 B3 ValueRTS vs traditional rule | 322 | 291 / 7 / 11 / 13 | 298 (92.5%; 89.1–94.9%) | 302 (93.8%; 90.6–95.9%) | -1.2 pp [-4.4, +1.8] pp | 0.4807 | 1.0000 |
@@ -90,7 +90,7 @@ Written 2026-12-18T13:22:11Z by `research/v2/stats_ab.py a` from the stored rows
 | A1 B3 pytest-dev__pytest ValueRTS vs NameRTS (original rule) | 0 | – | – | – | – | – | – |
 | A1 B3 pytest-dev__pytest ValueRTS vs EkstaP | 8 | 6 / 2 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 6 (75.0%; 40.9–92.8%) | +25.0 pp [+0.0, +50.0] pp ¹ | 0.5000 | 1.0000 |
 | A1 B3 pytest-dev__pytest ValueRTS vs traditional rule | 8 | 8 / 0 / 0 / 0 | 8 (100.0%; 67.6–100.0%) | 8 (100.0%; 67.6–100.0%) | +0.0 pp [+0.0, +0.0] pp ¹ | – | – |
-| A1 B3 sphinx-doc__sphinx ValueRTS vs testmon | 84 | 66 / 2 / 7 / 9 | 68 (81.0%; 71.3–87.9%) | 73 (86.9%; 78.0–92.5%) | -5.9 pp [-13.2, +1.3] pp | 0.1797 | 1.0000 |
+| A1 B3 sphinx-doc__sphinx ValueRTS vs testmon | 84 | 63 / 5 / 7 / 9 | 68 (81.0%; 71.3–87.9%) | 70 (83.3%; 74.0–89.8%) | -2.4 pp [-9.9, +4.7] pp | 0.7744 | 1.0000 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs NameRTS | 84 | 52 / 16 / 10 / 6 | 68 (81.0%; 71.3–87.9%) | 62 (73.8%; 63.5–82.0%) | +7.1 pp [-4.8, +20.0] pp | 0.3269 | 1.0000 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs EkstaP | 84 | 68 / 0 / 16 / 0 | 68 (81.0%; 71.3–87.9%) | 84 (100.0%; 95.6–100.0%) | -19.1 pp [-28.4, -9.5] pp | <0.0001 | 0.0007 |
 | A1 B3 sphinx-doc__sphinx ValueRTS vs traditional rule | 84 | 68 / 0 / 4 / 12 | 68 (81.0%; 71.3–87.9%) | 72 (85.7%; 76.7–91.6%) | -4.8 pp [-10.6, +0.0] pp | 0.1250 | 1.0000 |
@@ -105,36 +105,36 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 
 | Comparison | n | ValueRTS median / mean | other median / mean | median difference (95% bootstrap) | VR lower / equal / higher | Wilcoxon p (method) | rank-biserial | Holm p |
 |---|---|---|---|---|---|---|---|---|
-| A2 B1 share ValueRTS vs testmon | 608 | 14.9% / 34.0% | 20.1% / 39.5% | +0.0 pp [-0.9, +1.0] pp ¹ | 244 / 87 / 277 | 0.1228 (approx) | -0.078 | 1.0000 |
+| A2 B1 share ValueRTS vs testmon | 608 | 14.9% / 34.0% | 17.3% / 35.6% | +0.0 pp [+0.0, +1.8] pp ¹ | 216 / 85 / 307 | 0.0689 (approx) | 0.0918 | 1.0000 |
 | A2 B1 share ValueRTS vs NameRTS | 607 | 14.9% / 34.0% | 38.5% / 45.0% | +0.0 pp [-3.8, +0.8] pp ¹ | 297 / 73 / 237 | <0.0001 (approx) | -0.3314 | <0.0001 |
 | A2 B1 share ValueRTS vs EkstaP | 608 | 14.9% / 34.0% | 100.0% / 84.1% | -65.1 pp [-82.6, -20.3] pp ¹ | 449 / 96 / 63 | <0.0001 (approx) | -0.9165 | <0.0001 |
 | A2 B1 share ValueRTS vs traditional rule | 608 | 14.9% / 34.0% | 100.0% / 74.1% | -18.1 pp [-63.4, -0.5] pp ¹ | 356 / 222 / 30 | <0.0001 (approx) | -0.9832 | <0.0001 |
-| A2 B1 e2e ValueRTS vs testmon | 608 | 35.3% / 47.3% | 23.6% / 44.4% | +2.4 pp [-1.8, +12.0] pp ¹ | 261 / 0 / 347 | 0.0003 (approx) | 0.1681 | 0.0115 |
+| A2 B1 e2e ValueRTS vs testmon | 608 | 35.3% / 47.3% | 21.9% / 40.2% | +3.3 pp [-0.6, +12.2] pp ¹ | 226 / 0 / 382 | <0.0001 (approx) | 0.3176 | <0.0001 |
 | A2 B1 e2e ValueRTS vs NameRTS | 607 | 35.5% / 47.4% | 40.2% / 49.1% | -0.5 pp [-3.2, +3.7] pp ¹ | 339 / 2 / 266 | 0.0540 (approx) | -0.0904 | 1.0000 |
 | A2 B1 e2e ValueRTS vs EkstaP | 608 | 35.3% / 47.3% | 100.6% / 86.0% | -55.7 pp [-76.8, -9.1] pp ¹ | 466 / 1 / 141 | <0.0001 (approx) | -0.6523 | <0.0001 |
 | A2 B1 e2e ValueRTS vs traditional rule | 608 | 35.3% / 47.3% | 100.0% / 74.1% | -2.0 pp [-20.2, +0.2] pp ¹ | 312 / 0 / 296 | <0.0001 (approx) | -0.4555 | <0.0001 |
-| A2 B1b share ValueRTS vs testmon | 183 | 27.6% / 43.5% | 37.1% / 46.1% | -0.1 pp [-0.5, +0.0] pp | 94 / 27 / 62 | 0.0069 (approx) | -0.2492 | 0.1872 |
+| A2 B1b share ValueRTS vs testmon | 183 | 27.6% / 43.5% | 24.7% / 39.7% | +1.0 pp [+0.3, +4.4] pp | 46 / 27 / 110 | <0.0001 (approx) | 0.3845 | 0.0010 |
 | A2 B1b share ValueRTS vs NameRTS | 143 | 21.1% / 37.1% | 47.8% / 49.0% | -9.5 pp [-15.2, -2.9] pp | 99 / 1 / 43 | <0.0001 (approx) | -0.5208 | <0.0001 |
 | A2 B1b share ValueRTS vs EkstaP | 184 | 28.2% / 43.8% | 100.0% / 92.9% | -61.4 pp [-73.0, -42.7] pp | 150 / 21 / 13 | <0.0001 (approx) | -0.9119 | <0.0001 |
 | A2 B1b share ValueRTS vs traditional rule | 184 | 28.2% / 43.8% | 95.2% / 61.3% | +0.0 pp [+0.0, +0.0] pp | 62 / 99 / 23 | <0.0001 (approx) | -0.8367 | <0.0001 |
-| A2 B1b e2e ValueRTS vs testmon | 183 | 44.9% / 63.4% | 42.2% / 51.8% | -1.7 pp [-3.5, -0.9] pp | 113 / 0 / 70 | 0.8290 (approx) | -0.0184 | 1.0000 |
-| A2 B1b e2e ValueRTS vs NameRTS | 91 | 27.3% / 51.5% | 58.2% / 53.6% | -6.7 pp [-16.3, -2.4] pp | 62 / 0 / 29 | 0.0059 (approx) | -0.3325 | 0.1645 |
+| A2 B1b e2e ValueRTS vs testmon | 183 | 44.9% / 63.4% | 33.0% / 44.5% | +6.6 pp [+2.0, +7.8] pp | 76 / 0 / 107 | <0.0001 (approx) | 0.4225 | <0.0001 |
+| A2 B1b e2e ValueRTS vs NameRTS | 91 | 27.3% / 51.5% | 58.2% / 53.6% | -6.7 pp [-16.3, -2.4] pp | 62 / 0 / 29 | 0.0059 (approx) | -0.3325 | 0.1410 |
 | A2 B1b e2e ValueRTS vs EkstaP | 98 | 27.7% / 53.4% | 101.8% / 93.4% | -53.1 pp [-74.7, -36.3] pp | 77 / 0 / 21 | <0.0001 (approx) | -0.6751 | <0.0001 |
-| A2 B1b e2e ValueRTS vs traditional rule | 184 | 45.3% / 63.6% | 95.2% / 61.3% | +0.4 pp [+0.4, +0.5] pp | 45 / 0 / 139 | 0.0029 (approx) | 0.2531 | 0.0872 |
-| A2 B3 share ValueRTS vs testmon | 289 | 22.2% / 39.5% | 24.9% / 37.2% | +0.0 pp [+0.0, +0.3] pp | 110 / 42 / 137 | 0.1963 (approx) | 0.0948 | 1.0000 |
+| A2 B1b e2e ValueRTS vs traditional rule | 184 | 45.3% / 63.6% | 95.2% / 61.3% | +0.4 pp [+0.4, +0.5] pp | 45 / 0 / 139 | 0.0029 (approx) | 0.2531 | 0.0727 |
+| A2 B3 share ValueRTS vs testmon | 289 | 22.2% / 39.5% | 12.3% / 33.8% | +1.0 pp [+0.3, +1.7] pp | 58 / 42 / 189 | <0.0001 (approx) | 0.4927 | <0.0001 |
 | A2 B3 share ValueRTS vs NameRTS | 314 | 26.8% / 44.7% | 61.1% / 55.9% | -9.2 pp [-13.5, -1.3] pp | 195 / 24 / 95 | <0.0001 (approx) | -0.4122 | <0.0001 |
 | A2 B3 share ValueRTS vs EkstaP | 322 | 27.5% / 45.2% | 100.0% / 94.7% | -56.6 pp [-75.0, -32.1] pp | 241 / 72 / 9 | <0.0001 (approx) | -0.9546 | <0.0001 |
 | A2 B3 share ValueRTS vs traditional rule | 322 | 27.5% / 45.2% | 100.0% / 68.9% | +0.0 pp [+0.0, +0.0] pp | 123 / 150 / 49 | <0.0001 (approx) | -0.8133 | <0.0001 |
-| A2 B3 e2e ValueRTS vs testmon | 289 | 27.6% / 49.9% | 32.1% / 42.6% | -1.5 pp [-1.7, -0.9] pp | 175 / 0 / 114 | 0.8998 (approx) | -0.0085 | 1.0000 |
+| A2 B3 e2e ValueRTS vs testmon | 289 | 27.6% / 49.9% | 20.7% / 38.9% | +2.8 pp [-1.1, +6.6] pp | 136 / 0 / 153 | <0.0001 (approx) | 0.2948 | 0.0005 |
 | A2 B3 e2e ValueRTS vs NameRTS | 314 | 32.7% / 55.9% | 68.6% / 62.0% | -9.9 pp [-15.3, -5.4] pp | 218 / 0 / 96 | <0.0001 (approx) | -0.331 | <0.0001 |
 | A2 B3 e2e ValueRTS vs EkstaP | 322 | 34.2% / 56.1% | 101.8% / 97.0% | -50.7 pp [-72.9, -26.8] pp | 256 / 0 / 66 | <0.0001 (approx) | -0.6978 | <0.0001 |
 | A2 B3 e2e ValueRTS vs traditional rule | 322 | 34.2% / 56.1% | 100.0% / 68.9% | +0.5 pp [+0.2, +0.8] pp | 106 / 0 / 216 | 0.7121 (approx) | -0.0237 | 1.0000 |
-| A2 held-out share ValueRTS vs testmon | 300 | 1.4% / 11.4% | 3.8% / 27.0% | +0.0 pp [-52.1, +5.5] pp ¹ | 116 / 89 / 95 | <0.0001 (approx) | -0.3182 | 0.0022 |
-| A2 held-out share ValueRTS vs NameRTS | 300 | 1.4% / 11.4% | 0.0% / 14.3% | +0.0 pp [-0.6, +0.0] pp ¹ | 99 / 118 / 83 | 0.0074 (approx) | -0.2288 | 0.1929 |
+| A2 held-out share ValueRTS vs testmon | 300 | 1.4% / 11.4% | 3.8% / 27.0% | +0.0 pp [-52.1, +5.5] pp ¹ | 116 / 89 / 95 | <0.0001 (approx) | -0.3182 | 0.0019 |
+| A2 held-out share ValueRTS vs NameRTS | 300 | 1.4% / 11.4% | 0.0% / 14.3% | +0.0 pp [-0.6, +0.0] pp ¹ | 99 / 118 / 83 | 0.0074 (approx) | -0.2288 | 0.1707 |
 | A2 held-out share ValueRTS vs EkstaP | 299 | 1.4% / 11.2% | 100.0% / 74.3% | -90.5 pp [-100.0, -23.7] pp ¹ | 230 / 47 / 22 | <0.0001 (approx) | -0.963 | <0.0001 |
 | A2 held-out share ValueRTS vs traditional rule | 300 | 1.4% / 11.4% | 100.0% / 56.0% | -22.2 pp [-100.0, +0.0] pp ¹ | 164 / 127 / 9 | <0.0001 (approx) | -0.9872 | <0.0001 |
 | A2 held-out e2e ValueRTS vs testmon | 300 | 6.2% / 24.0% | 17.8% / 57.6% | -3.1 pp [-93.0, +2.6] pp ¹ | 207 / 0 / 93 | <0.0001 (approx) | -0.4837 | <0.0001 |
-| A2 held-out e2e ValueRTS vs NameRTS | 300 | 6.2% / 24.0% | 6.8% / 21.7% | -0.7 pp [-6.3, +0.5] pp ¹ | 160 / 0 / 140 | 0.0009 (approx) | -0.2212 | 0.0297 |
+| A2 held-out e2e ValueRTS vs NameRTS | 300 | 6.2% / 24.0% | 6.8% / 21.7% | -0.7 pp [-6.3, +0.5] pp ¹ | 160 / 0 / 140 | 0.0009 (approx) | -0.2212 | 0.0261 |
 | A2 held-out e2e ValueRTS vs EkstaP | 299 | 6.2% / 23.9% | 101.8% / 79.8% | -86.8 pp [-99.9, -15.1] pp ¹ | 274 / 0 / 25 | <0.0001 (approx) | -0.9266 | <0.0001 |
 | A2 held-out e2e ValueRTS vs traditional rule | 300 | 6.2% / 24.0% | 100.0% / 56.0% | -11.7 pp [-96.0, +0.6] pp ¹ | 153 / 0 / 147 | <0.0001 (approx) | -0.5055 | <0.0001 |
 
@@ -143,7 +143,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | Comparison | Project | n | ValueRTS median | other median | VR lower / equal / higher |
 |---|---|---|---|---|---|
 | B1 share ValueRTS vs testmon | dask | 50 | 24.4% | 20.5% | 12 / 0 / 38 |
-| B1 share ValueRTS vs testmon | datasette | 52 | 63.7% | 93.7% | 39 / 3 / 10 |
+| B1 share ValueRTS vs testmon | datasette | 52 | 63.7% | 45.5% | 11 / 1 / 40 |
 | B1 share ValueRTS vs testmon | loguru | 50 | 16.2% | 81.5% | 24 / 5 / 21 |
 | B1 share ValueRTS vs testmon | pvlib | 50 | 0.3% | 1.8% | 25 / 20 / 5 |
 | B1 share ValueRTS vs testmon | pygments | 52 | 1.9% | 4.7% | 46 / 0 / 6 |
@@ -191,7 +191,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1 share ValueRTS vs traditional rule | sympy | 50 | 4.2% | 100.0% | 32 / 6 / 12 |
 | B1 share ValueRTS vs traditional rule | xarray | 50 | 15.8% | 100.0% | 22 / 28 / 0 |
 | B1 e2e ValueRTS vs testmon | dask | 50 | 26.7% | 21.6% | 11 / 0 / 39 |
-| B1 e2e ValueRTS vs testmon | datasette | 52 | 64.2% | 100.6% | 48 / 0 / 4 |
+| B1 e2e ValueRTS vs testmon | datasette | 52 | 64.2% | 50.0% | 13 / 0 / 39 |
 | B1 e2e ValueRTS vs testmon | loguru | 50 | 16.5% | 83.0% | 29 / 0 / 21 |
 | B1 e2e ValueRTS vs testmon | pvlib | 50 | 2.3% | 5.7% | 46 / 0 / 4 |
 | B1 e2e ValueRTS vs testmon | pygments | 52 | 90.5% | 20.5% | 0 / 0 / 52 |
@@ -242,7 +242,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1b share ValueRTS vs testmon | pydata__xarray | 37 | 10.5% | 17.6% | 10 / 18 / 9 |
 | B1b share ValueRTS vs testmon | pylint-dev__pylint | 21 | 100.0% | 63.4% | 1 / 0 / 20 |
 | B1b share ValueRTS vs testmon | pytest-dev__pytest | 6 | 96.5% | 65.5% | 0 / 0 / 6 |
-| B1b share ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 34.1% | 48.3% | 77 / 0 / 8 |
+| B1b share ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 34.1% | 32.5% | 29 / 0 / 56 |
 | B1b share ValueRTS vs testmon | sympy__sympy | 25 | 1.5% | 1.2% | 6 / 0 / 19 |
 | B1b share ValueRTS vs NameRTS | mwaskom__seaborn | 9 | 6.2% | 8.1% | 9 / 0 / 0 |
 | B1b share ValueRTS vs NameRTS | pydata__xarray | 34 | 10.5% | 36.5% | 27 / 0 / 7 |
@@ -265,7 +265,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B1b e2e ValueRTS vs testmon | pydata__xarray | 37 | 18.0% | 37.7% | 27 / 0 / 10 |
 | B1b e2e ValueRTS vs testmon | pylint-dev__pylint | 21 | 223.2% | 67.4% | 1 / 0 / 20 |
 | B1b e2e ValueRTS vs testmon | pytest-dev__pytest | 6 | 96.9% | 68.1% | 2 / 0 / 4 |
-| B1b e2e ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 58.1% | 53.2% | 55 / 0 / 30 |
+| B1b e2e ValueRTS vs testmon | sphinx-doc__sphinx | 85 | 58.1% | 36.4% | 18 / 0 / 67 |
 | B1b e2e ValueRTS vs testmon | sympy__sympy | 25 | 5.8% | 3.4% | 19 / 0 / 6 |
 | B1b e2e ValueRTS vs NameRTS | mwaskom__seaborn | 9 | 6.3% | 8.8% | 9 / 0 / 0 |
 | B1b e2e ValueRTS vs NameRTS | pylint-dev__pylint | 10 | 209.9% | 96.4% | 4 / 0 / 6 |
@@ -286,7 +286,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B3 share ValueRTS vs testmon | pydata__xarray | 65 | 12.3% | 54.7% | 22 / 34 / 9 |
 | B3 share ValueRTS vs testmon | pylint-dev__pylint | 15 | 100.0% | 62.8% | 0 / 0 / 15 |
 | B3 share ValueRTS vs testmon | pytest-dev__pytest | 5 | 34.2% | 21.2% | 0 / 0 / 5 |
-| B3 share ValueRTS vs testmon | sphinx-doc__sphinx | 82 | 31.0% | 46.0% | 70 / 0 / 12 |
+| B3 share ValueRTS vs testmon | sphinx-doc__sphinx | 82 | 31.0% | 31.6% | 18 / 0 / 64 |
 | B3 share ValueRTS vs testmon | sympy__sympy | 107 | 2.9% | 1.0% | 13 / 0 / 94 |
 | B3 share ValueRTS vs NameRTS | mwaskom__seaborn | 15 | 4.3% | 4.4% | 11 / 2 / 2 |
 | B3 share ValueRTS vs NameRTS | pydata__xarray | 74 | 28.7% | 62.4% | 57 / 3 / 14 |
@@ -309,7 +309,7 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | B3 e2e ValueRTS vs testmon | pydata__xarray | 65 | 23.9% | 60.6% | 49 / 0 / 16 |
 | B3 e2e ValueRTS vs testmon | pylint-dev__pylint | 15 | 206.2% | 67.3% | 0 / 0 / 15 |
 | B3 e2e ValueRTS vs testmon | pytest-dev__pytest | 5 | 35.0% | 23.2% | 1 / 0 / 4 |
-| B3 e2e ValueRTS vs testmon | sphinx-doc__sphinx | 82 | 50.2% | 51.2% | 55 / 0 / 27 |
+| B3 e2e ValueRTS vs testmon | sphinx-doc__sphinx | 82 | 50.2% | 35.9% | 16 / 0 / 66 |
 | B3 e2e ValueRTS vs testmon | sympy__sympy | 107 | 7.8% | 3.7% | 62 / 0 / 45 |
 | B3 e2e ValueRTS vs NameRTS | mwaskom__seaborn | 15 | 6.8% | 5.0% | 11 / 0 / 4 |
 | B3 e2e ValueRTS vs NameRTS | pydata__xarray | 74 | 50.2% | 66.1% | 58 / 0 / 16 |
@@ -381,55 +381,55 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 
 | Comparison | n | both / VR only / other only / neither | ValueRTS complete (Wilson 95%) | other complete (Wilson 95%) | difference (95% bootstrap) | McNemar p | Holm p |
 |---|---|---|---|---|---|---|---|
-| B1 order-dependent tests excluded, safety, ValueRTS vs testmon | 116 | 108 / 8 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 108 (93.1%; 87.0–96.5%) | +6.9 pp [+1.0, +14.9] pp ¹ | 0.0078 | 0.2031 |
-| B3 order-dependent tests excluded, safety, ValueRTS vs testmon | 322 | 255 / 43 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 264 (82.0%; 77.4–85.8%) | +10.6 pp [+5.6, +15.9] pp | <0.0001 | <0.0001 |
-| B3 without session-level cases, safety, ValueRTS vs testmon | 289 | 222 / 43 / 9 / 15 | 265 (91.7%; 87.9–94.4%) | 231 (79.9%; 74.9–84.1%) | +11.8 pp [+6.2, +17.6] pp | <0.0001 | <0.0001 |
+| B1 order-dependent tests excluded, safety, ValueRTS vs testmon | 116 | 107 / 9 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 107 (92.2%; 85.9–95.9%) | +7.8 pp [+2.0, +15.8] pp ¹ | 0.0039 | 0.0938 |
+| B3 order-dependent tests excluded, safety, ValueRTS vs testmon | 322 | 251 / 47 / 9 / 15 | 298 (92.5%; 89.1–94.9%) | 260 (80.7%; 76.1–84.7%) | +11.8 pp [+7.0, +16.9] pp | <0.0001 | <0.0001 |
+| B3 without session-level cases, safety, ValueRTS vs testmon | 289 | 218 / 47 / 9 / 15 | 265 (91.7%; 87.9–94.4%) | 227 (78.5%; 73.5–82.9%) | +13.2 pp [+7.7, +18.8] pp | <0.0001 | <0.0001 |
 | B1 order-dependent tests excluded, safety, ValueRTS vs NameRTS | 116 | 98 / 18 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 98 (84.5%; 76.8–90.0%) | +15.5 pp [+5.7, +30.1] pp ¹ | <0.0001 | 0.0003 |
 | B3 order-dependent tests excluded, safety, ValueRTS vs NameRTS | 314 | 239 / 51 / 15 / 9 | 290 (92.4%; 88.9–94.8%) | 254 (80.9%; 76.2–84.9%) | +11.5 pp [+6.1, +17.0] pp | <0.0001 | 0.0004 |
-| B3 without session-level cases, safety, ValueRTS vs NameRTS | 284 | 219 / 41 / 15 / 9 | 260 (91.5%; 87.7–94.3%) | 234 (82.4%; 77.5–86.4%) | +9.2 pp [+3.5, +15.2] pp | 0.0007 | 0.0206 |
-| B1 order-dependent tests excluded, safety, ValueRTS vs EkstaP | 116 | 109 / 7 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 109 (94.0%; 88.1–97.0%) | +6.0 pp [+0.0, +21.2] pp ¹ | 0.0156 | 0.3438 |
-| B3 order-dependent tests excluded, safety, ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0177 |
-| B3 without session-level cases, safety, ValueRTS vs EkstaP | 289 | 260 / 5 / 24 / 0 | 265 (91.7%; 87.9–94.4%) | 284 (98.3%; 96.0–99.3%) | -6.6 pp [-11.0, -2.5] pp | 0.0005 | 0.0177 |
+| B3 without session-level cases, safety, ValueRTS vs NameRTS | 284 | 219 / 41 / 15 / 9 | 260 (91.5%; 87.7–94.3%) | 234 (82.4%; 77.5–86.4%) | +9.2 pp [+3.5, +15.2] pp | 0.0007 | 0.0192 |
+| B1 order-dependent tests excluded, safety, ValueRTS vs EkstaP | 116 | 109 / 7 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 109 (94.0%; 88.1–97.0%) | +6.0 pp [+0.0, +21.2] pp ¹ | 0.0156 | 0.2969 |
+| B3 order-dependent tests excluded, safety, ValueRTS vs EkstaP | 322 | 293 / 5 / 24 / 0 | 298 (92.5%; 89.1–94.9%) | 317 (98.4%; 96.4–99.3%) | -5.9 pp [-9.9, -2.2] pp | 0.0005 | 0.0166 |
+| B3 without session-level cases, safety, ValueRTS vs EkstaP | 289 | 260 / 5 / 24 / 0 | 265 (91.7%; 87.9–94.4%) | 284 (98.3%; 96.0–99.3%) | -6.6 pp [-11.0, -2.5] pp | 0.0005 | 0.0166 |
 | B1 order-dependent tests excluded, safety, ValueRTS vs traditional rule | 116 | 116 / 0 / 0 / 0 | 116 (100.0%; 96.8–100.0%) | 116 (100.0%; 96.8–100.0%) | +0.0 pp [+0.0, +0.0] pp ¹ | – | – |
 | B3 order-dependent tests excluded, safety, ValueRTS vs traditional rule | 322 | 291 / 7 / 11 / 13 | 298 (92.5%; 89.1–94.9%) | 302 (93.8%; 90.6–95.9%) | -1.2 pp [-4.4, +1.8] pp | 0.4807 | 1.0000 |
 | B3 without session-level cases, safety, ValueRTS vs traditional rule | 289 | 258 / 7 / 11 / 13 | 265 (91.7%; 87.9–94.4%) | 269 (93.1%; 89.5–95.5%) | -1.4 pp [-4.9, +1.9] pp | 0.4807 | 1.0000 |
 
 | Comparison | n | ValueRTS median / mean | other median / mean | median difference (95% bootstrap) | VR lower / equal / higher | Wilcoxon p (method) | rank-biserial | Holm p |
 |---|---|---|---|---|---|---|---|---|
-| B1 breaking pairs only, share, ValueRTS vs testmon | 116 | 47.4% / 51.1% | 32.2% / 43.3% | +1.0 pp [-0.2, +4.3] pp ¹ | 40 / 7 / 69 | 0.0205 (approx) | 0.2557 | 0.4097 |
-| B1 per-project medians, share, ValueRTS vs testmon | 12 projects | – | – | – | 8 / 0 / 4 | 0.1099 (exact) | -0.5385 | 1.0000 |
+| B1 breaking pairs only, share, ValueRTS vs testmon | 116 | 47.4% / 51.1% | 31.0% / 42.3% | +1.1 pp [+0.0, +6.0] pp ¹ | 39 / 7 / 70 | 0.0069 (approx) | 0.2981 | 0.1589 |
+| B1 per-project medians, share, ValueRTS vs testmon | 12 projects | – | – | – | 7 / 0 / 5 | 0.3804 (exact) | -0.3077 | 1.0000 |
 | held-out per-project medians, share, ValueRTS vs testmon | 6 projects | – | – | – | 4 / 0 / 2 | 0.5625 (exact) | -0.3333 | 1.0000 |
-| B1 breaking pairs only, e2e, ValueRTS vs testmon | 116 | 69.6% / 66.2% | 35.6% / 47.7% | +7.2 pp [-1.8, +24.9] pp ¹ | 38 / 0 / 78 | <0.0001 (approx) | 0.5057 | <0.0001 |
-| B1 per-project medians, e2e, ValueRTS vs testmon | 12 projects | – | – | – | 6 / 0 / 6 | 0.9097 (exact) | -0.0513 | 1.0000 |
+| B1 breaking pairs only, e2e, ValueRTS vs testmon | 116 | 69.6% / 66.2% | 35.0% / 46.6% | +7.5 pp [-1.7, +25.5] pp ¹ | 36 / 0 / 80 | <0.0001 (approx) | 0.5447 | <0.0001 |
+| B1 per-project medians, e2e, ValueRTS vs testmon | 12 projects | – | – | – | 5 / 0 / 7 | 0.7334 (exact) | 0.1282 | 1.0000 |
 | held-out per-project medians, e2e, ValueRTS vs testmon | 6 projects | – | – | – | 4 / 0 / 2 | 0.3125 (exact) | -0.5238 | 1.0000 |
-| B3 without session-level cases, share, ValueRTS vs testmon | 289 | 22.2% / 39.5% | 24.9% / 37.2% | +0.0 pp [+0.0, +0.3] pp | 110 / 42 / 137 | 0.1963 (approx) | 0.0948 | 1.0000 |
+| B3 without session-level cases, share, ValueRTS vs testmon | 289 | 22.2% / 39.5% | 12.3% / 33.8% | +1.0 pp [+0.3, +1.7] pp | 58 / 42 / 189 | <0.0001 (approx) | 0.4927 | <0.0001 |
 | held-out without release merges, share, ValueRTS vs testmon | 230 | 5.5% / 13.6% | 0.7% / 15.0% | +0.0 pp [+0.0, +5.5] pp ¹ | 66 / 89 / 75 | 0.7654 (approx) | 0.029 | 1.0000 |
 | held-out without fsspec, share, ValueRTS vs testmon | 250 | 0.0% / 11.0% | 8.4% / 30.9% | +0.0 pp [-93.0, +0.0] pp ¹ | 112 / 89 / 49 | <0.0001 (approx) | -0.5961 | <0.0001 |
-| held-out without release merges and fsspec, share, ValueRTS vs testmon | 180 | 0.1% / 13.8% | 2.7% / 17.1% | +0.0 pp [+0.0, +0.0] pp ¹ | 62 / 89 / 29 | <0.0001 (approx) | -0.4704 | 0.0034 |
-| B3 without session-level cases, e2e, ValueRTS vs testmon | 289 | 27.6% / 49.9% | 32.1% / 42.6% | -1.5 pp [-1.7, -0.9] pp | 175 / 0 / 114 | 0.8998 (approx) | -0.0085 | 1.0000 |
+| held-out without release merges and fsspec, share, ValueRTS vs testmon | 180 | 0.1% / 13.8% | 2.7% / 17.1% | +0.0 pp [+0.0, +0.0] pp ¹ | 62 / 89 / 29 | <0.0001 (approx) | -0.4704 | 0.0032 |
+| B3 without session-level cases, e2e, ValueRTS vs testmon | 289 | 27.6% / 49.9% | 20.7% / 38.9% | +2.8 pp [-1.1, +6.6] pp | 136 / 0 / 153 | <0.0001 (approx) | 0.2948 | 0.0005 |
 | held-out without release merges, e2e, ValueRTS vs testmon | 230 | 6.7% / 29.4% | 9.4% / 54.7% | -2.1 pp [-16.8, +3.2] pp ¹ | 157 / 0 / 73 | <0.0001 (approx) | -0.4021 | <0.0001 |
 | held-out without fsspec, e2e, ValueRTS vs testmon | 250 | 3.9% / 25.2% | 26.2% / 66.8% | -6.2 pp [-93.1, -1.5] pp ¹ | 202 / 0 / 48 | <0.0001 (approx) | -0.6623 | <0.0001 |
 | held-out without release merges and fsspec, e2e, ValueRTS vs testmon | 180 | 6.8% / 32.6% | 17.8% / 66.8% | -4.0 pp [-37.7, -1.5] pp ¹ | 152 / 0 / 28 | <0.0001 (approx) | -0.6879 | <0.0001 |
-| B1 breaking pairs only, share, ValueRTS vs NameRTS | 116 | 47.4% / 51.1% | 77.9% / 60.3% | +0.0 pp [-8.6, +0.9] pp ¹ | 56 / 11 / 49 | 0.0137 (approx) | -0.2771 | 0.3154 |
-| B1 per-project medians, share, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0161 (exact) | -0.7692 | 0.3438 |
+| B1 breaking pairs only, share, ValueRTS vs NameRTS | 116 | 47.4% / 51.1% | 77.9% / 60.3% | +0.0 pp [-8.6, +0.9] pp ¹ | 56 / 11 / 49 | 0.0137 (approx) | -0.2771 | 0.2742 |
+| B1 per-project medians, share, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0161 (exact) | -0.7692 | 0.2969 |
 | held-out per-project medians, share, ValueRTS vs NameRTS | 6 projects | – | – | – | 3 / 2 / 1 | 0.2500 (exact) | -0.8 | 1.0000 |
 | B1 breaking pairs only, e2e, ValueRTS vs NameRTS | 116 | 69.6% / 66.2% | 84.1% / 65.2% | -0.3 pp [-6.6, +5.9] pp ¹ | 63 / 0 / 53 | 0.7285 (approx) | -0.0371 | 1.0000 |
-| B1 per-project medians, e2e, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0771 (exact) | -0.5897 | 1.0000 |
+| B1 per-project medians, e2e, ValueRTS vs NameRTS | 12 projects | – | – | – | 9 / 0 / 3 | 0.0771 (exact) | -0.5897 | 0.9258 |
 | held-out per-project medians, e2e, ValueRTS vs NameRTS | 6 projects | – | – | – | 4 / 0 / 2 | 0.2188 (exact) | -0.619 | 1.0000 |
 | B3 without session-level cases, share, ValueRTS vs NameRTS | 284 | 21.8% / 39.2% | 65.2% / 56.9% | -12.0 pp [-17.1, -4.5] pp | 195 / 17 / 72 | <0.0001 (approx) | -0.5906 | <0.0001 |
-| held-out without release merges, share, ValueRTS vs NameRTS | 230 | 5.5% / 13.6% | 0.7% / 18.2% | +0.0 pp [-1.1, +0.0] pp ¹ | 98 / 70 / 62 | <0.0001 (approx) | -0.3874 | 0.0008 |
-| held-out without fsspec, share, ValueRTS vs NameRTS | 250 | 0.0% / 11.0% | 0.0% / 14.0% | +0.0 pp [-0.7, +0.0] pp ¹ | 81 / 118 / 51 | 0.0012 (approx) | -0.3257 | 0.0315 |
+| held-out without release merges, share, ValueRTS vs NameRTS | 230 | 5.5% / 13.6% | 0.7% / 18.2% | +0.0 pp [-1.1, +0.0] pp ¹ | 98 / 70 / 62 | <0.0001 (approx) | -0.3874 | 0.0007 |
+| held-out without fsspec, share, ValueRTS vs NameRTS | 250 | 0.0% / 11.0% | 0.0% / 14.0% | +0.0 pp [-0.7, +0.0] pp ¹ | 81 / 118 / 51 | 0.0012 (approx) | -0.3257 | 0.0292 |
 | held-out without release merges and fsspec, share, ValueRTS vs NameRTS | 180 | 0.1% / 13.8% | 0.1% / 18.9% | +0.0 pp [-3.1, +0.0] pp ¹ | 80 / 70 / 30 | <0.0001 (approx) | -0.5946 | <0.0001 |
 | B3 without session-level cases, e2e, ValueRTS vs NameRTS | 284 | 27.0% / 49.7% | 71.1% / 62.9% | -12.0 pp [-19.6, -6.9] pp | 213 / 0 / 71 | <0.0001 (approx) | -0.5034 | <0.0001 |
 | held-out without release merges, e2e, ValueRTS vs NameRTS | 230 | 6.7% / 29.4% | 20.6% / 27.5% | -3.5 pp [-7.5, +0.1] pp ¹ | 155 / 0 / 75 | <0.0001 (approx) | -0.3899 | <0.0001 |
-| held-out without fsspec, e2e, ValueRTS vs NameRTS | 250 | 3.9% / 25.2% | 6.8% / 21.9% | -1.9 pp [-6.5, +0.1] pp ¹ | 139 / 0 / 111 | 0.0005 (approx) | -0.2526 | 0.0177 |
+| held-out without fsspec, e2e, ValueRTS vs NameRTS | 250 | 3.9% / 25.2% | 6.8% / 21.9% | -1.9 pp [-6.5, +0.1] pp ¹ | 139 / 0 / 111 | 0.0005 (approx) | -0.2526 | 0.0166 |
 | held-out without release merges and fsspec, e2e, ValueRTS vs NameRTS | 180 | 6.8% / 32.6% | 21.3% / 29.4% | -4.3 pp [-10.1, -2.8] pp ¹ | 134 / 0 / 46 | <0.0001 (approx) | -0.464 | <0.0001 |
 | B1 breaking pairs only, share, ValueRTS vs EkstaP | 116 | 47.4% / 51.1% | 100.0% / 92.8% | -32.5 pp [-70.9, -6.0] pp ¹ | 86 / 21 / 9 | <0.0001 (approx) | -0.9053 | <0.0001 |
-| B1 per-project medians, share, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0283 |
-| held-out per-project medians, share, ValueRTS vs EkstaP | 6 projects | – | – | – | 5 / 1 / 0 | 0.0625 (exact) | -1.0 | 1.0000 |
+| B1 per-project medians, share, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0264 |
+| held-out per-project medians, share, ValueRTS vs EkstaP | 6 projects | – | – | – | 5 / 1 / 0 | 0.0625 (exact) | -1.0 | 0.8750 |
 | B1 breaking pairs only, e2e, ValueRTS vs EkstaP | 116 | 69.6% / 66.2% | 101.2% / 94.7% | -26.8 pp [-60.2, -0.1] pp ¹ | 81 / 0 / 35 | <0.0001 (approx) | -0.5526 | <0.0001 |
-| B1 per-project medians, e2e, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0122 (exact) | -0.7949 | 0.2930 |
-| held-out per-project medians, e2e, ValueRTS vs EkstaP | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5711 |
+| B1 per-project medians, e2e, ValueRTS vs EkstaP | 12 projects | – | – | – | 11 / 0 / 1 | 0.0122 (exact) | -0.7949 | 0.2563 |
+| held-out per-project medians, e2e, ValueRTS vs EkstaP | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5110 |
 | B3 without session-level cases, share, ValueRTS vs EkstaP | 289 | 22.2% / 39.5% | 100.0% / 94.3% | -72.5 pp [-85.4, -51.7] pp | 239 / 43 / 7 | <0.0001 (approx) | -0.9607 | <0.0001 |
 | held-out without release merges, share, ValueRTS vs EkstaP | 229 | 5.5% / 13.4% | 98.3% / 66.4% | -74.8 pp [-87.8, +0.0] pp ¹ | 160 / 47 / 22 | <0.0001 (approx) | -0.9347 | <0.0001 |
 | held-out without fsspec, share, ValueRTS vs EkstaP | 249 | 0.0% / 10.8% | 100.0% / 73.0% | -90.5 pp [-100.0, +0.0] pp ¹ | 188 / 47 / 14 | <0.0001 (approx) | -0.9672 | <0.0001 |
@@ -439,40 +439,40 @@ B1 and held-out: every changed pair in scenario S (amendment 3.2); B1b: scenario
 | held-out without fsspec, e2e, ValueRTS vs EkstaP | 249 | 3.9% / 25.1% | 102.2% / 79.0% | -87.4 pp [-99.9, -3.8] pp ¹ | 232 / 0 / 17 | <0.0001 (approx) | -0.9255 | <0.0001 |
 | held-out without release merges and fsspec, e2e, ValueRTS vs EkstaP | 179 | 6.7% / 32.5% | 102.9% / 70.4% | -44.5 pp [-75.0, -3.4] pp ¹ | 162 / 0 / 17 | <0.0001 (approx) | -0.8675 | <0.0001 |
 | B1 breaking pairs only, share, ValueRTS vs traditional rule | 116 | 47.4% / 51.1% | 100.0% / 88.1% | -22.1 pp [-49.3, -1.4] pp ¹ | 79 / 34 / 3 | <0.0001 (approx) | -0.9941 | <0.0001 |
-| B1 per-project medians, share, ValueRTS vs traditional rule | 12 projects | – | – | – | 12 / 0 / 0 | 0.0005 (exact) | -1.0 | 0.0166 |
-| held-out per-project medians, share, ValueRTS vs traditional rule | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5711 |
-| B1 breaking pairs only, e2e, ValueRTS vs traditional rule | 116 | 69.6% / 66.2% | 100.0% / 88.1% | -5.3 pp [-28.1, +0.6] pp ¹ | 63 / 0 / 53 | <0.0001 (approx) | -0.44 | 0.0014 |
-| B1 per-project medians, e2e, ValueRTS vs traditional rule | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0283 |
+| B1 per-project medians, share, ValueRTS vs traditional rule | 12 projects | – | – | – | 12 / 0 / 0 | 0.0005 (exact) | -1.0 | 0.0156 |
+| held-out per-project medians, share, ValueRTS vs traditional rule | 6 projects | – | – | – | 6 / 0 / 0 | 0.0312 (exact) | -1.0 | 0.5110 |
+| B1 breaking pairs only, e2e, ValueRTS vs traditional rule | 116 | 69.6% / 66.2% | 100.0% / 88.1% | -5.3 pp [-28.1, +0.6] pp ¹ | 63 / 0 / 53 | <0.0001 (approx) | -0.44 | 0.0013 |
+| B1 per-project medians, e2e, ValueRTS vs traditional rule | 12 projects | – | – | – | 11 / 0 / 1 | 0.0010 (exact) | -0.9744 | 0.0264 |
 | held-out per-project medians, e2e, ValueRTS vs traditional rule | 6 projects | – | – | – | 4 / 0 / 2 | 0.1562 (exact) | -0.7143 | 1.0000 |
 | B3 without session-level cases, share, ValueRTS vs traditional rule | 289 | 22.2% / 39.5% | 100.0% / 65.9% | +0.0 pp [-0.0, +0.0] pp | 123 / 119 / 47 | <0.0001 (approx) | -0.8236 | <0.0001 |
 | held-out without release merges, share, ValueRTS vs traditional rule | 230 | 5.5% / 13.6% | 10.2% / 42.6% | +0.0 pp [-3.8, +0.0] pp ¹ | 94 / 127 / 9 | <0.0001 (approx) | -0.964 | <0.0001 |
 | held-out without fsspec, share, ValueRTS vs traditional rule | 250 | 0.0% / 11.0% | 100.0% / 60.6% | -48.5 pp [-100.0, +0.0] pp ¹ | 151 / 92 / 7 | <0.0001 (approx) | -0.9899 | <0.0001 |
 | held-out without release merges and fsspec, share, ValueRTS vs traditional rule | 180 | 0.1% / 13.8% | 17.5% / 45.2% | +0.0 pp [-15.1, +0.0] pp ¹ | 81 / 92 / 7 | <0.0001 (approx) | -0.9676 | <0.0001 |
-| B3 without session-level cases, e2e, ValueRTS vs traditional rule | 289 | 27.6% / 49.9% | 100.0% / 65.9% | +0.5 pp [+0.1, +0.7] pp | 106 / 0 / 183 | 0.0662 (approx) | -0.1247 | 1.0000 |
-| held-out without release merges, e2e, ValueRTS vs traditional rule | 230 | 6.7% / 29.4% | 10.2% / 42.6% | +0.4 pp [+0.0, +0.7] pp ¹ | 83 / 0 / 147 | 0.0301 (approx) | -0.165 | 0.5711 |
+| B3 without session-level cases, e2e, ValueRTS vs traditional rule | 289 | 27.6% / 49.9% | 100.0% / 65.9% | +0.5 pp [+0.1, +0.7] pp | 106 / 0 / 183 | 0.0662 (approx) | -0.1247 | 0.8750 |
+| held-out without release merges, e2e, ValueRTS vs traditional rule | 230 | 6.7% / 29.4% | 10.2% / 42.6% | +0.4 pp [+0.0, +0.7] pp ¹ | 83 / 0 / 147 | 0.0301 (approx) | -0.165 | 0.5110 |
 | held-out without fsspec, e2e, ValueRTS vs traditional rule | 250 | 3.9% / 25.2% | 100.0% / 60.6% | -31.6 pp [-99.7, +0.6] pp ¹ | 140 / 0 / 110 | <0.0001 (approx) | -0.5939 | <0.0001 |
-| held-out without release merges and fsspec, e2e, ValueRTS vs traditional rule | 180 | 6.8% / 32.6% | 17.4% / 45.2% | +0.3 pp [-10.5, +0.8] pp ¹ | 70 / 0 / 110 | 0.0084 (approx) | -0.2266 | 0.2091 |
+| held-out without release merges and fsspec, e2e, ValueRTS vs traditional rule | 180 | 6.8% / 32.6% | 17.4% / 45.2% | +0.3 pp [-10.5, +0.8] pp ¹ | 70 / 0 / 110 | 0.0084 (approx) | -0.2266 | 0.1840 |
 
 ## Exploratory (no tests)
 
-B3 without the cases where at least 90% of the universe's tests fail (33 left out, 289 kept): complete (visible rule) ValueRTS 265 of 289; testmon 231 of 289; NameRTS 234 of 284; EkstaP 284 of 289; traditional rule 269 of 289; median share of test time ValueRTS 22.2%; testmon 24.9%; NameRTS 65.2%; EkstaP 100.0%; traditional rule 100.0%.
+B3 without the cases where at least 90% of the universe's tests fail (33 left out, 289 kept): complete (visible rule) ValueRTS 265 of 289; testmon 227 of 289; NameRTS 234 of 284; EkstaP 284 of 289; traditional rule 269 of 289; median share of test time ValueRTS 22.2%; testmon 12.3%; NameRTS 65.2%; EkstaP 100.0%; traditional rule 100.0%.
 
 ## Every tool, descriptive
 
 | Bench | Tool | complete (visible) | share median / mean | e2e median / mean |
 |---|---|---|---|---|
 | B1 | ValueRTS | 605 of 608 | 14.9% / 34.0% (n 608) | 35.3% / 47.3% (n 608) |
-| B1 | testmon | 596 of 608 | 20.1% / 39.5% (n 608) | 23.6% / 44.4% (n 608) |
+| B1 | testmon | 595 of 608 | 17.3% / 35.6% (n 608) | 21.9% / 40.2% (n 608) |
 | B1 | NameRTS | 586 of 607 | 38.5% / 45.0% (n 607) | 40.2% / 49.1% (n 607) |
 | B1 | EkstaP | 601 of 608 | 100.0% / 84.1% (n 608) | 100.6% / 86.0% (n 608) |
 | B1 | traditional rule | 608 of 608 | 100.0% / 74.1% (n 608) | 100.0% / 74.1% (n 608) |
 | B1b | ValueRTS | 184 of 184 | 28.2% / 43.8% (n 184) | 45.3% / 63.6% (n 184) |
-| B1b | testmon | 180 of 183 | 37.1% / 46.1% (n 183) | 42.2% / 51.8% (n 183) |
+| B1b | testmon | 180 of 183 | 24.7% / 39.7% (n 183) | 33.0% / 44.5% (n 183) |
 | B1b | NameRTS | 132 of 143 | 47.8% / 49.0% (n 143) | 58.2% / 53.6% (n 91) |
 | B1b | EkstaP | 180 of 184 | 100.0% / 92.9% (n 184) | 101.8% / 93.4% (n 98) |
 | B1b | traditional rule | 184 of 184 | 95.2% / 61.3% (n 184) | 95.2% / 61.3% (n 184) |
 | B3 | ValueRTS | 298 of 322 | 27.5% / 45.2% (n 322) | 34.2% / 56.1% (n 322) |
-| B3 | testmon | 264 of 322 | 24.9% / 37.2% (n 289) | 32.1% / 42.6% (n 289) |
+| B3 | testmon | 260 of 322 | 12.3% / 33.8% (n 289) | 20.7% / 38.9% (n 289) |
 | B3 | NameRTS | 253 of 314 | 61.1% / 55.9% (n 314) | 68.6% / 62.0% (n 314) |
 | B3 | EkstaP | 317 of 322 | 100.0% / 94.7% (n 322) | 101.8% / 97.0% (n 322) |
 | B3 | traditional rule | 302 of 322 | 100.0% / 68.9% (n 322) | 100.0% / 68.9% (n 322) |
@@ -485,7 +485,7 @@ B3 without the cases where at least 90% of the universe's tests fail (33 left ou
 <!-- exploratory follow-ups -->
 ## Exploratory follow-ups (user, 2026-12-17; outside every Holm family, raw p only)
 
-Written 2026-12-18T13:22:41Z by `research/v2/stats_explore.py` from stored data only.
+Written 2026-12-24T08:40:43Z by `research/v2/stats_explore.py` from stored data only.
 
 ### X1. End-to-end share on B1: ValueRTS (cold, incl. base) against testmon
 
@@ -512,13 +512,13 @@ Projects without a v2.5.1 map when their pairs were selected (selected by v2.5.1
 
 | Set | n | ValueRTS median | testmon median | median difference | VR lower / higher | Wilcoxon p (raw) | rank-biserial |
 |---|---|---|---|---|---|---|---|
-| all B1 pairs | 608 | 35.4% | 23.6% | +2.4 pp | 261 / 347 | 0.0003 | 0.1689 |
+| all B1 pairs | 608 | 35.3% | 21.9% | +3.3 pp | 226 / 382 | <0.0001 | 0.3176 |
 | dask | 50 | 26.7% | 21.6% | +6.6 pp | 11 / 39 | 0.0031 | 0.4729 |
-| datasette | 52 | 64.2% | 100.6% | -37.2 pp | 48 / 4 | <0.0001 | -0.9463 |
+| datasette | 52 | 64.2% | 50.0% | +5.4 pp | 13 / 39 | 0.0017 | 0.5007 |
 | loguru | 50 | 16.5% | 83.0% | -1.3 pp | 29 / 21 | 0.0840 | -0.2816 |
 | pvlib | 50 | 2.3% | 5.7% | -2.1 pp | 46 / 4 | <0.0001 | -0.8008 |
 | pygments | 52 | 90.5% | 20.5% | +69.6 pp | 0 / 52 | <0.0001 | 1.0 |
-| pylint | 50 | 24.5% | 41.2% | +11.6 pp | 9 / 41 | 0.0112 | 0.4086 |
+| pylint | 50 | 23.9% | 41.2% | +11.2 pp | 9 / 41 | 0.0112 | 0.4086 |
 | seaborn | 50 | 15.7% | 27.6% | +2.2 pp | 17 / 33 | 0.8633 | 0.029 |
 | sphinx | 50 | 47.1% | 21.5% | +20.3 pp | 13 / 37 | 0.0001 | 0.6063 |
 | sqlalchemy | 52 | 3.7% | 39.9% | -2.8 pp | 38 / 14 | 0.0001 | -0.611 |
@@ -529,7 +529,7 @@ Projects without a v2.5.1 map when their pairs were selected (selected by v2.5.1
 |   same, and without provisional rows | 162 | 21.3% | 18.1% | +2.6 pp | 46 / 116 | <0.0001 | 0.4688 |
 | without the projects with a substituted selection time (datasette, loguru, pvlib, pygments, pylint, seaborn, sqlglot, sympy) | 202 | 33.4% | 22.2% | +0.8 pp | 89 / 113 | 0.0859 | 0.1393 |
 | without either (only dask, sphinx, sqlalchemy, xarray) | 202 | 33.4% | 22.2% | +0.8 pp | 89 / 113 | 0.0859 | 0.1393 |
-| without provisional rows | 468 | 36.3% | 23.1% | +3.1 pp | 184 / 284 | <0.0001 | 0.2388 |
+| without provisional rows | 468 | 36.3% | 21.1% | +4.8 pp | 149 / 319 | <0.0001 | 0.4304 |
 | without either, and without provisional rows | 64 | 35.3% | 20.2% | +7.7 pp | 12 / 52 | <0.0001 | 0.6788 |
 
 Provisional rows (taken on the side slice or beside other timed work): 140 (listed in results/stats/explore_e2e.json).
@@ -580,7 +580,7 @@ pylint 21cf77eb4e4c (S and F), 107 recomputed against 106 stored: the extra test
 
 ## Exploratory X5 to X9 (user, 2026-12-18; exploratory, decided after the main results were seen; outside every Holm family, raw p only)
 
-Written 2026-12-18T13:22:43Z by `research/v2/stats_x59.py` from stored data only; definitions: results/stats/PLAN.md section 6 (committed before any number). Data: results/stats/explore_x59.json. Visible rule main, original rule beside. Held-out is reported like the rest.
+Written 2026-12-24T08:40:45Z by `research/v2/stats_x59.py` from stored data only; definitions: results/stats/PLAN.md section 6 (committed before any number). Data: results/stats/explore_x59.json. Visible rule main, original rule beside. Held-out is reported like the rest.
 
 ### X5. Detection: does the selection reveal the regression?
 
@@ -591,7 +591,7 @@ Detected: at least one failing test (the benchmark's reference set) caught; unde
 | Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
 |---|---|---|---|---|---|
 | ValueRTS | 116 | 116 [96.8, 100.0] | 0 | 113 [92.7, 99.1] | 116 / 113 |
-| testmon | 116 | 109 [88.1, 97.0] | 7 | 104 [82.8, 94.0] | 101 / 93 |
+| testmon | 116 | 109 [88.1, 97.0] | 7 | 103 [81.8, 93.3] | 101 / 92 |
 | NameRTS | 116 | 102 [80.8, 92.7] | 14 | 95 [73.9, 87.8] | 102 / 95 |
 | EkstaP | 116 | 109 [88.1, 97.0] | 7 | 109 [88.1, 97.0] | 109 / 109 |
 | traditional rule | 116 | 116 [96.8, 100.0] | 0 | 116 [96.8, 100.0] | 116 / 116 |
@@ -627,7 +627,7 @@ McNemar's exact test on detection (visible rule; original beside):
 | Tool | n | Detected | Undetected | Complete | Original rule: detected / complete |
 |---|---|---|---|---|---|
 | ValueRTS | 322 | 322 [98.8, 100.0] | 0 | 298 [89.1, 94.9] | 322 / 298 |
-| testmon | 322 | 322 [98.8, 100.0] | 0 | 264 [77.4, 85.8] | 318 / 257 |
+| testmon | 322 | 322 [98.8, 100.0] | 0 | 260 [76.1, 84.7] | 318 / 254 |
 | NameRTS | 314 | 297 [91.5, 96.6] | 17 | 253 [75.8, 84.6] | 297 / 253 |
 | EkstaP | 322 | 321 [98.3, 100.0] | 1 | 317 [96.4, 99.3] | 321 / 317 |
 | traditional rule | 322 | 322 [98.8, 100.0] | 0 | 302 [90.6, 95.9] | 322 / 302 |
@@ -682,7 +682,7 @@ Policy, the same for every tool: run the selection; if a selected test fails (th
 | Tool | n | Escalate (original) | Plain mean / median share | Policy mean / median share | End-to-end median, plain → policy (n) |
 |---|---|---|---|---|---|
 | ValueRTS | 608 | 116 (116) | 34.0% / 14.9% | 43.3% / 21.0% | 35.3% → 45.2% (608) |
-| testmon | 608 | 109 (101) | 39.5% / 20.1% | 49.3% / 44.2% | 23.6% → 50.6% (608) |
+| testmon | 608 | 109 (101) | 35.6% / 17.3% | 45.6% / 29.3% | 21.9% → 34.7% (608) |
 | NameRTS | 607 | 102 (102) | 45.0% / 38.5% | 50.3% / 59.6% | 40.2% → 62.1% (607) |
 | EkstaP | 608 | 109 (109) | 84.1% / 100.0% | 84.4% / 100.0% | 100.6% → 100.6% (608) |
 | traditional rule | 608 | 116 (116) | 74.1% / 100.0% | 76.4% / 100.0% | 100.0% → 100.0% (608) |
@@ -692,7 +692,7 @@ Per project, policy mean / median share (escalations), plain mean beside:
 | Project | ValueRTS | testmon | NameRTS | EkstaP | traditional rule |
 |---|---|---|---|---|---|
 | dask | 48.5% / 29.1% (8); plain 41.8% | 49.9% / 69.6% (8); plain 42.5% | 66.5% / 85.2% (8); plain 62.0% | 100.0% / 100.0% (8); plain 100.0% | 66.3% / 100.0% (8); plain 62.7% |
-| datasette | 58.6% / 63.7% (6); plain 58.1% | 94.0% / 94.7% (6); plain 93.6% | 66.8% / 82.8% (6); plain 64.2% | 98.1% / 100.0% (6); plain 98.1% | 76.9% / 100.0% (6); plain 76.8% |
+| datasette | 58.6% / 63.7% (6); plain 58.1% | 50.7% / 57.2% (6); plain 48.2% | 66.8% / 82.8% (6); plain 64.2% | 98.1% / 100.0% (6); plain 98.1% | 76.9% / 100.0% (6); plain 76.8% |
 | loguru | 40.5% / 16.2% (5); plain 39.1% | 57.6% / 81.9% (5); plain 56.5% | 42.6% / 14.3% (4); plain 42.4% | 72.5% / 95.4% (5); plain 72.3% | 76.9% / 100.0% (5); plain 76.9% |
 | pvlib | 35.2% / 3.7% (14); plain 9.3% | 38.9% / 18.8% (12); plain 18.3% | 28.2% / 1.3% (11); plain 8.6% | 92.0% / 100.0% (14); plain 92.0% | 73.1% / 100.0% (14); plain 63.1% |
 | pygments | 21.7% / 2.1% (8); plain 10.5% | 14.2% / 4.7% (4); plain 6.9% | 2.3% / 0.0% (1); plain 0.6% | 4.0% / 0.0% (1); plain 2.6% | 90.0% / 100.0% (8); plain 90.0% |
@@ -708,7 +708,7 @@ Wilcoxon signed-rank on policy shares, paired by change (median difference with 
 
 | ValueRTS against | n | clusters | VR median | other median | median difference | VR lower / equal / higher | p | rank-biserial |
 |---|---|---|---|---|---|---|---|---|
-| testmon | 608 | 12 (few) | 21.0% | 44.2% | +0.0 pp [+0.0, +0.0] | 204 / 189 / 215 | 0.0272 | -0.1245 |
+| testmon | 608 | 12 (few) | 21.0% | 29.3% | +0.0 pp [+0.0, +0.2] | 177 / 187 / 244 | 0.2140 | 0.0699 |
 | NameRTS | 607 | 12 (few) | 21.4% | 59.6% | +0.0 pp [+0.0, +0.0] | 241 / 164 / 202 | <0.0001 | -0.2624 |
 
 **held-out, scenario S, every pair**
@@ -785,7 +785,7 @@ Per group: median share of test time; median end-to-end share (stored figures, *
 | under 1 min (8 projects) | EkstaP | 403 | 100.0% | 101.8% | -0.8 | 65.5% |
 | under 1 min (8 projects) | traditional rule † | 404 | 100.0% | 100.0% | 0.0 | 0.0% |
 | 1 to 10 min (7 projects) | ValueRTS | 352 | 16.7% | 22.0% | 68.3 | 13.9% |
-| 1 to 10 min (7 projects) | testmon | 352 | 73.2% | 75.1% | 41.9 | 12.8% |
+| 1 to 10 min (7 projects) | testmon | 352 | 45.1% | 47.5% | 49.0 | 5.1% |
 | 1 to 10 min (7 projects) | NameRTS | 352 | 52.4% | 54.8% | 59.5 | 13.1% |
 | 1 to 10 min (7 projects) | EkstaP | 352 | 100.0% | 100.9% | -1.1 | 83.5% |
 | 1 to 10 min (7 projects) | traditional rule † | 352 | 100.0% | 100.0% | 0.0 | 0.0% |
@@ -809,7 +809,7 @@ Per project (same columns, median share / median end-to-end / median s saved / n
 | sqlglot | under 1 min | 70.9% / 102.4% / -1.1 / 51.9% | 45.4% / 50.7% / 20.8 / 42.3% | 97.7% / 106.7% / -4.0 / 59.6% | 100.0% / 102.6% / -1.4 / 96.2% | 100.0% / 100.0% / 0.0 / 0.0% |
 | sphinx | 1 to 10 min | 20.3% / 47.1% / 33.2 / 20.0% | 19.1% / 21.5% / 48.3 / 10.0% | 61.8% / 68.1% / 19.5 / 36.0% | 100.0% / 102.0% / -1.3 / 92.0% | 100.0% / 100.0% / 0.0 / 0.0% |
 | loguru | 1 to 10 min | 16.2% / 16.5% / 59.9 / 20.0% | 81.5% / 83.0% / 12.3 / 12.0% | 14.3% / 15.9% / 58.4 / 12.0% | 95.3% / 96.2% / 2.7 / 38.0% | 100.0% / 100.0% / 0.0 / 0.0% |
-| datasette | 1 to 10 min | 63.7% / 64.2% / 35.7 / 15.4% | 93.7% / 100.6% / -0.5 / 53.8% | 77.7% / 80.4% / 13.8 / 1.9% | 100.0% / 101.4% / -1.1 / 98.1% | 100.0% / 100.0% / 0.0 / 0.0% |
+| datasette | 1 to 10 min | 63.7% / 64.2% / 35.7 / 15.4% | 45.5% / 50.0% / 36.9 / 1.9% | 77.7% / 80.4% / 13.8 / 1.9% | 100.0% / 101.4% / -1.1 / 98.1% | 100.0% / 100.0% / 0.0 / 0.0% |
 | pylint | 1 to 10 min | 18.8% / 23.9% / 76.6 / 12.0% | 39.4% / 41.2% / 61.5 / 0.0% | 90.2% / 93.7% / 7.1 / 22.0% | 100.0% / 101.5% / -1.6 / 92.0% | 100.0% / 100.0% / 0.0 / 0.0% |
 | seaborn | 1 to 10 min | 12.1% / 15.7% / 215.5 / 6.0% | 26.5% / 27.6% / 200.8 / 0.0% | 30.1% / 30.8% / 179.9 / 0.0% | 100.0% / 100.4% / -0.9 / 72.0% | 100.0% / 100.0% / 0.0 / 0.0% |
 | xarray | 1 to 10 min | 15.8% / 23.8% / 312.3 / 22.0% | 18.3% / 21.6% / 297.5 / 12.0% | 38.0% / 39.6% / 251.6 / 20.0% | 100.0% / 101.0% / -4.3 / 94.0% | 100.0% / 100.0% / 0.0 / 0.0% |
@@ -832,7 +832,7 @@ Seconds per project (medians over its S pairs). Marks: ‡ ValueRTS selection ti
 | sqlglot | 53.8 | 15.6 | 2.2 | -1.1 | 20.8 | § 52 |
 | sphinx | 63.3 | 14.0 | 1.8 | 33.2 | 48.3 | * 28 |
 | loguru | 73.0 | 0.2 | 1.1 | 59.9 | 12.3 | ‡ 50 |
-| datasette | 87.9 | 0.5 | 5.5 | 35.7 | -0.5 | § 52 |
+| datasette | 87.9 | 0.5 | 2.7 | 35.7 | 36.9 | § 52 |
 | pylint | 99.1 | 5.4 | 1.9 | 76.6 | 61.5 | ‡ 50 |
 | seaborn | 262.2 | 9.4 | 3.2 | 215.5 | 200.8 | ‡ 50 |
 | xarray | 385.5 | 3.0 | 11.3 | 312.3 | 297.5 | * 50 |
@@ -917,7 +917,7 @@ The ten largest (tests added over off; files with tests added, up to 5: tests ad
 |---|---|---|---|---|---|---|
 | boto3 | 512.3 (v2.5.1 row 50) | 531.6 | 1.0 | 653.8 | 56.0 | 11.7 |
 | dask | 482.7 (v2.5.1 row 50) | 466.8 | 1.0 | 1600.8 | 471.6 | 3.4 |
-| datasette | 96.5 (v2.5.1 row 27; earlier recorder (stored row) 25) | 38.6 | 2.5 | 47.1 | 0.2 | 260.8 |
+| datasette | 96.5 (v2.5.1 row 27; earlier recorder (stored row) 25) | 38.6 | 2.5 | 47.1 | 45.0 | 1.0 |
 | fsspec | 29.6 (v2.5.1 row 50) | 24.1 | 1.2 | 76.0 | 26.0 | 2.9 |
 | loguru | 32.2 (earlier recorder (stored row) 50) | 44.5 | 0.7 | 88.8 | 31.0 | 2.9 |
 | networkx | 96.4 (v2.5.1 row 50) | 47.5 | 2.0 | 229.2 | 46.6 | 4.9 |
