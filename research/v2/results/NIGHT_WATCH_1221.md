@@ -3517,3 +3517,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: 9 running (sqlalchemy nrek 8, in their first pairs since 19:17-19:18Z, ~56 min, no ok row yet, no new error;
   urllib3 isolation c3). Load 9, 88 GiB available, disk 58 GB. B1c causes diagnosis done (578bd6b05), sent.
 - PC: datasette timing block running; C: 38 GB.
+
+## 2026-12-24T20:24Z: sqlalchemy NameRTS round: first pairs and projection (user's item 5)
+- First 6 ok rows (ranks 1, 2, 3, 5, 6, 7; ended 20:22-20:23Z): 3,863-3,934 s each (median ~3,904 s, ~65 min), 8 runs
+  side by side (one core each). Both tools' entries present, no error. Projection: 50 pairs left over 8 places =
+  ~6.3 rounds x ~65 min = ~6.8 h: finish ~03:00-04:00Z on 25 Dec (cloud machine; not a timing figure).
