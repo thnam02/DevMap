@@ -3431,3 +3431,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: no failed unit; 12 running: xarray nrek 8 (long places), held-out NameRTS isolation 4; pylint nrek at r39.
   sqlalchemy "more" finished (168 rows, 0 errors); its nrek follows xarray's. Load 17, 37 GiB available, disk 49 GB.
 - PC: 30 tmux sessions, C: 38 GB, git clean.
+
+## 2026-12-24T16:44Z: check 16:44Z
+- Cloud: no failed unit; 12 running: xarray nrek 8, held-out NameRTS isolation 4. Load 47 (1 min) / 29 (5 min):
+  a short peak, not 5 minutes above 40, nothing stopped. 98 GiB available, disk 47 GB. PC: C: 38 GB, git clean.
