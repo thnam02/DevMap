@@ -3848,3 +3848,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   differing check every lane stops and nothing more starts; then write, summary, resume marker, rest of the replay.
 - v262_jobs3's loop (pid 2649998, this session's) stopped 10:46:47Z between items; its b1 sympy process (3777998) runs
   on as a lane. Lanes runner in tmux abllanes from 10:46:47Z.
+
+## 2026-12-25T10:48Z: check 10:47Z
+- PC: lanes runner up (tmux abllanes); lane 1 (pvlib check) running since 10:47:07Z, the next lane starts ~10:52Z;
+  sympy 19 of 50. MemAvailable 21.4 GiB, load 2.3, C: 46 GB, 33 sessions.
+- Cloud: still unreachable (ssh connect timeout).
