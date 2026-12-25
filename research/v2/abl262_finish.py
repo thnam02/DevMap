@@ -96,7 +96,16 @@ def lanes():
         busy = running(f"abl262.py b1 {p}$") or running(f"abl262_check.py run {p}$")
         out.append((f"B1 {p}", d >= n and not busy, f"{d} of {n} items with a record" + ("; running" if busy else "")))
     l3 = last_line(r"abl262_lanes: lane b3 exit")
-    out.append(("B3", (not running("abl262.py b3$")) and " exit 0 " in l3, l3[:80] or "no exit line"))
+    import abl262_b3split as B3S
+    split3 = os.path.exists(B3S.QUEUE)
+    m3 = os.path.exists(B3S.MERGED)
+    out.append(("B3", (not running("abl262.py b3$")) and " exit 0 " in l3 and (m3 or not split3),
+                (l3[:80] or "no exit line") + (("; parts merged" if m3 else "; not merged") if split3 else "")))
+    for k in B3S.lanes():
+        d3 = os.path.exists(os.path.join(B3S.Q, f"done-{k}"))
+        f3 = os.path.exists(os.path.join(B3S.Q, f"failed-{k}"))
+        out.append((f"B3 part lane {k}", d3 and not running(f"abl262_b3split.py run {k}$"),
+                    "done" if d3 else ("failed again (records kept)" if f3 else "running")))
     l1 = last_line(r"abl262_lanes: lane b1b exit")
     merged = os.path.exists(os.path.join(PARTS, "merged"))
     out.append(("B1b main", (not running("abl262.py b1b$")) and " exit 0 " in l1 and merged,
@@ -239,6 +248,9 @@ def check():
     mok, msg = merge_check()
     print(f"B1b merge check {'passed' if mok else 'not passed'}: " + "; ".join(msg))
     bok, bmsg = b3_check()
+    import abl262_b3split as B3S
+    sok, smsg = B3S.merge_check()
+    bok, bmsg = bok and sok, bmsg + [smsg]
     print(f"B3 check {'passed' if bok else 'not passed'}: " + "; ".join(bmsg))
     return all(ok for _, ok, _ in ls) and mok and bok, ls, msg + bmsg
 
