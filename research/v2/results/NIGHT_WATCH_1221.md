@@ -3734,3 +3734,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 2,298 cloud result files never on the PC (trace10 1,084, design_audit 995, jobs 201 incl. aside records, old
   cloud_equiv runs): earlier work, not tonight's rounds. Copied, not committed, to ~/proviso-work/cloud-results-1225
   (outside the repo) with a sha256 check, so a stop loses nothing.
+
+## 2026-12-25T03:06Z: FRONTIER_20261225 written (user's request of 25 Dec)
+- pytest-impacted rows pulled from the cloud and committed (results/impacted/rows.jsonl 138bd3a3f, sha256 f17f1dd4f7cd1a13;
+  the PC's 5 smoke rows its unchanged prefix). frontier_20261225.py 6e03b9c72 (committed before any number; tested on
+  /dev/shm output and, for B1c, on the cloud; one fix before the commit: B1b's 9 cases without a stored failing list
+  scored as stats_ab does). One run after the ablation started (21:20Z) and after sqlalchemy's B1c NameRTS/EkstaP round
+  was in on the PC (56 of 56, sha256 equal to the cloud's): FRONTIER_20261225.json d7026b9f6, .md 46bff41b9.
+- Paper benchmarks reproduce PAPER_NUMBERS_20261224 (B1 S ValueRTS 113/116, testmon 103 (92), NameRTS 96, EkstaP 109);
+  B1c reproduces SCORE_20261224 for ValueRTS/testmon/traditional (173, 161 (146), 176 of 177). Descriptive; no test.
