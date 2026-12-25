@@ -3869,3 +3869,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sphinx ~1.7 h, check ~0.6 h. Projected end of the ablation ~19:00-20:00Z today (25 Dec), set by sqlalchemy, dask,
   sympy and B3; ABLATION_V262.md right after. Per-item times vary by commit: an estimate.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T12:14Z: check 12:14Z
+- PC: 8 lanes, no failure: sympy 23/50, pvlib check 47/50 (compare at its end), sqlalchemy 9, dask 5, xarray 14,
+  sphinx 18, B3 47/374, B1b 30/295. MemAvailable 16.3 GiB, load 10.6, C: 45 GB, 33 sessions.
+- Cloud: still unreachable (ssh connect timeout).
