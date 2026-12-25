@@ -4028,3 +4028,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Result: pytest-8428 rebuilt commit a8827a4f14 = base commit -> run, default selection equal to the stored row ->
   admitted (merged after the B3 lane ends). pytest-11143, -11160, -11178, -11217: rebuilt commit id differs from the
   stored base commit -> "not reproducible: the rebuilt commit id differs"; no second try.
+
+## 2026-12-25T17:44Z: check 17:44Z
+- Projected ends: B1 sympy 42/50 ~19:34Z; B1 sqlalchemy 37/52 19.1 min/item ~22:30Z; B3 208/374 ~22:33Z; B1b part
+  sympy 22/25 ~17:53Z (then the single lane merges). B1b rebuilt 22 and B3 rebuilt 5 done, waiting for merges. No
+  timed-out item, no lane failure. MemAvailable 16.5 GiB, load 5.2, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
