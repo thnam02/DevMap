@@ -1,0 +1,130 @@
+{
+ "at": "2026-12-21T12:44:49Z",
+ "projects": {
+  "datasette": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "loguru": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "pvlib": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "pygments": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "pylint": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "seaborn": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "sqlglot": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "sympy": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "xarray": {
+   "examined": 1,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "dask": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  },
+  "sqlalchemy": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [
+    0,
+    1,
+    2
+   ],
+   "done": false,
+   "stop": null
+  },
+  "sphinx": {
+   "examined": 0,
+   "eligible": 0,
+   "core": 0,
+   "breaking": 0,
+   "extension_breaking": 0,
+   "pending_timeout_rerun": [],
+   "done": false,
+   "stop": null
+  }
+ },
+ "note": "plain runs only; no tool has run"
+}
