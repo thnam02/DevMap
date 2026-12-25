@@ -4103,3 +4103,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Test since 21:02Z: sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet run again by the part runner (tree
   abl262s0), still running; no part lane before its result is in the plan.
 - B3 single lane 266/374 meanwhile. Load 3.1, MemAvailable 19.7 GiB, C: 48 GB. Cloud: still unreachable.
+
+## 2026-12-25T21:18Z: 21:16Z B3 split test DIFFER: split dropped, single lane kept
+- Test 21:02:52Z-21:16:19Z on sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet: compare exit 1; result and
+  time appended to the plan (c1fcb878e). Per the rule the split is dropped; no queue written, the single lane was not
+  held or restarted and goes on untouched.
+- The only differing fields: e2e_pct of every variant (e.g. proviso 111.01 vs 109.28, snapshot 0.68 vs 0.66). b3.py
+  line 938: e2e_pct = 100 * (sel_s + test_s) / universe_s, i.e. it carries the selection's wall time; the compare
+  ignores only at and selection_s. Selected sets, missed and missed_visible, checks: identical. Asked the user whether
+  e2e_pct counts as a clock field (then the test is EQUAL and the split can go ahead); not acted on.
