@@ -108,9 +108,9 @@ def check(rec, raw):
     sel, te = _stored(rid)
     mine = rec["R"]["proviso"]
     why = []
-    if raw is None:
-        if len(sel) < (rec.get("universe") or 0):
-            why.append("default selection full here, not in the stored row")
+    if sel is None or raw is None:   # None: the selection was the full suite
+        if (sel is None) != (raw is None):
+            why.append(f"full suite {'here' if raw is None else 'in the stored row'} only")
     elif sorted(raw) != sorted(sel):
         why.append(f"selected set differs ({len(raw)} vs stored {len(sel)}; "
                    f"{len(set(raw) - set(sel))} only here, {len(set(sel) - set(raw))} only stored)")
