@@ -89,7 +89,7 @@ def run(only):
         got = fetch(tree, src, want)
         if got or not want:
             return got
-        x, _ = MD.case_of(CUR["id"])
+        x = SP.load_instances()[MD.case_of(CUR["id"])[0]["instance"]]   # the SWE instance, as b3.base_tree's x
         clone = SP.repo_clone(x["instance_id"].rsplit("-", 1)[0])
         b1b.git(tree, "fetch", "-q", clone, x["base_commit"], check=False)
         PL.plain_checkout(tree, x["base_commit"])
