@@ -1,7 +1,7 @@
 # Morning report, 25 December 2026
 
 Scoring rule: missed_visible (visible rule) is the main figure; the original rule is beside it in brackets.
-Status as of 03:10Z (earlier versions 01:00Z 7a65e7d3f, 01:20Z 59c98ae3f). Every decision is in results/NIGHT_WATCH_1221.md with its time.
+Status as of 04:50Z (earlier versions 01:00Z 7a65e7d3f, 01:20Z 59c98ae3f, 03:10Z 0fd837123). Every decision is in results/NIGHT_WATCH_1221.md with its time.
 
 ## Cloud
 
@@ -48,7 +48,7 @@ Status as of 03:10Z (earlier versions 01:00Z 7a65e7d3f, 01:20Z 59c98ae3f). Every
 | Item | State | Commits |
 |---|---|---|
 | 1. sympy order-in-file replay, one commit per project | done 21:20Z (sympy 50 rows) | pvlib ffa1c6bac, pygments 1343190c1, loguru c2e510ba6, datasette 01219d9d4, sqlglot e68641bb2, pylint 5d91d6ed5, seaborn a847fd168, sympy 67e00acfd |
-| 2. ablation with proviso-v2.6.2 | running: B1 pvlib, pygments, loguru, datasette complete; sqlglot from 02:38Z; ~256 of ~1,290 items (B1 ~620, B1b 295, B3 374) | pvlib b8ef664ea, pygments ac6d4fe0f, loguru 65e30bfd3, datasette bb12b0b83 (first one-record commits 8057ba2a6, 380909c94, dc7d72018, a32e98caf) |
+| 2. ablation with proviso-v2.6.2 | running: B1 pvlib, pygments, loguru, datasette, sqlglot complete; pylint from 04:37Z; ~308 of ~1,290 items (B1 ~620, B1b 295, B3 374) | pvlib b8ef664ea, pygments ac6d4fe0f, loguru 65e30bfd3, datasette bb12b0b83, sqlglot 094cb1b91 (first one-record commits 8057ba2a6, 380909c94, dc7d72018, a32e98caf) |
 | 3. rest of the replay | waits for the ablation table to be sent (runner v262_jobs3) | - |
 | 4. FRONTIER_20261225.md | done ~03:00Z, sent; reproduces PAPER_NUMBERS_20261224 and SCORE_20261224 | md 46bff41b9, json d7026b9f6 (script 6e03b9c72 first; pytest-impacted rows pulled 138bd3a3f) |
 | 4. causes and affected-tests, re-recorded testmon rows | done | CAUSES_ALL_TOOLS 2a65e63fd, AFFECTED_VS_FAILING 019d5f7c2 (script cfd705ef5; old copies 4cc5138e5, c2f055c41) |
