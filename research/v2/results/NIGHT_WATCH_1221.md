@@ -3948,3 +3948,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: 7 lanes, no failure: sympy 32/50, sqlalchemy 29/52, dask 36/50, xarray 43/50 (the long item ended), B3 132/374,
   B1b single lane 97, B1b part sympy 4/25. MemAvailable 16.1 GiB, load 6.6, C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T15:44Z: check 15:44Z
+- PC: B1 xarray done 50/50, committed f81489c81 (15:30Z). Lanes, no failure: sympy 34/50, sqlalchemy 30/52, dask
+  41/50, B3 139/374, B1b single lane 114, B1b part sympy 7/25. MemAvailable 15.4 GiB, load 6.7, C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
