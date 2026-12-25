@@ -42,3 +42,20 @@ variants of abl251 plus each fallback and v2.6 fix, Track E's v2.6.0 default row
   different commit id" (seaborn 15, xarray 77), listed per instance in the report. No further rebuild attempts.
 - The report gives, per set (B1 per project, B1b per repository and in all, B3), the instances the ablation covers out
   of those planned.
+
+## 4. B1b pytest instances without their original install (2026-12-25)
+
+The 7 B1b pytest instances end at once in the single lane (14:31Z, and again on its restart at 14:39Z) with
+"pytest: the original install's version for <commit> is not unique in uv's cache: []": the editable build that
+pytest's original B1b install produced for the instance's fixed commit, from which the version file is written
+(valuerts_only._original_version), is no longer in uv's cache.
+
+- **Not run (7 instances):** "not run: the original pytest install for the instance's commit is no longer in uv's
+  cache": pytest-dev__pytest-11125, pytest-dev__pytest-11143, pytest-dev__pytest-11148, pytest-dev__pytest-11160,
+  pytest-dev__pytest-11178, pytest-dev__pytest-11217, pytest-dev__pytest-8428. No rebuild, no change to uv's cache or
+  any environment.
+- The B1b merge check accepts three states per instance, and their total must be 295: recorded (a timed-out record
+  counts), not reproducible (section 3: the 92, and any of the 22 that fail admission), not run (these 7). The
+  coverage section gives the three groups apart, per repository.
+- B3's pytest cases do not read uv's cache (B3's code path writes no install files): 3 of its 8 were recorded at
+  16:40Z; any B3 case that fails the same way is listed as not run under this rule.
