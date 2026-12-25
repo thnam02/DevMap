@@ -3914,3 +3914,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   48 (12 end-to-end tests without final-tool times). B1 VR vs testmon Holm 0.0430; B3 VR vs EkstaP Holm 0.0137.
   Result against the draft: B1 end-to-end VR vs testmon no longer significant (Holm 0.9275; medians 23.6% vs 20.0%).
   Recorded, not acted on.
+
+## 2026-12-25T14:14Z: check 14:14Z
+- PC: 7 lanes, no failure: sympy 29/50, sqlalchemy 26/52, dask 24/50, xarray 37/50 (item 1a734b7839 running since
+  13:34Z, 40 min: watched), sphinx 46/50, B3 109/374, B1b 54/295. Split runner (tmux ablsplit) waiting for the first
+  B1 lane to end; no side.hold. MemAvailable 16.7 GiB, load 9.4, C: 49 GB, 35 sessions.
+- Cloud: still unreachable (ssh connect timeout).
