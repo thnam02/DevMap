@@ -3743,3 +3743,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   was in on the PC (56 of 56, sha256 equal to the cloud's): FRONTIER_20261225.json d7026b9f6, .md 46bff41b9.
 - Paper benchmarks reproduce PAPER_NUMBERS_20261224 (B1 S ValueRTS 113/116, testmon 103 (92), NameRTS 96, EkstaP 109);
   B1c reproduces SCORE_20261224 for ValueRTS/testmon/traditional (173, 161 (146), 176 of 177). Descriptive; no test.
+
+## 2026-12-25T03:08Z: cloud done; morning report updated
+- Backup of the 2,298 never-pulled cloud result files: 2,298 of 2,298 in ~/proviso-work/cloud-results-1225 (799 MB),
+  sha256 equal; not committed.
+- FRONTIER_20261225 written by the helper (md 46bff41b9, json d7026b9f6), sent.
+- MORNING_REPORT_1225.md 0fd837123 (status 03:10Z): "the cloud machine can be stopped now". Not stopped (user's).
