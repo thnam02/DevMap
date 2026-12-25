@@ -4095,3 +4095,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ~08:00Z. Still past the 06:00Z line and before 13:00Z. Split by sympy instance still asked (no answer); one lane
   goes on. Load 1.6, MemAvailable 20.4 GiB, C: 48 GB; no timed-out item, no failure.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T21:14Z: check 21:14Z, B3 split under way (user's go)
+- ABLATION_V262_PLAN.md section 6 2f46def59 (split by whole sympy instance, claims, lanes by the memory guard, merge
+  check); abl262_b3split.py 00e129f68; abl262.py 97c6f2bf1; lanes/abl262_b3split.sh 0c6b64d6c (tmux ablb3s);
+  abl262_itemlimit.py d338e80a5; abl262_finish.py c2743852c; watchdog and finisher restarted 21:02Z.
+- Test since 21:02Z: sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet run again by the part runner (tree
+  abl262s0), still running; no part lane before its result is in the plan.
+- B3 single lane 266/374 meanwhile. Load 3.1, MemAvailable 19.7 GiB, C: 48 GB. Cloud: still unreachable.
