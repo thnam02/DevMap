@@ -4034,3 +4034,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sympy 22/25 ~17:53Z (then the single lane merges). B1b rebuilt 22 and B3 rebuilt 5 done, waiting for merges. No
   timed-out item, no lane failure. MemAvailable 16.5 GiB, load 5.2, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T18:09Z: 18:09Z B1b complete
+- Part lane sympy 25/25; the single lane merged it (174 records, no instance in two sources), exit 0, committed
+  d017db35d; the 22 admitted rebuilt instances merged (196 records, none in two sources), committed 91a670cf2. B1b:
+  196 recorded + 92 not reproducible + 7 not run = 295. Split runner and rebuilt lane ended.
