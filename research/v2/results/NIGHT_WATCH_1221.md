@@ -4135,3 +4135,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ...) has run 48 min, under the 2 h item limit (it fires at 00:26Z if still running). Projected end ~10:40Z to
   ~11:30Z. Split still dropped; the e2e_pct question still open. Load 0.9, MemAvailable 20.6 GiB, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T23:44Z: check 23:44Z
+- B3 single lane 276/374: case sympy__sympy-21567::test/20240728_sweagent... since 22:26Z (78 min), working (an
+  importstate subprocess at ~97% CPU); the 2 h item limit fires at 00:26Z if it is still running. Projected end
+  ~11:00Z to ~12:00Z. Split still dropped; the e2e_pct question still open. MemAvailable 20.6 GiB, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
