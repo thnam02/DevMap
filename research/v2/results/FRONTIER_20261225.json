@@ -1,0 +1,1341 @@
+{
+ "benches": {
+  "B1 S": {
+   "breaking_cases": 116,
+   "cases": 608,
+   "common_set": 607,
+   "pytest_impacted_ran": {
+    "default": {
+     "case_set_pairs": 608,
+     "case_set_pairs_with_entry": 608,
+     "rows_error": 0,
+     "rows_harness_error": 0,
+     "rows_ok": 608
+    },
+    "no-dep-files": {
+     "case_set_pairs": 608,
+     "case_set_pairs_with_entry": 608,
+     "rows_error": 0,
+     "rows_harness_error": 0,
+     "rows_ok": 608
+    }
+   },
+   "share_cases": 608,
+   "sources": {
+    "EkstaP": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row)"
+    },
+    "NameRTS": {
+     "entries_by_source": {
+      "isolated": 378,
+      "single-process": 229
+     },
+     "rows": "namerts_final rows: isolated entry where usable, else the stored single-process entry"
+    },
+    "ValueRTS": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "Track E rerun-v2.6.0 rows (stats_causes.rerun_row): the v2.6.0 default entry"
+    },
+    "ValueRTS order-in-file": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "Track E rerun-v2.6.0-orderinfile rows: their `proviso` entry (v2.6.0 + order-in-file)"
+    },
+    "pytest-impacted (default)": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "results/impacted/rows.jsonl, config default"
+    },
+    "pytest-impacted (no-dep-files)": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "results/impacted/rows.jsonl, config no-dep-files"
+    },
+    "testmon": {
+     "entries_by_source": {
+      "24 Dec re-recording": 52,
+      "stored recording": 556
+     },
+     "rows": "counted entry; the 24 Dec re-recordings substituted (cwdguard-20261224, regen_tmcg_20261224.transplant)"
+    },
+    "traditional rule": {
+     "entries_by_source": {
+      "rows": 608
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row; selects on ValueRTS's map)"
+    }
+   },
+   "tools": {
+    "EkstaP": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 109,
+     "complete_original": 109,
+     "no_failing_selected": 7,
+     "no_failing_selected_original": 7,
+     "share": {
+      "mean": 0.8412,
+      "median": 1.0,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.841,
+      "median": 1.0,
+      "n": 607
+     }
+    },
+    "NameRTS": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 96,
+     "complete_original": 96,
+     "no_failing_selected": 14,
+     "no_failing_selected_original": 14,
+     "share": {
+      "mean": 0.4526,
+      "median": 0.3847,
+      "n": 607
+     },
+     "share_common": {
+      "mean": 0.4526,
+      "median": 0.3847,
+      "n": 607
+     }
+    },
+    "ValueRTS": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 113,
+     "complete_original": 113,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.345,
+      "median": 0.1508,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.3456,
+      "median": 0.1522,
+      "n": 607
+     }
+    },
+    "ValueRTS order-in-file": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 113,
+     "complete_original": 113,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.435,
+      "median": 0.3399,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.4356,
+      "median": 0.3423,
+      "n": 607
+     }
+    },
+    "pytest-impacted (default)": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 103,
+     "complete_original": 103,
+     "no_failing_selected": 12,
+     "no_failing_selected_original": 12,
+     "share": {
+      "mean": 0.8205,
+      "median": 0.9999,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.8202,
+      "median": 0.9999,
+      "n": 607
+     }
+    },
+    "pytest-impacted (no-dep-files)": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 102,
+     "complete_original": 102,
+     "no_failing_selected": 13,
+     "no_failing_selected_original": 13,
+     "share": {
+      "mean": 0.7983,
+      "median": 0.9999,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.798,
+      "median": 0.9999,
+      "n": 607
+     }
+    },
+    "testmon": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 103,
+     "complete_original": 92,
+     "no_failing_selected": 7,
+     "no_failing_selected_original": 15,
+     "share": {
+      "mean": 0.3561,
+      "median": 0.1731,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.3567,
+      "median": 0.1732,
+      "n": 607
+     }
+    },
+    "traditional rule": {
+     "breaking_cases": 116,
+     "breaking_scored": 116,
+     "breaking_scored_original": 116,
+     "complete": 116,
+     "complete_original": 116,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.7411,
+      "median": 1.0,
+      "n": 608
+     },
+     "share_common": {
+      "mean": 0.7423,
+      "median": 1.0,
+      "n": 607
+     }
+    }
+   }
+  },
+  "B1b": {
+   "breaking_cases": 184,
+   "cases": 184,
+   "common_set": 167,
+   "pytest_impacted_ran": {
+    "default": {
+     "case_set_pairs": 184,
+     "case_set_pairs_with_entry": 184,
+     "rows_error": 1,
+     "rows_harness_error": 0,
+     "rows_ok": 184
+    },
+    "no-dep-files": {
+     "case_set_pairs": 184,
+     "case_set_pairs_with_entry": 184,
+     "rows_error": 1,
+     "rows_harness_error": 0,
+     "rows_ok": 184
+    }
+   },
+   "share_cases": 184,
+   "sources": {
+    "EkstaP": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row)"
+    },
+    "NameRTS": {
+     "entries_by_source": {
+      "isolated": 131,
+      "single-process": 36
+     },
+     "rows": "namerts_final rows: isolated entry where usable, else the stored single-process entry"
+    },
+    "ValueRTS": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "Track E rerun-v2.6.0 rows (stats_causes.rerun_row): the v2.6.0 default entry"
+    },
+    "ValueRTS order-in-file": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "Track E rerun-v2.6.0-orderinfile rows: their `proviso` entry (v2.6.0 + order-in-file)"
+    },
+    "pytest-impacted (default)": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "results/impacted/rows.jsonl, config default"
+    },
+    "pytest-impacted (no-dep-files)": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "results/impacted/rows.jsonl, config no-dep-files"
+    },
+    "testmon": {
+     "entries_by_source": {
+      "24 Dec re-recording": 86,
+      "stored recording": 97
+     },
+     "rows": "counted entry; the 24 Dec re-recordings substituted (cwdguard-20261224, regen_tmcg_20261224.transplant)"
+    },
+    "traditional rule": {
+     "entries_by_source": {
+      "rows": 184
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row; selects on ValueRTS's map)"
+    }
+   },
+   "tools": {
+    "EkstaP": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 180,
+     "complete_original": 180,
+     "no_failing_selected": 2,
+     "no_failing_selected_original": 2,
+     "share": {
+      "mean": 0.9286,
+      "median": 1.0,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.9413,
+      "median": 1.0,
+      "n": 167
+     }
+    },
+    "NameRTS": {
+     "breaking_cases": 184,
+     "breaking_scored": 167,
+     "breaking_scored_original": 167,
+     "complete": 155,
+     "complete_original": 155,
+     "no_failing_selected": 11,
+     "no_failing_selected_original": 11,
+     "share": {
+      "mean": 0.4862,
+      "median": 0.4866,
+      "n": 167
+     },
+     "share_common": {
+      "mean": 0.4862,
+      "median": 0.4866,
+      "n": 167
+     }
+    },
+    "ValueRTS": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 184,
+     "complete_original": 184,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.4376,
+      "median": 0.2824,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.3898,
+      "median": 0.2538,
+      "n": 167
+     }
+    },
+    "ValueRTS order-in-file": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 184,
+     "complete_original": 184,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.538,
+      "median": 0.576,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.5002,
+      "median": 0.5567,
+      "n": 167
+     }
+    },
+    "pytest-impacted (default)": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 167,
+     "complete_original": 167,
+     "no_failing_selected": 14,
+     "no_failing_selected_original": 14,
+     "share": {
+      "mean": 0.759,
+      "median": 1.0,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.7517,
+      "median": 1.0,
+      "n": 167
+     }
+    },
+    "pytest-impacted (no-dep-files)": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 166,
+     "complete_original": 166,
+     "no_failing_selected": 15,
+     "no_failing_selected_original": 15,
+     "share": {
+      "mean": 0.7536,
+      "median": 1.0,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.7457,
+      "median": 1.0,
+      "n": 167
+     }
+    },
+    "testmon": {
+     "breaking_cases": 184,
+     "breaking_scored": 183,
+     "breaking_scored_original": 183,
+     "complete": 180,
+     "complete_original": 174,
+     "no_failing_selected": 2,
+     "no_failing_selected_original": 6,
+     "share": {
+      "mean": 0.3972,
+      "median": 0.2467,
+      "n": 183
+     },
+     "share_common": {
+      "mean": 0.3831,
+      "median": 0.2017,
+      "n": 167
+     }
+    },
+    "traditional rule": {
+     "breaking_cases": 184,
+     "breaking_scored": 184,
+     "breaking_scored_original": 184,
+     "complete": 184,
+     "complete_original": 184,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.613,
+      "median": 0.9525,
+      "n": 184
+     },
+     "share_common": {
+      "mean": 0.5828,
+      "median": 0.7593,
+      "n": 167
+     }
+    }
+   }
+  },
+  "B1c": {
+   "breaking_cases": 177,
+   "cases": 657,
+   "common_set": 457,
+   "later_round_files": {
+    "results/b1c/dask/more.jsonl": {
+     "bytes": 1937588,
+     "rows": 174,
+     "sha256": "d89d5ad25434755d3ae01af968c6b4cab465fb2520a98dc0d5ec6959d05ead61"
+    },
+    "results/b1c/dask/tools-nrek.jsonl": {
+     "bytes": 553944,
+     "rows": 58,
+     "sha256": "f95c52b584e10a88203ea60c066d04ae22c73800e16bcfc51a29187bb0e1d76b"
+    },
+    "results/b1c/datasette/more.jsonl": {
+     "bytes": 1849087,
+     "rows": 328,
+     "sha256": "2226aace426646955b7bd26d5d7e9de740af1e094755c590ea1bc34e4203e483"
+    },
+    "results/b1c/datasette/tools-nrek.jsonl": {
+     "bytes": 825279,
+     "rows": 123,
+     "sha256": "69c9d76523f6a6aa65c3634ae2b86a52165e3e678f5d94d7ad5332578c2a1aac"
+    },
+    "results/b1c/loguru/more.jsonl": {
+     "bytes": 2108317,
+     "rows": 183,
+     "sha256": "bdbc56e292257d4f19a236e5f27c8c45d8c8aeb20dce95f80154ab53e44261a0"
+    },
+    "results/b1c/loguru/tools-nrek.jsonl": {
+     "bytes": 501816,
+     "rows": 61,
+     "sha256": "ee440210dd99909b4ef108852988913d83bae559f7161e6c5f06cd34c7eb1dfc"
+    },
+    "results/b1c/pvlib/more.jsonl": {
+     "bytes": 447111,
+     "rows": 165,
+     "sha256": "145188a201119d2bd1ecfe6c260f4d65ba55b50807dbd387b4bdbe8e5dab5830"
+    },
+    "results/b1c/pvlib/tools-nrek.jsonl": {
+     "bytes": 336871,
+     "rows": 57,
+     "sha256": "a0990cff6ea93a2c900384b804d89b3d8dd2c836ae2bd00a97cf12fa548285ff"
+    },
+    "results/b1c/pygments/more.jsonl": {
+     "bytes": 401813,
+     "rows": 171,
+     "sha256": "2711902de0e3fd2e07278fe1e207ea1e9ef384da42c1af7d26b807517819737e"
+    },
+    "results/b1c/pygments/tools-nrek.jsonl": {
+     "bytes": 353942,
+     "rows": 57,
+     "sha256": "9837fa8749c0ab578b4e3e289260370f0ff783e5624328a40a87498641a772fa"
+    },
+    "results/b1c/pylint/more.jsonl": {
+     "bytes": 1370172,
+     "rows": 276,
+     "sha256": "f1a79907a3e8a6aea1378590881516974325c7f488c145ce8bce24d5a8c7936d"
+    },
+    "results/b1c/pylint/tools-nrek.jsonl": {
+     "bytes": 592247,
+     "rows": 92,
+     "sha256": "ab22d50b9e1db303887f5041048eedba7c75630cf6ac1b3ee2e6ab62df836706"
+    },
+    "results/b1c/seaborn/more.jsonl": {
+     "bytes": 547069,
+     "rows": 153,
+     "sha256": "c4d829bd2ba793b1eb8dd965c3ff3503e3e52cadfc874004f6226233041a7bb5"
+    },
+    "results/b1c/seaborn/tools-nrek.jsonl": {
+     "bytes": 318412,
+     "rows": 52,
+     "sha256": "980eadadb8eabf6d83f064d477878177a24eafda8824a70e2a27d9b6a7aa5842"
+    },
+    "results/b1c/sphinx/more.jsonl": {
+     "bytes": 4963909,
+     "rows": 153,
+     "sha256": "c8ecb8970a790e5b98413b835d4ce76390c96abfaf229c61f975dc4779a3e2cd"
+    },
+    "results/b1c/sphinx/tools-nrek.jsonl": {
+     "bytes": 332524,
+     "rows": 54,
+     "sha256": "56c90e42bdf921aa740df4eaea23ad312d2149d3d27311d2c4ae22ec8729ebd4"
+    },
+    "results/b1c/sqlalchemy/more.jsonl": {
+     "bytes": 2802353,
+     "rows": 168,
+     "sha256": "8f6e285ea560ae3a9fd735f8dc5ccf4337c6ac4d7ffce0235e1336ecfb780738"
+    },
+    "results/b1c/sqlalchemy/tools-nrek.jsonl": {
+     "bytes": 466890,
+     "rows": 61,
+     "sha256": "31e5a745471525daa050e1e798cb8a648dc7f4bc215314836d9a1ba08400d931"
+    },
+    "results/b1c/sqlglot/more.jsonl": {
+     "bytes": 614489,
+     "rows": 171,
+     "sha256": "6698f2835eda5dd350dc43b82d172733c66b97c0048e061c560e6507e484c6be"
+    },
+    "results/b1c/sqlglot/tools-nrek.jsonl": {
+     "bytes": 353542,
+     "rows": 59,
+     "sha256": "97419e9952609e5d7d3f89cf858d814206ab3f6d26321ce5dd28d86aa04e30e9"
+    },
+    "results/b1c/sympy/more.jsonl": {
+     "bytes": 5894515,
+     "rows": 168,
+     "sha256": "28f1d1f0f951957acb321c4d39c6661058647b3a91467732d1ccf022e225749c"
+    },
+    "results/b1c/sympy/tools-nrek.jsonl": {
+     "bytes": 355726,
+     "rows": 56,
+     "sha256": "6a375fc3031490a06c528a9d8d3ddb62f12cde8bc8404dd3e584f40916644a31"
+    },
+    "results/b1c/xarray/more.jsonl": {
+     "bytes": 928993,
+     "rows": 168,
+     "sha256": "15a1068bf98e44ac7db3317c3615f435034ea750cc21caf95498bb28a4563bac"
+    },
+    "results/b1c/xarray/tools-nrek.jsonl": {
+     "bytes": 349382,
+     "rows": 56,
+     "sha256": "e77910c0e6a1398f65ac6638817bf58e225bbbf2e01c6ec8f9950de9144eb8c0"
+    }
+   },
+   "pytest_impacted_ran": {
+    "default": {
+     "case_set_pairs": 657,
+     "case_set_pairs_with_entry": 604
+    },
+    "no-dep-files": {
+     "case_set_pairs": 657,
+     "case_set_pairs_with_entry": 604
+    }
+   },
+   "share_cases": 600,
+   "sources": {
+    "EkstaP": {
+     "entries": 614,
+     "rows": "results/b1c/<project>/tools-nrek.jsonl, last ok row per pair"
+    },
+    "NameRTS": {
+     "entries": 547,
+     "rows": "results/b1c/<project>/tools-nrek.jsonl, last ok row per pair (single-process)"
+    },
+    "ValueRTS": {
+     "entries": 657,
+     "rows": "frozen scored ValueRTS row (proviso-v2.6.2), FREEZE_20261224"
+    },
+    "ValueRTS order-in-file": {
+     "entries": 657,
+     "rows": "results/b1c/<project>/more.jsonl, last ok order row per pair"
+    },
+    "pytest-impacted (default)": {
+     "entries": 604,
+     "rows": "results/b1c/<project>/more.jsonl, last ok pytest-impacted default row per pair"
+    },
+    "pytest-impacted (no-dep-files)": {
+     "entries": 604,
+     "rows": "results/b1c/<project>/more.jsonl, last ok pytest-impacted no-dep-files row per pair"
+    },
+    "testmon": {
+     "entries": 657,
+     "rows": "frozen scored testmon row, FREEZE_20261224"
+    },
+    "traditional rule": {
+     "entries": 657,
+     "rows": "frozen scored ValueRTS row's traditional entry"
+    }
+   },
+   "tools": {
+    "EkstaP": {
+     "breaking_cases": 177,
+     "breaking_scored": 167,
+     "breaking_scored_original": 167,
+     "complete": 152,
+     "complete_original": 152,
+     "no_failing_selected": 15,
+     "no_failing_selected_original": 15,
+     "share": {
+      "mean": 0.8159,
+      "median": 1.0,
+      "n": 565
+     },
+     "share_common": {
+      "mean": 0.8358,
+      "median": 1.0,
+      "n": 457
+     }
+    },
+    "NameRTS": {
+     "breaking_cases": 177,
+     "breaking_scored": 147,
+     "breaking_scored_original": 147,
+     "complete": 114,
+     "complete_original": 114,
+     "no_failing_selected": 29,
+     "no_failing_selected_original": 29,
+     "share": {
+      "mean": 0.3956,
+      "median": 0.2253,
+      "n": 505
+     },
+     "share_common": {
+      "mean": 0.4315,
+      "median": 0.3136,
+      "n": 457
+     }
+    },
+    "ValueRTS": {
+     "breaking_cases": 177,
+     "breaking_scored": 177,
+     "breaking_scored_original": 177,
+     "complete": 173,
+     "complete_original": 173,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.3808,
+      "median": 0.1656,
+      "n": 600
+     },
+     "share_common": {
+      "mean": 0.398,
+      "median": 0.1979,
+      "n": 457
+     }
+    },
+    "ValueRTS order-in-file": {
+     "breaking_cases": 177,
+     "breaking_scored": 177,
+     "breaking_scored_original": 177,
+     "complete": 175,
+     "complete_original": 175,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.4669,
+      "median": 0.3689,
+      "n": 600
+     },
+     "share_common": {
+      "mean": 0.5002,
+      "median": 0.5407,
+      "n": 457
+     }
+    },
+    "pytest-impacted (default)": {
+     "breaking_cases": 177,
+     "breaking_scored": 167,
+     "breaking_scored_original": 167,
+     "complete": 135,
+     "complete_original": 135,
+     "no_failing_selected": 31,
+     "no_failing_selected_original": 31,
+     "share": {
+      "mean": 0.7931,
+      "median": 0.9996,
+      "n": 552
+     },
+     "share_common": {
+      "mean": 0.7679,
+      "median": 0.9997,
+      "n": 457
+     }
+    },
+    "pytest-impacted (no-dep-files)": {
+     "breaking_cases": 177,
+     "breaking_scored": 167,
+     "breaking_scored_original": 167,
+     "complete": 134,
+     "complete_original": 134,
+     "no_failing_selected": 32,
+     "no_failing_selected_original": 32,
+     "share": {
+      "mean": 0.7874,
+      "median": 0.998,
+      "n": 552
+     },
+     "share_common": {
+      "mean": 0.7616,
+      "median": 0.9981,
+      "n": 457
+     }
+    },
+    "testmon": {
+     "breaking_cases": 177,
+     "breaking_scored": 177,
+     "breaking_scored_original": 177,
+     "complete": 161,
+     "complete_original": 146,
+     "no_failing_selected": 13,
+     "no_failing_selected_original": 23,
+     "share": {
+      "mean": 0.3469,
+      "median": 0.1385,
+      "n": 600
+     },
+     "share_common": {
+      "mean": 0.3482,
+      "median": 0.1482,
+      "n": 457
+     }
+    },
+    "traditional rule": {
+     "breaking_cases": 177,
+     "breaking_scored": 177,
+     "breaking_scored_original": 177,
+     "complete": 176,
+     "complete_original": 176,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.7183,
+      "median": 1.0,
+      "n": 600
+     },
+     "share_common": {
+      "mean": 0.7445,
+      "median": 1.0,
+      "n": 457
+     }
+    }
+   }
+  },
+  "B3": {
+   "breaking_cases": 322,
+   "cases": 322,
+   "common_set": 284,
+   "pytest_impacted_ran": {
+    "default": {
+     "case_set_pairs": 322,
+     "case_set_pairs_with_entry": 318,
+     "rows_error": 24,
+     "rows_harness_error": 4,
+     "rows_ok": 415
+    },
+    "no-dep-files": {
+     "case_set_pairs": 322,
+     "case_set_pairs_with_entry": 318,
+     "rows_error": 24,
+     "rows_harness_error": 4,
+     "rows_ok": 415
+    }
+   },
+   "share_cases": 322,
+   "sources": {
+    "EkstaP": {
+     "entries_by_source": {
+      "rows": 322
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row)"
+    },
+    "NameRTS": {
+     "entries_by_source": {
+      "isolated": 173,
+      "single-process": 141
+     },
+     "rows": "namerts_final rows: isolated entry where usable, else the stored single-process entry"
+    },
+    "ValueRTS": {
+     "entries_by_source": {
+      "rows": 322
+     },
+     "rows": "Track E rerun-v2.6.0 rows (stats_causes.rerun_row): the v2.6.0 default entry"
+    },
+    "ValueRTS order-in-file": {
+     "entries_by_source": {
+      "rows": 322
+     },
+     "rows": "Track E rerun-v2.6.0-orderinfile rows: their `proviso` entry (v2.6.0 + order-in-file)"
+    },
+    "pytest-impacted (default)": {
+     "entries_by_source": {
+      "rows": 318
+     },
+     "rows": "results/impacted/rows.jsonl, config default"
+    },
+    "pytest-impacted (no-dep-files)": {
+     "entries_by_source": {
+      "rows": 318
+     },
+     "rows": "results/impacted/rows.jsonl, config no-dep-files"
+    },
+    "testmon": {
+     "entries_by_source": {
+      "24 Dec re-recording": 84,
+      "stored recording": 238
+     },
+     "rows": "counted entry; the 24 Dec re-recordings substituted (cwdguard-20261224, regen_tmcg_20261224.transplant)"
+    },
+    "traditional rule": {
+     "entries_by_source": {
+      "rows": 322
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row; selects on ValueRTS's map)"
+    }
+   },
+   "tools": {
+    "EkstaP": {
+     "breaking_cases": 322,
+     "breaking_scored": 322,
+     "breaking_scored_original": 322,
+     "complete": 317,
+     "complete_original": 317,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.9468,
+      "median": 1.0,
+      "n": 322
+     },
+     "share_common": {
+      "mean": 0.9452,
+      "median": 1.0,
+      "n": 284
+     }
+    },
+    "NameRTS": {
+     "breaking_cases": 322,
+     "breaking_scored": 314,
+     "breaking_scored_original": 314,
+     "complete": 255,
+     "complete_original": 243,
+     "no_failing_selected": 17,
+     "no_failing_selected_original": 17,
+     "share": {
+      "mean": 0.5604,
+      "median": 0.6472,
+      "n": 314
+     },
+     "share_common": {
+      "mean": 0.5703,
+      "median": 0.6624,
+      "n": 284
+     }
+    },
+    "ValueRTS": {
+     "breaking_cases": 322,
+     "breaking_scored": 322,
+     "breaking_scored_original": 322,
+     "complete": 298,
+     "complete_original": 298,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.4554,
+      "median": 0.2873,
+      "n": 322
+     },
+     "share_common": {
+      "mean": 0.3959,
+      "median": 0.2202,
+      "n": 284
+     }
+    },
+    "ValueRTS order-in-file": {
+     "breaking_cases": 322,
+     "breaking_scored": 322,
+     "breaking_scored_original": 322,
+     "complete": 317,
+     "complete_original": 317,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.5497,
+      "median": 0.5884,
+      "n": 322
+     },
+     "share_common": {
+      "mean": 0.5021,
+      "median": 0.5265,
+      "n": 284
+     }
+    },
+    "pytest-impacted (default)": {
+     "breaking_cases": 322,
+     "breaking_scored": 318,
+     "breaking_scored_original": 318,
+     "complete": 284,
+     "complete_original": 284,
+     "no_failing_selected": 13,
+     "no_failing_selected_original": 13,
+     "share": {
+      "mean": 0.8508,
+      "median": 1.0,
+      "n": 318
+     },
+     "share_common": {
+      "mean": 0.8345,
+      "median": 1.0,
+      "n": 284
+     }
+    },
+    "pytest-impacted (no-dep-files)": {
+     "breaking_cases": 322,
+     "breaking_scored": 318,
+     "breaking_scored_original": 318,
+     "complete": 284,
+     "complete_original": 284,
+     "no_failing_selected": 13,
+     "no_failing_selected_original": 13,
+     "share": {
+      "mean": 0.8508,
+      "median": 1.0,
+      "n": 318
+     },
+     "share_common": {
+      "mean": 0.8345,
+      "median": 1.0,
+      "n": 284
+     }
+    },
+    "testmon": {
+     "breaking_cases": 322,
+     "breaking_scored": 322,
+     "breaking_scored_original": 322,
+     "complete": 260,
+     "complete_original": 254,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 4,
+     "share": {
+      "mean": 0.338,
+      "median": 0.1233,
+      "n": 289
+     },
+     "share_common": {
+      "mean": 0.3375,
+      "median": 0.1196,
+      "n": 284
+     }
+    },
+    "traditional rule": {
+     "breaking_cases": 322,
+     "breaking_scored": 322,
+     "breaking_scored_original": 322,
+     "complete": 302,
+     "complete_original": 302,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.6886,
+      "median": 1.0,
+      "n": 322
+     },
+     "share_common": {
+      "mean": 0.6581,
+      "median": 1.0,
+      "n": 284
+     }
+    }
+   }
+  },
+  "held-out S": {
+   "breaking_cases": 17,
+   "cases": 300,
+   "common_set": 299,
+   "pytest_impacted_ran": {
+    "default": {
+     "case_set_pairs": 300,
+     "case_set_pairs_with_entry": 300,
+     "rows_error": 0,
+     "rows_harness_error": 0,
+     "rows_ok": 300
+    },
+    "no-dep-files": {
+     "case_set_pairs": 300,
+     "case_set_pairs_with_entry": 300,
+     "rows_error": 0,
+     "rows_harness_error": 0,
+     "rows_ok": 300
+    }
+   },
+   "share_cases": 300,
+   "sources": {
+    "EkstaP": {
+     "entries_by_source": {
+      "rows": 299
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row)"
+    },
+    "NameRTS": {
+     "entries_by_source": {
+      "isolated": 300
+     },
+     "rows": "namerts_final rows: isolated entry where usable, else the stored single-process entry"
+    },
+    "ValueRTS": {
+     "entries_by_source": {
+      "rows": 300
+     },
+     "rows": "Track E rerun-v2.6.0 rows (stats_causes.rerun_row): the v2.6.0 default entry"
+    },
+    "ValueRTS order-in-file": {
+     "entries_by_source": {
+      "rows": 300
+     },
+     "rows": "Track E rerun-v2.6.0-orderinfile rows: their `proviso` entry (v2.6.0 + order-in-file)"
+    },
+    "pytest-impacted (default)": {
+     "entries_by_source": {
+      "rows": 300
+     },
+     "rows": "results/impacted/rows.jsonl, config default"
+    },
+    "pytest-impacted (no-dep-files)": {
+     "entries_by_source": {
+      "rows": 300
+     },
+     "rows": "results/impacted/rows.jsonl, config no-dep-files"
+    },
+    "testmon": {
+     "entries_by_source": {
+      "stored recording": 300
+     },
+     "rows": "counted entry; the 24 Dec re-recordings substituted (cwdguard-20261224, regen_tmcg_20261224.transplant)"
+    },
+    "traditional rule": {
+     "entries_by_source": {
+      "rows": 300
+     },
+     "rows": "counted entry (Track E rerun-v2.6.0 row; selects on ValueRTS's map)"
+    }
+   },
+   "tools": {
+    "EkstaP": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 17,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.7426,
+      "median": 1.0,
+      "n": 299
+     },
+     "share_common": {
+      "mean": 0.7426,
+      "median": 1.0,
+      "n": 299
+     }
+    },
+    "NameRTS": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 17,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.1434,
+      "median": 0.0,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.142,
+      "median": 0.0,
+      "n": 299
+     }
+    },
+    "ValueRTS": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 17,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.2802,
+      "median": 0.0624,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.2793,
+      "median": 0.0622,
+      "n": 299
+     }
+    },
+    "ValueRTS order-in-file": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 17,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.3131,
+      "median": 0.0876,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.312,
+      "median": 0.0876,
+      "n": 299
+     }
+    },
+    "pytest-impacted (default)": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 16,
+     "complete_original": 16,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.7391,
+      "median": 0.999,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.7392,
+      "median": 0.999,
+      "n": 299
+     }
+    },
+    "pytest-impacted (no-dep-files)": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 16,
+     "complete_original": 16,
+     "no_failing_selected": 1,
+     "no_failing_selected_original": 1,
+     "share": {
+      "mean": 0.7038,
+      "median": 0.9943,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.7039,
+      "median": 0.9945,
+      "n": 299
+     }
+    },
+    "testmon": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 15,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 2,
+     "share": {
+      "mean": 0.2696,
+      "median": 0.0382,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.2687,
+      "median": 0.036,
+      "n": 299
+     }
+    },
+    "traditional rule": {
+     "breaking_cases": 17,
+     "breaking_scored": 17,
+     "breaking_scored_original": 17,
+     "complete": 17,
+     "complete_original": 17,
+     "no_failing_selected": 0,
+     "no_failing_selected_original": 0,
+     "share": {
+      "mean": 0.5596,
+      "median": 1.0,
+      "n": 300
+     },
+     "share_common": {
+      "mean": 0.5582,
+      "median": 1.0,
+      "n": 299
+     }
+    }
+   }
+  }
+ },
+ "checks": {
+  "B1 default: failing set differs": 0,
+  "B1 default: failing set equal": 608,
+  "B1 no-dep-files: failing set differs": 0,
+  "B1 no-dep-files: failing set equal": 608,
+  "B1 order: failing set equal": 608,
+  "B1b default: failing set differs": 0,
+  "B1b default: failing set equal": 184,
+  "B1b no-dep-files: failing set differs": 0,
+  "B1b no-dep-files: failing set equal": 184,
+  "B1b order: failing set equal": 184,
+  "B3 default: failing set differs": 0,
+  "B3 default: failing set equal": 318,
+  "B3 no-dep-files: failing set differs": 0,
+  "B3 no-dep-files: failing set equal": 318,
+  "B3 order: failing set equal": 322,
+  "held-out default: failing set differs": 0,
+  "held-out default: failing set equal": 300,
+  "held-out no-dep-files: failing set differs": 0,
+  "held-out no-dep-files: failing set equal": 300,
+  "held-out order: failing set equal": 300
+ },
+ "impacted_rows_sha256": "f17f1dd4f7cd1a13810ac5ebd7e257041de62be6964a8943b8843a76b872c37b",
+ "pytest_impacted_ran": {
+  "B1 S": {
+   "default": {
+    "case_set_pairs": 608,
+    "case_set_pairs_with_entry": 608,
+    "rows_error": 0,
+    "rows_harness_error": 0,
+    "rows_ok": 608
+   },
+   "no-dep-files": {
+    "case_set_pairs": 608,
+    "case_set_pairs_with_entry": 608,
+    "rows_error": 0,
+    "rows_harness_error": 0,
+    "rows_ok": 608
+   }
+  },
+  "B1b": {
+   "default": {
+    "case_set_pairs": 184,
+    "case_set_pairs_with_entry": 184,
+    "rows_error": 1,
+    "rows_harness_error": 0,
+    "rows_ok": 184
+   },
+   "no-dep-files": {
+    "case_set_pairs": 184,
+    "case_set_pairs_with_entry": 184,
+    "rows_error": 1,
+    "rows_harness_error": 0,
+    "rows_ok": 184
+   }
+  },
+  "B1c": {
+   "default": {
+    "case_set_pairs": 657,
+    "case_set_pairs_with_entry": 604
+   },
+   "no-dep-files": {
+    "case_set_pairs": 657,
+    "case_set_pairs_with_entry": 604
+   }
+  },
+  "B3": {
+   "default": {
+    "case_set_pairs": 322,
+    "case_set_pairs_with_entry": 318,
+    "rows_error": 24,
+    "rows_harness_error": 4,
+    "rows_ok": 415
+   },
+   "no-dep-files": {
+    "case_set_pairs": 322,
+    "case_set_pairs_with_entry": 318,
+    "rows_error": 24,
+    "rows_harness_error": 4,
+    "rows_ok": 415
+   }
+  },
+  "held-out S": {
+   "default": {
+    "case_set_pairs": 300,
+    "case_set_pairs_with_entry": 300,
+    "rows_error": 0,
+    "rows_harness_error": 0,
+    "rows_ok": 300
+   },
+   "no-dep-files": {
+    "case_set_pairs": 300,
+    "case_set_pairs_with_entry": 300,
+    "rows_error": 0,
+    "rows_harness_error": 0,
+    "rows_ok": 300
+   }
+  }
+ },
+ "script_sha256": "9176240e1171c841c0822ea1c1dedd46ab42a9af47aa3e1e829010497ed6e566",
+ "written": "2026-12-25T03:06:20Z"
+}
