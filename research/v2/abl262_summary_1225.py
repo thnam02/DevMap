@@ -78,14 +78,22 @@ def cell(recs, scs, v):
             "share_mean": round(100 * statistics.mean(sh), 2) if sh else None}
 
 
+def _ok(rs):   # timed-out records (2 h item limit) are in no table
+    return [r for r in rs if "error" not in r]
+
+
 def main():
     if sys.argv[1:] != ["write"]:
         sys.exit(__doc__)
-    new = {p: last_by_id(jl(os.path.join(RES, "b1", p, "ablation-v2.6.2.jsonl"))) for p in B1}
+    if os.environ.get("ABL262_FINAL") != "1":   # (user, 2026-12-25) only abl262_finish.py writes the report
+        print("not written: the report is written only by abl262_finish.py, once every lane has finished and "
+              "the B1b merge check has passed")
+        sys.exit(0)
+    new = {p: _ok(last_by_id(jl(os.path.join(RES, "b1", p, "ablation-v2.6.2.jsonl")))) for p in B1}
     old = {p: last_by_id(jl(os.path.join(RES, "b1", p, "ablation-v2.5.1.jsonl"))) for p in B1}
     old_projects = [p for p in B1 if old[p]]
-    b1b = last_by_id(jl(os.path.join(RES, "b1b", "ablation-v2.6.2.jsonl")))
-    b3 = last_by_id(jl(os.path.join(RES, "b3", "ablation-v2.6.2.jsonl")))
+    b1b = _ok(last_by_id(jl(os.path.join(RES, "b1b", "ablation-v2.6.2.jsonl"))))
+    b3 = _ok(last_by_id(jl(os.path.join(RES, "b3", "ablation-v2.6.2.jsonl"))))
     all12 = [r for p in B1 for r in new[p]]
     old_ids = {p: {r["id"] for r in old[p]} for p in old_projects}
     on11 = [r for p in old_projects for r in new[p] if r["id"] in old_ids[p]]   # the items the stored ablation has
