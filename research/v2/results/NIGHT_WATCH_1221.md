@@ -3937,3 +3937,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - side.hold 14:37:37-14:38:12Z (35 s); the single lane stopped at its gate (exit 143, no item cut), restarted by
   abl262_lanes.sh (its one restart): "skipped here: sympy", 203 to do (114 of them the no-worker-tree instances, which
   end at once). Part lane sympy started 14:38:51Z (unit abl262lane-p1).
+
+## 2026-12-25T14:44Z: check 14:44Z
+- PC: B1 sphinx done 50/50 (lane ended 14:33Z, committed). Lanes: sympy 30/50, sqlalchemy 28/52, dask 30/50,
+  xarray 37/50 (item 1a734b7839 since 13:34Z, python busy at 100% CPU, RSS 0.8 GiB: computing, left), B3 120/374,
+  B1b single lane 71 (try 2), B1b part sympy 3/25. MemAvailable 16.8 GiB, load 8.1, C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
