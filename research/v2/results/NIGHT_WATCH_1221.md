@@ -3859,3 +3859,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   idle CPUs >= 4 and MemAvailable >= 4 GiB. Lane RSS 0.1-1.8 GiB; MemAvailable 16.0 GiB, load 6.3 of 12, C: 45 GB,
   33 sessions. No lane failure.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T11:44Z: check 11:44Z; lanes after the first hour, projected finish
+- PC: 8 lanes (B1b started 11:18Z, idle CPUs 4.9, MemAvailable 17.1 GiB): sympy 21/50, pvlib check 27/50,
+  sqlalchemy 5/52, dask 5/50, xarray 7/50, sphinx 13/50, B3 27/374, B1b 23/295. CPU 34% idle (~4 CPUs), MemAvailable
+  16.1 GiB, lane RSS 0.1-1.8 GiB, C: 45 GB. No lane failure.
+- Rates in the first hour (min per item): sqlalchemy ~10, dask ~9.4, sympy ~15, xarray ~6, sphinx ~2.8, B3 ~1.2, B1b
+  ~1.1, pvlib check ~1.4 -> remaining: sqlalchemy ~8 h, dask ~7 h, sympy ~7 h, B3 ~7 h, B1b ~5 h, xarray ~4.5 h,
+  sphinx ~1.7 h, check ~0.6 h. Projected end of the ablation ~19:00-20:00Z today (25 Dec), set by sqlalchemy, dask,
+  sympy and B3; ABLATION_V262.md right after. Per-item times vary by commit: an estimate.
+- Cloud: still unreachable (ssh connect timeout).
