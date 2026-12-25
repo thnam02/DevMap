@@ -3720,3 +3720,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: scheduler alive; 2 running (sqlalchemy nrek r62, r63), 54 of 56 ranks ok; round ends ~03:00Z. Load 2.8,
   114 GiB, disk 33 GB. No failure.
 - PC: ablation b1 datasette done 02:38Z (exit 0, bb12b0b83), sqlglot running; no exit 1. C: 36 GB, 32 sessions.
+
+## 2026-12-25T03:05Z: sqlalchemy's round done; B1c pulled; SCORE_OTHER_TOOLS written
+- sqlalchemy NameRTS/EkstaP: 56 of 56 ranks with an ok row; cloud idle from 02:53Z.
+- Pull of results/b1c (every project's later-round files): 33 new files and 1 grown (PC copy its unchanged start),
+  sha256 equal to the cloud, one commit each, pushed. Left: progress-tools.json (live progress file, changed during the
+  copy).
+- SCORE_OTHER_TOOLS_20261225: b1c_other_tools_20261225.py (1cabe5320, sha256 2f44b477a751de63 on both machines) run
+  once on the cloud 02:54Z, rc 0; json 89aaeb59f, md fd58beea5, sha256 equal; sent. Headline (visible rule; original
+  in brackets), breaking pairs complete: ValueRTS 173/177 (173), testmon 161 (146), traditional 176, order-in-file
+  175, pytest-impacted 135/167 and 134/167, EkstaP 152/167, NameRTS 114/147. Not run: pytest-impacted pvlib 53 of 55,
+  EkstaP dask 43 of 58, NameRTS dask 53 of 58 and loguru 57 of 57 ("row has no entry for the tool").
+- 2,298 cloud result files never on the PC (trace10 1,084, design_audit 995, jobs 201 incl. aside records, old
+  cloud_equiv runs): earlier work, not tonight's rounds. Copied, not committed, to ~/proviso-work/cloud-results-1225
+  (outside the repo) with a sha256 check, so a stop loses nothing.
