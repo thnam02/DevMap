@@ -366,8 +366,20 @@ def main():
         write()
     elif a[0] in ("b1", "b1b", "b3"):
         setup()
+        split = a == ["b1b"]
+        if split:   # B1b split by repository (abl262_part.py): claimed repositories are a part lane's, not this lane's
+            import abl262_part as P
+            claims = P.claimed()
+            if claims:
+                own = R.done_ids
+                skip = {k for k, v in R.b1b_rows().items() if v[1]["repo"] in claims}
+                R.done_ids = lambda bench, proj: own(bench, proj) | (skip if bench == "b1b" else set())
+                print(f"b1b: repositories claimed by part lanes, skipped here: {claims}", flush=True)
         sys.argv = [sys.argv[0]] + a
         R.main()
+        if split and claims:   # then every part's end, and the merge into this lane's file
+            P.wait_parts()
+            P.merge()
     else:
         sys.exit(__doc__)
 
