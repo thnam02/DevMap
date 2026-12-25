@@ -3793,3 +3793,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   everything pulled, verified and pushed (MORNING_REPORT_1225.md "the cloud machine can be stopped now"). Most likely
   the user stopped the machine; nothing on the PC depends on it. Recorded; no further action, cloud checks paused
   until it answers.
+
+## 2026-12-25T05:44Z: check 05:44Z
+- PC: ablation b1 pylint done 05:19Z, seaborn running; no exit 1. C: 46 GB, 32 sessions.
+- Cloud: still unreachable (ssh connect timeout); recorded at 05:38Z, nothing depends on it.
