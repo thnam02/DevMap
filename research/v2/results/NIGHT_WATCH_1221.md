@@ -3920,3 +3920,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   13:34Z, 40 min: watched), sphinx 46/50, B3 109/374, B1b 54/295. Split runner (tmux ablsplit) waiting for the first
   B1 lane to end; no side.hold. MemAvailable 16.7 GiB, load 9.4, C: 49 GB, 35 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T14:21Z: paper audit follow-ups 2-6 (AUDIT_1225.md)
+- 14:10Z audit_1225.py committed before its numbers (ba96fb56a; a330e4bae part 5 reason text); runs niced beside the ablation lanes, no timing session active (trackffinal, warmtiming idle shells)
+- 14:13Z item 2 X3 on v2.6.0 rows: 130 pair-scenarios, 119,146 skipped tests, recomputed = stored 130/130, all functions unchanged after compilation, 0 failing skipped (earlier v2.5.1 run 131 / 119,151)
+- 14:01Z item 3c pygments 4a8a7b2c28b4: 5,295 - 32 extensionless example-file tests left out of testmon's recording by the harness + 7 mark-skipped tests testmon keeps = 5,270
+- 14:12Z item 4 line-level with re-recorded testmon: failing tests dropped 17 -> 17 (upper 18), cases made incomplete unchanged (B3 2), function-body saving B1 S 0.39 -> 0.47 pp; B1b/B3 sphinx bounded (trace side files only on the cloud)
+- 14:12Z item 5 B1c reruns: ValueRTS 200 of 657 pairs (185 flag, 29 harness), testmon 68 (58 flag, 29 harness); plain-run supersessions 217 lines / 188 pairs
+- 14:19Z item 6 unrecorded always-run share (B1, v2.6.0): max 1.52% / mean 0.69% pylint; others <= 0.19% max; 7 projects 0
+- 14:20Z AUDIT_1225.md 767104bcc, json c66a2a324 a76712c2f db2497bb9 eda116168 43fa30744; pushed
