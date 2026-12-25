@@ -1,39 +1,56 @@
 # Morning report, 25 December 2026
 
 Scoring rule: missed_visible (visible rule) is the main figure; the original rule is beside it in brackets.
-Status as of 01:20Z (first version 01:00Z, 7a65e7d3f). Every decision is in results/NIGHT_WATCH_1221.md with its time.
+Status as of 03:10Z (earlier versions 01:00Z 7a65e7d3f, 01:20Z 59c98ae3f). Every decision is in results/NIGHT_WATCH_1221.md with its time.
 
 ## Cloud
 
-**The cloud machine cannot be stopped yet.** sqlalchemy's NameRTS/EkstaP round is still running.
+**The cloud machine can be stopped now.** It has run no job since 02:53Z. Everything is pulled, verified and pushed. The machine has not been stopped; that is yours to do.
 
 | Round | Pairs done | State |
 |---|---|---|
-| sqlalchemy NameRTS + EkstaP (B1c, tier 3) | 40 of 56 ranks with an ok row (01:20Z) | running, 8 at a time, ~65 min a wave; last wave starts ~01:45Z, ends ~02:50Z |
+| sqlalchemy NameRTS + EkstaP (B1c, tier 3) | 56 of 56 ranks with an ok row | done 02:53Z |
 | held-out NameRTS isolation, urllib3 | c0 13, c1 13, c2 12, c3 12 = 50 of 50 | done 23:21Z; merged by its launcher (heldout-urllib3.json 4f5943370, 50 pairs = sum of chunks) |
 | held-out NameRTS isolation, the other five | all four chunks exit 0 | done before the night |
 
-- **Pulled, verified, pushed:**
-  - all six held-out projects' isolation files, 60 in all, had never been on the PC; sha256 equal to the cloud, one commit each;
-  - sqlalchemy tools-nrek.jsonl is pulled as it grows (sha256 equal; latest 24ab7109b).
-- **After sqlalchemy's round:**
-  - pull every B1c project's later-round files, which FRONTIER needs (dask more.jsonl is not yet on the PC);
-  - SCORE_OTHER_TOOLS_20261225.md, once, all 12 projects (script 1cabe5320, tested);
-  - FRONTIER's real run (script 6e03b9c72, tested);
-  - then "the cloud machine can be stopped now" is written here and sent.
-- **Disk:**
-  - crossed 40 GB three times; each time finished logs were gzipped and temporary files older than a day removed (all listed in ~/cloud-logs/disk-1224.log);
-  - the space is sqlalchemy's round itself: about 718 MB of coverage map per pair (maps of scored rows, kept) and day-young /tmp files;
-  - 38 GB free at 01:20Z after a third clean-up (00:53Z); may reach ~30 GB of 484 by the round's end. Recorded, not a stop.
+**Pulled, verified, pushed:**
+- **all of results/b1c:** 33 new files and 1 grown (the PC copy its unchanged start), sha256 equal, one commit each. Left: progress-tools.json, a live progress file that changed during the copy.
+- **all six held-out projects' isolation files:** 60 files, sha256 equal, one commit each.
+
+**SCORE_OTHER_TOOLS_20261225:**
+- Script 1cabe5320, run once on the cloud at 02:54Z, rc 0; json 89aaeb59f, md fd58beea5; sha256 equal; sent.
+- Breaking pairs complete (visible rule, original in brackets):
+
+| Tool | Complete | Breaking pairs |
+|---|---|---|
+| ValueRTS | 173 (173) | 177 |
+| testmon | 161 (146) | 177 |
+| traditional rule | 176 | 177 |
+| order-in-file | 175 | 177 |
+| pytest-impacted default | 135 | 167 |
+| pytest-impacted no-dep-files | 134 | 167 |
+| EkstaP | 152 | 167 |
+| NameRTS | 114 | 147 |
+
+- Not run: pytest-impacted pvlib 53 of 55; EkstaP dask 43 of 58; NameRTS dask 53 of 58 and loguru 57 of 57.
+
+**Cloud result files the PC never had:**
+- 2,298 files, 799 MB: trace10, design_audit, set-aside job records, old cloud_equiv runs. These are earlier work, not tonight's rounds.
+- Copied, not committed, to ~/proviso-work/cloud-results-1225 in WSL (outside the repo); sha256 equal, 2,298 of 2,298. A stop loses nothing. Whether any belongs in the repo is your call.
+
+**Disk:**
+- Crossed 40 GB several times. Each time, finished logs were gzipped and temporary files older than a day removed (all listed in ~/cloud-logs/disk-1224.log).
+- The rest is sqlalchemy's coverage maps (scored rows, kept) and /tmp files less than a day old.
+- 33 GB free of 484 at the end.
 
 ## PC
 
 | Item | State | Commits |
 |---|---|---|
 | 1. sympy order-in-file replay, one commit per project | done 21:20Z (sympy 50 rows) | pvlib ffa1c6bac, pygments 1343190c1, loguru c2e510ba6, datasette 01219d9d4, sqlglot e68641bb2, pylint 5d91d6ed5, seaborn a847fd168, sympy 67e00acfd |
-| 2. ablation with proviso-v2.6.2 | running: B1 pvlib 50/50, pygments 52/52, loguru from 01:14Z, datasette and sqlglot 1 each; 105 of ~1,290 items (B1 ~620, B1b 295, B3 374) | pvlib 8057ba2a6 then b8ef664ea; pygments 380909c94 then ac6d4fe0f; loguru dc7d72018; datasette a32e98caf |
+| 2. ablation with proviso-v2.6.2 | running: B1 pvlib, pygments, loguru, datasette complete; sqlglot from 02:38Z; ~256 of ~1,290 items (B1 ~620, B1b 295, B3 374) | pvlib b8ef664ea, pygments ac6d4fe0f, loguru 65e30bfd3, datasette bb12b0b83 (first one-record commits 8057ba2a6, 380909c94, dc7d72018, a32e98caf) |
 | 3. rest of the replay | waits for the ablation table to be sent (runner v262_jobs3) | - |
-| 4. FRONTIER_20261225.md | script committed and tested; real run after sqlalchemy's round is pulled | 6e03b9c72; pytest-impacted rows pulled 138bd3a3f |
+| 4. FRONTIER_20261225.md | done ~03:00Z, sent; reproduces PAPER_NUMBERS_20261224 and SCORE_20261224 | md 46bff41b9, json d7026b9f6 (script 6e03b9c72 first; pytest-impacted rows pulled 138bd3a3f) |
 | 4. causes and affected-tests, re-recorded testmon rows | done | CAUSES_ALL_TOOLS 2a65e63fd, AFFECTED_VS_FAILING 019d5f7c2 (script cfd705ef5; old copies 4cc5138e5, c2f055c41) |
 | 4. ORDERING.md testmon rows | done | 8a8ee34eb, ordering.json e6093f1da (script cedaa36a8; old copies 45af5c414, 2a1107df3) |
 | 4. always-run breakdown | done | ALWAYS_RUN_1225 a3dfd889d (PLAN.md 17 9120b1695, script 93d155216) |
@@ -90,11 +107,11 @@ paper/main.tex has placeholders only, so these are checked against the reported 
    - The direction holds and stays under 0.05 after Holm, but the margin is smaller.
    - Recorded; nothing acted on.
 
-## Machine hours overnight (21:20Z to 01:20Z, 4.0 h wall)
+## Machine hours overnight (21:20Z to 03:10Z, 5.8 h wall)
 
 Cloud figures are for this report only, not for any timing table.
 
-- **Cloud (one machine, up throughout):** about 4.0 machine hours. Inside it:
-  - sqlalchemy NameRTS/EkstaP: 8 units continuously, ~32 unit-hours;
+- **Cloud (one machine, up throughout; idle from 02:53Z):** about 5.8 machine hours. Inside it:
+  - sqlalchemy NameRTS/EkstaP: 8 units continuously to ~01:45Z, then tapering to 02:53Z, ~43 unit-hours;
   - urllib3 isolation: c3 ~0.5 h of its run fell in the window, c1 0.83 h, c2 1.39 h.
-- **PC (up throughout):** about 4.0 machine hours, all of it on the ablation's one-CPU item lane and the stored-data helpers (nice 19).
+- **PC (up throughout):** about 5.8 machine hours, all of it on the ablation's one-CPU item lane and the stored-data helpers (nice 19).
