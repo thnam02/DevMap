@@ -4001,3 +4001,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   passed the pytest cases at 16:39-16:40Z: 3 recorded, 5 ended at once with "base commit <X> is in no B3 worker
   tree" (pytest-11143, -11160, -11178, -11217, -8428): no record. Not covered by section 4 (another cause): for the
   user. No other B3 errors so far.
+
+## 2026-12-25T17:07Z: 17:10Z B3 pytest 5: fetch from the clone not possible as ordered
+- User's order (17:0xZ): fetch the 5 B3 pytest cases' base commits from the pytest clone by commit id. Checked
+  read-only before any plan section or harness change: the 5 commits (bcc3eb3d3f, a8827a4f14, 37784b9174,
+  e487371460, 8eec3da0ec) are not in the pytest clone (swe/repos/pytest-dev__pytest). B3's base_commit_tree is a
+  commit the harness made (b3.base_tree: the SWE base commit + the reference test patch, committed with the base
+  commit's date in a worker tree), not an upstream commit; the SWE base commits themselves are in the clone.
+- Nothing written, nothing run. For the user (a rebuild, as for B1b's 22, would be a different rule).
