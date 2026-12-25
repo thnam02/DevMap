@@ -247,7 +247,16 @@ def finish():
     ls0 = lanes()
     if all(ok for n, ok, _ in ls0 if n != "B3 rebuilt-5") and not dict((n, ok) for n, ok, _ in ls0)["B3 rebuilt-5"]:
         import abl262_b3rebuilt as B3R
-        if B3R.close():   # plan section 5's time bound: every other lane has ended
+        if all(st != "pending" for st, _ in B3R.states().values()) and os.path.exists(B3R.ADM):
+            # every case has its outcome: the admitted ones are merged now (not left to the time bound's race)
+            if B3R.merge() == 0:
+                c = subprocess.run("flock /tmp/abl262-git.lock sh -c 'git -c user.name=thnam02 -c user.email="
+                                   "tranhainam187@gmail.com commit -q -m \"results/b3/ablation-v2.6.2.jsonl: the "
+                                   "admitted rebuilt B3 pytest cases merged (abl262_b3rebuilt.py, ABLATION_V262_PLAN.md "
+                                   "section 5)\" -- results/b3/ablation-v2.6.2.jsonl'", shell=True, cwd=HERE,
+                                   capture_output=True, text=True)
+                log(f"B3 rebuilt-5 merged by the finisher ({'committed' if c.returncode == 0 else 'commit FAILED'})")
+        elif B3R.close():   # plan section 5's time bound: every other lane has ended
             log("B3 rebuilt-5 closed by the time bound: its cases not merged are listed as not run")
     ok, ls, msg = check()
     if not ok:
