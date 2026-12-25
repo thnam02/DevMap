@@ -101,7 +101,7 @@ def records(bench, proj):
 
 
 def done_ids(bench, proj):
-    return {i for i, r in records(bench, proj).items() if "error" not in r}
+    return {i for i, r in records(bench, proj).items() if "error" not in r or r.get("timed_out")}   # timed out (2 h item limit, ABLATION_V262_PLAN.md): done, no second try
 
 
 _E = {}
