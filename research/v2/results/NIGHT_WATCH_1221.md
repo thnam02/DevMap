@@ -3989,3 +3989,15 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ~22:30Z, well before the deadline.
 - B3 split: allowed by the user; not started (B3 ends before sqlalchemy anyway; least change). Revisited at each
   check if the projection moves past ~06:00Z.
+
+## 2026-12-25T16:57Z: 16:58Z plan section 4; three-state merge check; B3 pytest
+- ABLATION_V262_PLAN.md section 4 a50472f90 (the 7 B1b pytest instances not run, names listed) before the check
+  change; abl262_finish.py 801d4b2d1 (three states, total 295, coverage per repository with a Not run column),
+  bf81b8a6f (a check error is logged, the watch goes on; the first watch had ended on the error below);
+  abl262_rebuilt.py 09bdc9173 (admission where a stored selection is the full suite, stored as none: equal only if
+  both are). Finisher restarted 16:57Z (tmux ablfinish). Check: 149 recorded + 92 + 7 = 248 of 295 so far.
+- Rebuilt 22, admission so far (dry): 9 of 9 admitted (seaborn 6, xarray 3), each rebuilt commit = map commit.
+- B3 pytest: B3's code path has no install / uv-cache step, so the uv-cache error cannot occur there. But the lane
+  passed the pytest cases at 16:39-16:40Z: 3 recorded, 5 ended at once with "base commit <X> is in no B3 worker
+  tree" (pytest-11143, -11160, -11178, -11217, -8428): no record. Not covered by section 4 (another cause): for the
+  user. No other B3 errors so far.
