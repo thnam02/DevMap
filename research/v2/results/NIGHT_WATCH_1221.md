@@ -3969,3 +3969,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - sqlalchemy ad395ad499 (start 15:28:42Z, limit 17:28:42Z): scenario S's variant caches were written 15:29-16:17Z
   (v26fixes last, 16:16Z); since then scenario F: on 16:38Z, volatile 16:40Z, dyndoc 16:42Z (variants 1-12 of 20 by
   the cache folders). RSS 1.7 GiB, one CPU busy.
+
+## 2026-12-25T16:53Z: 16:53Z final-report gate (user's order); B1b pytest's 7 instances fail
+- abl262_finish.py f4956de10, abl262.py 8e988ba65, abl262_summary_1225.py 6b1de6486: abl262.py write and the summary
+  refuse unless called by abl262_finish.py (tested: both print "not written", no file made); the finisher (tmux
+  ablfinish, from 16:53Z) writes them once every lane has its finished mark (B1 x12, B3, B1b main, B1b part sympy, B1b
+  rebuilt-22) and the B1b merge check passes; header with time and lanes, coverage section (covered/planned per set,
+  timed-out items, the not-reproducible list). Check at 16:52Z: 9 of 12 B1 finished; the rest running.
+- Found: all 7 B1b pytest instances end at once (single lane, 14:31Z and again 14:39Z on its restart) with
+  RuntimeError "pytest: the original install's version for <commit> is not unique in uv's cache: []": no record. The
+  merge check cannot pass while they are neither recorded nor listed: for the user. Nothing changed.
