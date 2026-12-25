@@ -3797,3 +3797,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T05:44Z: check 05:44Z
 - PC: ablation b1 pylint done 05:19Z, seaborn running; no exit 1. C: 46 GB, 32 sessions.
 - Cloud: still unreachable (ssh connect timeout); recorded at 05:38Z, nothing depends on it.
+
+## 2026-12-25T06:14Z: check 06:14Z
+- PC: ablation b1 seaborn, no exit 1; C: 46 GB, 32 sessions.
+- Cloud: still unreachable (ssh connect timeout).
