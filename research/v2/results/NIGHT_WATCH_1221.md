@@ -3899,3 +3899,18 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: 7 lanes, no failure: sympy 28/50, sqlalchemy 23/52, dask 15/50, xarray 37/50, sphinx 39/50, B3 91/374, B1b
   50/295. MemAvailable 16.4 GiB, load 7.0, C: 49 GB, 33 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T14:00Z: 14:01Z B1b split (user's order 13:5xZ); STATS_FINAL; B1b instances without a worker tree
+- B1b single lane: 114 of 295 instances end at once with "the map's fixed commit is in no B1b worker tree" (seaborn
+  21, xarray 93): those worker trees are gone since Track E (12-19). The lane writes no record for them. Stored
+  callfail replay: a rebuild gives the map's commit id for 22 of the 114 only (seaborn 6, xarray 16). Not acted on:
+  for the user.
+- Split: abl262_part.py 8e18307db, abl262.py f03d8c0cb (b1b without a repository skips claimed repositories, waits for
+  the parts, merges), lanes/abl262_b1bsplit.sh da9e4fb9a (tmux ablsplit, 14:00Z). Tested on copies: merge order,
+  refusal of an instance in two sources, claim skip (todo 243 -> 133 with sphinx+sympy claimed). Runner: waits for a
+  B1 lane end, flask test (identical records or the split is dropped), claims sphinx then sympy, stops the single lane
+  at its gate (side.hold for that moment), part lanes as B1 lanes end.
+- STATS_FINAL (helper): stats_final.py eba22653b, stats_final.json 69281ae59, STATS_FINAL.md d74cd8cea. Main family
+  48 (12 end-to-end tests without final-tool times). B1 VR vs testmon Holm 0.0430; B3 VR vs EkstaP Holm 0.0137.
+  Result against the draft: B1 end-to-end VR vs testmon no longer significant (Holm 0.9275; medians 23.6% vs 20.0%).
+  Recorded, not acted on.
