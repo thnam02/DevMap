@@ -4066,3 +4066,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   -> ~04:50Z, under the 06:00Z line. A B3 split is no longer possible in any case: splits take whole repositories and
   the lane is on its last one. No timed-out item, no failure. MemAvailable 19.3 GiB, load 2.3, C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T19:45Z: check 19:44Z
+- B1 sqlalchemy 52/52 done (exit 0, committed 2db1cb6b8 at 19:14Z). All B1 lanes and B1b done; B3 256/374 (sympy,
+  4.9 min/item lately) ~05:25Z, the last lane. No timed-out item, no failure. MemAvailable 20.3 GiB, load 0.8, C: 49 GB.
+- Priority (4) beside B3 on the idle CPUs, lowest priority: ORDERING_FOLLOWUP regeneration with the re-recorded
+  testmon rows in both parts (helper, stored data only, kept copies first). The cause-file update and the older cloud
+  file list: what they should hold is not written down here; asked.
+- Cloud: still unreachable (ssh connect timeout).
