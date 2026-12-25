@@ -3701,3 +3701,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   night rule's clean-up ran again (gzlogs4, done 00:53Z, 40 GB); what remains is sqlalchemy's own maps and day-young
   /tmp, kept; the watch's further "under 40" events are expected until the round ends. No failure.
 - PC: ablation b1 pygments, no exit 1; C: 36 GB, 32 sessions. MORNING_REPORT_1225.md 7a65e7d3f pushed and sent.
+
+## 2026-12-25T01:36Z: cloud disk 36 GB (watch)
+- b1c-nrek/b1 35 -> 39 GB in ~1 h (one wave of 8 pairs' maps), /tmp 18 GB unchanged. 16 pairs left: ~8-10 GB more,
+  ~26 GB free of 484 at the round's end. Nothing older than a day left to remove; maps kept. Recorded, not a stop.
