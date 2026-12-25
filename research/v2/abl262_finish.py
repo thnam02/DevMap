@@ -11,7 +11,8 @@ Lanes and their finished marks (<PROVISO_WORK>/abl262parts/finished/<lane>, writ
   B1b rebuilt-22     lanes/abl262_rebuilt.sh's "abl262_rebuilt: end" after "committed results/b1b/..."
 B1b merge check: no instance with two records in results/b1b/ablation-v2.6.2.jsonl; every record of the part files and
 of the admitted rebuilt file is in it; and every one of the 295 instances is exactly one of: a record there (a timed-out
-one included), not reproducible (ABLATION_V262_PLAN.md section 3: 92 not run, rebuilt ones not admitted).
+one included), not reproducible (ABLATION_V262_PLAN.md section 3: 92 not run, rebuilt ones not admitted), or
+not run (section 4: the 7 pytest instances); the three together 295.
 
   abl262_finish.py check          prints each lane's state and the merge check; exit 0 when all pass
   abl262_finish.py watch          every 2 min; when all pass: marks, the report, the summary, commits, push; then ends
@@ -73,6 +74,16 @@ def not_reproducible():
     return out
 
 
+NOT_RUN_REASON = "not run: the original pytest install for the instance's commit is no longer in uv's cache"
+NOT_RUN = ["pytest-dev__pytest-11125", "pytest-dev__pytest-11143", "pytest-dev__pytest-11148", "pytest-dev__pytest-11160",
+           "pytest-dev__pytest-11178", "pytest-dev__pytest-11217", "pytest-dev__pytest-8428"]   # plan section 4
+
+
+def not_run():
+    """{id: reason} of ABLATION_V262_PLAN.md section 4 (2026-12-25)."""
+    return {i: NOT_RUN_REASON for i in NOT_RUN}
+
+
 def lanes():
     """[(lane, finished, evidence)]"""
     import abl251 as A1
@@ -115,14 +126,18 @@ def merge_check():
         miss = sorted({i for i, _, _ in lines_of(p)} - have)
         if miss:
             ok = False; msg.append(f"{os.path.basename(p)}: {len(miss)} records not merged")
-    nr = not_reproducible()
-    both = sorted(have & set(nr))
-    if both:
-        ok = False; msg.append(f"records for not-reproducible instances: {both[:5]}")
-    left = sorted(set(rows) - have - set(nr))
+    nr, nn = not_reproducible(), not_run()
+    for a, b, what in ((have, set(nr), "recorded and not reproducible"), (have, set(nn), "recorded and not run"),
+                       (set(nr), set(nn), "not reproducible and not run")):
+        if a & b:
+            ok = False; msg.append(f"{what}: {sorted(a & b)[:5]}")
+    left = sorted(set(rows) - have - set(nr) - set(nn))
     if left:
-        ok = False; msg.append(f"{len(left)} instances neither recorded nor not reproducible, e.g. {left[:3]}")
-    msg.append(f"{len(have)} recorded + {len(nr)} not reproducible = {len(have) + len(nr)} of {len(rows)}")
+        ok = False; msg.append(f"{len(left)} instances in none of the three states, e.g. {left[:3]}")
+    tot = len(have | set(nr) | set(nn))
+    if tot != len(rows) or len(rows) != 295:
+        ok = False
+    msg.append(f"{len(have)} recorded + {len(nr)} not reproducible + {len(nn)} not run = {tot} of {len(rows)}")
     return ok, msg
 
 
@@ -132,14 +147,14 @@ def coverage_lines():
     import abl262 as A
     import v26_rerun as R
     L = ["## Coverage: instances the ablation covers out of those planned (ABLATION_V262_PLAN.md)", "",
-         "| Set | Planned | Covered | Timed out | Not reproducible |", "|---|---|---|---|---|"]
+         "| Set | Planned | Covered | Timed out | Not reproducible | Not run |", "|---|---|---|---|---|---|"]
     timed = []
 
-    def row(name, planned, recs, nr=0):
+    def row(name, planned, recs, nr=0, nn=0):
         ok = [r for r in recs.values() if "error" not in r]
         to = [r for r in recs.values() if r.get("timed_out")]
         timed.extend((name, r) for r in to)
-        L.append(f"| {name} | {planned} | {len(ok)} | {len(to)} | {nr} |")
+        L.append(f"| {name} | {planned} | {len(ok)} | {len(to)} | {nr} | {nn} |")
     for p in A.B1_ORDER:
         row(f"B1 {p}", len(A1.v251_rows(p)), A.records("b1", p))
     nr = not_reproducible()
@@ -147,8 +162,9 @@ def coverage_lines():
     rows = R.b1b_rows()
     for repo in sorted({r["repo"] for _, r in rows.values()}):
         ids = {k for k, (_, r) in rows.items() if r["repo"] == repo}
-        row(f"B1b {repo}", len(ids), {k: v for k, v in b1b.items() if k in ids}, sum(1 for k in nr if k in ids))
-    row("B1b all", len(rows), b1b, len(nr))
+        row(f"B1b {repo}", len(ids), {k: v for k, v in b1b.items() if k in ids}, sum(1 for k in nr if k in ids),
+            sum(1 for k in not_run() if k in ids))
+    row("B1b all", len(rows), b1b, len(nr), len(not_run()))
     b3rows = R.b3_rows()
     row("B3", len(b3rows), A.records("b3", None))
     L += ["", "Timed out (2 h item limit; not in any table):", ""]
@@ -160,7 +176,8 @@ def coverage_lines():
         by.setdefault(why, []).append(i)
     for why, ii in by.items():
         L.append(f"- {why}: {len(ii)}: " + ", ".join(f"`{i}`" for i in ii))
-    L.append("")
+    L += ["", "B1b not run (ABLATION_V262_PLAN.md section 4; in no table):", "",
+          f"- {NOT_RUN_REASON}: {len(NOT_RUN)}: " + ", ".join(f"`{i}`" for i in NOT_RUN), ""]
     return L
 
 
