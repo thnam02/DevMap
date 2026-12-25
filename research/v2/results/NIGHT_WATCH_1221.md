@@ -4059,3 +4059,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Projected ends: B1 sympy 49/50 ~18:54Z; B1 sqlalchemy 49/52 ~19:00Z; B3 246/374 1.8 min/item lately ~22:32Z (the
   last lane; no split: under the 06:00Z line). No timed-out item, no failure. MemAvailable 17.5 GiB, load 3.1, C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T19:14Z: check 19:14Z
+- B1 sympy 50/50 done (process ended; its records are committed by abl262_lanes.sh after the last lane, as before).
+  B1 sqlalchemy 51/52 ~19:20Z. B3 252/374: now in sympy (its last repository, 122 cases left), 4.7 min/item lately
+  -> ~04:50Z, under the 06:00Z line. A B3 split is no longer possible in any case: splits take whole repositories and
+  the lane is on its last one. No timed-out item, no failure. MemAvailable 19.3 GiB, load 2.3, C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
