@@ -3853,3 +3853,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: lanes runner up (tmux abllanes); lane 1 (pvlib check) running since 10:47:07Z, the next lane starts ~10:52Z;
   sympy 19 of 50. MemAvailable 21.4 GiB, load 2.3, C: 46 GB, 33 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T11:14Z: check 11:14Z
+- PC: 7 lanes (sympy 20/50; pvlib check 13/50; sqlalchemy 2, dask 1, xarray 3, sphinx 3, b3 3); B1b starts ~11:18Z if
+  idle CPUs >= 4 and MemAvailable >= 4 GiB. Lane RSS 0.1-1.8 GiB; MemAvailable 16.0 GiB, load 6.3 of 12, C: 45 GB,
+  33 sessions. No lane failure.
+- Cloud: still unreachable (ssh connect timeout).
