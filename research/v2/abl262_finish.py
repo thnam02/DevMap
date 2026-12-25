@@ -217,8 +217,16 @@ def coverage_lines():
         by.setdefault(why, []).append(i)
     for why, ii in by.items():
         L.append(f"- {why}: {len(ii)}: " + ", ".join(f"`{i}`" for i in ii))
-    L += ["", "B3 pytest cases of ABLATION_V262_PLAN.md section 5 without a record (in no table):", ""]
-    L += [f"- `{k}`: {v}" for k, v in sorted(st3.items())] or ["- none"]
+    import abl262_b3rebuilt as B3R
+    L += ["", "The 5 rebuilt B3 pytest cases (ABLATION_V262_PLAN.md section 5), each one's outcome:", ""]
+    for k, (st, why) in B3R.states().items():
+        if k in b3 and "error" not in b3[k]:
+            out = "admitted (rebuilt commit id equals the base commit; default selection equals the stored default row)"
+        elif k in st3:
+            out = st3[k]
+        else:
+            out = f"{st} ({why})"
+        L.append(f"- `{k}`: {out}")
     L += ["", "B1b not run (ABLATION_V262_PLAN.md section 4; in no table):", "",
           f"- {NOT_RUN_REASON}: {len(NOT_RUN)}: " + ", ".join(f"`{i}`" for i in NOT_RUN), ""]
     return L
