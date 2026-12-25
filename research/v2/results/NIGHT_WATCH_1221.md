@@ -4039,3 +4039,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Part lane sympy 25/25; the single lane merged it (174 records, no instance in two sources), exit 0, committed
   d017db35d; the 22 admitted rebuilt instances merged (196 records, none in two sources), committed 91a670cf2. B1b:
   196 recorded + 92 not reproducible + 7 not run = 295. Split runner and rebuilt lane ended.
+
+## 2026-12-25T18:14Z: check 18:14Z
+- Projected ends: B1 sympy 46/50 ~19:00Z; B1 sqlalchemy 43/52 (5.8 min/item lately) ~19:06Z; B3 227/374 ~20:09Z
+  (then the B3 rebuilt case merge, then the finisher). B1b done. No timed-out item, no failure. MemAvailable 18.3
+  GiB, load 2.1, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
