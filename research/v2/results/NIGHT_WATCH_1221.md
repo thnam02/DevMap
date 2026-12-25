@@ -4054,3 +4054,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   rebuilt lane before its own merge (both poll every 2 min), listing the admitted 8428 as not run. Now, once the
   other lanes have ended and every case has its outcome, the finisher merges the admitted ones itself and commits;
   the time bound closes only cases still pending. Finisher restarted 18:19Z.
+
+## 2026-12-25T18:44Z: check 18:44Z
+- Projected ends: B1 sympy 49/50 ~18:54Z; B1 sqlalchemy 49/52 ~19:00Z; B3 246/374 1.8 min/item lately ~22:32Z (the
+  last lane; no split: under the 06:00Z line). No timed-out item, no failure. MemAvailable 17.5 GiB, load 3.1, C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
