@@ -3679,3 +3679,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   ~65 min: ranks 49-56 start ~01:45Z, round ends ~02:50Z (after the 02:00Z morning report). Load 8.9, 89 GiB, disk
   44 GB. No other unit: held-out isolation done.
 - PC: ablation b1 pygments 21 records (pygments items ~3.3 min each), no exit 1; C: 37 GB, 32 sessions.
+
+## 2026-12-25T00:14Z: check 00:14Z
+- Cloud: scheduler alive; 8 running (sqlalchemy nrek, 32 of 56 ranks ok, fifth wave ends ~00:40Z). Load 8.9,
+  89 GiB, disk 43 GB (~1 GB per 30 min; the watch acts under 40). No failure.
+- PC: ablation b1 pygments 32 records, no exit 1; C: 36 GB, 32 sessions.
