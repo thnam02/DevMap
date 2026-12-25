@@ -4080,3 +4080,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 2026-12-25T19:51Z check-old (same path, old inputs, ordering.pre-tmcg-20261225.json): ORDERING_FOLLOWUP.md and ordering_followup.json byte-identical to c9bb63b92 / 8f2b45377. Base durations and run_all totals equal the paper row's in 81 of 81.
 - 2026-12-25T19:57Z check (new inputs): part 1's T1 equals ordering.json's (testmon O1, ValueRTS O2, file and test) in 696 of 696, so the two parts agree.
 - 2026-12-25T20:00Z kept copies ORDERING_FOLLOWUP.pre-tmcg-20261226.md (0e202f338) and ordering_followup.pre-tmcg-20261226.json (45e35e659); 2026-12-25T20:06Z new ORDERING_FOLLOWUP.md (a71a220d2) and ordering_followup.json (2901386ed); pushed. Moves of more than 0.5 points: B1b sphinx testmon D@5% file/test 17/59 to 32/68; flip cases 80 to 74; B1b McNemar (test granularity) p 2.98e-08 to 1.45e-04. Part 3 does not change.
+
+## 2026-12-25T20:14Z: check 20:14Z
+- B3 258/374, the last lane, in sympy (its last repository): 111 cases left over 48 instances. Sympy so far: ~8 min
+  per new instance, mean 6 min per further case (some cases ~15 min) -> about 13 h -> ~09:15Z; the last-8 rate (8.6
+  min/item) gives ~12:50Z. Both pass the 06:00Z line set for a B3 split, and the upper one is near the 13:00Z
+  deadline. A split as agreed (whole repositories from the end of the order) is not possible: the lane is on its
+  last repository. A split by whole sympy instances is a new condition: asked, not done (least change meanwhile:
+  the one lane goes on). Load 1.0, MemAvailable 20.6 GiB, C: 48 GB; no timed-out item, no failure.
+- Cloud: still unreachable (ssh connect timeout).
