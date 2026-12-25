@@ -232,7 +232,12 @@ def main():
     if a[0] == "check":
         sys.exit(0 if check()[0] else 1)
     log("watch start: the report waits for every lane's finished mark and the B1b merge check")
-    while not finish():
+    while True:
+        try:
+            if finish():
+                break
+        except Exception as x:  # noqa: BLE001  (logged; the watch goes on)
+            log(f"check error {x!r}")
         time.sleep(120)
     log("end")
 
