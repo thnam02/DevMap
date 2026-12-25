@@ -4074,3 +4074,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   testmon rows in both parts (helper, stored data only, kept copies first). The cause-file update and the older cloud
   file list: what they should hold is not written down here; asked.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T20:06Z: ORDERING_FOLLOWUP.md regenerated with testmon's 24 Dec re-recorded selections
+- 2026-12-25T20:00Z ordering_followup_tmcg_1226.py committed (643110344) after its tests below: runs ordering_followup.py unchanged; in part 1 the 81 re-recorded B1b cases (sphinx, pylint-4339) get testmon's re-recorded entry and selection side file (paper_numbers_20261224.TM_SEL), as ordering_tmcg_1225.py did for ordering.json. Stored data only, nice 19 / ionice idle.
+- 2026-12-25T19:51Z check-old (same path, old inputs, ordering.pre-tmcg-20261225.json): ORDERING_FOLLOWUP.md and ordering_followup.json byte-identical to c9bb63b92 / 8f2b45377. Base durations and run_all totals equal the paper row's in 81 of 81.
+- 2026-12-25T19:57Z check (new inputs): part 1's T1 equals ordering.json's (testmon O1, ValueRTS O2, file and test) in 696 of 696, so the two parts agree.
+- 2026-12-25T20:00Z kept copies ORDERING_FOLLOWUP.pre-tmcg-20261226.md (0e202f338) and ordering_followup.pre-tmcg-20261226.json (45e35e659); 2026-12-25T20:06Z new ORDERING_FOLLOWUP.md (a71a220d2) and ordering_followup.json (2901386ed); pushed. Moves of more than 0.5 points: B1b sphinx testmon D@5% file/test 17/59 to 32/68; flip cases 80 to 74; B1b McNemar (test granularity) p 2.98e-08 to 1.45e-04. Part 3 does not change.
