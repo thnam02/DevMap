@@ -4089,3 +4089,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   last repository. A split by whole sympy instances is a new condition: asked, not done (least change meanwhile:
   the one lane goes on). Load 1.0, MemAvailable 20.6 GiB, C: 48 GB; no timed-out item, no failure.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T20:44Z: check 20:44Z
+- B3 263/374 (sympy: 106 cases over 45 instances left), 7.6 min/item lately -> ~10:50Z; the per-case estimate gives
+  ~08:00Z. Still past the 06:00Z line and before 13:00Z. Split by sympy instance still asked (no answer); one lane
+  goes on. Load 1.6, MemAvailable 20.4 GiB, C: 48 GB; no timed-out item, no failure.
+- Cloud: still unreachable (ssh connect timeout).
