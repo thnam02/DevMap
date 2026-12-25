@@ -4009,3 +4009,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   commit the harness made (b3.base_tree: the SWE base commit + the reference test patch, committed with the base
   commit's date in a worker tree), not an upstream commit; the SWE base commits themselves are in the clone.
 - Nothing written, nothing run. For the user (a rebuild, as for B1b's 22, would be a different rule).
+
+## 2026-12-25T17:14Z: check 17:14Z
+- Rebuilt 22: all run (seaborn 6, xarray 16, exit 0); admission 22 of 22 (rebuilt commit = map commit, default
+  selection = stored default row); waiting for the single lane's merge.
+- Projected ends: B1 sympy 40/50 ~19:46Z; B1 sqlalchemy 33/52 ~26.8 min/item ~01:44Z; B3 190/374 ~20:02Z; B1b part
+  sympy 15/25 ~19:03Z. No timed-out item. MemAvailable 17.8 GiB, load 3.9, C: 48 GB.
+- B3 pytest 5: waiting for the user (rebuild or not run).
+- Cloud: still unreachable (ssh connect timeout).
