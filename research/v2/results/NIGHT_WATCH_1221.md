@@ -3749,3 +3749,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sha256 equal; not committed.
 - FRONTIER_20261225 written by the helper (md 46bff41b9, json d7026b9f6), sent.
 - MORNING_REPORT_1225.md 0fd837123 (status 03:10Z): "the cloud machine can be stopped now". Not stopped (user's).
+
+## 2026-12-25T03:14Z: check 03:14Z
+- Cloud: idle (0 units; scheduler 1515319 alive, nothing listed left to run; no new job started per the night rule).
+  Load 0.6, 116 GiB, disk 33 GB. The machine can be stopped (user's).
+- PC: ablation b1 sqlglot, no exit 1; C: 35 GB, 32 sessions.
