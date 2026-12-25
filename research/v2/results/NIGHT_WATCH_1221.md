@@ -4017,3 +4017,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sympy 15/25 ~19:03Z. No timed-out item. MemAvailable 17.8 GiB, load 3.9, C: 48 GB.
 - B3 pytest 5: waiting for the user (rebuild or not run).
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T17:20Z: 17:20Z B3 pytest 5 rebuilt (user's go, plan section 5)
+- ABLATION_V262_PLAN.md section 5 3c3b52178 (dated 2026-12-26, 5 names, rebuild steps, both conditions, time bound)
+  before use; abl262_b3rebuilt.py d5d60f155, 7fcec00d0; lanes/abl262_b3rebuilt.sh 1b215ab69 (tmux ablb3r);
+  abl262_itemlimit.py b6a3cacfd; abl262_finish.py 9f3d8a4cc (B3 rebuilt-5 lane, time bound, B3 states, 374 items /
+  322 cases). Watchdog and finisher restarted 17:17Z.
+- First test 17:17Z failed on a harness fault (KeyError instance_id: the B3 case dict, not the SWE instance), before
+  any rebuild; fixed (7fcec00d0) and the test rerun: the rebuild ran.
+- Result: pytest-8428 rebuilt commit a8827a4f14 = base commit -> run, default selection equal to the stored row ->
+  admitted (merged after the B3 lane ends). pytest-11143, -11160, -11178, -11217: rebuilt commit id differs from the
+  stored base commit -> "not reproducible: the rebuilt commit id differs"; no second try.
