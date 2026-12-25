@@ -3958,3 +3958,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: lanes, no failure: sympy 37/50, sqlalchemy 30/52 (one item since ~15:40Z), dask 45/50, B3 148/374, B1b single
   lane 129, B1b part sympy 8/25. MemAvailable 16.3 GiB, load 6.6, C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T16:50Z: 16:50Z ablation plan, 2 h item limit, the 22 rebuilt B1b instances (user's decisions 16:4xZ)
+- results/ABLATION_V262_PLAN.md 58c348ae2 (dated 2026-12-25: lanes, B1b split, 2 h item limit, section 3 for the 114).
+- Item limit: abl262.py 469152bab and abl262_part.py 07c79452f (a timed-out record counts as done: no second try);
+  abl262_itemlimit.py 2b973295c, fc3a2389f (tmux abllimit, from 16:47Z; dry run listed every lane's item and age).
+- The 22: abl262_rebuilt.py a1d07f7b1, lanes/abl262_rebuilt.sh 946a4de6b (tmux ablrebuilt, 16:49Z). Test before use on
+  pallets__flask-4045 (worker tree present): default selection 316 tests, equal to Track E's stored 316 -> admitted;
+  records to abl262parts/rebuilttest-* only. Admission on the 22 after their run; merged after the single lane's merge.
+- sqlalchemy ad395ad499 (start 15:28:42Z, limit 17:28:42Z): scenario S's variant caches were written 15:29-16:17Z
+  (v26fixes last, 16:16Z); since then scenario F: on 16:38Z, volatile 16:40Z, dyndoc 16:42Z (variants 1-12 of 20 by
+  the cache folders). RSS 1.7 GiB, one CPU busy.
