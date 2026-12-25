@@ -4045,3 +4045,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   (then the B3 rebuilt case merge, then the finisher). B1b done. No timed-out item, no failure. MemAvailable 18.3
   GiB, load 2.1, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T18:19Z: 18:19Z B3 rebuilt-5 outcomes in the report (user)
+- abl262_finish.py c517a3bd7: the coverage section lists each of the 5 with its outcome (admitted; not reproducible:
+  commit id differs / default selection differs; not run). Now: 8428 admitted (merge after the B3 lane), 11143,
+  11160, 11178, 11217 not reproducible (rebuilt commit id differs).
+- abl262_finish.py 3bd14267d: found while testing: when B3 ends, the finisher's time bound could have closed the
+  rebuilt lane before its own merge (both poll every 2 min), listing the admitted 8428 as not run. Now, once the
+  other lanes have ended and every case has its outcome, the finisher merges the admitted ones itself and commits;
+  the time bound closes only cases still pending. Finisher restarted 18:19Z.
