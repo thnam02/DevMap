@@ -3785,3 +3785,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - B1b, the 175 cases with a failing test, read from the rows with frontier_20261225.py's own value functions (nothing
   written): EkstaP 171 of 175, pytest-impacted default 158 of 175, no-dep-files 157 of 175 (the 9 without a failing
   test are complete for all three). testmon 171 of 174 scored (165 original).
+
+## 2026-12-25T05:38Z: check 05:15Z; cloud unreachable
+- PC: ablation b1 pylint, no exit 1; C: 46 GB, 32 sessions.
+- Cloud: ssh times out (port 22, connect timeout) from 05:15Z; 3 retries 05:31Z, 05:34Z, 05:38Z all failed
+  (a first retry loop at 05:16Z did not wait between tries and is not counted). Last contact ~04:44Z: idle, 0 units,
+  everything pulled, verified and pushed (MORNING_REPORT_1225.md "the cloud machine can be stopped now"). Most likely
+  the user stopped the machine; nothing on the PC depends on it. Recorded; no further action, cloud checks paused
+  until it answers.
