@@ -43,13 +43,15 @@ def procs():
             continue
         argv = [a.decode(errors="replace") for a in argv if a]
         if len(argv) >= 3 and argv[0].endswith("python") and argv[1] in ("abl262.py", "abl262_part.py",
-                                                                          "abl262_rebuilt.py"):
+                                                                          "abl262_rebuilt.py", "abl262_b3rebuilt.py"):
             if (argv[1] == "abl262.py" and argv[2] in ("b1", "b1b", "b3")) or argv[2] == "run":
                 out.append((int(os.path.basename(d)), argv[1:]))
     return out
 
 
 def out_file(args):
+    if args[0] == "abl262_b3rebuilt.py":
+        return os.path.join(WORK, "abl262parts", "b3rebuilt.jsonl"), "b3", None
     if args[0] == "abl262_rebuilt.py":
         return os.path.join(WORK, "abl262parts", f"rebuilt-{args[2]}.jsonl"), "b1b", args[2]
     if args[0] == "abl262_part.py":
