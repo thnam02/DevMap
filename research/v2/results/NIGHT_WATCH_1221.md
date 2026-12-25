@@ -3691,3 +3691,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   finished logs gzipped, the 236 day-old tmp entries removed; disk 41 GB at 00:39Z, listed in disk-1224.log. Nothing
   younger than a day and no map, row file or testmon database removed; the round's ~16 pairs left may take disk to
   ~30 GB of 484 GB, recorded, not a stop.
+
+## 2026-12-25T00:44Z: check 00:44Z
+- Cloud: scheduler alive; 8 running (sqlalchemy nrek, 39 of 56 ranks ok). Load 8.9, 90 GiB, disk 40 GB. No failure.
+- PC: ablation b1 pygments, no exit 1; C: 36 GB, 32 sessions.
