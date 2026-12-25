@@ -282,6 +282,10 @@ def _old_b1(name):
 
 
 def write():
+    if os.environ.get("ABL262_FINAL") != "1":   # (user, 2026-12-25) only abl262_finish.py writes the report
+        print("not written: the report is written only by abl262_finish.py, once every lane has finished and "
+              "the B1b merge check has passed")
+        return
     import abl251 as A
     L = ["# RQ2 ablation on v2.6.2 (proviso-v2.6.2, the final tool)", "",
          "Rule: misses are reported under the visible rule first (`Missed, visible rule`: failing tests missed whose "
@@ -296,6 +300,8 @@ def write():
          "scenarios together). B1: in each cell `new (old)`, old = the stored v2.5.1 ablation "
          "(results/b1/ABLATION_V251.md, abl251.py); B1b and B3 have no stored ablation. Rows marked `(v2.6.2 table "
          "only)` are variants the stored ablation did not have.", ""]
+    if os.environ.get("ABL262_HEADER"):
+        L[1:1] = ["", open(os.environ["ABL262_HEADER"]).read().strip()]
     changes = []
     cols = None
 
@@ -347,6 +353,8 @@ def write():
             rr = [x for x in recs if x.get("repo") == repo]
             table(f"{bench.upper()} {repo}", rr, [sc], bench, lambda x: x.get("repo"),
                   n_rows=sum(1 for _, r in rows.values() if r["repo"] == repo))
+    import abl262_finish as FIN
+    L += FIN.coverage_lines()
     L += ["## What changed against the stored v2.5.1 ablation (B1, every cell that differs)", ""]
     L += [f"- {c}" for c in changes] or ["- nothing"]
     L.append("")
