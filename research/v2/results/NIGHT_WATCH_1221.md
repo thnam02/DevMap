@@ -3695,3 +3695,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T00:44Z: check 00:44Z
 - Cloud: scheduler alive; 8 running (sqlalchemy nrek, 39 of 56 ranks ok). Load 8.9, 90 GiB, disk 40 GB. No failure.
 - PC: ablation b1 pygments, no exit 1; C: 36 GB, 32 sessions.
+
+## 2026-12-25T01:13Z: check 01:13Z
+- Cloud: scheduler alive; 8 running (sqlalchemy nrek, 40 of 56 ranks ok). Load 9.3, 85 GiB. Disk 39-40 GB: the
+  night rule's clean-up ran again (gzlogs4, done 00:53Z, 40 GB); what remains is sqlalchemy's own maps and day-young
+  /tmp, kept; the watch's further "under 40" events are expected until the round ends. No failure.
+- PC: ablation b1 pygments, no exit 1; C: 36 GB, 32 sessions. MORNING_REPORT_1225.md 7a65e7d3f pushed and sent.
