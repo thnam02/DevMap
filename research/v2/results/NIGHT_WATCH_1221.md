@@ -3705,3 +3705,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T01:36Z: cloud disk 36 GB (watch)
 - b1c-nrek/b1 35 -> 39 GB in ~1 h (one wave of 8 pairs' maps), /tmp 18 GB unchanged. 16 pairs left: ~8-10 GB more,
   ~26 GB free of 484 at the round's end. Nothing older than a day left to remove; maps kept. Recorded, not a stop.
+
+## 2026-12-25T01:44Z: check 01:44Z
+- Cloud: scheduler alive; 8 running (sqlalchemy nrek, 46 of 56 ranks ok; last wave started 01:34-01:37Z, ends
+  ~02:45Z). Load 10.0, 89 GiB, disk 34 GB (as projected). No failure.
+- PC: ablation b1 loguru done 01:24Z (exit 0, 65e30bfd3), datasette running; no exit 1. C: 36 GB, 32 sessions.
