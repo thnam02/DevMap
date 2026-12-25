@@ -542,7 +542,8 @@ def freeze(out):
             ls = [x for x in jl(sp) if "rank" in x or "id" in x]
             ids = {str(x.get("id") or x.get("rank")) for x in ls}
             out_p["plain_superseded"] = {"lines": len(ls), "pairs": len(ids),
-                                         "reasons": collections.Counter(_why(x.get("why") or "?") for x in ls).most_common()}
+                                         "reasons": collections.Counter(re.split(r" \(", x.get("why") or "?", 1)[0][:110]
+                                                                     for x in ls).most_common()}
         else:
             out_p["plain_superseded"] = {"lines": 0, "pairs": 0, "reasons": []}
         res["projects"][p] = out_p
