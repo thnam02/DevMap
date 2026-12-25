@@ -391,13 +391,13 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
   "mean_share": 0.018984,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "single_process_why": null
  },
  "held-out/fsspec": {
   "cases": 50,
@@ -407,13 +407,13 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
-  "mean_share": 0.156074,
-  "median_share": 0.14545,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "mean_share": 0.159294,
+  "median_share": 0.1456,
+  "single_process_why": null
  },
  "held-out/networkx": {
   "cases": 50,
@@ -423,13 +423,13 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
   "mean_share": 0.019431999999999998,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "single_process_why": null
  },
  "held-out/packaging": {
   "cases": 50,
@@ -439,13 +439,13 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
   "mean_share": 0.249804,
   "median_share": 0.1505,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "single_process_why": null
  },
  "held-out/s3transfer": {
   "cases": 50,
@@ -455,13 +455,13 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
   "mean_share": 0.12841,
   "median_share": 0.0,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "single_process_why": null
  },
  "held-out/urllib3": {
   "cases": 50,
@@ -471,12 +471,12 @@
   "none": 0,
   "none_o": 0,
   "did_not_run": 0,
-  "pairs_iso": 0,
-  "pairs_single": 50,
+  "pairs_iso": 50,
+  "pairs_single": 0,
   "pairs_iso_failed": 0,
   "pairs_iso_crashed": 0,
   "mean_share": 0.28425,
   "median_share": 0.25975000000000004,
-  "single_process_why": "isolation rerun: go given 2026-12-23 (user); these pairs have no isolated result yet (not yet run): the stored rows, marked \"one process, provisional\""
+  "single_process_why": null
  }
 }
