@@ -2288,7 +2288,7 @@
    "sc": "R",
    "total_s": 67.49,
    "testmon_mark": null,
-   "testmon_selected": 1493,
+   "testmon_selected": 1332,
    "valuerts_selected": 238,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2304,18 +2304,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.4205312454209294,
-    "before_files_s": 28.057856719417032,
+    "T1": 0.41763450885065473,
+    "before_files_s": 27.862355968289194,
     "in_file_s": 0.3237970340414904,
     "file": "tests/test_ext_autodoc_configs.py",
-    "prior_files": 53,
+    "prior_files": 43,
     "prior_s_also_valuerts": 10.023544244046207,
-    "prior_s_only_testmon": 18.034312475370825,
-    "prior_tests": 1188,
+    "prior_s_only_testmon": 17.838811724242987,
+    "prior_tests": 1036,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.032488835626678536
+    "T1": 0.031168012999317693
    },
    "valuerts_file": {
     "T1": 0.039103636450719244,
@@ -2337,7 +2337,7 @@
    "sc": "R",
    "total_s": 64.84,
    "testmon_mark": null,
-   "testmon_selected": 1767,
+   "testmon_selected": 194,
    "valuerts_selected": 176,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2346,25 +2346,25 @@
      "file": "tests/test_build_html.py",
      "tests": 528,
      "test_s": 10.285604038988822,
-     "testmon_n": 528,
-     "testmon_s": 10.285604038988822,
+     "testmon_n": 54,
+     "testmon_s": 9.630620963027468,
      "valuerts_n": 44,
      "valuerts_s": 9.626367573029711
     }
    ],
    "testmon_file": {
-    "T1": 0.32572114154742104,
-    "before_files_s": 11.050320416950854,
-    "in_file_s": 10.069438400983927,
+    "T1": 0.14874643980618832,
+    "before_files_s": 0.23026383201067802,
+    "in_file_s": 9.414455325022573,
     "file": "tests/test_build_html.py",
-    "prior_files": 23,
-    "prior_s_also_valuerts": 3.2446198539837496,
-    "prior_s_only_testmon": 7.805700562967104,
-    "prior_tests": 453,
+    "prior_files": 3,
+    "prior_s_also_valuerts": 0.1480416319827782,
+    "prior_s_only_testmon": 0.08222220002789982,
+    "prior_tests": 14,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.13319794481620478
+    "T1": 0.01532482882564806
    },
    "valuerts_file": {
     "T1": 0.16042092637258612,
@@ -2386,7 +2386,7 @@
    "sc": "R",
    "total_s": 58.22,
    "testmon_mark": null,
-   "testmon_selected": 1767,
+   "testmon_selected": 1389,
    "valuerts_selected": 1378,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2402,18 +2402,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.061846564394543134,
-    "before_files_s": 1.1924328870372847,
+    "T1": 0.40875957115951717,
+    "before_files_s": 21.389708140894072,
     "in_file_s": 2.4082740920130163,
     "file": "tests/test_build_latex.py",
-    "prior_files": 2,
-    "prior_s_also_valuerts": 1.1924328870372847,
-    "prior_s_only_testmon": 0,
-    "prior_tests": 21,
+    "prior_files": 20,
+    "prior_s_also_valuerts": 21.310755480852094,
+    "prior_s_only_testmon": 0.07895266004197765,
+    "prior_tests": 790,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.07056390711180184
+    "T1": 0.0629207741496279
    },
    "valuerts_file": {
     "T1": 0.4974188494685967,
@@ -2435,7 +2435,7 @@
    "sc": "R",
    "total_s": 67.61,
    "testmon_mark": null,
-   "testmon_selected": 296,
+   "testmon_selected": 45,
    "valuerts_selected": 32,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2451,18 +2451,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.05896697249018504,
-    "before_files_s": 3.9823665850562975,
+    "T1": 0.03742766717926545,
+    "before_files_s": 2.5260941529850243,
     "in_file_s": 0.004390425005112775,
     "file": "tests/test_domain_std.py",
-    "prior_files": 24,
-    "prior_s_also_valuerts": 2.607441658983589,
-    "prior_s_only_testmon": 1.3749249260727083,
-    "prior_tests": 242,
+    "prior_files": 4,
+    "prior_s_also_valuerts": 2.3615372669883072,
+    "prior_s_only_testmon": 0.16455688599671703,
+    "prior_tests": 18,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0012870710407089784
+    "T1": 0.00015916913158427377
    },
    "valuerts_file": {
     "T1": 6.493750931981623e-05,
@@ -2484,7 +2484,7 @@
    "sc": "R",
    "total_s": 69.59,
    "testmon_mark": null,
-   "testmon_selected": 371,
+   "testmon_selected": 23,
    "valuerts_selected": 10,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2500,18 +2500,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.08248350499992121,
-    "before_files_s": 5.425155026940047,
+    "T1": 0.019236719427907466,
+    "before_files_s": 1.0238112189836102,
     "in_file_s": 0.3148720860044705,
     "file": "tests/test_ext_extlinks.py",
-    "prior_files": 37,
+    "prior_files": 6,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 5.425155026940047,
-    "prior_tests": 358,
+    "prior_s_only_testmon": 1.0238112189836102,
+    "prior_tests": 17,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.04502979642098471
+    "T1": 0.006358185328215905
    },
    "valuerts_file": {
     "T1": 0.004524674321087376,
@@ -2533,7 +2533,7 @@
    "sc": "R",
    "total_s": 68.65,
    "testmon_mark": null,
-   "testmon_selected": 1793,
+   "testmon_selected": 36,
    "valuerts_selected": 23,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2542,25 +2542,25 @@
      "file": "tests/test_build_latex.py",
      "tests": 74,
      "test_s": 7.308504629021627,
-     "testmon_n": 74,
-     "testmon_s": 7.308504629021627,
+     "testmon_n": 9,
+     "testmon_s": 2.7144040939747356,
      "valuerts_n": 9,
      "valuerts_s": 2.7144040939747356
     }
    ],
    "testmon_file": {
-    "T1": 0.23097697054721902,
-    "before_files_s": 12.265822189016035,
-    "in_file_s": 3.590746839050553,
+    "T1": 0.04497190833300147,
+    "before_files_s": 1.486321263058926,
+    "in_file_s": 1.601000244001625,
     "file": "tests/test_build_latex.py",
-    "prior_files": 3,
-    "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 12.265822189016035,
-    "prior_tests": 598,
+    "prior_files": 7,
+    "prior_s_also_valuerts": 0.38265614002011716,
+    "prior_s_only_testmon": 1.1036651230388088,
+    "prior_tests": 23,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.07363060160697073
+    "T1": 0.002515087750065768
    },
    "valuerts_file": {
     "T1": 0.023321198018960307,
@@ -2582,7 +2582,7 @@
    "sc": "R",
    "total_s": 54.7,
    "testmon_mark": null,
-   "testmon_selected": 1788,
+   "testmon_selected": 1411,
    "valuerts_selected": 525,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2591,8 +2591,8 @@
      "file": "tests/test_build_latex.py",
      "tests": 74,
      "test_s": 4.562047816885752,
-     "testmon_n": 74,
-     "testmon_s": 4.562047816885752,
+     "testmon_n": 73,
+     "testmon_s": 4.561930904877954,
      "valuerts_n": 73,
      "valuerts_s": 4.561930904877954
     },
@@ -2607,18 +2607,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2419068686653676,
-    "before_files_s": 10.967829086061101,
-    "in_file_s": 2.2644766299345065,
-    "file": "tests/test_build_latex.py",
-    "prior_files": 3,
-    "prior_s_also_valuerts": 10.424273887023446,
-    "prior_s_only_testmon": 0.5435551990376553,
-    "prior_tests": 598,
+    "T1": 0.00221885382093513,
+    "before_files_s": 0.11991244601085782,
+    "in_file_s": 0.001458857994293794,
+    "file": "tests/test_ext_napoleon_docstring.py",
+    "prior_files": 4,
+    "prior_s_also_valuerts": 0.09066631100722589,
+    "prior_s_only_testmon": 0.029246135003631935,
+    "prior_tests": 46,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0015350619742925187
+    "T1": 0.0010448109502844527
    },
    "valuerts_file": {
     "T1": 0.00010064350996784511,
@@ -2640,7 +2640,7 @@
    "sc": "R",
    "total_s": 62.47,
    "testmon_mark": null,
-   "testmon_selected": 846,
+   "testmon_selected": 621,
    "valuerts_selected": 123,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2656,18 +2656,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.22013508701993556,
-    "before_files_s": 13.689864302112255,
+    "T1": 0.1988706042917802,
+    "before_files_s": 12.361472066084389,
     "in_file_s": 0.06197458402311895,
     "file": "tests/test_ext_autodoc_configs.py",
-    "prior_files": 43,
-    "prior_s_also_valuerts": 6.337496658103191,
-    "prior_s_only_testmon": 7.352367644009064,
-    "prior_tests": 679,
+    "prior_files": 30,
+    "prior_s_also_valuerts": 6.142684052101686,
+    "prior_s_only_testmon": 6.218788013982703,
+    "prior_tests": 481,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.012016106356456084
+    "T1": 0.01096260667588396
    },
    "valuerts_file": {
     "T1": 0.02169619511889107,
@@ -2689,7 +2689,7 @@
    "sc": "R",
    "total_s": 51.1,
    "testmon_mark": null,
-   "testmon_selected": 1789,
+   "testmon_selected": 168,
    "valuerts_selected": 160,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2705,18 +2705,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.8967801111571125,
-    "before_files_s": 45.76866874913685,
+    "T1": 0.08501426663480739,
+    "before_files_s": 4.287434094047057,
     "in_file_s": 0.05679493099160027,
     "file": "tests/test_ext_autodoc_preserve_defaults.py",
-    "prior_files": 91,
-    "prior_s_also_valuerts": 8.783712261050823,
-    "prior_s_only_testmon": 36.98495648808603,
-    "prior_tests": 1755,
+    "prior_files": 17,
+    "prior_s_also_valuerts": 3.196251933055464,
+    "prior_s_only_testmon": 1.0911821609915933,
+    "prior_tests": 150,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.1256238742699731
+    "T1": 0.02424077301461809
    },
    "valuerts_file": {
     "T1": 0.07607069101856444,
@@ -2738,7 +2738,7 @@
    "sc": "R",
    "total_s": 55.81,
    "testmon_mark": null,
-   "testmon_selected": 1790,
+   "testmon_selected": 66,
    "valuerts_selected": 58,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2747,25 +2747,25 @@
      "file": "tests/test_directive_code.py",
      "tests": 41,
      "test_s": 0.7792775449634064,
-     "testmon_n": 41,
-     "testmon_s": 0.7792775449634064,
+     "testmon_n": 23,
+     "testmon_s": 0.004059536993736401,
      "valuerts_n": 24,
      "valuerts_s": 0.010650786993210204
     }
    ],
    "testmon_file": {
-    "T1": 0.364626410756826,
-    "before_files_s": 20.34664826534572,
+    "T1": 0.0022317672995982273,
+    "before_files_s": 0.12140321399783716,
     "in_file_s": 0.003151718992739916,
     "file": "tests/test_directive_code.py",
-    "prior_files": 30,
-    "prior_s_also_valuerts": 4.196430028008763,
-    "prior_s_only_testmon": 16.150218237336958,
-    "prior_tests": 1133,
+    "prior_files": 1,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 0.12140321399783716,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00022408487663432938
+    "T1": 2.186955713095099e-05
    },
    "valuerts_file": {
     "T1": 5.647229874108432e-05,
@@ -2787,7 +2787,7 @@
    "sc": "R",
    "total_s": 65.28,
    "testmon_mark": null,
-   "testmon_selected": 1791,
+   "testmon_selected": 622,
    "valuerts_selected": 141,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2803,18 +2803,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.7789631214922891,
-    "before_files_s": 50.83487756502291,
+    "T1": 0.19593108500310014,
+    "before_files_s": 12.774546223008656,
     "in_file_s": 0.015835005993722007,
     "file": "tests/test_ext_autodoc_automodule.py",
-    "prior_files": 71,
-    "prior_s_also_valuerts": 8.146613647943013,
-    "prior_s_only_testmon": 42.688263917079894,
-    "prior_tests": 1679,
+    "prior_files": 33,
+    "prior_s_also_valuerts": 6.270844839949859,
+    "prior_s_only_testmon": 6.503701383058797,
+    "prior_tests": 529,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.02284120372384196
+    "T1": 0.012968259834362434
    },
    "valuerts_file": {
     "T1": 0.010454430820591012,
@@ -2836,7 +2836,7 @@
    "sc": "R",
    "total_s": 55.66,
    "testmon_mark": null,
-   "testmon_selected": 1794,
+   "testmon_selected": 341,
    "valuerts_selected": 66,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2852,18 +2852,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.29500016608109236,
-    "before_files_s": 16.41956633706286,
+    "T1": 2.5674992946568547e-06,
+    "before_files_s": 0.0,
     "in_file_s": 0.00014290701074060053,
     "file": "tests/test_util_inspect.py",
-    "prior_files": 8,
-    "prior_s_also_valuerts": 1.5773629050090676,
-    "prior_s_only_testmon": 14.842203432053793,
-    "prior_tests": 779,
+    "prior_files": 0,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 0,
+    "prior_tests": 0,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0002868915551430417
+    "T1": 7.83212355261403e-05
    },
    "valuerts_file": {
     "T1": 2.5674992946568547e-06,
@@ -2885,7 +2885,7 @@
    "sc": "R",
    "total_s": 64.1,
    "testmon_mark": null,
-   "testmon_selected": 1793,
+   "testmon_selected": 1370,
    "valuerts_selected": 91,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2910,18 +2910,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.6006364289726758,
-    "before_files_s": 37.005571863104706,
+    "T1": 0.3327447177530154,
+    "before_files_s": 19.83371317392448,
     "in_file_s": 1.4952232340438059,
     "file": "tests/test_domain_c.py",
-    "prior_files": 45,
-    "prior_s_also_valuerts": 7.71828463098791,
-    "prior_s_only_testmon": 29.287287232116796,
-    "prior_tests": 1351,
+    "prior_files": 15,
+    "prior_s_also_valuerts": 3.8587142870092066,
+    "prior_s_only_testmon": 15.974998886915273,
+    "prior_tests": 702,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.02586972254660604
+    "T1": 0.022904891951393568
    },
    "valuerts_file": {
     "T1": 0.023818483182800103,
@@ -2943,7 +2943,7 @@
    "sc": "R",
    "total_s": 52.98,
    "testmon_mark": null,
-   "testmon_selected": 854,
+   "testmon_selected": 621,
    "valuerts_selected": 163,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -2959,18 +2959,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3249386191591595,
-    "before_files_s": 17.15653519704938,
+    "T1": 0.28329728601557347,
+    "before_files_s": 14.950377367102192,
     "in_file_s": 0.05871284600289073,
     "file": "tests/test_ext_autodoc_preserve_defaults.py",
-    "prior_files": 66,
-    "prior_s_also_valuerts": 7.839397745061433,
-    "prior_s_only_testmon": 9.317137451987946,
-    "prior_tests": 829,
+    "prior_files": 48,
+    "prior_s_also_valuerts": 7.558432184057892,
+    "prior_s_only_testmon": 7.3919451830442995,
+    "prior_tests": 605,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.05574656149583228
+    "T1": 0.04769408261763059
    },
    "valuerts_file": {
     "T1": 0.07824321885714046,
@@ -2992,7 +2992,7 @@
    "sc": "R",
    "total_s": 56.71,
    "testmon_mark": null,
-   "testmon_selected": 1797,
+   "testmon_selected": 45,
    "valuerts_selected": 33,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3001,25 +3001,25 @@
      "file": "tests/test_build_latex.py",
      "tests": 75,
      "test_s": 4.517978662974201,
-     "testmon_n": 75,
-     "testmon_s": 4.517978662974201,
+     "testmon_n": 8,
+     "testmon_s": 1.5397201150044566,
      "valuerts_n": 8,
      "valuerts_s": 1.5397201150044566
     }
    ],
    "testmon_file": {
-    "T1": 0.22545138024884112,
-    "before_files_s": 8.26736911093758,
-    "in_file_s": 4.517978662974201,
+    "T1": 0.046222210403645846,
+    "before_files_s": 1.0815414369862992,
+    "in_file_s": 1.5397201150044566,
     "file": "tests/test_build_latex.py",
-    "prior_files": 3,
-    "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 8.26736911093758,
-    "prior_tests": 583,
+    "prior_files": 6,
+    "prior_s_also_valuerts": 0.1345941280014813,
+    "prior_s_only_testmon": 0.9469473089848179,
+    "prior_tests": 25,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.05191740389719781
+    "T1": 0.0016279833714442902
    },
    "valuerts_file": {
     "T1": 0.029524144648314897,
@@ -3041,7 +3041,7 @@
    "sc": "R",
    "total_s": 59.46,
    "testmon_mark": null,
-   "testmon_selected": 854,
+   "testmon_selected": 621,
    "valuerts_selected": 99,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3057,18 +3057,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.24048036542462103,
-    "before_files_s": 13.88327926711645,
+    "T1": 0.21878185674749692,
+    "before_files_s": 12.59308594117465,
     "in_file_s": 0.41568326103151776,
     "file": "tests/test_ext_autodoc_configs.py",
-    "prior_files": 42,
-    "prior_s_also_valuerts": 6.242422642055317,
-    "prior_s_only_testmon": 7.640856625061133,
-    "prior_tests": 669,
+    "prior_files": 28,
+    "prior_s_also_valuerts": 5.871269504059455,
+    "prior_s_only_testmon": 6.721816437115194,
+    "prior_tests": 463,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.02338701606261731
+    "T1": 0.021184122504774444
    },
    "valuerts_file": {
     "T1": 0.0015417751428743857,
@@ -3090,7 +3090,7 @@
    "sc": "R",
    "total_s": 64.12,
    "testmon_mark": null,
-   "testmon_selected": 317,
+   "testmon_selected": 30,
    "valuerts_selected": 18,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3106,18 +3106,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.060823784265190424,
-    "before_files_s": 3.8734421420813305,
+    "T1": 0.022343178992451244,
+    "before_files_s": 1.4060657319932943,
     "in_file_s": 0.026578905002679676,
     "file": "tests/test_ext_napoleon_docstring.py",
-    "prior_files": 27,
+    "prior_files": 5,
     "prior_s_also_valuerts": 0.22395747700647917,
-    "prior_s_only_testmon": 3.6494846650748514,
-    "prior_tests": 292,
+    "prior_s_only_testmon": 1.1821082549868152,
+    "prior_tests": 24,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.005405318467001676
+    "T1": 0.002134602573136401
    },
    "valuerts_file": {
     "T1": 0.0039073047724447725,
@@ -3139,7 +3139,7 @@
    "sc": "R",
    "total_s": 72.14,
    "testmon_mark": null,
-   "testmon_selected": 420,
+   "testmon_selected": 139,
    "valuerts_selected": 132,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3155,18 +3155,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.07330477374667738,
-    "before_files_s": 4.8052642230759375,
+    "T1": 0.04924909785106011,
+    "before_files_s": 3.0698877639661077,
     "in_file_s": 0.48294215500936843,
     "file": "tests/test_domain_py.py",
-    "prior_files": 28,
-    "prior_s_also_valuerts": 3.2306202159816166,
-    "prior_s_only_testmon": 1.5746440070943208,
-    "prior_tests": 304,
+    "prior_files": 7,
+    "prior_s_also_valuerts": 2.783157322977786,
+    "prior_s_only_testmon": 0.2867304409883218,
+    "prior_tests": 49,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.004560423095036742
+    "T1": 0.002911909730993751
    },
    "valuerts_file": {
     "T1": 0.016893226683909815,
@@ -3188,7 +3188,7 @@
    "sc": "R",
    "total_s": 55.61,
    "testmon_mark": null,
-   "testmon_selected": 318,
+   "testmon_selected": 30,
    "valuerts_selected": 18,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3204,18 +3204,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.00889901215824935,
-    "before_files_s": 0.49470364111766685,
+    "T1": 0.0022099243306037864,
+    "before_files_s": 0.12272346702229697,
     "in_file_s": 0.00017042500257957727,
     "file": "tests/test_build_gettext.py",
-    "prior_files": 14,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.49470364111766685,
-    "prior_tests": 212,
+    "prior_s_only_testmon": 0.12272346702229697,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00021885926976963755
+    "T1": 1.0372414934852343e-05
    },
    "valuerts_file": {
     "T1": 3.0646466926735706e-06,
@@ -3237,7 +3237,7 @@
    "sc": "R",
    "total_s": 61.07,
    "testmon_mark": null,
-   "testmon_selected": 1804,
+   "testmon_selected": 1349,
    "valuerts_selected": 1346,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3246,25 +3246,25 @@
      "file": "tests/test_config.py",
      "tests": 37,
      "test_s": 0.5566798339714296,
-     "testmon_n": 37,
-     "testmon_s": 0.5566798339714296,
+     "testmon_n": 15,
+     "testmon_s": 0.5460244690330001,
      "valuerts_n": 15,
      "valuerts_s": 0.5460244690330001
     }
    ],
    "testmon_file": {
-    "T1": 0.4473801769168328,
-    "before_files_s": 26.765527461349848,
-    "in_file_s": 0.5559799429611303,
+    "T1": 0.2076196781742028,
+    "before_files_s": 12.134009168075863,
+    "in_file_s": 0.5453245780227007,
     "file": "tests/test_config.py",
-    "prior_files": 30,
-    "prior_s_also_valuerts": 26.593439306336222,
-    "prior_s_only_testmon": 0.1720881550136255,
-    "prior_tests": 1116,
+    "prior_files": 7,
+    "prior_s_also_valuerts": 12.104618916084291,
+    "prior_s_only_testmon": 0.02939025199157186,
+    "prior_tests": 580,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0012454125599944649
+    "T1": 0.0006452948254357278
    },
    "valuerts_file": {
     "T1": 0.20788629965793803,
@@ -3286,7 +3286,7 @@
    "sc": "R",
    "total_s": 77.43,
    "testmon_mark": null,
-   "testmon_selected": 1553,
+   "testmon_selected": 1349,
    "valuerts_selected": 1346,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3302,18 +3302,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.012512755933213554,
-    "before_files_s": 0.2929387639305787,
+    "T1": 0.011559484554322076,
+    "before_files_s": 0.21912696106301155,
     "in_file_s": 0.6759239279781468,
     "file": "tests/test_config.py",
-    "prior_files": 14,
-    "prior_s_also_valuerts": 0.18131438005366363,
-    "prior_s_only_testmon": 0.11162438387691509,
-    "prior_tests": 198,
+    "prior_files": 5,
+    "prior_s_also_valuerts": 0.16102626905194484,
+    "prior_s_only_testmon": 0.05810069201106671,
+    "prior_tests": 31,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0027892418579145133
+    "T1": 0.0022849950170200726
    },
    "valuerts_file": {
     "T1": 0.008800506987320298,
@@ -3335,7 +3335,7 @@
    "sc": "R",
    "total_s": 55.67,
    "testmon_mark": null,
-   "testmon_selected": 1805,
+   "testmon_selected": 204,
    "valuerts_selected": 204,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3351,18 +3351,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.9098964389744104,
-    "before_files_s": 50.305351794697344,
+    "T1": 0.2387572443328853,
+    "before_files_s": 12.943032829003641,
     "in_file_s": 0.34858296300808433,
     "file": "tests/test_transforms_post_transforms.py",
-    "prior_files": 92,
-    "prior_s_also_valuerts": 25.61668089599698,
-    "prior_s_only_testmon": 24.688670898700366,
-    "prior_tests": 1775,
+    "prior_files": 13,
+    "prior_s_also_valuerts": 12.704935653004213,
+    "prior_s_only_testmon": 0.23809717599942815,
+    "prior_tests": 120,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.23502874024956522
+    "T1": 0.09219053019644438
    },
    "valuerts_file": {
     "T1": 0.20169109498868837,
@@ -3384,7 +3384,7 @@
    "sc": "R",
    "total_s": 64.71,
    "testmon_mark": null,
-   "testmon_selected": 327,
+   "testmon_selected": 50,
    "valuerts_selected": 38,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3402,25 +3402,25 @@
      "file": "tests/test_pycode_ast.py",
      "tests": 42,
      "test_s": 0.004572623991407454,
-     "testmon_n": 42,
-     "testmon_s": 0.004572623991407454,
+     "testmon_n": 19,
+     "testmon_s": 0.002188279991969466,
      "valuerts_n": 19,
      "valuerts_s": 0.002188279991969466
     }
    ],
    "testmon_file": {
-    "T1": 3.311346036634892e-05,
-    "before_files_s": 0.0,
-    "in_file_s": 0.002142772020306438,
+    "T1": 0.002601344398415864,
+    "before_files_s": 0.16717480300576426,
+    "in_file_s": 0.0011581930157262832,
     "file": "tests/test_pycode_ast.py",
-    "prior_files": 0,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0,
-    "prior_tests": 0,
+    "prior_s_only_testmon": 0.16717480300576426,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 2.0191824693175783e-05
+    "T1": 3.2772678393842386e-06
    },
    "valuerts_file": {
     "T1": 1.7898207629829752e-05,
@@ -3442,7 +3442,7 @@
    "sc": "R",
    "total_s": 64.08,
    "testmon_mark": null,
-   "testmon_selected": 1854,
+   "testmon_selected": 449,
    "valuerts_selected": 448,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3458,18 +3458,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.7593068268516014,
-    "before_files_s": 48.601951210643165,
+    "T1": 0.0042191135609991465,
+    "before_files_s": 0.2159305429813685,
     "in_file_s": 0.054430254007456824,
     "file": "tests/test_environment_toctree.py",
-    "prior_files": 57,
-    "prior_s_also_valuerts": 42.8015931709233,
-    "prior_s_only_testmon": 5.8003580397198675,
-    "prior_tests": 1622,
+    "prior_files": 2,
+    "prior_s_also_valuerts": 0.16566242100088857,
+    "prior_s_only_testmon": 0.05026812198047992,
+    "prior_tests": 11,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.03625609930763114
+    "T1": 0.009219128931751553
    },
    "valuerts_file": {
     "T1": 0.0058379284798255725,
@@ -3491,7 +3491,7 @@
    "sc": "R",
    "total_s": 84.6,
    "testmon_mark": null,
-   "testmon_selected": 1855,
+   "testmon_selected": 1473,
    "valuerts_selected": 1414,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3516,18 +3516,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.6893685354850705,
-    "before_files_s": 58.256020051034284,
+    "T1": 0.5705382237807396,
+    "before_files_s": 48.202975680847885,
     "in_file_s": 0.06455805100267753,
     "file": "tests/test_environment_toctree.py",
-    "prior_files": 51,
-    "prior_s_also_valuerts": 54.217710634999094,
-    "prior_s_only_testmon": 4.03830941603519,
-    "prior_tests": 1546,
+    "prior_files": 27,
+    "prior_s_also_valuerts": 44.514147207839414,
+    "prior_s_only_testmon": 3.6888284730084706,
+    "prior_tests": 1033,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00699179918267467
+    "T1": 0.005529699028169915
    },
    "valuerts_file": {
     "T1": 0.46493530881624995,
@@ -3549,7 +3549,7 @@
    "sc": "R",
    "total_s": 74.07,
    "testmon_mark": null,
-   "testmon_selected": 491,
+   "testmon_selected": 177,
    "valuerts_selected": 191,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3558,25 +3558,25 @@
      "file": "tests/test_search.py",
      "tests": 11,
      "test_s": 0.7881036209873855,
-     "testmon_n": 11,
-     "testmon_s": 0.7881036209873855,
+     "testmon_n": 7,
+     "testmon_s": 0.7851837249909295,
      "valuerts_n": 7,
      "valuerts_s": 0.7851837249909295
     }
    ],
    "testmon_file": {
-    "T1": 0.01951890679171433,
-    "before_files_s": 0.8313574480853276,
-    "in_file_s": 0.6144079779769527,
+    "T1": 0.037496189969140475,
+    "before_files_s": 2.1638722920324653,
+    "in_file_s": 0.6134704989817692,
     "file": "tests/test_search.py",
-    "prior_files": 17,
-    "prior_s_also_valuerts": 0.6484470199939096,
-    "prior_s_only_testmon": 0.182910428091418,
-    "prior_tests": 257,
+    "prior_files": 3,
+    "prior_s_also_valuerts": 2.1240155240229797,
+    "prior_s_only_testmon": 0.03985676800948568,
+    "prior_tests": 17,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0013714025925840635
+    "T1": 6.36118131570153e-05
    },
    "valuerts_file": {
     "T1": 0.015308424557535744,
@@ -3647,7 +3647,7 @@
    "sc": "R",
    "total_s": 23.83,
    "testmon_mark": null,
-   "testmon_selected": 1330,
+   "testmon_selected": 411,
    "valuerts_selected": 1129,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -3656,25 +3656,25 @@
      "file": "tests/test_self.py",
      "tests": 63,
      "test_s": 5.868744080988108,
-     "testmon_n": 62,
-     "testmon_s": 5.7944456479890505,
+     "testmon_n": 59,
+     "testmon_s": 4.026870079993387,
      "valuerts_n": 62,
      "valuerts_s": 5.868351899989648
     }
    ],
    "testmon_file": {
-    "T1": 0.24117429706371485,
-    "before_files_s": 0.12256958804209717,
-    "in_file_s": 5.624613910986227,
+    "T1": 0.16185641388965857,
+    "before_files_s": 0.0,
+    "in_file_s": 3.8570383429905633,
     "file": "tests/test_self.py",
-    "prior_files": 4,
-    "prior_s_also_valuerts": 0.12229232402751222,
-    "prior_s_only_testmon": 0.00027726401458494365,
-    "prior_tests": 59,
+    "prior_files": 1,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 0,
+    "prior_tests": 196,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.1166495495503235
+    "T1": 0.011747349938216526
    },
    "valuerts_file": {
     "T1": 0.353134476196332,
@@ -4609,7 +4609,7 @@
    "sc": "R",
    "total_s": 72.27,
    "testmon_mark": null,
-   "testmon_selected": 1584,
+   "testmon_selected": 1377,
    "valuerts_selected": 1367,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4625,18 +4625,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3659714702817377,
-    "before_files_s": 25.16813248024846,
+    "T1": 0.3620110783482402,
+    "before_files_s": 24.881914955214597,
     "in_file_s": 1.280625677012722,
     "file": "tests/test_domain_py.py",
-    "prior_files": 37,
-    "prior_s_also_valuerts": 25.05175137023616,
-    "prior_s_only_testmon": 0.11638111001229845,
-    "prior_tests": 1026,
+    "prior_files": 25,
+    "prior_s_also_valuerts": 24.850564888183726,
+    "prior_s_only_testmon": 0.03135006703087129,
+    "prior_tests": 808,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.01699237087360853
+    "T1": 0.015744216950804933
    },
    "valuerts_file": {
     "T1": 0.33037956020589526,
@@ -4658,7 +4658,7 @@
    "sc": "R",
    "total_s": 76.82,
    "testmon_mark": null,
-   "testmon_selected": 499,
+   "testmon_selected": 188,
    "valuerts_selected": 188,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4667,25 +4667,25 @@
      "file": "tests/test_search.py",
      "tests": 12,
      "test_s": 1.0726623089722125,
-     "testmon_n": 12,
-     "testmon_s": 1.0726623089722125,
+     "testmon_n": 6,
+     "testmon_s": 1.0681067159894155,
      "valuerts_n": 6,
      "valuerts_s": 1.0681067159894155
     }
    ],
    "testmon_file": {
-    "T1": 0.01974413987355883,
-    "before_files_s": 0.4440825161145767,
-    "in_file_s": 1.0726623089722125,
+    "T1": 0.26439342051537457,
+    "before_files_s": 19.242595848001656,
+    "in_file_s": 1.0681067159894155,
     "file": "tests/test_search.py",
-    "prior_files": 12,
-    "prior_s_also_valuerts": 0.3104111160064349,
-    "prior_s_only_testmon": 0.13367140010814182,
-    "prior_tests": 176,
+    "prior_files": 11,
+    "prior_s_also_valuerts": 19.064600462996168,
+    "prior_s_only_testmon": 0.17799538500548806,
+    "prior_tests": 104,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.1254209030615806
+    "T1": 0.11762338276520064
    },
    "valuerts_file": {
     "T1": 0.26304212166106306,
@@ -4707,7 +4707,7 @@
    "sc": "R",
    "total_s": 64.16,
    "testmon_mark": null,
-   "testmon_selected": 350,
+   "testmon_selected": 15,
    "valuerts_selected": 2,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4723,18 +4723,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.07637084077089043,
-    "before_files_s": 4.353250259853667,
+    "T1": 0.013937946664044742,
+    "before_files_s": 0.3475557739584474,
     "in_file_s": 0.5467028840066632,
     "file": "tests/test_build_latex.py",
-    "prior_files": 36,
+    "prior_files": 3,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 4.353250259853667,
-    "prior_tests": 348,
+    "prior_s_only_testmon": 0.3475557739584474,
+    "prior_tests": 13,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.07548952859822504
+    "T1": 0.02207155091905735
    },
    "valuerts_file": {
     "T1": 0.008520930237011585,
@@ -4756,7 +4756,7 @@
    "sc": "R",
    "total_s": 64.25,
    "testmon_mark": null,
-   "testmon_selected": 1797,
+   "testmon_selected": 1605,
    "valuerts_selected": 1528,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4781,18 +4781,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.34926848115348746,
-    "before_files_s": 22.44028847210575,
+    "T1": 0.34218851976678255,
+    "before_files_s": 21.985400953009957,
     "in_file_s": 0.00021144200582057238,
     "file": "tests/test_addnodes.py",
-    "prior_files": 29,
-    "prior_s_also_valuerts": 20.872553755078116,
-    "prior_s_only_testmon": 1.5677347170276335,
-    "prior_tests": 987,
+    "prior_files": 18,
+    "prior_s_also_valuerts": 20.46597336004197,
+    "prior_s_only_testmon": 1.5194275929679861,
+    "prior_tests": 774,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0003573086548955379
+    "T1": 0.00018113517543982266
    },
    "valuerts_file": {
     "T1": 0.0029580002487093527,
@@ -4814,7 +4814,7 @@
    "sc": "R",
    "total_s": 54.23,
    "testmon_mark": null,
-   "testmon_selected": 690,
+   "testmon_selected": 371,
    "valuerts_selected": 100,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4830,18 +4830,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.0052992875169823195,
-    "before_files_s": 0.28156174704781733,
+    "T1": 0.002462890558161591,
+    "before_files_s": 0.12774393997096922,
     "in_file_s": 0.005818614998133853,
     "file": "tests/test_util_inspect.py",
-    "prior_files": 8,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.28156174704781733,
-    "prior_tests": 131,
+    "prior_s_only_testmon": 0.12774393997096922,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 9.627531283204816e-06
+    "T1": 1.9784068021385427e-06
    },
    "valuerts_file": {
     "T1": 5.354368433657853e-05,
@@ -4863,7 +4863,7 @@
    "sc": "R",
    "total_s": 54.12,
    "testmon_mark": null,
-   "testmon_selected": 495,
+   "testmon_selected": 65,
    "valuerts_selected": 38,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4879,18 +4879,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.007155314378852265,
-    "before_files_s": 0.38647859916090965,
+    "T1": 0.002533862398860681,
+    "before_files_s": 0.13636561800376512,
     "in_file_s": 0.0007670150225749239,
     "file": "tests/test_ext_napoleon_docstring.py",
-    "prior_files": 10,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.38647859916090965,
-    "prior_tests": 177,
+    "prior_s_only_testmon": 0.13636561800376512,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0006253977849931888
+    "T1": 0.00012087867682287229
    },
    "valuerts_file": {
     "T1": 1.4172487482906947e-05,
@@ -4912,7 +4912,7 @@
    "sc": "R",
    "total_s": 101.25,
    "testmon_mark": null,
-   "testmon_selected": 777,
+   "testmon_selected": 471,
    "valuerts_selected": 444,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4928,18 +4928,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.0038322231917711043,
-    "before_files_s": 0.38698927315999754,
+    "T1": 0.00144970470128213,
+    "before_files_s": 0.14575927599798888,
     "in_file_s": 0.0010233250068267807,
     "file": "tests/test_util_rst.py",
-    "prior_files": 9,
-    "prior_s_also_valuerts": 0.2976137840159936,
-    "prior_s_only_testmon": 0.08937548914400395,
-    "prior_tests": 175,
+    "prior_files": 1,
+    "prior_s_also_valuerts": 0.11465948600380216,
+    "prior_s_only_testmon": 0.031099789994186722,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 8.720237112109675e-05
+    "T1": 8.908247023268982e-06
    },
    "valuerts_file": {
     "T1": 0.0018151181829046965,
@@ -4961,7 +4961,7 @@
    "sc": "R",
    "total_s": 85.79,
    "testmon_mark": null,
-   "testmon_selected": 747,
+   "testmon_selected": 428,
    "valuerts_selected": 442,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -4970,25 +4970,25 @@
      "file": "tests/test_intl.py",
      "tests": 54,
      "test_s": 6.500282564928057,
-     "testmon_n": 31,
-     "testmon_s": 6.486529320929549,
+     "testmon_n": 12,
+     "testmon_s": 5.751518734003184,
      "valuerts_n": 13,
      "valuerts_s": 5.7603126500034705
     }
    ],
    "testmon_file": {
-    "T1": 0.06016745395822969,
-    "before_files_s": 1.1182037220714847,
-    "in_file_s": 4.043562153005041,
+    "T1": 0.22095032605286224,
+    "before_files_s": 14.915801468057907,
+    "in_file_s": 4.039527004017145,
     "file": "tests/test_intl.py",
-    "prior_files": 16,
-    "prior_s_also_valuerts": 0.6760408349946374,
-    "prior_s_only_testmon": 0.44216288707684726,
-    "prior_tests": 244,
+    "prior_files": 21,
+    "prior_s_also_valuerts": 14.781516185088549,
+    "prior_s_only_testmon": 0.13428528296935838,
+    "prior_tests": 234,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.5722208305751478
+    "T1": 0.5480083637958957
    },
    "valuerts_file": {
     "T1": 0.1930791637385024,
@@ -5010,7 +5010,7 @@
    "sc": "R",
    "total_s": 91.49,
    "testmon_mark": null,
-   "testmon_selected": 1636,
+   "testmon_selected": 1428,
    "valuerts_selected": 1605,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5026,18 +5026,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.29256098400956404,
-    "before_files_s": 26.692567235033493,
+    "T1": 0.28295203043023326,
+    "before_files_s": 25.81344407206052,
     "in_file_s": 0.07383719200151972,
     "file": "tests/test_build_linkcheck.py",
-    "prior_files": 27,
-    "prior_s_also_valuerts": 26.64783893302956,
-    "prior_s_only_testmon": 0.044728302003932185,
-    "prior_tests": 912,
+    "prior_files": 14,
+    "prior_s_also_valuerts": 25.81329117907444,
+    "prior_s_only_testmon": 0.00015289298607967794,
+    "prior_tests": 679,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.10282208400069394
+    "T1": 0.09991797799960295
    },
    "valuerts_file": {
     "T1": 0.07188449660187594,
@@ -5059,7 +5059,7 @@
    "sc": "R",
    "total_s": 59.43,
    "testmon_mark": null,
-   "testmon_selected": 1697,
+   "testmon_selected": 1508,
    "valuerts_selected": 668,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5075,18 +5075,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.5733150863638423,
-    "before_files_s": 34.04483753560635,
+    "T1": 0.5541413320462072,
+    "before_files_s": 32.90534131650929,
     "in_file_s": 0.027278046996798366,
     "file": "tests/test_directive_other.py",
-    "prior_files": 66,
-    "prior_s_also_valuerts": 29.513899353987654,
-    "prior_s_only_testmon": 4.530938181618694,
-    "prior_tests": 1461,
+    "prior_files": 52,
+    "prior_s_also_valuerts": 28.431601622956805,
+    "prior_s_only_testmon": 4.4737396935524885,
+    "prior_tests": 1261,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.014126972333071608
+    "T1": 0.013322065550404636
    },
    "valuerts_file": {
     "T1": 0.024916664933566875,
@@ -5108,7 +5108,7 @@
    "sc": "R",
    "total_s": 75.51,
    "testmon_mark": null,
-   "testmon_selected": 446,
+   "testmon_selected": 44,
    "valuerts_selected": 29,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5124,18 +5124,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.16190364487810407,
-    "before_files_s": 12.131772606750019,
+    "T1": 0.0037763243538932235,
+    "before_files_s": 0.1915786339668557,
     "in_file_s": 0.09357161799562164,
     "file": "tests/test_build_linkcheck.py",
-    "prior_files": 30,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 12.131772606750019,
-    "prior_tests": 389,
+    "prior_s_only_testmon": 0.1915786339668557,
+    "prior_tests": 10,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.013541667935077197
+    "T1": 0.004551780836458363
    },
    "valuerts_file": {
     "T1": 0.0012391950469556566,
@@ -5157,7 +5157,7 @@
    "sc": "R",
    "total_s": 63.45,
    "testmon_mark": null,
-   "testmon_selected": 987,
+   "testmon_selected": 758,
    "valuerts_selected": 171,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5173,18 +5173,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.24725084056246802,
-    "before_files_s": 15.588832996683777,
+    "T1": 0.20964844037383834,
+    "before_files_s": 13.202960704715224,
     "in_file_s": 0.09923283700481988,
     "file": "tests/test_ext_autodoc_preserve_defaults.py",
-    "prior_files": 63,
-    "prior_s_also_valuerts": 9.152929241856327,
-    "prior_s_only_testmon": 6.43590375482745,
-    "prior_tests": 941,
+    "prior_files": 47,
+    "prior_s_also_valuerts": 8.961959956854116,
+    "prior_s_only_testmon": 4.241000747861108,
+    "prior_tests": 717,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.024234612163978608
+    "T1": 0.022556393283576733
    },
    "valuerts_file": {
     "T1": 0.03634929612076748,
@@ -5206,7 +5206,7 @@
    "sc": "R",
    "total_s": 55.55,
    "testmon_mark": null,
-   "testmon_selected": 1288,
+   "testmon_selected": 1137,
    "valuerts_selected": 1134,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5222,18 +5222,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.43979956698509626,
-    "before_files_s": 24.30493798202224,
+    "T1": 0.4362126880108055,
+    "before_files_s": 24.105686855000386,
     "in_file_s": 0.12592796399985673,
     "file": "tests/test_ext_math.py",
-    "prior_files": 58,
-    "prior_s_also_valuerts": 24.20403866899869,
-    "prior_s_only_testmon": 0.10089931302354671,
-    "prior_tests": 1108,
+    "prior_files": 46,
+    "prior_s_also_valuerts": 24.06333095599257,
+    "prior_s_only_testmon": 0.04235589900781633,
+    "prior_tests": 964,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.20258659351921288
+    "T1": 0.1989997145449221
    },
    "valuerts_file": {
     "T1": 0.43617240703868215,
@@ -5255,7 +5255,7 @@
    "sc": "R",
    "total_s": 75.12,
    "testmon_mark": null,
-   "testmon_selected": 1310,
+   "testmon_selected": 1154,
    "valuerts_selected": 1151,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5280,18 +5280,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.4357045869955953,
-    "before_files_s": 32.476052318110305,
+    "T1": 0.43104174771123205,
+    "before_files_s": 32.12577983106894,
     "in_file_s": 0.25407625699881464,
     "file": "tests/test_build_manpage.py",
-    "prior_files": 57,
-    "prior_s_also_valuerts": 32.289943335075804,
-    "prior_s_only_testmon": 0.18610898303450085,
-    "prior_tests": 1115,
+    "prior_files": 45,
+    "prior_s_also_valuerts": 32.02330363308283,
+    "prior_s_only_testmon": 0.10247619798610685,
+    "prior_tests": 966,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.011482246473639064
+    "T1": 0.010380499281848926
    },
    "valuerts_file": {
     "T1": 0.43119366461759817,
@@ -5313,7 +5313,7 @@
    "sc": "R",
    "total_s": 59.6,
    "testmon_mark": null,
-   "testmon_selected": 1346,
+   "testmon_selected": 1185,
    "valuerts_selected": 1549,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5329,18 +5329,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.7037569786390555,
-    "before_files_s": 40.27086500189034,
+    "T1": 0.6979602983883768,
+    "before_files_s": 39.92538285894989,
     "in_file_s": 1.6730509249973693,
     "file": "tests/test_build_latex.py",
-    "prior_files": 70,
-    "prior_s_also_valuerts": 40.27086500189034,
+    "prior_files": 58,
+    "prior_s_also_valuerts": 39.92538285894989,
     "prior_s_only_testmon": 0,
-    "prior_tests": 1208,
+    "prior_tests": 1054,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.050116731056445644
+    "T1": 0.048041058792374226
    },
    "valuerts_file": {
     "T1": 0.2949838649333623,
@@ -5362,7 +5362,7 @@
    "sc": "R",
    "total_s": 41.0,
    "testmon_mark": null,
-   "testmon_selected": 883,
+   "testmon_selected": 631,
    "valuerts_selected": 86,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5378,18 +5378,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3834341806373786,
-    "before_files_s": 15.718788163125282,
+    "T1": 0.3054467168584801,
+    "before_files_s": 12.521302148190443,
     "in_file_s": 0.002013243007240817,
     "file": "tests/test_ext_autodoc_private_members.py",
-    "prior_files": 46,
-    "prior_s_also_valuerts": 5.32266322610667,
-    "prior_s_only_testmon": 10.396124937018612,
-    "prior_tests": 756,
+    "prior_files": 30,
+    "prior_s_also_valuerts": 5.082602117108763,
+    "prior_s_only_testmon": 7.43870003108168,
+    "prior_tests": 527,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.005336900001034004
+    "T1": 0.003841342293748223
    },
    "valuerts_file": {
     "T1": 0.04626254473313144,
@@ -5411,7 +5411,7 @@
    "sc": "R",
    "total_s": 56.1,
    "testmon_mark": null,
-   "testmon_selected": 532,
+   "testmon_selected": 208,
    "valuerts_selected": 85,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5427,18 +5427,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.22975046062508328,
-    "before_files_s": 12.886714563064743,
+    "T1": 0.15147079196102825,
+    "before_files_s": 8.495225151011255,
     "in_file_s": 0.0022862780024297535,
     "file": "tests/test_ext_autodoc_automodule.py",
-    "prior_files": 38,
-    "prior_s_also_valuerts": 5.585859609971521,
-    "prior_s_only_testmon": 7.300854953093221,
-    "prior_tests": 447,
+    "prior_files": 13,
+    "prior_s_also_valuerts": 5.064770800978295,
+    "prior_s_only_testmon": 3.43045435003296,
+    "prior_tests": 147,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.002807112478469739
+    "T1": 0.0006898042606646378
    },
    "valuerts_file": {
     "T1": 0.04119619832422091,
@@ -5460,7 +5460,7 @@
    "sc": "R",
    "total_s": 58.84,
    "testmon_mark": null,
-   "testmon_selected": 1423,
+   "testmon_selected": 1236,
    "valuerts_selected": 1230,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5485,18 +5485,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2632406488627932,
-    "before_files_s": 1.5505249969573924,
+    "T1": 0.2585340885810292,
+    "before_files_s": 1.273590989978402,
     "in_file_s": 13.938554782129359,
     "file": "tests/test_build_html.py",
-    "prior_files": 13,
-    "prior_s_also_valuerts": 1.4890813299862202,
-    "prior_s_only_testmon": 0.061443666971172206,
-    "prior_tests": 179,
+    "prior_files": 5,
+    "prior_s_also_valuerts": 1.2401734119775938,
+    "prior_s_only_testmon": 0.033417578000808135,
+    "prior_tests": 48,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.03515237734599754
+    "T1": 0.03334154201491279
    },
    "valuerts_file": {
     "T1": 0.2602995171839816,
@@ -5518,7 +5518,7 @@
    "sc": "R",
    "total_s": 64.74,
    "testmon_mark": null,
-   "testmon_selected": 1386,
+   "testmon_selected": 1219,
    "valuerts_selected": 143,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5534,18 +5534,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.410889669937522,
-    "before_files_s": 26.58002033174853,
+    "T1": 0.3946115993330992,
+    "before_files_s": 25.526178040818195,
     "in_file_s": 0.020976900006644428,
     "file": "tests/test_markup.py",
-    "prior_files": 34,
-    "prior_s_also_valuerts": 19.40156163100619,
-    "prior_s_only_testmon": 7.17845870074234,
-    "prior_tests": 897,
+    "prior_files": 22,
+    "prior_s_also_valuerts": 18.475552474992583,
+    "prior_s_only_testmon": 7.050625565825612,
+    "prior_tests": 725,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.006267099255343277
+    "T1": 0.005549695101056428
    },
    "valuerts_file": {
     "T1": 0.004405975363420203,
@@ -5567,7 +5567,7 @@
    "sc": "R",
    "total_s": 51.39,
    "testmon_mark": null,
-   "testmon_selected": 1388,
+   "testmon_selected": 1221,
    "valuerts_selected": 348,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5583,18 +5583,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.346582843043357,
-    "before_files_s": 17.76099699702172,
+    "T1": 0.3318424696615677,
+    "before_files_s": 17.00348920893157,
     "in_file_s": 0.04989530697639566,
     "file": "tests/test_markup.py",
-    "prior_files": 33,
-    "prior_s_also_valuerts": 16.820719759140047,
-    "prior_s_only_testmon": 0.9402772378816735,
-    "prior_tests": 892,
+    "prior_files": 21,
+    "prior_s_also_valuerts": 16.417567547148792,
+    "prior_s_only_testmon": 0.5859216617827769,
+    "prior_tests": 721,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.010404131190923278
+    "T1": 0.009309860572292201
    },
    "valuerts_file": {
     "T1": 0.04358797581259456,
@@ -5616,7 +5616,7 @@
    "sc": "R",
    "total_s": 43.86,
    "testmon_mark": null,
-   "testmon_selected": 550,
+   "testmon_selected": 243,
    "valuerts_selected": 218,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5632,18 +5632,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.0011943092553809878,
-    "before_files_s": 0.05073736693884712,
+    "T1": 3.75065435969678e-05,
+    "before_files_s": 0.0,
     "in_file_s": 0.0016450370021630079,
     "file": "tests/test_util_typing.py",
-    "prior_files": 4,
+    "prior_files": 0,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.05073736693884712,
-    "prior_tests": 44,
+    "prior_s_only_testmon": 0,
+    "prior_tests": 0,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 3.0403214298074874e-05
+    "T1": 1.3345987130974867e-05
    },
    "valuerts_file": {
     "T1": 3.75065435969678e-05,
@@ -5665,7 +5665,7 @@
    "sc": "R",
    "total_s": 43.82,
    "testmon_mark": null,
-   "testmon_selected": 896,
+   "testmon_selected": 638,
    "valuerts_selected": 160,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5681,18 +5681,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3392669248708766,
-    "before_files_s": 14.863167045856244,
+    "T1": 0.26400854823837655,
+    "before_files_s": 11.56534498182009,
     "in_file_s": 0.0035096019855700433,
     "file": "tests/test_ext_autodoc_events.py",
-    "prior_files": 38,
-    "prior_s_also_valuerts": 6.1584618959750514,
-    "prior_s_only_testmon": 8.704705149881192,
-    "prior_tests": 686,
+    "prior_files": 23,
+    "prior_s_also_valuerts": 5.9305880239844555,
+    "prior_s_only_testmon": 5.634756957835634,
+    "prior_tests": 440,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.008435067112399997
+    "T1": 0.006803579504188492
    },
    "valuerts_file": {
     "T1": 0.061312158077673956,
@@ -5714,7 +5714,7 @@
    "sc": "R",
    "total_s": 57.59,
    "testmon_mark": null,
-   "testmon_selected": 1391,
+   "testmon_selected": 1225,
    "valuerts_selected": 76,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5730,18 +5730,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3463072096374066,
-    "before_files_s": 19.39934159701079,
+    "T1": 0.33819366089564473,
+    "before_files_s": 18.932082324972725,
     "in_file_s": 0.5444906060074572,
     "file": "tests/test_domain_py.py",
-    "prior_files": 30,
+    "prior_files": 16,
     "prior_s_also_valuerts": 6.470761278011196,
-    "prior_s_only_testmon": 12.928580318999593,
-    "prior_tests": 876,
+    "prior_s_only_testmon": 12.46132104696153,
+    "prior_tests": 689,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.013649540631275632
+    "T1": 0.012404865079910026
    },
    "valuerts_file": {
     "T1": 0.005589833651921358,
@@ -5763,7 +5763,7 @@
    "sc": "R",
    "total_s": 38.5,
    "testmon_mark": null,
-   "testmon_selected": 560,
+   "testmon_selected": 214,
    "valuerts_selected": 50,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5779,18 +5779,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.009551220386388845,
-    "before_files_s": 0.36566831085656304,
+    "T1": 0.0009052436632503356,
+    "before_files_s": 0.03279820701573044,
     "in_file_s": 0.002053674019407481,
     "file": "tests/test_ext_napoleon_docstring.py",
-    "prior_files": 15,
+    "prior_files": 2,
     "prior_s_also_valuerts": 0.0003363499999977648,
-    "prior_s_only_testmon": 0.3653319608565653,
-    "prior_tests": 195,
+    "prior_s_only_testmon": 0.032461857015732676,
+    "prior_tests": 25,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0014488098669688326
+    "T1": 0.000653711923204556
    },
    "valuerts_file": {
     "T1": 5.3342182322272235e-05,
@@ -5812,7 +5812,7 @@
    "sc": "R",
    "total_s": 57.97,
    "testmon_mark": null,
-   "testmon_selected": 1443,
+   "testmon_selected": 1276,
    "valuerts_selected": 1222,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5828,18 +5828,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2214078379334415,
-    "before_files_s": 1.1169930820469745,
+    "T1": 0.21623481040163317,
+    "before_files_s": 0.8171126760280458,
     "in_file_s": 11.718019282954629,
     "file": "tests/test_build_html.py",
-    "prior_files": 11,
-    "prior_s_also_valuerts": 0.675908409015392,
-    "prior_s_only_testmon": 0.4410846730315825,
-    "prior_tests": 154,
+    "prior_files": 5,
+    "prior_s_also_valuerts": 0.44419909099815413,
+    "prior_s_only_testmon": 0.3729135850298917,
+    "prior_tests": 51,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.47854598128415443
+    "T1": 0.464998271551912
    },
    "valuerts_file": {
     "T1": 0.20213937006994356,
@@ -5861,7 +5861,7 @@
    "sc": "R",
    "total_s": 47.97,
    "testmon_mark": null,
-   "testmon_selected": 709,
+   "testmon_selected": 424,
    "valuerts_selected": 331,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5877,18 +5877,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3210744820143856,
-    "before_files_s": 15.184833549239556,
+    "T1": 0.21204009139116767,
+    "before_files_s": 9.954453831043793,
     "in_file_s": 0.21710935299051926,
     "file": "tests/test_domain_std.py",
-    "prior_files": 27,
-    "prior_s_also_valuerts": 13.8304997170344,
-    "prior_s_only_testmon": 1.3543338322051568,
-    "prior_tests": 422,
+    "prior_files": 6,
+    "prior_s_also_valuerts": 9.616218261013273,
+    "prior_s_only_testmon": 0.33823557003051974,
+    "prior_tests": 135,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.003166557622682544
+    "T1": 0.0007418117995139182
    },
    "valuerts_file": {
     "T1": 0.06361220170961597,
@@ -5910,7 +5910,7 @@
    "sc": "R",
    "total_s": 37.86,
    "testmon_mark": null,
-   "testmon_selected": 1433,
+   "testmon_selected": 1250,
    "valuerts_selected": 74,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5926,18 +5926,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.21094017535745355,
-    "before_files_s": 7.983568751078565,
+    "T1": 0.20129466941437194,
+    "before_files_s": 7.618389896073495,
     "in_file_s": 0.002626287954626605,
     "file": "tests/test_directive_code.py",
-    "prior_files": 18,
+    "prior_files": 7,
     "prior_s_also_valuerts": 2.9831927259947406,
-    "prior_s_only_testmon": 5.000376025083824,
-    "prior_tests": 734,
+    "prior_s_only_testmon": 4.635197170078754,
+    "prior_tests": 574,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0024486636565743598
+    "T1": 0.002033235182436734
    },
    "valuerts_file": {
     "T1": 5.482760077461451e-05,
@@ -5959,7 +5959,7 @@
    "sc": "R",
    "total_s": 45.52,
    "testmon_mark": null,
-   "testmon_selected": 1413,
+   "testmon_selected": 1230,
    "valuerts_selected": 332,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -5975,18 +5975,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.38198783394777985,
-    "before_files_s": 16.45442397230363,
+    "T1": 0.3706657431704069,
+    "before_files_s": 15.939042400117614,
     "in_file_s": 0.9336622289993102,
     "file": "tests/test_environment.py",
-    "prior_files": 35,
-    "prior_s_also_valuerts": 11.3718244999327,
-    "prior_s_only_testmon": 5.08259947237093,
-    "prior_tests": 938,
+    "prior_files": 22,
+    "prior_s_also_valuerts": 10.981694883928867,
+    "prior_s_only_testmon": 4.957347516188747,
+    "prior_tests": 751,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0026848656482770933
+    "T1": 0.002287979793751421
    },
    "valuerts_file": {
     "T1": 0.016959314938494074,
@@ -6008,7 +6008,7 @@
    "sc": "R",
    "total_s": 57.42,
    "testmon_mark": null,
-   "testmon_selected": 505,
+   "testmon_selected": 166,
    "valuerts_selected": 1229,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6017,25 +6017,25 @@
      "file": "tests/test_ext_viewcode.py",
      "tests": 5,
      "test_s": 0.9645743330038385,
-     "testmon_n": 5,
-     "testmon_s": 0.9645743330038385,
+     "testmon_n": 4,
+     "testmon_s": 0.7791364849981619,
      "valuerts_n": 5,
      "valuerts_s": 0.9645743330038385
     }
    ],
    "testmon_file": {
-    "T1": 0.2643877540571131,
-    "before_files_s": 14.58700051996857,
+    "T1": 0.17077086934907726,
+    "before_files_s": 9.21151900003315,
     "in_file_s": 0.5941443179908674,
     "file": "tests/test_ext_viewcode.py",
-    "prior_files": 54,
-    "prior_s_also_valuerts": 14.47165444890561,
-    "prior_s_only_testmon": 0.1153460710629588,
-    "prior_tests": 491,
+    "prior_files": 25,
+    "prior_s_also_valuerts": 9.170531972005847,
+    "prior_s_only_testmon": 0.040987028027302586,
+    "prior_tests": 157,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.05082209052594079
+    "T1": 0.02276469799810378
    },
    "valuerts_file": {
     "T1": 0.8278958097350686,
@@ -6057,7 +6057,7 @@
    "sc": "R",
    "total_s": 38.15,
    "testmon_mark": null,
-   "testmon_selected": 443,
+   "testmon_selected": 96,
    "valuerts_selected": 9,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6066,25 +6066,25 @@
      "file": "tests/test_ext_napoleon_docstring.py",
      "tests": 47,
      "test_s": 0.019025449000764638,
-     "testmon_n": 3,
-     "testmon_s": 0.0006739210002706386,
+     "testmon_n": 1,
+     "testmon_s": 0.00033556400012457743,
      "valuerts_n": 1,
      "valuerts_s": 0.00033556400012457743
     }
    ],
    "testmon_file": {
-    "T1": 0.008583386054996103,
-    "before_files_s": 0.32712061399797676,
+    "T1": 0.04944959764018976,
+    "before_files_s": 1.8861665859731147,
     "in_file_s": 0.00033556400012457743,
     "file": "tests/test_ext_napoleon_docstring.py",
-    "prior_files": 13,
+    "prior_files": 4,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.32712061399797676,
-    "prior_tests": 170,
+    "prior_s_only_testmon": 1.8861665859731147,
+    "prior_tests": 77,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0008439038007283342
+    "T1": 0.00023372214986163963
    },
    "valuerts_file": {
     "T1": 8.795910881378177e-06,
@@ -6106,7 +6106,7 @@
    "sc": "R",
    "total_s": 50.96,
    "testmon_mark": null,
-   "testmon_selected": 1416,
+   "testmon_selected": 1233,
    "valuerts_selected": 358,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6122,18 +6122,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.343087515852965,
-    "before_files_s": 17.42880585686362,
+    "T1": 0.32705641381138123,
+    "before_files_s": 16.61186089682451,
     "in_file_s": 0.05493395100347698,
     "file": "tests/test_markup.py",
-    "prior_files": 33,
-    "prior_s_also_valuerts": 16.244059806937003,
-    "prior_s_only_testmon": 1.1847460499266163,
-    "prior_tests": 898,
+    "prior_files": 19,
+    "prior_s_also_valuerts": 15.98744026690838,
+    "prior_s_only_testmon": 0.6244206299161306,
+    "prior_tests": 713,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.006640152352824778
+    "T1": 0.005657523309408425
    },
    "valuerts_file": {
     "T1": 0.0042605327711944295,
@@ -6155,7 +6155,7 @@
    "sc": "R",
    "total_s": 61.86,
    "testmon_mark": null,
-   "testmon_selected": 477,
+   "testmon_selected": 159,
    "valuerts_selected": 13,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6164,25 +6164,25 @@
      "file": "tests/test_ext_viewcode.py",
      "tests": 5,
      "test_s": 1.12763304701366,
-     "testmon_n": 5,
-     "testmon_s": 1.12763304701366,
+     "testmon_n": 4,
+     "testmon_s": 0.8403751880105119,
      "valuerts_n": 4,
      "valuerts_s": 0.8403751880105119
     }
    ],
    "testmon_file": {
-    "T1": 0.26805347941943897,
-    "before_files_s": 16.035702507884707,
+    "T1": 0.1700672208024265,
+    "before_files_s": 9.974272549836314,
     "in_file_s": 0.5460857290017884,
     "file": "tests/test_ext_viewcode.py",
-    "prior_files": 52,
+    "prior_files": 25,
     "prior_s_also_valuerts": 0.29485835699597374,
-    "prior_s_only_testmon": 15.740844150888734,
-    "prior_tests": 463,
+    "prior_s_only_testmon": 9.67941419284034,
+    "prior_tests": 153,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.06409307285645574
+    "T1": 0.03671185824218717
    },
    "valuerts_file": {
     "T1": 0.008827768008434989,
@@ -6204,7 +6204,7 @@
    "sc": "R",
    "total_s": 47.02,
    "testmon_mark": null,
-   "testmon_selected": 523,
+   "testmon_selected": 178,
    "valuerts_selected": 32,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6220,18 +6220,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.07123264672316804,
-    "before_files_s": 2.996579560916871,
+    "T1": 0.008204999276978486,
+    "before_files_s": 0.03301957799703814,
     "in_file_s": 0.3527794880064903,
     "file": "tests/test_ext_apidoc.py",
-    "prior_files": 16,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 2.996579560916871,
-    "prior_tests": 230,
+    "prior_s_only_testmon": 0.03301957799703814,
+    "prior_tests": 8,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00020040956918601388
+    "T1": 5.868205273094512e-06
    },
    "valuerts_file": {
     "T1": 0.0075027538920989,
@@ -6253,7 +6253,7 @@
    "sc": "R",
    "total_s": 44.73,
    "testmon_mark": null,
-   "testmon_selected": 547,
+   "testmon_selected": 207,
    "valuerts_selected": 39,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6269,18 +6269,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.009442789470017992,
-    "before_files_s": 0.41348299897799734,
+    "T1": 0.001024432484004934,
+    "before_files_s": 0.03692989099363331,
     "in_file_s": 0.008892974015907384,
     "file": "tests/test_ext_napoleon_docstring.py",
-    "prior_files": 14,
+    "prior_files": 1,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.41348299897799734,
-    "prior_tests": 173,
+    "prior_s_only_testmon": 0.03692989099363331,
+    "prior_tests": 8,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0013077602931365984
+    "T1": 0.0005812301808654206
    },
    "valuerts_file": {
     "T1": 0.00017902796817666536,
@@ -6302,7 +6302,7 @@
    "sc": "R",
    "total_s": 41.95,
    "testmon_mark": null,
-   "testmon_selected": 570,
+   "testmon_selected": 228,
    "valuerts_selected": 105,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6318,18 +6318,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2858176161154202,
-    "before_files_s": 11.97714886603353,
+    "T1": 0.203852663790009,
+    "before_files_s": 8.53871911598253,
     "in_file_s": 0.012900130008347332,
     "file": "tests/test_ext_autodoc_autoclass.py",
-    "prior_files": 39,
-    "prior_s_also_valuerts": 5.317490287969122,
-    "prior_s_only_testmon": 6.659658578064409,
-    "prior_tests": 479,
+    "prior_files": 14,
+    "prior_s_also_valuerts": 4.766542066980037,
+    "prior_s_only_testmon": 3.7721770490024937,
+    "prior_tests": 161,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.009189016760215362
+    "T1": 0.0049533305848011785
    },
    "valuerts_file": {
     "T1": 0.05408881635259985,
@@ -6351,7 +6351,7 @@
    "sc": "R",
    "total_s": 67.25,
    "testmon_mark": null,
-   "testmon_selected": 323,
+   "testmon_selected": 186,
    "valuerts_selected": 19,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6367,18 +6367,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.0022122513606268428,
-    "before_files_s": 0.019532001002517063,
+    "T1": 0.0019218126840094888,
+    "before_files_s": 0.0,
     "in_file_s": 0.12924190299963811,
     "file": "tests/test_ext_intersphinx.py",
-    "prior_files": 1,
+    "prior_files": 0,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.019532001002517063,
-    "prior_tests": 26,
+    "prior_s_only_testmon": 0,
+    "prior_tests": 0,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0012269853532044252
+    "T1": 0.0005809386620223592
    },
    "valuerts_file": {
     "T1": 0.0019218126840094888,
@@ -6400,7 +6400,7 @@
    "sc": "R",
    "total_s": 58.35,
    "testmon_mark": null,
-   "testmon_selected": 1694,
+   "testmon_selected": 1327,
    "valuerts_selected": 95,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6416,18 +6416,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.49988951107276397,
-    "before_files_s": 29.07158824810176,
+    "T1": 0.3144819902998017,
+    "before_files_s": 18.253059410999413,
     "in_file_s": 0.09696472299401648,
     "file": "tests/test_domain_c.py",
-    "prior_files": 44,
-    "prior_s_also_valuerts": 6.133919337007683,
-    "prior_s_only_testmon": 22.93766891109408,
-    "prior_tests": 1226,
+    "prior_files": 17,
+    "prior_s_also_valuerts": 3.907704258992453,
+    "prior_s_only_testmon": 14.34535515200696,
+    "prior_tests": 707,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.13606123112538318
+    "T1": 0.1295955327341266
    },
    "valuerts_file": {
     "T1": 0.001661777600582973,
@@ -6449,7 +6449,7 @@
    "sc": "R",
    "total_s": 55.25,
    "testmon_mark": null,
-   "testmon_selected": 1695,
+   "testmon_selected": 46,
    "valuerts_selected": 21,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6458,25 +6458,25 @@
      "file": "tests/test_domain_py.py",
      "tests": 45,
      "test_s": 1.052640457986854,
-     "testmon_n": 45,
-     "testmon_s": 1.052640457986854,
+     "testmon_n": 3,
+     "testmon_s": 0.2991782110038912,
      "valuerts_n": 3,
      "valuerts_s": 0.2991782110038912
     }
    ],
    "testmon_file": {
-    "T1": 0.49119090868478293,
-    "before_files_s": 26.281924190858263,
-    "in_file_s": 0.8563735139759956,
+    "T1": 0.04464564175472481,
+    "before_files_s": 2.1674934959446546,
+    "in_file_s": 0.2991782110038912,
     "file": "tests/test_domain_py.py",
-    "prior_files": 42,
-    "prior_s_also_valuerts": 2.9950228449888527,
-    "prior_s_only_testmon": 23.28690134586941,
-    "prior_tests": 1222,
+    "prior_files": 4,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 2.1674934959446546,
+    "prior_tests": 27,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0161648768661923
+    "T1": 0.0001517676187856165
    },
    "valuerts_file": {
     "T1": 0.00541499024441432,
@@ -6498,7 +6498,7 @@
    "sc": "R",
    "total_s": 56.79,
    "testmon_mark": null,
-   "testmon_selected": 1696,
+   "testmon_selected": 69,
    "valuerts_selected": 45,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6507,25 +6507,25 @@
      "file": "tests/test_domain_py.py",
      "tests": 46,
      "test_s": 1.1616175130475312,
-     "testmon_n": 46,
-     "testmon_s": 1.1616175130475312,
+     "testmon_n": 13,
+     "testmon_s": 0.1960240540211089,
      "valuerts_n": 13,
      "valuerts_s": 0.1960240540211089
     }
    ],
    "testmon_file": {
-    "T1": 0.509567209495103,
-    "before_files_s": 28.060161353219883,
-    "in_file_s": 0.8781604740070179,
+    "T1": 0.021501242137415003,
+    "before_files_s": 1.219744586982415,
+    "in_file_s": 0.0013109540013829246,
     "file": "tests/test_domain_py.py",
-    "prior_files": 44,
-    "prior_s_also_valuerts": 4.675483130966313,
-    "prior_s_only_testmon": 23.38467822225357,
-    "prior_tests": 1238,
+    "prior_files": 3,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 1.219744586982415,
+    "prior_tests": 25,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0035224817421208253
+    "T1": 9.148607121855624e-05
    },
    "valuerts_file": {
     "T1": 2.3084240207482385e-05,
@@ -6547,7 +6547,7 @@
    "sc": "R",
    "total_s": 57.39,
    "testmon_mark": null,
-   "testmon_selected": 435,
+   "testmon_selected": 301,
    "valuerts_selected": 204,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6563,18 +6563,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.20295720759823618,
-    "before_files_s": 11.389705008077726,
+    "T1": 0.17722497888176747,
+    "before_files_s": 9.912932402039587,
     "in_file_s": 0.2580091359850485,
     "file": "tests/test_ext_autodoc_autoclass.py",
-    "prior_files": 32,
-    "prior_s_also_valuerts": 5.580891847013845,
-    "prior_s_only_testmon": 5.808813161063881,
-    "prior_tests": 310,
+    "prior_files": 16,
+    "prior_s_also_valuerts": 5.199831421014096,
+    "prior_s_only_testmon": 4.713100981025491,
+    "prior_tests": 201,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.09981318093859087
+    "T1": 0.07168518752451986
    },
    "valuerts_file": {
     "T1": 0.0680183484931067,
@@ -6596,7 +6596,7 @@
    "sc": "R",
    "total_s": 59.97,
    "testmon_mark": null,
-   "testmon_selected": 403,
+   "testmon_selected": 242,
    "valuerts_selected": 21,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6605,25 +6605,25 @@
      "file": "tests/test_util_typing.py",
      "tests": 27,
      "test_s": 0.00669857000320917,
-     "testmon_n": 27,
-     "testmon_s": 0.00669857000320917,
+     "testmon_n": 5,
+     "testmon_s": 0.0022221179970074445,
      "valuerts_n": 2,
      "valuerts_s": 0.0007798079968779348
     }
    ],
    "testmon_file": {
-    "T1": 0.010464392445937203,
-    "before_files_s": 0.6236004319725907,
-    "in_file_s": 0.0039491830102633685,
+    "T1": 0.024044014489926102,
+    "before_files_s": 1.4404718309597229,
+    "in_file_s": 0.0014477180011454038,
     "file": "tests/test_util_typing.py",
-    "prior_files": 7,
-    "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.6236004319725907,
-    "prior_tests": 54,
+    "prior_files": 3,
+    "prior_s_also_valuerts": 0.0028261570041649975,
+    "prior_s_only_testmon": 1.4376456739555579,
+    "prior_tests": 29,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00032265459355768994
+    "T1": 0.00010159096172038601
    },
    "valuerts_file": {
     "T1": 5.458772725774926e-05,
@@ -6645,7 +6645,7 @@
    "sc": "R",
    "total_s": 55.64,
    "testmon_mark": null,
-   "testmon_selected": 199,
+   "testmon_selected": 37,
    "valuerts_selected": 10,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6661,18 +6661,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.0788930112700624,
-    "before_files_s": 4.301887302077375,
+    "T1": 0.04924290655924413,
+    "before_files_s": 2.6521554759674473,
     "in_file_s": 0.08771984498889651,
     "file": "tests/test_ext_autodoc_configs.py",
-    "prior_files": 23,
+    "prior_files": 5,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 4.301887302077375,
-    "prior_tests": 162,
+    "prior_s_only_testmon": 2.6521554759674473,
+    "prior_tests": 28,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.004134297341545277
+    "T1": 0.001793895236684825
    },
    "valuerts_file": {
     "T1": 0.00028802857645424075,
@@ -6694,7 +6694,7 @@
    "sc": "R",
    "total_s": 55.0,
    "testmon_mark": null,
-   "testmon_selected": 225,
+   "testmon_selected": 61,
    "valuerts_selected": 37,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6710,18 +6710,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.07178512349108297,
-    "before_files_s": 3.49876368301193,
+    "T1": 0.05098212789095917,
+    "before_files_s": 2.3545989250051207,
     "in_file_s": 0.4494181089976337,
     "file": "tests/test_domain_py.py",
-    "prior_files": 22,
-    "prior_s_also_valuerts": 0.20241818000067724,
-    "prior_s_only_testmon": 3.2963455030112527,
-    "prior_tests": 166,
+    "prior_files": 4,
+    "prior_s_also_valuerts": 0,
+    "prior_s_only_testmon": 2.3545989250051207,
+    "prior_tests": 27,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0021306460912455805
+    "T1": 0.0011228644000683826
    },
    "valuerts_file": {
     "T1": 0.008171238345411521,
@@ -6743,7 +6743,7 @@
    "sc": "R",
    "total_s": 65.43,
    "testmon_mark": null,
-   "testmon_selected": 1391,
+   "testmon_selected": 1301,
    "valuerts_selected": 1294,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6759,18 +6759,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2552375705020663,
-    "before_files_s": 16.699999715943704,
+    "T1": 0.2457597077633379,
+    "before_files_s": 16.079863156948704,
     "in_file_s": 0.0001945220064953901,
     "file": "tests/test_extension.py",
-    "prior_files": 21,
-    "prior_s_also_valuerts": 16.34226729094371,
-    "prior_s_only_testmon": 0.3577324249999947,
-    "prior_tests": 791,
+    "prior_files": 13,
+    "prior_s_also_valuerts": 16.02638934494462,
+    "prior_s_only_testmon": 0.05347381200408563,
+    "prior_tests": 685,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.000257548464253955
+    "T1": 0.00018496324332004937
    },
    "valuerts_file": {
     "T1": 0.24712466006344264,
@@ -6792,7 +6792,7 @@
    "sc": "R",
    "total_s": 64.64,
    "testmon_mark": null,
-   "testmon_selected": 229,
+   "testmon_selected": 71,
    "valuerts_selected": 46,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6808,18 +6808,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.08073203316767506,
-    "before_files_s": 4.788810021957033,
+    "T1": 0.06019325943678286,
+    "before_files_s": 3.461183687992161,
     "in_file_s": 0.4297086020014831,
     "file": "tests/test_domain_py.py",
-    "prior_files": 22,
-    "prior_s_also_valuerts": 2.4408809629821917,
-    "prior_s_only_testmon": 2.3479290589748416,
-    "prior_tests": 165,
+    "prior_files": 4,
+    "prior_s_also_valuerts": 2.042591655983415,
+    "prior_s_only_testmon": 1.4185920320087462,
+    "prior_tests": 33,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0010907493500024717
+    "T1": 0.00017779158416388863
    },
    "valuerts_file": {
     "T1": 0.006647719709181359,
@@ -6841,7 +6841,7 @@
    "sc": "R",
    "total_s": 46.85,
    "testmon_mark": null,
-   "testmon_selected": 735,
+   "testmon_selected": 607,
    "valuerts_selected": 158,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6857,18 +6857,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2994755217935338,
-    "before_files_s": 13.967415248022007,
+    "T1": 0.2457593209595989,
+    "before_files_s": 11.450811238952156,
     "in_file_s": 0.06301294800505275,
     "file": "tests/test_ext_autodoc_preserve_defaults.py",
-    "prior_files": 64,
-    "prior_s_also_valuerts": 6.611623791992315,
-    "prior_s_only_testmon": 7.355791456029692,
-    "prior_tests": 710,
+    "prior_files": 49,
+    "prior_s_also_valuerts": 6.418468211988511,
+    "prior_s_only_testmon": 5.032343026963645,
+    "prior_tests": 591,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0622980852083394
+    "T1": 0.05143461301932738
    },
    "valuerts_file": {
     "T1": 0.08805344473840067,
@@ -6890,7 +6890,7 @@
    "sc": "R",
    "total_s": 59.94,
    "testmon_mark": null,
-   "testmon_selected": 1445,
+   "testmon_selected": 1360,
    "valuerts_selected": 1350,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6906,18 +6906,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.41728016980105465,
-    "before_files_s": 21.088759744830895,
+    "T1": 0.4138074779925289,
+    "before_files_s": 20.880606597827864,
     "in_file_s": 3.92301363304432,
     "file": "tests/test_intl.py",
-    "prior_files": 25,
-    "prior_s_also_valuerts": 20.821666253832518,
-    "prior_s_only_testmon": 0.2670934909983771,
-    "prior_tests": 886,
+    "prior_files": 16,
+    "prior_s_also_valuerts": 20.636309839814203,
+    "prior_s_only_testmon": 0.24429675801366102,
+    "prior_tests": 783,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.5683941961618746
+    "T1": 0.5654098955950756
    },
    "valuerts_file": {
     "T1": 0.3172648203351638,
@@ -6939,7 +6939,7 @@
    "sc": "R",
    "total_s": 56.42,
    "testmon_mark": null,
-   "testmon_selected": 324,
+   "testmon_selected": 181,
    "valuerts_selected": 169,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -6955,18 +6955,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3913159997715296,
-    "before_files_s": 21.95531456610479,
+    "T1": 0.35915634996526147,
+    "before_files_s": 20.14086712403514,
     "in_file_s": 0.12273414100491209,
     "file": "tests/test_ext_math.py",
-    "prior_files": 41,
-    "prior_s_also_valuerts": 19.873755414046173,
-    "prior_s_only_testmon": 2.0815591520586167,
-    "prior_tests": 281,
+    "prior_files": 24,
+    "prior_s_also_valuerts": 18.491895687038777,
+    "prior_s_only_testmon": 1.6489714369963622,
+    "prior_tests": 137,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.13802237750930021
+    "T1": 0.13004435136505313
    },
    "valuerts_file": {
     "T1": 0.2920521802737524,
@@ -6988,7 +6988,7 @@
    "sc": "R",
    "total_s": 65.97,
    "testmon_mark": null,
-   "testmon_selected": 1478,
+   "testmon_selected": 1325,
    "valuerts_selected": 46,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7004,18 +7004,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.3220611623737644,
-    "before_files_s": 20.23341838280612,
+    "T1": 0.3168468945253823,
+    "before_files_s": 19.889433132848353,
     "in_file_s": 1.012956498991116,
     "file": "tests/test_domain_py.py",
-    "prior_files": 24,
+    "prior_files": 15,
     "prior_s_also_valuerts": 3.3603036279819207,
-    "prior_s_only_testmon": 16.8731147548242,
-    "prior_tests": 851,
+    "prior_s_only_testmon": 16.529129504866432,
+    "prior_tests": 710,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.015220375122043703
+    "T1": 0.01417703750087376
    },
    "valuerts_file": {
     "T1": 0.0006685565254967663,
@@ -7037,7 +7037,7 @@
    "sc": "R",
    "total_s": 61.83,
    "testmon_mark": null,
-   "testmon_selected": 1495,
+   "testmon_selected": 1397,
    "valuerts_selected": 630,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7095,7 +7095,7 @@
    "sc": "R",
    "total_s": 64.93,
    "testmon_mark": null,
-   "testmon_selected": 1496,
+   "testmon_selected": 1344,
    "valuerts_selected": 220,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7111,18 +7111,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.2515037568733506,
-    "before_files_s": 16.329464983791695,
+    "T1": 0.24718009902650726,
+    "before_files_s": 16.048729879796156,
     "in_file_s": 0.0006739499949617311,
     "file": "tests/test_util_logging.py",
-    "prior_files": 20,
+    "prior_files": 13,
     "prior_s_also_valuerts": 10.301164762990084,
-    "prior_s_only_testmon": 6.028300220801611,
-    "prior_tests": 796,
+    "prior_s_only_testmon": 5.747565116806072,
+    "prior_tests": 671,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0013967443380260862
+    "T1": 0.0011293051877001236
    },
    "valuerts_file": {
     "T1": 0.013073904974783123,
@@ -7144,7 +7144,7 @@
    "sc": "R",
    "total_s": 66.53,
    "testmon_mark": null,
-   "testmon_selected": 420,
+   "testmon_selected": 194,
    "valuerts_selected": 184,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7160,18 +7160,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.007110222788374254,
-    "before_files_s": 0.46993995309458114,
+    "T1": 0.002450808027026581,
+    "before_files_s": 0.15994908902212046,
     "in_file_s": 0.003103169015957974,
     "file": "tests/test_pycode.py",
-    "prior_files": 18,
+    "prior_files": 2,
     "prior_s_also_valuerts": 0.005324105019099079,
-    "prior_s_only_testmon": 0.46461584807548206,
-    "prior_tests": 210,
+    "prior_s_only_testmon": 0.15462498400302138,
+    "prior_tests": 27,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.0002457377873788066
+    "T1": 3.777846116238054e-05
    },
    "valuerts_file": {
     "T1": 0.00012666878152798816,
@@ -7193,7 +7193,7 @@
    "sc": "R",
    "total_s": 57.68,
    "testmon_mark": null,
-   "testmon_selected": 522,
+   "testmon_selected": 311,
    "valuerts_selected": 280,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7245,18 +7245,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 6.72615812685316e-05,
-    "before_files_s": 0.001158687999122776,
+    "T1": 4.7173370465432166e-05,
+    "before_files_s": 0.0,
     "in_file_s": 0.002720960008446127,
     "file": "tests/test_util_typing.py",
-    "prior_files": 1,
+    "prior_files": 0,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 0.001158687999122776,
-    "prior_tests": 13,
+    "prior_s_only_testmon": 0,
+    "prior_tests": 0,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 4.151747621127292e-05
+    "T1": 1.0529940946437109e-05
    },
    "valuerts_file": {
     "T1": 1.732645685178707e-06,
@@ -7278,7 +7278,7 @@
    "sc": "R",
    "total_s": 60.53,
    "testmon_mark": null,
-   "testmon_selected": 298,
+   "testmon_selected": 53,
    "valuerts_selected": 19,
    "testmon_file_entries": 0,
    "testmon_file_entry_tests": 0,
@@ -7294,18 +7294,18 @@
     }
    ],
    "testmon_file": {
-    "T1": 0.09228928295043488,
-    "before_files_s": 4.043111243998283,
+    "T1": 0.05419466013583525,
+    "before_files_s": 1.7372437250305666,
     "in_file_s": 1.543159052991541,
     "file": "tests/test_build_latex.py",
-    "prior_files": 29,
+    "prior_files": 10,
     "prior_s_also_valuerts": 0,
-    "prior_s_only_testmon": 4.043111243998283,
-    "prior_tests": 264,
+    "prior_s_only_testmon": 1.7372437250305666,
+    "prior_tests": 36,
     "prior_s_from_file_entries": 0
    },
    "testmon_test": {
-    "T1": 0.00413111815618212
+    "T1": 0.0019399747398055568
    },
    "valuerts_file": {
     "T1": 0.025494119494325805,
@@ -8895,25 +8895,25 @@
    "p": 3.0517578125e-05,
    "both": 89,
    "neither": 11,
-   "holm_p": 9.1552734375e-05
+   "holm_p": 0.0001220703125
   },
   "B1b": {
-   "v_only": 26,
-   "t_only": 0,
+   "v_only": 17,
+   "t_only": 1,
    "n": 175,
-   "p": 2.9802322387695312e-08,
-   "both": 131,
-   "neither": 18,
-   "holm_p": 1.1920928955078125e-07
+   "p": 0.00014495849609375,
+   "both": 140,
+   "neither": 17,
+   "holm_p": 0.00043487548828125
   },
   "B3": {
-   "v_only": 8,
+   "v_only": 7,
    "t_only": 1,
    "n": 322,
-   "p": 0.0390625,
-   "both": 311,
+   "p": 0.0703125,
+   "both": 312,
    "neither": 2,
-   "holm_p": 0.078125
+   "holm_p": 0.125
   },
   "held-out": {
    "v_only": 5,
@@ -8922,7 +8922,7 @@
    "p": 0.0625,
    "both": 11,
    "neither": 1,
-   "holm_p": 0.078125
+   "holm_p": 0.125
   }
  },
  "part3_o2_vs_o1": {
@@ -9198,5 +9198,824 @@
     "neither": 0
    }
   }
+ },
+ "tmcg_20261226": {
+  "substituted_b1b": [
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10021",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10021/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10048",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10048/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10067",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10067/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10097",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10097/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10137",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10137/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10191",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10191/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10207",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10207/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10320",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10320/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10321",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10321/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10323",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10323/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10325",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10325/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10353",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10353/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10360",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10360/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10427",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10427/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10435",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10435/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10449",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10449/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10451",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10451/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10457",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10457/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10466",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10466/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10481",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10481/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10492",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10492/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10504",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10504/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10551",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10551/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10673",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10673/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10807",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10807/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-10819",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-10819/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "pylint-dev__pylint",
+     "pylint-dev__pylint-4339",
+     "R"
+    ],
+    "selection_file": "b1b-pylint-dev__pylint/b1b/pylint-dev__pylint-4339/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11109",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11109/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11192",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11192/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11266",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11266/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11311",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11311/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11312",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11312/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11316",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11316/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11445",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11445/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11502",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11502/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11503",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11503/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11510",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11510/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11544",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11544/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-11550",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-11550/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-7961",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-7961/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8284",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8284/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8509",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8509/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8593",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8593/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8595",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8595/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8599",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8599/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8620",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8620/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8621",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8621/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8627",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8627/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8633",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8633/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8638",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8638/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8658",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8658/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8674",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8674/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8679",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8679/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8684",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8684/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8697",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8697/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8707",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8707/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8713",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8713/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8719",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8719/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8721",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8721/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8729",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8729/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8731",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8731/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-8801",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-8801/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9459",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9459/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9547",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9547/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9591",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9591/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9602",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9602/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9654",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9654/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9658",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9658/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9673",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9673/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9698",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9698/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9711",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9711/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9798",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9798/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9799",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9799/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9828",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9828/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9829",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9829/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9902",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9902/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9931",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9931/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9982",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9982/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9987",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9987/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9997",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9997/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   },
+   {
+    "key": [
+     "sphinx-doc__sphinx",
+     "sphinx-doc__sphinx-9999",
+     "R"
+    ],
+    "selection_file": "b1b-sphinx-doc__sphinx/b1b/sphinx-doc__sphinx-9999/testmon-cwdguard-20261224/R_selections.json",
+    "base_same": true,
+    "total_same": true
+   }
+  ],
+  "part1_vs_ordering_json_T1": [
+   696,
+   696
+  ],
+  "differs": []
  }
 }
