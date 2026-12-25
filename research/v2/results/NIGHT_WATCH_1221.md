@@ -3715,3 +3715,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: scheduler alive; 8 running (sqlalchemy nrek, 48 of 56 ranks ok; the last two started 01:45Z and 01:54Z,
   round ends ~03:00Z). Load 9.3, 90 GiB, disk 32 GB. No failure.
 - PC: ablation b1 datasette, no exit 1; C: 36 GB, 32 sessions.
+
+## 2026-12-25T02:44Z: check 02:44Z
+- Cloud: scheduler alive; 2 running (sqlalchemy nrek r62, r63), 54 of 56 ranks ok; round ends ~03:00Z. Load 2.8,
+  114 GiB, disk 33 GB. No failure.
+- PC: ablation b1 datasette done 02:38Z (exit 0, bb12b0b83), sqlglot running; no exit 1. C: 36 GB, 32 sessions.
