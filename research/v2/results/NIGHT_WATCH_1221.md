@@ -3775,3 +3775,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T05:03Z: check 04:44Z
 - Cloud: idle (0 units, scheduler alive), load 0.1, 122 GiB, disk 33 GB.
 - PC: ablation b1 sqlglot done, pylint started 04:37Z; no exit 1. C: 36 GB, 32 sessions.
+
+## 2026-12-25T05:11Z: TRACKF_RECORDINGS held-out section; B1b breaking-only counts
+- User: held-out section in TRACKF_RECORDINGS.md from Track F's 20 Dec quiet blocks, no new timing run. Script
+  trackf_recordings_ho_1225.py 5c59d0f1f (tested to /dev/shm: B1 part byte-identical), previous file kept as
+  TRACKF_RECORDINGS.pre-heldout-20261225.md f78a353ed, new md 354db132c, sent. boto3: last kept block
+  B20261220T045913Z (ValueRTS 381.7, testmon 499.1), earlier block B20261220T043351Z beside (389.3, 542.1). No
+  final-tool cell for held-out (no warm-base step timed for held-out). No waiter had been created (none to remove).
+- B1b, the 175 cases with a failing test, read from the rows with frontier_20261225.py's own value functions (nothing
+  written): EkstaP 171 of 175, pytest-impacted default 158 of 175, no-dep-files 157 of 175 (the 9 without a failing
+  test are complete for all three). testmon 171 of 174 scored (165 original).
