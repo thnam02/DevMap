@@ -384,7 +384,11 @@ def main():
                 R.done_ids = lambda bench, proj: own(bench, proj) | (skip if bench == "b1b" else set())
                 print(f"b1b: repositories claimed by part lanes, skipped here: {claims}", flush=True)
         sys.argv = [sys.argv[0]] + a
-        R.main()
+        import abl262_b3split as B3S
+        if a == ["b3"] and os.path.exists(B3S.QUEUE):   # B3 split by sympy instance (ABLATION_V262_PLAN.md section 6)
+            B3S.main_lane(R)
+        else:
+            R.main()
         if split and claims:   # then every part's end, and the merge into this lane's file
             P.wait_parts()
             P.merge()
