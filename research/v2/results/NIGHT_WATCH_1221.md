@@ -3834,3 +3834,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T10:14Z: check 10:14Z
 - PC: ablation b1 sympy 16 records, no exit 1; C: 46 GB, 32 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T10:47Z: ablation in parallel lanes (user, 25 Dec)
+- Checked first: lanes of different B1 projects use their own trees (<work>/<project>/trees/abl262) and records files;
+  B1b and B3 use per-repo trees (b1b-<repo>, b3-<repo>) but one records file each, so B1b and B3 are one lane each
+  (one writer per file). Lane units are named by number: v262_rerun's gate treats any unit/session name holding
+  trackf, timing, slot or b1b as a timing block, which would have held every lane.
+- abl262_check.py b42d08b9c (pvlib rerun beside the lanes, records to <work>/abl262check, side files to
+  abl262side-check; compare ignores only `at` and `selection_s`; tested: clock-only change EQUAL, selection change
+  DIFFER). lanes/abl262_lanes.sh 6da7f0560: queue check:pvlib, sqlalchemy, dask, xarray, sphinx, B3, B1b, 5 min apart;
+  a lane starts with >= 4 idle CPUs and MemAvailable >= 4 GiB, up to 8 with the sympy process; one CPU, nice 19, idle
+  I/O, MemoryMax 14G each; restart once on failure; each lane's own tree deleted, records committed when it ends; on a
+  differing check every lane stops and nothing more starts; then write, summary, resume marker, rest of the replay.
+- v262_jobs3's loop (pid 2649998, this session's) stopped 10:46:47Z between items; its b1 sympy process (3777998) runs
+  on as a lane. Lanes runner in tmux abllanes from 10:46:47Z.
