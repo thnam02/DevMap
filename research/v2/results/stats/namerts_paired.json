@@ -716,5 +716,311 @@
    "single_only": 0,
    "neither": 0
   }
+ },
+ "held-out": {
+  "a2_final": {
+   "label": "A2 held-out share ValueRTS vs NameRTS (final)",
+   "n": 300,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0624,
+   "valuerts_mean": 0.2802,
+   "other_median": 0.0,
+   "other_mean": 0.1434,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    -0.0066,
+    0.1919
+   ],
+   "lower": 100,
+   "equal": 65,
+   "higher": 135,
+   "p": 0.0017465612479319456,
+   "wilcoxon": {
+    "p": 0.0017465612479319456,
+    "method": "approx",
+    "n_nonzero": 235,
+    "W+": 17127.0,
+    "W-": 10603.0,
+    "rank_biserial": 0.2353
+   },
+   "per_project": {
+    "boto3": {
+     "n": 50,
+     "valuerts_median": 1.0,
+     "other_median": 0.0,
+     "lower": 0,
+     "equal": 1,
+     "higher": 49
+    },
+    "fsspec": {
+     "n": 50,
+     "valuerts_median": 0.0571,
+     "other_median": 0.1456,
+     "lower": 19,
+     "equal": 0,
+     "higher": 31
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0,
+     "lower": 3,
+     "equal": 27,
+     "higher": 20
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.1505,
+     "lower": 39,
+     "equal": 11,
+     "higher": 0
+    },
+    "s3transfer": {
+     "n": 50,
+     "valuerts_median": 0.0658,
+     "other_median": 0.0,
+     "lower": 11,
+     "equal": 13,
+     "higher": 26
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2598,
+     "lower": 28,
+     "equal": 13,
+     "higher": 9
+    }
+   }
+  },
+  "a2_stored": {
+   "label": "A2 held-out share ValueRTS vs NameRTS (stored)",
+   "n": 300,
+   "clusters": 6,
+   "few_clusters": true,
+   "valuerts_median": 0.0624,
+   "valuerts_mean": 0.2802,
+   "other_median": 0.0,
+   "other_mean": 0.1428,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    -0.0064,
+    0.1925
+   ],
+   "lower": 99,
+   "equal": 65,
+   "higher": 136,
+   "p": 0.0014287023492602381,
+   "wilcoxon": {
+    "p": 0.0014287023492602381,
+    "method": "approx",
+    "n_nonzero": 235,
+    "W+": 17188.0,
+    "W-": 10542.0,
+    "rank_biserial": 0.2397
+   },
+   "per_project": {
+    "boto3": {
+     "n": 50,
+     "valuerts_median": 1.0,
+     "other_median": 0.0,
+     "lower": 0,
+     "equal": 1,
+     "higher": 49
+    },
+    "fsspec": {
+     "n": 50,
+     "valuerts_median": 0.0571,
+     "other_median": 0.1454,
+     "lower": 18,
+     "equal": 0,
+     "higher": 32
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0,
+     "lower": 3,
+     "equal": 27,
+     "higher": 20
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.1505,
+     "lower": 39,
+     "equal": 11,
+     "higher": 0
+    },
+    "s3transfer": {
+     "n": 50,
+     "valuerts_median": 0.0658,
+     "other_median": 0.0,
+     "lower": 11,
+     "equal": 13,
+     "higher": 26
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2598,
+     "lower": 28,
+     "equal": 13,
+     "higher": 9
+    }
+   }
+  },
+  "both_modes": {
+   "run_both": 300,
+   "both_sel": 300,
+   "both_sel_differ": 15,
+   "both_sel_differ_miss": 0,
+   "one_only": 0,
+   "iso_only": 0,
+   "single_only": 0,
+   "neither": 0
+  }
+ },
+ "held-out without fsspec": {
+  "a2_final": {
+   "label": "A2 held-out without fsspec share ValueRTS vs NameRTS (final)",
+   "n": 250,
+   "clusters": 5,
+   "few_clusters": true,
+   "valuerts_median": 0.0702,
+   "valuerts_mean": 0.3101,
+   "other_median": 0.0,
+   "other_mean": 0.1402,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    -0.0072,
+    1.0
+   ],
+   "lower": 81,
+   "equal": 65,
+   "higher": 104,
+   "p": 0.0005123431635210462,
+   "wilcoxon": {
+    "p": 0.0005123431635210462,
+    "method": "approx",
+    "n_nonzero": 185,
+    "W+": 11130.5,
+    "W-": 6074.5,
+    "rank_biserial": 0.2939
+   },
+   "per_project": {
+    "boto3": {
+     "n": 50,
+     "valuerts_median": 1.0,
+     "other_median": 0.0,
+     "lower": 0,
+     "equal": 1,
+     "higher": 49
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0,
+     "lower": 3,
+     "equal": 27,
+     "higher": 20
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.1505,
+     "lower": 39,
+     "equal": 11,
+     "higher": 0
+    },
+    "s3transfer": {
+     "n": 50,
+     "valuerts_median": 0.0658,
+     "other_median": 0.0,
+     "lower": 11,
+     "equal": 13,
+     "higher": 26
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2598,
+     "lower": 28,
+     "equal": 13,
+     "higher": 9
+    }
+   }
+  },
+  "a2_stored": {
+   "label": "A2 held-out without fsspec share ValueRTS vs NameRTS (stored)",
+   "n": 250,
+   "clusters": 5,
+   "few_clusters": true,
+   "valuerts_median": 0.0702,
+   "valuerts_mean": 0.3101,
+   "other_median": 0.0,
+   "other_mean": 0.1402,
+   "median_diff": 0.0,
+   "median_diff_ci": [
+    -0.0072,
+    1.0
+   ],
+   "lower": 81,
+   "equal": 65,
+   "higher": 104,
+   "p": 0.0005123431635210462,
+   "wilcoxon": {
+    "p": 0.0005123431635210462,
+    "method": "approx",
+    "n_nonzero": 185,
+    "W+": 11130.5,
+    "W-": 6074.5,
+    "rank_biserial": 0.2939
+   },
+   "per_project": {
+    "boto3": {
+     "n": 50,
+     "valuerts_median": 1.0,
+     "other_median": 0.0,
+     "lower": 0,
+     "equal": 1,
+     "higher": 49
+    },
+    "networkx": {
+     "n": 50,
+     "valuerts_median": 0.0,
+     "other_median": 0.0,
+     "lower": 3,
+     "equal": 27,
+     "higher": 20
+    },
+    "packaging": {
+     "n": 50,
+     "valuerts_median": 0.0723,
+     "other_median": 0.1505,
+     "lower": 39,
+     "equal": 11,
+     "higher": 0
+    },
+    "s3transfer": {
+     "n": 50,
+     "valuerts_median": 0.0658,
+     "other_median": 0.0,
+     "lower": 11,
+     "equal": 13,
+     "higher": 26
+    },
+    "urllib3": {
+     "n": 50,
+     "valuerts_median": 0.0089,
+     "other_median": 0.2598,
+     "lower": 28,
+     "equal": 13,
+     "higher": 9
+    }
+   }
+  }
  }
 }
