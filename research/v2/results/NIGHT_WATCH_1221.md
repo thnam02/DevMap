@@ -3684,3 +3684,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: scheduler alive; 8 running (sqlalchemy nrek, 32 of 56 ranks ok, fifth wave ends ~00:40Z). Load 8.9,
   89 GiB, disk 43 GB (~1 GB per 30 min; the watch acts under 40). No failure.
 - PC: ablation b1 pygments 32 records, no exit 1; C: 36 GB, 32 sessions.
+
+## 2026-12-25T00:43Z: cloud disk 39 GB again (watch)
+- Growth is sqlalchemy's nrek round: b1c-nrek/b1 35 GB (per-pair covmap.json ~718 MB each, maps of scored rows:
+  kept) and /tmp 18 GB (5,407 tmp* entries, all but 236 younger than a day). Night rule applied again (tmux gzlogs3):
+  finished logs gzipped, the 236 day-old tmp entries removed; disk 41 GB at 00:39Z, listed in disk-1224.log. Nothing
+  younger than a day and no map, row file or testmon database removed; the round's ~16 pairs left may take disk to
+  ~30 GB of 484 GB, recorded, not a stop.
