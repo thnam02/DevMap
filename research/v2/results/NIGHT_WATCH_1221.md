@@ -3929,3 +3929,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 14:12Z item 5 B1c reruns: ValueRTS 200 of 657 pairs (185 flag, 29 harness), testmon 68 (58 flag, 29 harness); plain-run supersessions 217 lines / 188 pairs
 - 14:19Z item 6 unrecorded always-run share (B1, v2.6.0): max 1.52% / mean 0.69% pylint; others <= 0.19% max; 7 projects 0
 - 14:20Z AUDIT_1225.md 767104bcc, json c66a2a324 a76712c2f db2497bb9 eda116168 43fa30744; pushed
+
+## 2026-12-25T14:40Z: 14:38Z B1b split in place
+- 14:33Z first B1 lane ended (sphinx); 14:33-14:37Z flask test (abl262_part.py check): 10 of 10 records identical to
+  the single lane's apart from at/selection_s -> TEST EQUAL.
+- Claims: sphinx not claimed (the single lane had reached it: 2 records, on sphinx-10067); sympy claimed.
+- side.hold 14:37:37-14:38:12Z (35 s); the single lane stopped at its gate (exit 143, no item cut), restarted by
+  abl262_lanes.sh (its one restart): "skipped here: sympy", 203 to do (114 of them the no-worker-tree instances, which
+  end at once). Part lane sympy started 14:38:51Z (unit abl262lane-p1).
