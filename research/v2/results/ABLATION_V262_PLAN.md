@@ -82,3 +82,34 @@ worker tree that is gone; the SWE base commits are in the pytest clone.
 - Lowest priority beside the lanes; the 2 h item limit applies. Test first on one of the 5.
 - B3 coverage: recorded, not reproducible and not run, per repository; the total must be 374 items (322 counted
   cases).
+
+## 6. B3 split by sympy instance (user, 2026-12-26)
+
+Recorded before any new lane starts. B3 was the last lane, on sympy (its last repository), projected past the 06:00Z
+line (20:14Z check: ~09:15Z to ~12:50Z). The user's go: split B3's remaining sympy cases into extra lanes by whole
+instance.
+
+- Runner: research/v2/abl262_b3split.py, run by lanes/abl262_b3split.sh. A queue lists the remaining sympy instances
+  (those with a case not done) in the serial order (repository, instance, id). Claims are made one whole instance at
+  a time under a lock. The single lane claims from the front, so it keeps its order; a part lane claims from the back.
+  An instance is claimed by one lane only, and a case with a record (done, or timed out) in any lane's file is
+  skipped, so no case is run twice.
+- The single lane is restarted once to take this up: held at its gate between two cases (side.hold), the queue
+  written, the lane stopped there and restarted by abl262_lanes.sh (its one restart), as for the B1b split. The
+  cases it had recorded stay; the instance it was on stays its own (front of the queue).
+- Test, before any new lane: one finished sympy case run again by the part runner in its own tree (abl262s0), its
+  record compared with the single lane's stored record, clock fields (at, selection_s) ignored. Not identical: the
+  split is dropped and the single lane goes on untouched. The test's result and time are appended below and committed
+  before the first new lane starts.
+- Lanes: as many as the memory guard allows, at most 6. One at a time, 10 min apart, each only with no memory-guard
+  pause, no timing block and MemAvailable >= 11.5 GiB (the user's 6 GiB floor plus one lane's peak, 5.4 GiB measured
+  on the single lane, so that a new lane does not itself take free memory under 6 GiB). Once MemAvailable is seen
+  under 6 GiB, no further lane is started. Each lane: one CPU, nice 19, idle I/O, MemoryMax 14G, no swap, its own tree
+  (trees/abl262s<K>) deleted at its end, restarted once if it fails. The 2-hour item limit applies to every lane
+  (abl262_itemlimit.py covers the part lanes).
+- One part file per lane (abl262parts/b3-lane<K>.jsonl). The single lane, after its own claims, waits for every part
+  lane to end and merges the part files into results/b3/ablation-v2.6.2.jsonl in the serial order, refusing a case
+  found in two sources.
+- Merge check (as B1b's, in abl262_finish.py): no case with two records; every part record in the merged file; total
+  322 counted cases (374 items) across recorded, not reproducible and not run. ABLATION_V262.md is written only after
+  it passes.
