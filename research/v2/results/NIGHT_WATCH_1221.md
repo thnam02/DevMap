@@ -4112,3 +4112,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   line 938: e2e_pct = 100 * (sel_s + test_s) / universe_s, i.e. it carries the selection's wall time; the compare
   ignores only at and selection_s. Selected sets, missed and missed_visible, checks: identical. Asked the user whether
   e2e_pct counts as a clock field (then the test is EQUAL and the split can go ahead); not acted on.
+
+## 2026-12-25T21:44Z: check 21:44Z
+- B3 single lane 269/374 (sympy: 100 cases over 43 instances left). Last 8 at 10.0 min/item -> ~15:20Z, after the
+  13:00Z deadline; the per-case estimate (new instance 7.7 min, further case 7.1 min) gives ~09:55Z. The split stays
+  dropped (test DIFFER on e2e_pct only); the question whether e2e_pct counts as a clock field is still open.
+- No timed-out item, no failure. Load 0.9, MemAvailable 20.7 GiB, C: 48 GB. Cloud: still unreachable.
