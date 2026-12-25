@@ -59,3 +59,26 @@ pytest's original B1b install produced for the instance's fixed commit, from whi
   coverage section gives the three groups apart, per repository.
 - B3's pytest cases do not read uv's cache (B3's code path writes no install files): 3 of its 8 were recorded at
   16:40Z; any B3 case that fails the same way is listed as not run under this rule.
+
+## 5. B3 pytest cases whose base tree is gone (2026-12-26)
+
+The B3 lane ended 5 pytest cases at once (2026-12-25 16:39-16:40Z) with "base commit <X> is in no B3 worker tree":
+pytest-dev__pytest-11143 (lite/20250515_codartai), pytest-dev__pytest-11160
+(test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022), pytest-dev__pytest-11178 (test/20240728_sweagent_gpt4o),
+pytest-dev__pytest-11217 (test/20240820_honeycomb), pytest-dev__pytest-8428 (test/20240820_honeycomb). Their stored base
+commit is not an upstream commit: B3 made it (b3.base_tree) from the SWE base commit and the reference test patch, in a
+worker tree that is gone; the SWE base commits are in the pytest clone.
+
+- **Rebuild:** in a new worker tree (trees/abl262b3r of the B3 pytest work folder; no existing tree, environment or
+  cache changed): the SWE base commit fetched by id from the pytest clone, checked out, cleaned; the reference test
+  patch applied; everything added and committed with the base commit's date as author and committer date and
+  b3.base_tree's message, as b3.base_tree does (no install).
+- **Admission, both conditions:** the rebuilt commit id equals the case's base commit (the map's commit), and the
+  default selection on that tree (the all-on `proviso` entry) equals the stored default row (Track E, rerun-v2.6.0):
+  the same selected set as Track E's stored A selection, the same missed and missed_visible lists. Otherwise "not
+  reproducible" with the reason (commit id differs, or default selection differs); no second try.
+- **Time bound:** a case not recorded and admitted when the last other lane has ended is listed as "not run: base
+  commit in no B3 worker tree", and the report is written without waiting.
+- Lowest priority beside the lanes; the 2 h item limit applies. Test first on one of the 5.
+- B3 coverage: recorded, not reproducible and not run, per repository; the total must be 374 items (322 counted
+  cases).
