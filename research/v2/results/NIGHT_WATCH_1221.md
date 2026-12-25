@@ -3754,3 +3754,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Cloud: idle (0 units; scheduler 1515319 alive, nothing listed left to run; no new job started per the night rule).
   Load 0.6, 116 GiB, disk 33 GB. The machine can be stopped (user's).
 - PC: ablation b1 sqlglot, no exit 1; C: 35 GB, 32 sessions.
+
+## 2026-12-25T03:44Z: check 03:44Z
+- Cloud: idle (0 units, scheduler alive, nothing listed left), load 1.0, 116 GiB. Disk watch not re-armed (idle,
+  disk steady at 33 GB); the 30-min checks cover the cloud.
+- PC: ablation b1 sqlglot, no exit 1; C: 35 GB, 32 sessions.
