@@ -4118,3 +4118,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   13:00Z deadline; the per-case estimate (new instance 7.7 min, further case 7.1 min) gives ~09:55Z. The split stays
   dropped (test DIFFER on e2e_pct only); the question whether e2e_pct counts as a clock field is still open.
 - No timed-out item, no failure. Load 0.9, MemAvailable 20.7 GiB, C: 48 GB. Cloud: still unreachable.
+
+## 2026-12-25T22:14Z: check 22:14Z
+- B3 single lane 275/374, last 8 at 7.1 min/item -> ~10:00Z; per-case estimate 11.2 h -> ~09:25Z. Split still
+  dropped; the e2e_pct question still open. No timed-out item, no failure. Load 1.2, MemAvailable 20.3 GiB, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
