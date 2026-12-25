@@ -3874,3 +3874,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - PC: 8 lanes, no failure: sympy 23/50, pvlib check 47/50 (compare at its end), sqlalchemy 9, dask 5, xarray 14,
   sphinx 18, B3 47/374, B1b 30/295. MemAvailable 16.3 GiB, load 10.6, C: 45 GB, 33 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T12:23Z: lanes' check passed
+- pvlib check lane exit 0 at 12:22:45Z: 50 of 50 items, every record equal to the committed serial records apart from
+  `at` and `selection_s` (abl262_check.py compare: EQUAL). The lanes are trusted; they run on. The check's records stay
+  outside the repo (<work>/abl262check/pvlib.jsonl).
