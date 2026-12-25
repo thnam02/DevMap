@@ -1,0 +1,224 @@
+"""abl262_finish.py (user, 2026-12-25): ABLATION_V262.md (and its summary) are written only when every lane has its
+"finished" mark and the B1b merge check has passed; then once, overwriting any earlier report, with a header giving the
+time and the lanes covered. abl262.py write and abl262_summary_1225.py write refuse unless called from here
+(ABL262_FINAL=1).
+
+Lanes and their finished marks (<PROVISO_WORK>/abl262parts/finished/<lane>, written here with the evidence):
+  B1 <project>, 12   no ablation process for the project, and every v2.5.1 row has a record (a timed-out one counts)
+  B3                 no B3 process, and abl262_lanes.sh's last line for the lane is "lane b3 exit 0"
+  B1b main           no single-lane process, its last line "lane b1b exit 0", and abl262parts/merged
+  B1b part <repo>    abl262parts/done-<repo> for every claimed repository
+  B1b rebuilt-22     lanes/abl262_rebuilt.sh's "abl262_rebuilt: end" after "committed results/b1b/..."
+B1b merge check: no instance with two records in results/b1b/ablation-v2.6.2.jsonl; every record of the part files and
+of the admitted rebuilt file is in it; and every one of the 295 instances is exactly one of: a record there (a timed-out
+one included), not reproducible (ABLATION_V262_PLAN.md section 3: 92 not run, rebuilt ones not admitted).
+
+  abl262_finish.py check          prints each lane's state and the merge check; exit 0 when all pass
+  abl262_finish.py watch          every 2 min; when all pass: marks, the report, the summary, commits, push; then ends
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+WORK = os.environ.get("PROVISO_WORK", os.path.expanduser("~/proviso-work/v2"))
+LOG = os.environ.get("V262_LOG", os.path.expanduser("~/proviso-logs/v262.log"))
+PARTS = os.path.join(WORK, "abl262parts")
+FIN = os.path.join(PARTS, "finished")
+RES = os.path.join(HERE, "results")
+PY = os.path.expanduser("~/proviso-work/venv-v26/bin/python")
+SPY = os.path.expanduser("~/proviso-work/venv-stats/bin/python")
+MAIN = os.path.join(RES, "b1b", "ablation-v2.6.2.jsonl")
+
+
+def log(msg):
+    with open(LOG, "a") as fh:
+        fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + f" abl262_finish: {msg}\n")
+
+
+def running(pattern):
+    return subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0
+
+
+def last_line(regex):
+    r = subprocess.run(["grep", "-E", regex, LOG], capture_output=True, text=True)
+    lines = r.stdout.strip().splitlines()
+    return lines[-1] if lines else ""
+
+
+def lines_of(p):
+    import abl262_part as P
+    return P.lines_of(p)
+
+
+def not_reproducible():
+    """{id: reason} of ABLATION_V262_PLAN.md section 3: the 92 not run, and rebuilt ones not admitted."""
+    out = {}
+    for l in open(os.path.join(WORK, "cfareplay", "b1b.jsonl")):
+        if l.strip():
+            r = json.loads(l)
+            fr = r.get("fixed_commit_rebuilt")
+            if fr and not fr.get("equal"):
+                out[r["id"]] = ("not reproducible: the map's fixed commit is in no worker tree and the rebuild gives a "
+                                "different commit id")
+    import abl262_rebuilt as RB
+    for i, ok, why, _ in RB.admit(dry=True) if os.path.exists(RB.run_file("pydata__xarray")) else []:
+        if not ok:
+            out[i] = f"not reproducible: default selection on the rebuilt tree differs from the stored default row ({why})"
+    return out
+
+
+def lanes():
+    """[(lane, finished, evidence)]"""
+    import abl251 as A1
+    import abl262 as A
+    import abl262_part as P
+    out = []
+    for p in A.B1_ORDER:
+        n = len(A1.v251_rows(p))
+        d = len(A.done_ids("b1", p))
+        busy = running(f"abl262.py b1 {p}$") or running(f"abl262_check.py run {p}$")
+        out.append((f"B1 {p}", d >= n and not busy, f"{d} of {n} items with a record" + ("; running" if busy else "")))
+    l3 = last_line(r"abl262_lanes: lane b3 exit")
+    out.append(("B3", (not running("abl262.py b3$")) and " exit 0 " in l3, l3[:80] or "no exit line"))
+    l1 = last_line(r"abl262_lanes: lane b1b exit")
+    merged = os.path.exists(os.path.join(PARTS, "merged"))
+    out.append(("B1b main", (not running("abl262.py b1b$")) and " exit 0 " in l1 and merged,
+                (l1[:80] or "no exit line") + ("; parts merged" if merged else "; not merged")))
+    for r in P.claimed():
+        done = os.path.exists(os.path.join(PARTS, f"done-{r}"))
+        out.append((f"B1b part {r}", done, "done mark" if done else
+                    ("failed mark" if os.path.exists(os.path.join(PARTS, f"failed-{r}")) else "running")))
+    le = last_line(r"abl262_rebuilt: (end|committed|merge of the rebuilt)")
+    out.append(("B1b rebuilt-22", "abl262_rebuilt: end" in le and "committed" in last_line(r"abl262_rebuilt: (committed|merge)"),
+                le[:90] or "running"))
+    return out
+
+
+def merge_check():
+    """(passed, lines)"""
+    import v26_rerun as R
+    rows = R.b1b_rows()
+    recs = lines_of(MAIN)
+    ids = [i for i, _, _ in recs]
+    msg, ok = [], True
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        ok = False; msg.append(f"instances with two records: {dup[:5]}")
+    have = set(ids)
+    for p in [os.path.join(PARTS, f) for f in os.listdir(PARTS) if f.startswith("b1b-") and f.endswith(".jsonl")]:
+        miss = sorted({i for i, _, _ in lines_of(p)} - have)
+        if miss:
+            ok = False; msg.append(f"{os.path.basename(p)}: {len(miss)} records not merged")
+    nr = not_reproducible()
+    both = sorted(have & set(nr))
+    if both:
+        ok = False; msg.append(f"records for not-reproducible instances: {both[:5]}")
+    left = sorted(set(rows) - have - set(nr))
+    if left:
+        ok = False; msg.append(f"{len(left)} instances neither recorded nor not reproducible, e.g. {left[:3]}")
+    msg.append(f"{len(have)} recorded + {len(nr)} not reproducible = {len(have) + len(nr)} of {len(rows)}")
+    return ok, msg
+
+
+def coverage_lines():
+    """The report's coverage section: covered out of planned per set, timed-out items, not-reproducible instances."""
+    import abl251 as A1
+    import abl262 as A
+    import v26_rerun as R
+    L = ["## Coverage: instances the ablation covers out of those planned (ABLATION_V262_PLAN.md)", "",
+         "| Set | Planned | Covered | Timed out | Not reproducible |", "|---|---|---|---|---|"]
+    timed = []
+
+    def row(name, planned, recs, nr=0):
+        ok = [r for r in recs.values() if "error" not in r]
+        to = [r for r in recs.values() if r.get("timed_out")]
+        timed.extend((name, r) for r in to)
+        L.append(f"| {name} | {planned} | {len(ok)} | {len(to)} | {nr} |")
+    for p in A.B1_ORDER:
+        row(f"B1 {p}", len(A1.v251_rows(p)), A.records("b1", p))
+    nr = not_reproducible()
+    b1b = A.records("b1b", None)
+    rows = R.b1b_rows()
+    for repo in sorted({r["repo"] for _, r in rows.values()}):
+        ids = {k for k, (_, r) in rows.items() if r["repo"] == repo}
+        row(f"B1b {repo}", len(ids), {k: v for k, v in b1b.items() if k in ids}, sum(1 for k in nr if k in ids))
+    row("B1b all", len(rows), b1b, len(nr))
+    b3rows = R.b3_rows()
+    row("B3", len(b3rows), A.records("b3", None))
+    L += ["", "Timed out (2 h item limit; not in any table):", ""]
+    L += [f"- {n}: `{r['id']}` (started {r.get('item_started')}, stopped {r.get('stopped')}; caches: "
+          f"{', '.join((r.get('progress_caches') or [])[-4:]) or 'none'})" for n, r in timed] or ["- none"]
+    L += ["", "B1b not reproducible (ABLATION_V262_PLAN.md section 3; not run or not admitted, in no table):", ""]
+    by = {}
+    for i, why in sorted(nr.items()):
+        by.setdefault(why, []).append(i)
+    for why, ii in by.items():
+        L.append(f"- {why}: {len(ii)}: " + ", ".join(f"`{i}`" for i in ii))
+    L.append("")
+    return L
+
+
+def check():
+    ls = lanes()
+    for n, ok, ev in ls:
+        print(f"{'finished' if ok else 'not yet  '} {n}: {ev}")
+    mok, msg = merge_check()
+    print(f"B1b merge check {'passed' if mok else 'not passed'}: " + "; ".join(msg))
+    return all(ok for _, ok, _ in ls) and mok, ls, msg
+
+
+def finish():
+    ok, ls, msg = check()
+    if not ok:
+        return False
+    os.makedirs(FIN, exist_ok=True)
+    for n, _, ev in ls:
+        open(os.path.join(FIN, n.replace(" ", "_")), "w").write(ev + "\n")
+    head = os.path.join(PARTS, "report_header.txt")
+    with open(head, "w") as fh:
+        fh.write(f"Final write {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())}, after every lane's finished mark and "
+                 f"the B1b merge check ({'; '.join(msg)}). Lanes covered: " + ", ".join(n for n, _, _ in ls) + ".\n")
+    env = dict(os.environ, ABL262_FINAL="1", ABL262_HEADER=head, PROVISO_WORK=WORK)
+    r1 = subprocess.run(["nice", "-n", "19", PY, "abl262.py", "write"], cwd=HERE, env=env, capture_output=True, text=True)
+    r2 = subprocess.run(["nice", "-n", "19", SPY, "abl262_summary_1225.py", "write"], cwd=HERE, env=env,
+                        capture_output=True, text=True)
+    log(f"report written (abl262.py write exit {r1.returncode}, summary exit {r2.returncode})")
+    for r in (r1, r2):
+        if r.returncode:
+            log("write failed: " + (r.stderr or r.stdout)[-400:].replace("\n", " | "))
+            return True
+    for path, why in (("results/ABLATION_V262.md", "RQ2 ablation on proviso-v2.6.2, final write after every lane "
+                       "finished and the B1b merge check passed (abl262_finish.py)"),
+                      ("results/stats/ablation_v262_summary.json", "abl262_summary_1225.py write, final (abl262_finish.py)"),
+                      ("results/ABLATION_V262_SUMMARY.md", "abl262_summary_1225.py write, final (abl262_finish.py)")):
+        c = subprocess.run(f"flock /tmp/abl262-git.lock sh -c 'git add -- {path} && git -c user.name=thnam02 "
+                           f"-c user.email=tranhainam187@gmail.com commit -q -m \"{path}: {why}\" -- {path}'",
+                           shell=True, cwd=HERE, capture_output=True, text=True)
+        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout
+        log(f"{'committed' if c.returncode == 0 else 'commit FAILED'} {path} {h.strip()}")
+    p = subprocess.run("flock /tmp/abl262-git.lock timeout 150 git push -q origin eval-pc", shell=True, cwd=HERE,
+                       capture_output=True, text=True)
+    log("pushed" if p.returncode == 0 else "push failed: commits kept local")
+    return True
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] not in ("check", "watch"):
+        sys.exit(__doc__)
+    if a[0] == "check":
+        sys.exit(0 if check()[0] else 1)
+    log("watch start: the report waits for every lane's finished mark and the B1b merge check")
+    while not finish():
+        time.sleep(120)
+    log("end")
+
+
+if __name__ == "__main__":
+    main()
