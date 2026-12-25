@@ -113,3 +113,5 @@ instance.
 - Merge check (as B1b's, in abl262_finish.py): no case with two records; every part record in the merged file; total
   322 counted cases (374 items) across recorded, not reproducible and not run. ABLATION_V262.md is written only after
   it passes.
+
+- Test (2026-12-25T21:02:52Z to 2026-12-25T21:16:19Z): `sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet` run again by the part runner (abl262_b3split.py check, tree abl262s0): DIFFER (run exit 0, compare exit 1): split dropped, the single lane kept.
