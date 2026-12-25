@@ -3814,3 +3814,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-25T07:44Z: check 07:44Z
 - PC: ablation b1 sympy 4 records, no exit 1; C: 46 GB, 32 sessions.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-25T08:14Z: check 08:14Z
+- PC: ablation b1 sympy 8 records, no exit 1; C: 46 GB, 32 sessions.
+- Cloud: still unreachable (ssh connect timeout).
