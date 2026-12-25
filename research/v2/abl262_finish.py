@@ -105,10 +105,43 @@ def lanes():
         done = os.path.exists(os.path.join(PARTS, f"done-{r}"))
         out.append((f"B1b part {r}", done, "done mark" if done else
                     ("failed mark" if os.path.exists(os.path.join(PARTS, f"failed-{r}")) else "running")))
+    import abl262_b3rebuilt as B3R
+    m3, c3 = os.path.exists(B3R.MERGED), os.path.exists(B3R.CLOSED)
+    out.append(("B3 rebuilt-5", m3 or c3, "merged" if m3 else ("closed by the time bound" if c3 else "running")))
     le = last_line(r"abl262_rebuilt: (end|committed|merge of the rebuilt)")
     out.append(("B1b rebuilt-22", "abl262_rebuilt: end" in le and "committed" in last_line(r"abl262_rebuilt: (committed|merge)"),
                 le[:90] or "running"))
     return out
+
+
+B3_NOT_RUN = "not run: base commit in no B3 worker tree"
+
+
+def b3_states():
+    """{B3 case: reason} for the 5 of plan section 5 without a record in the B3 file: not reproducible / not run."""
+    import abl262 as A
+    import abl262_b3rebuilt as B3R
+    have = set(A.records("b3", None))
+    out = {}
+    for c, (st, why) in B3R.states().items():
+        if c in have:
+            continue
+        out[c] = why if st == "not reproducible" else B3_NOT_RUN
+    return out
+
+
+def b3_check():
+    import abl262 as A
+    import v26_rerun as R
+    rows = R.b3_rows()
+    have = set(A.records("b3", None))
+    st = b3_states()
+    left = sorted(set(rows) - have - set(st))
+    inc = sum(1 for k in have | set(st) if (rows[k][1].get("inclusion") or {}).get("included"))
+    ok = not left and len(have | set(st)) == len(rows) == 374 and inc == 322
+    return ok, [f"B3: {len(have)} recorded + {sum(1 for v in st.values() if v.startswith('not reproducible'))} not "
+                f"reproducible + {sum(1 for v in st.values() if v == B3_NOT_RUN)} not run = {len(have | set(st))} of "
+                f"{len(rows)} items ({inc} of 322 counted cases)" + (f"; {len(left)} in no state, e.g. {left[:2]}" if left else "")]
 
 
 def merge_check():
@@ -166,7 +199,15 @@ def coverage_lines():
             sum(1 for k in not_run() if k in ids))
     row("B1b all", len(rows), b1b, len(nr), len(not_run()))
     b3rows = R.b3_rows()
-    row("B3", len(b3rows), A.records("b3", None))
+    st3 = b3_states()
+    b3 = A.records("b3", None)
+    for repo in sorted({r["repo"] for _, r in b3rows.values()}):
+        ids = {k for k, (_, r) in b3rows.items() if r["repo"] == repo}
+        row(f"B3 {repo}", len(ids), {k: v for k, v in b3.items() if k in ids},
+            sum(1 for k, v in st3.items() if k in ids and v.startswith("not reproducible")),
+            sum(1 for k, v in st3.items() if k in ids and v == B3_NOT_RUN))
+    row("B3 all", len(b3rows), b3, sum(1 for v in st3.values() if v.startswith("not reproducible")),
+        sum(1 for v in st3.values() if v == B3_NOT_RUN))
     L += ["", "Timed out (2 h item limit; not in any table):", ""]
     L += [f"- {n}: `{r['id']}` (started {r.get('item_started')}, stopped {r.get('stopped')}; caches: "
           f"{', '.join((r.get('progress_caches') or [])[-4:]) or 'none'})" for n, r in timed] or ["- none"]
@@ -176,6 +217,8 @@ def coverage_lines():
         by.setdefault(why, []).append(i)
     for why, ii in by.items():
         L.append(f"- {why}: {len(ii)}: " + ", ".join(f"`{i}`" for i in ii))
+    L += ["", "B3 pytest cases of ABLATION_V262_PLAN.md section 5 without a record (in no table):", ""]
+    L += [f"- `{k}`: {v}" for k, v in sorted(st3.items())] or ["- none"]
     L += ["", "B1b not run (ABLATION_V262_PLAN.md section 4; in no table):", "",
           f"- {NOT_RUN_REASON}: {len(NOT_RUN)}: " + ", ".join(f"`{i}`" for i in NOT_RUN), ""]
     return L
@@ -187,10 +230,17 @@ def check():
         print(f"{'finished' if ok else 'not yet  '} {n}: {ev}")
     mok, msg = merge_check()
     print(f"B1b merge check {'passed' if mok else 'not passed'}: " + "; ".join(msg))
-    return all(ok for _, ok, _ in ls) and mok, ls, msg
+    bok, bmsg = b3_check()
+    print(f"B3 check {'passed' if bok else 'not passed'}: " + "; ".join(bmsg))
+    return all(ok for _, ok, _ in ls) and mok and bok, ls, msg + bmsg
 
 
 def finish():
+    ls0 = lanes()
+    if all(ok for n, ok, _ in ls0 if n != "B3 rebuilt-5") and not dict((n, ok) for n, ok, _ in ls0)["B3 rebuilt-5"]:
+        import abl262_b3rebuilt as B3R
+        if B3R.close():   # plan section 5's time bound: every other lane has ended
+            log("B3 rebuilt-5 closed by the time bound: its cases not merged are listed as not run")
     ok, ls, msg = check()
     if not ok:
         return False
