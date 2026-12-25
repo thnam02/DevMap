@@ -55,7 +55,7 @@ def lines_of(p):
 
 
 def ok_ids(p):
-    return {i for i, _, r in lines_of(p) if "error" not in r}
+    return {i for i, _, r in lines_of(p) if "error" not in r or r.get("timed_out")}   # timed out: done, no second try (ABLATION_V262_PLAN.md)
 
 
 def _setup_part(out, side, done):
