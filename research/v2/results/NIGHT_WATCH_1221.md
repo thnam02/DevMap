@@ -3979,3 +3979,13 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Found: all 7 B1b pytest instances end at once (single lane, 14:31Z and again 14:39Z on its restart) with
   RuntimeError "pytest: the original install's version for <commit> is not unique in uv's cache: []": no record. The
   merge check cannot pass while they are neither recorded nor listed: for the user. Nothing changed.
+
+## 2026-12-25T16:54Z: 16:55Z deadline Sat 26 Dec 13:00Z (user): priorities, projection per lane
+- Priority (user): (1) ablation lanes + ABLATION_V262.md, (2) STATS_FINAL.md (done, d74cd8cea, pushed), (3)
+  AUDIT_1225.md (done, 767104bcc, pushed), (4) the rest; at 13:00Z push what exists and report per item.
+- Projected ends (rate over each lane's last 8 records): B1 sympy 39/50 15.5 min/item ~19:45Z; B1 sqlalchemy 30/52
+  15.0 min/item ~22:24Z; B3 171/374 1.3 min/item ~21:13Z; B1b part sympy 12/25 ~19:42Z; B1b rebuilt seaborn 6/6
+  done, xarray 2/16 (minutes); B1b main lane done with its items, waiting for the parts. Report after the last lane,
+  ~22:30Z, well before the deadline.
+- B3 split: allowed by the user; not started (B3 ends before sqlalchemy anyway; least change). Revisited at each
+  check if the projection moves past ~06:00Z.
