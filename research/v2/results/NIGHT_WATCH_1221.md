@@ -4283,3 +4283,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   commit in no worker tree; 7 pytest: original install not in uv's cache). The replay does not use the 22 exact
   rebuilds or the rebuilt pytest-8428 (B3), so its coverage will be lower than the ablation's; recorded, not acted on.
 - MemAvailable 22.2 GiB, load 1.4, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T14:14Z: check 14:14Z
+- Order-in-file replay: B1b at item 276/295 (155 rows, all in the ablation's covered set; 121 without a row, reasons
+  unchanged), sympy now, 19 left -> ~14:45Z; then B3 (374 items) and orderinfile_cmp.py. 1,159 of 1,159 checks equal.
+- Open question to the user: whether the replay also runs the 22 B1b exact rebuilds and pytest-8428 (B3). Not done.
+- MemAvailable 21.2 GiB, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
