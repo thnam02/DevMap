@@ -54,12 +54,17 @@ partlane() {   # partlane K
   log "part lane $k failed again: left (records kept)"; touch $Q/failed-$k
 }
 
-log "start (test on $TEST)"
+rm -f $Q/split_dropped
+log "start (test on $TEST${COMPARE_ONLY:+, compare only})"
 while [ -e $W/overnight/side.pause ] || awk -v m=$(memavail) 'BEGIN {exit !(m < 11.5)}'; do log "test lane waits (MemAvailable $(memavail) GiB)"; sleep 120; done
 t0=$(date -u +%FT%TZ)
+if [ -n "$COMPARE_ONLY" ]; then   # (user, 2026-12-26) the 21:02Z test run compared again with e2e_pct a clock field
+  rc=0; log "compare only: the test run's record of 21:02Z-21:16Z, clock fields at, selection_s, e2e_pct"
+else
 rm -f $P/b3check.jsonl
 inlane abl262lane-s0 check "$TEST"; rc=$?
 rm -rf $T/abl262s0 $T/.abl262s0-v26caches
+fi
 out=$(cd $V && env PROVISO_WORK=$W nice -n 19 $PY abl262_b3split.py compare "$TEST" 2>&1); cmp=$?
 echo "$out" >> $L
 t1=$(date -u +%FT%TZ)
@@ -68,10 +73,10 @@ if [ $rc -ne 0 ] || [ $cmp -ne 0 ]; then
 else
   res="EQUAL (record identical to the single lane's, clock fields ignored)"
 fi
-( flock 9; cd $V
+[ -n "$COMPARE_ONLY" ] || ( flock 9; cd $V
   printf '\n- Test (%s to %s): `%s` run again by the part runner (abl262_b3split.py check, tree abl262s0): %s.\n' \
     "$t0" "$t1" "$TEST" "$res" >> $PLAN ) 9>$GITLOCK
-commit $PLAN "section 6, the B3 split test's result and time"
+[ -n "$COMPARE_ONLY" ] || commit $PLAN "section 6, the B3 split test's result and time"
 [ $cmp -eq 0 ] && [ $rc -eq 0 ] || { log "SPLIT DROPPED: $res"; touch $Q/split_dropped; exit 0; }
 log "TEST EQUAL"
 # hold the single lane at its gate, write the queue, stop it there
