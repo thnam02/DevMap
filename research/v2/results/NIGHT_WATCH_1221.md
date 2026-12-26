@@ -4289,3 +4289,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   unchanged), sympy now, 19 left -> ~14:45Z; then B3 (374 items) and orderinfile_cmp.py. 1,159 of 1,159 checks equal.
 - Open question to the user: whether the replay also runs the 22 B1b exact rebuilds and pytest-8428 (B3). Not done.
 - MemAvailable 21.2 GiB, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T14:41Z: 14:37Z order-in-file replay of the 23 rebuilt cases (user's go): all 23 not run
+- The user's rule: reuse the admitted trees; a tree that is gone -> not run, no second rebuild. Checked before any run:
+  all gone (the ablation's own lane scripts, abl262_rebuilt.sh and abl262_b3rebuilt.sh, deleted each tree after its
+  run; no tree left is at one of the 23 commits). ABLATION_V262_PLAN.md section 7 baedaa0ac, dated, before any run.
+- orderinfile_cmp.py 8b018a465: coverage per set (recorded, not reproducible, not run, in no group), equal rows per
+  set, every differing row by name. Tested on copies: B1 608 of 608 and held-out 300 of 300 equal, B1b 161 of 161 so
+  far, 0 differ. B1b ends at 174 + 92 + 29 = 295; B3 at 369 + 4 + 1 = 374.
+- B3 has 366 stored order-in-file rows for 374 items: 8 flask cases (not counted) have no stored row to compare with.
