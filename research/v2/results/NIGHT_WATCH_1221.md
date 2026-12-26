@@ -4225,3 +4225,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   instances left. At ~7 min per case: ~4.5 lane-hours -> with 2 lanes ~08:30Z, with more lanes earlier (each
   instance stays with one lane). No timed-out item, no failure. C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T06:44Z: check 06:44Z
+- B3 split: part lanes 1-5 started 06:05, 06:15, 06:24, 06:34, 06:44Z (MemAvailable at start 21.2, 19.7, 17.0, 16.6,
+  13.9 GiB); lane 6 due 06:54Z if MemAvailable >= 11.5 GiB (14.1 now). Records: main 334, parts 9. 26 cases over 13
+  instances left (13 cases in the last 30 min) -> ~07:45Z to ~08:00Z, then the merge, the rebuilt case's merge and
+  the finisher. No timed-out item, no failure. Load 5.1, C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
