@@ -4195,3 +4195,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - B3 single lane 308/374 (66 left); per-case estimate 9.8 h -> ~14:30Z, after the 13:00Z deadline. No timed-out
   item, no failure. Split still dropped; the e2e_pct question still open. MemAvailable 20.5 GiB, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T05:14Z: check 05:14Z
+- B3 single lane 315/374 (59 left; 7 in the last 30 min); per-case estimate 8.3 h -> ~13:30Z, just after the 13:00Z
+  deadline. No timed-out item, no failure. Split still dropped; the e2e_pct question still open. MemAvailable 20.9
+  GiB, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
