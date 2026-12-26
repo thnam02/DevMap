@@ -1,11 +1,11 @@
 # RQ2 ablation on v2.6.2 (proviso-v2.6.2, the final tool)
 
-Final write 2026-12-26 07:32Z, after every lane's finished mark and the B1b merge check (196 recorded + 92 not reproducible + 7 not run = 295 of 295; B3: 370 recorded + 4 not reproducible + 0 not run = 374 of 374 items (322 of 322 counted cases); B3 split: 6 part lanes, 32 part records, all in the merged file). Lanes covered: B1 pvlib, B1 pygments, B1 loguru, B1 datasette, B1 sqlglot, B1 pylint, B1 seaborn, B1 sympy, B1 sphinx, B1 xarray, B1 dask, B1 sqlalchemy, B3, B3 part lane 1, B3 part lane 2, B3 part lane 3, B3 part lane 4, B3 part lane 5, B3 part lane 6, B1b main, B1b part sympy__sympy, B3 rebuilt-5, B1b rebuilt-22.
+Final write 2026-12-26 07:35Z, after every lane's finished mark and the B1b merge check (196 recorded + 92 not reproducible + 7 not run = 295 of 295; B3: 370 recorded + 4 not reproducible + 0 not run = 374 of 374 items (322 of 322 counted cases); B3 split: 6 part lanes, 32 part records, all in the merged file). Lanes covered: B1 pvlib, B1 pygments, B1 loguru, B1 datasette, B1 sqlglot, B1 pylint, B1 seaborn, B1 sympy, B1 sphinx, B1 xarray, B1 dask, B1 sqlalchemy, B3, B3 part lane 1, B3 part lane 2, B3 part lane 3, B3 part lane 4, B3 part lane 5, B3 part lane 6, B1b main, B1b part sympy__sympy, B3 rebuilt-5, B1b rebuilt-22.
 selection_s and e2e_pct in the ablation records were taken with parallel lanes; not a timing. No table here uses them as a time (ABLATION_V262_PLAN.md section 6).
 
 Rule: misses are reported under the visible rule first (`Missed, visible rule`: failing tests missed whose failure the selection would not show), the original count beside (`Missed`).
 
-Written 2026-12-26 07:32Z by `research/v2/abl262.py`. Selection only, from the stored recordings (the maps, base outcomes and confirmed failures Track E used; no test run, no recording), on each row's universe, one part off at a time, every other part as released (v2.6.2's default fixes F1, F3, F5, F6 on). `all on` is v2.6.2 itself; its check is against Track E's v2.6.0 default row (v2.6.2's selection code equals v2.6.0's), and `every v2.6 fix off` is checked against the stored v2.5.1 entry. Per scenario: median % of tests and % of test time selected; Full suite: scenario-items that select every test (per scenario); Missed: scenario-items with a missed failing test / failing tests missed (all scenarios together). B1: in each cell `new (old)`, old = the stored v2.5.1 ablation (results/b1/ABLATION_V251.md, abl251.py); B1b and B3 have no stored ablation. Rows marked `(v2.6.2 table only)` are variants the stored ablation did not have.
+Written 2026-12-26 07:35Z by `research/v2/abl262.py`. Selection only, from the stored recordings (the maps, base outcomes and confirmed failures Track E used; no test run, no recording), on each row's universe, one part off at a time, every other part as released (v2.6.2's default fixes F1, F3, F5, F6 on). `all on` is v2.6.2 itself; its check is against Track E's v2.6.0 default row (v2.6.2's selection code equals v2.6.0's), and `every v2.6 fix off` is checked against the stored v2.5.1 entry. Per scenario: median % of tests and % of test time selected; Full suite: scenario-items that select every test (per scenario); Missed: scenario-items with a missed failing test / failing tests missed (all scenarios together). B1: in each cell `new (old)`, old = the stored v2.5.1 ablation (results/b1/ABLATION_V251.md, abl251.py); B1b and B3 have no stored ablation. Rows marked `(v2.6.2 table only)` are variants the stored ablation did not have.
 
 ## B1 pvlib
 
@@ -793,6 +793,13 @@ B1b not run (ABLATION_V262_PLAN.md section 4; in no table):
 
 - not run: the original pytest install for the instance's commit is no longer in uv's cache: 7: `pytest-dev__pytest-11125`, `pytest-dev__pytest-11143`, `pytest-dev__pytest-11148`, `pytest-dev__pytest-11160`, `pytest-dev__pytest-11178`, `pytest-dev__pytest-11217`, `pytest-dev__pytest-8428`
 
+
+How the lanes ran (ABLATION_V262_PLAN.md sections 1-6):
+
+- B1: one lane per project (12).
+- B1b: one lane, split by repository (section 1): part lane(s) for sympy__sympy (25 records), after a test on pallets__flask whose records were identical to the single lane's; merged in the serial order, no instance in two sources. The 22 exact rebuilds (section 3) ran in their own lane and were merged after admission.
+- B3: one lane until 2026-12-26 06:05Z; then its remaining sympy cases split by whole instance (section 6, user's go 2026-12-26), after a test on one finished case identical to the stored record with the clock fields at, selection_s and e2e_pct ignored: the single lane (restarted once, at a case boundary) and 6 part lanes (lane 1: 8, lane 2: 5, lane 3: 6, lane 4: 8, lane 5: 3, lane 6: 2 records), merged in the serial order, no case in two sources, every part record in the merged file. The 5 rebuilt pytest cases (section 5) ran in their own lane.
+- Every lane: nice 19, idle I/O, one CPU, the 2 h item limit.
 ## What changed against the stored v2.5.1 ablation (B1, every cell that differs)
 
 - B1 pygments, all on: S % tests 0.3 -> 0.4
