@@ -4218,3 +4218,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   abl262_lanes.sh (try 2, its one restart) in split mode: claims from the front (22914, then 23117). Part lane 1
   started 06:05:35Z (MemAvailable 21.2 GiB), claims from the back (24909). Further lanes 10 min apart while
   MemAvailable >= 11.5 GiB; none once it is seen under 6 GiB.
+
+## 2026-12-26T06:14Z: check 06:14Z
+- B3 split: single lane (main) claimed 22914, 23117, 23191; part lane 1 on 24909; part lane 2 due 06:15Z
+  (MemAvailable 18.0 GiB, over 11.5). B3 records 330 (+5 pytest cases in their section 5 states); 39 cases over 18
+  instances left. At ~7 min per case: ~4.5 lane-hours -> with 2 lanes ~08:30Z, with more lanes earlier (each
+  instance stays with one lane). No timed-out item, no failure. C: 49 GB.
+- Cloud: still unreachable (ssh connect timeout).
