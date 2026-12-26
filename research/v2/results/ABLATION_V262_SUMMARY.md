@@ -2,7 +2,7 @@
 
 **Scoring rule: the visible rule is the main scoring (`missed_visible`); the original rule (`missed`) is beside it in brackets.** The old v2.5.1 records have no visible-rule field: their figures are under the original rule only.
 
-Written 2026-12-26T07:32:43Z by `research/v2/abl262_summary_1225.py write` from the ablation records as written (abl262.py; old: abl251.py). Selection only, from the stored recordings; each part switched off in turn, every other part as released. Per cell: commit-scenarios (B1, S and F together) or cases (B1b, B3) with a missed failing test, `visible (original) of n`; mean share of test time over the same entries. Full per-project tables: ABLATION_V262.md.
+Written 2026-12-26T07:35:30Z by `research/v2/abl262_summary_1225.py write` from the ablation records as written (abl262.py; old: abl251.py). Selection only, from the stored recordings; each part switched off in turn, every other part as released. Per cell: commit-scenarios (B1, S and F together) or cases (B1b, B3) with a missed failing test, `visible (original) of n`; mean share of test time over the same entries. Full per-project tables: ABLATION_V262.md.
 
 Items: B1 608 over 12 projects (pvlib 50, pygments 52, loguru 50, datasette 52, sqlglot 52, pylint 50, seaborn 50, sympy 50, sphinx 50, xarray 50, dask 50, sqlalchemy 52); B1b 196; B3 370. Old (v2.5.1): B1 507 over 11 projects (pvlib, pygments, loguru, datasette, sqlglot, pylint, seaborn, sphinx, xarray, dask, sqlalchemy); no B1b or B3 ablation was stored.
 
