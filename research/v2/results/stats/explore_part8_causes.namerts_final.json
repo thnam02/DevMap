@@ -1181,13 +1181,17 @@
    "tool": "proviso",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "test fails while recorded (established)",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "test fails while recorded (established)": 1
    },
-   "sources": [],
+   "sources": [
+    "ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair",
+    "RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md)",
+    "CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures"
+   ],
    "tests": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
@@ -1247,13 +1251,17 @@
    "tool": "proviso",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "test fails while recorded (established)",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "test fails while recorded (established)": 1
    },
-   "sources": [],
+   "sources": [
+    "ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair",
+    "RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md)",
+    "CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures"
+   ],
    "tests": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
@@ -1334,13 +1342,17 @@
    "tool": "proviso",
    "missed_visible": 1,
    "missed_original": 1,
-   "cause": "not diagnosed",
+   "cause": "test fails while recorded (established)",
    "name": null,
    "mixed": false,
    "counts": {
-    "not diagnosed": 1
+    "test fails while recorded (established)": 1
    },
-   "sources": [],
+   "sources": [
+    "ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair",
+    "RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md)",
+    "CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures"
+   ],
    "tests": [
     "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
    ],
@@ -7913,5 +7925,21 @@
   "B1b v2.6.0 row found": 184,
   "B3 v2.6.0 row found": 322,
   "held-out v2.6.0 row found": 600
+ },
+ "update_20261226": {
+  "written": "2026-12-26T07:40:10Z",
+  "by": "causes_update_1226.py write",
+  "moved": [
+   "B1 sphinx fdf5411c1c32 S",
+   "B1 sphinx dcfaa98e8072 S",
+   "B1 sphinx 1156555fcc63 S"
+  ],
+  "from": "not diagnosed",
+  "to": "test fails while recorded (established)",
+  "sources": [
+   "ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair",
+   "RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md)",
+   "CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures"
+  ]
  }
 }
