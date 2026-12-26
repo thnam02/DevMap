@@ -4264,3 +4264,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 2 of the 2,298 (b1ct-sqlalchemy r62/r63 nrek job records) are byte-identical to files already committed 12-25 03:03Z; 2,296 are in no form in the repo.
 - Newer row for the same pair and tool (per-kind definition in the md): 164 yes (133 nriso set-aside records, 16 old cloud_equiv runs, 7 design_audit smoke1, 6 trace10 identity-sqlalchemy, 2 b1ct datasette no-venv), 1,950 no, 184 n/a (183 trace10 identity caches + STOPPED_SPLIT marker).
 - cloud_unpulled_1226.py e6fcef148, results/CLOUD_FILES_UNPULLED_1226.md 0c39f303d; pushed.
+
+## 2026-12-26T07:44Z: check 07:44Z
+- Order-in-file replay (one lane): B1 sphinx 13/50 since 07:36:58Z, ~50 s per item, checks equal -> sphinx ~08:15Z;
+  then xarray, dask, sqlalchemy, 6 held-out, b1b, b3, orderinfile_cmp.py. Per-project ends given as each starts.
+- Items 2 and 3 done: CAUSES_ALL_TOOLS.md 9170a7f66 (json b53dfc7d8, wrapper 58fc5bf79, kept copies 5d8b4a555,
+  61f49f688); CLOUD_FILES_UNPULLED_1226.md 0c39f303d (script e6fcef148), 2,298 files on the PC, 2 already in the
+  repo byte-identical.
+- MemAvailable 22.1 GiB, C: 49 GB. Cloud: still unreachable (ssh connect timeout).
