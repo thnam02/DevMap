@@ -120,7 +120,7 @@ instance.
   `e2e_pct` (100 x (selection_s + test_s) / universe_s, b3.py summary: it carries selection_s). These are ignored when
   a test record is compared with a stored one; every other field must be identical. `selection_cold_s` and
   `e2e_cold_pct` would count the same way; they do not occur in the ablation records.
-- The test under this rule (2026-12-26 06:05Z, the test run of 21:02Z-21:16Z, not run again): e2e_pct recomputed from
+- The test under this rule (2026-12-26 05:49Z, the test run of 21:02Z-21:16Z, not run again): e2e_pct recomputed from
   that run's selection_s and the stored durations (test_s, identical in both records; universe_s 1467.57 from the
   stored row) gives the record's value in 20 of 20 variants, and the same for the stored record; with the three clock
   fields ignored there are 0 differences. Result: EQUAL. The split goes ahead.
