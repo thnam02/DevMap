@@ -115,3 +115,14 @@ instance.
   it passes.
 
 - Test (2026-12-25T21:02:52Z to 2026-12-25T21:16:19Z): `sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet` run again by the part runner (abl262_b3split.py check, tree abl262s0): DIFFER (run exit 0, compare exit 1): split dropped, the single lane kept.
+
+- Clock fields (user, 2026-12-26): `at` (when the record was written), `selection_s` (the selection's wall time) and
+  `e2e_pct` (100 x (selection_s + test_s) / universe_s, b3.py summary: it carries selection_s). These are ignored when
+  a test record is compared with a stored one; every other field must be identical. `selection_cold_s` and
+  `e2e_cold_pct` would count the same way; they do not occur in the ablation records.
+- The test under this rule (2026-12-26 06:05Z, the test run of 21:02Z-21:16Z, not run again): e2e_pct recomputed from
+  that run's selection_s and the stored durations (test_s, identical in both records; universe_s 1467.57 from the
+  stored row) gives the record's value in 20 of 20 variants, and the same for the stored record; with the three clock
+  fields ignored there are 0 differences. Result: EQUAL. The split goes ahead.
+- The report does not present selection_s or e2e_pct from ablation records as timings; where printed they are
+  labelled "taken with parallel lanes; not a timing".
