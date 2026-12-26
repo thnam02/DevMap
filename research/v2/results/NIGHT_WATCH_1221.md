@@ -4372,3 +4372,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   sweagent_gpt4o took 23 min; not a fault: its stored run took 36 min.
 - Projection now from the stored run time of each case left, scaled by this run's speed: 90 left, ratio 0.87 on 33, 176 min -> 26 Dec 22:10Z; longest 7 min sympy__sympy-24370::test/20240728_sweagent_gp, 7 min sympy__sympy-21847::verified/20250807_mini-v1, 7 min sympy__sympy-21627::lite/20250104_patched_cod.
 - C: 18.1 GiB free (user: VALORANT stays). MemAvailable 21.3 GiB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T19:44Z: check 19:44Z
+- Order-in-file replay: B3 286 rows, no pause; 278 have a stored row. From stored times: 83 left, ratio 0.91 on 40, 160 min -> 26 Dec 22:24Z; longest 8 min sympy__sympy-24370::test/20240728_sweagent_gp, 8 min sympy__sympy-21847::verified/20250807_mini-v1, 7 min sympy__sympy-21932::test/20240620_sweagent_cl.
+- C: 18G free. Cloud: still unreachable (ssh connect timeout).
