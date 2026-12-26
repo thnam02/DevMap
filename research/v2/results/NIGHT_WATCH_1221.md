@@ -4303,3 +4303,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Order-in-file replay: B1b at item 285/295 (164 rows, 10 sympy left, ~3 min each lately) -> ~15:15Z, then B3 (374
   items), then orderinfile_cmp.py. 1,168 of 1,168 checks equal, no new error. End watcher running.
 - MemAvailable 21.7 GiB, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T15:14Z: check 15:14Z
+- Order-in-file replay: B1b ended 14:59Z (174 rows as expected, exit without a new error, committed 67f62daf2). B3
+  started 14:59:37Z: 48/374 rows, no error. Rough end ~21:00Z: ~200 non-sympy cases at ~0.5 min (~1.7 h) and 123
+  sympy cases at ~2 min as in B1b's sympy (~4 h). Then orderinfile_cmp.py. 1,226 of 1,226 checks equal.
+- MemAvailable 22.0 GiB, C: 47 GB. Cloud: still unreachable (ssh connect timeout).
