@@ -1,0 +1,650 @@
+{
+ "written": "2026-12-26T07:32:43Z",
+ "old_projects": [
+  "pvlib",
+  "pygments",
+  "loguru",
+  "datasette",
+  "sqlglot",
+  "pylint",
+  "seaborn",
+  "sphinx",
+  "xarray",
+  "dask",
+  "sqlalchemy"
+ ],
+ "items": {
+  "b1": {
+   "pvlib": 50,
+   "pygments": 52,
+   "loguru": 50,
+   "datasette": 52,
+   "sqlglot": 52,
+   "pylint": 50,
+   "seaborn": 50,
+   "sympy": 50,
+   "sphinx": 50,
+   "xarray": 50,
+   "dask": 50,
+   "sqlalchemy": 52
+  },
+  "b1_old": {
+   "pvlib": 50,
+   "pygments": 52,
+   "loguru": 50,
+   "datasette": 52,
+   "sqlglot": 52,
+   "pylint": 50,
+   "seaborn": 50,
+   "sympy": 0,
+   "sphinx": 50,
+   "xarray": 50,
+   "dask": 50,
+   "sqlalchemy": 1
+  },
+  "b1b": 196,
+  "b3": 370
+ },
+ "table": {
+  "proviso": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.25
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.2
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 37.62
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "snapshot": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 6,
+    "missed": 6,
+    "share_mean": 44.14
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 6,
+    "missed": 6,
+    "share_mean": 46.36
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 6,
+    "share_mean": 46.4
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 48.95
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 39,
+    "missed": 56,
+    "share_mean": 44.01
+   }
+  },
+  "files": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 7,
+    "missed": 7,
+    "share_mean": 39.91
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 42.65
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 42.06
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 1,
+    "missed": 1,
+    "share_mean": 49.22
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 45,
+    "missed": 49,
+    "share_mean": 45.85
+   }
+  },
+  "nameindex": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 39.46
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 41.67
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 41.1
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 53.16
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.4
+   }
+  },
+  "fallbacks": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 5,
+    "missed": 5,
+    "share_mean": 37.16
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 5,
+    "missed": 5,
+    "share_mean": 38.91
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 5,
+    "share_mean": 38.34
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 50.28
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 26,
+    "missed": 37,
+    "share_mean": 44.43
+   }
+  },
+  "nofixattr": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 35.18
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 37.39
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 36.66
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 48.57
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 27,
+    "missed": 32,
+    "share_mean": 45.05
+   }
+  },
+  "traditional": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 74.66
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 74.75
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 0,
+    "share_mean": 74.78
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 66.59
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 21,
+    "missed": 24,
+    "share_mean": 68.99
+   }
+  },
+  "testimports": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.25
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.19
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 37.62
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.34
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "clsnames": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.24
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.19
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 37.61
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.34
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.35
+   }
+  },
+  "helpernames": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.26
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.22
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 37.9
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "volatile": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 46.15
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 45.91
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 44.77
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 59.48
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 21,
+    "missed": 25,
+    "share_mean": 51.4
+   }
+  },
+  "dyndoc": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.16
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.19
+   },
+   "b1_old": {
+    "n": 1014,
+    "missed_visible": null,
+    "missed": 3,
+    "share_mean": 37.61
+   },
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.29
+   }
+  },
+  "fb-config": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 4,
+    "missed": 4,
+    "share_mean": 35.49
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 4,
+    "missed": 4,
+    "share_mean": 37.29
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "fb-data": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 4,
+    "missed": 4,
+    "share_mean": 35.48
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 4,
+    "missed": 4,
+    "share_mean": 37.28
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "fb-syntax": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.25
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.2
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 26,
+    "missed": 37,
+    "share_mean": 43.68
+   }
+  },
+  "fb-newfiles": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.67
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 40.73
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 50.28
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 46.11
+   }
+  },
+  "F1": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.25
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.2
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.39
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 28,
+    "share_mean": 45.38
+   }
+  },
+  "F3": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 35.73
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 37.58
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.09
+   }
+  },
+  "F5": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 36.25
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 38.2
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.35
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 29,
+    "share_mean": 45.36
+   }
+  },
+  "v26fixes": {
+   "b1_all12": {
+    "n": 1216,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 35.73
+   },
+   "b1_old_projects": {
+    "n": 1014,
+    "missed_visible": 3,
+    "missed": 3,
+    "share_mean": 37.58
+   },
+   "b1_old": null,
+   "b1b": {
+    "n": 196,
+    "missed_visible": 0,
+    "missed": 0,
+    "share_mean": 49.39
+   },
+   "b3": {
+    "n": 370,
+    "missed_visible": 25,
+    "missed": 28,
+    "share_mean": 45.11
+   }
+  }
+ }
+}
