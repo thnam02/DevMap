@@ -4324,3 +4324,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   compared, 0 differ. Left: 7 pylint, 8 pytest, 84 sphinx (~17:25Z at this rate), 123 sympy (~2 min each as in B1b)
   -> ~21:30Z.
 - MemAvailable 21.9 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T16:44Z: check 16:44Z
+- Order-in-file replay: B3 at item 238/374 (pylint done, sphinx 74/84), 233 rows then 236 a moment later; 228 compared
+  with the stored rows, 0 differ. New errors: the 5 pytest cases whose base commit is in no B3 worker tree (11143,
+  11160, 11178, 11217 = the 4 not reproducible; 8428 = the 1 not run), as expected. Left: 10 sphinx, 123 sympy
+  (~2 min each as in B1b) -> ~21:00Z.
+- MemAvailable 22.0 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
