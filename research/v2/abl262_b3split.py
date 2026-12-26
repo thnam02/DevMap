@@ -38,6 +38,7 @@ MERGED = os.path.join(Q, "merged")
 MAIN = os.path.join(HERE, "results", "b3", "ablation-v2.6.2.jsonl")
 CHECK = os.path.join(PARTS, "b3check.jsonl")
 REPO = "sympy__sympy"
+CLOCK3 = {"e2e_pct", "selection_cold_s", "e2e_cold_pct"}   # clock fields beside at and selection_s (plan section 6, 2026-12-26)
 
 
 def part_file(k):
@@ -187,8 +188,16 @@ def compare(case):
     chk = {i: r for i, _, r in lines_of(CHECK) if i == case}
     if not ser or not chk:
         print(f"DIFFER: {case} only in {'single lane' if ser else 'check' if chk else 'neither'}"); return 1
-    bad = C.diff(C.strip(ser[case]), C.strip(chk[case]))
-    print(f"{case}: clock fields ignored: {sorted(C.CLOCK)}")
+    clock = set(C.CLOCK) | CLOCK3
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if k not in clock}
+        if isinstance(x, list):
+            return [strip(v) for v in x]
+        return x
+    bad = C.diff(strip(ser[case]), strip(chk[case]))
+    print(f"{case}: clock fields ignored: {sorted(clock)}")
     if bad:
         print("DIFFER"); print("\n".join(bad[:200])); return 1
     print("EQUAL"); return 0
