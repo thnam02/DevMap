@@ -6,7 +6,7 @@ Compared, per scenario: ValueRTS's entry (tools.proviso), the raw selection of t
 side file each row names: "v2.6.0+order" against "v2.6.2+order"), the every-switch-off entry (rerun_off_entry), the
 reason fields (rerun_why), the visible rule (visible_rule_rerun); per row: status, not_valid, the check against the
 stored v2.5.1 entry (rerun.check), B3's summary (b3.proviso). Left out as run facts, not results: selection times
-(selection_s, selection_cold_s, secs), dates, the tool/version/format fields, file paths and hashes of side files,
+(selection_s, selection_cold_s, secs, and e2e_pct, e2e_cold_pct, which carry them), dates, the tool/version/format fields, file paths and hashes of side files,
 timing notes.
 
   orderinfile_cmp.py      -> results/ORDERINFILE_V262.md and results/stats/orderinfile_v262.json"""
@@ -23,7 +23,8 @@ RES = os.environ.get("RESCORE_RESULTS") or os.path.join(HERE, "results")
 WORK = os.environ.get("PROVISO_WORK") or os.path.expanduser("~/proviso-work/v2")
 OLD, NEW = "rerun-v2.6.0-orderinfile", "orderinfile-v2.6.2"
 OLD_C, NEW_C = "v2.6.0+order", "v2.6.2+order"
-DROP = {"selection_s", "selection_cold_s", "secs", "at", "file", "sha256", "configurations"}
+# e2e_pct, e2e_cold_pct: clock fields, they carry the selection time (user, 2026-12-26; ABLATION_V262_PLAN.md section 6)
+DROP = {"selection_s", "selection_cold_s", "e2e_pct", "e2e_cold_pct", "secs", "at", "file", "sha256", "configurations"}
 
 
 def rows(p):
@@ -182,7 +183,8 @@ def main():
           "`research/v2/v262_rerun.py` (Track E's v26_rerun.py with proviso-v2.6.2, PROVISO_FIX=default,F2, stored "
           "recordings only). Old rows: Track E's rerun-v2.6.0-orderinfile (proviso-v2.6.0). Compared: ValueRTS's "
           "entry per scenario, the raw order-in-file selection, the every-switch-off entry, the reason fields, the "
-          "visible rule, status, the v2.5.1 check and B3's summary; selection times and run metadata are left out.", "",
+          "visible rule, status, the v2.5.1 check and B3's summary; the clock fields (selection_s, "
+          "selection_cold_s, e2e_pct, e2e_cold_pct) and run metadata are left out.", "",
           "| Benchmark | Old rows | Compared | Identical | Differ | Not yet replayed |", "|---|---|---|---|---|---|"]
     for b, (n, c, i, oo) in tot.items():
         L.append(f"| {b} | {n} | {c} | {i} | {c - i} | {oo} |")
