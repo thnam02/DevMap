@@ -1,5 +1,13 @@
 # ValueRTS recordings: recording processes and CPU set, per benchmark and project
 
+**Updated 2026-12-27 (user; documentation only, no result row changed).** What changed:
+- New section "Track F": the timing block's recordings, 4 processes for every project.
+- New table "Final counts per project" in the B1c section, from each pair's latest row in `tools.jsonl`.
+- The step-4 table's pylint and sympy lines. They showed 40 pylint and 4 sympy pairs at 31 processes; these were rerun
+  at 11 on 24 December after this file was first written (B1C_PREREG.md, "pylint and sympy: ValueRTS rerun at 11
+  recording processes"). All 52 pairs of each project are now at 11.
+- Everything else is as written on 24 December.
+
 Written 2026-12-24 by hand (read-only fact-finding; nothing run, nothing changed; user's decision of 24 Dec ~05:45Z,
 B1C_PREREG.md "Recording processes and the 40-pair comparison", item 2). Sources: stored rows, launch scripts
 (`~/proviso-logs/bin/*.sh` on the PC, `research/v2/cloud/*.sh` on the cloud), resume.log / b1.log / b1b.log, notes.
@@ -77,7 +85,51 @@ the CPUs.
 | networkx | 4 | 1 (no `lane_workers`; note "1 worker ... 4 recording processes") | 6,7,8,10,11 (5) | 50 |
 | packaging, s3transfer, urllib3 | 4 | 3 | 6,7,8,10,11 (5) | 50 each |
 
+## Track F (timing block, PC, 19-21 December 2026)
+
+One ValueRTS recording per project and block; 4 processes on every successful one (23 of 23, all 18 projects). Source:
+`results/trackf/recordings.jsonl`, rows with `version` "v2.5.1" (recorder the same at v2.6.0), field `result.processes`;
+set by `RECORD_PROCS = 4` (trackf.py:116). The rows have no CPU-set field.
+
+| Projects | Processes | Successful recordings |
+|---|---|---|
+| B1: dask, loguru, pvlib, pylint, seaborn, sphinx, sqlalchemy, sqlglot, sympy, xarray | 4 | 1 each (pvlib: one more failed, rc 1, no count) |
+| B1: pygments | 4 | 2 |
+| B1: datasette | 4 | 4 |
+| Held-out: fsspec, networkx, packaging, s3transfer, urllib3 | 4 | 1 each |
+| Held-out: boto3 | 4 | 2 |
+
+sympy differs between the two: its B1 benchmark maps were recorded with 12 processes (B1 table above), its Track F
+recording with 4.
+
 ## B1c (cloud: 32 logical CPUs; PC: 12)
+
+### Final counts per project (added 2026-12-27)
+
+Each pair's latest row in `results/b1c/<project>/tools.jsonl`, field `mem.record_processes`; all of these rows are from
+the cloud.
+
+| Project | Pairs | At 31 | At 11 |
+|---|---|---|---|
+| dask | 58 | 0 | 58 |
+| datasette | 55 | 8 | 47 |
+| loguru | 57 | 53 | 4 |
+| pvlib | 55 | 55 | 0 |
+| pygments | 57 | 57 | 0 |
+| pylint | 52 | 0 | 52 |
+| seaborn | 51 | 51 | 0 |
+| sphinx | 51 | 37 | 14 |
+| sqlalchemy | 56 | 0 | 56 |
+| sqlglot | 57 | 57 | 0 |
+| sympy | 52 | 0 | 52 |
+| xarray | 56 | 44 | 12 |
+| **All** | **657** | **362** | **295** |
+
+The text below on rows, standing rows and what is not established is as of 24 December ~05:50Z, except the pylint and
+sympy lines of the step-4 table. Which row scoring reads was declared later that day (B1C_PREREG.md, "Which B1c row
+scoring reads").
+
+### Rows and CPU sets
 
 Row fields: `mem.record_processes` (b1.py:883), `cpu_set` / `cpu_set_end` (affinity at the pair's start and end,
 b1c_tools.py:179/193; `cpu_max` "1200000/100000" = a 12-CPU quota, "max" none), `workers` (= PROVISO_WORKERS, written
@@ -95,14 +147,14 @@ Step 4 (`tools.jsonl`), standing ValueRTS rows (ranks in brackets where a rank h
 | loguru | 31: 8-15,24-31 (51); 4-15,20-31 (3) [54 rows, 53 ranks] | 11: 20-23,28-31 (4) | 4 at 31 |
 | pvlib | 31: 8-15,24-31 (53); 4-15,20-31 (3) [56 rows, 55 ranks] | none | 0 |
 | pygments | 31: 8-15,24-31 (55); 4-15,20-31 (4) [59 rows, 57 ranks] | none | 0 |
-| pylint | 31: 8-15,24-31 (38); 4-15,20-31 (2); 3-15,19-31 (1) [41 rows, 40 ranks] | 11: 20-23,28-31 (8); 20-23,28-29 (4) | 12 at 31 |
+| pylint | 31: none standing (updated 2026-12-27) | 11: 20-23,28-31 (42); 20-23,30-31 (4); 20-23,28-29 (4); 20-23,28,30-31 (2) | 53 at 31 (52 pairs; rank 0 has two) |
 | seaborn | 31: 8-15,24-31 (48); 4-15,20-31 (2); 3-15,19-31 (1); 6-15,22-31 (1) [52 rows, 51 ranks] | none | 0 |
 | sphinx | 31: 8-15,24-31 (36); 4-15,20-31 (1) | 11: 20-23,28-31 (14) | 14 at 31 |
 | sqlalchemy | none standing | 11: 30-31 (2 CPUs) (56) | 56 at 31, each on 2 CPUs (n,n+16 for n = 0-7) |
 | sqlglot | 31: 8-15,24-31 (55); 4-15,20-31 (2), quota 12 CPUs | none | 0 |
 | xarray | 31: one CPU each, CPU 0-7 (46 rows, 44 ranks) | 11: CPU 28 (6), CPU 29 (6) | 12 at 31 (one CPU each) |
 | dask | 31 (cloud, 23 Dec 11:29-11:30Z): none standing | 11 (cloud): 0-7,16-19 (37); 8-15,24-27 (21), quota 12 CPUs | 4 at 31 (cloud), 9 at 11 (cloud), 11 at 11 on the PC (0-11) |
-| sympy | 31 (cloud, 23 Dec 11:29-11:30Z): 0-7,16-19 (2); 8-15,24-27 (2) | 11 (cloud): 0-7,16-19 (18); 8-15,24-27 (25) | 9 at 11 on the PC (0-11) |
+| sympy | 31 (cloud, 23 Dec 11:29-11:30Z): none standing (updated 2026-12-27) | 11 (cloud): 0-7,16-19 (27); 8-15,24-27 (25) | 4 at 31 (cloud), 9 at 11 on the PC (0-11) |
 
 Ranks with two standing step-4 rows (same commit; not marked superseded): datasette ranks 0 (31 and a later 11 row)
 and 1 (two 31 rows); loguru, pvlib, pylint, seaborn rank 0; pygments ranks 0, 1; xarray ranks 0, 1 (two 31 rows each,
