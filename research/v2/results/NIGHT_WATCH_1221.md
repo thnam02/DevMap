@@ -4343,3 +4343,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-26T17:22Z: RECORDING_PROCESSES.md updated (user; documentation only)
 - 764ef6d3c: Track F recordings (4 processes, 23 of 23), final B1c counts per project (each pair's latest row: 362 pairs at 31, 295 at
   11), pylint and sympy all at 11; dated note at the top. No result row changed.
+
+## 2026-12-26T17:25Z: request queued: disk inventory (user, 2026-12-27)
+- After the replay and its comparison are pushed, and with nothing running: read-only inventory of disk use in WSL (free
+  space, 30 largest folders with size and group 1-5) -> results/DISK_INVENTORY_1227.md, then stop. Nothing deleted.
