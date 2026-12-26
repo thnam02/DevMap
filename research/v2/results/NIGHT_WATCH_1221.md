@@ -4339,3 +4339,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   test_s/time_share only; sphinx-11445 enginelabs selects 445 instead of 444); the stored rows hold the same check with
   the same values, 9 of 9.
 - MemAvailable 21.1 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T17:22Z: RECORDING_PROCESSES.md updated (user; documentation only)
+- 764ef6d3c: Track F recordings (4 processes, 23 of 23), final B1c counts per project (each pair's latest row: 362 pairs at 31, 295 at
+  11), pylint and sympy all at 11; dated note at the top. No result row changed.
