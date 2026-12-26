@@ -4331,3 +4331,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   11160, 11178, 11217 = the 4 not reproducible; 8428 = the 1 not run), as expected. Left: 10 sphinx, 123 sympy
   (~2 min each as in B1b) -> ~21:00Z.
 - MemAvailable 22.0 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T17:14Z: check 17:14Z
+- Order-in-file replay: B3 at item 261/374 (256 rows; 5 expected pytest errors), sphinx done, sympy started. Sympy's
+  speed measured: ~5 min for an instance's first case, ~10 s for its others. left 113 cases, 48 instances, 261 min -> 21:35Z.
+- 248 rows compared with the stored order-in-file rows, 0 differ. 9 rows have a v2.5.1 check that is not equal (8 on
+  test_s/time_share only; sphinx-11445 enginelabs selects 445 instead of 444); the stored rows hold the same check with
+  the same values, 9 of 9.
+- MemAvailable 21.1 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
