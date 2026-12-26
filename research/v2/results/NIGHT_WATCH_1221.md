@@ -4239,3 +4239,17 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   337, parts 28; 4 cases over 3 instances left, on main and lanes 4-6 -> ~07:40Z, then the single lane's merge, the
   rebuilt pytest case's merge and the finisher's write. No timed-out item, no failure.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T07:38Z: 07:37Z ablation finished; ABLATION_V262.md written; replay started
+- B3 split ended: part lanes 1-6 exit 0 (32 records), merged by the single lane (no case in two sources, every part
+  record in the merged file); lane b3 exit 0 07:31:04Z, committed 8efc2584f; the admitted pytest-8428 merged
+  1c7dfd2a8; B1 sympy records committed 9968218b5.
+- abl262_finish.py: every lane finished, B1b merge check 196+92+7 = 295, B3 check 370+4+0 = 374 items (322/322
+  cases); report written 07:32Z (120971b2b). The report did not say how the lanes ran (split, rebuild lanes):
+  abl262_finish.py 16e01db53 adds that paragraph to the coverage section; rewritten 07:35Z: ABLATION_V262.md
+  53e9b468b, ablation_v262_summary.json 1b40ecb4a, ABLATION_V262_SUMMARY.md f5c0ef0e3. No timed-out item in any lane.
+- Order-in-file replay: v262.resume 07:36Z; abl262_lanes.sh started v262_rerun.py b1 sphinx 07:36:58Z (then xarray,
+  dask, sqlalchemy, the 6 held-out projects, b1b, b3, orderinfile_cmp.py).
+- Items 2 (CAUSES_ALL_TOOLS, 3 ValueRTS B1 sphinx cases to "test fails while recorded (established)") and 3 (the
+  2,298 unpulled cloud files listed) started beside the replay as stored-data helpers (least change: they need no
+  lane and do not wait on the replay).
