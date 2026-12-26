@@ -4400,3 +4400,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-26T22:44Z: check 22:44Z
 - Order-in-file replay: B3 366 rows, no pause; 358 have a stored row. From stored times: 3 left, ratio 0.97 on 120, 8 min -> 26 Dec 22:52Z; longest 7 min sympy__sympy-24909::test/20240728_sweagent_gp, 1 min sympy__sympy-24661::verified/20250726_mini-v1, 0 min sympy__sympy-24723::test/20240728_sweagent_gp.
 - C: 18G free. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T22:54Z: order-in-file replay finished; disk inventory written
+- Replay ended 22:51Z, committed and pushed: ORDERINFILE_V262.md 0484775a5, stats/orderinfile_v262.json eac0390ef, B3 rows
+  8c8396f77. Equal to the stored rows: B1 608 of 608, held-out 300 of 300, B1b 174 of 174, B3 361 of 361; 0 differ.
+  Coverage: B1b 174 + 92 not reproducible + 29 not run = 295; B3 369 + 4 + 1 = 374; no case in no group.
+- 27 B3 rows have a v2.5.1 check not equal; the stored rows hold the same check with the same values, 27 of 27.
+- Disk inventory (user, read-only, nothing deleted): DISK_INVENTORY_1227.md 0b5b87e51, script 2311e90a6. C: 17.0 GiB
+  free; WSL uses 290.4 GiB, 212.5 of them result files not in the repository (among the 30 largest folders).
+- No evaluation job is running or queued. Cloud: still unreachable at 22:44Z.
