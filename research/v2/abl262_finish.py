@@ -280,6 +280,8 @@ def finish():
     with open(head, "w") as fh:
         fh.write(f"Final write {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())}, after every lane's finished mark and "
                  f"the B1b merge check ({'; '.join(msg)}). Lanes covered: " + ", ".join(n for n, _, _ in ls) + ".\n")
+        fh.write("selection_s and e2e_pct in the ablation records were taken with parallel lanes; not a timing. No "
+                 "table here uses them as a time (ABLATION_V262_PLAN.md section 6).\n")
     env = dict(os.environ, ABL262_FINAL="1", ABL262_HEADER=head, PROVISO_WORK=WORK)
     r1 = subprocess.run(["nice", "-n", "19", PY, "abl262.py", "write"], cwd=HERE, env=env, capture_output=True, text=True)
     r2 = subprocess.run(["nice", "-n", "19", SPY, "abl262_summary_1225.py", "write"], cwd=HERE, env=env,
