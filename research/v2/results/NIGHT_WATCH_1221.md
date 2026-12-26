@@ -4149,3 +4149,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   still open. If B3 is not finished at 13:00Z, what exists is pushed and the report gives how far it got (deadline
   rule). MemAvailable 20.8 GiB, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T00:44Z: check 00:44Z
+- B3 single lane 281/374 (93 left); per-case estimate 15.0 h -> ~15:45Z, after the 13:00Z deadline. No timed-out
+  item, no failure. Split still dropped; the e2e_pct question still open. MemAvailable 20.3 GiB, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
