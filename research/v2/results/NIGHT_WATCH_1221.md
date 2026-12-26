@@ -4232,3 +4232,10 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   instances left (13 cases in the last 30 min) -> ~07:45Z to ~08:00Z, then the merge, the rebuilt case's merge and
   the finisher. No timed-out item, no failure. Load 5.1, C: 49 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T07:14Z: check 07:14Z
+- B3 split: lane 6 started 06:53Z (MemAvailable 14.4 GiB); the 6-lane cap reached, the memory floor never touched.
+  Part lanes 2, 3, 1 ended (exit 0; 5, 6, 8 records) at 07:07, 07:11, 07:12Z, nothing left to claim. Records: main
+  337, parts 28; 4 cases over 3 instances left, on main and lanes 4-6 -> ~07:40Z, then the single lane's merge, the
+  rebuilt pytest case's merge and the finisher's write. No timed-out item, no failure.
+- Cloud: still unreachable (ssh connect timeout).
