@@ -4376,3 +4376,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-26T19:44Z: check 19:44Z
 - Order-in-file replay: B3 286 rows, no pause; 278 have a stored row. From stored times: 83 left, ratio 0.91 on 40, 160 min -> 26 Dec 22:24Z; longest 8 min sympy__sympy-24370::test/20240728_sweagent_gp, 8 min sympy__sympy-21847::verified/20250807_mini-v1, 7 min sympy__sympy-21932::test/20240620_sweagent_cl.
 - C: 18G free. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T20:14Z: check 20:14Z
+- Order-in-file replay: B3 299 rows, no pause; 291 have a stored row. From stored times: 70 left, ratio 0.89 on 53, 125 min -> 26 Dec 22:19Z; longest 8 min sympy__sympy-24370::test/20240728_sweagent_gp, 7 min sympy__sympy-24066::verified/20250720_mini-v0, 7 min sympy__sympy-22914::verified/20250720_mini-v0.
+- C: 18G free. Cloud: still unreachable (ssh connect timeout).
