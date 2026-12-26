@@ -106,6 +106,54 @@ def compare(o, n):
     return out
 
 
+GONE = "not run: the admitted rebuilt tree is gone (deleted after its ablation run); no second rebuild"
+
+
+def groups():
+    """{"B1B"/"B3": (planned ids, {id: reason})} for the cases without a replay row: the ablation's reasons
+    (ABLATION_V262_PLAN.md sections 3-5) and the 23 rebuilt cases (section 7)."""
+    import abl262_b3rebuilt as B3R
+    import abl262_finish as F
+    import v26_rerun as R
+    parts = os.path.join(WORK, "abl262parts")
+    b = {**F.not_reproducible(), **F.not_run()}
+    b.update({i: GONE for i in rows(os.path.join(parts, "b1b-rebuilt.jsonl"))})
+    t = {i: why for i, (st, why) in B3R.states().items() if st == "not reproducible"}
+    t.update({i: GONE for i in rows(os.path.join(parts, "b3-rebuilt.jsonl"))})
+    return {"B1B": (set(R.b1b_rows()), b), "B3": (set(R.b3_rows()), t)}
+
+
+def coverage(res):
+    """Coverage per set (recorded, not reproducible, not run) and the replay rows equal to the stored ones."""
+    g = groups()
+    L = ["## Coverage and result per set", "",
+         "| Set | Planned | Recorded | Not reproducible | Not run | In no group | Equal to the stored row | Differ |",
+         "|---|---|---|---|---|---|---|---|"]
+    why, out = {}, {}
+    for x in res:
+        name = f"{x['benchmark']} {x['project']}".strip()
+        have = set(x.pop("_new"))
+        plan, rs = g.get(x["benchmark"], (set(x.pop("_old")), {}))
+        x.pop("_old", None)
+        st = {i: rs[i] for i in plan - have if i in rs}
+        nr = [i for i, w in st.items() if w.startswith("not reproducible")]
+        nn = [i for i, w in st.items() if w.startswith("not run")]
+        left = sorted(plan - have - set(st))
+        x["coverage"] = {"planned": len(plan), "recorded": len(have & plan), "not_reproducible": sorted(nr),
+                         "not_run": sorted(nn), "in_no_group": left, "outside_plan": sorted(have - plan)}
+        L.append(f"| {name} | {len(plan)} | {len(have & plan)} | {len(nr)} | {len(nn)} | {len(left)} | "
+                 f"{x['identical']} of {x['compared']} | {len(x['differences'])} |")
+        for i, w in st.items():
+            why.setdefault((name, w), []).append(i)
+        out[name] = (len(plan), len(have & plan), len(nr), len(nn), len(left))
+    L += ["", "Cases without a replay row, by reason:", ""]
+    L += [f"- {n}, {w}: {len(v)}: " + ", ".join(f"`{i}`" for i in sorted(v)) for (n, w), v in sorted(why.items())] or ["- none"]
+    dif = [(f"{x['benchmark']} {x['project']}".strip(), i) for x in res for i in sorted(x["differences"])]
+    L += ["", f"Rows that differ from the stored order-in-file row: {len(dif)}", ""]
+    L += [f"- {n}: `{i}`" for n, i in dif] or ["- none"]
+    return L + [""], out
+
+
 def short(v):
     s = json.dumps(v) if not isinstance(v, str) else v
     return s if len(s) <= 160 else s[:157] + "..."
@@ -121,6 +169,7 @@ def main():
         x = {"benchmark": bench, "project": proj, "old_rows": len(O), "new_rows": len(N), "compared": len(both),
              "identical": sum(1 for i in both if not d[i]), "only_old": sorted(set(O) - set(N)),
              "only_new": sorted(set(N) - set(O)),
+             "_old": sorted(O), "_new": sorted(N),
              "differences": {i: [[p, a, b] for p, a, b in v] for i, v in d.items() if v}}
         res.append(x)
         t = tot.setdefault(bench, [0, 0, 0, 0])
@@ -138,6 +187,8 @@ def main():
     for b, (n, c, i, oo) in tot.items():
         L.append(f"| {b} | {n} | {c} | {i} | {c - i} | {oo} |")
     L.append("")
+    cl, cov = coverage(res)
+    L += cl
     for x in res:
         name = f"{x['benchmark']} {x['project']}".strip()
         L.append(f"## {name}")
@@ -159,6 +210,8 @@ def main():
     os.replace(js + ".new", js)
     print(out)
     print(js)
+    for n, v in cov.items():
+        print(f"{n}: planned %d, recorded %d, not reproducible %d, not run %d, in no group %d" % v)
     for b, (n, c, i, oo) in tot.items():
         print(f"{b}: old {n}, compared {c}, identical {i}, differ {c - i}, not replayed {oo}")
 
