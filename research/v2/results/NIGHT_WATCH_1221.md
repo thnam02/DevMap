@@ -4409,3 +4409,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Disk inventory (user, read-only, nothing deleted): DISK_INVENTORY_1227.md 0b5b87e51, script 2311e90a6. C: 17.0 GiB
   free; WSL uses 290.4 GiB, 212.5 of them result files not in the repository (among the 30 largest folders).
 - No evaluation job is running or queued. Cloud: still unreachable at 22:44Z.
+
+## 2026-12-26T23:14Z: check 23:14Z
+- No evaluation job running or queued (order-in-file replay ended 22:51Z). C: 17191M free, MemAvailable
+  22.7 GiB. Cloud: still unreachable (ssh connect timeout).
