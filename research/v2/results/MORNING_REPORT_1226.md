@@ -44,3 +44,17 @@ If B3 is still running at 13:00Z, what exists is pushed and item 1 is reported w
 
 - PC: one lane running (one CPU), MemAvailable ~20 GiB, C: 48 GB free; no failure overnight.
 - Cloud: unreachable since 25 Dec 05:15Z (ssh connect timeout at every check); nothing run there.
+
+## Deadline report (13:00Z; written 13:45Z, late)
+
+This replaces the state column above.
+
+| # | Item | State |
+|---|---|---|
+| 1 | Ablation lanes and ABLATION_V262.md | Done: 53e9b468b (summary f5c0ef0e3, json 1b40ecb4a). B1 608/608; B1b 196 + 92 not reproducible + 7 not run = 295; B3 370 + 4 not reproducible = 374 items (322/322 counted cases) |
+| 2 | STATS_FINAL.md | Done: d74cd8cea |
+| 3 | AUDIT_1225.md | Done: 767104bcc |
+| 4a | ORDERING_FOLLOWUP | Done: a71a220d2 |
+| 4b | Order-in-file replay | Not done. B1 (12 projects) and the 6 held-out projects done; B1b at item 221 of 295 (100 rows, 121 without a row); B3 not started. Continues |
+| 4c | Cause-file update | Done: CAUSES_ALL_TOOLS.md 9170a7f66 |
+| 4d | Older cloud file list | Done: CLOUD_FILES_UNPULLED_1226.md 0c39f303d |
