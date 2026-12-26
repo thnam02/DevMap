@@ -4207,3 +4207,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   deadline. No timed-out item, no failure. Split still dropped; the e2e_pct question still open. MemAvailable 20.2
   GiB, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T06:06Z: 06:05Z B3 split started (user: e2e_pct is a clock field)
+- Plan section 6: clock fields at, selection_s, e2e_pct (903359c9e; time corrected 7ec040194). The 21:02Z test run
+  compared again (compare only, 05:49Z): e2e_pct recomputed from selection_s + stored test_s / stored universe_s
+  equals the record in 20/20 variants (and the stored one's), 0 non-clock differences: EQUAL.
+  abl262_b3split.py de06f4e4a, lanes/abl262_b3split.sh 6246e55fe, abl262_finish.py 267584970 (header: "taken with
+  parallel lanes; not a timing").
+- Single lane held at its gate, queue written (20 sympy instances), stopped 06:05:16Z and restarted by
+  abl262_lanes.sh (try 2, its one restart) in split mode: claims from the front (22914, then 23117). Part lane 1
+  started 06:05:35Z (MemAvailable 21.2 GiB), claims from the back (24909). Further lanes 10 min apart while
+  MemAvailable >= 11.5 GiB; none once it is seen under 6 GiB.
