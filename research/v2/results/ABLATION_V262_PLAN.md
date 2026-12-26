@@ -126,3 +126,18 @@ instance.
   fields ignored there are 0 differences. Result: EQUAL. The split goes ahead.
 - The report does not present selection_s or e2e_pct from ablation records as timings; where printed they are
   labelled "taken with parallel lanes; not a timing".
+
+## 7. Order-in-file replay: the 23 rebuilt cases (user, 2026-12-26)
+
+Recorded before any of the 23 was to be run. The user's go: after B3, replay the 22 rebuilt B1b instances (section 3)
+and pytest-8428 of B3 (section 5) in order-in-file mode, reusing the admitted trees as they are, admitted only if the
+default selection on the tree equals the stored default row; a tree that is gone: the case is listed as not run, with no
+second rebuild.
+
+- Checked 2026-12-26 before any run: the trees are gone. lanes/abl262_rebuilt.sh and lanes/abl262_b3rebuilt.sh worked
+  in one tree each (trees/abl262r, trees/abl262b3r) and deleted it after the run; none of the trees left under
+  b1b-mwaskom__seaborn, b1b-pydata__xarray and b3-pytest-dev__pytest is at one of the 23 commits. So all 23 are not run,
+  reason "not run: the admitted rebuilt tree is gone (deleted after its ablation run); no second rebuild".
+- Coverage in orderinfile_cmp.py, the ablation's three groups: B1b 174 recorded at most, 92 not reproducible, 29 not run
+  (22 + the 7 of section 4) = 295; B3 369 recorded at most, 4 not reproducible, 1 not run (pytest-8428) = 374 items. The
+  92, the 7 and the 4 keep their reasons. A case in none of the groups is printed as such.
