@@ -238,6 +238,23 @@ def coverage_lines():
         L.append(f"- `{k}`: {out}")
     L += ["", "B1b not run (ABLATION_V262_PLAN.md section 4; in no table):", "",
           f"- {NOT_RUN_REASON}: {len(NOT_RUN)}: " + ", ".join(f"`{i}`" for i in NOT_RUN), ""]
+    import abl262_part as P
+    import abl262_b3split as B3S
+    b1bp = sum(len(P.lines_of(P.part_file(r))) for r in P.claimed())
+    b3p = {k: len(B3S.lines_of(B3S.part_file(k))) for k in B3S.lanes()}
+    L += ["", "How the lanes ran (ABLATION_V262_PLAN.md sections 1-6):", "",
+          "- B1: one lane per project (12).",
+          f"- B1b: one lane, split by repository (section 1): part lane(s) for {', '.join(P.claimed()) or 'none'} "
+          f"({b1bp} records), after a test on pallets__flask whose records were identical to the single lane's; "
+          "merged in the serial order, no instance in two sources. The 22 exact rebuilds (section 3) ran in their own "
+          "lane and were merged after admission.",
+          "- B3: one lane until 2026-12-26 06:05Z; then its remaining sympy cases split by whole instance (section 6, "
+          "user's go 2026-12-26), after a test on one finished case identical to the stored record with the clock "
+          "fields at, selection_s and e2e_pct ignored: the single lane (restarted once, at a case boundary) and "
+          f"{len(b3p)} part lanes ({', '.join(f'lane {k}: {n}' for k, n in b3p.items())} records), merged in the "
+          "serial order, no case in two sources, every part record in the merged file. The 5 rebuilt pytest cases "
+          "(section 5) ran in their own lane.",
+          "- Every lane: nice 19, idle I/O, one CPU, the 2 h item limit."]
     return L
 
 
