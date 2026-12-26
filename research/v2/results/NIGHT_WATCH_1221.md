@@ -4298,3 +4298,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   set, every differing row by name. Tested on copies: B1 608 of 608 and held-out 300 of 300 equal, B1b 161 of 161 so
   far, 0 differ. B1b ends at 174 + 92 + 29 = 295; B3 at 369 + 4 + 1 = 374.
 - B3 has 366 stored order-in-file rows for 374 items: 8 flask cases (not counted) have no stored row to compare with.
+
+## 2026-12-26T14:44Z: check 14:44Z
+- Order-in-file replay: B1b at item 285/295 (164 rows, 10 sympy left, ~3 min each lately) -> ~15:15Z, then B3 (374
+  items), then orderinfile_cmp.py. 1,168 of 1,168 checks equal, no new error. End watcher running.
+- MemAvailable 21.7 GiB, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
