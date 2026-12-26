@@ -4356,3 +4356,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   changed (user's item). Space freed inside WSL does not come back to C: without compaction, which is not allowed.
 - Speed so far: 19 sympy cases, mean 156 s; 104 left -> ~4.5 h after it resumes. The disk inventory waits behind it.
 - MemAvailable 21.7 GiB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T18:14Z: check 18:14Z: replay running again, C: just above its limit
+- C: 12.73 GiB free, so v262_rerun.py went on by itself (limit 12.5); B3 at item 271/374, 266 rows, 258 compared, 0
+  differ. 103 sympy cases left at ~156 s -> ~22:45Z if it does not pause again; the margin is 0.23 GiB.
+- Nothing changed on Windows. MemAvailable 21.5 GiB. Cloud: still unreachable (ssh connect timeout).
