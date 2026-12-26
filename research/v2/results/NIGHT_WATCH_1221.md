@@ -4347,3 +4347,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-26T17:25Z: request queued: disk inventory (user, 2026-12-27)
 - After the replay and its comparison are pushed, and with nothing running: read-only inventory of disk use in WSL (free
   space, 30 largest folders with size and group 1-5) -> results/DISK_INVENTORY_1227.md, then stop. Nothing deleted.
+
+## 2026-12-26T17:45Z: check 17:44Z: replay paused by its disk guard, C: 11.4 GB free
+- C: fell from 46 GB (17:22Z) to 11.4 GB (17:45Z). Cause, seen read-only: VALORANT's files written 17:23-17:38Z under
+  C:\Riot Games (33.13 GB in the last 75 min). Not WSL: no file over 200 MB written there in 45 min. No longer falling.
+- v262_rerun.py waits by its own rule (C: 12.5 GiB or less) since 17:40:43Z, before sympy-21286 autocoderover; B3 at
+  270/374 (265 rows; 257 compared, 0 differ). It goes on by itself above 12.5. Nothing deleted, nothing on Windows
+  changed (user's item). Space freed inside WSL does not come back to C: without compaction, which is not allowed.
+- Speed so far: 19 sympy cases, mean 156 s; 104 left -> ~4.5 h after it resumes. The disk inventory waits behind it.
+- MemAvailable 21.7 GiB. Cloud: still unreachable (ssh connect timeout).
