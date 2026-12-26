@@ -1,6 +1,8 @@
 # One cause for every incomplete case, every tool, every benchmark
 
 **Scoring rule: the visible rule is the main scoring (`missed_visible`); the original rule (`missed`) is beside it where a table gives both.**
+**Updated 2026-12-26T07:40:10Z by `research/v2/causes_update_1226.py write` (user, 26 Dec): ValueRTS v2.6.0's 3 B1 incomplete cases** (sphinx S 1156555fcc63, dcfaa98e8072, fdf5411c1c32; each misses only `tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs`) moved from "not diagnosed" to a new cause, "test fails while recorded (established)". The test fails with its file run alone at the parent (ORDER_DEPENDENT.md), and fails under the recorder because the recorder runs its file in its own process, where the pyximport finder installed by test_ext_autodoc.py is never installed (RECORDER_ONLY_FAILURES.md, section on test_import_native_module_stubs; established in MISS_DIAGNOSIS_SPHINX.md); always selecting call-phase failures makes exactly these 3 complete (CALLFAIL_ALWAYS_REPLAY.md). No other case changed; the totals and the per-cause table follow. Still exploratory. The version before this one: `CAUSES_ALL_TOOLS.pre-20261226.md` (json `explore_part8_causes.namerts_final.pre-20261226.json`).
+
 
 **Regenerated 2026-12-24T21:22:34Z by `research/v2/causes_regen_1225.py write` (user, 25 Dec) with testmon's 24 Dec re-recordings** substituted in 222 cases (B1 datasette, B1b sphinx and pylint-4339, B3 sphinx; regen_tmcg_20261224.transplant); ValueRTS, EkstaP, NameRTS final rows and the cause rules (stats_causes.py) unchanged. The version before this one: `CAUSES_ALL_TOOLS.pre-tmcg-20261225.md`.
 
@@ -20,7 +22,7 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 | ValueRTS v2.6.0 | state shared across test files | 0 | 0 | 0 | 15 | 15 |
 | ValueRTS v2.6.0 | tool-specific (ValueRTS: name lookup) | 0 | 0 | 0 | 1 | 1 |
 | ValueRTS v2.6.0 | tool-specific (ValueRTS: not linked) | 0 | 0 | 0 | 1 | 1 |
-| ValueRTS v2.6.0 | not diagnosed | 3 | 0 | 0 | 0 | 3 |
+| ValueRTS v2.6.0 | test fails while recorded (established) | 3 | 0 | 0 | 0 | 3 |
 | ValueRTS v2.6.0 | **all incomplete** | 3 | 0 | 0 | 24 | 27 |
 | testmon | import-time value | 5 | 0 | 0 | 0 | 5 |
 | testmon | file read as data | 0 | 0 | 0 | 21 | 21 |
@@ -45,7 +47,7 @@ Causes come from the stored diagnoses only (fix_estimate/sympy_diag.json, b3/tes
 
 | Tool | Not diagnosed | Of incomplete cases | Mixed cases |
 |---|---|---|---|
-| ValueRTS v2.6.0 | 3 | 27 | 5 |
+| ValueRTS v2.6.0 | 0 | 27 | 5 |
 | testmon | 26 | 83 | 19 |
 | NameRTS | 69 | 97 | 0 |
 | EkstaP | 10 | 19 | 0 |
@@ -80,15 +82,16 @@ Time, from the rows' own recorded times (testmon's recording plus the case's pat
 | removed or renamed name | 3 | 3 of 3 | 3 of 3 |
 | file that fails to import or collect | 16 | 16 of 16 | 16 of 16 |
 | tool-specific | 8 | 6 of 8 | 6 of 8 |
+| test fails while recorded (established) | 3 | 0 of 3 | 0 of 3 |
 | not diagnosed | 83 | 73 of 83 | 77 of 83 |
 
 ## Every case
 
 ### ValueRTS v2.6.0
 
-- B1 sphinx `1156555fcc63a065424ee5718ea037884745943a` S: 1 missed visible (1 original) -> **not diagnosed**
-- B1 sphinx `dcfaa98e80727418b3f5ad631ecdf82507180584` S: 1 missed visible (1 original) -> **not diagnosed**
-- B1 sphinx `fdf5411c1c329c8242eef939dfc639e03f1ba42c` S: 1 missed visible (1 original) -> **not diagnosed**
+- B1 sphinx `1156555fcc63a065424ee5718ea037884745943a` S: 1 missed visible (1 original) -> **test fails while recorded (established)**; source: ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair; RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md); CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures
+- B1 sphinx `dcfaa98e80727418b3f5ad631ecdf82507180584` S: 1 missed visible (1 original) -> **test fails while recorded (established)**; source: ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair; RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md); CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures
+- B1 sphinx `fdf5411c1c329c8242eef939dfc639e03f1ba42c` S: 1 missed visible (1 original) -> **test fails while recorded (established)**; source: ORDER_DEPENDENT.md (order_dependent.json): the test fails with its file run alone at the parent of this pair; RECORDER_ONLY_FAILURES.md, test_import_native_module_stubs (B1 sphinx): the recorder runs the file in its own process, test_ext_autodoc.py's pyximport finder is never installed, the map entry is ok false (established, MISS_DIAGNOSIS_SPHINX.md); CALLFAIL_ALWAYS_REPLAY.md, Cases the variant changes: B1 S made complete by always selecting call-phase failures
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10323::verified/20250` A: 1 missed visible (1 original) -> **state shared across test files**; source: testmon_why.json (ValueRTS, an earlier version's misses)
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10323::verified/20250` A: 27 missed visible (27 original) -> **state shared across test files** (mixed: state shared across test files 24, tool-specific (ValueRTS: name lookup) 3); source: testmon_why.json (ValueRTS, an earlier version's misses)
 - B3 sphinx-doc__sphinx `sphinx-doc__sphinx-10435::verified/20250` A: 27 missed visible (27 original) -> **state shared across test files**; source: testmon_why.json (ValueRTS, an earlier version's misses)
