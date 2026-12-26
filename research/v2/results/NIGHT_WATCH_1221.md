@@ -4318,3 +4318,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - One B3 row (xarray-6744, verified/20241001_nfactorial) has its check against v2.5.1 not equal (time_share, test_s;
   selection equal); the stored order-in-file row has the same check with the same values, so the rows are equal.
 - MemAvailable 21.9 GiB, C: 47 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T16:14Z: check 16:14Z
+- Order-in-file replay: B3 152/374 (seaborn, flask, xarray done; pylint 20/27), 42 in the last 30 min, no error; 144
+  compared, 0 differ. Left: 7 pylint, 8 pytest, 84 sphinx (~17:25Z at this rate), 123 sympy (~2 min each as in B1b)
+  -> ~21:30Z.
+- MemAvailable 21.9 GiB, C: 46 GB. Cloud: still unreachable (ssh connect timeout).
