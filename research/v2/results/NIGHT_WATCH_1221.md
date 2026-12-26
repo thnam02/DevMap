@@ -4361,3 +4361,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - C: 12.73 GiB free, so v262_rerun.py went on by itself (limit 12.5); B3 at item 271/374, 266 rows, 258 compared, 0
   differ. 103 sympy cases left at ~156 s -> ~22:45Z if it does not pause again; the margin is 0.23 GiB.
 - Nothing changed on Windows. MemAvailable 21.5 GiB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T18:44Z: check 18:44Z
+- Order-in-file replay: B3 at item 280/374 (275 rows), no new error, no pause since 18:13Z; 267 compared, 0 differ.
+  94 sympy cases left at ~161 s (the pause left out) -> ~22:55Z.
+- C: steady at 12.73 GiB (limit 12.5). MemAvailable 20.7 GiB. Cloud: still unreachable (ssh connect timeout).
