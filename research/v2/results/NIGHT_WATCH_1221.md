@@ -4272,3 +4272,14 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   61f49f688); CLOUD_FILES_UNPULLED_1226.md 0c39f303d (script e6fcef148), 2,298 files on the PC, 2 already in the
   repo byte-identical.
 - MemAvailable 22.1 GiB, C: 49 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T13:44Z: check 13:44Z, deadline report (13:00Z)
+- The 13:00Z push and report were not made on time: no check ran between 07:44Z and 13:44Z. Everything finished by
+  then had been pushed by its own lane; only the replay's partial B1b rows were not on the branch (pushed now).
+- Items (1) ablation, (2) STATS_FINAL, (3) AUDIT_1225: done. (4): ORDERING_FOLLOWUP, cause file, cloud file list done;
+  order-in-file replay not done: B1 and the 6 held-out projects done (exit 0, committed by 12:51Z), B1b at item
+  221/295 (100 rows), B3 not started. 1,104 of 1,104 checks equal.
+- B1b replay: 121 items without a row, the same three groups as the ablation (93 xarray + 21 seaborn: map's fixed
+  commit in no worker tree; 7 pytest: original install not in uv's cache). The replay does not use the 22 exact
+  rebuilds or the rebuilt pytest-8428 (B3), so its coverage will be lower than the ablation's; recorded, not acted on.
+- MemAvailable 22.2 GiB, load 1.4, C: 50 GB. Cloud: still unreachable (ssh connect timeout).
