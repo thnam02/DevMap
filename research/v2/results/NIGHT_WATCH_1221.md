@@ -4141,3 +4141,11 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   importstate subprocess at ~97% CPU); the 2 h item limit fires at 00:26Z if it is still running. Projected end
   ~11:00Z to ~12:00Z. Split still dropped; the e2e_pct question still open. MemAvailable 20.6 GiB, C: 48 GB.
 - Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T00:14Z: check 00:14Z
+- B3 single lane 278/374: the long case sympy__sympy-21567::test/20240728_sweagent... ended under the 2 h limit (no
+  timeout), one more case since. 96 cases left; the per-case estimate is now 15.2 h -> ~15:25Z, after the 13:00Z
+  deadline (proj.py's "04:45Z" is wrong here: 96 x 17.8 min is ~28 h). Split still dropped; the e2e_pct question
+  still open. If B3 is not finished at 13:00Z, what exists is pushed and the report gives how far it got (deadline
+  rule). MemAvailable 20.8 GiB, C: 48 GB.
+- Cloud: still unreachable (ssh connect timeout).
