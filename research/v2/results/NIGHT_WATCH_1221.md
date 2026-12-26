@@ -4253,3 +4253,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - Items 2 (CAUSES_ALL_TOOLS, 3 ValueRTS B1 sphinx cases to "test fails while recorded (established)") and 3 (the
   2,298 unpulled cloud files listed) started beside the replay as stored-data helpers (least change: they need no
   lane and do not wait on the replay).
+
+## 2026-12-26T07:41Z: CAUSES_ALL_TOOLS: ValueRTS 3 B1 cases moved to "test fails while recorded (established)"
+- 2026-12-26T07:40Z causes_update_1226.py (58fc5bf79) write: ValueRTS v2.6.0 B1 sphinx S 1156555fcc63, dcfaa98e8072, fdf5411c1c32 (test_import_native_module_stubs) moved from "not diagnosed" to "test fails while recorded (established)"; cited ORDER_DEPENDENT.md, RECORDER_ONLY_FAILURES.md, CALLFAIL_ALWAYS_REPLAY.md.
+- Previous files kept: CAUSES_ALL_TOOLS.pre-20261226.md (5d8b4a555), explore_part8_causes.namerts_final.pre-20261226.json (61f49f688); new md 9170a7f66, json b53dfc7d8; pushed.
+- Diff old vs new: only the 3 cases, ValueRTS not-diagnosed total 3 -> 0, one new per-cause row, and the dated note. Not diagnosed overall 108 -> 105 of 226 cases. Exploratory, stored data only.
