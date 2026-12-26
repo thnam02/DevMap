@@ -4309,3 +4309,12 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
   started 14:59:37Z: 48/374 rows, no error. Rough end ~21:00Z: ~200 non-sympy cases at ~0.5 min (~1.7 h) and 123
   sympy cases at ~2 min as in B1b's sympy (~4 h). Then orderinfile_cmp.py. 1,226 of 1,226 checks equal.
 - MemAvailable 22.0 GiB, C: 47 GB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-26T15:44Z: check 15:44Z
+- Order-in-file replay: B3 110/374, no error (~2 cases per min); sympy (123 cases) not reached; rough end still ~21:00Z.
+- orderinfile_cmp.py left out selection_s and selection_cold_s but still compared e2e_pct and e2e_cold_pct (B3's
+  summary), which carry them: 101 of 102 B3 rows would have been listed as differing on those two fields only. Both
+  are clock fields by the user's rule (plan section 6), so they are left out now, before the final comparison.
+- One B3 row (xarray-6744, verified/20241001_nfactorial) has its check against v2.5.1 not equal (time_share, test_s;
+  selection equal); the stored order-in-file row has the same check with the same values, so the rows are equal.
+- MemAvailable 21.9 GiB, C: 47 GB. Cloud: still unreachable (ssh connect timeout).
