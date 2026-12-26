@@ -4258,3 +4258,9 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 - 2026-12-26T07:40Z causes_update_1226.py (58fc5bf79) write: ValueRTS v2.6.0 B1 sphinx S 1156555fcc63, dcfaa98e8072, fdf5411c1c32 (test_import_native_module_stubs) moved from "not diagnosed" to "test fails while recorded (established)"; cited ORDER_DEPENDENT.md, RECORDER_ONLY_FAILURES.md, CALLFAIL_ALWAYS_REPLAY.md.
 - Previous files kept: CAUSES_ALL_TOOLS.pre-20261226.md (5d8b4a555), explore_part8_causes.namerts_final.pre-20261226.json (61f49f688); new md 9170a7f66, json b53dfc7d8; pushed.
 - Diff old vs new: only the 3 cases, ValueRTS not-diagnosed total 3 -> 0, one new per-cause row, and the dated note. Not diagnosed overall 108 -> 105 of 226 cases. Exploratory, stored data only.
+
+## 2026-12-26T07:43Z: CLOUD_FILES_UNPULLED_1226 written (user's request of 26 Dec, item 3)
+- Copies are on the PC: ~/proviso-work/cloud-results-1225, 2,298 files (cloud/trace10 1,084, cloud/design_audit 995, cloud/jobs 201, cloud_equiv 16, cloud/warm_pairs2 2), 830.8 MB; read only, none moved, changed or committed. Cloud not reached.
+- 2 of the 2,298 (b1ct-sqlalchemy r62/r63 nrek job records) are byte-identical to files already committed 12-25 03:03Z; 2,296 are in no form in the repo.
+- Newer row for the same pair and tool (per-kind definition in the md): 164 yes (133 nriso set-aside records, 16 old cloud_equiv runs, 7 design_audit smoke1, 6 trace10 identity-sqlalchemy, 2 b1ct datasette no-venv), 1,950 no, 184 n/a (183 trace10 identity caches + STOPPED_SPLIT marker).
+- cloud_unpulled_1226.py e6fcef148, results/CLOUD_FILES_UNPULLED_1226.md 0c39f303d; pushed.
