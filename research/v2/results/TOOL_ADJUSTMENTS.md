@@ -137,3 +137,11 @@ pylint-4339, are diagnosed within 3 hours of work. An adjustment of the same kin
 only once the controls pass with it. Without one, the recordings stay as recorded, flagged "testmon recording short"
 with the count of tests recorded per row, and H1 and H2 are reported on all pairs and, as a sensitivity analysis,
 without the pairs short by more than 1% (B1C_PREREG.md).
+
+## 2026-12-27 (user): environment copy for a testmon trial on B1b pytest-11125
+
+`swe/envcopies/pytest-dev__pytest__7.4.tm11125` is a copy of `swe/envs/pytest-dev__pytest__7.4`, with the case's fixed
+version installed (editable, from `trees/tm-11125-trial`; the same pytest version, 7.4.0.dev149+g8e6bd9b02) and
+pytest-testmon 2.2.0 and coverage 7.17.5 added. It is used only by `testmon_11125_trial.py`
+(results/b1b/testmon-11125-trial-20261227/). The original environment is unchanged. The stored row keeps testmon as
+"not installed", and no table uses the trial.
