@@ -4467,3 +4467,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-27T04:44Z: check 04:44Z
 - No evaluation job running or queued (order-in-file replay ended 22:51Z). C: 16870M free, MemAvailable
   22.6 GiB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-27T04:56Z: run shut down (user, 2026-12-27)
+
+- All evaluation loops, watchers and monitors on the PC stopped (34 tmux sessions); no evaluation, test, git or copy process was running. Heartbeats, monitoring logs and night-watch checks end here. WSL itself still running. No result changed.
+- proviso-resume.service still enabled: on the next WSL start it runs resume_all.sh and brings the loops back.
