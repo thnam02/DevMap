@@ -4449,3 +4449,8 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 ## 2026-12-27T03:44Z: check 03:44Z
 - No evaluation job running or queued (order-in-file replay ended 22:51Z). C: 17198M free, MemAvailable
   22.6 GiB. Cloud: still unreachable (ssh connect timeout).
+
+## 2026-12-27T03:53Z: testmon trial on B1b pytest-11125, scenario R (user, 2026-12-27)
+
+- Run on an environment copy; recording complete (3,404 of 3,404 base tests), 16 of 16 failing tests selected under both rules, 98.3% of test time. results/b1b/testmon-11125-trial-20261227/README.md. No stored row, table or statistic changed.
+- First start failed before any test (invalid PATH given to systemd, ours); started again once.
