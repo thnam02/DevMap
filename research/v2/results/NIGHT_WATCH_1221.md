@@ -4459,3 +4459,7 @@ xarray      pair taken as 2600 s (base about 780 s from the runs' files)
 
 - results/stats/STATS_FINAL_20261227.md/.json written; as expected (B1b testmon 172 of 175 breaking, 181 of 184; share mean 40.0%, median 25.3%; Holm 0.0008); no decision changes against STATS_FINAL. Control without the entry equals stats_final.json. Old files unchanged.
 - pytest 6.3, 7.0, 7.1, 7.2 environments: 39 B1b instances, none counted (38 no outcomes, 1 install error).
+
+## 2026-12-27T04:14Z: check 04:14Z
+- No evaluation job running or queued (order-in-file replay ended 22:51Z). C: 16868M free, MemAvailable
+  22.7 GiB. Cloud: still unreachable (ssh connect timeout).
